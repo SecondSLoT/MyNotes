@@ -3229,6 +3229,10 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .reveal{width:100%;margin-top:24px}
 .exact-question,.exact-result{margin-top:18px}
 .exact-question .reveal{margin-top:14px}
+.exact-input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;scroll-margin-block:8px}
+.exact-input-row input{min-width:0}
+.exact-input-row .btn{min-height:44px;white-space:nowrap}
+.exact-question .field #exact-input,.exact-result .field .exact-typed{min-height:44px}
 .exact-result p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 .exact-result .exact-typed{overflow-wrap:anywhere;white-space:break-spaces}
 .exact-result .exact-expected{margin:8px 11px 0}
@@ -7989,7 +7993,12 @@ if (window.visualViewport) {
     if (kb) { root.style.setProperty('--vvh', vv.height + 'px'); root.style.setProperty('--vvt', (vv.pageTop || 0) + 'px'); }
     else { root.style.removeProperty('--vvh'); root.style.removeProperty('--vvt'); }
     menuAboveKb();
-    if (reduced && (keyboardOpened || geometryChanged)) queueEditorCaret(keyboardOpened);
+    if (reduced && (keyboardOpened || geometryChanged)) {
+      queueEditorCaret(keyboardOpened);
+      if (document.activeElement?.id === 'exact-input') {
+        document.activeElement.closest('.exact-input-row')?.scrollIntoView({ block: 'nearest' });
+      }
+    }
   };
   vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); window.addEventListener('scroll', fit, { passive: true });
 }
@@ -12124,8 +12133,13 @@ function renderSession(root) {
         <button class="btn primary big reveal" id="exact-retry" type="button">${tt('tr.exact.retry')}</button>
       </div>` : (result?.match || exact && !T.shown) ? `
       <form class="exact-question" id="exact-question">
-        <div class="field"><label for="exact-input">${tt('tr.exact.input')}</label><input id="exact-input" maxlength="${EXACT_MAX_LENGTH}" value="${esc(T.exactInput)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" ${result?.match ? 'class="exact-correct" readonly aria-describedby="exact-status"' : ''}></div>
-        ${result?.match ? `<span id="exact-status" role="status">${tt('tr.exact.correct')}</span>` : `<button class="btn primary big reveal" id="reveal" type="submit" ${missedExact && !T.exactInput.trim() ? 'disabled' : ''}>${tt(missedExact || T.exactInput.trim() ? 'tr.exact.check' : 'tr.show.a')}</button>`}
+        <div class="field"><label for="exact-input">${tt('tr.exact.input')}</label>
+          <div class="${result?.match ? '' : 'exact-input-row'}">
+            <input id="exact-input" maxlength="${EXACT_MAX_LENGTH}" value="${esc(T.exactInput)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" ${result?.match ? 'class="exact-correct" readonly aria-describedby="exact-status"' : ''}>
+            ${result?.match ? '' : `<button class="btn primary" id="exact-check" type="submit" ${T.exactInput.trim() ? '' : 'disabled'}>${tt('tr.exact.check')}</button>`}
+          </div>
+        </div>
+        ${result?.match ? `<span id="exact-status" role="status">${tt('tr.exact.correct')}</span>` : missedExact ? '' : `<button class="btn big reveal" id="reveal" type="button">${tt('tr.show.a')}</button>`}
       </form>` : T.shown ? `${exact ? exactAnswerHtml(n.exactAnswer) : ''}${cz || rev || (exact && !(n.body || '').trim()) ? '' : `<div class="ans md" id="ans">${renderMd(n.body)}</div>`}`
         : `<button class="btn primary big reveal" id="reveal">${tt(rev ? 'tr.show.q' : 'tr.show.a')} <span class="hint key-hint u-dim" >· ${tt('tr.space')}</span></button>`}
     </div>
@@ -12144,9 +12158,10 @@ function renderSession(root) {
   $('#s-end').onclick = () => { T.done = true; renderSession(root); };
   wireTrainEdit(root, n);
   const isCurrent = () => S.mode === 'train' && S.train === T && !T.done && T.i === attempt && T.queue[attempt] === id;
-  const reveal = () => {
+  const reveal = (check = false) => {
     if (!isCurrent() || T.shown) return;
-    if (exact && T.exactInput.trim()) {
+    if (check) {
+      if (!exact || !T.exactInput.trim()) return;
       const typed = normalizeExactAnswer(T.exactInput, exact.strict);
       const match = exact.answers.some(answer => normalizeExactAnswer(answer, exact.strict) === typed);
       T.exactResult = { match, diff: match ? null : exactAnswerDiff(T.exactInput, exact), advanceAt: Date.now() + 750 };
@@ -12160,6 +12175,7 @@ function renderSession(root) {
   };
   const exactForm = $('#exact-question');
   const input = $('#exact-input');
+  const checkAnswer = $('#exact-check');
   if (result?.match) {
     exactForm.onsubmit = e => e.preventDefault();
     T.exactAdvance = setTimeout(() => {
@@ -12169,15 +12185,14 @@ function renderSession(root) {
   } else if (exactForm) {
     input.oninput = () => {
       T.exactInput = input.value;
-      const filled = !!input.value.trim();
-      $('#reveal').textContent = tt(missedExact || filled ? 'tr.exact.check' : 'tr.show.a');
-      $('#reveal').disabled = missedExact && !filled;
+      checkAnswer.disabled = !input.value.trim();
     };
     input.onkeydown = e => {
       if (e.key === 'Enter' && (e.isComposing || e.keyCode === 229 || e.repeat)) e.preventDefault();
     };
-    exactForm.onsubmit = e => { e.preventDefault(); reveal(); };
-  } else if ($('#reveal')) $('#reveal').onclick = reveal;
+    exactForm.onsubmit = e => { e.preventDefault(); reveal(true); };
+  }
+  if ($('#reveal')) $('#reveal').onclick = () => reveal();
   const retry = $('#exact-retry');
   if (retry) retry.onclick = () => {
     if (!isCurrent() || T.exactResult !== result) return;
@@ -12321,7 +12336,7 @@ document.addEventListener('keydown', e => {
   if (S.mode === 'lib' && !typing && S.hitNav && !S.editing && (e.key === ']' || e.key === '[' || e.key === 'F3')) { e.preventDefault(); S.hitNav(e.key === '[' || (e.key === 'F3' && e.shiftKey) ? -1 : 1); }
   if (S.mode === 'train' && S.train && !S.train.done && !typing && !S.editing && (e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') && !e.ctrlKey && !e.metaKey && !e.altKey && S.canWrite) { e.preventDefault(); startTrainEdit(); return; }   // не текст интерфейса
   if (S.mode === 'train' && S.train && !S.train.done && !typing && !S.editing && !e.isComposing && !e.repeat) {
-    if ((e.key === ' ' || e.key === 'Enter') && !S.train.shown && !e.target.closest?.('button, summary, a')) { e.preventDefault(); $('#reveal')?.click(); }
+    if ((e.key === ' ' || e.key === 'Enter') && !S.train.shown && !e.target.closest?.('button, summary, a')) { e.preventDefault(); ($('#exact-check:enabled') || $('#reveal'))?.click(); }
     else if (S.train.shown && !S.train.exactResult && ['1', '2', '3'].includes(e.key)) { e.preventDefault(); gradeCurrent(+e.key); }
   }
 });
