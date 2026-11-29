@@ -846,6 +846,7 @@ window.STR = {
   'pr.ex.none': 'Пока ничего не убрано',
   'set.saved': 'Настройка сохранена',
   'tr.save.failed': 'Оценка не сохранилась: нет связи с хранилищем',
+  'tr.restore.plan': 'Не удалось проверить тариф. Тренировка сохранена, попробуй снова.',
   'st.more': 'Подробнее о Pro',
   'st.fc': 'Сколько карточек будет каждый день — ближайшие 30 дней',
   'st.cal': 'Занятия за 4 месяца',
@@ -2194,6 +2195,12 @@ window.STR = {
   'adm.big.loading': 'Загружаю…',
   'adm.big.hint': 'Тяни график, чтобы прокручивать время; колесо мыши или два пальца меняют масштаб; Esc закрывает',
   'adm.s3.name': 'Object Storage (по замеру)',
+  'adm.s3.usage.title': 'Резервные копии в S3',
+  'adm.s3.usage.total': 'Все версии',
+  'adm.s3.usage.visible': 'Текущие объекты',
+  'adm.s3.usage.latest': 'Занято {used} · замер {date}',
+  'adm.s3.usage.visible.latest': 'Текущие объекты: {used} · замер {date}',
+  'adm.s3.usage.limit': 'свободно {free} из {limit} {unit}',
   'adm.s3.how': 'Оценка: размер бакета × тариф Яндекса, цены — в настройках расчёта',
   'adm.s3.last': 'Замер: ',
   'adm.s3.gb': ' ГБ, ',
@@ -8269,6 +8276,7 @@ function dropEditorDraft(E) {
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
 // недавние, выбранный раздел; вид (тема) и прочее про устройство — остаются
 window.NOTES_LOCAL_CLEAR = function () {
+  clearTraining();
   window.NOTES_CLIPPER?.clear();
   $('#tpl-overlay')?.remove();
   try { for (const k of Object.keys(localStorage)) if (/^aw\.(draft\.|pro\.|note$|recent$|section$|lastFolder$|guestWarned$|guestBar$|guestPersist$|imgqBar$)/.test(k)) localStorage.removeItem(k); } catch {}
@@ -11159,6 +11167,7 @@ async function loadPlan() {
   if (S.imgqNeedsPro && imageOriginalsPro()) imgqSoon(1500);
   if (S.imgqFull && planUsed('bytes') < planLimit('bytes')) imgqSoon(1500);   // место появилось (Pro, удалили лишнее) — догрузить ждущие изображения
   if (!S.payChecked) { S.payChecked = true; payReturn(); }
+  if (trainingRestore) rerender();
 }
 // тариф мог поменяться, пока вкладка была в фоне: оплатил в другой вкладке / на другом устройстве, кончился Pro (02.11: после оплаты
 // в другой вкладке открытое приложение продолжало предлагать Pro) — обновляем при возвращении во вкладку, не чаще раза в 15 с
@@ -12009,8 +12018,20 @@ async function createTrainingExample() {
 }
 function renderTrain() {
   const root = $('#train');
+  if (trainingRestore && S.loaded.notes && S.loaded.sections && S.loaded.trainPlan && (!S.uid || S.loaded.srs)) {
+    const saved = trainingRestore.state;
+    if (window.NOTES_PLAN && !S.plan && Array.isArray(saved?.queue) &&
+        saved.queue.slice(saved.i).some(id => isReverse(id) || String(id).includes('~c'))) {
+      root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('tr.restore.plan')}
+        <button class="btn" id="training-retry-plan" type="button">${tt('tr.exact.retry')}</button></div></div>`;
+      const retry = $('#training-retry-plan');
+      retry.onclick = async () => { retry.disabled = true; try { await loadPlan(); } finally { retry.disabled = false; } };
+      return;
+    }
+    restoreTraining();
+  }
   if (S.train) { renderSession(root); return; }
-  if (!S.loaded.notes) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('list.loading')}</div></div>`; return; }
+  if (!S.loaded.notes || trainingRestore) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('list.loading')}</div></div>`; return; }
   const rq = reviewQueue(); const total = rq.due.length + rq.fresh.length;
   const o = S.trainOpts; const pool = freePool(Object.assign({}, o, { order: 'seq' })).length;
   const tags = allTags();
@@ -12057,8 +12078,55 @@ function renderTrain() {
   root.querySelectorAll('#o-limit [data-l]').forEach(b => b.onclick = () => { o.limit = +b.dataset.l; save(); });
   $('#start-free').onclick = () => startSession(freePool(o), 'free', tt('tr.free'));
 }
+const trainingSessionKey = 'aw.trainingSession.v1';
+let trainingRestore;
+try { trainingRestore = JSON.parse(sessionStorage.getItem(trainingSessionKey)); } catch {}
+function clearTraining() {
+  clearTimeout(S.train?.exactAdvance);
+  S.train = null;
+  trainingRestore = null;
+  saveTraining();
+}
+function saveTraining() {
+  const T = S.train;
+  try {
+    if (!T || T.done) { sessionStorage.removeItem(trainingSessionKey); return; }
+    const { exactAdvance, sig, results, exactMisses, exactResult, ...state } = T;
+    sessionStorage.setItem(trainingSessionKey, JSON.stringify({
+      uid: S.uid, state, results: [...results], exactMisses: [...exactMisses],
+      result: exactResult && { match: exactResult.match, advanceAt: exactResult.advanceAt },
+      signature: exactResult?.diff ? md5hex(sig) : undefined,
+    }));
+  } catch {}
+}
+function restoreTraining() {
+  const saved = trainingRestore;
+  trainingRestore = null;
+  if (saved.uid !== S.uid) { saveTraining(); return; }
+  try {
+    const T = saved.state;
+    if (!Array.isArray(T.queue) || !Number.isInteger(T.i) || T.i < 0 || T.i >= T.queue.length || T.done) {
+      saveTraining(); return;
+    }
+    T.results = new Map(saved.results);
+    T.exactMisses = new Set(saved.exactMisses);
+    T.exactResult = null;
+    if (saved.result?.match) T.exactResult = saved.result;
+    else if (saved.result) {
+      const note = noteOfCard(T.queue[T.i]);
+      const exact = note && trainingExactAnswer(note);
+      const sig = note && sessionSignature(note);
+      if (exact && md5hex(sig) === saved.signature) {
+        T.sig = sig;
+        T.exactResult = { match: false, diff: exactAnswerDiff(T.exactInput, exact) };
+      } else T.shown = false;
+    }
+    S.train = T;
+  } catch { saveTraining(); }
+}
 function startSession(ids, kind, label) {
   if (!ids.length) return;
+  trainingRestore = null;
   S.train = { queue: ids.slice(), i: 0, kind, label, shown: false, results: new Map(), exactMisses: new Set(), done: false, total: ids.length };
   setMode('train');
 }
@@ -12096,7 +12164,7 @@ const sessionSignature = n => n.title + '\u0001' + n.body + '\u0001' + exactKey(
 function renderSession(root) {
   const T = S.train;
   clearTimeout(T.exactAdvance);
-  if (T.done || T.i >= T.queue.length) { T.done = true; sessionClass(); renderSummary(root); return; }
+  if (T.done || T.i >= T.queue.length) { T.done = true; saveTraining(); sessionClass(); renderSummary(root); return; }
   sessionClass();
   const id = T.queue[T.i]; const n = noteOfCard(id), cz = clozeOfCard(id);
   const rev = isReverse(id);
@@ -12112,6 +12180,7 @@ function renderSession(root) {
     T.shown = false; T.exactResult = null;
   }
   T.sig = sig;
+  saveTraining();
   const exact = !cz && !rev ? trainingExactAnswer(n) : null;
   const result = T.exactResult;
   const stk = streakNow();
@@ -12185,6 +12254,7 @@ function renderSession(root) {
   } else if (exactForm) {
     input.oninput = () => {
       T.exactInput = input.value;
+      saveTraining();
       checkAnswer.disabled = !input.value.trim();
     };
     input.onkeydown = e => {
@@ -12842,12 +12912,13 @@ async function boot() {
   }
   S.db = db;
   try { S.uid = user ? await user.id() : null; } catch { S.uid = null; }
+  if (trainingRestore && trainingRestore.uid !== S.uid) clearTraining();
   try { const cw = user ? await user.can('data.write') : null; if (cw === false) S.canWrite = false; } catch {}
   if (!S.canWrite) $('#new-note').hidden = true;
   document.body.classList.toggle('is-guest', guestOn());
   S.guestBusy = !guestOn() && !!window.NOTES_GUEST_DATA; guestCheck();   // на устройстве есть заметки, созданные без входа, — перенести в аккаунт
   fbCheck(true);   // ответы разработчика на свои сообщения (ReteNote)
-  brandPro(); loadPlan();   // тариф (ReteNote): лимиты Free, Pro, пробный период — если на сервере включено
+  brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; if (trainingRestore) rerender(); });
   setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
   db.collection('sections').onSnapshot(snap => {
     S.sections = new Map(snap.docs.map(d => { const v = d.data(); return [d.id, { id: d.id, title: v.title, order: v.order ?? 0, parent: v.parent, train: v.train, both: v.both, newLimit: v.newLimit, sort: v.sort, subSort: v.subSort, color: v.color }]; }));
@@ -12861,7 +12932,8 @@ async function boot() {
     S.loaded.notes = true; rerender(); autoPurge(); renderSpaceBar(); imgqSoon(300);
   }, e => { $('#items').innerHTML = `<div class="empty-state">${tt('boot.failed')}</div>`; });
   if (S.uid) {
-    srsCol().onSnapshot(snap => { S.srs = new Map(snap.docs.map(d => [d.id, d.data()])); rerender(); }, () => {});
+    srsCol().onSnapshot(snap => { S.srs = new Map(snap.docs.map(d => [d.id, d.data()])); S.loaded.srs = true; rerender(); },
+      () => { S.loaded.srs = true; if (trainingRestore) rerender(); });
     logCol().onSnapshot(snap => { S.srsLogRaw = new Map(snap.docs.map(d => [d.id, d.data()])); rebuildLog(); pruneLog(); if (S.mode === 'train' && !S.train) renderTrain(); }, () => {});
     db.doc(`data/users/${S.uid}/settings`).onSnapshot(d => { S.loaded.settings = true; if (d.exists) S.settings = Object.assign({ newPerDay: 10 }, d.data()); syncTrainIntro(); applyLook(); rerender(); }, () => {});
   }
