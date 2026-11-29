@@ -618,6 +618,31 @@ window.STR = {
   // ===== Редактор: панель форматирования и вставки
   'ed.added': 'Заметка добавлена',
   'tb.label': 'Форматирование',
+  'tb.emoji': 'Эмодзи',
+  'emoji.group.faces': 'Эмоции',
+  'emoji.group.tasks': 'Чек-листы',
+  'emoji.group.planning': 'Планирование',
+  'emoji.group.notes': 'Заметки',
+  'emoji.group.symbols': 'Символы',
+  'emoji.group.life': 'Повседневное',
+  'emoji.smile': 'Улыбка',
+  'emoji.laugh': 'Смех',
+  'emoji.think': 'Размышление',
+  'emoji.party': 'Праздник',
+  'emoji.thumb': 'Большой палец вверх',
+  'emoji.heart': 'Сердце',
+  'emoji.done': 'Галочка',
+  'emoji.cross': 'Крестик',
+  'emoji.warning': 'Предупреждение',
+  'emoji.question': 'Вопрос',
+  'emoji.star': 'Звезда',
+  'emoji.idea': 'Идея',
+  'emoji.pin': 'Кнопка',
+  'emoji.clip': 'Скрепка',
+  'emoji.note': 'Заметка',
+  'emoji.calendar': 'Календарь',
+  'emoji.alarm': 'Будильник',
+  'emoji.fire': 'Огонь',
   'code.copy': 'Скопировать код',
   'code.copied': 'Скопировано',
   'code.copy.failed': 'Не получилось скопировать — выдели текст и скопируй вручную',
@@ -937,7 +962,7 @@ window.STR = {
   'push.test.failed': 'Не удалось запланировать или отменить напоминание. {why}',
   'set.ed.hint': 'Режим запоминается и при переключении прямо в редакторе',
   'fb.title': 'Обратная связь',
-  'fb.sub': 'Нашёл ошибку или есть идея? Напиши — ты поможешь стать нам лучше и удобнее для тебя',
+  'fb.sub': 'Нашёл ошибку или есть идея? Напиши — ты поможешь нам стать лучше и удобнее для тебя',
   'fb.bug': 'Сообщить о проблеме',
   'fb.idea': 'Предложить идею',
   'set.npd.all': 'Всего',
@@ -3046,6 +3071,11 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .color-pop{position:fixed;z-index:60;display:flex;gap:6px;align-items:center;padding:8px;background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-xl);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .tbl-pop{flex-direction:column;align-items:stretch;gap:2px;padding:6px}
 .color-pop.tbl-pop .tbl-grid{display:grid;grid-template-columns:repeat(5,minmax(38px,44px));justify-content:center;gap:4px}
+.emoji-categories{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.color-pop.tbl-pop .emoji-categories button{padding:5px 8px;font-size:12px}
+.color-pop.tbl-pop .emoji-categories button[aria-pressed="true"]{background:var(--accent-soft);font-weight:600}
+.emoji-grid{display:grid;grid-template-columns:repeat(6,minmax(36px,44px));justify-content:center;gap:4px;max-height:220px;overflow:auto}
+.color-pop.tbl-pop .emoji-grid button{aspect-ratio:1;padding:0;text-align:center;font-size:22px}
 .color-pop.tbl-pop .tbl-grid button{aspect-ratio:1;min-width:38px;padding:0;border:1px solid var(--line-strong);border-radius:var(--rad-s);background:var(--surface)}
 .color-pop.tbl-pop .tbl-grid button.tbl-selected{background:var(--accent-soft);border-color:var(--accent)}
 .tbl-size{margin:6px;text-align:center;font-size:14px;color:var(--muted)}
@@ -8403,7 +8433,7 @@ function liveTick(E, force) {
   const wait = L.fails ? Math.min(30000, 1000 * 2 ** L.fails) : dirty ? 400 : L.peers.length ? 1000 : 3000;
   if (!force && now - L.sentAt < wait) return;
   if (!force && E.pane === 'vis' && $('#ed-prev') && now - L.typedAt < 500) return;   // «Визуально» — в паузе набора
-  const req = Object.assign({}, L.c.request(cur, tagsDirty ? tags : null), { cursor: liveCursor(E) });
+  const req = Object.assign({}, L.c.request(cur, tagsDirty ? tags : null), { cursor: liveCursor(E), selection: true });
   if (req.tags) L.sentTags = JSON.stringify(req.tags);
   const flight = L.flight = {}; L.sentAt = now;
   return window.NOTES_COLLAB.sync(E.id, req).then(res => {
@@ -8429,15 +8459,108 @@ function liveCursor(E) {
   }
   return ta ? { f: 'body', i: ta.selectionStart } : null;
 }
+function liveSelectionOffsets(diff, start, end) {
+  const mappedStart = RNCollab.dmp.diff_xIndex(diff, start);
+  if (start === end) return [mappedStart, mappedStart];
+  // Начало сдвигается за вставку на левой границе, конец остаётся перед вставкой на правой.
+  let before = 0, after = 0;
+  for (const part of diff) {
+    const op = part[0], length = part[1].length;
+    if (op !== 1) {
+      if (end <= before + length) {
+        const mappedEnd = after + (op === 0 ? end - before : 0);
+        return [mappedStart, Math.max(mappedStart, mappedEnd)];
+      }
+      before += length;
+    }
+    if (op !== -1) after += length;
+  }
+  return [mappedStart, Math.max(mappedStart, after)];
+}
+function liveSelectionDiff(from, to, ops) {
+  if (!ops) return RNCollab.dmp.diff_main(from, to);
+  let at = 0;
+  return ops.map(op => {
+    if (typeof op === 'string') return [1, op];
+    const end = at + Math.abs(op), part = from.slice(at, end);
+    at = end;
+    return [op > 0 ? 0 : -1, part];
+  });
+}
+function liveTextMarker(text) {
+  let marker = '\uE000';
+  while (text.includes(marker)) marker += 'x';
+  return marker;
+}
+function liveRenderedOffsets(md, plain, offsets) {
+  const interior = [...new Set(offsets.filter(at => at > 0 && at < md.length))];
+  if (!interior.length) return offsets.map(at => at ? plain.length : 0);
+  const marker = liveTextMarker(md + plain), template = document.createElement('template');
+  const chunks = interior.map((end, i) => md.slice(interior[i - 1] ?? 0, end));
+  chunks.push(md.slice(interior[interior.length - 1]));
+  template.innerHTML = renderMd(chunks.join(marker));
+  visTidy(template.content);
+  const parts = template.content.textContent.split(marker);
+  if (parts.length !== chunks.length || parts.join('') !== plain) return null;
+  const projected = new Map([[0, 0], [md.length, plain.length]]);
+  let pos = 0;
+  interior.forEach((offset, i) => { pos += parts[i].length; projected.set(offset, pos); });
+  return offsets.map(offset => projected.get(offset));
+}
+function liveProjectedOps(from, to, oldPlain, plain, ops) {
+  // Отмечаем границы операций в обеих версиях. Разметка может менять их видимую длину.
+  const oldOffsets = [0], newOffsets = [0];
+  let before = 0, after = 0;
+  for (const op of ops) {
+    if (typeof op === 'string') after += op.length;
+    else { before += Math.abs(op); if (op > 0) after += op; }
+    oldOffsets.push(before); newOffsets.push(after);
+  }
+  const left = liveRenderedOffsets(from, oldPlain, oldOffsets);
+  const right = liveRenderedOffsets(to, plain, newOffsets);
+  if (!left || !right) return null;
+  const projected = [];
+  for (let i = 0; i < ops.length; i++) {
+    const oldText = oldPlain.slice(left[i], left[i + 1]), newText = plain.slice(right[i], right[i + 1]);
+    if (typeof ops[i] === 'string') { if (newText) projected.push(newText); }
+    else if (ops[i] < 0) { if (oldText) projected.push(-oldText.length); }
+    else {
+      if (oldText !== newText) return null;
+      if (oldText) projected.push(oldText.length);
+    }
+  }
+  return projected;
+}
+function liveVisualDiff(from, to, oldPlain, plain, ops) {
+  if (!ops) return liveSelectionDiff(oldPlain, plain);
+  // Текст абзаца может заканчиваться переводом строки, которого нет в Markdown.
+  if ((oldPlain === from || oldPlain === from + '\n') && plain === to + oldPlain.slice(from.length)) {
+    const diff = liveSelectionDiff(from, to, ops);
+    if (oldPlain.length > from.length) diff.push([0, '\n']);
+    return diff;
+  }
+  const start = typeof ops[0] === 'number' && ops[0] > 0 ? ops[0] : 0;
+  const last = ops[ops.length - 1];
+  const end = from.length - (typeof last === 'number' && last > 0 ? last : 0);
+  const changes = ops.slice(start ? 1 : 0, end < from.length ? -1 : undefined);
+  if (!changes.some(op => typeof op === 'number' && op > 0)) {
+    // Для одной замены достаточно известного диапазона в предыдущей версии.
+    const a = liveRenderedOffsets(from, oldPlain, [start])?.[0];
+    const b = start === end ? a : liveRenderedOffsets(from, oldPlain, [end])?.[0];
+    return liveSelectionDiff(oldPlain, plain, a != null && b != null ? RNCollab.spliceOps(oldPlain, plain, a, b) : null);
+  }
+  return liveSelectionDiff(oldPlain, plain, liveProjectedOps(from, to, oldPlain, plain, ops));
+}
 function liveApply(E, res, req) {
   const L = E.L, before = liveCur(E), out = L.c.response(res, before);
   const active = S.editing === E, ti = active && $('#ed-title');
   E.draft.title = out.title;
   if (out.title !== before.title && ti) {
-    const a = ti.selectionStart, b = ti.selectionEnd; ti.value = out.title;
-    if (document.activeElement === ti) ti.setSelectionRange(RNCollab.mapIndex(before.title, out.title, a), RNCollab.mapIndex(before.title, out.title, b));
+    const a = ti.selectionStart, b = ti.selectionEnd, direction = ti.selectionDirection;
+    ti.value = out.title;
+    if (document.activeElement === ti) ti.setSelectionRange(...liveSelectionOffsets(liveSelectionDiff(before.title, out.title, L.c.selection.title), a, b), direction);
   }
-  if (out.body !== before.body) liveSetBody(E, before.body, out.body, null);
+  if (out.body !== before.body) liveSetBody(E, before.body, out.body, null, L.c.selection.body);
   const tg = active && $('#ed-tags');
   // При resync сервер прислал свою версию и не применил теги из запроса.
   if (res.resync && req.tags) L.sentTags = JSON.stringify(res.tags || []);
@@ -8449,7 +8572,7 @@ function liveApply(E, res, req) {
   livePeers(E); liveStatus(E);
 }
 // новый текст в редакторе; курсор — на том же месте текста (или at — после отмены)
-function liveSetBody(E, from, to, at) {
+function liveSetBody(E, from, to, at, ops) {
   const L = E.L, d = E.draft;
   // чужая правка — и в свою историю отмены: шаги отмены остаются «моими правками» поверх нового текста
   if (at == null && from !== to) for (const st of [L.undo, L.redo]) for (const e of st) { e.before = RNCollab.merge(from, to, e.before); e.after = RNCollab.merge(from, to, e.after); }
@@ -8458,10 +8581,12 @@ function liveSetBody(E, from, to, at) {
   E.ui?.refreshExactPreview();
   const ta = $('#ed-body'), vis = $('#ed-prev');
   if (ta) {
-    const a = ta.selectionStart, b = ta.selectionEnd, direction = ta.selectionDirection, focused = document.activeElement === ta;
+    const a = ta.selectionStart, b = ta.selectionEnd, direction = ta.selectionDirection;
+    const keepSelection = document.activeElement === ta || colorPop?.editorField === ta;
     const top = ta.scrollTop, left = ta.scrollLeft;
     ta.value = to; E.ui?.grow();
-    if (focused || at != null) { const p = at != null ? at : RNCollab.mapIndex(from, to, a); ta.setSelectionRange(p, at != null ? p : RNCollab.mapIndex(from, to, b), direction); }
+    if (at != null) ta.setSelectionRange(at, at, direction);
+    else if (keepSelection) ta.setSelectionRange(...liveSelectionOffsets(liveSelectionDiff(from, to, ops), a, b), direction);
     if (at == null) { ta.scrollTop = top; ta.scrollLeft = left; }
   }
   if (vis) {
@@ -8484,8 +8609,8 @@ function liveSetBody(E, from, to, at) {
     let moved;
     keepScroll(() => {
       E.ui.renderVis();
-      const diff = selected || saved ? RNCollab.dmp.diff_main(oldPlain, vis.textContent) : null;
-      const rebase = ({ offsets, sides }) => visRangeFromOffsets(vis, offsets.map(i => RNCollab.dmp.diff_xIndex(diff, i)), sides);
+      const diff = selected || saved ? liveVisualDiff(from, to, oldPlain, vis.textContent, ops) : null;
+      const rebase = ({ offsets, sides }) => visRangeFromOffsets(vis, liveSelectionOffsets(diff, ...offsets), sides);
       if (saved) savedRange = rebase(saved);
       if (selected) {
         moved = rebase(selected);
@@ -8499,6 +8624,41 @@ function liveSetBody(E, from, to, at) {
       if (next) scroller.scrollTop += next.top - rect.top;
     }
   }
+}
+function liveVisualInputOffsets(vis, range, md) {
+  if (!range || !vis.contains(range.startContainer) || !vis.contains(range.endContainer)) return null;
+  const plain = vis.textContent;
+  if (plain === md || plain === md + '\n') return visRangeOffsets(vis, range);
+  const node = range.startContainer;
+  if (node !== range.endContainer || node.nodeType !== Node.TEXT_NODE) return null;
+  const path = [];
+  for (let child = node; child !== vis; child = child.parentNode) path.unshift([...child.parentNode.childNodes].indexOf(child));
+  const clone = vis.cloneNode(true), text = path.reduce((parent, i) => parent.childNodes[i], clone);
+  const marker = liveTextMarker(md + plain), endMarker = marker + '\uE001';
+  text.insertData(range.endOffset, endMarker);
+  text.insertData(range.startOffset, marker);
+  const marked = htmlToMd(clone), start = marked.indexOf(marker), end = marked.indexOf(endMarker);
+  if (start >= 0 && end >= start + marker.length && marked.replace(endMarker, '').replace(marker, '') === md) {
+    return [start, end - marker.length];
+  }
+  return null;
+}
+function liveTrackInput(E, field, el, visual = false) {
+  if (!E.live) return () => {};
+  let before;
+  el.addEventListener('beforeinput', e => {
+    const from = E.draft[field];
+    const selection = getSelection();
+    const range = visual ? e.getTargetRanges?.()[0] || (selection.rangeCount ? selection.getRangeAt(0) : null) : null;
+    const offsets = visual ? liveVisualInputOffsets(el, range, from) : [el.selectionStart, el.selectionEnd];
+    before = offsets && { from, offsets, type: e.inputType };
+  });
+  return (to, event) => {
+    const from = E.draft[field], prior = before;
+    before = null;
+    const ops = prior && prior.from === from && prior.type === event?.inputType ? RNCollab.spliceOps(from, to, ...prior.offsets) : null;
+    E.L.c.edit(field, from, to, ops);
+  };
 }
 // своя правка текста (из textarea или «Визуально») — в свою историю отмены: подряд набранное (меньше 1 с) — один шаг
 function liveOwn(E) {
@@ -9048,7 +9208,8 @@ function renderEditor(box) {
   metaToggle.onclick = () => { E.metaOpen = !E.metaOpen; metaToggle.setAttribute('aria-expanded', String(E.metaOpen)); };
   modeToggle.onclick = () => modeToggle.setAttribute('aria-expanded', String(modeToggle.getAttribute('aria-expanded') === 'false'));
   if (E.live) {
-    titleField.addEventListener('input', () => { d.title = titleField.value; });
+    const trackTitle = liveTrackInput(E, 'title', titleField);
+    titleField.addEventListener('input', e => { trackTitle(titleField.value, e); d.title = titleField.value; });
     tagsField.addEventListener('input', () => { d.tags = editorTags(tagsField.value); });
   }
   E.pane = ta ? 'md' : 'vis';
@@ -9058,7 +9219,9 @@ function renderEditor(box) {
   const renderVis = () => { clearTimeout(pT); if (vis) { visDirty = false; vis.innerHTML = renderMd(d.body); enhance(vis); } };
   E.ui = { grow, renderVis, refreshExactPreview };
   if (ta) {
-    ta.addEventListener('input', () => {
+    const trackBody = liveTrackInput(E, 'body', ta);
+    ta.addEventListener('input', e => {
+      trackBody(ta.value, e);
       d.body = ta.value; grow(); refreshExactPreview();
       if (E.live) { liveOwn(E); livePeers(E); }
       if (vis) { clearTimeout(pT); pT = setTimeout(renderVis, 160); }
@@ -9088,7 +9251,8 @@ function renderEditor(box) {
   }
   if (vis) {
     try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch {}
-    const fromVis = () => { visDirty = true; d.body = htmlToMd(vis); refreshExactPreview(); if (ta) { ta.value = d.body; grow(); } if (E.live) liveOwn(E); };
+    const trackBody = liveTrackInput(E, 'body', vis, true);
+    const fromVis = e => { const body = htmlToMd(vis); trackBody(body, e); visDirty = true; d.body = body; refreshExactPreview(); if (ta) { ta.value = body; grow(); } if (E.live) liveOwn(E); };
     vis.addEventListener('input', e => {
       if (e.inputType !== 'insertParagraph') return;
       const li = closestIn(vis, 'li'); const prevLi = li?.previousElementSibling;
@@ -9252,6 +9416,9 @@ function renderEditor(box) {
   }
   const tableButton = tb.querySelector('[data-md="table"]');
   tableButton.setAttribute('aria-haspopup', 'dialog');
+  const emojiButton = tb.querySelector('[data-md="emoji"]');
+  emojiButton.setAttribute('aria-haspopup', 'dialog');
+  emojiButton.setAttribute('aria-expanded', 'false');
   let tableCell = null;
   const markToolbarRows = () => {
     let previous;
@@ -9289,6 +9456,10 @@ function renderEditor(box) {
       return;
     }
     if (b.dataset.md === 'pdf') { if (S.plan?.pro) pdfInput?.click(); else showPlanDialog('pdf'); return; }
+    if (b === emojiButton) {
+      openEmojiPicker(b, E.pane === 'vis' ? vis : ta, e.detail === 0);
+      return;
+    }
     if (b.dataset.md === 'color') { openColorPop(b, c => { if (E.pane === 'vis' && vis) visColor(vis, c); else if (ta) mdColor(ta, c); requestAnimationFrame(refreshTb); }, E.pane === 'vis' && vis ? visColorAt(vis) : ta ? mdColorAt(ta) : null); return; }
     if (b.dataset.md === 'table') {
       if (E.pane === 'vis' && tableCell?.isConnected) openTblPop(b, vis, tableCell, e.detail === 0);
@@ -9549,6 +9720,7 @@ function bodyOverlap(base, a, b) {
 /* ---------- markdown toolbar ---------- */
 const MOD = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? '⌘' : 'Ctrl';
 const ICO = {
+  emoji: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M5 9.5a3.6 3.6 0 006 0"/><circle cx="5.7" cy="6" r=".65" fill="currentColor" stroke="none"/><circle cx="10.3" cy="6" r=".65" fill="currentColor" stroke="none"/></svg>',
   h: '<svg viewBox="0 0 16 16"><path d="M3 2.5v11M11 2.5v11M3 8h8"/></svg>',
   ul: '<svg viewBox="0 0 16 16"><circle cx="2.5" cy="4" r="1" fill="currentColor" stroke="none"/><circle cx="2.5" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="2.5" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M6 4h8M6 8h8M6 12h8"/></svg>',
   ol: '<svg viewBox="0 0 16 16"><path d="M6 4h8M6 8h8M6 12h8"/><text x="0.5" y="5.6" font-size="5" fill="currentColor" stroke="none" font-family="sans-serif">1</text><text x="0.5" y="9.6" font-size="5" fill="currentColor" stroke="none" font-family="sans-serif">2</text><text x="0.5" y="13.6" font-size="5" fill="currentColor" stroke="none" font-family="sans-serif">3</text></svg>',
@@ -9575,7 +9747,7 @@ function toolbarHtml() {
     <div class="tb-group">${b('bold', '<b>B</b>', tt('tb.bold', { mod: MOD }))}${b('italic', '<i>I</i>', tt('tb.italic', { mod: MOD }))}${b('underline', '<u>U</u>', tt('tb.underline', { mod: MOD }))}${b('strike', '<s>S</s>', tt('tb.strike', { mod: MOD }))}${b('code', ICO.code, tt('tb.code', { mod: MOD }))}${b('color', '<span class="tc-ico">A<i></i></span>', tt('tb.color'))}</div>
     <div class="tb-group">${b('headings', '<span class="tb-h">H<small></small></span>' + TOOLBAR_CHEVRON, tt('tb.headings'))}${b('ul', ICO.ul, tt('tb.ul', { mod: MOD }))}${b('ol', ICO.ol, tt('tb.ol', { mod: MOD }))}${b('task', ICO.task, tt('tb.task'))}${b('quote', ICO.quote, tt('tb.quote'))}</div>
     <div class="tb-group tb-list-level" hidden>${b('list-outdent', ICO.outdent, tt('tb.list.outdent'))}${b('list-indent', ICO.indent, tt('tb.list.indent'))}</div>
-    <div class="tb-group">${b('block', ICO.block, tt('tb.block', { mod: MOD }))}${b('links', ICO.link + TOOLBAR_CHEVRON, tt('tb.links'))}</div>
+    <div class="tb-group">${b('block', ICO.block, tt('tb.block', { mod: MOD }))}${b('links', ICO.link + TOOLBAR_CHEVRON, tt('tb.links'))}${b('emoji', ICO.emoji, tt('tb.emoji'))}</div>
     <div class="tb-group">${b('img', ICO.img, tt('tb.img'))}${attachmentPickerOn() ? b('pdf', ICO.attach, tt('pdf.attach'), S.plan?.pro ? '' : 'pro-lock') : ''}</div>
     <div class="tb-group">${b('table', ICO.table, tt('tb.table'))}${b('hr', ICO.hr, tt('tb.hr'))}${plusOn() || planOn() ? b('cloze', '<span class="cz-ico">[…]</span>', tt('tb.cloze') + (plusOn() ? '' : tt('tb.pro')), plusOn() ? '' : 'pro-lock') : ''}</div>
     <div class="tb-group tb-end">${b('undo', ICO.undo, tt('tb.undo', { mod: MOD }))}${b('redo', ICO.redo, tt('tb.redo', { mod: MOD }))}</div>
@@ -10025,7 +10197,7 @@ function visOutdentLi(li) {
 // пустые «\n» между блоками (в разметке из Markdown) мешают редактированию: браузер ломает вложенность, пустые блоки остаются после снятия цитаты
 function visTidy(root) {
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), rm = []; let n;
-  while ((n = w.nextNode())) if (!n.textContent.trim() && n.parentElement && (n.parentElement === root || /^(UL|OL|BLOCKQUOTE|TABLE|THEAD|TBODY|TR)$/.test(n.parentElement.tagName))) rm.push(n);
+  while ((n = w.nextNode())) if (!n.textContent.trim() && (n.parentNode === root || /^(UL|OL|BLOCKQUOTE|TABLE|THEAD|TBODY|TR)$/.test(n.parentElement?.tagName))) rm.push(n);
   rm.forEach(x => x.remove());
   if (endsInImage(root.lastElementChild)) root.append(Object.assign(document.createElement('p'), { innerHTML: '<br>' }));
 }
@@ -10454,7 +10626,72 @@ function openColorPop(btn, apply, cur) {
   pop.addEventListener('mousedown', e => e.preventDefault());   // keep the text selection
   pop.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; closeColorPop(); apply(b.dataset.c); });
 }
-document.addEventListener('pointerdown', e => { if (colorPop && !colorPop.contains(e.target) && !e.target.closest('[data-md="color"], [data-md="table"], [data-md="headings"], [data-md="links"]')) closeColorPop(); }, true);
+function openEmojiPicker(btn, field, keyboard) {
+  if (!field) return;
+  if (colorPop?.editorTrigger === btn) { closeColorPop(); return; }
+  const visual = field.id === 'ed-prev';
+  if (visual) saveSel();
+  const pop = editorPop(btn, 'dialog');
+  if (!visual) pop.editorField = field;
+  pop.setAttribute('aria-label', tt('tb.emoji'));
+  btn.setAttribute('aria-expanded', 'true');
+  const labels = new Map([
+    ['😊', tt('emoji.smile')], ['😂', tt('emoji.laugh')], ['🤔', tt('emoji.think')], ['🎉', tt('emoji.party')], ['👍', tt('emoji.thumb')], ['❤️', tt('emoji.heart')],
+    ['✅', tt('emoji.done')], ['❌', tt('emoji.cross')], ['⚠️', tt('emoji.warning')], ['❓', tt('emoji.question')], ['⭐', tt('emoji.star')], ['💡', tt('emoji.idea')],
+    ['📌', tt('emoji.pin')], ['📎', tt('emoji.clip')], ['📝', tt('emoji.note')], ['📅', tt('emoji.calendar')], ['⏰', tt('emoji.alarm')], ['🔥', tt('emoji.fire')],
+  ]);
+  const groups = [
+    [tt('emoji.group.faces'), '😊 😂 🤔 🎉 👍 ❤️ 😀 😃 😄 😁 😆 😅 🤣 🙂 🙃 😉 😇 😍 🥰 😘 😎 🤩 🥳 😋 😛 😜 🤪 😐 😑 🙄 😬 😶 🫠 🤫 🤭 🫡 😏 😌 😮 😲 😳 🥺 😢 😭 😤 😡 😱 😴 😵 🤯 🤗 🫶 👏 🙌 🙏 👋 🤝 👀 💪 👌 👎'],
+    [tt('emoji.group.tasks'), '✅ ☑️ ✔️ ⬜ 🔲 ❌ ✖️ ➖ ⛔ 🚫 ⚠️ ❗ ❓ ⁉️ 🚧 🔴 🟡 🟢 🔵 🟠 🟣 🔘 🏁 🏳️ 🚩 🎯 🆕 🔁 🔄 ⏸️ ▶️ 🔜 🔚 🔃'],
+    [tt('emoji.group.planning'), '📅 📆 🗓️ 🗒️ ⏰ ⌚ 🕰️ ⏱️ ⏲️ ⏳ ⌛ 🕘 🕛 🔔 🔕 📌 📍 🗺️ 🧭 💼 👥 ☎️ 📞 ✉️ 📬 📨 📣 🛎️ 🛒 🛍️ 📦 💳 💰 💸'],
+    [tt('emoji.group.notes'), '✏️ ✒️ 🖊️ 🖋️ 🖍️ 🖌️ 📝 📋 📄 📃 📑 📜 📓 📔 📒 📕 📗 📘 📙 📚 📖 🔖 🗂️ 📁 📂 🗃️ 🗄️ 📎 🖇️ 📏 📐 ✂️ 🗑️ 🔗 🔍 🔎 📷 📊 📈 📉 🧩 🧠 💡 🔑 🔒 🔓'],
+    [tt('emoji.group.symbols'), '⭐ 🌟 ✨ 🔥 💎 🏆 🥇 🎁 🎀 💜 💙 💚 💛 🧡 🤍 🖤 💖 💬 💭 ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↔️ ↕️ 🔝 ➕ ➗ ✳️ ➰ 🔹 🔸 🔷 🔶 ◼️ ◻️ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟'],
+    [tt('emoji.group.life'), '☀️ 🌤️ ☁️ 🌧️ ❄️ ⚡ 🌙 🌈 🌿 🍀 🌱 🌻 🌸 🌷 🍎 🍌 🍋 🍓 🥑 🥕 🍽️ 🥗 🍕 ☕ 🍵 🥤 💧 🏠 🛏️ 🧹 🧺 🛠️ 🩺 💊 🩹 🧘 🏃 🚶 🏋️ 🚴 ⚽ 🎵 🎧 🎨 🎬 ✈️ 🚗 🚆 🧳 🏝️ ⛰️'],
+  ];
+  pop.innerHTML = '<div class="emoji-categories"></div><div class="emoji-grid"></div>';
+  const categories = pop.querySelector('.emoji-categories'), grid = pop.querySelector('.emoji-grid');
+  categories.innerHTML = groups.map(([label], index) =>
+    `<button type="button" data-emoji-group="${index}" aria-pressed="false">${esc(label)}</button>`).join('');
+  const showGroup = index => {
+    const [name, symbols] = groups[index];
+    grid.innerHTML = symbols.split(' ').map(emoji => {
+      const label = labels.get(emoji);
+      return `<button type="button" ${label ? `aria-label="${esc(label)}" title="${esc(label)}"` : ''} data-emoji="${emoji}">${emoji}</button>`;
+    }).join('');
+    grid.scrollTop = 0;
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', name);
+    [...categories.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    placeTablePop(pop, btn);
+  };
+  showGroup(0);
+  if (keyboard) grid.querySelector('button').focus({preventScroll: true});
+  const navigate = pop.onkeydown;
+  pop.onkeydown = e => {
+    if (e.key === 'ArrowDown' && e.target.closest('[data-emoji-group]')) {
+      e.preventDefault();
+      grid.querySelector('button').focus();
+    } else navigate(e);
+  };
+  pop.onclick = e => {
+    const group = e.target.closest('[data-emoji-group]');
+    if (group) {
+      const restoreFocus = pop.contains(document.activeElement);
+      showGroup(Number(group.dataset.emojiGroup));
+      if (restoreFocus) group.focus({preventScroll: true});
+      return;
+    }
+    const choice = e.target.closest('[data-emoji]');
+    if (!choice || !field.isConnected) return;
+    const emoji = choice.dataset.emoji;
+    closeColorPop();
+    if (visual) {
+      field.focus({preventScroll: true}); restoreSel(); histRecord(field);
+      visPastePlain(field, emoji);
+    } else replaceRange(field, field.selectionStart, field.selectionEnd, emoji);
+  };
+}
+document.addEventListener('pointerdown', e => { if (colorPop && !colorPop.contains(e.target) && !e.target.closest('[data-md="color"], [data-md="table"], [data-md="headings"], [data-md="links"], [data-md="emoji"]')) closeColorPop(); }, true);
 document.addEventListener('keydown', e => { if (colorPop && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); const trigger = colorPop.editorTrigger; closeColorPop(); if (trigger?.classList.contains('vis-file') && trigger.isConnected) selectVisFile(trigger.closest('#ed-prev'), trigger); else trigger?.focus({preventScroll: true}); } }, true);
 function updateEditorPopup(e) {
   if (!colorPop || (e.target instanceof Node && colorPop.contains(e.target))) return;
