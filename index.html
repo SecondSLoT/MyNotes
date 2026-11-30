@@ -257,6 +257,7 @@ window.STR = {
   'sync.note.retry': 'Повторить',
   'sync.note.local': 'Не удалось записать правки на этом устройстве. Попробуй сохранить ещё раз',
   'sync.note.other_tab': 'Эта заметка ещё сохраняется в другой вкладке. Дождись синхронизации и попробуй снова',
+  'sync.note.conflict': 'У заметки «{title}» появилась более свежая версия. Твоя правка сохранена рядом отдельной копией',
 
   // ===== Шапка, список заметок, окно справки
   'help.toc.prog': 'Настройки и данные',
@@ -12070,12 +12071,17 @@ window.addEventListener('notes-sync', e => {
     const other = Math.max(0, SYNC.pending - noteSyncItems.length);
     b.textContent = tt('sync.offline') + (other ? ' · ' + tt('sync.pending', { n: other }) : '');
     b.title = (SYNC.stale ? tt('sync.stale.title') + '. ' : '') + tt(other ? 'sync.pending.title' : 'sync.later');
-  } else if (!SYNC.pending) {
+  } else {
     b.hidden = true;
-    if (syncWasOffline) { toast(tt(syncHadPending ? 'sync.back.sent' : 'sync.back')); syncWasOffline = syncHadPending = false; }
-    else if (d.refreshed) toast(tt('sync.refreshed'));
+    if (!SYNC.pending) {
+      if (syncWasOffline) { toast(tt(syncHadPending ? 'sync.back.sent' : 'sync.back')); syncWasOffline = syncHadPending = false; }
+      else if (d.refreshed) toast(tt('sync.refreshed'));
+    }
   }
-  for (const t of d.conflicts || []) toast(t && t.kept ? tt('sync.conflict.kept', { title: t.title }) : tt('sync.conflict', { title: t }));
+  for (const t of d.conflicts || []) {
+    if (typeof t === 'string') toast(tt('sync.conflict', { title: t }));
+    else toast(tt(t.kept ? 'sync.conflict.kept' : 'sync.note.conflict', { title: t.title }));
+  }
   for (const r of d.refused || []) keepOwnCopy(r.data || {});   // правка из очереди в общем разделе не принята по правам — копией себе
 });
 document.addEventListener('click', e => { if (e.target.closest?.('#sync-badge')) toast(SYNC.stale ? STALE_MSG : $('#sync-badge').title); });
