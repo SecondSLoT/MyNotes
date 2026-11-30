@@ -26,7 +26,7 @@
     overlay.querySelector('p').textContent = text;
     overlay.querySelector('button').hidden = !withButton;
   }
-  function gateError(msg) { if (overlay) overlay.querySelector('small').textContent = msg || ''; }
+  function gateError(msg) { if (overlay) overlay.querySelector('small').textContent = window.withoutFinalPeriod(msg || ''); }
   function hideGate() { if (overlay) overlay.hidden = true; }
 
   if (!window.firebase || !cfg.firebase || !cfg.firebase.apiKey || /ВСТАВЬ/.test(cfg.firebase.apiKey)) {
