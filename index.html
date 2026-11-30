@@ -430,6 +430,18 @@ window.STR = {
   'tpl.from': 'Создать из шаблона',
   'tpl.menu': 'Сохранить как шаблон',
   'tpl.title': 'Шаблоны заметок',
+  'tpl.ready': 'Готовые шаблоны',
+  'tpl.personal': 'Мои шаблоны',
+  'tpl.checklist': 'Чек-лист',
+  'tpl.checklist.body': '- [ ] Первый пункт\n- [ ] Второй пункт\n- [ ] Третий пункт',
+  'tpl.day': 'План дня',
+  'tpl.day.body': '## Главное на сегодня\n\n- [ ] Главная задача\n\n## Другие дела\n\n- [ ] Задача\n\n## Заметки',
+  'tpl.meeting': 'Рабочая встреча',
+  'tpl.meeting.body': '## Повестка\n\n## Решения\n\n## Следующие шаги\n\n- [ ] Задача — кто и к какому сроку',
+  'tpl.summary': 'Конспект',
+  'tpl.summary.body': '## Тема и источник\n\n## Главное\n\n## Примеры\n\n## Вопросы',
+  'tpl.project': 'План проекта',
+  'tpl.project.body': '## Цель\n\n## Что должно получиться\n\n## Этапы и сроки\n\n- [ ] Первый этап\n\n## Следующий шаг',
   'tpl.name': 'Название шаблона',
   'tpl.saved': 'Шаблон сохранён',
   'tpl.empty': 'Шаблонов пока нет. Сохрани первую личную заметку как шаблон через её меню',
@@ -2736,8 +2748,9 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .tpl-sheet [role=status]:empty{display:none}
 .tpl-sheet form,.tpl-list{display:grid;gap:8px;min-height:0}
 .tpl-list{overflow:auto}
+.tpl-list h3{margin:6px 0 0;font-size:14px}
 .tpl-row{display:flex;gap:8px;align-items:center}
-.tpl-row [data-tpl-open]{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left;white-space:nowrap}
+.tpl-row :is([data-tpl-open],[data-tpl-ready]){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left;white-space:nowrap}
 .tpl-row [data-tpl-delete]{flex:none}
 .tpl-sheet .bar{display:flex;flex-wrap:wrap;gap:8px}
 .tpl-sheet textarea{min-height:8em;resize:vertical}
@@ -9028,21 +9041,35 @@ function saveNoteTemplate(id, anchor) {
 async function openTemplates(anchor) {
   if (!templatesShown() || unfinishedTemplateDraft()) return;
   const D = templateSheet(tt('tpl.title'), anchor), uid = S.uid;
+  const ready = {
+    checklist: { title: tt('tpl.checklist'), body: tt('tpl.checklist.body') },
+    day: { title: tt('tpl.day'), body: tt('tpl.day.body') },
+    meeting: { title: tt('tpl.meeting'), body: tt('tpl.meeting.body') },
+    summary: { title: tt('tpl.summary'), body: tt('tpl.summary.body') },
+    project: { title: tt('tpl.project'), body: tt('tpl.project.body') },
+  };
   let templates, opening;
   function showList(refocus = false) {
-    D.list.innerHTML = templates.length ? templates.map(t => `<div class="tpl-row">
+    const standard = S.plan?.pro ? `<h3>${tt('tpl.ready')}</h3>` + Object.entries(ready).map(([id, t]) => `<div class="tpl-row">
+      <button class="btn" type="button" data-tpl-ready="${id}">${esc(t.title)}</button></div>`).join('') : '';
+    const personal = !templates ? '' : `<h3>${tt('tpl.personal')}</h3>` + (templates.length ? templates.map(t => `<div class="tpl-row">
       <button class="btn" type="button" data-tpl-open="${esc(t.id)}">${esc(t.name)}</button>
       <button class="btn icon-btn template-btn" type="button" data-tpl-delete="${esc(t.id)}" aria-label="${tt('tpl.delete')}" title="${tt('tpl.delete')}">${VICO.trash}</button>
     </div>`).join('') : S.plan?.pro ? `<p class="hint">${tt('tpl.empty')}</p>`
-      : `<div class="bar"><button class="btn primary" type="button" data-tpl-pro>${tt('tpl.pro')}</button></div>`;
-    if (refocus) (D.list.querySelector('button') || D.root.querySelector('#tpl-close')).focus();
+      : `<div class="bar"><button class="btn primary" type="button" data-tpl-pro>${tt('tpl.pro')}</button></div>`);
+    const focused = D.list.contains(document.activeElement) && document.activeElement.dataset.tplReady;
+    D.list.innerHTML = standard + personal;
+    if (focused) D.list.querySelector(`[data-tpl-ready="${focused}"]`)?.focus();
+    else if (refocus) D.list.querySelector('[data-tpl-open], [data-tpl-pro], [data-tpl-ready]')?.focus();
   }
-  try {
-    templates = await window.NOTES_TEMPLATES.list();
-    if (!D.root.isConnected || uid !== S.uid) return;
-    showList();
-  } catch (err) { D.status.textContent = err.message; return; }
+  showList();
   D.list.onclick = async e => {
+    if (uid !== S.uid) return;
+    const builtin = e.target.closest('[data-tpl-ready]');
+    if (builtin) {
+      if (S.plan?.pro && !unfinishedTemplateDraft()) { D.close(false); newNote(false, null, { ...ready[builtin.dataset.tplReady], tags: [] }); }
+      return;
+    }
     const open = e.target.closest('[data-tpl-open]'), del = e.target.closest('[data-tpl-delete]');
     if (del) {
       const id = del.dataset.tplDelete;
@@ -9074,6 +9101,10 @@ async function openTemplates(anchor) {
       finally { if (opening === open) opening = null; open.disabled = false; }
     }
   };
+  try {
+    templates = await window.NOTES_TEMPLATES.list();
+    if (D.root.isConnected && uid === S.uid) showList();
+  } catch (err) { if (D.root.isConnected && uid === S.uid) D.status.textContent = err.message; }
 }
 function newNote(direct = false, clip = null, template = null) {
   if (S.editing?.saving || planBlocks('notes')) return;
