@@ -3176,10 +3176,14 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .color-pop{position:fixed;z-index:60;display:flex;gap:6px;align-items:center;padding:8px;background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-xl);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .tbl-pop{flex-direction:column;align-items:stretch;gap:2px;padding:6px}
 .color-pop.tbl-pop .tbl-grid{display:grid;grid-template-columns:repeat(5,minmax(38px,44px));justify-content:center;gap:4px}
-.emoji-categories{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
-.color-pop.tbl-pop .emoji-categories button{padding:5px 8px;font-size:12px}
-.color-pop.tbl-pop .emoji-categories button[aria-pressed="true"]{background:var(--accent-soft);font-weight:600}
-.emoji-grid{display:grid;grid-template-columns:repeat(6,minmax(36px,44px));justify-content:center;gap:4px;max-height:220px;overflow:auto}
+.color-pop.tbl-pop.emoji-picker{box-sizing:border-box;width:min(calc(100vw - 16px),304px);overflow:hidden}
+.emoji-categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex:none;margin-bottom:4px}
+.color-pop.tbl-pop .emoji-categories button{display:grid;place-items:center;min-height:36px;padding:0;font-size:18px}
+.color-pop.tbl-pop .emoji-categories button[aria-current="true"]{background:var(--accent-soft)}
+.emoji-list{position:relative;min-height:0;max-height:min(220px,calc(100dvh - 72px));overflow:auto;overscroll-behavior:contain}
+.emoji-section{padding:4px}
+.emoji-section h3{margin:0 0 4px;color:var(--muted);font-size:13px;font-weight:600}
+.emoji-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .color-pop.tbl-pop .emoji-grid button{aspect-ratio:1;padding:0;text-align:center;font-size:22px}
 .color-pop.tbl-pop .tbl-grid button{aspect-ratio:1;min-width:38px;padding:0;border:1px solid var(--line-strong);border-radius:var(--rad-s);background:var(--surface)}
 .color-pop.tbl-pop .tbl-grid button.tbl-selected{background:var(--accent-soft);border-color:var(--accent)}
@@ -11020,6 +11024,7 @@ function openEmojiPicker(btn, field, keyboard) {
   if (visual) saveSel();
   const pop = editorPop(btn, 'dialog');
   if (!visual) pop.editorField = field;
+  pop.classList.add('emoji-picker');
   pop.setAttribute('aria-label', tt('tb.emoji'));
   btn.setAttribute('aria-expanded', 'true');
   const labels = new Map([
@@ -11028,44 +11033,52 @@ function openEmojiPicker(btn, field, keyboard) {
     ['📌', tt('emoji.pin')], ['📎', tt('emoji.clip')], ['📝', tt('emoji.note')], ['📅', tt('emoji.calendar')], ['⏰', tt('emoji.alarm')], ['🔥', tt('emoji.fire')],
   ]);
   const groups = [
-    [tt('emoji.group.faces'), '😊 😂 🤔 🎉 👍 ❤️ 😀 😃 😄 😁 😆 😅 🤣 🙂 🙃 😉 😇 😍 🥰 😘 😎 🤩 🥳 😋 😛 😜 🤪 😐 😑 🙄 😬 😶 🫠 🤫 🤭 🫡 😏 😌 😮 😲 😳 🥺 😢 😭 😤 😡 😱 😴 😵 🤯 🤗 🫶 👏 🙌 🙏 👋 🤝 👀 💪 👌 👎'],
-    [tt('emoji.group.tasks'), '✅ ☑️ ✔️ ⬜ 🔲 ❌ ✖️ ➖ ⛔ 🚫 ⚠️ ❗ ❓ ⁉️ 🚧 🔴 🟡 🟢 🔵 🟠 🟣 🔘 🏁 🏳️ 🚩 🎯 🆕 🔁 🔄 ⏸️ ▶️ 🔜 🔚 🔃'],
-    [tt('emoji.group.planning'), '📅 📆 🗓️ 🗒️ ⏰ ⌚ 🕰️ ⏱️ ⏲️ ⏳ ⌛ 🕘 🕛 🔔 🔕 📌 📍 🗺️ 🧭 💼 👥 ☎️ 📞 ✉️ 📬 📨 📣 🛎️ 🛒 🛍️ 📦 💳 💰 💸'],
-    [tt('emoji.group.notes'), '✏️ ✒️ 🖊️ 🖋️ 🖍️ 🖌️ 📝 📋 📄 📃 📑 📜 📓 📔 📒 📕 📗 📘 📙 📚 📖 🔖 🗂️ 📁 📂 🗃️ 🗄️ 📎 🖇️ 📏 📐 ✂️ 🗑️ 🔗 🔍 🔎 📷 📊 📈 📉 🧩 🧠 💡 🔑 🔒 🔓'],
-    [tt('emoji.group.symbols'), '⭐ 🌟 ✨ 🔥 💎 🏆 🥇 🎁 🎀 💜 💙 💚 💛 🧡 🤍 🖤 💖 💬 💭 ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↔️ ↕️ 🔝 ➕ ➗ ✳️ ➰ 🔹 🔸 🔷 🔶 ◼️ ◻️ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟'],
-    [tt('emoji.group.life'), '☀️ 🌤️ ☁️ 🌧️ ❄️ ⚡ 🌙 🌈 🌿 🍀 🌱 🌻 🌸 🌷 🍎 🍌 🍋 🍓 🥑 🥕 🍽️ 🥗 🍕 ☕ 🍵 🥤 💧 🏠 🛏️ 🧹 🧺 🛠️ 🩺 💊 🩹 🧘 🏃 🚶 🏋️ 🚴 ⚽ 🎵 🎧 🎨 🎬 ✈️ 🚗 🚆 🧳 🏝️ ⛰️'],
+    [tt('emoji.group.faces'), '😊', '😊 😂 🤔 🎉 👍 ❤️ 😀 😃 😄 😁 😆 😅 🤣 🙂 🙃 😉 😇 😍 🥰 😘 😎 🤩 🥳 😋 😛 😜 🤪 😐 😑 🙄 😬 😶 🫠 🤫 🤭 🫡 😏 😌 😮 😲 😳 🥺 😢 😭 😤 😡 😱 😴 😵 🤯 🤗 🫶 👏 🙌 🙏 👋 🤝 👀 💪 👌 👎'],
+    [tt('emoji.group.tasks'), '✅', '✅ ☑️ ✔️ ⬜ 🔲 ❌ ✖️ ➖ ⛔ 🚫 ⚠️ ❗ ❓ ⁉️ 🚧 🔴 🟡 🟢 🔵 🟠 🟣 🔘 🏁 🏳️ 🚩 🎯 🆕 🔁 🔄 ⏸️ ▶️ 🔜 🔚 🔃'],
+    [tt('emoji.group.planning'), '📅', '📅 📆 🗓️ 🗒️ ⏰ ⌚ 🕰️ ⏱️ ⏲️ ⏳ ⌛ 🕘 🕛 🔔 🔕 📌 📍 🗺️ 🧭 💼 👥 ☎️ 📞 ✉️ 📬 📨 📣 🛎️ 🛒 🛍️ 📦 💳 💰 💸'],
+    [tt('emoji.group.notes'), '📝', '✏️ ✒️ 🖊️ 🖋️ 🖍️ 🖌️ 📝 📋 📄 📃 📑 📜 📓 📔 📒 📕 📗 📘 📙 📚 📖 🔖 🗂️ 📁 📂 🗃️ 🗄️ 📎 🖇️ 📏 📐 ✂️ 🗑️ 🔗 🔍 🔎 📷 📊 📈 📉 🧩 🧠 💡 🔑 🔒 🔓'],
+    [tt('emoji.group.symbols'), '⭐', '⭐ 🌟 ✨ 🔥 💎 🏆 🥇 🎁 🎀 💜 💙 💚 💛 🧡 🤍 🖤 💖 💬 💭 ➡️ ⬅️ ⬆️ ⬇️ ↗️ ↘️ ↔️ ↕️ 🔝 ➕ ➗ ✳️ ➰ 🔹 🔸 🔷 🔶 ◼️ ◻️ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣ 6️⃣ 7️⃣ 8️⃣ 9️⃣ 🔟'],
+    [tt('emoji.group.life'), '☕', '☀️ 🌤️ ☁️ 🌧️ ❄️ ⚡ 🌙 🌈 🌿 🍀 🌱 🌻 🌸 🌷 🍎 🍌 🍋 🍓 🥑 🥕 🍽️ 🥗 🍕 ☕ 🍵 🥤 💧 🏠 🛏️ 🧹 🧺 🛠️ 🩺 💊 🩹 🧘 🏃 🚶 🏋️ 🚴 ⚽ 🎵 🎧 🎨 🎬 ✈️ 🚗 🚆 🧳 🏝️ ⛰️'],
   ];
-  pop.innerHTML = '<div class="emoji-categories"></div><div class="emoji-grid"></div>';
-  const categories = pop.querySelector('.emoji-categories'), grid = pop.querySelector('.emoji-grid');
-  categories.innerHTML = groups.map(([label], index) =>
-    `<button type="button" data-emoji-group="${index}" aria-pressed="false">${esc(label)}</button>`).join('');
-  const showGroup = index => {
-    const [name, symbols] = groups[index];
-    grid.innerHTML = symbols.split(' ').map(emoji => {
-      const label = labels.get(emoji);
-      return `<button type="button" ${label ? `aria-label="${esc(label)}" title="${esc(label)}"` : ''} data-emoji="${emoji}">${emoji}</button>`;
-    }).join('');
-    grid.scrollTop = 0;
-    grid.setAttribute('role', 'group');
-    grid.setAttribute('aria-label', name);
-    [...categories.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    placeTablePop(pop, btn);
+  pop.innerHTML = `<div class="emoji-categories">${groups.map(([label, icon], index) =>
+    `<button type="button" data-emoji-group="${index}" aria-controls="emoji-section-${index}" aria-label="${esc(label)}" title="${esc(label)}"><span aria-hidden="true">${icon}</span></button>`).join('')}</div>
+    <div class="emoji-list">${groups.map(([name, , symbols], index) =>
+      `<section class="emoji-section" id="emoji-section-${index}" aria-labelledby="emoji-title-${index}">
+        <h3 id="emoji-title-${index}">${esc(name)}</h3>
+        <div class="emoji-grid">${symbols.split(' ').map(emoji => {
+          const label = labels.get(emoji);
+          return `<button type="button" ${label ? `aria-label="${esc(label)}" title="${esc(label)}"` : ''} data-emoji="${emoji}">${emoji}</button>`;
+        }).join('')}</div></section>`).join('')}</div>`;
+  const categories = [...pop.querySelectorAll('[data-emoji-group]')];
+  const list = pop.querySelector('.emoji-list');
+  const sections = [...list.children];
+  const updateCategory = () => {
+    let current = 0;
+    for (let i = 1; i < sections.length && sections[i].offsetTop <= list.scrollTop + 1; i++) current = i;
+    categories.forEach((button, i) => button.setAttribute('aria-current', i === current ? 'true' : 'false'));
   };
-  showGroup(0);
-  if (keyboard) grid.querySelector('button').focus({preventScroll: true});
+  list.addEventListener('scroll', updateCategory, {passive: true});
+  placeTablePop(pop, btn);
+  updateCategory();
+  if (keyboard) list.querySelector('[data-emoji]').focus({preventScroll: true});
   const navigate = pop.onkeydown;
   pop.onkeydown = e => {
-    if (e.key === 'ArrowDown' && e.target.closest('[data-emoji-group]')) {
+    const index = categories.indexOf(e.target);
+    if (index >= 0 && e.key === 'ArrowDown') {
       e.preventDefault();
-      grid.querySelector('button').focus();
+      list.scrollTop = sections[index].offsetTop;
+      sections[index].querySelector('[data-emoji]').focus({preventScroll: true});
+    } else if (index >= 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault();
+      const direction = e.key === 'ArrowRight' ? 1 : -1;
+      categories[(index + direction + categories.length) % categories.length].focus({preventScroll: true});
     } else navigate(e);
   };
   pop.onclick = e => {
     const group = e.target.closest('[data-emoji-group]');
     if (group) {
-      const restoreFocus = pop.contains(document.activeElement);
-      showGroup(Number(group.dataset.emojiGroup));
-      if (restoreFocus) group.focus({preventScroll: true});
+      list.scrollTop = sections[Number(group.dataset.emojiGroup)].offsetTop;
+      if (pop.contains(document.activeElement)) group.focus({preventScroll: true});
       return;
     }
     const choice = e.target.closest('[data-emoji]');
