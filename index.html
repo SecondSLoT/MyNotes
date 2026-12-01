@@ -430,6 +430,9 @@ window.STR = {
   'tpl.from': 'Создать из шаблона',
   'tpl.menu': 'Сохранить как шаблон',
   'tpl.title': 'Шаблоны заметок',
+  'tpl.preview': 'Посмотреть пример',
+  'tpl.customize': 'Настроить под себя',
+  'tpl.use': 'Создать заметку',
   'tpl.all': 'Все шаблоны',
   'tpl.pinned': 'Для этого раздела',
   'tpl.recent': 'Недавно использованные',
@@ -437,17 +440,30 @@ window.STR = {
   'tpl.unpin': 'Открепить от раздела',
   'tpl.ready': 'Готовые шаблоны',
   'tpl.personal': 'Мои шаблоны',
+  'tpl.day.desc': 'Выбери главное дело и распланируй день',
+  'tpl.day.example': '## Что сегодня важнее всего?\nОтправить портфолио\n\n## Остальные дела\n- [ ] Выбрать три работы\n\n## Перенести на завтра\n- [ ] Обновить резюме',
   'tpl.day': 'План дня',
   'tpl.day.title': 'План на {date}',
   'tpl.day.body': '## Что сегодня важнее всего?\n\n\n\n## Остальные дела\n\n- [ ]\n\n## Перенести на завтра\n\n- [ ]',
+  'tpl.meeting.desc': 'Запиши решения, ответственных и сроки',
+  'tpl.meeting.example': '## Что нужно решить\nКогда начинать ремонт?\n\n## О чём договорились\nНачнём с кухни в июне\n\n## Кто что сделает и к какому сроку\n- [ ] Оля пришлёт смету до пятницы',
   'tpl.meeting': 'Встреча и договорённости',
   'tpl.meeting.topic': 'Встреча',
   'tpl.meeting.title': '{topic} · {date}',
   'tpl.meeting.body': '## Что нужно решить\n\n\n\n## О чём договорились\n\n\n\n## Кто что сделает и к какому сроку\n\n- [ ]',
+  'tpl.trip.desc': 'Отмечай вещи и дела перед выходом',
+  'tpl.trip.example': '## Взять с собой\n- [x] Документы\n- [ ] Зарядка\n- [ ] Билеты на поезд\n\n## Перед выходом\n- [ ] Проверить окна',
   'tpl.trip': 'Сборы в поездку',
   'tpl.trip.body': '## Взять с собой\n\n- [ ] Документы\n- [ ] Билеты и бронь\n- [ ] Ключи\n- [ ] Телефон и зарядка\n- [ ] Лекарства\n- [ ] Одежда по погоде\n- [ ] Средства гигиены\n\n## Перед выходом\n\n- [ ] Проверить окна\n- [ ] Выключить приборы',
+  'tpl.material.desc': 'Сохрани источник и мысль, которую применишь',
+  'tpl.material.example': '## Источник\nЛекция о памяти\n\n## Главная мысль своими словами\nПопробовать вспомнить полезнее, чем перечитать\n\n## Где я это применю\nПроверю себя после главы\n\n## Что хочу запомнить\nКак работает интервальное повторение',
+  'tpl.remember': 'Что хочу запомнить',
+  'tpl.card': 'Создать карточку для тренировки',
+  'tpl.card.folder': 'Включи тренировку в меню личного раздела, затем создай карточку',
   'tpl.material': 'Разбор материала',
   'tpl.material.body': '## Источник\n\n\n\n## Главная мысль своими словами\n\n\n\n## Где я это применю\n\n\n\n## Что хочу запомнить',
+  'tpl.week.desc': 'Наметь три результата и подведи итоги недели',
+  'tpl.week.example': '## Три главных результата\n- Сдать отчёт\n- Записаться на курс\n- Починить велосипед\n\n## Дела со сроком\n- [ ] Отправить отчёт к четвергу\n\n## Итоги недели\nОтчёт принят, велосипед готов',
   'tpl.week': 'План на неделю',
   'tpl.week.title': 'Неделя · {start} — {end}',
   'tpl.week.body': '## Три главных результата\n\n\n\n## Дела со сроком\n\n- [ ]\n\n## Итоги недели',
@@ -2760,6 +2776,8 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .tpl-sheet form,.tpl-list{display:grid;gap:8px;min-height:0}
 .tpl-list{overflow:auto}
 .tpl-list h3{margin:6px 0 0;font-size:14px}
+.tpl-card{display:grid;gap:4px;padding-block:6px;border-bottom:1px solid var(--line)}
+.tpl-card>button{justify-self:start}
 .tpl-row{display:flex;gap:8px;align-items:center}
 .tpl-row :is([data-tpl-open],[data-tpl-ready]){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left;white-space:nowrap}
 .tpl-row [data-tpl-pin][aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
@@ -4469,8 +4487,8 @@ function ancestors(id) { const out = []; let p = parentOf(id); while (p && !out.
 function isTrainFolder(id) { if (!id || !S.sections.has(id)) return false; if (S.sections.get(id).train) return true; return ancestors(id).some(a => S.sections.get(a)?.train); }
 function trainOwner(id) { if (S.sections.get(id)?.train) return id; return ancestors(id).find(a => S.sections.get(a)?.train) || null; }
 function secPath(id, sep = ' › ') { return [...ancestors(id).reverse(), id].map(x => S.sections.get(x)?.title || '').join(sep); }
-function folderOptions(sel, exclude) {
-  return tree().list.filter(e => !exclude || !exclude.has(e.s.id))
+function folderOptions(sel, exclude, include) {
+  return tree().list.filter(e => (!exclude || !exclude.has(e.s.id)) && (!include || include.has(e.s.id)))
     .map(e => `<option value="${esc(e.s.id)}" ${e.s.id === sel ? 'selected' : ''}>${e.depth ? '◦\u2009'.repeat(e.depth) + '\u00a0' : ''}${esc(e.s.title)}</option>`).join('');
 }
 function menuFolderButtons(act, cur, exclude, attr = 'data-sec') {
@@ -8125,6 +8143,29 @@ function syncEditingClass() {
   document.body.classList.toggle('editing', on);
 }
 let editorToolbarObserver;
+function offerMaterialCard(note) {
+  const md = $('#md'), heading = tt('tpl.remember');
+  if (!S.plan?.pro || !S.canWrite || spaceOfNote(note) || !note.body?.includes(heading)) return;
+  const tokens = marked.lexer(note.body);
+  const index = tokens.findIndex(t => t.type === 'heading' && t.depth === 2 && t.text === heading);
+  if (index < 0) return;
+  const parts = [];
+  for (const token of tokens.slice(index + 1)) {
+    if (token.type === 'heading' && token.depth <= 2) break;
+    parts.push(token.raw);
+  }
+  const body = parts.join('').trim();
+  if (!body) return;
+  const button = document.createElement('button');
+  button.className = 'btn'; button.type = 'button'; button.textContent = tt('tpl.card');
+  md.after(button);
+  button.onclick = () => {
+    if (unfinishedTemplateDraft()) return;
+    const sections = tree().list.map(e => e.s.id).filter(id => isTrainFolder(id) && !spaceOfSection(id));
+    if (!sections.length) { toast(tt('tpl.card.folder')); return; }
+    newNote(false, null, null, { body, sections, section: sections.includes(note.section) ? note.section : sections[0] });
+  };
+}
 function renderReader(scrollTop) {
   editorToolbarObserver?.disconnect();
   if (colorPop?.editorTrigger) closeColorPop();
@@ -8175,6 +8216,7 @@ function renderReader(scrollTop) {
     $('#push-test-cancel').onclick = () => runPushTest();
   }
   const first = (() => { const md = $('#md'); enhance(md, null); if (terms) { markTerms(md, terms); markTerms(box.querySelector('h1'), terms); } return md.querySelector('mark'); })();
+  offerMaterialCard(n);
   setupHits(box);
   $('#pin') && ($('#pin').onclick = () => togglePin(n.id));
   if (S.canWrite) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
@@ -9058,28 +9100,32 @@ function saveNoteTemplate(id, anchor) {
 }
 const templateDate = date => date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 const builtinTemplates = {
-  day: { label: tt('tpl.day'), body: tt('tpl.day.body') },
-  meeting: { label: tt('tpl.meeting'), body: tt('tpl.meeting.body') },
-  trip: { label: tt('tpl.trip'), body: tt('tpl.trip.body') },
-  material: { label: tt('tpl.material'), body: tt('tpl.material.body') },
-  week: { label: tt('tpl.week'), body: tt('tpl.week.body') },
+  day: { label: tt('tpl.day'), body: tt('tpl.day.body'), description: tt('tpl.day.desc'), example: tt('tpl.day.example') },
+  meeting: { label: tt('tpl.meeting'), body: tt('tpl.meeting.body'), description: tt('tpl.meeting.desc'), example: tt('tpl.meeting.example') },
+  trip: { label: tt('tpl.trip'), body: tt('tpl.trip.body'), description: tt('tpl.trip.desc'), example: tt('tpl.trip.example') },
+  material: { label: tt('tpl.material'), body: tt('tpl.material.body'), description: tt('tpl.material.desc'), example: tt('tpl.material.example') },
+  week: { label: tt('tpl.week'), body: tt('tpl.week.body'), description: tt('tpl.week.desc'), example: tt('tpl.week.example') },
 };
+function templateTitle(id) {
+  if (id === 'day') return tt('tpl.day.title', {date:'{{date}}'});
+  if (id === 'meeting') return tt('tpl.meeting.title', {topic: tt('tpl.meeting.topic'), date:'{{date}}'});
+  if (id === 'week') return tt('tpl.week.title', {start:'{{monday}}', end:'{{sunday}}'});
+  return builtinTemplates[id].label;
+}
+function expandTemplateDates(text, today) {
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
+  const sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  return text.replaceAll('{{date}}', templateDate(today)).replaceAll('{{monday}}', templateDate(monday)).replaceAll('{{sunday}}', templateDate(sunday));
+}
 function builtinTemplate(id, today = new Date()) {
-  const {label, body} = builtinTemplates[id];
-  let title = label;
-  if (id === 'day') title = tt('tpl.day.title', {date: templateDate(today)});
-  if (id === 'meeting') title = tt('tpl.meeting.title', {topic: tt('tpl.meeting.topic'), date: templateDate(today)});
-  if (id === 'week') {
-    const monday = new Date(today);
-    monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
-    const sunday = new Date(monday);
-    sunday.setDate(monday.getDate() + 6);
-    title = tt('tpl.week.title', {start: templateDate(monday), end: templateDate(sunday)});
-  }
+  const title = expandTemplateDates(templateTitle(id), today), body = builtinTemplates[id].body;
   return { title, body, tags: [], focus: id === 'meeting' ? 'topic' : id === 'trip' ? 'title' : 'firstBlock' };
 }
 function editPersonalTemplate(D, id, template, uid, onSaved) {
-  D.root.querySelector('h2').textContent = tt('tpl.edit');
+  D.root.querySelector('h2').textContent = tt(id ? 'tpl.edit' : 'tpl.customize');
+  const requests = new Map();
   D.list.innerHTML = `<form>
     <label for="tpl-name">${tt('tpl.name')}</label><input id="tpl-name" maxlength="100" required>
     <label for="tpl-title">${tt('ed.title')}</label><input id="tpl-title">
@@ -9105,7 +9151,9 @@ function editPersonalTemplate(D, id, template, uid, onSaved) {
     for (const field of form.elements) field.disabled = true;
     D.status.textContent = '';
     try {
-      const updated = await window.NOTES_TEMPLATES.update(id, fields);
+      const key = JSON.stringify(fields);
+      if (!id && !requests.has(key)) requests.set(key, crypto.randomUUID());
+      const updated = id ? await window.NOTES_TEMPLATES.update(id, fields) : await window.NOTES_TEMPLATES.customize(fields, requests.get(key));
       if (form.isConnected && uid === S.uid) onSaved(updated);
     } catch (err) {
       if (form.isConnected && uid === S.uid) D.status.textContent = err.message;
@@ -9120,7 +9168,7 @@ async function openTemplates(anchor) {
   const pinKey = 'templatePin.' + uid + '.' + section, recentKey = 'recentTemplates.' + uid;
   let pinned = section && store.get(pinKey, null), recent = store.get(recentKey, []);
   let catalog = !S.plan?.pro || !(pinned || recent.length);
-  let templates, opening;
+  let templates, opening, detail = false;
   function launch(id, template) {
     if (!S.plan?.pro || unfinishedTemplateDraft()) return;
     D.close(false);
@@ -9147,9 +9195,10 @@ async function openTemplates(anchor) {
       + `<button class="btn" type="button" data-tpl-all>${tt('tpl.all')}</button>`;
   }
   function showList(refocus = false) {
+    detail = false;
     D.root.querySelector('h2').textContent = tt('tpl.title');
-    const standard = S.plan?.pro ? `<h3>${tt('tpl.ready')}</h3>` + Object.entries(builtinTemplates).map(([id, t]) => `<div class="tpl-row">
-      ${launchButton(id, t.label)}${pinButton(id, t.label)}</div>`).join('') : '';
+    const standard = S.plan?.pro ? `<h3>${tt('tpl.ready')}</h3>` + Object.entries(builtinTemplates).map(([id, t]) => `<div class="tpl-card"><div class="tpl-row">
+      ${launchButton(id, t.label)}${pinButton(id, t.label)}</div><p class="hint">${esc(t.description)}</p><button class="btn" data-tpl-example="${id}">${tt('tpl.preview')}</button></div>`).join('') : '';
     const personal = !templates ? '' : `<h3>${tt('tpl.personal')}</h3>` + (templates.length ? templates.map(t => `<div class="tpl-row">
       ${launchButton(t.id, t.name)}${pinButton(t.id, t.name)}
       ${S.plan?.pro ? `<button class="btn icon-btn template-btn" type="button" data-tpl-edit="${esc(t.id)}" aria-label="${tt('tpl.edit')}" title="${tt('tpl.edit')}">${VICO.pencil}</button>` : ''}
@@ -9165,6 +9214,23 @@ async function openTemplates(anchor) {
   D.list.onclick = async e => {
     if (uid !== S.uid) return;
     if (e.target.closest('[data-tpl-all]')) { catalog = true; showList(true); return; }
+    const example = e.target.closest('[data-tpl-example]'), custom = e.target.closest('[data-tpl-custom]');
+    if ((example || custom) && S.plan?.pro) {
+      detail = true;
+      const id = example?.dataset.tplExample || custom.dataset.tplCustom, t = builtinTemplates[id];
+      if (example) {
+        D.root.querySelector('h2').textContent = t.label;
+        D.list.innerHTML = `<article class="md">${renderMd(t.example)}</article><div class="bar"><button class="btn primary" data-tpl-ready="${id}">${tt('tpl.use')}</button><button class="btn" data-tpl-custom="${id}">${tt('tpl.customize')}</button><button class="btn" data-tpl-back>${tt('btn.back')}</button></div>`;
+        D.list.querySelector('button').focus();
+      } else {
+        const title = templateTitle(id);
+        editPersonalTemplate(D, null, {name:t.label, title, body:t.body, tags:[], dateEnabled:true}, uid, saved => {
+          templates = [saved, ...(templates || []).filter(t => t.id !== saved.id)];
+          showList(true); toast(tt('tpl.saved'));
+        });
+      }
+      return;
+    }
     const pin = e.target.closest('[data-tpl-pin]');
     if (pin && section && S.plan?.pro) {
       pinned = pinned === pin.dataset.tplPin ? null : pin.dataset.tplPin;
@@ -9217,7 +9283,8 @@ async function openTemplates(anchor) {
     }
   };
   try {
-    templates = await window.NOTES_TEMPLATES.list();
+    const listed = await window.NOTES_TEMPLATES.list();
+    templates = [...(templates || []), ...listed.filter(t => !templates?.some(local => local.id === t.id))];
     if (!D.root.isConnected || uid !== S.uid) return;
     if (S.plan?.pro) {
       const exists = id => Object.hasOwn(builtinTemplates, id) || templates.some(t => t.id === id);
@@ -9225,15 +9292,15 @@ async function openTemplates(anchor) {
       recent = recent.filter(exists);
       if (!pinned && !recent.length) catalog = true;
     }
-    showList();
+    if (!detail) showList();
   } catch (err) { if (D.root.isConnected && uid === S.uid) D.status.textContent = err.message; }
 }
-function newNote(direct = false, clip = null, template = null) {
+function newNote(direct = false, clip = null, template = null, card = null) {
   if (S.editing?.saving || planBlocks('notes')) return;
   if (template && unfinishedTemplateDraft()) return;
   const current = !isVirtual(S.section) && S.sections.has(S.section) ? S.section : '';
   // Личный текст шаблона не отправляем в общий раздел без явного выбора в редакторе.
-  const sec = direct ? '' : template ? (spaceOfSection(current) ? '' : current)
+  const sec = card ? card.section : direct ? '' : template ? (spaceOfSection(current) ? '' : current)
     : current || homeLevel()[0]?.id || lastFolder();
   if (roRefuse(spaceOfSection(sec))) return;
   S.editing = { id: null, draft: { title: '', section: sec, tags: [], ref: false, body: '' }, tab: direct ? store.get('edTab', 'prev') : editorTab(), confirmDel: false };
@@ -9242,12 +9309,17 @@ function newNote(direct = false, clip = null, template = null) {
     S.editing.clipId = clip.ticket;
   }
   if (template) {
-    const date = templateDate(new Date());
-    const expand = text => template.dateEnabled ? text.replaceAll('{{date}}', date) : text;
+    const today = new Date();
+    const expand = text => template.dateEnabled ? expandTemplateDates(text, today) : text;
     Object.assign(S.editing.draft, {title: expand(template.title), body: resetTemplateChecks(expand(template.body)), tags: template.tags});
     S.editing.templateFocus = template.focus;
   }
-  const dr = clip || template ? null : getDraft(null);
+  if (card) {
+    S.editing.draft.body = card.body;
+    S.editing.cardSections = new Set(card.sections);
+    S.editing.metaOpen = card.sections.length > 1;
+  }
+  const dr = clip || template || card ? null : getDraft(null);
   if (dr && (dr.title || dr.body)) {
     if (direct) Object.assign(S.editing.draft, { title: dr.title, body: dr.body, tags: dr.tags || [], ref: !!dr.ref, section: S.sections.has(dr.section) ? dr.section : '', exactAnswer: exactAnswerConfig(dr.exactAnswer) });
     else S.editing.draftOffer = dr;
@@ -9360,7 +9432,7 @@ function renderEditor(box) {
         <button class="btn ed-meta-toggle" id="ed-meta-toggle" type="button" aria-expanded="${!!E.metaOpen}" aria-controls="ed-meta-fields"><span class="ed-meta-summary" id="ed-meta-summary"></span>${CH_R}</button>
         <div class="ed-meta-fields" id="ed-meta-fields">
           <div class="grid2">
-            <div class="field"><label for="ed-sec">${tt('ed.sec')}</label><select id="ed-sec" ${E.live ? `disabled title="${tt('ed.sec.live')}"` : ''}>${!d.section ? `<option value="">${tt('ed.sec.none')}</option>` : ''}${folderOptions(d.section)}</select></div>
+            <div class="field"><label for="ed-sec">${tt('ed.sec')}</label><select id="ed-sec" ${E.live ? `disabled title="${tt('ed.sec.live')}"` : ''}>${!d.section ? `<option value="">${tt('ed.sec.none')}</option>` : ''}${folderOptions(d.section, null, E.cardSections)}</select></div>
             <div class="field"><label for="ed-tags">${tt('ed.tags')}</label><input id="ed-tags" value="${esc(d.tags.join(' '))}" placeholder="${tt('ed.tags.ph')}" list="tag-list"><datalist id="tag-list">${allTags().map(([t]) => `<option value="${esc(t)}">`).join('')}</datalist></div>
           </div>
           <label class="check" id="ed-ref-wrap" hidden><input type="checkbox" id="ed-ref" ${d.ref ? 'checked' : ''}><span>${tt('ed.ref')}</span></label>
