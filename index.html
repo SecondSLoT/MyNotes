@@ -1010,15 +1010,19 @@ window.STR = {
   'set.ed.original': 'Загружать изображения в исходном качестве',
   'set.ed.original.advice': 'Обычно разница в качестве незаметна, а сжатие экономит место. Включай загрузку оригиналов, только если важна максимальная детализация',
   'set.ed.original.help': 'JPEG, PNG и WebP до 10 МБ. Вставка из буфера работает как обычно',
+  'push.test.requested': 'Последний push в этом браузере: {time}. Браузер принял уведомление для показа',
+  'push.test.failedDisplay': 'Последний push в этом браузере: {time}. Браузер получил его, но не смог показать уведомление',
+  'push.test.device': 'Подключить это устройство',
+  'push.test.connected': 'Этот браузер подключён к напоминаниям',
   'push.test.start': 'Пробное напоминание',
   'push.test.cancel': 'Отменить напоминание',
-  'push.test.help': 'Закрой приложение и проверь, придёт ли напоминание через 2–3 минуты. На iPhone и iPad открой ReteNote с экрана «Домой»',
+  'push.test.help': 'Подключи каждый браузер один раз. Нажми «Пробное напоминание» на одном устройстве и через 2–3 минуты проверь уведомления на всех. На iPhone и iPad открой ReteNote с экрана «Домой»',
   'push.test.notification': 'Пробное напоминание. Нажми, чтобы открыть заметку',
   'push.test.scheduled': 'Напоминание запланировано. Можно закрыть ReteNote',
   'push.test.cancelled': 'Напоминание отменено',
   'push.test.none': 'Нет ожидающего напоминания',
   'push.test.unavailable': 'Уведомления недоступны. Проверь разрешение в настройках браузера и устройства',
-  'push.test.failed': 'Не удалось запланировать или отменить напоминание. {why}',
+  'push.test.failed': 'Не удалось выполнить действие. {why}',
   'set.ed.hint': 'Режим запоминается и при переключении прямо в редакторе',
   'fb.title': 'Обратная связь',
   'fb.sub': 'Нашёл ошибку или есть идея? Напиши — ты поможешь нам стать лучше и удобнее для тебя',
@@ -2875,6 +2879,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .shr{font-size:12px;margin-left:4px;opacity:.85}
 .collab{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}.collab h3{margin:0;font:600 16px/1.3 var(--f-display);display:flex;align-items:center;gap:8px}
 .collab .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px}
+.push-pilot-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:8px}
 .collab .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.collab select{font:inherit;padding:6px 8px;border-radius:var(--rad-m);border:1px solid var(--line-strong);background:var(--raised);color:inherit}
 .collab .who{display:flex;flex-direction:column;gap:6px}.collab .who>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.collab .who .nm{flex:1;min-width:120px}
 .collab .inv{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}.collab .inv input{flex:1;min-width:160px;font:13px var(--f-mono);padding:6px 8px;border-radius:var(--rad-m);border:1px solid var(--line-strong);background:var(--raised);color:inherit}
@@ -8054,22 +8059,23 @@ let pushTestRegistration;
 function pushTestControls(n) {
   if (!S.plan?.pushTestKey || spaceOfNote(n)) return '';
   const disabled = S.pushTestBusy ? 'disabled' : '';
-  return `<div class="row"><button type="button" class="btn" id="push-test-start" ${disabled}>${tt('push.test.start')}</button>
+  return `<div class="push-pilot-actions"><button type="button" class="btn" id="push-test-device" ${disabled}>${tt('push.test.device')}</button>
+    <button type="button" class="btn" id="push-test-start" ${disabled}>${tt('push.test.start')}</button>
     <button type="button" class="btn" id="push-test-cancel" ${disabled}>${tt('push.test.cancel')}</button></div>
-    <p class="hint">${tt('push.test.help')}</p>`;
+    <p class="hint">${tt('push.test.help')}</p><p class="hint" id="push-test-status" hidden></p>`;
 }
 
-async function runPushTest(note) {
+async function runPushTest(note, connect = false) {
   if (S.pushTestBusy) return;
   const manager = pushTestRegistration?.pushManager;
-  if (note && (!manager || window.Notification?.permission === 'denied')) {
+  if ((note || connect) && (!manager || window.Notification?.permission === 'denied')) {
     toast(tt('push.test.unavailable')); return;
   }
-  const buttons = () => document.querySelectorAll('#push-test-start, #push-test-cancel');
+  const buttons = () => document.querySelectorAll('#push-test-device, #push-test-start, #push-test-cancel');
   S.pushTestBusy = true;
   buttons().forEach(b => { b.disabled = true; });
   try {
-    if (note) {
+    if (note || connect) {
       let subscription;
       try {
         const key = S.plan.pushTestKey.replace(/-/g, '+').replace(/_/g, '/');
@@ -8078,7 +8084,7 @@ async function runPushTest(note) {
       }
       catch { toast(tt('push.test.unavailable')); return; }
       await window.NOTES_PUSH_TEST(note, subscription.toJSON());
-      toast(tt('push.test.scheduled'));
+      toast(tt(connect ? 'push.test.connected' : 'push.test.scheduled'));
     } else {
       const result = await window.NOTES_PUSH_TEST();
       toast(result.cancelled ? tt('push.test.cancelled') : tt('push.test.none'));
@@ -8251,6 +8257,14 @@ function renderReader(scrollTop) {
     <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body) : exactAnswerHtml(n.exactAnswer) || `<p class="hint">${tt('reader.noanswer')}</p>`}</div>`;
   renderNoteSyncLabel();
   if ($('#push-test-start')) {
+    const status = $('#push-test-status');
+    window.caches?.match('/api/local-push-status', { cacheName: 'retenote-push-pilot' })
+      .then(r => r?.json()).then(last => {
+        if (!last || !['requested', 'failed'].includes(last.status)) return;
+        status.textContent = tt(last.status === 'requested' ? 'push.test.requested' : 'push.test.failedDisplay', { time: new Date(last.time).toLocaleString('ru-RU') });
+        status.hidden = false;
+      }).catch(() => {});
+    $('#push-test-device').onclick = () => runPushTest(null, true);
     $('#push-test-start').onclick = () => runPushTest(n.id);
     $('#push-test-cancel').onclick = () => runPushTest();
   }
