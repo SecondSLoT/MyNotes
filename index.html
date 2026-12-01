@@ -3701,7 +3701,7 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .tl-check{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:var(--rad-s);border:2px solid var(--line-strong);background:var(--raised)}
 .ntile.picked .tl-check{background:var(--accent);border-color:var(--accent)}
 .tl-acts{display:flex;gap:6px;flex-wrap:wrap}
-.tl-acts .btn{padding:6px 10px;font-size:13px}
+.tl-acts .btn{flex:1 1 auto;min-width:0;padding:6px 10px;font-size:13px;text-align:center;overflow-wrap:anywhere}
 .home-links .ico{display:inline-grid;place-items:center}
 .home-links .ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tl-grp{display:flex;align-items:center;gap:8px;padding:8px 2px 0;color:var(--muted);font:600 13px/1.3 var(--f-body)}
@@ -7570,6 +7570,8 @@ function renderSecMenu() {
   const sub = sec ? subtree(sec.id) : new Set();
   const count = sec ? [...S.notes.values()].filter(n => sub.has(n.section)).length : 0;
   const list = sec ? kids(parentOf(sec.id)) : []; const idx = sec ? list.findIndex(x => x.id === sec.id) : -1;
+  const showColor = colorSecsOn();
+  if (!showColor && M.mode === 'color') M.mode = 'main';
   if (M.mode === 'color') {
     menuEl.innerHTML = `<div class="ask u-muted">${tt('sec.color')}</div><div class="color-grid">${SEC_COLORS.map(([k, l]) => `<button type="button" data-act="sec-color-set" data-pick="${k}" data-sc="${k}" aria-label="${l}" title="${l}" aria-pressed="${sec.color === k}"></button>`).join('')}</div>
       <button data-act="sec-color-set" data-pick="" role="menuitem">${menuIcon(sec.color ? '' : VICO.check)}${tt('sec.color.none')}</button>
@@ -7609,7 +7611,7 @@ function renderSecMenu() {
       : `<button data-act="sec-both" role="menuitem" aria-checked="${!!sec.both}" title="${tt('sec.both.title')}">${menuIcon(sec.both ? VICO.checkboxOn : VICO.checkbox)}${tt('sec.both')}${plusOn() ? '' : ' · Pro'}</button>`;
     menuEl.innerHTML = `<div class="ask u-muted" >${esc(sec.title)} · ${count}</div>
       <button data-act="sec-rename" role="menuitem">${menuIcon(VICO.text)}${tt('tags.rename')}</button>
-      <button data-act="sec-color" role="menuitem">${menuIcon(VICO.palette)}${tt('sec.color')}</button>
+      ${showColor ? `<button data-act="sec-color" role="menuitem">${menuIcon(VICO.palette)}${tt('sec.color')}</button>` : ''}
       <button data-act="sec-sub" role="menuitem">${menuIcon(VICO.folderAdd)}${tt('sec.sub.new')}</button>
       <button data-act="sec-up" role="menuitem" ${idx <= 0 || alphaKids(parentOf(sec.id)) ? 'disabled' : ''} ${alphaKids(parentOf(sec.id)) ? `title="${tt('sec.alpha.title')}"` : ''}>${menuIcon(VICO.up)}${tt('tree.up')}</button>
       <button data-act="sec-down" role="menuitem" ${idx >= list.length - 1 || alphaKids(parentOf(sec.id)) ? 'disabled' : ''} ${alphaKids(parentOf(sec.id)) ? `title="${tt('sec.alpha.title')}"` : ''}>${menuIcon(VICO.down)}${tt('tree.down')}</button>
@@ -9683,8 +9685,9 @@ function renderEditor(box) {
     vis.addEventListener('input', () => {
       vis.querySelectorAll('li').forEach(li => { if (!li.querySelector('br, img, ul, ol') && !li.textContent.replace(/[\u200b\s]/g, '')) { const sl = getSelection(); const here = sl.anchorNode && li.contains(sl.anchorNode); li.innerHTML = '<br>'; if (here) caretAfter(li, 0); } });
     });
-    // тап по пустому пункту или по маркеру списка — курсор в этот пункт (на телефонах сам он туда не встаёт)
+    // Тап по маркеру ставит курсор, но click на общем UL/OL после протягивания не должен снимать выделение.
     vis.addEventListener('click', e => {
+      if (!getSelection().isCollapsed) return;
       const t = e.target; let li = null;
       if (t.tagName === 'UL' || t.tagName === 'OL') li = [...t.children].find(l => { const r = l.getBoundingClientRect(); return e.clientY >= r.top && e.clientY <= r.bottom; }) || null;
       else if (t.tagName === 'LI' && !t.textContent.replace(/[\u200b\s]/g, '') && !t.classList.contains('task')) li = t;
@@ -12638,7 +12641,7 @@ function renderSession(root) {
   const result = T.exactResult;
   const stk = streakNow();
   root.innerHTML = `<div class="session with-aside">
-    <div class="sbar"><button class="btn" id="s-end">${tt('tr.end')}</button><div class="track"><i style="--w:${Math.round(100 * answered / T.total)}%"></i></div><span class="count">${Math.min(answered + 1, T.total)} / ${T.total}</span>${stk ? `<span class="streak" title="${tt('streak.title', { n: stk })}">${FLAME_ICO}<b>${stk}</b></span>` : ''}</div>
+    <div class="sbar"><button class="btn" id="s-end">${tt('tr.end')}</button><div class="track"><i style="--w:${Math.round(100 * answered / T.total)}%"></i></div><span class="count">${Math.min(answered + 1, T.total)} / ${T.total}</span><span class="streak" id="session-streak" title="${tt('streak.title', { n: stk })}"${stk ? '' : ' hidden'}>${FLAME_ICO}<b>${stk}</b></span></div>
     ${sessionAside()}
     <div class="card"${scAttr(n.section)}>
       <div class="eyebrow" >${esc(S.sections.get(n.section)?.title || '')} ${missedExact ? '' : cz || rev ? cardPill(id) : srsPill(id)}${T.results.get(id) === 1 && !missedExact ? `<span class="pill u-again" >${tt('tr.again')}</span>` : ''}${S.canWrite ? `<button class="drop-card" id="drop-card" title="${tt('tr.drop.title')}">${tt('bulk.ref.on')}</button>` : ''}</div>
@@ -13145,6 +13148,12 @@ function updateBadge() {
     const st = streakNow();
     sk.hidden = !st; count.textContent = st; days.textContent = tt('streak.days', { n: st });
     sk.title = tt('streak.title', { n: st });
+    const inSession = $('#session-streak');
+    if (inSession) {
+      inSession.hidden = !st;
+      inSession.querySelector('b').textContent = st;
+      inSession.title = sk.title;
+    }
   }
   fitModes();
 }
