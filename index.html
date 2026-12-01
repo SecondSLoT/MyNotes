@@ -8143,18 +8143,51 @@ function syncEditingClass() {
   document.body.classList.toggle('editing', on);
 }
 let editorToolbarObserver;
-function offerMaterialCard(note) {
-  const md = $('#md'), heading = tt('tpl.remember');
-  if (!S.plan?.pro || !S.canWrite || spaceOfNote(note) || !note.body?.includes(heading)) return;
-  const tokens = marked.lexer(note.body);
+function materialCardBody(source, heading) {
+  // Marked хранит адреса отдельно от токенов блока; сохраняем исходный Markdown определений.
+  const definitions = [];
+  const tokenizer = new marked.Tokenizer();
+  tokenizer.def = function (src) {
+    const definition = marked.Tokenizer.prototype.def.call(this, src);
+    if (definition) definitions.push(definition);
+    return definition;
+  };
+  const tokens = marked.lexer(source, { ...marked.defaults, tokenizer });
   const index = tokens.findIndex(t => t.type === 'heading' && t.depth === 2 && t.text === heading);
-  if (index < 0) return;
+  if (index < 0) return '';
   const parts = [];
   for (const token of tokens.slice(index + 1)) {
     if (token.type === 'heading' && token.depth <= 2) break;
-    parts.push(token.raw);
+    parts.push(token);
   }
-  const body = parts.join('').trim();
+  const body = parts.map(t => t.raw).join('').trim();
+  if (!body || !definitions.length) return body;
+
+  const labels = new Set();
+  const { reflink, nolink } = marked.Lexer.rules.inline.gfm;
+  marked.walkTokens(parts, token => {
+    if (token.type !== 'link' && token.type !== 'image') return;
+    const match = reflink.exec(token.raw) || nolink.exec(token.raw);
+    if (match?.[0] === token.raw) labels.add((match[2] || match[1]).replace(/\s+/g, ' ').toLowerCase());
+  });
+  if (!labels.size) return body;
+
+  const localLinks = marked.lexer(body).links;
+  const sameLink = (a, b) => a && b && a.href === b.href && a.title === b.title;
+  const needed = [];
+  for (const label of labels) {
+    const link = tokens.links[label];
+    if (!link || sameLink(link, localLinks[label])) continue;
+    const definition = definitions.find(d => d.tag === label && sameLink(link, d));
+    if (definition) needed.push(definition.raw.trim());
+  }
+  // Определения перед ответом сохраняют приоритет исходной ссылки и не попадают в незакрытый блок кода.
+  return [...needed, body].join('\n\n');
+}
+function offerMaterialCard(note) {
+  const md = $('#md'), heading = tt('tpl.remember');
+  if (!S.plan?.pro || !S.canWrite || spaceOfNote(note) || !note.body?.includes(heading)) return;
+  const body = materialCardBody(note.body, heading);
   if (!body) return;
   const button = document.createElement('button');
   button.className = 'btn'; button.type = 'button'; button.textContent = tt('tpl.card');
