@@ -462,7 +462,11 @@ window.STR = {
   'tpl.material.example': '## Источник\nЛекция о памяти\n\n## Главная мысль своими словами\nПопробовать вспомнить полезнее, чем перечитать\n\n## Где я это применю\nПроверю себя после главы\n\n## Что хочу запомнить\nКак работает интервальное повторение',
   'tpl.remember': 'Что хочу запомнить',
   'tpl.card': 'Создать карточку для тренировки',
-  'tpl.card.folder': 'Включи тренировку в меню личного раздела, затем создай карточку',
+  'tpl.card.section.ask': 'Создать учебный раздел?',
+  'tpl.card.section.name': 'Учебные карточки',
+  'tpl.card.section.info': 'Создадим личный раздел «{name}» и откроем карточку. Исходная заметка останется в своём разделе',
+  'tpl.card.section.retry': 'Раздел не создан. Попробуй ещё раз',
+  'tpl.card.section.create': 'Создать раздел',
   'tpl.material': 'Разбор материала',
   'tpl.material.body': '## Источник\n\n\n\n## Главная мысль своими словами\n\n\n\n## Где я это применю\n\n\n\n## Что хочу запомнить',
   'tpl.week.desc': 'Наметь три результата и подведи итоги недели',
@@ -470,6 +474,9 @@ window.STR = {
   'tpl.week': 'План на неделю',
   'tpl.week.title': 'Неделя · {start} — {end}',
   'tpl.week.body': '## Три главных результата\n\n\n\n## Дела со сроком\n\n- [ ]\n\n## Итоги недели',
+  'tpl.discard.ask': 'Отбросить изменения?',
+  'tpl.discard.resume': 'Продолжить редактирование',
+  'tpl.discard': 'Отбросить',
   'tpl.edit': 'Редактировать шаблон',
   'tpl.date': 'Вставить дату создания',
   'tpl.name': 'Название шаблона',
@@ -1560,6 +1567,7 @@ window.STR = {
   'help.train.8': '<b>Свободная тренировка</b> — любые разделы и теги без оглядки на расписание; «Сначала слабые» ставит вперёд то, что даётся хуже. Кнопка «Проверить себя» в заметке — быстрая проверка одной карточки',
   'help.train.9': 'Нашёл неточность в карточке — <b>«✎ Править»</b> (или <kbd>E</kbd>) откроет редактор прямо в тренировке',
   'help.train.10': 'Карточку можно убрать из тренировки — она останется в заметках — или сбросить её прогресс кнопкой «Снова учить», если она вылетела из головы. И то и другое — в меню ⋮ заметки',
+  'help.train.selection': 'В Pro выдели текст при чтении личной заметки и нажми «Создать карточку для тренировки». Выделенный текст станет ответом',
   'help.train.11': '<b>Прогресс</b> — внизу вкладки «Тренировка»: сколько карточек новых, изучаемых и выученных. В Pro там ещё серия дней, прогноз и самые трудные карточки',
   'help.prog': 'Настройки и данные',
   'help.prog.1': '<b>Настройки</b> — шестерёнка ⚙ в шапке: оформление и темы, редактор, теги, тренировка, резервная копия, аккаунт',
@@ -2403,6 +2411,7 @@ window.STR = {
   'adm.slow.when': 'Когда',
   'adm.mfa.code': 'Код из приложения (если включён)',
   'adm.mfa.code.ph': '6 цифр',
+  'adm.mfa.settings': 'Защита входа',
   'adm.mfa.title': 'Вход в админку: код из приложения',
   'adm.mfa.offnow': 'Выключен — в админку можно войти, зная только пароль. Включи: при входе понадобится ещё код из Google Authenticator, Яндекс Ключа или похожего приложения',
   'adm.mfa.start': 'Включить',
@@ -3063,6 +3072,8 @@ button.tag{border:0;background:none;padding:0}
 
 .reader{overflow:auto;min-width:0;background:var(--surface)}
 .doc{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-inline:clamp(16px,4vw,40px)}
+.selection-card-bar{position:sticky;bottom:0;z-index:11;height:0;pointer-events:none;display:flex;justify-content:center}
+.selection-card-bar .btn{align-self:flex-end;margin-bottom:12px;pointer-events:auto;box-shadow:var(--sh-pop)}
 .doc .eyebrow{font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .doc h1{font:600 clamp(20px,2.4vw,26px)/1.25 var(--f-display);letter-spacing:-.005em;margin:10px 0 12px;text-wrap:balance}
 .doc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
@@ -3724,7 +3735,8 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .home-empty{text-align:center;padding:30px 0}
 .tile{position:relative}
 .tl-more{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:var(--rad-m);display:grid;place-items:center;color:var(--muted);font-size:18px;line-height:1;z-index:1}
-.tl-more:hover,.tl-more:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent);outline:none}
+.tl-more:hover,.tl-more:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tl-more:focus-visible{outline-offset:-2px}
 .tile[data-sec] .tl-due{margin-right:30px}
 .ntile .tl-name.nt{padding-right:22px}
 .home-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}   /* плитки-ссылки в пол-экрана, низкие — по высоте текста */
@@ -3826,6 +3838,9 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   .ed-panes.split .preview{position:static;max-height:38vh;overflow:auto}
   .lib.reading .r-cta{position:fixed;left:0;right:0;bottom:0;z-index:11;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none}   /* без подложки (09.11) */
   .lib.reading .r-cta .btn{pointer-events:auto;box-shadow:var(--sh-pop);flex:1;min-width:0;padding:12px 8px;font-size:16px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+  .lib.reading .doc:has(#selection-card:not([hidden])) > .r-cta{visibility:hidden}
+  .lib.reading .selection-card-bar{position:fixed;inset:auto 0 0;height:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+  .lib.reading .selection-card-bar .btn{flex:1;margin:0;padding:12px 8px;font-size:16px;white-space:normal;line-height:1.2}
   .lib.reading .r-cta #drill{flex:1.4}
   .lib.reading .reader .doc:has(.r-cta){padding-bottom:84px}
 }
@@ -4117,6 +4132,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
           <li>Нашёл неточность в карточке — <b>«✎ Править»</b> (или <kbd>E</kbd>) откроет редактор прямо в тренировке</li>
           <li>Карточку можно убрать из тренировки — она останется в заметках — или сбросить её прогресс кнопкой «Снова учить», если она вылетела из головы. И то и другое — в меню ⋮ заметки</li>
           <li><b>Прогресс</b> — внизу вкладки «Тренировка»: сколько карточек новых, изучаемых и выученных. В Pro там ещё серия дней, прогноз и самые трудные карточки</li>
+          <li class="only-public">В Pro выдели текст при чтении личной заметки и нажми «Создать карточку для тренировки». Выделенный текст станет ответом</li>
         </ul></section>
       <section id="h-prog"><h3>Настройки и данные</h3>
         <ul>
@@ -5925,9 +5941,10 @@ function currentList() {
   const r = searchNotes(S.q);
   if (r) {
     const scope = searchScopeId();
-    const here = scope ? (scope === 'fav' ? r.list.filter(n => n.pinned) : (sub => r.list.filter(n => sub.has(n.section)))(subtree(scope))) : null;
-    const list = here && S.searchHere ? here : r.list;
-    return { list, terms: r.terms, title: tt('search.title', { q: S.q.trim() }), scope, allN: r.list.length, hereN: here ? here.length : null };
+    const tagged = S.tag ? r.list.filter(n => (n.tags || []).includes(S.tag)) : r.list;
+    const here = scope ? (scope === 'fav' ? tagged.filter(n => n.pinned) : (sub => tagged.filter(n => sub.has(n.section)))(subtree(scope))) : null;
+    const list = here && S.searchHere ? here : tagged;
+    return { list, terms: r.terms, title: tt('search.title', { q: S.q.trim() }), scope, allN: tagged.length, hereN: here ? here.length : null };
   }
   let list;
   if (S.section === 'trash') list = [...S.trash.values()].sort((a, b) => (b.deleted || '').localeCompare(a.deleted || ''));
@@ -5985,6 +6002,13 @@ const homeOn = () => !WIDE.matches && homePref() === 'tiles';   // телефо�
 // компьютер (> 1100 px) с плитками: три колонки остаются — в первой плитки разделов, во второй плитки заметок, справа заметка (05.11)
 const deskTiles = () => WIDE.matches && homePref() === 'tiles' && !window.NOTES_DESK_LIST;   // NOTES_DESK_LIST — только тесты pb_* (их сценарии — для списка)
 const tileFlatOn = () => S.tileFlat ?? deskTiles();
+const virtualTileSection = () => isVirtual(S.section) && S.section !== 'all';
+const flatTileList = () => virtualTileSection() || !!S.tag || tileFlatOn();
+function tileNoteOrder(list) {
+  if (virtualTileSection() || !flatTileList()) return list;
+  const sectionIndex = tree().idx;
+  return list.slice().sort((a, b) => (sectionIndex.get(a.section) ?? 1e9) - (sectionIndex.get(b.section) ?? 1e9));
+}
 const homeShown = () => (homeOn() || deskTiles()) && S.mode === 'lib' && !S.q && (isVirtual(S.section) || S.sections.has(S.section));
 function goHome() { keepTileScroll(goHomeNow); }
 function goHomeNow() { S.tileLimit = 0; S.section = 'all'; S.tag = null; store.set('section', 'all'); $('#lib').classList.remove('reading'); renderRail(); renderList(); histSync(); window.scrollTo(0, 0); }
@@ -6036,12 +6060,12 @@ function setListContent(html) {
 }
 function renderHome(cl) {
   const rq = reviewQueue(), total = rq.due.length + rq.fresh.length, a = answeredToday();
-  const virt = isVirtual(S.section) && S.section !== 'all', atHome = S.section === 'all', sid = virt ? null : atHome ? homeRoot() : S.section, sec = sid ? S.sections.get(sid) : null;
-  const desk = deskTiles(), flat = virt || !!S.tag || tileFlatOn(), sel = !!S.select;
+  const virt = virtualTileSection(), atHome = S.section === 'all', sid = virt ? null : atHome ? homeRoot() : S.section, sec = sid ? S.sections.get(sid) : null;
+  const desk = deskTiles(), flat = flatTileList(), sel = !!S.select;
   const secTile = s => secTileHtml(s, rq, sel);
   const addSub = S.canWrite && !sel && !desk && !virt && !S.tag && !flat ? (sid && !atHome ? addSubTile(sid) : addTopTile()) : '';   // «+ Подраздел» — внутри раздела, как «создать в папке»
   const trash = S.section === 'trash';
-  const noteTile = n => `<${trash ? 'div' : 'button'} class="tile ntile${sel && S.select.has(n.id) ? ' picked' : ''}" data-note="${esc(n.id)}"${S.canWrite && !sel && !trash && FINE ? ' draggable="true"' : ''}${S.noteId === n.id ? ' aria-current="true"' : ''}${scAttr(n.section)}${sel ? ` aria-pressed="${S.select.has(n.id)}"` : ''}>${S.canWrite && !sel && !trash ? `<span class="tl-more" role="button" tabindex="0" data-more="${esc(n.id)}" aria-label="${tt('list.more')}" aria-haspopup="menu">⋮</span>` : ''}${sel ? '<span class="tl-check" aria-hidden="true"></span>' : ''}<span class="tl-name nt">${n.pinned ? '<span class="pin">★</span> ' : ''}${esc(noteTitle(n))}</span>`
+  const noteTile = n => `<${trash ? 'div' : 'button'} class="tile ntile${sel && S.select.has(n.id) ? ' picked' : ''}" data-note="${esc(n.id)}"${S.canWrite && !sel && !trash && FINE ? ' draggable="true"' : ''}${S.noteId === n.id ? ' aria-current="true"' : ''}${scAttr(n.section)}${sel ? ` aria-pressed="${S.select.has(n.id)}"` : ''}>${S.canWrite && !sel && !trash ? `<span class="tl-more" role="button" tabindex="0" data-more="${esc(n.id)}" aria-label="${tt('list.more')}" aria-haspopup="menu" aria-expanded="${!S.menu?.kind && S.menu?.id === n.id}">⋮</span>` : ''}${sel ? '<span class="tl-check" aria-hidden="true"></span>' : ''}<span class="tl-name nt">${n.pinned ? '<span class="pin">★</span> ' : ''}${esc(noteTitle(n))}</span>`
     + `<span class="tl-text">${esc(plainText(n.body || '').slice(0, 120))}</span>`
     + (trash ? `<span class="tl-meta"><span class="pill">${esc(S.sections.get(n.section)?.title || tt('trash.sec.gone'))}</span></span>${S.canWrite && canEditIn(spaceOfNote(n)) ? `<span class="tl-acts"><button class="btn" data-restore="${esc(n.id)}">${tt('trash.restore')}</button>${canPurge(n) ? `<button class="btn danger" data-purge="${esc(n.id)}">${tt('trash.purge')}</button>` : ''}</span>` : ''}</div>`
       : `<span class="tl-meta">${srsPill(n.id)}${learnBar(n)}</span></button>`);
@@ -6054,8 +6078,8 @@ function renderHome(cl) {
   // «Все заметки»: все заметки раздела вместе с подразделами (на главной — все) карточками; подраздел — разделителем, как в списке
   let flatHtml = '';
   if (flat) {
-    const ti = tree().idx, own = atHome ? homeRoot() : virt ? null : S.section;
-    const lim = S.tileLimit || LIST_STEP, ord = virt ? all : all.slice().sort((x, y) => (ti.get(x.section) ?? 1e9) - (ti.get(y.section) ?? 1e9)), shownN = ord.slice(0, lim);
+    const own = atHome ? homeRoot() : virt ? null : S.section;
+    const shownN = tileNoteOrder(all).slice(0, S.tileLimit || LIST_STEP);
     const rel = sec => { const chain = []; let x = sec; while (x && x !== own) { chain.unshift(S.sections.get(x)?.title || ''); x = parentOf(x); } return chain.join(' › ') || tt('list.group.own'); };
     const groups = []; for (const n of shownN) { const g = groups[groups.length - 1]; if (!virt && g && g.sec === n.section) g.notes.push(n); else if (virt && g) g.notes.push(n); else groups.push({ sec: virt ? null : n.section, notes: [n] }); }
     const one = virt || groups.length === 1 && groups[0].sec === own;   // в разделе без подразделов разделитель не нужен
@@ -6109,7 +6133,22 @@ function renderHome(cl) {
   if ($('#home-all')) $('#home-all').onclick = switchView;
   tileIO?.disconnect(); tileIO = null;
   const sn = $('#tl-sentinel');
-  if (sn && 'IntersectionObserver' in window) { tileIO = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { tileIO.disconnect(); S.tileLimit = (S.tileLimit || LIST_STEP) + LIST_STEP; renderList(); } }, { rootMargin: '800px 0px' }); tileIO.observe(sn); }
+  if (sn && 'IntersectionObserver' in window) {
+    tileIO = new IntersectionObserver((entries, observer) => {
+      if (observer !== tileIO || !entries.some(entry => entry.isIntersecting)) return;
+      const focused = document.activeElement;
+      const note = focused.closest('#items .ntile')?.dataset.note;
+      const inMenuButton = focused.matches('[data-more]');
+      observer.disconnect();
+      S.tileLimit = (S.tileLimit || LIST_STEP) + LIST_STEP;
+      renderList();
+      if (note) {
+        const tile = noteTileElement(note);
+        (inMenuButton ? tile?.querySelector('[data-more]') : tile)?.focus({ preventScroll: true });
+      }
+    }, { rootMargin: '800px 0px' });
+    tileIO.observe(sn);
+  }
   $('#home-new') && ($('#home-new').onclick = () => $('#new-note').click());
   $('#home-template')?.addEventListener('click', e => openTemplates(e.currentTarget));
   // ⋮ на плитке, долгое нажатие и правая кнопка — то же меню, что в списке (заметка) и в дереве (раздел); в режиме выбора — отметить
@@ -6139,12 +6178,12 @@ function renderList() {
   $('#list-title').textContent = title + (S.tag ? ` · #${S.tag}` : '');
   $('#list-count').textContent = list.length;
   renderSecHero(terms);
-  const tags = allTags();
+  const tags = terms ? (S.tag ? [[S.tag, list.length]] : []) : allTags();
   const tb = $('#tagbar');
-  tb.hidden = !tags.length || !!terms || !tagsShown();
+  tb.hidden = !tags.length || (!terms && !tagsShown());
   syncTagsBtn(tags.length && !terms);
   tb.innerHTML = tags.map(([t, c]) => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${S.tag === t}">#${esc(t)} <span class="tag">${c}</span></button>`).join('')
-    + (S.canWrite ? `<button class="chip chip-manage" id="tags-manage" title="${tt('tags.manage.title')}">${tt('tags.manage')}</button>` : '');
+    + (S.canWrite && !terms ? `<button class="chip chip-manage" id="tags-manage" title="${tt('tags.manage.title')}">${tt('tags.manage')}</button>` : '');
   fitTags();
   const sortable = !terms && S.section !== 'trash' && S.section !== 'recent';
   const sb = $('#sort-btn'); if (sb) { sb.hidden = !sortable; const m = sortMode(S.section); sb.setAttribute('aria-pressed', String(sortable && m !== 'manual')); sb.title = tt('sort.current', { mode: (SORTS.find(x => x[0] === m) || SORTS[0])[1].toLowerCase() }); }
@@ -7660,7 +7699,7 @@ document.body.appendChild(menuEl);
 function openMenu(id, anchor) {
   S.menu = { id, confirm: false, anchor, listScroll: $('#items').scrollTop };
   renderMenu();
-  document.querySelectorAll('.more').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.more === id)));
+  if (anchor.matches('[data-more]')) anchor.setAttribute('aria-expanded', 'true');
 }
 function openSecMenu(id, anchor, mode) {
   S.menu = { kind: 'sec', id, anchor, mode: mode || 'main' };
@@ -7668,9 +7707,13 @@ function openSecMenu(id, anchor, mode) {
 }
 function closeMenu(refocus) {
   if (!S.menu) return;
-  const id = S.menu.id; S.menu = null; menuEl.hidden = true;
-  document.querySelectorAll('.more').forEach(b => b.setAttribute('aria-expanded', 'false'));
-  if (refocus) document.querySelector(`.more[data-more="${CSS.escape(id)}"]`)?.focus();
+  const { id, kind, anchor } = S.menu;
+  S.menu = null; menuEl.hidden = true;
+  if (kind) return;
+  const trigger = anchor.matches('[data-more]') && anchor.isConnected
+    ? anchor : $('#items').querySelector(`[data-more="${CSS.escape(id)}"]`);
+  trigger?.setAttribute('aria-expanded', 'false');
+  if (refocus) trigger?.focus({ preventScroll: true });
 }
 function placeMenu(anchorEl) {
   menuEl.hidden = false;
@@ -8022,6 +8065,11 @@ function editTitleInReader(id) {
 $('#items').addEventListener('input', e => { if (e.target.id === 'rename-input' && S.renaming) S.renaming.draft = e.target.value.replace(/\s*\n\s*/g, ' '); });
 $('#items').addEventListener('submit', e => { e.preventDefault(); saveRename(); });
 $('#items').addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.tl-more[data-more]')) {
+    e.preventDefault();
+    if (!e.repeat) e.target.click();
+    return;
+  }
   if (e.target.id !== 'rename-input') return;
   if (e.key === 'Escape') { S.renaming = null; renderList(); }
   else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); S.renaming.draft = e.target.value.replace(/\s*\n\s*/g, ' '); saveRename(); }
@@ -8030,7 +8078,12 @@ $('#items').addEventListener('contextmenu', e => { const r = e.target.closest('.
 $('#scopebar').addEventListener('click', e => { const b = e.target.closest('[data-scope]'); if (!b) return; S.searchHere = b.dataset.scope === 'here'; store.set('searchHere', S.searchHere); renderList(); if (S.article) renderReader(true); });
 $('#tagbar').addEventListener('click', e => { if (e.target.closest('#tags-more')) { S.tagsAll = !S.tagsAll; fitTags(); return; } });
 $('#tagbar').addEventListener('click', e => { if (e.target.closest('#tags-manage')) { S.tagsOpen = true; setMode('prog'); requestAnimationFrame(() => { const p = $('#tags-panel'); if (p) $('#prog').scrollTop = p.offsetTop - 16; }); return; } });
-$('#tagbar').addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if (b) { S.tag = S.tag === b.dataset.tag ? null : b.dataset.tag; renderList(); if (S.article) renderReader(true); } });
+$('#tagbar').addEventListener('click', e => {
+  const b = e.target.closest('[data-tag]'); if (!b) return;
+  S.tag = S.tag === b.dataset.tag ? null : b.dataset.tag;
+  renderList(); if (S.article) renderReader(true);
+  if (e.detail === 0 && S.q && !S.tag) $('#q').focus({ preventScroll: true });
+});
 
 let qT;
 $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; renderList(); if (S.article) renderReader(true); }, S.article ? 250 : 90); });
@@ -8319,22 +8372,137 @@ function materialCardBody(source, heading) {
   // Определения перед ответом сохраняют приоритет исходной ссылки и не попадают в незакрытый блок кода.
   return [...needed, body].join('\n\n');
 }
-function offerMaterialCard(note) {
-  const md = $('#md'), heading = tt('tpl.remember');
-  if (!S.plan?.pro || !S.canWrite || spaceOfNote(note) || !note.body?.includes(heading)) return;
-  const body = materialCardBody(note.body, heading);
-  if (!body) return;
-  const button = document.createElement('button');
-  button.className = 'btn'; button.type = 'button'; button.textContent = tt('tpl.card');
-  md.after(button);
-  button.onclick = () => {
-    if (unfinishedTemplateDraft()) return;
-    const sections = tree().list.map(e => e.s.id).filter(id => isTrainFolder(id) && !spaceOfSection(id));
-    if (!sections.length) { toast(tt('tpl.card.folder')); return; }
-    newNote(false, null, null, { body, sections, section: sections.includes(note.section) ? note.section : sections[0] });
+const materialCardSections = () => tree().list.map(e => e.s.id).filter(id => isTrainFolder(id) && !spaceOfSection(id));
+let creatingMaterialSection;
+async function createMaterialSection(id) {
+  const data = { title: tt('tpl.card.section.name'), parent: null, train: true, order: Math.max(0, ...kids(null).map(s => s.order ?? 0)) + 1 };
+  return write(() => window.NOTES_CREATE_STUDY_SECTION(id, data), null);
+}
+function openMaterialCard(note, body, button, restoreSelection) {
+  const openCard = sections => newNote(false, null, null, {
+    body, sections, section: sections.includes(note.section) ? note.section : sections[0],
+    source: { id: note.id, scrollTop: $('#reader').scrollTop },
+  });
+  if (unfinishedTemplateDraft()) return;
+  const sections = materialCardSections();
+  if (sections.length) { openCard(sections); return; }
+  if (planBlocks('notes') || planBlocks('sections')) return;
+  const title = tt('tpl.card.section.ask'), uid = S.uid, sectionId = 's' + crypto.randomUUID();
+  if (restoreSelection) getSelection().removeAllRanges();
+  const D = templateSheet(title, button);
+  D.screen(title, () => { restoreSelection?.(); D.close(); }, { confirm: true });
+  D.list.textContent = tt('tpl.card.section.info', { name: tt('tpl.card.section.name') });
+  const create = D.footerAction(`<button class="btn primary" type="button">${tt('tpl.card.section.create')}</button>`);
+  create.onclick = async () => {
+    create.disabled = true;
+    D.status.textContent = '';
+    let confirmed = true;
+    if (!materialCardSections().length) {
+      creatingMaterialSection ??= createMaterialSection(sectionId).finally(() => { creatingMaterialSection = null; });
+      confirmed = await creatingMaterialSection;
+    }
+    if (!D.root.isConnected) return;
+    if (S.uid !== uid || S.noteId !== note.id || S.editing || S.mode !== 'lib') { D.close(false); return; }
+    const available = confirmed ? materialCardSections() : [];
+    if (available.length) { D.close(false); openCard(available); return; }
+    create.disabled = false;
+    D.status.textContent = tt('tpl.card.section.retry');
+    if (write.err?.code !== 'limit') create.focus({ preventScroll: true });
   };
 }
+
+let refreshSelectionCard;
+document.addEventListener('selectionchange', () => refreshSelectionCard?.());
+
+function offerMaterialCard(note) {
+  const md = $('#md'), heading = tt('tpl.remember');
+  if (!planOn() || !S.plan.pro || !S.canWrite || spaceOfNote(note) || !note.body?.trim()) return;
+
+  const body = note.body.includes(heading) ? materialCardBody(note.body, heading) : '';
+  const shortcut = body ? document.createElement('button') : null;
+  if (shortcut) {
+    shortcut.className = 'btn'; shortcut.type = 'button'; shortcut.textContent = tt('tpl.card');
+    shortcut.onclick = () => openMaterialCard(note, body, shortcut);
+    md.after(shortcut);
+  }
+
+  const dock = document.createElement('div');
+  dock.className = 'selection-card-bar';
+  dock.innerHTML = `<button class="btn primary" type="button" id="selection-card" hidden>${tt('tpl.card')}</button>`;
+  md.parentElement.append(dock);
+  const button = dock.firstElementChild;
+  let range, pressed = false;
+  function refresh() {
+    const selection = getSelection();
+    const current = selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null;
+    if (current && md.contains(current.startContainer) && md.contains(current.endContainer) && current.toString().trim()) {
+      range = current.cloneRange();
+    } else if (!pressed && document.activeElement !== button) range = null;
+    button.hidden = !range;
+    if (shortcut) shortcut.hidden = !!range;
+  }
+  refreshSelectionCard = refresh;
+  // На телефоне тап по кнопке может сбросить системное выделение до click.
+  button.onpointerdown = e => {
+    if (e.button !== 0) return;
+    refresh();
+    pressed = true;
+    e.preventDefault();
+  };
+  const release = () => requestAnimationFrame(() => { pressed = false; refresh(); });
+  button.onpointerup = button.onpointercancel = button.onpointerleave = release;
+  button.onblur = refresh;
+  button.onclick = () => {
+    if (!range) return;
+    const selected = range;
+    const fragment = selected.cloneContents();
+    fragment.querySelectorAll('button, img').forEach(el => el.remove());
+    const answer = htmlToMd(fragment);
+    if (!answer) return;
+    openMaterialCard(note, answer, button, () => {
+      if (!button.isConnected) return;
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(selected);
+      refresh();
+    });
+  };
+}
+function noteTileElement(id) {
+  return $('#items').querySelector(`.ntile[data-note="${CSS.escape(id)}"]`);
+}
+function revealNoteTile(id) {
+  const tile = noteTileElement(id);
+  if (tile || !$('#tl-sentinel')) return tile;
+  const index = tileNoteOrder(currentList().list).findIndex(note => note.id === id);
+  if (index < (S.tileLimit || LIST_STEP)) return null;
+  S.tileLimit = Math.ceil((index + 1) / LIST_STEP) * LIST_STEP;
+  renderList();
+  return noteTileElement(id);
+}
+
+let readerListPosition;
+function returnFromNote(id) {
+  $('#lib').classList.remove('reading');
+  const box = $('#items');
+  const find = id => homeShown() ? revealNoteTile(id) : listRow(id)?.querySelector('.item');
+  let target = find(id);
+  if (!target) {
+    const { list } = currentList();
+    const index = readerListPosition?.id === id ? readerListPosition.index : 0;
+    const nearest = list[Math.min(index, list.length - 1)];
+    if (nearest) target = find(nearest.id);
+  }
+  if (target) {
+    const item = target.getBoundingClientRect(), viewport = box.getBoundingClientRect();
+    if (item.top < viewport.top || item.bottom > viewport.bottom) scrollWithin(box, target);
+  } else {
+    target = $('#q').getClientRects().length ? $('#q') : $('#search-btn');
+  }
+  target?.focus({ preventScroll: true });
+}
 function renderReader(scrollTop) {
+  refreshSelectionCard = null;
   editorToolbarObserver?.disconnect();
   if (colorPop?.editorTrigger) closeColorPop();
   const wasEditing = document.body.classList.contains('editing');
@@ -8359,7 +8527,15 @@ function renderReader(scrollTop) {
   if (!n) { box.innerHTML = S.loaded.notes ? `<div class="empty-state">${tt('reader.empty')}</div>` : ''; return; }
   const s = S.srs.get(n.id); S.hitNav = null;
   const terms = S.q ? parseQuery(S.q) : null;
-  const nbr = (() => { const l = S.section === 'recent' && S.navFrozen?.includes(n.id) ? S.navFrozen.map(id => ({ id })) : currentList().list; const i = l.findIndex(x => x.id === n.id); return { prev: i > 0 ? l[i - 1].id : null, next: i >= 0 && i < l.length - 1 ? l[i + 1].id : null, pos: i >= 0 ? `${i + 1} / ${l.length}` : '' }; })();
+  const neighbours = S.section === 'recent' && S.navFrozen?.includes(n.id)
+    ? S.navFrozen.map(id => ({ id })) : currentList().list;
+  const index = neighbours.findIndex(note => note.id === n.id);
+  if (index >= 0) readerListPosition = { id: n.id, index };
+  const nbr = {
+    prev: index > 0 ? neighbours[index - 1].id : null,
+    next: index >= 0 ? neighbours[index + 1]?.id ?? null : null,
+    pos: index >= 0 ? `${index + 1} / ${neighbours.length}` : '',
+  };
   const cards = cardsOf(n), multi = cards.length && cards[0] !== n.id;
   const srsLine = n.ref ? '' : multi ? (cs => cs.length ? `<span class="hint">${tt('reader.srs', { seen: cs.reduce((a, x) => a + (x.seen || 0), 0), lapses: cs.reduce((a, x) => a + (x.lapses || 0), 0), next: (d => d <= today() ? tt('ivl.today') : d.split('-').reverse().join('.'))(cs.map(x => x.due).sort()[0]) })}</span>` : '')(cards.map(c => S.srs.get(c)).filter(x => x && x.introduced && x.due))
     : s && s.introduced ? `<span class="hint">${tt('reader.srs', { seen: s.seen || 0, lapses: s.lapses || 0, next: s.due <= today() ? tt('ivl.today') : s.due.split('-').reverse().join('.') })}</span>` : '';
@@ -8429,7 +8605,7 @@ function renderReader(scrollTop) {
     $('#dr-cont') && ($('#dr-cont').onclick = () => startEdit(n.id, readerAnchor(), true));
   }
   if (S.slide) { const dcl = S.slide === 'next' ? 'slide-in-next' : 'slide-in-prev'; S.slide = null; box.classList.remove('slide-in-next', 'slide-in-prev'); void box.offsetWidth; box.classList.add(dcl); }
-  $('#back').onclick = () => { $('#lib').classList.remove('reading'); const r = listRow(n.id); if (r) scrollWithin($('#items'), r); };
+  $('#back').onclick = () => returnFromNote(n.id);
   $('#sec-link').onclick = () => gotoInSection(n.id);
   S.nbr = nbr;
   $('#prev-note').onclick = () => nbr.prev && openNote(nbr.prev, 'prev');
@@ -9322,7 +9498,7 @@ function builtinTemplate(id, today = new Date()) {
   return { title, body, tags: [], focus: id === 'meeting' ? 'topic' : id === 'trip' ? 'title' : 'firstBlock' };
 }
 function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate) {
-  D.screen(heading, back);
+  D.screen(heading, leaveEditor);
   const requests = new Map(), E = { template: true, draft: { body: template.body }, tab: editorTab() };
   D.list.innerHTML = `<form id="tpl-editor" class="editor">
     <div class="field"><label for="tpl-name">${tt('tpl.name')}</label><input id="tpl-name" maxlength="100" required></div>
@@ -9334,6 +9510,33 @@ function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate)
   const save = D.footerAction(`<button class="btn primary" type="submit" form="tpl-editor">${tt('btn.save')}</button>`);
   name.value = template.name; title.value = template.title; tags.value = template.tags.join(' ');
   let dateField, dateEnabled = !!template.dateEnabled;
+  let lastField;
+  form.addEventListener('focusin', e => { lastField = e.target; });
+  function readFields() {
+    return { name: name.value.trim(), title: title.value, body: E.draft.body,
+      tags: tags.value === template.tags.join(' ') ? template.tags : editorTags(tags.value), dateEnabled, revision: template.revision || '' };
+  }
+  const initialFields = JSON.stringify(readFields());
+  function leaveEditor() {
+    if (save.disabled || JSON.stringify(readFields()) === initialFields) { back(); return; }
+    const scroll = D.list.scrollTop, status = D.status.textContent;
+    const selection = getSelection();
+    const range = lastField?.isContentEditable && lastField.contains(selection.anchorNode) && selection.rangeCount
+      ? selection.getRangeAt(0).cloneRange() : null;
+    const footer = save.parentElement;
+    form.hidden = true;
+    D.screen(tt('tpl.discard.ask'), () => {
+      D.screen(heading, leaveEditor);
+      form.hidden = false;
+      footer.append(save);
+      D.status.textContent = status;
+      D.list.scrollTop = scroll;
+      (lastField?.isConnected ? lastField : name).focus({preventScroll: true});
+      if (range) { selection.removeAllRanges(); selection.addRange(range); }
+    }, {confirm: true});
+    D.root.querySelector('#tpl-cancel').textContent = tt('tpl.discard.resume');
+    D.footerAction(`<button class="btn danger" type="button">${tt('tpl.discard')}</button>`).onclick = back;
+  }
   function showBody() {
     const box = form.querySelector('[data-tpl-content]');
     box.innerHTML = editorBodyHtml(E);
@@ -9370,8 +9573,7 @@ function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate)
   form.onsubmit = async e => {
     e.preventDefault();
     if (uid !== S.uid || save.disabled) return;
-    const fields = { name: name.value.trim(), title: title.value, body: E.draft.body,
-      tags: tags.value === template.tags.join(' ') ? template.tags : editorTags(tags.value), dateEnabled, revision: template.revision || '' };
+    const fields = readFields();
     form.inert = save.disabled = true;
     D.status.textContent = '';
     try {
@@ -9448,14 +9650,22 @@ async function openTemplates(anchor) {
   function refreshVisibleList() {
     if (detail || !D.root.isConnected || uid !== S.uid) return;
     if (opening?.isConnected) { refreshAfterOpen = true; return; }
-    const scroll = D.list.scrollTop, focus = document.activeElement, status = D.status.textContent;
+    const scroll = D.list.scrollTop, focus = document.activeElement, status = listError || D.status.textContent;
     const attr = D.root.contains(focus) && focus.getAttributeNames().find(name => name.startsWith('data-tpl-'));
+    const isInView = button => {
+      const area = D.list.getBoundingClientRect(), box = button.getBoundingClientRect();
+      return box.top >= area.top && box.bottom <= area.bottom;
+    };
+    const keepVisible = D.list.contains(focus) && isInView(focus);
     showList();
+    D.list.scrollTop = scroll;
+    let target = focus;
     if (attr && !focus.isConnected) {
       const value = CSS.escape(focus.getAttribute(attr));
-      D.root.querySelector(`[${attr}="${value}"]`)?.focus({preventScroll: true});
+      target = D.root.querySelector(`[${attr}="${value}"]`);
+      target?.focus({ preventScroll: true });
     }
-    D.list.scrollTop = scroll;
+    if (keepVisible && target && D.list.contains(target) && !isInView(target)) scrollWithin(D.list, target);
     D.status.textContent = status;
   }
   async function saveTemplate(id, fields, requestId, editorIsOpen) {
@@ -9575,10 +9785,10 @@ async function openTemplates(anchor) {
       recent = recent.filter(exists);
       if (!pinned && !recent.length) { catalog = true; fromQuick = false; }
     }
-    if (!detail) showList();
+    refreshVisibleList();
   } catch (err) {
     loading = false; listError = err.message;
-    if (!detail && D.root.isConnected && uid === S.uid) showList();
+    refreshVisibleList();
   }
 }
 function newNote(direct = false, clip = null, template = null, card = null) {
@@ -9603,6 +9813,7 @@ function newNote(direct = false, clip = null, template = null, card = null) {
   if (card) {
     S.editing.draft.body = card.body;
     S.editing.cardSections = new Set(card.sections);
+    S.editing.cardSource = card.source;
     S.editing.metaOpen = card.sections.length > 1;
   }
   const dr = clip || template || card ? null : getDraft(null);
@@ -10148,8 +10359,18 @@ function renderEditor(box) {
     sync(); E.tab = b.dataset.tab; E.focusBody = E.tab !== 'prev'; store.set('edTab', E.tab); renderReader();
   });
   $('#back').onclick = () => { if (E.saving) return; if ($('#lib').classList.contains('wide-edit')) { sync(); E.tab = 'edit'; renderReader(); } else { document.activeElement?.blur?.(); $('#lib').classList.remove('reading'); syncEditingClass(); } };
-  const closeEditor = () => { const A = E.id ? editorAnchor(E) : null; S.editing = null; if (!E.id && !S.article && isPhone()) $('#lib').classList.remove('reading');   // отменили новую заметку — обратно на список, откуда нажали «+ Заметка»
-    if (S.article) { S.artJumpToCurrent = true; renderReader(true); } else { if (A) S.readAnchor = Object.assign({ id: E.id }, A); renderReader(); } };
+  const closeEditor = () => {
+    const A = E.id ? editorAnchor(E) : null;
+    const source = !E.id && E.cardSource?.id === S.noteId ? E.cardSource : null;
+    S.editing = null;
+    if (!E.id && !S.article && isPhone() && !source) $('#lib').classList.remove('reading');
+    if (S.article) { S.artJumpToCurrent = true; renderReader(true); }
+    else {
+      if (A) S.readAnchor = Object.assign({ id: E.id }, A);
+      renderReader();
+      if (source) $('#reader').scrollTop = source.scrollTop;
+    }
+  };
   $('#ed-cancel') && ($('#ed-cancel').onclick = () => { dropEditorDraft(E); closeEditor(); });
   $('#ed-del') && ($('#ed-del').onclick = () => { sync(); E.confirmDel = true; renderEditor(box); $('#ed-del-no')?.focus({ preventScroll: true }); });
   $('#ed-del-no') && ($('#ed-del-no').onclick = () => { E.confirmDel = false; renderEditor(box); $('#ed-del')?.focus({ preventScroll: true }); });
@@ -13556,9 +13777,13 @@ window.addEventListener('focus', () => fbCheck());
 
 /* ---------- отзывы (если сборка их поддерживает: window.NOTES_FEEDBACK) ---------- */
 const FB_SHOTS = 3;   // скриншотов к обращению — не больше (сервер: feedback_lib.SHOTS_MAX)
-function openFeedback(kind = 'bug') {
-  if (!window.NOTES_FEEDBACK) return;
-  if (!$('#help').hidden) $('#help-close').click();
+let feedbackDraft;
+let leaveFeedback;
+function openFeedback(kind = 'bug', trigger) {
+  if (!window.NOTES_FEEDBACK || leaveFeedback) return;
+  const help = $('#help');
+  const fromHelp = trigger === $('#help-feedback');
+  if (fromHelp) help.hidden = true;
   let ov = $('#fb-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'fb-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   ov.hidden = false;
@@ -13571,15 +13796,19 @@ function openFeedback(kind = 'bug') {
     <div class="bar"><button class="btn primary" type="button" id="fb-send">${tt('fb.send')}</button><button class="btn" type="button" id="fb-cancel">${tt('btn.cancel')}</button></div>
     <p class="hint" id="fb-status" aria-live="polite"></p>
   </div>`;
-  const ta = $('#fb-text');
+  const ta = $('#fb-text'), send = $('#fb-send'), cancel = $('#fb-cancel');
   // скриншоты (12.11): кнопка, вставка из буфера в поле, перетаскивание; до FB_SHOTS штук; загружаются при отправке
-  const shots = [];
+  const shots = feedbackDraft?.shots || [];
+  ta.value = feedbackDraft?.text || '';
+  kind = feedbackDraft?.kind || kind;
+  feedbackDraft = null;
   const drawShots = () => {
     const box = $('#fb-shots'); if (!box) return;
     box.innerHTML = shots.map((s, i) => `<span class="fb-shot"><img src="${s.url}" alt=""><button type="button" data-shot-del="${i}" aria-label="${tt('fb.shot.del')}" title="${tt('fb.shot.del')}">×</button></span>`).join('');
     const add = $('#fb-shot-add'); if (add) add.disabled = shots.length >= FB_SHOTS;
   };
   const addShots = files => {
+    if (send.disabled) return;
     const imgs = [...files].filter(f => /^image\//.test(f.type));
     for (const f of imgs) { if (shots.length >= FB_SHOTS) { toast(tt('fb.shot.max', { n: FB_SHOTS })); break; } shots.push({ file: f, url: URL.createObjectURL(f) }); }
     drawShots();
@@ -13595,14 +13824,35 @@ function openFeedback(kind = 'bug') {
   }
   const setKind = k => { kind = k; ov.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); ta.placeholder = tt(k === 'bug' ? 'fb.ph.bug' : 'fb.ph.idea'); };
   setKind(kind);
+  drawShots();
   ov.querySelectorAll('[data-k]').forEach(b => b.onclick = () => setKind(b.dataset.k));
-  const close = () => { shots.forEach(s => URL.revokeObjectURL(s.url)); ov.hidden = true; ov.innerHTML = ''; };
-  $('#fb-cancel').onclick = close;
-  ov.onclick = e => { if (e.target === ov) close(); };
-  ov.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  $('#fb-send').onclick = async () => {
+  const close = keepDraft => {
+    if (keepDraft && (ta.value || shots.length)) feedbackDraft = { kind, text: ta.value, shots };
+    else shots.forEach(s => URL.revokeObjectURL(s.url));
+    leaveFeedback = null;
+    ov.hidden = true;
+    ov.innerHTML = '';
+    if (fromHelp) help.hidden = false;
+    const opener = trigger?.isConnected ? trigger
+      : $('#fb-panel')?.querySelector(`[data-feedback="${trigger?.dataset.feedback}"]`);
+    opener?.focus({ preventScroll: true });
+  };
+  const setSending = busy => {
+    send.disabled = cancel.disabled = ta.readOnly = busy;
+    ov.querySelectorAll('[data-k], [data-shot-del], #fb-shot-add').forEach(button => { button.disabled = busy; });
+    if (!busy) drawShots();
+  };
+  leaveFeedback = () => { if (!send.disabled) close(true); };
+  cancel.onclick = () => close(false);
+  ov.onclick = e => {
+    if (e.target === ov && !ta.value && !shots.length) leaveFeedback();
+  };
+  ov.onkeydown = e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); leaveFeedback(); }
+  };
+  send.onclick = async () => {
     const text = ta.value.trim(); if (!text) { ta.focus(); return; }
-    $('#fb-send').disabled = true; $('#fb-status').textContent = tt(shots.length ? 'fb.shot.up' : 'fb.sending');
+    setSending(true); $('#fb-status').textContent = tt(shots.length ? 'fb.shot.up' : 'fb.sending');
     try {
       const ids = [];
       for (const s of shots) {   // по одному: сжатие как у изображений заметок, загрузка — в свои изображения (шифруются на сервере)
@@ -13612,13 +13862,16 @@ function openFeedback(kind = 'bug') {
       }
       $('#fb-status').textContent = tt('fb.sending');
       await window.NOTES_FEEDBACK(kind, text, { mode: S.mode, editing: !!S.editing, phone: window.matchMedia('(max-width:760px)').matches, theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }, ids);
-      close(); toast(tt('fb.sent')); fbCheck(true);
-    } catch (err) { $('#fb-send').disabled = false; $('#fb-status').textContent = tt('fb.failed', { why: err?.message || err }); }
+      close(false); toast(tt('fb.sent')); fbCheck(true);
+    } catch (err) {
+      setSending(false);
+      $('#fb-status').textContent = tt('fb.failed', { why: err?.message || err });
+    }
   };
   ta.focus();
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-feedback]'); if (b) openFeedback(b.dataset.feedback); });
-if (window.NOTES_FEEDBACK) { const hb = $('#help-feedback'); if (hb) { hb.hidden = false; hb.onclick = () => openFeedback('bug'); } }
+document.addEventListener('click', e => { const b = e.target.closest('[data-feedback]'); if (b) openFeedback(b.dataset.feedback, b); });
+if (window.NOTES_FEEDBACK) { const hb = $('#help-feedback'); if (hb) { hb.hidden = false; hb.onclick = () => openFeedback('bug', hb); } }
 async function boot() {
   if (guestBrandHome()) {
     const brand = $('.top .brand'), link = document.createElement('a');
@@ -13743,12 +13996,13 @@ function guardCheck() {
 new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'), { attributes: true, attributeFilter: ['class'] });
 // something "on top" (menu, help, editor, selection) is closed by back instead of leaving the note
 function closeTopLayer() {
+  if (leaveFeedback) { leaveFeedback(); return true; }
   if (STAGE.on) { closeStage(); return true; }
   if (S.menu) { closeMenu(); return true; }
   if (closeSecSheet()) return true;
   // окна «Тариф», «Поделиться», «Перенести…», приглашение, история, обратная связь — по своей кнопке закрытия
   const dlgs = document.querySelectorAll('.help-overlay:not([hidden])'), dlg = dlgs[dlgs.length - 1];
-  if (dlg) { const c = dlg.querySelector('[data-tpl-back]:not([hidden]), #tpl-cancel, #help-close, #plan-terms-back, #plan-no, #guest-no, #share-done, #move-no, #join-no, #ver-close, #fb-cancel'); if (c) c.click(); else dlg.hidden = true; return true; }
+  if (dlg) { const c = dlg.querySelector('[data-tpl-back]:not([hidden]), #tpl-cancel, #help-close, #plan-terms-back, #plan-no, #guest-no, #share-done, #move-no, #join-no, #ver-close'); if (c) c.click(); else dlg.hidden = true; return true; }
   if (S.editing) { const f = $('#edit-overlay #ed') || $('#ed'); if (f) { f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); return true; } }
   if (S.select) { setSelectMode(false); return true; }
   return false;
@@ -13780,7 +14034,10 @@ window.addEventListener('popstate', e => {
         openNote(st.n);
         const r = listRow(st.n); if (r) scrollWithin($('#items'), r);
       }
-      if (isPhone()) $('#lib').classList.toggle('reading', !!st.r);
+      if (isPhone()) {
+        if (here.r && !st.r && !S.article && S.notes.has(here.n)) returnFromNote(here.n);
+        else $('#lib').classList.toggle('reading', !!st.r);
+      }
     }
   } finally { setTimeout(() => { NAV.popping = false; }, 0); }
 });
