@@ -1126,14 +1126,14 @@ window.STR = {
   'acc.resent': 'Письмо отправлено — открой ссылку из него. Не видно — загляни в «Спам»',
 
   // ===== Настройки → Резервное копирование и перенос, импорт
-  'backup.help': 'Резервная копия — один файл (zip-архив) со всеми разделами, заметками, файлами, тегами и прогрессом тренировок.\n      Загрузить её обратно можно на любом устройстве: добавится то, чего нет, а про отличающиеся заметки спросим',
-  'backup.help.personal': 'Резервная копия — один файл (zip-архив) со всеми разделами, заметками, изображениями, тегами и прогрессом тренировок.\n      Загрузить её обратно можно на любом устройстве: добавится то, чего нет, а про отличающиеся заметки спросим',
+  'backup.help': 'Резервная копия — один файл (zip-архив) со всеми разделами, заметками, файлами, тегами и прогрессом тренировок.\n      Резервную копию можно хранить у себя и при необходимости восстановить из неё заметки. Загрузить её обратно можно на любом устройстве: добавится то, чего нет, а про отличающиеся заметки спросим',
+  'backup.help.personal': 'Резервная копия — один файл (zip-архив) со всеми разделами, заметками, изображениями, тегами и прогрессом тренировок.\n      Резервную копию можно хранить у себя и при необходимости восстановить из неё заметки. Загрузить её обратно можно на любом устройстве: добавится то, чего нет, а про отличающиеся заметки спросим',
   'enex.help': 'В Evernote: «Блокноты» → «•••» у блокнота → «Экспортировать блокнот…» → формат ENEX. Каждый блокнот — отдельный файл .enex;\n      выбери их все сразу — каждый станет разделом. Таблицы, списки, чек-листы, код и изображения переносятся, повторный импорт не создаёт дублей.<br><br>Папка пригодится, если блокноты разложены по подпапкам (например, по стопкам Evernote) — подпапки станут разделами.\n      Стопку можно задать и в имени файла: <code>Стопка@@@Блокнот.enex</code>',
   'backup.title': 'Резервное копирование и перенос',
   'backup.sub': 'файл со всеми заметками',
   'enex.title': 'Перенос из Evernote',
-  'backup.last': 'Последняя резервная копия на этом устройстве: {date}',
-  'backup.never': 'Резервных копий на этом устройстве ещё не было',
+  'backup.last': 'Последняя резервная копия — {date}',
+  'backup.never': 'Резервных копий ещё не было',
   'backup.every.week': 'раз в неделю',
   'backup.every.month': 'раз в месяц',
   'backup.every.off': 'не напоминать',
@@ -1200,8 +1200,20 @@ window.STR = {
   'backup.next.week': 'Следующее напоминание — через неделю',
   'backup.next.month': 'Следующее напоминание — через месяц',
   'backup.failed': 'Копия не сохранилась: {why}',
-  'backup.bar.first': '<b>Сохрани резервную копию заметок у себя</b> Один файл со всеми заметками, изображениями, разделами и прогрессом тренировок',
-  'backup.bar.ago': '<b>Последняя резервная копия заметок — {n} {n|день|дня|дней} назад.</b> Сохрани свежую, чтобы новые заметки тоже были в безопасности',
+  'backup.bar.first': '<b>Сохрани резервную копию заметок у себя</b> Один ZIP-файл со всеми заметками, изображениями, разделами и прогрессом тренировок',
+  'backup.bar.previous': '<b>Последняя резервная копия заметок — {date}.</b> Сохрани свежую, чтобы последние изменения были и в твоей копии',
+  'backup.date.device': '{date} (сохранено на {device})',
+  'backup.device.android-phone': 'телефоне Android',
+  'backup.device.android-tablet': 'планшете Android',
+  'backup.device.iphone': 'iPhone',
+  'backup.device.ipad': 'iPad',
+  'backup.device.windows': 'компьютере с Windows',
+  'backup.device.mac': 'Mac',
+  'backup.device.linux': 'компьютере с Linux',
+  'backup.device.chromebook': 'Chromebook',
+  'backup.later.week': 'Напомнить через неделю',
+  'backup.later.month': 'Напомнить через месяц',
+  'backup.disable': 'Отключить напоминания',
   'backup.bar.save': 'Сохранить копию',
   'ann.maint': 'Технические работы',
   'ann.news': 'Новое',
@@ -2705,6 +2717,8 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .backup-bar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:var(--rad-l);padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.45}
 @media (min-width:761px){#guest-reader-bar{display:none}}
 .backup-bar p{margin:0;flex:1 1 260px}
+#backup-bar .bar{flex-wrap:wrap;justify-content:center;max-width:100%}
+@media (max-width:600px){#backup-bar .bar{margin-inline:auto}}
 .ann-bar{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}.ann-bar[hidden]{display:none}
 .ann-bar .backup-bar{margin:0;position:relative;padding-right:40px}
 .ann-bar .backup-bar.maint{background:color-mix(in oklab,var(--tc-orange) 14%,var(--bg,transparent));box-shadow:inset 4px 0 0 var(--tc-orange)}
@@ -6464,8 +6478,8 @@ function dataPanelHtml() {
       <input type="file" id="data-dir" webkitdirectory multiple hidden>
     </div>
     
-    ${(() => { const c = backupConf(); const [y, m, d] = (c.last || '').split('-').map(Number);
-      return `<p class="hint u-mt12" >${c.last ? tt('backup.last', { date: new Date(y, m - 1, d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: y === new Date().getFullYear() ? undefined : 'numeric' }) }) : tt('backup.never')}</p>
+    ${(() => { const c = backupConf();
+      return `<p class="hint u-mt12" >${c.copy ? tt('backup.last', { date: esc(backupDate(c.copy)) }) : tt('backup.never')}</p>
     <div class="opt-row u-mt8" ><label for="backup-every">${tt('backup.every')}</label>
       <select id="backup-every" class="ctl">${[['week', tt('backup.every.week')], ['month', tt('backup.every.month')], ['off', tt('backup.every.off')]].map(([v, l]) => `<option value="${v}" ${c.every === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
 `; })()}
@@ -6611,10 +6625,93 @@ function importConfirmBody(d, X, head, conflicts) {
       <button class="btn" id="data-import-cancel">${tt('btn.cancel')}</button>
     </div></div>`;
 }
-/* ---------- резервная копия у пользователя: файл со всем + напоминание (помним дату копии на этом устройстве) ---------- */
+/* ---------- резервная копия: ZIP скачивается локально, даты и выбор напоминания синхронизируются ---------- */
 const BACKUP_EVERY = { week: 7, month: 30, off: 0 };
-const backupConf = () => Object.assign({ last: '', snooze: '', every: 'month' }, store.get('backup.' + (S.uid || ''), {}));
-const backupSet = patch => store.set('backup.' + (S.uid || ''), Object.assign(backupConf(), patch));
+const BACKUP_FIELDS = ['copy', 'schedule', 'pause'];
+const BACKUP_DEVICES = {
+  'android-phone': tt('backup.device.android-phone'), 'android-tablet': tt('backup.device.android-tablet'),
+  iphone: tt('backup.device.iphone'), ipad: tt('backup.device.ipad'), windows: tt('backup.device.windows'),
+  mac: tt('backup.device.mac'), linux: tt('backup.device.linux'), chromebook: tt('backup.device.chromebook'),
+};
+const backupKey = () => 'backup.' + (S.uid || '');
+const backupDeviceId = () => 'backup-' + logDevice();
+const backupAccount = () => S.uid && S.db && !guestOn();
+const backupValidDate = date => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date));
+let backupDevices;
+
+function localBackup() {
+  const saved = store.get(backupKey(), {}) || {};
+  const data = Object.fromEntries(BACKUP_FIELDS.filter(key => saved[key]).map(key => [key, saved[key]]));
+  // Старый браузер знает дату, но не метку устройства и не время выбора интервала.
+  if (!data.copy && backupValidDate(saved.last)) data.copy = { date: saved.last, at: Date.parse(saved.last) };
+  if (!data.schedule && Object.hasOwn(BACKUP_EVERY, saved.every)) data.schedule = { every: saved.every, at: 0 };
+  if (!data.pause && backupValidDate(saved.snooze))
+    data.pause = { until: saved.snooze, at: Date.parse(addDays(saved.snooze, -7)) };
+  return data;
+}
+function mergeBackup(records) {
+  const merged = {};
+  // Старые настройки без отметки времени должны давать один результат на всех устройствах.
+  const order = { week: 1, month: 2, off: 3 };
+  const tie = (key, value) => key === 'schedule' ? order[value.every] || 0
+    : key === 'copy' ? value.date + ':' + (value.device || '') : value.until;
+  for (const data of records) for (const key of BACKUP_FIELDS) {
+    const value = data[key], prev = merged[key];
+    if (!Number.isFinite(value?.at)) continue;
+    if (!prev || value.at > prev.at || (value.at === prev.at && tie(key, value) > tie(key, prev))) merged[key] = value;
+  }
+  return merged;
+}
+function backupConf() {
+  const { copy, schedule, pause } = mergeBackup([localBackup(), ...(backupDevices?.values() || [])]);
+  return {
+    copy: backupValidDate(copy?.date) ? copy : null,
+    every: Object.hasOwn(BACKUP_EVERY, schedule?.every) ? schedule.every : 'month',
+    snooze: backupValidDate(pause?.until) && pause.at >= Math.max(copy?.at ?? 0, schedule?.at ?? 0) ? pause.until : '',
+  };
+}
+function publishBackup(data) {
+  if (!backupAccount() || !S.canWrite || !Object.keys(data).length) return;
+  S.db.doc(`data/users/${S.uid}/${backupDeviceId()}`).set(data).catch(e => toast(tt('err.failed', { why: e?.message || e })));
+}
+function backupSet(key, value) {
+  const data = mergeBackup([backupDevices?.get(backupDeviceId()) || {}, localBackup()]);
+  data[key] = { ...value, at: Date.now() };
+  store.set(backupKey(), data);
+  publishBackup(data);
+}
+function watchBackup() {
+  if (!backupAccount()) return;
+  S.db.collection(`data/users/${S.uid}`).onSnapshot(snap => {
+    const previous = JSON.stringify(backupConf());
+    const first = !backupDevices;
+    backupDevices = new Map(snap.docs.filter(d => /^backup-[a-z0-9]+$/.test(d.id)).map(d => [d.id, d.data()]));
+    if (first) {
+      const own = backupDevices.get(backupDeviceId()) || {};
+      const merged = mergeBackup([own, localBackup()]);
+      if (BACKUP_FIELDS.some(key => merged[key] !== own[key])) publishBackup(merged);
+    }
+    if (first || previous !== JSON.stringify(backupConf())) rerender();
+  }, () => { if (!backupDevices) backupDevices = new Map(); rerender(); });
+}
+function backupDevice() {
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) return /Mobile/i.test(ua) ? 'android-phone' : 'android-tablet';
+  if (/iPhone|iPod/i.test(ua)) return 'iphone';
+  if (isIOS()) return 'ipad';
+  if (/Windows/i.test(ua)) return 'windows';
+  if (/Macintosh|Mac OS X/i.test(ua)) return 'mac';
+  if (/CrOS/i.test(ua)) return 'chromebook';
+  if (/Linux/i.test(ua)) return 'linux';
+  return '';
+}
+function backupDate(copy) {
+  const [y, m, d] = copy.date.split('-').map(Number);
+  const date = new Date(y, m - 1, d).toLocaleDateString('ru-RU', {
+    day: 'numeric', month: 'long', year: y === new Date().getFullYear() ? undefined : 'numeric',
+  });
+  return Object.hasOwn(BACKUP_DEVICES, copy.device) ? tt('backup.date.device', { date, device: BACKUP_DEVICES[copy.device] }) : date;
+}
 /* zip без библиотек: сжатие — CompressionStream браузера (изображения и так сжаты — их кладём как есть) */
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 const crc32 = u8 => { let c = ~0; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
@@ -6691,7 +6788,7 @@ async function saveBackup() {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = `${window.NOTES_FLAVOR === 'public' ? 'retenote' : 'mynotes'}-${today()}.zip`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    backupSet({ last: today(), snooze: '' });
+    backupSet('copy', { date: today(), device: backupDevice() });
     const ev = backupConf().every;
     toast(tt('backup.saved') + (files.length > 1 ? tt(hasAttachments ? 'backup.saved.attachments' : 'backup.saved.img', { n: files.length - 1 }) : '')
       + (lost ? '. ' + tt(hasAttachments ? 'backup.saved.attachments.lost' : 'backup.saved.lost', { n: lost }) : '')
@@ -6730,15 +6827,13 @@ async function zipToBackup(file) {
   return d;
 }
 function backupDue() {
-  if (!window.NOTES_STANDALONE || !S.loaded.notes || !S.canWrite) return null;
+  if (!window.NOTES_STANDALONE || !S.loaded.notes || !S.canWrite || (backupAccount() && !backupDevices)) return null;
   const c = backupConf(), period = BACKUP_EVERY[c.every] || 0, t = today();
   if (!period || (c.snooze && c.snooze > t) || S.notes.size < 10) return null;
   // аккаунту от 7 дней: самая старая заметка (у старых заметок даты создания может не быть — они точно давние)
   const first = [...S.notes.values()].reduce((m, n) => ((n.created || '') < m ? n.created || '' : m), '9');
   if (first && daysBetween(dstr(new Date(first)), t) < 7) return null;
-  if (!c.last) return { never: true };
-  const ago = daysBetween(c.last, t);
-  return ago > period ? { ago } : null;
+  return !c.copy || daysBetween(c.copy.date, t) >= period ? c : null;
 }
 /* ---------- объявления всем (13.11): администратор пишет в админке, плашка как у напоминаний; закрытое лежит в настройках человека (едет на другие устройства) ---------- */
 const ANN_EVERY = 5 * 60e3, ANN_SHOW = 3, ANN_ORDER = { maint: 0, important: 1, news: 2 };
@@ -6779,13 +6874,14 @@ function renderBackupBar() {
   const bar = $('#backup-bar'); if (!bar) return;
   const due = backupDue();
   if (!due) { bar.hidden = true; bar.innerHTML = ''; return; }
-  bar.innerHTML = (due.never
-    ? `<p>${tt('backup.bar.first')}</p>`
-    : `<p>${tt('backup.bar.ago', { n: due.ago })}</p>`) +
-    `<div class="bar"><button class="btn primary" type="button" id="backup-save">${tt('backup.bar.save')}</button><button class="btn" type="button" id="backup-later">${tt('btn.later')}</button></div>`;
+  bar.innerHTML = (due.copy
+    ? `<p>${tt('backup.bar.previous', { date: esc(backupDate(due.copy)) })}</p>`
+    : `<p>${tt('backup.bar.first')}</p>`) +
+    `<div class="bar"><button class="btn primary" type="button" id="backup-save">${tt('backup.bar.save')}</button><button class="btn" type="button" id="backup-later">${tt(due.every === 'week' ? 'backup.later.week' : 'backup.later.month')}</button><button class="btn link-like" type="button" id="backup-off">${tt('backup.disable')}</button></div>`;
   bar.hidden = false;
   $('#backup-save').onclick = saveBackup;
-  $('#backup-later').onclick = () => { backupSet({ snooze: addDays(today(), 7) }); renderList(); };
+  $('#backup-later').onclick = () => { backupSet('pause', { until: addDays(today(), BACKUP_EVERY[due.every]) }); renderList(); };
+  $('#backup-off').onclick = () => { backupSet('schedule', { every: 'off' }); renderList(); };
 }
 /* ---------- установка приложением (PWA): своё окно, иконка на рабочем столе ---------- */
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -7093,7 +7189,7 @@ function wireDataPanel() {
   const p = $('#data-panel'); if (!p) return;
   p.ontoggle = () => { S.dataOpen = p.open; };
   $('#data-export').onclick = saveBackup;
-  $('#backup-every') && ($('#backup-every').onchange = e => { backupSet({ every: e.target.value, snooze: '' }); renderList(); });
+  $('#backup-every') && ($('#backup-every').onchange = e => { backupSet('schedule', { every: e.target.value }); renderList(); });
   const enexImport = async (list, e) => {
     const fs = [...list].filter(f => /\.enex$/i.test(f.name) && !f.name.startsWith('._') && !/(^|\/)__MACOSX\//.test(f.webkitRelativePath || ''));
     e.target.value = '';
@@ -13432,6 +13528,7 @@ async function boot() {
   }
   window.addEventListener('online', () => { if (notesRetryTimer) watchNotes(); });
   watchNotes();
+  watchBackup();
   if (S.uid) {
     srsCol().onSnapshot(snap => { S.srs = new Map(snap.docs.map(d => [d.id, d.data()])); S.loaded.srs = true; rerender(); },
       () => { S.loaded.srs = true; if (trainingRestore) rerender(); });
