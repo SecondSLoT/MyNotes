@@ -50,6 +50,7 @@ window.STR = {
   'land.pro.unlimited': 'заметки и разделы без ограничений',
   'land.pro.mb': '2\u00a0ГБ на заметки и файлы',
   'land.pro.pdf': 'прикрепление PDF, DOCX, XLSX и PPTX — до 10 МБ на файл',
+  'land.pro.templates': 'готовые и свои шаблоны заметок',
   'land.pro.versions': 'история версий — до 100 копий на заметку',
   'land.pro.spaces': 'общие разделы — до 10 участников',
   'land.pro.plus': 'тренировка «плюс»: пропуски, обратные карточки, статистика',
@@ -1084,9 +1085,9 @@ window.STR = {
   'plan.renew.trial': 'Пробный Pro действует до {date}. Оплаченный срок добавится к текущему',
   'plan.pro.details.failed': 'Не удалось открыть условия Pro. Вернись назад и попробуй ещё раз',
   'plan.pro.details': 'Полные условия Pro',
-  'plan.pro.short': 'В Pro неограниченное количество заметок и разделов, история версий и совместная работа',
-  'plan.pro.storage': 'В Pro доступно {size} на заметки и файлы, история версий и совместная работа',
-  'plan.pro': '<b>Pro</b> — заметки и разделы без ограничений, {size} на заметки и файлы, история версий — до 100 копий на заметку, общие разделы для совместной работы, тренировка «плюс» — пропуски, обратные карточки, статистика и настройка расписания, цветовые темы и чёрный фон, автопрокрутка текста на весь экран',
+  'plan.pro.short': 'В Pro неограниченное количество заметок и разделов, готовые и свои шаблоны заметок, история версий и совместная работа',
+  'plan.pro.storage': 'В Pro доступно {size} на заметки и файлы, а также готовые и свои шаблоны заметок, история версий и совместная работа',
+  'plan.pro': '<b>Pro</b> — заметки и разделы без ограничений, {size} на заметки и файлы, готовые и свои шаблоны заметок, история версий — до 100 копий на заметку, общие разделы для совместной работы, тренировка «плюс» — пропуски, обратные карточки, статистика и настройка расписания, цветовые темы и чёрный фон, автопрокрутка текста на весь экран',
   'plan.trial.on': 'Pro включён на {n} дней — без ограничений',
   'plan.meter.of': 'из {n}',
   'plan.meter.unlimited': 'без ограничений',
@@ -1210,8 +1211,10 @@ window.STR = {
   'backup.next.week': 'Следующее напоминание — через неделю',
   'backup.next.month': 'Следующее напоминание — через месяц',
   'backup.failed': 'Копия не сохранилась: {why}',
-  'backup.bar.first': '<b>Сохрани резервную копию заметок у себя</b> Один ZIP-файл со всеми заметками, изображениями, разделами и прогрессом тренировок',
-  'backup.bar.previous': '<b>Последняя резервная копия заметок — {date}.</b> Сохрани свежую, чтобы последние изменения были и в твоей копии',
+  'backup.bar.first.title': 'Сохрани резервную копию заметок у себя',
+  'backup.bar.first.body': 'Один ZIP-файл со всеми заметками, изображениями, разделами и прогрессом тренировок',
+  'backup.bar.previous.title': 'Последняя резервная копия заметок — {date}',
+  'backup.bar.previous.body': 'Сохрани свежую, чтобы последние изменения были и в твоей копии',
   'backup.date.device': '{date} (сохранено на {device})',
   'backup.device.android-phone': 'телефоне Android',
   'backup.device.android-tablet': 'планшете Android',
@@ -1221,10 +1224,12 @@ window.STR = {
   'backup.device.mac': 'Mac',
   'backup.device.linux': 'компьютере с Linux',
   'backup.device.chromebook': 'Chromebook',
-  'backup.later.week': 'Напомнить через неделю',
-  'backup.later.month': 'Напомнить через месяц',
-  'backup.disable': 'Отключить напоминания',
-  'backup.bar.save': 'Сохранить копию',
+  'backup.defer': 'Отложить',
+  'backup.deferred.week': 'Напомним через неделю',
+  'backup.deferred.month': 'Напомним через месяц',
+  'backup.more': 'Действия с напоминанием о копии',
+  'backup.disable': 'Отключить напоминания о копии',
+  'backup.disabled': 'Напоминания отключены',
   'ann.maint': 'Технические работы',
   'ann.news': 'Новое',
   'ann.important': 'Важно',
@@ -1512,6 +1517,8 @@ window.STR = {
   'dbg.a.autorenew': 'Pro с автопродлением',
   'dbg.a.remind': 'Письмо-напоминание себе',
   'dbg.mail.sent': 'Письмо отправлено',
+  'dbg.notice.show': 'Показать тестовое уведомление',
+  'dbg.notice.text': 'Тестовое уведомление',
   'dbg.done': 'Готово: {what}',
   'dbg.lim.set': 'Лимиты для тебя изменены',
   'dbg.lim.unset': 'Лимиты — как у всех',
@@ -1725,7 +1732,7 @@ window.STR = {
   'lp.pricing.16': 'Попробовать 14 дней бесплатно',
   'lp.pricing.17': 'Оплата за выбранный срок. Автопродление — только если включишь его сам. Пробный период — без привязки карты. Pro оформляется в приложении: «Настройки → Тариф». Условия — в <a href="/offer.html">оферте</a>',
   'lp.faq.1': 'Это бесплатно?',
-  'lp.faq.2': 'Да. Бесплатно — до <span data-free="notes">100</span> заметок и <span data-free="sections">20</span> разделов, <span data-free="mb">50</span> МБ на заметки и файлы, тренировка и синхронизация на всех устройствах. Pro снимает ограничения по количеству заметок и разделов и добавляет PDF и офисные вложения, совместную работу, расширенную тренировку и историю версий до 90 дней',
+  'lp.faq.2': 'Да. Бесплатно — до <span data-free="notes">100</span> заметок и <span data-free="sections">20</span> разделов, <span data-free="mb">50</span> МБ на заметки и файлы, тренировка и синхронизация на всех устройствах. Pro снимает ограничения по количеству заметок и разделов и добавляет PDF и офисные вложения, готовые и свои шаблоны заметок, совместную работу, расширенную тренировку и историю версий до 90 дней',
   'lp.faq.3': 'Обязательно пользоваться тренировкой?',
   'lp.faq.4': 'Нет. Тренировка включается для конкретного раздела, а без неё ReteNote — обычное приложение для заметок. Можно вести рецепты и рабочие записи и тренировать только английский',
   'lp.faq.5': 'Чем ReteNote отличается от Anki?',
@@ -2729,8 +2736,12 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .backup-bar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:var(--rad-l);padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.45}
 @media (min-width:761px){#guest-reader-bar{display:none}}
 .backup-bar p{margin:0;flex:1 1 260px}
-#backup-bar .bar{flex-wrap:wrap;justify-content:center;max-width:100%}
-@media (max-width:600px){#backup-bar .bar{margin-inline:auto}}
+#backup-bar:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px}
+#backup-bar p,.backup-actions{grid-column:1/-1}
+#backup-more{width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:var(--rad-m);background:none;color:var(--ink);font-size:22px;line-height:1}
+#backup-more:hover,#backup-more[aria-expanded=true]{background:var(--hover)}
+.backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:100%;margin-inline-start:auto}
+.backup-actions .btn{min-height:44px}
 .ann-bar{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}.ann-bar[hidden]{display:none}
 .ann-bar .backup-bar{margin:0;position:relative;padding-right:40px}
 .ann-bar .backup-bar.maint{background:color-mix(in oklab,var(--tc-orange) 14%,var(--bg,transparent));box-shadow:inset 4px 0 0 var(--tc-orange)}
@@ -4053,6 +4064,10 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
         <div class="list-actions"><button class="btn" type="button" id="desk-home-all" aria-controls="items" hidden>Все заметки</button><div class="note-split list-split"><button class="btn primary" id="new-note" title="+ Заметка">+ Заметка</button><button class="btn primary tpl-arrow" type="button" id="template-new" title="Создать из шаблона" aria-label="Создать из шаблона" aria-haspopup="dialog" hidden></button></div></div>
       </div>
       <div class="ann-bar" id="ann-bar" role="status" hidden></div>
+      <div class="backup-bar" id="debug-notice" role="status" hidden>
+        <p><b>Тестовое уведомление</b></p>
+        <div class="bar"><button class="btn" id="dbg-notice-close" type="button">Закрыть</button></div>
+      </div>
       <div class="backup-bar" id="guest-bar" role="status" hidden></div>
       <div class="backup-bar" id="imgq-bar" role="status" hidden></div>
       <div class="backup-bar" id="backup-bar" role="status" hidden></div>
@@ -5616,8 +5631,19 @@ function toast(msg, action) {
   const t = $('#toast');
   t.innerHTML = esc(window.withoutFinalPeriod(msg)) + (action ? ` <button class="toast-act" type="button">${esc(action.label)}</button>` : '');
   t.classList.toggle('has-act', !!action); t.classList.add('on');
-  if (action) t.querySelector('.toast-act').onclick = () => { t.classList.remove('on', 'has-act'); action.fn(); };
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on', 'has-act'), action ? 6000 : 2200);
+  const button = t.querySelector('.toast-act');
+  const hide = () => {
+    clearTimeout(toastT);
+    const wasFocused = button && document.activeElement === button;
+    t.classList.remove('on', 'has-act');
+    button?.remove();
+    if (wasFocused) action.returnFocus?.focus({ preventScroll: true });
+  };
+  if (button) {
+    button.onclick = () => { hide(); action.fn(); };
+    if (action.focus) button.focus({ preventScroll: true });
+  }
+  clearTimeout(toastT); toastT = setTimeout(hide, action ? 6000 : 2200);
 }
 async function setRef(id, val, undoable) {
   const n = S.notes.get(id); if (!n || !!n.ref === val) return;
@@ -6739,7 +6765,7 @@ function publishBackup(data) {
 }
 function backupSet(key, value) {
   const data = mergeBackup([backupDevices?.get(backupDeviceId()) || {}, localBackup()]);
-  data[key] = { ...value, at: Date.now() };
+  data[key] = { ...value, at: Math.max(Date.now(), (data[key]?.at || 0) + 1) };
   store.set(backupKey(), data);
   publishBackup(data);
 }
@@ -6933,18 +6959,70 @@ async function annLoad(force) {
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') annLoad(); });
 window.addEventListener('focus', () => annLoad());
+const debugNoticeKey = 'aw.debugNotice';
+let debugNoticeOwner = '';
+try {
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    debugNoticeOwner = sessionStorage.getItem(debugNoticeKey) || '';
+  }
+  sessionStorage.removeItem(debugNoticeKey);
+} catch {}
+// Передаём плашку при перезагрузке. Пока вкладка открыта, копировать из sessionStorage нечего.
+window.addEventListener('pagehide', e => {
+  if (e.persisted || !debugNoticeOwner) return;
+  try { sessionStorage.setItem(debugNoticeKey, debugNoticeOwner); } catch {}
+});
+function renderDebugNotice() {
+  $('#debug-notice').hidden = !(S.plan?.tester && S.uid && debugNoticeOwner === S.uid);
+}
+function setDebugNotice(owner = '') {
+  debugNoticeOwner = owner;
+  renderDebugNotice();
+}
+$('#dbg-notice-close').onclick = () => { setDebugNotice(); $('#m-lib').focus({ preventScroll: true }); };
 function renderBackupBar() {
   const bar = $('#backup-bar'); if (!bar) return;
   const due = backupDue();
+  const reminder = JSON.stringify(due);
+  if (!bar.hidden && bar.dataset.reminder === reminder) return;
+  if (S.menu?.kind === 'backup') closeMenu();
   if (!due) { bar.hidden = true; bar.innerHTML = ''; return; }
-  bar.innerHTML = (due.copy
-    ? `<p>${tt('backup.bar.previous', { date: esc(backupDate(due.copy)) })}</p>`
-    : `<p>${tt('backup.bar.first')}</p>`) +
-    `<div class="bar"><button class="btn primary" type="button" id="backup-save">${tt('backup.bar.save')}</button><button class="btn" type="button" id="backup-later">${tt(due.every === 'week' ? 'backup.later.week' : 'backup.later.month')}</button><button class="btn link-like" type="button" id="backup-off">${tt('backup.disable')}</button></div>`;
+  bar.dataset.reminder = reminder;
+  const title = due.copy ? tt('backup.bar.previous.title', { date: esc(backupDate(due.copy)) }) : tt('backup.bar.first.title');
+  bar.innerHTML = `<b>${title}</b><button type="button" id="backup-more" aria-label="${tt('backup.more')}" aria-haspopup="menu" aria-controls="card-menu" aria-expanded="false">⋯</button>
+    <p>${tt(due.copy ? 'backup.bar.previous.body' : 'backup.bar.first.body')}</p>
+    <div class="backup-actions"><button class="btn primary" type="button" id="backup-save">${tt('btn.save')}</button><button class="btn" type="button" id="backup-later">${tt('backup.defer')}</button></div>`;
   bar.hidden = false;
   $('#backup-save').onclick = saveBackup;
-  $('#backup-later').onclick = () => { backupSet('pause', { until: addDays(today(), BACKUP_EVERY[due.every]) }); renderList(); };
-  $('#backup-off').onclick = () => { backupSet('schedule', { every: 'off' }); renderList(); };
+  $('#backup-later').onclick = () => {
+    backupSet('pause', { until: addDays(today(), BACKUP_EVERY[due.every]) });
+    renderList();
+    toast(tt(due.every === 'week' ? 'backup.deferred.week' : 'backup.deferred.month'));
+  };
+  const more = $('#backup-more');
+  more.onclick = () => {
+    if (S.menu?.kind === 'backup') { closeMenu(true); return; }
+    S.menu = { kind: 'backup', anchor: more, listScroll: $('#items').scrollTop };
+    renderMenu();
+  };
+}
+function disableBackupReminder(keyboard) {
+  const { every } = backupConf(), uid = S.uid;
+  closeMenu();
+  if (every === 'off') return;
+  backupSet('schedule', { every: 'off' });
+  renderList();
+  toast(tt('backup.disabled'), {
+    label: tt('btn.undo2'),
+    focus: keyboard,
+    returnFocus: $('#m-lib'),
+    fn: () => {
+      if (S.uid !== uid || !S.canWrite || backupConf().every !== 'off') return;
+      backupSet('schedule', { every });
+      renderList();
+      if (keyboard) $('#backup-more')?.focus({ preventScroll: true });
+    },
+  });
 }
 /* ---------- установка приложением (PWA): своё окно, иконка на рабочем столе ---------- */
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -7338,8 +7416,11 @@ function wireAccMethods() {
   $('#unlink-yes') && ($('#unlink-yes').onclick = () => {
     const kind = M.unlink, name = S.accInfo.methods.find(m => m.kind === kind)?.name || '';
     $('#unlink-yes').disabled = true;
-    window.NOTES_UNLINK(kind).then(() => { M.unlink = null; S.accInfo = null; loadAccInfo(true); say(kind === 'password' ? tt('acc.unlinked.password') : tt('acc.unlinked', { name })); },
-      e => { M.unlink = null; say(e.message, true); });
+    window.NOTES_UNLINK(kind).then(() => {
+      M.unlink = null; S.accInfo = null; loadAccInfo(true);
+      say(kind === 'password' ? tt('acc.unlinked.password') : tt('acc.unlinked', { name }));
+      if (kind !== 'password') loadPlan();   // отвязка Яндекс ID или VK ID может изменить доступность пробного Pro
+    }, e => { M.unlink = null; say(e.message, true); });
   });
   $('#acc-setpass') && ($('#acc-setpass').onclick = () => { M.pass = true; M.msg = ''; redraw(); ($('#acc-email') || $('#acc-pass')).focus(); });
   $('#acc-pass-no') && ($('#acc-pass-no').onclick = () => { M.pass = false; redraw(); });
@@ -7702,24 +7783,38 @@ function openMenu(id, anchor) {
   if (anchor.matches('[data-more]')) anchor.setAttribute('aria-expanded', 'true');
 }
 function openSecMenu(id, anchor, mode) {
-  S.menu = { kind: 'sec', id, anchor, mode: mode || 'main' };
+  S.menu = { kind: 'sec', id, anchor, anchorRoot: anchor.closest('#rail, #chips, #items'), mode: mode || 'main' };
   renderMenu();
+}
+function sectionMenuAnchor(menu) {
+  if (menu.anchor.getClientRects().length) return menu.anchor;
+  const id = CSS.escape(menu.id ?? '');
+  const trigger = menu.anchor.matches('[data-secmore]') ? `[data-secmore="${id}"]` : `[data-sec="${id}"]`;
+  const replacement = menu.anchorRoot?.querySelector(trigger);
+  if (replacement?.getClientRects().length) return replacement;
+  const matches = document.querySelectorAll(`#chips [data-sec="${id}"], #rail [data-sec="${id}"], #items .tile[data-sec="${id}"]`);
+  return [...matches].find(element => element.getClientRects().length);
 }
 function closeMenu(refocus) {
   if (!S.menu) return;
   const { id, kind, anchor } = S.menu;
   S.menu = null; menuEl.hidden = true;
+  if (kind === 'backup') {
+    anchor.setAttribute('aria-expanded', 'false');
+    if (refocus) anchor.focus({ preventScroll: true });
+    return;
+  }
   if (kind) return;
   const trigger = anchor.matches('[data-more]') && anchor.isConnected
     ? anchor : $('#items').querySelector(`[data-more="${CSS.escape(id)}"]`);
   trigger?.setAttribute('aria-expanded', 'false');
   if (refocus) trigger?.focus({ preventScroll: true });
 }
-function placeMenu(anchorEl) {
+function placeMenu(anchorEl, alignEnd = false) {
   menuEl.hidden = false;
   const a = anchorEl.getBoundingClientRect();
   const w = menuEl.offsetWidth, h = menuEl.offsetHeight;
-  let left = Math.min(a.left, window.innerWidth - w - 8); left = Math.max(8, left);
+  let left = Math.min(alignEnd ? a.right - w : a.left, window.innerWidth - w - 8); left = Math.max(8, left);
   let top = a.bottom + 4; if (top + h > window.innerHeight - 8) top = Math.max(8, a.top - h - 4);
   menuEl.style.left = left + 'px'; menuEl.style.top = top + 'px';
   menuAboveKb();
@@ -7791,10 +7886,9 @@ function renderSecMenu() {
       <div class="sep" role="separator"></div>
       <button class="danger" data-act="sec-del" role="menuitem">${menuIcon(VICO.trash)}${tt('sec.del')}</button>`;
   }
-  const anchor = (M.id && document.querySelector(`#chips [data-sec="${CSS.escape(M.id)}"]`)?.offsetParent ? document.querySelector(`#chips [data-sec="${CSS.escape(M.id)}"]`) : null)
-    || (M.id && document.querySelector(`#rail .sec[data-sec="${CSS.escape(M.id)}"]`)?.offsetParent ? document.querySelector(`#rail .sec[data-sec="${CSS.escape(M.id)}"]`) : null)
-    || (M.anchor?.isConnected ? M.anchor : null) || $('#chip-add') || $('#list-title');
-  placeMenu(anchor);
+  const anchor = sectionMenuAnchor(M);
+  if (anchor) placeMenu(anchor);
+  else if (menuEl.hidden) { closeMenu(); return; }
   const inp = $('#sec-name'); if (inp) { inp.focus(); inp.select(); } else menuEl.querySelector('button:not([disabled])')?.focus();
 }
 // удалить раздел вместе с подразделами; заметки — в корзину. Заметка запоминает свой раздел и его родителей внутри удаляемого (gone):
@@ -7866,6 +7960,13 @@ function renderMenu() {
     const cur = sortMode(M.id);
     menuEl.innerHTML = `<div class="ask u-muted" >${tt(S.sections.has(M.id) ? 'sort.title.sec' : 'list.sort')}</div>` + SORTS.map(([k, l]) => `<button data-act="sort-set" data-sort="${k}" role="menuitemradio" aria-checked="${cur === k}"><span class="ico">${cur === k ? '✓' : ''}</span>${l}</button>`).join('');
     menuEl.hidden = false; placeMenu(M.anchor); menuEl.querySelector('[aria-checked="true"]')?.focus(); return;
+  }
+  if (M.kind === 'backup') {
+    menuEl.innerHTML = `<button id="backup-off" type="button" data-act="backup-off" role="menuitem">${tt('backup.disable')}</button>`;
+    placeMenu(M.anchor, true);
+    M.anchor.setAttribute('aria-expanded', 'true');
+    $('#backup-off').focus({ preventScroll: true });
+    return;
   }
   if (M.kind === 'bulk') { renderBulkMenu(); return; }
   const n = S.notes.get(M.id); if (!n) { closeMenu(); return; }
@@ -7939,6 +8040,7 @@ menuEl.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b || !S.menu) return;
   const id = S.menu.id; const act = b.dataset.act;
   if (S.menu.kind === 'bulk') { bulkMenuAct(act, b); return; }
+  if (S.menu.kind === 'backup') { if (act === 'backup-off') disableBackupReminder(e.detail === 0); return; }
   if (S.menu.kind === 'pick') { if (act === 'pick') { const n = S.notes.get(b.dataset.id); const f = S.menu.onPick; closeMenu(); if (n) f(n); } return; }
   if (S.menu.kind === 'sort') { if (act === 'sort-set') { const sec = S.menu.id; closeMenu(); setSortMode(sec, b.dataset.sort); } return; }
   if (S.menu.kind === 'sec') {
@@ -8008,8 +8110,10 @@ window.addEventListener('click', e => {
 }, true);
 window.addEventListener('contextmenu', e => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); } }, true);
 window.addEventListener('resize', () => { if (menuEl.querySelector('form')) { if (S.menu) renderMenuPositionOnly(); return; } closeMenu(); });
-function renderMenuPositionOnly() { const M = S.menu; const own = (M.mode === 'sub' || M.mode === 'new') && M.anchor?.isConnected;   // новый раздел/подраздел — у кнопки «+», а не у чипа родителя наверху
-  const a = own ? M.anchor : (M.id && document.querySelector(`#chips [data-sec="${CSS.escape(M.id)}"]`)) || M.anchor; if (a?.isConnected) placeMenu(a); }
+function renderMenuPositionOnly() {
+  const M = S.menu, anchor = M.kind === 'sec' ? sectionMenuAnchor(M) : M.anchor;
+  if (anchor?.isConnected) placeMenu(anchor);
+}
 $('#items').addEventListener('scroll', () => {
   // При тапе браузер может прокрутить список к кнопке и доставить событие уже после открытия меню.
   if (S.menu && S.menu.listScroll !== $('#items').scrollTop) closeMenu();
@@ -8781,6 +8885,7 @@ function dropEditorDraft(E) {
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
 // недавние, выбранный раздел; вид (тема) и прочее про устройство — остаются
 window.NOTES_LOCAL_CLEAR = function () {
+  setDebugNotice();
   clearTraining();
   window.NOTES_CLIPPER?.clear();
   $('#tpl-overlay')?.remove();
@@ -9805,6 +9910,7 @@ function newNote(direct = false, clip = null, template = null, card = null) {
     S.editing.clipId = clip.ticket;
   }
   if (template) {
+    S.editing.fromTemplate = true;
     const today = new Date();
     const expand = text => template.dateEnabled ? expandTemplateDates(text, today) : text;
     Object.assign(S.editing.draft, {title: expand(template.title), body: resetTemplateChecks(expand(template.body)), tags: template.tags});
@@ -10358,7 +10464,6 @@ function renderEditor(box) {
   box.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
     sync(); E.tab = b.dataset.tab; E.focusBody = E.tab !== 'prev'; store.set('edTab', E.tab); renderReader();
   });
-  $('#back').onclick = () => { if (E.saving) return; if ($('#lib').classList.contains('wide-edit')) { sync(); E.tab = 'edit'; renderReader(); } else { document.activeElement?.blur?.(); $('#lib').classList.remove('reading'); syncEditingClass(); } };
   const closeEditor = () => {
     const A = E.id ? editorAnchor(E) : null;
     const source = !E.id && E.cardSource?.id === S.noteId ? E.cardSource : null;
@@ -10379,6 +10484,18 @@ function renderEditor(box) {
     S.editing = null; trashNotes([id]);
   });
   const form = $('#ed');
+  const finishEditor = () => {
+    sync();
+    if (E.clipId) { saveDraft(E); closeEditor(); }
+    else if (E.live || draftDiffers(E.id, d)) form.requestSubmit();
+    else closeEditor();
+  };
+  $('#back').onclick = () => {
+    if (E.saving) return;
+    if (E.fromTemplate && !E.id) { finishEditor(); return; }
+    if ($('#lib').classList.contains('wide-edit')) { sync(); E.tab = 'edit'; renderReader(); }
+    else { document.activeElement?.blur?.(); $('#lib').classList.remove('reading'); syncEditingClass(); }
+  };
   let saveAnchor;
   form.addEventListener('pointerdown', e => {
     if (E.id && e.target.closest('button[type="submit"]')) saveAnchor = editorAnchor(E);
@@ -10392,10 +10509,7 @@ function renderEditor(box) {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); }
     else if ((e.key === 's' || e.key === 'ы' || e.code === 'KeyS') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); E.stay = true; form.requestSubmit(); }   // не текст интерфейса
     else if (e.key === 'Escape' && !e.defaultPrevented && !S.menu && !e.target.closest('#link-bar')) {
-      e.preventDefault(); sync();
-      if (E.clipId) { saveDraft(E); closeEditor(); }
-      else if (E.live || draftDiffers(E.id, d)) form.requestSubmit();
-      else closeEditor();
+      e.preventDefault(); finishEditor();
     }
   });
   E.sync = sync;   // openNote: свежий текст из полей (черновик пишется с задержкой 0,5 с)
@@ -10525,7 +10639,7 @@ function renderEditor(box) {
     S.noteId = id; store.set('note', id);
     if (stay) { E.id = id; if (!titleField.value.trim()) titleField.value = doc.title; titleField.setAttribute('aria-required', 'true'); S.notes.set(id, Object.assign({ id }, doc)); const eb = box.querySelector('.eyebrow'); if (eb) eb.textContent = tt('ed.editing'); renderList(); return; }
     S.editing = null; S.artJumpToCurrent = true; renderList();
-    if (background && wasNew && isPhone() && !E.leaving) {
+    if ((background || E.fromTemplate) && wasNew && isPhone() && !E.leaving) {
       if (!currentList().list.some(note => note.id === id)) selectSection(doc.section || 'all');
       $('#lib').classList.remove('reading');
     }
@@ -12026,11 +12140,17 @@ const planLimit = kind => !planOn() ? Infinity : (S.plan.limits[kind] ?? Infinit
 // в лимиты идут только свои заметки и разделы (общие разделы чужих — в лимитах их владельцев)
 const ownCount = m => { let k = 0; for (const x of m.values()) { const sp = m === S.notes ? spaceOfNote(x) : spaceOfSection(x.id); if (!sp || sp.role === 'owner') k++; } return k; };
 const planUsed = kind => kind === 'notes' ? ownCount(S.notes) : kind === 'sections' ? ownCount(S.sections) : (S.plan?.usage?.bytes || 0);
+let planLoadId = 0;
 async function loadPlan() {
   if (!window.NOTES_PLAN) return;
+  const loadId = ++planLoadId;
   S.planAt = Date.now();
+  let plan;
+  try { plan = await window.NOTES_PLAN(); } catch { return; }
+  if (loadId !== planLoadId) return;
   const wasPushTest = S.plan?.pushTestKey;
-  try { S.plan = await window.NOTES_PLAN(); } catch { return; }
+  S.plan = plan;
+  renderDebugNotice();
   updateTemplateButtons();
   if (wasPushTest !== S.plan.pushTestKey && S.mode === 'lib' && !S.editing) renderReader();
   if (S.plan.pushTestKey && !pushTestRegistration && navigator.serviceWorker)
@@ -12695,6 +12815,7 @@ function debugPanelHtml() {
     <summary>${tt('dbg.title')}${H[0]} <span>· ${tt('dbg.sub')}</span></summary>
     ${H[1]}
     <p class="dbg-now">${tt('dbg.now', { now: esc(now), trial: tt(P.trialUsed ? 'dbg.was' : 'dbg.wasnt'), auto: tt(P.autorenew ? 'dbg.on.n' : 'dbg.off.n'), plans: tt(P.enabled ? 'dbg.on.p' : 'dbg.off.p') })}</p>
+    <div class="dbg-row"><button class="btn" type="button" id="dbg-test-notice">${tt('dbg.notice.show')}</button></div>
     ${tog('plans', tt('dbg.plans'), d.plans ? '' : tt(P.enabled ? 'dbg.plans.on' : 'dbg.plans.off'))}
     ${tog('recurring', tt('dbg.recurring'), tt(P.recurringReady && !d.recurring ? 'dbg.recurring.on' : 'dbg.recurring.off'))}
     ${tog('pay_test', tt('dbg.paytest'), tt(P.payTest ? 'dbg.paytest.on' : d.pay_test ? 'dbg.paytest.broken' : 'dbg.paytest.off'))}
@@ -12711,6 +12832,13 @@ function debugPanelHtml() {
 function wireDebugPanel() {
   const p = $('#debug-panel'); if (!p) return;
   p.ontoggle = () => { S.debugOpen = p.open; };
+  p.querySelector('#dbg-test-notice').onclick = () => {
+    if (!S.plan?.tester || !S.uid) return;
+    setDebugNotice(S.uid);
+    $('#lib').classList.remove('reading');
+    setMode('lib');
+    $('#dbg-notice-close').focus();
+  };
   const go = async (body, msg) => {
     p.querySelectorAll('button, input').forEach(x => x.disabled = true);
     try {
