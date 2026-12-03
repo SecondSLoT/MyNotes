@@ -10544,7 +10544,15 @@ function renderEditor(box) {
   });
   $('#dr-restore') && ($('#dr-restore').onclick = () => { const dr = E.draftOffer; E.draftOffer = null; Object.assign(d, { title: dr.title, section: S.sections.has(dr.section) ? dr.section : d.section, tags: dr.tags || [], ref: !!dr.ref, body: dr.body, exactAnswer: draftExact(dr, S.notes.get(E.id)) }); renderReader(); });
   $('#dr-drop') && ($('#dr-drop').onclick = () => { E.draftOffer = null; dropDraft(E.id); renderReader(); });
-  if (E.anchor) requestAnimationFrame(() => applyEditAnchor(E));
+  if (E.anchor) {
+    // Пользователь успел выбрать другое поле до первого кадра редактора.
+    const cancelAnchor = () => { E.anchor = null; };
+    form.addEventListener('focusin', cancelAnchor, { once: true });
+    requestAnimationFrame(() => {
+      form.removeEventListener('focusin', cancelAnchor);
+      if (form.isConnected && S.editing === E) applyEditAnchor(E);
+    });
+  }
   if (E.live) { liveStatus(E); requestAnimationFrame(() => livePeers(E)); }
   const setSaving = E.setSaving = busy => {
     E.saving = busy;
