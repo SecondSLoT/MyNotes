@@ -4061,13 +4061,14 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   html:has(#note-print),body:has(> #note-print){display:block!important;position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:white!important;color:black!important}
   body:has(> #note-print)>:not(#note-print){display:none!important}
   #note-print{
+    --print-ink:#111;--print-table-line:#999;
     --tc-red:#a92323;--tc-orange:#9c4600;--tc-green:#24672a;--tc-blue:#1565c0;--tc-purple:#7b1fa2;--tc-gray:#545b56;
-    display:block;color-scheme:light;color:#111;background:white;font:11pt/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+    display:block;color-scheme:light;color:var(--print-ink);background:white;font:11pt/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
   #note-print h1,#note-print h2,#note-print h3,#note-print h4{break-after:avoid;line-height:1.2}
   #note-print p,#note-print li{orphans:3;widows:3}
   #note-print pre{white-space:pre-wrap;overflow-wrap:anywhere}
   #note-print table{border-collapse:collapse;table-layout:fixed;width:100%}
-  #note-print th,#note-print td{border:1px solid #999;padding:4pt;vertical-align:top}
+  #note-print th,#note-print td{border:1px solid var(--print-table-line);padding:4pt;vertical-align:top}
   #note-print tr,#note-print img{break-inside:avoid}
   #note-print img{max-width:100%;max-height:80vh;height:auto;object-fit:contain}
   #note-print a{color:inherit;text-decoration:underline}
