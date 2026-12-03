@@ -97,6 +97,10 @@ window.STR = {
   'guest.dlg.1': 'Ты работаешь без входа, поэтому заметки лежат только в этом браузере. Они пропадут, если очистить данные сайта, и не появятся на других устройствах',
   'guest.dlg.2': 'Войди через Яндекс ID или VK ID — заметки перенесутся в аккаунт, будут храниться на сервере и открываться на любом устройстве. Это бесплатно',
   'guest.in': 'Войти и сохранить в аккаунте',
+  'notepad.name': 'Онлайн-блокнот',
+  'notepad.heading': 'Онлайн-блокнот без регистрации и рекламы',
+  'notepad.description': 'Начни писать заметку прямо в браузере без регистрации и рекламы. Создавай записи и списки дел. После входа синхронизируй заметки между устройствами',
+  'notepad.storage': 'Без входа заметки хранятся только в браузере на этом устройстве и могут пропасть при очистке данных сайта',
   'guest.in.short': 'Войти',
   'guest.stay': 'Продолжить без входа',
   'guest.bar.direct': 'Без входа заметки хранятся в этом браузере. Войди, чтобы синхронизировать их между устройствами и не потерять при очистке данных сайта',
@@ -1596,6 +1600,9 @@ window.STR = {
   // ===== Лендинг (главная retenote.ru): разметка по порядку блоков
   'lp.n.hero.title': 'Заметки онлайн. Всё важное под рукой',
   'lp.n.hero.lead': 'Записывай мысли, составляй списки дел, храни идеи и рабочие записи. Начни писать без регистрации, а после входа продолжай на других устройствах',
+  'lp.n.start.benefits': 'Бесплатно · Без регистрации · Без рекламы',
+  'lp.pricing.adFree': 'без рекламы',
+  'lp.pricing.intro': 'Твои заметки. Ничего лишнего. Без рекламы даже на бесплатном тарифе',
   'lp.n.start': 'Начать писать',
   'lp.n.account': 'Создать бесплатный аккаунт',
   'lp.n.guest.note': 'Без входа заметки хранятся только в браузере на этом устройстве',
@@ -2677,6 +2684,10 @@ a{color:var(--accent)}
 .brand b{color:var(--accent);font-weight:600}
 .brand-home{color:inherit;text-decoration:none}
 .editor-home{display:none}
+#notepad-intro{margin-top:12px}
+#notepad-intro h1{font-size:clamp(17px,2vw,22px);line-height:1.25}
+#notepad-intro p{margin:4px 0 0}
+#notepad-intro button{color:var(--accent);font:inherit;text-decoration:underline;background:none;border:0;cursor:pointer}
 @media (max-width:760px), (max-height:500px) and (pointer:coarse){
   .editor-home{display:inline;margin-inline-start:auto;text-align:end;font-size:13px}
 }
@@ -8610,6 +8621,9 @@ function renderReader(scrollTop) {
   editorToolbarObserver?.disconnect();
   if (colorPop?.editorTrigger) closeColorPop();
   const wasEditing = document.body.classList.contains('editing');
+  if (!S.editing && notepadIntro?.closest('.doc')) {
+    history.replaceState(history.state, '', '/app/' + location.search + location.hash);
+  }
   syncEditingClass(); histSync();   // редактор новой заметки закрылся (сохранили) — теперь это обычная открытая заметка со своей записью истории
   // вышли из редактора с открытой клавиатурой: убрать фокус (клавиатура закрывается), иначе на телефоне видимая область остаётся сдвинутой и шапка уезжает за верх экрана
   if (wasEditing && !S.editing) { const ae = document.activeElement; if (ae && ae !== document.body && /^(INPUT|TEXTAREA)$/.test(ae.tagName) || ae?.isContentEditable) ae.blur(); window.scrollTo(0, 0); }
@@ -10345,6 +10359,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
   $('#link-url').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); linkOk(); return; } if (e.key === 'Escape') { e.preventDefault(); lb.hidden = true; vis?.focus(); restoreSel(); } });
 }
 
+const notepadIntro = document.getElementById('notepad-intro');
 function renderEditor(box) {
   const E = S.editing, d = E.draft;
   E.exactOpen ??= !!d.exactAnswer;
@@ -10393,6 +10408,10 @@ function renderEditor(box) {
         ${E.id ? (E.confirmDel ? `<span class="confirm ed-del-confirm" role="group" aria-labelledby="ed-del-message"><span id="ed-del-message">${tt('ed.del.ask')}</span><button class="btn danger" type="button" id="ed-del-yes">${tt('bulk.del')}</button><button class="btn" type="button" id="ed-del-no">${tt('btn.no')}</button></span>` : `<button class="btn danger" type="button" id="ed-del" title="${tt('bulk.del')}" aria-label="${tt('bulk.del')}"><span class="ed-del-t">${tt('bulk.del')}</span><span class="ed-del-i" aria-hidden="true">${VICO.trash}</span></button>`) : ''}
       </div>
     </form>`;
+  if (notepadIntro && location.pathname.startsWith('/online-notepad/') && window.NOTES_GUEST_DIRECT_NOTE && !E.id) {
+    box.querySelector('#ed').before(notepadIntro);
+    notepadIntro.querySelector('button').onclick = guestLogin;
+  }
   const ta = $('#ed-body'), vis = $('#ed-prev');
   for (const field of [ta, vis]) if (field) {
     for (const event of ['focus', 'input', 'click']) field.addEventListener(event, e => {
