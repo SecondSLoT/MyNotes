@@ -98,9 +98,9 @@ window.STR = {
   'guest.dlg.2': 'Войди через Яндекс ID или VK ID — заметки перенесутся в аккаунт, будут храниться на сервере и открываться на любом устройстве. Это бесплатно',
   'guest.in': 'Войти и сохранить в аккаунте',
   'notepad.name': 'Онлайн-блокнот',
-  'notepad.heading': 'Онлайн-блокнот без регистрации и рекламы',
-  'notepad.description': 'Начни писать заметку прямо в браузере без регистрации и рекламы. Создавай записи и списки дел. После входа синхронизируй заметки между устройствами',
-  'notepad.storage': 'Без входа заметки хранятся только в браузере на этом устройстве и могут пропасть при очистке данных сайта',
+  'notepad.title': 'Онлайн-блокнот без регистрации — ReteNote',
+  'notepad.description': 'Бесплатный онлайн-блокнот без регистрации и рекламы. Создавай заметки и списки дел прямо в браузере. После входа синхронизируй записи между устройствами',
+  'notepad.storage': 'Без входа заметки хранятся только в этом браузере',
   'guest.in.short': 'Войти',
   'guest.stay': 'Продолжить без входа',
   'guest.bar.direct': 'Без входа заметки хранятся в этом браузере. Войди, чтобы синхронизировать их между устройствами и не потерять при очистке данных сайта',
@@ -221,6 +221,11 @@ window.STR = {
   'attachment.type': 'Выбери файл PDF, DOCX, XLSX или PPTX',
   'attachment.office.invalid': 'Файл повреждён или не соответствует формату документа',
   'pdf.attach': 'Прикрепить файл',
+  'note.export': 'Экспорт',
+  'print.note': 'Печать / PDF',
+  'print.pro': 'Печать заметки и сохранение в PDF доступны в Pro',
+  'print.preparing': 'Готовим изображения для печати…',
+  'print.failed': 'Не удалось подготовить заметку к печати. Проверь загрузку изображений и попробуй ещё раз',
   'pdf.pro': 'PDF и офисные документы доступны в Pro',
   'pdf.type': 'Выбери файл PDF',
   'pdf.damaged': 'PDF повреждён или не полностью скачан',
@@ -432,7 +437,25 @@ window.STR = {
   'note.pin': 'В избранное',
   'note.tags.menu': 'Теги…',
   'note.history': 'История версий',
-  'tpl.from': 'Создать из шаблона',
+  'daily.actions': 'Варианты создания заметки',
+  'daily.today': 'Сегодня',
+  'daily.draft': 'Черновик',
+  'daily.entries': 'Ежедневные записи',
+  'daily.settings': 'Настроить ежедневные записи',
+  'daily.section': 'Раздел для новых записей',
+  'daily.journal': 'Дневниковая запись',
+  'daily.journal.body': '## События дня\n\n## Мысли\n\n## На завтра',
+  'daily.template': 'Шаблон для новых записей',
+  'daily.blank': 'Без шаблона',
+  'daily.start.blank': 'Начать без шаблона',
+  'daily.conflict.trash': 'Запись «{title}» осталась в корзине, а твой черновик сохранён как отдельная заметка',
+  'daily.deleted': 'Запись за сегодня в корзине',
+  'daily.empty': 'Здесь появятся записи, сохранённые через «Сегодня»',
+  'daily.section.changed': 'Раздел изменился. Проверь раздел перед сохранением',
+  'md.file.import': 'Импортировать Markdown…',
+  'md.file.export': 'Скачать как .md',
+  'md.file.invalid': 'Выбери текстовый файл .md или .markdown в UTF-8 длиной до 500 000 символов',
+  'md.file.section': 'Раздел удалён. Выбери другой раздел',
   'tpl.menu': 'Сохранить как шаблон',
   'tpl.title': 'Шаблоны заметок',
   'tpl.preview': 'Посмотреть пример',
@@ -1025,8 +1048,11 @@ window.STR = {
   'set.ed.original': 'Загружать изображения в исходном качестве',
   'set.ed.original.advice': 'Обычно разница в качестве незаметна, а сжатие экономит место. Включай загрузку оригиналов, только если важна максимальная детализация',
   'set.ed.original.help': 'JPEG, PNG и WebP до 10 МБ. Вставка из буфера работает как обычно',
-  'push.test.requested': 'Последний push в этом браузере: {time}. Браузер принял уведомление для показа',
+  'push.test.requested': 'Последний push в этом браузере: {time}. Браузер получил push и запросил показ. Появление баннера система не подтверждает',
   'push.test.failedDisplay': 'Последний push в этом браузере: {time}. Браузер получил его, но не смог показать уведомление',
+  'push.test.display': 'Проверить показ на этом устройстве',
+  'push.test.display.body': 'Проверка показа уведомлений на этом устройстве',
+  'push.test.display.requested': 'Запросили показ. Проверь баннер и центр уведомлений устройства',
   'push.test.device': 'Подключить это устройство',
   'push.test.connected': 'Этот браузер подключён к напоминаниям',
   'push.test.start': 'Пробное напоминание',
@@ -2684,10 +2710,11 @@ a{color:var(--accent)}
 .brand b{color:var(--accent);font-weight:600}
 .brand-home{color:inherit;text-decoration:none}
 .editor-home{display:none}
-#notepad-intro{margin-top:12px}
-#notepad-intro h1{font-size:clamp(17px,2vw,22px);line-height:1.25}
+#notepad-intro{margin-top:4px;display:flex;align-items:baseline;gap:8px}
+#notepad-intro summary{cursor:pointer}
+.editor-head h1.eyebrow{margin:0}
 #notepad-intro p{margin:4px 0 0}
-#notepad-intro button{color:var(--accent);font:inherit;text-decoration:underline;background:none;border:0;cursor:pointer}
+#notepad-intro button{color:var(--accent);text-decoration:underline;background:none;border:0;cursor:pointer}
 @media (max-width:760px), (max-height:500px) and (pointer:coarse){
   .editor-home{display:inline;margin-inline-start:auto;text-align:end;font-size:13px}
 }
@@ -2835,6 +2862,7 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .tpl-sheet .bar{display:flex;flex-wrap:wrap;gap:8px}
 .tpl-sheet .tpl-footer{flex-wrap:nowrap;justify-content:flex-end;align-items:stretch}
 .tpl-sheet .tpl-footer:empty{display:none}
+.tpl-list + .daily-commands{border-top:1px solid var(--line);padding-top:10px;justify-content:flex-end}
 .tpl-sheet .tpl-footer button,.tpl-example-actions button{flex:1}
 .tpl-sheet .tpl-footer button:only-child{flex:0 1 auto}
 .tpl-sheet:has(#tpl-editor){max-width:760px}
@@ -4028,6 +4056,22 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 .note-split>.tpl-arrow[hidden]{display:none}
 .tpl-arrow .chev{width:16px;height:16px;transform:rotate(90deg)}
 @media(max-width:760px){.help-overlay.tpl-picker{align-items:flex-end;padding-bottom:env(safe-area-inset-bottom,0px)}.tpl-picker .tpl-sheet{margin:0;max-height:85dvh}}
+#note-print{display:none}
+@media print{
+  html:has(#note-print),body:has(> #note-print){display:block!important;position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:white!important;color:black!important}
+  body:has(> #note-print)>:not(#note-print){display:none!important}
+  #note-print{
+    --tc-red:#a92323;--tc-orange:#9c4600;--tc-green:#24672a;--tc-blue:#1565c0;--tc-purple:#7b1fa2;--tc-gray:#545b56;
+    display:block;color-scheme:light;color:#111;background:white;font:11pt/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+  #note-print h1,#note-print h2,#note-print h3,#note-print h4{break-after:avoid;line-height:1.2}
+  #note-print p,#note-print li{orphans:3;widows:3}
+  #note-print pre{white-space:pre-wrap;overflow-wrap:anywhere}
+  #note-print table{border-collapse:collapse;table-layout:fixed;width:100%}
+  #note-print th,#note-print td{border:1px solid #999;padding:4pt;vertical-align:top}
+  #note-print tr,#note-print img{break-inside:avoid}
+  #note-print img{max-width:100%;max-height:80vh;height:auto;object-fit:contain}
+  #note-print a{color:inherit;text-decoration:underline}
+}
 </style>
 
 <div class="app">
@@ -4072,7 +4116,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
       <div class="list-head">
         <div class="list-heading"><h2 id="list-title">Все заметки</h2><span class="count" id="list-count"></span></div>
         <div class="list-tools"><button class="btn icon-btn" id="sort-btn" title="Сортировка" aria-label="Сортировка" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M4.5 2.5v11M2 11l2.5 2.5L7 11M11.5 13.5v-11M9 5l2.5-2.5L14 5"/></svg></button><button class="btn icon-btn" id="tags-btn" hidden aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M6.2 2.5L5 13.5M11 2.5l-1.2 11M2.5 6h11M2.2 10h11"/></svg></button><button class="btn icon-btn" id="read-all" title="Читать все заметки списка подряд, одной статьёй" aria-label="Читать подряд"><svg viewBox="0 0 16 16"><path d="M8 3.5C6.5 2.5 4 2.2 1.5 2.5v10c2.5-.3 5 0 6.5 1 1.5-1 4-1.3 6.5-1v-10C12 2.2 9.5 2.5 8 3.5zM8 3.5v10"/></svg><span>Подряд</span></button><button class="btn icon-btn" id="select-btn" title="Выбрать несколько заметок" aria-label="Выбрать" aria-pressed="false"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 8.2l2 2 4-4.4"/></svg><span>Выбрать</span></button></div>
-        <div class="list-actions"><button class="btn" type="button" id="desk-home-all" aria-controls="items" hidden>Все заметки</button><div class="note-split list-split"><button class="btn primary" id="new-note" title="+ Заметка">+ Заметка</button><button class="btn primary tpl-arrow" type="button" id="template-new" title="Создать из шаблона" aria-label="Создать из шаблона" aria-haspopup="dialog" hidden></button></div></div>
+        <div class="list-actions"><button class="btn" type="button" id="desk-home-all" aria-controls="items" hidden>Все заметки</button><div class="note-split list-split"><button class="btn primary" id="new-note" title="+ Заметка">+ Заметка</button><button class="btn primary tpl-arrow" type="button" id="template-new" title="Варианты создания заметки" aria-label="Варианты создания заметки" aria-haspopup="dialog" hidden></button></div></div>
       </div>
       <div class="ann-bar" id="ann-bar" role="status" hidden></div>
       <div class="backup-bar" id="debug-notice" role="status" hidden>
@@ -4859,14 +4903,19 @@ function prepVisTasks(root) {
     const nx = cb.nextSibling; cb.remove(); if (nx && nx.nodeType === 3) nx.nodeValue = nx.nodeValue.replace(/^\s+/, '');
   });
 }
-function fixImgs(root) {
+function githubImageSource(src) {
+  if (!/^img\//.test(src)) return '';
+  const {repo, branch} = ghConf();
+  return repo ? `https://raw.githubusercontent.com/${repo}/${branch}/${src}` : '';
+}
+function fixImgs(root, retryOnError = true) {
   root.querySelectorAll('img').forEach(img => {
     const orig = img.dataset.src || img.getAttribute('src') || '';
     if (localImages[orig]) { img.dataset.src = orig; img.src = localImages[orig]; return; }
-    const gh = ghConf();
-    if (gh.repo && /^img\//.test(orig)) img.onerror = () => {
+    const fallback = retryOnError && githubImageSource(orig);
+    if (fallback) img.onerror = () => {
       if (img.dataset.rawTried) return; img.dataset.rawTried = '1'; img.dataset.src = orig;
-      img.src = `https://raw.githubusercontent.com/${gh.repo}/${gh.branch}/${orig}`; // not on Pages yet: take it straight from the repo
+      img.src = fallback;
     };
   });
 }
@@ -4892,6 +4941,8 @@ window.addEventListener('notes-sync', e => { if (e.detail && e.detail.stale === 
 const IMG_MAX_BYTES = 5 * 1048576;   // как на сервере (проверка изображений в plans.pb.js)
 const ORIGINAL_IMG_MAX_BYTES = 10 * 1048576;
 const originalImageType = type => /^(image\/jpeg|image\/png|image\/webp)$/.test(type);
+// Новые загрузки оригиналов отложены до обсуждения Premium.
+const IMAGE_ORIGINALS_ENABLED = false;
 const imageOriginalsPro = () => window.NOTES_FLAVOR === 'public' && planOn() && !!S.plan.pro && !guestOn();
 const ATTACHMENT_MAX_BYTES = 10 * 1048576;
 const ATTACHMENT_MIME = {
@@ -5017,7 +5068,7 @@ function insertUpload(file, at, selected = false) {
   const type = imgType(file), why = imgReject(file, type);
   if (why) { toast(tt('img.failed', { why })); return; }
   if (file.type !== type) file = new File([file], file.name, { type });
-  let original = selected && imageOriginalsPro() && !!S.settings.imageOriginals && originalImageType(type);
+  let original = IMAGE_ORIGINALS_ENABLED && selected && imageOriginalsPro() && !!S.settings.imageOriginals && originalImageType(type);
   if (original && file.size > ORIGINAL_IMG_MAX_BYTES) {
     if (!confirm(tt('img.original.big', { name: file.name, mb: ORIGINAL_IMG_MAX_BYTES / 1048576 }))) return;
     original = false;
@@ -5368,6 +5419,56 @@ function renderMd(src) {
   const html = marked.parse(src, { gfm: true, breaks: true });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
   return purifier.sanitize(html, { ADD_ATTR: ['target'] });
 }
+async function printNote(note) {
+  if (!plusOn()) { showPlanDialog('note-print'); return; }
+  if (!note || document.getElementById('note-print')) return;
+  const uid = S.uid, root = document.createElement('article');
+  root.id = 'note-print';
+  root.innerHTML = `<h1>${esc(noteTitle(note))}</h1>${renderMd(note.body)}`;
+  document.body.append(root);
+  fixImgs(root, false);
+  const title = document.title;
+  let printing = false, timer;
+  function cleanup() {
+    clearTimeout(timer);
+    root.remove();
+    if (printing) document.title = title;
+    window.removeEventListener('afterprint', cleanup);
+    window.removeEventListener('pagehide', cleanup);
+    window.removeEventListener('pointerdown', cleanup, true);
+    window.removeEventListener('keydown', cleanup, true);
+  }
+  window.addEventListener('pagehide', cleanup);
+  window.addEventListener('pointerdown', cleanup, true);
+  window.addEventListener('keydown', cleanup, true);
+  try {
+    const images = [...root.querySelectorAll('img')];
+    if (images.length) {
+      toast(tt('print.preparing'));
+      await Promise.race([
+        Promise.all(images.map(async img => {
+          try { await img.decode(); }
+          catch (error) {
+            const fallback = githubImageSource(img.dataset.src || img.getAttribute('src') || '');
+            if (!fallback || !root.isConnected) throw error;
+            img.src = fallback;
+            await img.decode();
+          }
+        })),
+        new Promise((_, reject) => { timer = setTimeout(reject, 15000); })
+      ]);
+      clearTimeout(timer);
+    }
+    if (!root.isConnected || S.uid !== uid || !plusOn()) { cleanup(); return; }
+    printing = true;
+    document.title = noteTitle(note);
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+  } catch {
+    if (root.isConnected) toast(tt('print.failed'));
+    cleanup();
+  }
+}
 function decorateAttachment(a, editable = false) {
   const ext = attachmentExt(a.getAttribute('href'));
   a.classList.add(ext === 'pdf' ? 'pdf-link' : 'office-link');
@@ -5683,6 +5784,8 @@ let addingSection = false, renamingSection = null;
 const CH_L = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>', CH_R = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const FOLDER_ICO = '<svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>';   // цвет — от темы (--accent)
 const VICO = {
+  export: '<svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>',
+  print: '<svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>',
   all: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
   eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
   fav: '<svg viewBox="0 0 24 24"><path d="M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z"/></svg>',
@@ -6082,10 +6185,10 @@ function renderRailTiles() {
 }
 const firstNoteAction = () => window.NOTES_FLAVOR === 'public' && S.canWrite && S.loaded.settings &&
   S.loaded.sections && !S.guestBusy && S.section === 'all' && !S.tag && !S.notes.size && !S.sections.size && !S.trash.size;
-const firstNoteHtml = () => `<div class="empty-state"><div class="note-split"><button class="btn primary" type="button" data-first-note>${tt('onb.first')}</button>${window.NOTES_TEMPLATES ? `<button class="btn primary tpl-arrow" type="button" data-first-template aria-label="${tt('tpl.from')}" title="${tt('tpl.from')}" aria-haspopup="dialog" ${templatesShown() && S.plan?.pro ? '' : 'hidden'}>${CH_R}</button>` : ''}</div></div>`;
+const firstNoteHtml = () => `<div class="empty-state"><div class="note-split"><button class="btn primary" type="button" data-first-note>${tt('onb.first')}</button><button class="btn primary tpl-arrow" type="button" data-first-template aria-label="${tt('daily.actions')}" title="${tt('daily.actions')}" aria-haspopup="dialog">${CH_R}</button></div></div>`;
 $('#items').addEventListener('click', e => {
   if (e.target.closest('[data-first-note]')) $('#new-note').click();
-  const template = e.target.closest('[data-first-template]'); if (template) openTemplates(template);
+  const template = e.target.closest('[data-first-template]'); if (template) openNoteActions(template);
 });
 let listMarkup = '';
 function setListContent(html) {
@@ -6148,7 +6251,7 @@ function renderHome(cl) {
     ${addSub ? `<div class="tiles tiles-add">${addSub}</div>` : ''}
     ${flatHtml}
     ${!first && !flat && !subs.length && !notes.length ? `<p class="hint home-empty">${tt('home.empty')}</p>` : ''}
-    ${sel || desk || first ? '' : `<div class="home-bar">${virt || S.tag ? '' : `<button class="btn" id="home-all" aria-pressed="${flat}">${flat ? FOLDER_ICO + tt('home.folders') : flatLabel}</button>`}${S.canWrite && !trash ? `<div class="note-split"><button class="btn primary" id="home-new">${tt('list.new')}</button><button class="btn primary tpl-arrow" id="home-template" type="button" title="${tt('tpl.from')}" aria-label="${tt('tpl.from')}" aria-haspopup="dialog" ${templatesShown() ? '' : 'hidden'}>${CH_R}</button></div>` : ''}</div>`}
+    ${sel || desk || first ? '' : `<div class="home-bar">${virt || S.tag ? '' : `<button class="btn" id="home-all" aria-pressed="${flat}">${flat ? FOLDER_ICO + tt('home.folders') : flatLabel}</button>`}${S.canWrite && !trash ? `<div class="note-split"><button class="btn primary" id="home-new">${tt('list.new')}</button><button class="btn primary tpl-arrow" id="home-template" type="button" title="${tt('daily.actions')}" aria-label="${tt('daily.actions')}" aria-haspopup="dialog">${CH_R}</button></div>` : ''}</div>`}
   </div>`);
   renderBulkBar(sel ? all : []);
   $('#trash-empty') && ($('#trash-empty').onclick = () => { S.emptyAsk = true; renderList(); });
@@ -6187,7 +6290,7 @@ function renderHome(cl) {
     tileIO.observe(sn);
   }
   $('#home-new') && ($('#home-new').onclick = () => $('#new-note').click());
-  $('#home-template')?.addEventListener('click', e => openTemplates(e.currentTarget));
+  $('#home-template')?.addEventListener('click', e => openNoteActions(e.currentTarget));
   // ⋮ на плитке, долгое нажатие и правая кнопка — то же меню, что в списке (заметка) и в дереве (раздел); в режиме выбора — отметить
   const tileMenu = b => { if (!S.canWrite || sel || trash) return false; if (b.dataset.sec) openSecMenu(b.dataset.sec, b.querySelector('.tl-more') || b); else openMenu(b.dataset.note, b.querySelector('.tl-more') || b); return true; };
   $('#items').querySelectorAll('.tile[data-sec], .tile[data-note]').forEach(b => {
@@ -6569,6 +6672,7 @@ function dataPanelHtml() {
       <label class="btn u-ptr" for="data-file" >${tt('backup.load')}</label>
       <input type="file" id="data-file" accept=".zip,.json,application/zip,application/json" hidden>
     </div>
+    <div class="bar"><button class="btn" type="button" id="md-import">${tt('md.file.import')}</button></div>
     <h4 class="sub-h">${tt('enex.title')}${H2[0]}</h4>
     ${H2[1]}
     <div class="bar">
@@ -7337,8 +7441,37 @@ async function importRun(d, X, mode, say, opts = {}) {
     return { ok: true, skipped, added, text };
   } catch (err) { const text = tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }); say(text); return { ok: false, text }; }
 }
+function pickMarkdown(section) {
+  if (!S.canWrite || unfinishedTemplateDraft() || planBlocks('notes')) return;
+  const uid = S.uid, picker = document.createElement('input');
+  picker.type = 'file'; picker.accept = '.md,.markdown,text/markdown';
+  picker.onchange = async () => {
+    const file = picker.files[0];
+    if (!file) return;
+    try {
+      if (!/\.(md|markdown)$/i.test(file.name) || file.size > 2000000) throw new Error();
+      const body = new TextDecoder('utf-8', {fatal:true}).decode(await file.arrayBuffer()).replace(/\r\n?/g, '\n');
+      if (body.length > 500000 || body.includes('\0')) throw new Error();
+      if (S.uid !== uid || !S.canWrite || unfinishedTemplateDraft()) return;
+      if (section && !S.sections.has(section)) { toast(tt('md.file.section')); return; }
+      if (roRefuse(spaceOfSection(section)) || planBlocks('notes')) return;
+      setMode('lib');
+      newNote(false, null, null, null, null, {title: file.name.replace(/\.(md|markdown)$/i, '') || tt('note.untitled'), body, section});
+    } catch { if (S.uid === uid) toast(tt('md.file.invalid')); }
+  };
+  picker.click();
+}
+function exportMarkdown(note) {
+  const url = URL.createObjectURL(new Blob([note.body || ''], {type:'text/markdown;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = (note.title.replace(/[\x00-\x1f<>:"/\\|?*]/g, '_').trim().slice(0, 100) || tt('note.untitled')) + '.md';
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 function wireDataPanel() {
   const p = $('#data-panel'); if (!p) return;
+  $('#md-import').onclick = () => pickMarkdown('');
   p.ontoggle = () => { S.dataOpen = p.open; };
   $('#data-export').onclick = saveBackup;
   $('#backup-every') && ($('#backup-every').onchange = e => { backupSet('schedule', { every: e.target.value }); renderList(); });
@@ -7886,6 +8019,7 @@ function renderSecMenu() {
     menuEl.innerHTML = `<div class="ask u-muted" >${esc(sec.title)} · ${count}</div>
       <button data-act="sec-rename" role="menuitem">${menuIcon(VICO.text)}${tt('tags.rename')}</button>
       ${showColor ? `<button data-act="sec-color" role="menuitem">${menuIcon(VICO.palette)}${tt('sec.color')}</button>` : ''}
+      <button data-act="sec-md-import" role="menuitem">${menuIcon(VICO.text)}${tt('md.file.import')}</button>
       <button data-act="sec-sub" role="menuitem">${menuIcon(VICO.folderAdd)}${tt('sec.sub.new')}</button>
       <button data-act="sec-up" role="menuitem" ${idx <= 0 || alphaKids(parentOf(sec.id)) ? 'disabled' : ''} ${alphaKids(parentOf(sec.id)) ? `title="${tt('sec.alpha.title')}"` : ''}>${menuIcon(VICO.up)}${tt('tree.up')}</button>
       <button data-act="sec-down" role="menuitem" ${idx >= list.length - 1 || alphaKids(parentOf(sec.id)) ? 'disabled' : ''} ${alphaKids(parentOf(sec.id)) ? `title="${tt('sec.alpha.title')}"` : ''}>${menuIcon(VICO.down)}${tt('tree.down')}</button>
@@ -7985,6 +8119,12 @@ function renderMenu() {
   menuEl.innerHTML = M.confirm
     ? `<div class="ask">${tt('note.purge.ask', { title: esc(n.title.length > 60 ? n.title.slice(0, 60) + '…' : n.title) })}</div>
        <div class="ask-row"><button class="yes" data-act="delete-yes" role="menuitem">${tt('btn.delete')}</button><button data-act="delete-no" role="menuitem">${tt('btn.cancel')}</button></div>`
+    : M.export
+    ? `<div class="ask u-muted">${tt('note.export')}</div>
+       <button data-act="md-export" role="menuitem">${menuIcon(VICO.text)}${tt('md.file.export')}</button>
+       ${(plusOn() || planOn()) ? `<button data-act="note-print" role="menuitem">${menuIcon(VICO.print)}${tt('print.note')}${plusOn() ? '' : ' · Pro'}</button>` : ''}
+       <div class="sep" role="separator"></div>
+       <button data-act="export-back" role="menuitem">${menuIcon(CH_L)}${tt('btn.back')}</button>`
     : M.move
     ? `<div class="ask u-muted" >${tt('note.move.to')}</div><div class="menu-scroll">${menuFolderButtons('move-to', n.section)}</div><div class="sep" role="separator"></div><button data-act="move-back" role="menuitem">${menuIcon(CH_L)}${tt('btn.back')}</button>`
     : `${(S.q || S.section !== n.section || S.tag) ? `<button data-act="goto" role="menuitem">${menuIcon(VICO.go)}${tt('note.goto')}</button><div class="sep" role="separator"></div>` : ''}
@@ -7999,6 +8139,7 @@ function renderMenu() {
        ${hasTrainingAnswer(n) && isTrainFolder(n.section) ? `<button data-act="ref" role="menuitem">${menuIcon(n.ref ? VICO.relearn : VICO.exclude)}${tt(n.ref ? 'bulk.ref.off' : 'bulk.ref.on')}</button>` : ''}
        ${window.NOTES_SHARE ? `<button data-act="share" role="menuitem">${menuIcon(VICO.link)}${tt('share.menu')}</button>` : ''}
        ${window.NOTES_VERSIONS && planOn() ? `<button data-act="history" role="menuitem">${menuIcon(VICO.recent)}${tt('note.history')}</button>` : ''}
+       <button data-act="export" role="menuitem" aria-haspopup="menu">${menuIcon(VICO.export)}${tt('note.export')}</button>
        ${templatesShown() && !spaceOfNote(n) ? `<button data-act="template" role="menuitem">${menuIcon(COPY_ICO)}${tt('tpl.menu')}</button>` : ''}
        <div class="sep" role="separator"></div>
        <button class="danger" data-act="delete" role="menuitem">${menuIcon(VICO.trash)}${tt('bulk.del')}</button>`;
@@ -8056,6 +8197,7 @@ menuEl.addEventListener('click', async e => {
   if (S.menu.kind === 'sort') { if (act === 'sort-set') { const sec = S.menu.id; closeMenu(); setSortMode(sec, b.dataset.sort); } return; }
   if (S.menu.kind === 'sec') {
     if (act === 'sec-rename') { S.menu.mode = 'rename'; renderMenu(); }
+    else if (act === 'sec-md-import') { closeMenu(); pickMarkdown(id); }
     else if (act === 'sec-color') { S.menu.mode = 'color'; renderMenu(); }
     else if (act === 'sec-color-set') { const id = S.menu.id; setSecColor(id, b.dataset.pick); if (S.menu?.id === id) renderSecMenu(); }   // меню не закрываем: тыкаешь цвета и сразу видишь, пока не выберешь
     else if (act === 'sec-cancel') closeMenu();
@@ -8079,6 +8221,10 @@ menuEl.addEventListener('click', async e => {
     return;
   }
   if (act === 'relearn') { closeMenu(); relearn([id]); return; }
+  if (act === 'export') { S.menu.export = true; renderMenu(); return; }
+  if (act === 'export-back') { backFromExport(); return; }
+  if (act === 'note-print') { closeMenu(); printNote(S.notes.get(id)); return; }
+  if (act === 'md-export') { closeMenu(); const note = S.notes.get(id); if (note) exportMarkdown(note); return; }
   if (act === 'history') { closeMenu(); openHistory(id); return; }
   if (act === 'template') { const anchor = S.menu.anchor; closeMenu(); saveNoteTemplate(id, anchor); return; }
   if (act === 'share') { closeMenu(); openShare('note', id); return; }
@@ -8100,7 +8246,13 @@ menuEl.addEventListener('click', async e => {
     trashNotes([id]);
   }
 });
+function backFromExport() {
+  S.menu.export = false;
+  renderMenu();
+  menuEl.querySelector('[data-act="export"]')?.focus();
+}
 menuEl.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.menu?.export) { e.preventDefault(); e.stopPropagation(); backFromExport(); return; }
   if (e.target.matches('input[type=text], input:not([type])')) { if (e.key === 'Escape') { e.preventDefault(); closeMenu(); } return; }
   const items = [...menuEl.querySelectorAll('button')]; const i = items.indexOf(document.activeElement);
   if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length]?.focus(); }
@@ -8326,7 +8478,7 @@ function openNote(id, dir) {
   const E = S.editing, f = E && document.getElementById('ed');
   if (E?.saving) return;
   if (E && f && (!E.leaving || E.live)) E.sync?.();
-  if (E && f && !E.clipId && !E.leaving && !E.L?.finish && id !== E.id && (E.live || (draftDiffers(E.id, E.draft) && (E.draft.title.trim() || canInferTitle(E))))) {
+  if (E && f && !E.clipId && !E.dailyId && !E.leaving && !E.L?.finish && id !== E.id && (E.live || (draftDiffers(E.id, E.draft) && (E.draft.title.trim() || canInferTitle(E))))) {
     E.leaving = { id, dir }; f.requestSubmit(); return;
   }
   if (E && !E.id && id !== E.id && draftDiffers(E.id, E.draft)) saveDraft(E);
@@ -8353,7 +8505,31 @@ function pushTestControls(n) {
   return `<div class="push-pilot-actions"><button type="button" class="btn" id="push-test-device" ${disabled}>${tt('push.test.device')}</button>
     <button type="button" class="btn" id="push-test-start" ${disabled}>${tt('push.test.start')}</button>
     <button type="button" class="btn" id="push-test-cancel" ${disabled}>${tt('push.test.cancel')}</button></div>
-    <p class="hint">${tt('push.test.help')}</p><p class="hint" id="push-test-status" hidden></p>`;
+    <p class="hint">${tt('push.test.help')}</p><p class="hint" id="push-test-status" hidden></p>
+    <button type="button" class="btn small link-like" id="push-test-display">${tt('push.test.display')}</button>`;
+}
+
+async function testPushDisplay(button) {
+  button.disabled = true;
+  try {
+    if (!window.Notification) throw new Error();
+    const permission = Notification.permission === 'default'
+      ? await Notification.requestPermission()
+      : Notification.permission;
+    const registration = pushTestRegistration || await navigator.serviceWorker?.getRegistration();
+    if (permission !== 'granted' || !registration?.active) throw new Error();
+    await registration.showNotification('ReteNote', {
+      body: tt('push.test.display.body'),
+      icon: '/icons/icon-192.png',
+      tag: 'retenote-push-display-test',
+      renotify: true,
+    });
+    toast(tt('push.test.display.requested'));
+  } catch {
+    toast(tt('push.test.unavailable'));
+  } finally {
+    button.disabled = false;
+  }
 }
 
 async function runPushTest(note, connect = false) {
@@ -8684,6 +8860,7 @@ function renderReader(scrollTop) {
     $('#push-test-device').onclick = () => runPushTest(null, true);
     $('#push-test-start').onclick = () => runPushTest(n.id);
     $('#push-test-cancel').onclick = () => runPushTest();
+    $('#push-test-display').onclick = e => testPushDisplay(e.currentTarget);
   }
   const first = (() => { const md = $('#md'); enhance(md, null); if (terms) { markTerms(md, terms); markTerms(box.querySelector('h1'), terms); } return md.querySelector('mark'); })();
   offerMaterialCard(n);
@@ -8870,6 +9047,7 @@ function pickForVis(vis, anchorEl) {
 
 /* ---------- editing where you read: anchors, drafts ---------- */
 const draftKey = id => 'draft.' + (id || 'new');
+const dailyDraftKey = id => id + '~new';
 // черновик помнит, чей он: после входа другим аккаунтом на этом устройстве чужой не предлагаем (и выбрасываем)
 function getDraft(id) {
   const d = store.get(draftKey(id), null); if (!d || typeof d.body !== 'string') return null;
@@ -8877,7 +9055,20 @@ function getDraft(id) {
     if (d.uid === 'guest' && window.NOTES_GUEST_DATA) return null;   // черновик гостя ждёт решения о его заметках (guestCheck): не предлагаем, но и не выбрасываем
     dropDraft(id); return null;
   }
+  if (d.dailySeed && id && !id.endsWith('~new')) {
+    // Старые черновики новой записи использовали ключ самой заметки.
+    const separate = dailyDraftKey(id);
+    if (!store.get(draftKey(separate), null)) {
+      store.set(draftKey(separate), d);
+      if (store.get(draftKey(separate), null)) dropDraft(id);
+    }
+    return null;
+  }
   return d;
+}
+function getDailyDraft(id) {
+  getDraft(id); // перенос черновика из прежней версии
+  return getDraft(dailyDraftKey(id));
 }
 function dropDraft(id) { try { localStorage.removeItem('aw.' + draftKey(id)); } catch {} }
 function draftDiffers(id, d) {
@@ -8889,12 +9080,13 @@ const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exac
 function saveDraft(E) {
   const d = E.draft;
   if (E.clipId) { window.NOTES_CLIPPER.save(E.clipId, S.uid, d); return; }
-  if (!draftDiffers(E.id, d)) { dropDraft(E.id); return; }
-  store.set(draftKey(E.id), { title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body, exactAnswer: d.exactAnswer, ts: Date.now(), uid: S.uid || '' });
+  const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : null);
+  if (dailyUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
+  store.set(draftKey(key), { dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body, exactAnswer: d.exactAnswer, ts: Date.now(), uid: S.uid || '' });
 }
 function dropEditorDraft(E) {
   if (E.clipId) { window.NOTES_CLIPPER.clear(); E.clipId = null; }
-  else dropDraft(E.id);
+  else dropDraft(E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : null));
 }
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
 // недавние, выбранный раздел; вид (тема) и прочее про устройство — остаются
@@ -9406,7 +9598,7 @@ function liveOff(E) {
 // закрыли вкладку посреди правки — последнее отправляем «в фоне» (fetch keepalive)
 window.addEventListener('pagehide', () => {
   const E = S.editing;
-  if (E?.clipId && !E.saving) { E.sync?.(); saveDraft(E); }
+  if ((E?.clipId || E?.dailyId) && !E.saving) { E.sync?.(); saveDraft(E); }
   if (!E?.live || !E.L || E.L.done || !window.NOTES_COLLAB?.beacon) return;
   const cur = liveCur(E); if (E.L.c.dirty(cur)) window.NOTES_COLLAB.beacon(E.id, Object.assign({}, E.L.c.request(cur, null), { done: true }));
 });
@@ -9482,10 +9674,12 @@ function inferNoteTitle(body) {
 const editorTabs = () => [['edit', 'Markdown'], ['split', tt('ed.tab.split')], ['prev', tt('ed.tab.vis')]];
 function templatesShown() { return !!window.NOTES_TEMPLATES && planOn() && S.canWrite && S.section !== 'trash' && !S.select; }
 function updateTemplateButtons() {
-  const hidden = !templatesShown() || firstNoteAction();
+  const ready = S.loaded.notes && S.loaded.settings && S.loaded.sections;
+  const hidden = !S.canWrite || S.section === 'trash' || !!S.select || firstNoteAction();
+  for (const button of document.querySelectorAll('#template-new, #home-template, [data-first-template]')) button.disabled = !ready;
   $('#template-new').hidden = hidden;
   const mobile = $('#home-template'); if (mobile) mobile.hidden = hidden;
-  const first = $('[data-first-template]'); if (first) first.hidden = !templatesShown() || !S.plan?.pro;
+  const first = $('[data-first-template]'); if (first) first.hidden = !S.canWrite;
 }
 function unfinishedTemplateDraft() {
   const draft = getDraft(null);
@@ -9704,10 +9898,199 @@ function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate)
     } finally { form.inert = save.disabled = false; }
   };
 }
+/* ---------- ежедневные записи ---------- */
+const dailyPattern = /^daily-(\d{4}-\d{2}-\d{2})-/;
+const dailyStamp = date => date.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
+const personalSection = id => S.sections.has(id) && !spaceOfSection(id);
+function dailyDefaultSection() {
+  let owner = S.uid;
+  if (guestOn()) {
+    owner = store.get('guestJournal', '') || crypto.randomUUID();
+    store.set('guestJournal', owner);
+  }
+  let id = 'journal-' + owner;
+  while (spaceOfSection(id)) id += '-p';
+  if (S.sections.has(id)) return id;
+  const previous = [...S.sections.values()].find(s => s.id.startsWith('journal-') && !spaceOfSection(s.id));
+  return previous?.id || kids(null).find(s => !spaceOfSection(s.id) && s.title === tt('daily.entries'))?.id || id;
+}
+function dailySection() {
+  return personalSection(S.settings.dailySection) ? S.settings.dailySection : dailyDefaultSection();
+}
+function dailySectionOptions(selected) {
+  const section = dailyDefaultSection();
+  return (!S.sections.has(section) ? `<option value="${esc(section)}" ${selected === section ? 'selected' : ''}>${tt('daily.entries')}</option>` : '') +
+    folderOptions(selected, null, new Set([...S.sections.keys()].filter(personalSection)));
+}
+function ownDaily(note) {
+  const space = spaceOfNote(note);
+  return !space || space.role === 'owner';
+}
+function dailyRecord(notes, day) {
+  const prefix = 'daily-' + day + '-', local = notes.get(prefix + S.uid);
+  if (local && ownDaily(local)) return local;
+  // ZIP и перенос гостевых данных сохраняют исходные идентификаторы.
+  let found;
+  for (const [id, note] of notes) {
+    if (id.startsWith(prefix) && ownDaily(note) && (!found || id < found.id)) found = note;
+  }
+  return found;
+}
+function editDailyRecord(D, id) {
+  D.close(false);
+  openNote(id);
+  startEdit(id, null, true);
+  if (S.editing?.id === id) S.editing.fromDaily = true;
+}
+function dailyCommands(D, anchor) {
+  const bar = document.createElement('div');
+  bar.className = 'bar daily-commands';
+  bar.innerHTML = `<button class="btn" type="button" data-daily-today>${tt('daily.today')}</button><button class="btn" type="button" data-daily-list>${tt('daily.entries')}</button>`;
+  D.list.before(bar);
+  bar.querySelector('[data-daily-list]').onclick = () => dailyHistory(anchor);
+  bar.querySelector('[data-daily-today]').onclick = () => openDaily(D, anchor);
+  return bar;
+}
+function dailyHistory(anchor, focusSettings = false) {
+  const D = templateSheet(tt('daily.entries'), anchor);
+  D.screen(tt('daily.entries'), () => {
+    openNoteActions(anchor);
+    document.querySelector('[data-daily-list]')?.focus({preventScroll: true});
+  });
+  const records = new Map(), drafts = [];
+  for (const n of S.notes.values()) {
+    const day = dailyPattern.exec(n.id)?.[1];
+    if (!day || !ownDaily(n)) continue;
+    const prev = records.get(day), preferred = 'daily-' + day + '-' + S.uid;
+    if (!prev || n.id === preferred || (prev.id !== preferred && n.id < prev.id)) records.set(day, n);
+  }
+  try {
+    const draftIds = new Set();
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith('aw.draft.daily-')) continue;
+      const id = key.slice('aw.draft.'.length).replace(/~new$/, '');
+      if (draftIds.has(id)) continue;
+      const draft = getDailyDraft(id);
+      draftIds.add(id);
+      const day = dailyPattern.exec(id)?.[1];
+      if (day && draft?.uid === S.uid && draft.dailySeed) drafts.push({id, title: tt('daily.draft'), day, draft:true});
+    }
+  } catch {}
+  const entries = [...records.entries()].map(([day, note]) => ({day, id: note.id, title: note.title}));
+  D.list.innerHTML = entries.concat(drafts).sort((a,b) => b.day.localeCompare(a.day)).map(n => {
+    const date = new Date(n.day + 'T12:00:00');
+    return `<button class="btn" type="button" data-day-id="${esc(n.id)}"${n.draft ? ' data-day-draft' : ''}>${esc(templateDate(date))}${n.title && n.title !== dailyStamp(date) ? ' · ' + esc(n.title) : ''}</button>`;
+  }).join('') || `<p class="hint">${tt('daily.empty')}</p>`;
+  D.list.onclick = e => {
+    const row = e.target.closest('[data-day-id]');
+    if (!row) return;
+    const id = row.dataset.dayId;
+    if (row.hasAttribute('data-day-draft')) {
+      if (getDailyDraft(id)) openDaily(D, anchor, false, dailyPattern.exec(id)[1], id);
+      else dailyHistory(anchor);
+    } else if (S.notes.has(id)) editDailyRecord(D, id);
+    else dailyHistory(anchor);
+  };
+  const settings = D.footerAction(`<button class="btn" type="button" data-daily-settings>${tt('daily.settings')}</button>`);
+  settings.onclick = () => dailySettings(anchor);
+  if (focusSettings) settings.focus({preventScroll: true});
+}
+function dailySettings(anchor) {
+  const D = templateSheet(tt('daily.settings'), anchor), uid = S.uid;
+  D.screen(tt('daily.settings'), () => dailyHistory(anchor, true));
+  D.list.innerHTML = `<div class="field"><label for="daily-section">${tt('daily.section')}</label><select id="daily-section">${dailySectionOptions(dailySection())}</select></div>`;
+  if (S.plan?.pro && window.NOTES_TEMPLATES) {
+    D.list.insertAdjacentHTML('beforeend', `<div class="field"><label for="daily-template">${tt('daily.template')}</label><select id="daily-template"><option value="">${tt('daily.blank')}</option><option value="journal">${tt('daily.journal')}</option></select></div>`);
+  }
+  const select = D.list.querySelector('#daily-template'), current = S.settings.dailyTemplate || '';
+  if (select) {
+    if (current && current !== 'journal') select.add(new Option(S.settings.dailyTemplateName || current, current));
+    select.value = current;
+    window.NOTES_TEMPLATES.list().then(templates => {
+      if (!D.root.isConnected || S.uid !== uid) return;
+      for (const t of templates) if (t.id !== current) select.add(new Option(t.name, t.id));
+    }).catch(err => { if (D.root.isConnected) D.status.textContent = err.message; });
+  }
+  const save = D.footerAction(`<button class="btn primary" type="button">${tt('btn.save')}</button>`);
+  save.onclick = async () => {
+    if (uid !== S.uid) return;
+    save.disabled = true;
+    const patch = {dailySection: D.list.querySelector('#daily-section').value};
+    if (select) Object.assign(patch, {dailyTemplate: select.value, dailyTemplateName: select.selectedOptions[0].textContent});
+    const ok = await saveSettings(patch);
+    save.disabled = false;
+    if (ok && D.root.isConnected && uid === S.uid) dailyHistory(anchor, true);
+  };
+}
+async function openDaily(D, anchor, blank = false, day = today(), draftId = null) {
+  if (S.editing) return;
+  const now = new Date(day + 'T12:00:00'), prefix = 'daily-' + day + '-';
+  const uid = S.uid;
+  let id = draftId || prefix + uid;
+  const existing = dailyRecord(S.notes, day);
+  const localDraft = getDailyDraft(id);
+  if (existing && !localDraft?.dailySeed) { editDailyRecord(D, existing.id); return; }
+  const deleted = !existing && dailyRecord(S.trash, day);
+  if (deleted && !draftId) {
+    const R = templateSheet(tt('daily.today'), anchor);
+    R.screen(tt('daily.today'), () => openNoteActions(anchor));
+    R.list.textContent = tt('daily.deleted');
+    const restore = R.footerAction(`<button class="btn primary" type="button">${tt('trash.restore')}</button>`);
+    restore.onclick = async () => {
+      restore.disabled = true;
+      await restoreNotes([deleted.id]);
+      if (R.root.isConnected && S.uid === uid && S.notes.has(deleted.id)) {
+        editDailyRecord(R, deleted.id);
+      }
+      restore.disabled = false;
+    };
+    return;
+  }
+  while (!localDraft && id !== existing?.id && (S.notes.has(id) || S.trash.has(id))) id += '-p';
+  const draft = localDraft || getDailyDraft(id);
+  const title = dailyStamp(now), choice = !draft && !blank && S.plan?.pro && S.settings.dailyTemplate;
+  let body = '', tags = [];
+  if (choice === 'journal') body = tt('daily.journal.body');
+  else if (choice && window.NOTES_TEMPLATES) {
+    D = templateSheet(tt('daily.today'), anchor);
+    D.screen(tt('daily.today'), () => openNoteActions(anchor));
+    D.status.textContent = tt('loading');
+    try {
+      const t = await window.NOTES_TEMPLATES.get(choice);
+      if (!t.canUse) throw new Error(tt('tpl.pro.use'));
+      body = resetTemplateChecks(t.dateEnabled ? expandTemplateDates(t.body, now) : t.body);
+      tags = t.tags;
+    } catch (err) {
+      if (D.root.isConnected && S.uid === uid) {
+        D.status.textContent = err.message;
+        if (!D.root.querySelector('[data-daily-blank]')) D.footerAction(`<button class="btn" data-daily-blank type="button">${tt('daily.start.blank')}</button>`).onclick = () => openDaily(D, anchor, true, day);
+      }
+      return;
+    }
+  }
+  if (!D.root.isConnected || S.uid !== uid || S.editing) return;
+  const section = personalSection(draft?.section) ? draft.section : dailySection();
+  if (newNote(false, null, null, null, {id, title, section, body, tags, draft})) D.close(false);
+}
+function openNoteActions(anchor) {
+  if (!S.loaded.notes || !S.loaded.sections || !S.loaded.settings) { toast(tt('loading')); return; }
+  if (S.editing) { toast(tt('tpl.finish.draft')); return; }
+  if (templatesShown()) { openTemplates(anchor); return; }
+  const D = templateSheet(tt('daily.actions'), anchor);
+  dailyCommands(D, anchor);
+}
+function dailyUntouched(E) {
+  if (!E.dailyId || E.id) return false;
+  const {draft, dailySeed} = E;
+  return draft.title.trim() === dailySeed.title && draft.body.trim() === dailySeed.body.trim() &&
+    !draft.ref && !draft.exactAnswer && draft.tags.join(' ') === (dailySeed.tags || []).join(' ');
+}
 async function openTemplates(anchor) {
-  if (!templatesShown() || unfinishedTemplateDraft()) return;
+  if (!templatesShown()) return;
   const D = templateSheet(tt('tpl.title'), anchor), uid = S.uid;
   const section = S.sections.has(S.section) ? S.section : null;
+  const commands = dailyCommands(D, anchor);
+  D.list.after(commands);
   const pinKey = 'templatePin.' + uid + '.' + section, recentKey = 'recentTemplates.' + uid;
   let pinned = section && store.get(pinKey, null), recent = store.get(recentKey, []);
   let catalog = !S.plan?.pro || !(pinned || recent.length), fromQuick = false, listError = '';
@@ -9740,7 +10123,7 @@ async function openTemplates(anchor) {
     return group(tt('tpl.pinned'), pinned && (loading || names.has(pinned)) ? [pinned] : []) + group(tt('tpl.recent'), last);
   }
   function showList(refocus = false) {
-    detail = false;
+    detail = false; commands.hidden = false;
     refreshAfterOpen = false;
     D.screen(catalog ? tt('tpl.personal') : tt('tpl.title'), catalog && fromQuick ? showQuick : undefined,
       {quick: !catalog, showCreate: catalog && S.plan?.pro && templates?.length > 0});
@@ -9799,7 +10182,7 @@ async function openTemplates(anchor) {
   }
   function example(id) {
     const t = builtinTemplates[id];
-    detail = true;
+    detail = true; commands.hidden = true;
     D.screen(t.label, () => returnTo(`[data-tpl-example="${id}"]`));
     D.list.innerHTML = `<article class="md">${renderMd(t.example)}</article><div class="bar tpl-example-actions"><button class="btn primary" data-tpl-ready="${id}">${tt('tpl.use')}</button><button class="btn" data-tpl-custom="${id}">${tt('tpl.customize')}</button></div>`;
     D.root.querySelector('[data-tpl-back]').focus();
@@ -9815,7 +10198,7 @@ async function openTemplates(anchor) {
     }
     const action = e.target.closest('[data-tpl-example], [data-tpl-custom], [data-tpl-new]');
     if (action && S.plan?.pro) {
-      detail = true;
+      detail = true; commands.hidden = true;
       const id = action.dataset.tplCustom;
       if (action.dataset.tplExample) example(action.dataset.tplExample);
       else if (id) {
@@ -9842,7 +10225,7 @@ async function openTemplates(anchor) {
     const open = e.target.closest('[data-tpl-open], [data-tpl-edit]'), del = e.target.closest('[data-tpl-delete]');
     if (del) {
       const id = del.dataset.tplDelete;
-      detail = true;
+      detail = true; commands.hidden = true;
       const scroll = D.list.scrollTop;
       D.screen(tt('tpl.delete'), () => {
         showList(); D.list.scrollTop = scroll;
@@ -9873,11 +10256,11 @@ async function openTemplates(anchor) {
         const template = await window.NOTES_TEMPLATES.get(id);
         if (!stillOpening()) return;
         if (template.canUse && open.dataset.tplEdit) {
-          detail = true;
+          detail = true; commands.hidden = true;
           editPersonalTemplate(D, id, template, uid, tt('tpl.edit'), () => returnTo(`[data-tpl-edit="${CSS.escape(id)}"]`), saveTemplate);
         } else if (template.canUse) { launch(id, template); }
         else {
-          detail = true;
+          detail = true; commands.hidden = true;
           D.screen(template.title || template.name, () => returnTo(`[data-tpl-open="${CSS.escape(id)}"]`));
           D.list.innerHTML = `<article class="md">${renderMd(template.body)}</article>`;
           D.footerAction(`<button class="btn primary" type="button" data-tpl-pro>${tt('tpl.pro.use')}</button>`);
@@ -9910,12 +10293,13 @@ async function openTemplates(anchor) {
     refreshVisibleList();
   }
 }
-function newNote(direct = false, clip = null, template = null, card = null) {
+function newNote(direct = false, clip = null, template = null, card = null, daily = null, markdown = null) {
   if (S.editing?.saving || planBlocks('notes')) return;
+  if (S.editing?.dailyId && !S.editing.id) { S.editing.sync?.(); saveDraft(S.editing); }
   if (template && unfinishedTemplateDraft()) return;
   const current = !isVirtual(S.section) && S.sections.has(S.section) ? S.section : '';
   // Личный текст шаблона не отправляем в общий раздел без явного выбора в редакторе.
-  const sec = card ? card.section : direct ? '' : template ? (spaceOfSection(current) ? '' : current)
+  const sec = daily ? daily.section : markdown ? markdown.section : card ? card.section : direct ? '' : template ? (spaceOfSection(current) ? '' : current)
     : current || homeLevel()[0]?.id || lastFolder();
   if (roRefuse(spaceOfSection(sec))) return;
   S.editing = { id: null, draft: { title: '', section: sec, tags: [], ref: false, body: '' }, tab: direct ? store.get('edTab', 'prev') : editorTab(), confirmDel: false };
@@ -9936,7 +10320,17 @@ function newNote(direct = false, clip = null, template = null, card = null) {
     S.editing.cardSource = card.source;
     S.editing.metaOpen = card.sections.length > 1;
   }
-  const dr = clip || template || card ? null : getDraft(null);
+  if (daily) {
+    S.editing.fromDaily = true;
+    S.editing.dailyId = daily.id;
+    S.editing.dailySeed = daily.draft?.dailySeed || {title: daily.title, body: daily.body, tags: daily.tags};
+    Object.assign(S.editing.draft, daily.draft || {title: daily.title, body: daily.body, tags: daily.tags}, {section: sec});
+  }
+  if (markdown) {
+    Object.assign(S.editing.draft, markdown);
+    S.editing.fromFile = true;
+  }
+  const dr = daily || markdown || clip || template || card ? null : getDraft(null);
   if (dr && (dr.title || dr.body)) {
     if (direct) Object.assign(S.editing.draft, { title: dr.title, body: dr.body, tags: dr.tags || [], ref: !!dr.ref, section: S.sections.has(dr.section) ? dr.section : '', exactAnswer: exactAnswerConfig(dr.exactAnswer) });
     else S.editing.draftOffer = dr;
@@ -9946,7 +10340,7 @@ function newNote(direct = false, clip = null, template = null, card = null) {
 }
 $('#new-note').addEventListener('click', () => newNote());
 $('#template-new').insertAdjacentHTML('afterbegin', CH_R);
-$('#template-new').addEventListener('click', e => openTemplates(e.currentTarget));
+$('#template-new').addEventListener('click', e => openNoteActions(e.currentTarget));
 function startEdit(id, anchor, restore, overlay) {
   if (S.editing?.saving) return;
   const n = S.notes.get(id);
@@ -10043,7 +10437,8 @@ function editorBodyHtml(E) {
         ${!E.template && attachmentPickerOn() ? '<input type="file" id="ed-pdf" accept=".pdf,.docx,.xlsx,.pptx" hidden>' : ''}
         <div class="link-bar" id="link-bar" hidden><label for="link-url" id="link-label">${tt('ed.link.url')}</label><input id="link-url" type="text" inputmode="url" placeholder="https://" autocomplete="off"><button class="btn primary" type="button" id="link-ok">${tt('ed.link.insert')}</button><button class="btn" type="button" id="link-cancel">${tt('btn.cancel')}</button><div class="link-tip" id="link-tip" hidden>${tt('ed.link.tip')}</div></div>
         <div class="ed-panes ${E.tab === 'split' ? 'split' : ''}">
-          ${E.tab !== 'prev' ? `<textarea id="ed-body" spellcheck="true" aria-labelledby="ed-content-label">${esc(d.body)}</textarea>` : ''}
+          ${E.tab !== 'prev' ? `<textarea id="ed-body" spellcheck="true" aria-labelledby="ed-content-label">
+${esc(d.body)}</textarea>` : ''}
           ${E.tab !== 'edit' ? `<div class="preview md visual" id="ed-prev" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-labelledby="ed-content-label">${renderMd(d.body)}</div>` : ''}
         </div>`;
 }
@@ -10360,6 +10755,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
 }
 
 const notepadIntro = document.getElementById('notepad-intro');
+const notepadHeading = notepadIntro?.querySelector('h1');
 function renderEditor(box) {
   const E = S.editing, d = E.draft;
   E.exactOpen ??= !!d.exactAnswer;
@@ -10377,7 +10773,7 @@ function renderEditor(box) {
         <button class="btn ed-meta-toggle" id="ed-meta-toggle" type="button" aria-expanded="${!!E.metaOpen}" aria-controls="ed-meta-fields"><span class="ed-meta-summary" id="ed-meta-summary"></span>${CH_R}</button>
         <div class="ed-meta-fields" id="ed-meta-fields">
           <div class="grid2">
-            <div class="field"><label for="ed-sec">${tt('ed.sec')}</label><select id="ed-sec" ${E.live ? `disabled title="${tt('ed.sec.live')}"` : ''}>${!d.section ? `<option value="">${tt('ed.sec.none')}</option>` : ''}${folderOptions(d.section, null, E.cardSections)}</select></div>
+            <div class="field"><label for="ed-sec">${tt('ed.sec')}</label><select id="ed-sec" ${E.live ? `disabled title="${tt('ed.sec.live')}"` : ''}>${E.dailyId && !E.id ? dailySectionOptions(d.section) : (!d.section ? `<option value="">${tt('ed.sec.none')}</option>` : '') + folderOptions(d.section, null, E.cardSections)}</select></div>
             <div class="field"><label for="ed-tags">${tt('ed.tags')}</label><input id="ed-tags" value="${esc(d.tags.join(' '))}" placeholder="${tt('ed.tags.ph')}" list="tag-list"><datalist id="tag-list">${allTags().map(([t]) => `<option value="${esc(t)}">`).join('')}</datalist></div>
           </div>
           <label class="check" id="ed-ref-wrap" hidden><input type="checkbox" id="ed-ref" ${d.ref ? 'checked' : ''}><span>${tt('ed.ref')}</span></label>
@@ -10408,7 +10804,9 @@ function renderEditor(box) {
         ${E.id ? (E.confirmDel ? `<span class="confirm ed-del-confirm" role="group" aria-labelledby="ed-del-message"><span id="ed-del-message">${tt('ed.del.ask')}</span><button class="btn danger" type="button" id="ed-del-yes">${tt('bulk.del')}</button><button class="btn" type="button" id="ed-del-no">${tt('btn.no')}</button></span>` : `<button class="btn danger" type="button" id="ed-del" title="${tt('bulk.del')}" aria-label="${tt('bulk.del')}"><span class="ed-del-t">${tt('bulk.del')}</span><span class="ed-del-i" aria-hidden="true">${VICO.trash}</span></button>`) : ''}
       </div>
     </form>`;
-  if (notepadIntro && location.pathname.startsWith('/online-notepad/') && window.NOTES_GUEST_DIRECT_NOTE && !E.id) {
+  const editorLabel = box.querySelector('.editor-head .eyebrow');
+  if (notepadHeading && location.pathname.startsWith('/online-notepad/') && window.NOTES_GUEST_DIRECT_NOTE && !E.id) {
+    editorLabel.replaceWith(notepadHeading);
     box.querySelector('#ed').before(notepadIntro);
     notepadIntro.querySelector('button').onclick = guestLogin;
   }
@@ -10454,14 +10852,14 @@ function renderEditor(box) {
     refreshExactPreview();
     if (training) validateExact();
     titleField.setAttribute('aria-required', String(!!E.id || training));
-    if (!E.id) box.querySelector('.editor-head .eyebrow').textContent = tt(training ? 'ed.new.card' : 'ed.new');
+    if (!E.id) editorLabel.textContent = tt(training ? 'ed.new.card' : 'ed.new');
     $('label[for="ed-title"]').textContent = tt(training ? 'ed.question' : 'ed.title');
     $('#ed-content-label').textContent = tt(training ? 'ed.answer' : 'ed.text');
     $('#ed-ref-wrap').hidden = !training || !!E.live;
     const hint = tt(training ? 'ed.answer.ph' : 'ed.text.ph');
     if (ta) ta.placeholder = hint;
     if (vis) vis.dataset.empty = hint;
-    const section = S.sections.get(sectionField.value)?.title || tt('ed.sec.none');
+    const section = S.sections.get(sectionField.value)?.title || sectionField.selectedOptions[0]?.textContent || tt('ed.sec.none');
     $('#ed-meta-summary').textContent = section + ' · ' + (editorTags(tagsField.value).map(t => '#' + t).join(' ') || tt('ed.tags.add'));
   };
   refreshMeta();
@@ -10505,13 +10903,13 @@ function renderEditor(box) {
   const form = $('#ed');
   const finishEditor = () => {
     sync();
-    if (E.clipId) { saveDraft(E); closeEditor(); }
+    if (E.clipId || (E.dailyId && !E.id)) { saveDraft(E); closeEditor(); }
     else if (E.live || draftDiffers(E.id, d)) form.requestSubmit();
     else closeEditor();
   };
   $('#back').onclick = () => {
     if (E.saving) return;
-    if (E.fromTemplate && !E.id) { finishEditor(); return; }
+    if (E.fromDaily || ((E.fromTemplate || E.fromFile) && !E.id)) { finishEditor(); return; }
     if ($('#lib').classList.contains('wide-edit')) { sync(); E.tab = 'edit'; renderReader(); }
     else { document.activeElement?.blur?.(); $('#lib').classList.remove('reading'); syncEditingClass(); }
   };
@@ -10600,6 +10998,7 @@ function renderEditor(box) {
       if (E.leaving) openNote(E.leaving.id, E.leaving.dir);
       return;
     }
+    if (dailyUntouched(E)) { dropEditorDraft(E); closeEditor(); return; }
     if (!d.title.trim()) {
       const training = isTrainFolder(d.section);
       if (!canInferTitle(E)) {
@@ -10612,28 +11011,52 @@ function renderEditor(box) {
       d.title = inferNoteTitle(d.body);
     }
     const now = new Date().toISOString();
-    const id = E.id || (E.clipId ? clipNoteId(E.clipId) : 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    let dailyId = E.dailyId;
+    if (dailyId && !E.id) {
+      if (planBlocks('notes')) return;
+      if (!personalSection(d.section)) {
+        if (d.section !== dailyDefaultSection()) {
+          d.section = dailySection(); saveDraft(E); renderReader(); toast(tt('daily.section.changed')); return;
+        }
+        if (planBlocks('sections')) return;
+        const folder = {title: tt('daily.entries'), order: kids(null).length, parent: null};
+        if (!await write(() => S.db.collection('sections').doc(d.section).set(folder), null)) return;
+        if (S.editing !== E) return;
+        S.sections.set(d.section, {id: d.section, ...folder});
+      }
+      const day = dailyPattern.exec(dailyId)[1];
+      const current = dailyRecord(S.notes, day) || dailyRecord(S.trash, day);
+      // PocketBase разбирает две офлайн-записи по одному пути. В Firestore и у гостя
+      // уникальный ID сохраняет оба текста при независимом создании или переносе с двух устройств.
+      if (current) dailyId = current.id;
+      else if (!window.NOTES_NOTE_SYNC) dailyId += '-' + (E.dailySuffix ||= crypto.randomUUID().slice(0, 8));
+    }
+    const id = E.id || dailyId || (E.clipId ? clipNoteId(E.clipId) : 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     const prev = S.notes.get(id);
+    const competingDaily = E.dailyId && !E.id ? prev || S.trash.get(id) : null;
     // своя заметка → в чужой общий раздел: сначала сохраняем на месте, потом спрашиваем про перенос (она перейдёт владельцу раздела)
     let spaceTarget = null;
     if (prev && d.section !== prev.section && spaceMoveTarget(prev, d.section)) { spaceTarget = d.section; d.section = prev.section; }
     const space = spaceOfNote(prev) || spaceOfSection(d.section);
     const background = spaceTarget || (space && space.role !== 'owner') ? null : window.NOTES_NOTE_SYNC;
-    const save = (id, value, message) => write(() => background
-      ? background.save(id, value) : S.db.collection('notes').doc(id).set(value), background ? null : message);
+    const save = (id, value, message, createOnly = false) => write(() => background
+      ? background.save(id, value, {createOnly}) : S.db.collection('notes').doc(id).set(value), background ? null : message);
     // пока правил, заметку изменили на другом устройстве: правки в разных местах сливаем, в одних и тех же — наша версия копией рядом (02.11)
     let mergedMsg = null, copyOf = null;
+    if (competingDaily) copyOf = {title: tt('sync.edit.copy', {title: d.title}), body: d.body, tags: d.tags};
     if (prev && E.base) {
       const m = mergeEdit(E.base, d, prev);
       if (m && m.conflict) copyOf = { title: tt('sync.edit.copy', { title: d.title.trim() || tt('note.untitled') }), body: d.body, tags: d.tags };
       else if (m) { Object.assign(d, { title: m.title, body: m.body, tags: m.tags, section: m.section, exactAnswer: m.exactAnswer }); mergedMsg = tt('sync.edit.merged', { title: m.title }); }
     }
     if (copyOf) {   // заметку не трогаем (там версия с другого устройства), наша — новой заметкой рядом
-      const cid = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), cdoc = { section: prev.section, title: copyOf.title, body: copyOf.body, tags: copyOf.tags, ref: !!prev.ref, order: (prev.order ?? 0) + 0.5, created: now, updated: now };
+      const original = competingDaily || prev;
+      const cid = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const cdoc = { section: competingDaily ? d.section : original.section, title: copyOf.title, body: copyOf.body, tags: copyOf.tags, ref: competingDaily ? d.ref : !!original.ref, order: (original.order ?? 0) + 0.5, created: now, updated: now };
       if (d.exactAnswer) cdoc.exactAnswer = d.exactAnswer;
       if (!await save(cid, cdoc, null)) { saveDraft(E); return; }
-      S.notes.set(cid, Object.assign({ id: cid }, cdoc)); dropDraft(E.id);
-      toast(tt('sync.edit.conflict', { title: prev.title || tt('note.untitled') }), { label: tt('btn.ok'), fn() {} });
+      S.notes.set(cid, Object.assign({ id: cid }, cdoc)); dropEditorDraft(E);
+      toast(tt(competingDaily?.deleted ? 'daily.conflict.trash' : 'sync.edit.conflict', { title: noteTitle(original) }), { label: tt('btn.ok'), fn() {} });
       S.editing = null; S.noteId = cid; store.set('note', cid); renderList(); renderReader(true);
       if (E.leaving) openNote(E.leaving.id, E.leaving.dir);
       return;
@@ -10650,7 +11073,7 @@ function renderEditor(box) {
     const stay = E.stay; E.stay = false;
     const A = !stay ? anchor : null;
     const wasNew = !E.id;
-    const ok = await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'));
+    const ok = await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!E.dailyId);
     if (!ok) {
       saveDraft(E);
       E.leaving = null;   // не сохранилось — остаёмся в редакторе (переход на другую заметку отменён)
@@ -10664,9 +11087,14 @@ function renderEditor(box) {
     S.notes.set(id, Object.assign({ id }, was || {}, doc));
     dropEditorDraft(E);
     S.noteId = id; store.set('note', id);
-    if (stay) { E.id = id; if (!titleField.value.trim()) titleField.value = doc.title; titleField.setAttribute('aria-required', 'true'); S.notes.set(id, Object.assign({ id }, doc)); const eb = box.querySelector('.eyebrow'); if (eb) eb.textContent = tt('ed.editing'); renderList(); return; }
+    if (stay && notepadHeading && box.contains(notepadHeading)) {
+      notepadHeading.replaceWith(editorLabel);
+      notepadIntro.remove();
+      history.replaceState(history.state, '', '/app/' + location.search + location.hash);
+    }
+    if (stay) { E.id = id; delete E.dailyId; delete E.dailySeed; if (!titleField.value.trim()) titleField.value = doc.title; titleField.setAttribute('aria-required', 'true'); S.notes.set(id, Object.assign({ id }, doc)); const eb = box.querySelector('.eyebrow'); if (eb) eb.textContent = tt('ed.editing'); renderList(); return; }
     S.editing = null; S.artJumpToCurrent = true; renderList();
-    if ((background || E.fromTemplate) && wasNew && isPhone() && !E.leaving) {
+    if ((background || E.fromTemplate || E.dailyId || E.fromFile) && wasNew && isPhone() && !E.leaving) {
       if (!currentList().list.some(note => note.id === id)) selectSection(doc.section || 'all');
       $('#lib').classList.remove('reading');
     }
@@ -12217,7 +12645,7 @@ function showPlanDialog(kind, msg) {
   if (!pro && !renew && window.NOTES_PLAN && Date.now() - (S.planAt || 0) > 3000) loadPlan().then(() => {
     const o = $('#plan-ov'); if (S.plan?.pro && o && !o.hidden) { o.hidden = true; o.innerHTML = ''; toast(tt('plan.now.pro')); }
   });
-  const head = kind === 'templates' ? tt('tpl.pro') : kind === 'pdf' ? tt('pdf.pro') : kind === 'original' ? tt('img.original.pro') : kind === 'spaces' ? tt('plan.h.spaces') : kind === 'plus' ? tt('plan.h.plus') : kind === 'themes' ? tt('plan.h.themes') : kind === 'stage' ? tt('plan.h.stage') : renew ? tt(P.source === 'paid' ? 'plan.h.extend' : 'plan.h.get') : pro ? tt('plan.h.nospace') : (PLAN_LIMIT_HEAD[kind] || (() => tt('plan.h.get')))(P.limits?.[kind] ?? P.free?.[kind] ?? 0);
+  const head = kind === 'note-print' ? tt('print.pro') : kind === 'templates' ? tt('tpl.pro') : kind === 'pdf' ? tt('pdf.pro') : kind === 'original' ? tt('img.original.pro') : kind === 'spaces' ? tt('plan.h.spaces') : kind === 'plus' ? tt('plan.h.plus') : kind === 'themes' ? tt('plan.h.themes') : kind === 'stage' ? tt('plan.h.stage') : renew ? tt(P.source === 'paid' ? 'plan.h.extend' : 'plan.h.get') : pro ? tt('plan.h.nospace') : (PLAN_LIMIT_HEAD[kind] || (() => tt('plan.h.get')))(P.limits?.[kind] ?? P.free?.[kind] ?? 0);
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet plan-sheet" role="dialog" aria-modal="true" aria-labelledby="plan-title">
     <h2 id="plan-title">${esc(head)}</h2>
@@ -12440,8 +12868,16 @@ function guestDrafts(to) {
       let d = null; try { d = JSON.parse(localStorage.getItem(k)); } catch {}
       if (!d || d.uid !== 'guest') continue;
       if (!to) { localStorage.removeItem(k); continue; }
-      localStorage.setItem(k, JSON.stringify(Object.assign(d, { uid: to })));
-      out.push({ id: k === 'aw.draft.new' ? null : k.slice('aw.draft.'.length), ts: d.ts || 0 });
+      let id = k === 'aw.draft.new' ? null : k.slice('aw.draft.'.length);
+      let key = k;
+      if (d.dailySeed && dailyPattern.test(id)) {
+        id = dailyDraftKey('daily-' + dailyPattern.exec(id)[1] + '-' + to);
+        key = 'aw.' + draftKey(id);
+        if (key !== k && localStorage.getItem(key)) { key = k; id = k.slice('aw.draft.'.length); }
+      }
+      localStorage.setItem(key, JSON.stringify(Object.assign(d, {uid: to})));
+      if (key !== k) localStorage.removeItem(k);
+      out.push({id, ts: d.ts || 0});
     }
   } catch {}
   return out.sort((a, b) => b.ts - a.ts);
@@ -12460,7 +12896,10 @@ async function guestCheck() {
     const docs = await window.NOTES_GUEST_DATA();
     while (!(S.loaded.notes && S.loaded.sections && S.loaded.settings)) await new Promise(r => setTimeout(r, 50));
     const d = guestBackup(docs || []);
-    if (!d.notes.length || guestTrivial(d)) { await guestFinish(false); return; }
+    if (!d.notes.length || guestTrivial(d)) {
+      const guestDaily = Object.keys(localStorage).some(k => k.startsWith('aw.draft.daily-') && store.get(k.slice(3), null)?.uid === 'guest');
+      await guestFinish(guestDaily); return;
+    }
     const fresh = !S.settings?.onboarded && !S.sections.size && !S.notes.size && !S.trash.size;
     if (!fresh) {
       // Старые гостевые данные: при переносе в заполненный аккаунт исключаем нетронутые стартовые заметки.
@@ -13017,7 +13456,7 @@ window.addEventListener('notes-sync', e => {
   }
   for (const t of d.conflicts || []) {
     if (typeof t === 'string') toast(tt('sync.conflict', { title: t }));
-    else toast(tt(t.kept ? 'sync.conflict.kept' : 'sync.note.conflict', { title: t.title }));
+    else toast(tt(t.dailyInTrash ? 'daily.conflict.trash' : t.kept ? 'sync.conflict.kept' : 'sync.note.conflict', { title: t.title }));
   }
   for (const r of d.refused || []) keepOwnCopy(r.data || {});   // правка из очереди в общем разделе не принята по правам — копией себе
 });
@@ -13607,8 +14046,9 @@ function wireProgress(root) {
 // настройки пишутся целиком: set() заменяет документ — сохраняем и остальные поля (onboarded, retention…)
 async function saveSettings(patch, msg) {
   Object.assign(S.settings, patch);
-  if (S.db && S.uid) await write(() => S.db.doc(`data/users/${S.uid}/settings`).set(Object.assign({}, S.settings)), msg === '' ? '' : msg || tt('set.saved'));
+  const ok = S.db && S.uid && await write(() => S.db.doc(`data/users/${S.uid}/settings`).set(Object.assign({}, S.settings)), msg === '' ? '' : msg || tt('set.saved'));
   updateBadge();
+  return ok;
 }
 // «тренировка плюс»: насколько хорошо помнить, самый длинный интервал, лимит новых по разделам
 const RETENTION = [[0.8, tt('set.ret.80')], [0.85, '85%'], [0.9, tt('set.ret.90')], [0.95, tt('set.ret.95')]];
@@ -13743,7 +14183,7 @@ function renderProg() {
       <div class="opt-row u-mt10" ><span class="lbl u-mr6" >${tt('set.ed.open')}</span><div class="seg" id="ed-default">
         ${editorTabs().reverse().map(([k, l]) => `<button data-edt="${k}" aria-pressed="${editorTab() === k}">${l}</button>`).join('')}</div></div>
       <p class="hint u-m8-0" >${tt('set.ed.hint')}</p>
-      ${imageOriginalsPro() ? `<label class="pay-auto"><input type="checkbox" id="ed-original-images" ${S.settings.imageOriginals ? 'checked' : ''} aria-describedby="ed-original-advice ed-original-help"><span>${tt('set.ed.original')}</span></label>
+      ${IMAGE_ORIGINALS_ENABLED && imageOriginalsPro() ? `<label class="pay-auto"><input type="checkbox" id="ed-original-images" ${S.settings.imageOriginals ? 'checked' : ''} aria-describedby="ed-original-advice ed-original-help"><span>${tt('set.ed.original')}</span></label>
       <p class="hint u-m8-0" id="ed-original-advice">${tt('set.ed.original.advice')}</p>
       <p class="hint u-m8-0" id="ed-original-help">${tt('set.ed.original.help')}</p>` : ''}
 
@@ -14153,6 +14593,7 @@ new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'
 function closeTopLayer() {
   if (leaveFeedback) { leaveFeedback(); return true; }
   if (STAGE.on) { closeStage(); return true; }
+  if (S.menu?.export) { backFromExport(); return true; }
   if (S.menu) { closeMenu(); return true; }
   if (closeSecSheet()) return true;
   // окна «Тариф», «Поделиться», «Перенести…», приглашение, история, обратная связь — по своей кнопке закрытия
