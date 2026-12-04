@@ -323,6 +323,7 @@ window.STR = {
   'nav.help': 'Справка',
   'search.kbd': 'Нажмите /, чтобы перейти к поиску',
   'search.label': 'Поиск по заметкам',
+  'search.close': 'Закрыть поиск',
   'search.placeholder': 'Поиск по заметкам…',
   'rail.label': 'Разделы',
   'rail.resize.label': 'Ширина панели разделов',
@@ -1100,6 +1101,9 @@ window.STR = {
   'look.oled.on': 'Чёрный фон включён',
   'look.oled.off': 'Чёрный фон выключен',
   'set.ed.open': 'Открывать в режиме',
+  'set.ed.section': 'Раздел по умолчанию для новых заметок',
+  'set.ed.section.first': 'Первый раздел',
+  'set.ed.section.hint': 'Применяется при создании из общего списка. Внутри раздела заметка сохраняется в нём',
   'set.ed.original': 'Загружать изображения в исходном качестве',
   'set.ed.original.advice': 'Обычно разница в качестве незаметна, а сжатие экономит место. Включай загрузку оригиналов, только если важна максимальная детализация',
   'set.ed.original.help': 'JPEG, PNG и WebP до 10 МБ. Вставка из буфера работает как обычно',
@@ -2102,6 +2106,9 @@ window.STR = {
   'adm.kartochki': 'Карточки',
   'adm.v_trenirovke_v_konce': 'в тренировке (в конце дня)',
   'adm.attachments': 'Вложения',
+  'adm.templates.title': 'Сохранённые заметки из шаблонов за период',
+  'adm.templates.summary': 'Всего — {n}. С учётом заметок в корзине',
+  'adm.templates.personal': 'Свои шаблоны',
   'adm.attachments.uploaded': 'Вложений загрузили',
   'adm.zagruzili_izobrazheniy': 'Изображений загрузили',
   'adm.pravili_vmeste': 'Правили вместе',
@@ -3783,16 +3790,24 @@ details.panel summary span{font:400 14px var(--f-body);color:var(--muted)}
 /* кнопка поиска (телефон) — в строке с названием приложения, справа; крупная, отдельно от панели меню */
 .top-btn{width:44px;height:44px;margin-block:-4px;margin-right:-8px;flex:none;border:0;border-radius:var(--rad-pill);background:none;color:var(--ink);place-items:center;padding:0}
 .top-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.top-btn[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}
+#search-btn[aria-expanded="true"]{color:var(--accent);background:var(--accent-soft)}
+#search-btn[aria-expanded="false"] .search-close-icon,#search-btn[aria-expanded="true"] .search-open-icon{display:none}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes search-expand{from{clip-path:inset(-4px -4px -4px 100%)}to{clip-path:inset(-4px)}}
+}
 @media (max-width:760px){
-  .top{gap:10px}
-  #search-btn{display:grid;margin-left:auto}body:not(.mode-lib) #search-btn{visibility:hidden;pointer-events:none}   /* место остаётся: строка не меняет высоту, огонёк не сдвигается */
-  .streak:not([hidden]) ~ #search-btn{margin-left:0}
-  .search{order:3;flex-basis:100%;max-width:none;margin-left:0;display:none}
-  body.sq-open .search{display:block}
-  .search input{padding-block:4px}
+  .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px 0}
+  .top > :is(.brand,.brand-home){grid-area:1/1}
+  .top > .streak{grid-area:1/3}
+  .top > .sync-badge{grid-area:3/1/4/-1;justify-self:end;box-sizing:border-box;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  #search-btn{display:grid;grid-area:1/4;margin-inline-start:8px}
+  body:not(.mode-lib) #search-btn{visibility:hidden;pointer-events:none}
+  .search{grid-area:1/2/2/4;min-width:0;max-width:none;margin:0 0 0 8px;display:none}
+  .mode-lib.sq-open .top :is(.brand > span,.streak){display:none}
+  .mode-lib.sq-open .search{display:block;animation:search-expand .18s ease-out}
+  .search input{height:36px;padding:4px 10px;font-size:max(16px,1em)}
   .search kbd{display:none}
-  .modes{margin-left:auto}
+  .modes{grid-area:2/1/3/-1;justify-self:end}
   .modes button{padding:6px 10px}
   .lib{grid-template-columns:minmax(0,1fr)}
   .lib.reading .list{display:none}
@@ -4247,7 +4262,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
     <div class="brand" aria-label="MyNotes">‹/›<span><b>My</b>Notes</span><span class="brand-pro" id="brand-pro" hidden>Pro</span></div>
     <span class="streak" id="streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.8 5.2 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.6.2 1.6 1 2.6 2 3 0-3.2-.6-5.6.8-8.4z"/></svg><b id="streak-n">0</b><span class="st-days" id="streak-d"></span></span>
     <span class="sync-badge" id="sync-badge" role="status" hidden></span>
-    <button id="search-btn" class="top-btn" type="button" aria-pressed="false" title="Поиск по заметкам" aria-label="Поиск по заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
+    <button id="search-btn" class="top-btn" type="button" aria-expanded="false" aria-controls="search-box" title="Поиск по заметкам" aria-label="Поиск по заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="search-open-icon"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g><path class="search-close-icon" d="M6 6l12 12M18 6L6 18"/></svg></button>
     <nav class="modes" aria-label="Режим">
       <button id="m-lib" data-mode="lib" aria-pressed="true" title="Заметки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6"/></svg><span class="ml">Заметки</span></button>
       <button id="m-train" data-mode="train" aria-pressed="false" title="Тренировка"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="13" height="12" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v10"/><path d="M8 13.5l1.8 1.8L13 12"/></svg><span class="ml">Тренировка</span><span class="badge" id="due-badge" hidden>0</span></button>
@@ -5640,7 +5655,7 @@ function decorateVoice(a, editable) {
 
 function voiceSection(current) {
   if (!isVirtual(current) && personalSection(current)) return current;
-  return [lastFolder(), ...sectionsSorted().map(sec => sec.id)].find(personalSection) || '';
+  return defaultNoteSection() || [lastFolder(), ...sectionsSorted().map(sec => sec.id)].find(personalSection) || '';
 }
 async function saveVoiceNote(rec) {
   if (S.notes.has(rec.noteId) || S.trash.has(rec.noteId)) return true;
@@ -9288,16 +9303,27 @@ $('#tagbar').addEventListener('click', e => {
 
 let qT;
 $('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; renderList(); if (S.article) renderReader(true); }, S.article ? 250 : 90); });
-/* телефон: строка поиска за кнопкой 🔍 в меню; закрыли — запрос сбрасывается (скрытый фильтр путал бы) */
+/* На телефоне поиск раскрывается в верхней строке шапки. Закрытие сбрасывает запрос. */
 function setSearchOpen(on) {
-  document.body.classList.toggle('sq-open', on); $('#search-btn').setAttribute('aria-pressed', String(on));
-  const q = $('#q'); if (on) { q.focus(); return; }
-  q.blur(); if (S.q || q.value) { q.value = ''; S.q = ''; renderList(); if (S.article) renderReader(true); }
+  const button = $('#search-btn'), q = $('#q'), label = tt(on ? 'search.close' : 'search.label');
+  document.body.classList.toggle('sq-open', on);
+  button.setAttribute('aria-expanded', String(on));
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  if (on) { q.focus({ preventScroll: true }); return; }
+  clearTimeout(qT);
+  q.blur();
+  if (S.q || q.value) { q.value = ''; S.q = ''; renderList(); if (S.article) renderReader(true); }
+  button.focus({ preventScroll: true });
 }
 $('#search-btn').addEventListener('click', () => setSearchOpen(!document.body.classList.contains('sq-open')));
 $('#q').addEventListener('keydown', e => {
   if (e.key === 'Enter') { const first = $('#items .item'); if (first) openNote(first.dataset.id); }
-  if (e.key === 'Escape') { e.target.value = ''; S.q = ''; renderList(); e.target.blur(); if (matchMedia('(max-width:760px)').matches) setSearchOpen(false); }
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    if (matchMedia('(max-width:760px)').matches) { setSearchOpen(false); return; }
+    clearTimeout(qT); e.target.value = ''; S.q = ''; renderList(); e.target.blur();
+  }
 });
 
 /* ---------- read the whole list as one article ---------- */
@@ -11270,6 +11296,10 @@ function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate)
 const dailyPattern = /^daily-(\d{4}-\d{2}-\d{2})-/;
 const dailyStamp = date => date.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
 const personalSection = id => S.sections.has(id) && !spaceOfSection(id);
+function defaultNoteSection() {
+  const id = S.settings.defaultNoteSection;
+  return personalSection(id) ? id : '';
+}
 function dailyDefaultSection() {
   let owner = S.uid;
   if (guestOn()) {
@@ -11470,6 +11500,7 @@ async function openTemplates(anchor) {
     if (!S.plan?.pro || unfinishedTemplateDraft()) return;
     D.close(false);
     if (newNote(false, null, template)) {
+      S.editing.templateSource = Object.hasOwn(builtinTemplates, id) ? id : 'personal';
       store.set(recentKey, [id, ...store.get(recentKey, []).filter(key => key !== id)].slice(0, 4));
     }
   }
@@ -11667,8 +11698,8 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
   if (template && unfinishedTemplateDraft()) return;
   const current = !isVirtual(S.section) && S.sections.has(S.section) ? S.section : '';
   // Личный текст шаблона не отправляем в общий раздел без явного выбора в редакторе.
-  const sec = daily ? daily.section : markdown ? markdown.section : card ? card.section : direct ? '' : template ? (spaceOfSection(current) ? '' : current)
-    : current || homeLevel()[0]?.id || lastFolder();
+  const sec = daily ? daily.section : markdown ? markdown.section : card ? card.section : direct ? '' : template ? (spaceOfSection(current) ? '' : current || defaultNoteSection())
+    : current || defaultNoteSection() || homeLevel()[0]?.id || lastFolder();
   if (roRefuse(spaceOfSection(sec))) return;
   S.editing = { id: null, draft: { title: '', section: sec, tags: [], ref: false, body: '' }, tab: direct ? store.get('edTab', 'prev') : editorTab(), confirmDel: false };
   if (clip) {
@@ -12492,6 +12523,8 @@ function renderEditor(box) {
     const stay = E.stay; E.stay = false;
     const A = !stay ? anchor : null;
     const wasNew = !E.id;
+    const templateSource = wasNew ? E.templateSource : was?._templateSource;   // may still be waiting for its first sync
+    if (templateSource && window.NOTES_FLAVOR === 'public') doc._templateSource = templateSource;
     const ok = await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!E.dailyId);
     if (!ok) {
       saveDraft(E);
@@ -15543,7 +15576,13 @@ function renderSummary(root) {
 document.addEventListener('keydown', e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
   if (S.mode === 'lib' && !typing && !S.editing && !S.article && !S.menu && (e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') && !e.ctrlKey && !e.metaKey && !e.altKey && S.noteId && S.notes.has(S.noteId) && $('#md')) { e.preventDefault(); editHere(S.noteId); }   // не текст интерфейса
-  if (S.mode === 'lib' && e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); $('#q').select(); }
+  if (S.mode === 'lib' && e.key === '/' && !typing && !e.defaultPrevented && !S.editing && !STAGE.on &&
+      !$('.help-overlay:not([hidden]), dialog[open]')) {
+    e.preventDefault();
+    if (matchMedia('(max-width:760px)').matches) setSearchOpen(true);
+    else $('#q').focus();
+    $('#q').select();
+  }
   // Delete (на Mac — и Backspace): раздел в фокусе — спросить об удалении; отмеченные заметки — как кнопка «Удалить»;
   // иначе открытая заметка — в корзину (с «Вернуть» в подсказке). В корзине и во время правки — ничего
   if (S.mode === 'lib' && !typing && !S.editing && !S.menu && S.canWrite && (e.key === 'Delete' || e.key === 'Backspace') && !e.ctrlKey && !e.altKey && !e.shiftKey) {
@@ -15799,6 +15838,12 @@ function renderProg() {
       <div class="opt-row u-mt10" ><span class="lbl u-mr6" >${tt('set.ed.open')}</span><div class="seg" id="ed-default">
         ${editorTabs().reverse().map(([k, l]) => `<button data-edt="${k}" aria-pressed="${editorTab() === k}">${l}</button>`).join('')}</div></div>
       <p class="hint u-m8-0" >${tt('set.ed.hint')}</p>
+      <div class="field u-mt10">
+        <label for="ed-default-section">${tt('set.ed.section')}</label>
+        <select id="ed-default-section"><option value="">${tt('set.ed.section.first')}</option>
+          ${folderOptions(defaultNoteSection(), null, new Set([...S.sections.keys()].filter(personalSection)))}</select>
+        <p class="hint u-m0">${tt('set.ed.section.hint')}</p>
+      </div>
       ${IMAGE_ORIGINALS_ENABLED && imageOriginalsPro() ? `<label class="pay-auto"><input type="checkbox" id="ed-original-images" ${S.settings.imageOriginals ? 'checked' : ''} aria-describedby="ed-original-advice ed-original-help"><span>${tt('set.ed.original')}</span></label>
       <p class="hint u-m8-0" id="ed-original-advice">${tt('set.ed.original.advice')}</p>
       <p class="hint u-m8-0" id="ed-original-help">${tt('set.ed.original.help')}</p>` : ''}
@@ -15813,6 +15858,7 @@ function renderProg() {
   wireTagsPanel(root); wireLookPanel(root); wirePushPanel(root);
   const originalImages = root.querySelector('#ed-original-images');
   if (originalImages) originalImages.onchange = () => saveSettings({ imageOriginals: originalImages.checked });
+  root.querySelector('#ed-default-section').onchange = e => saveSettings({ defaultNoteSection: e.target.value });
   root.querySelectorAll('[data-edt]').forEach(b => b.onclick = () => { store.set('edTab', b.dataset.edt); renderProg(); });
   if (window.NOTES_STANDALONE) { wirePlanPanel(); wireDebugPanel(); wireDataPanel(); wireAccountPanel(); wireGhPanel(); $('#install-go2') && ($('#install-go2').onclick = doInstall); }
   if (sessionFocus) root.querySelector('#acc-sessions ' + sessionFocus)?.focus({ preventScroll: true });
