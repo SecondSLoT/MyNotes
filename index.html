@@ -647,6 +647,13 @@ window.STR = {
   'trash.banner.by': 'Удалил(а): {name}',
   'note.empty': 'Пустая заметка',
   'reader.srs': 'Повторов: {seen} · ошибок: {lapses} · следующий {next}',
+  'heading.copy': 'Скопировать ссылку на заголовок',
+  'heading.copied': 'Ссылка на заголовок скопирована',
+  'link.purge.warn': 'В других заметках останутся ссылки на удалённые записи. Удалить навсегда?',
+  'link.trash.warn': 'После переноса в корзину перестанут открываться ссылки из других заметок. Продолжить?',
+  'link.heading.warn': 'На удаляемый заголовок ведёт ссылка. После удаления по ней откроется только сама заметка. Продолжить?',
+  'heading.missing': 'Заголовок не найден',
+  'heading.retry': 'Не удалось сохранить ссылку. Попробуй ещё раз',
   'reader.linkback': 'Вернуться к заметке, из которой пришёл по ссылке',
   'draft.has': 'Есть несохранённые правки от {time}',
   'draft.continue': 'Продолжить редактирование',
@@ -3187,6 +3194,11 @@ button.tag{border:0;background:none;padding:0}
 .md pre{background:var(--code-bg);border:1px solid var(--line);border-radius:var(--rad-m);padding:12px 14px;overflow-x:auto;margin:0 0 1em;line-height:1.5}
 .md pre code{background:none;padding:0;font-size:13px;white-space:pre}
 .code-wrap{position:relative}.code-wrap pre{padding-right:46px}
+.heading-copy{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-inline-start:.35em;padding:4px;width:28px;height:28px;border:0;border-radius:var(--rad-s);background:transparent;color:var(--muted);cursor:pointer}
+.heading-copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.heading-copy:hover,.heading-copy:focus-visible{color:var(--accent);background:var(--accent-soft)}
+@media (hover:hover){.heading-copy{opacity:0}.md :is(h1,h2,h3,h4,h5,h6):hover .heading-copy,.heading-copy:focus-visible{opacity:1}}
+@media (pointer:coarse){.heading-copy{width:36px;height:36px}}
 .code-copy{position:absolute;top:7px;right:7px;display:flex;align-items:center;gap:5px;height:28px;min-width:28px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--muted);font:500 12px var(--f-body);cursor:pointer;opacity:0;transition:opacity .15s,color .15s}
 .code-copy svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 /* скопировано — та же кнопка того же размера, значок меняется на галочку, без текста (12.11) */
@@ -4747,16 +4759,18 @@ async function togglePin(id) {
   const ok = await write(() => S.db.collection('notes').doc(id).update({ pinned: val }), tt(val ? 'fav.added' : 'fav.removed'));
   if (!ok) { n.pinned = !val; rerender(); }
 }
-async function trashNotes(ids, undoable = true) {
+async function trashNotes(ids, undoable = true, linksConfirmed = false) {
   // общий раздел: в корзину отправляют владелец и редакторы (видно, кто удалил), читатели — нет
   const ro = ids.filter(id => !canEditIn(spaceOfNote(S.notes.get(id))));
   if (ro.length) { roRefuse(spaceOfNote(S.notes.get(ro[0]))); ids = ids.filter(id => !ro.includes(id)); if (!ids.length) return; }
+  if (!linksConfirmed && !confirmTrashLinks(ids)) return;
   const now = new Date().toISOString(); const done = [];
   for (const id of ids) {
     const n = S.notes.get(id); if (!n) continue;
     S.notes.delete(id); n.deleted = now; if (spaceOfNote(n)) n.deletedBy = S.uid; S.trash.set(id, n); S.select?.delete(id); done.push(id);
   }
   if (!done.length) return;
+  if (done.includes(S.editing?.id)) S.editing = null;
   if (done.includes(S.noteId) && S.section !== 'trash') { S.noteId = null; S.editing = null; $('#lib').classList.remove('reading'); }
   rerender(); updateBadge();
   const ok = await writeAll(done.map(id => { const g = S.trash.get(id)?.gone; return () => S.db.collection('notes').doc(id).update(g ? { deleted: now, gone: g } : { deleted: now }); }));
@@ -4793,6 +4807,7 @@ async function restoreNotes(ids) {
 async function purgeNotes(ids, quiet) {
   const foreign = ids.filter(id => !canPurge(S.trash.get(id)));   // общий раздел: навсегда удаляет только владелец
   if (foreign.length) { if (!quiet) toast(tt('trash.purge.foreign')); ids = ids.filter(id => !foreign.includes(id)); if (!ids.length) return; }
+  if (!quiet && !confirmTrashLinks(ids, tt('link.purge.warn'))) return;
   const cards = [];
   for (const id of ids) {
     S.trash.delete(id);
@@ -4850,7 +4865,7 @@ const plainCache = new Map();
 // Текст заметки для поиска: разметка убрана, а знаки в самом тексте остались — snake_case, C#, foo.*, #include, a > b ищутся как написаны.
 // Код (``` и `…`) берём как есть; вне кода снимаем только разметку: заголовки, цитаты, маркеры списка, **жирный**, *курсив*, ссылки, картинки.
 function plainText(body) {
-  const strip = s => s.replace(/^> ?\[!(IMPORTANT|TIP|WARNING|EXAMPLE)\][ \t]*$/gim, (_, kind) => CALLOUTS[kind.toUpperCase()].label).replace(/```[a-z]*\n?/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<\/?span[^>]*>/g, '')
+  const strip = s => s.replace(/ \{#rn-[a-f0-9]{32}\}(?=[ \t]*(?:#+[ \t]*)?$)/gm, '').replace(/^> ?\[!(IMPORTANT|TIP|WARNING|EXAMPLE)\][ \t]*$/gim, (_, kind) => CALLOUTS[kind.toUpperCase()].label).replace(/```[a-z]*\n?/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<\/?span[^>]*>/g, '')
     .replace(/^[ \t]*#{1,6}[ \t]+/gm, '').replace(/^[ \t]*(?:>[ \t]?)+/gm, '').replace(/^[ \t]*[*+][ \t]+/gm, '')
     .replace(/(^|[^\w*])(\*\*|__)(?=\S)([^\n]*?\S)\2(?![\w*])/g, '$1$3').replace(/(^|[^\w*])([*_])(?=\S)([^*_\n]*?\S)\2(?![\w*])/g, '$1$3');
   return String(body || '').split(/(```[\s\S]*?```|`[^`\n]+`)/g).map((x, i) => i % 2 ? x.replace(/^```[a-z0-9+#-]*\n?|```$/gi, ' ').replace(/^`|`$/g, '') : strip(x)).join('').replace(/\s+/g, ' ').trim();
@@ -5456,6 +5471,17 @@ function visImgDrop(vis, img) {
 
 /* ---------- markdown ---------- */
 const HL_LANGS = ['kotlin', 'java', 'xml', 'json', 'bash', 'groovy', 'sql'];
+// Markdown heading IDs travel with the heading through edits, export and sync.
+const headingMarker = / \{#(rn-[a-f0-9]{32})\}$/;
+function registerHeadingLinks() {
+  marked.use({extensions: [{name: 'heading', renderer(token) {
+    const marker = token.text.match(headingMarker);
+    if (!marker) return false;
+    const label = this.parser.parseInline(token.tokens).replace(headingMarker, '');
+    return `<h${token.depth} data-heading-id="${marker[1]}">${label}</h${token.depth}>\n`;
+  }}]});
+}
+
 // Shared by the editor, reader, print view and public reading links.
 const CALLOUTS = {
   IMPORTANT: {label: tt('callout.important'), path: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v5 M12 8v.1'},
@@ -5522,6 +5548,7 @@ function renderMd(src) {
   if (!mdReady) {
     mdReady = true;
     registerCallouts();
+    registerHeadingLinks();
     // raw HTML in notes is shown as text, so <activity> or List<String> never disappear; only the formatting tags explicitly allowed below pass
     // пропуск для тренировки {{…}} → <span class="cloze" data-c="<md5 текста>">…</span> (в коде не трогаем — код размечает marked раньше)
     try { marked.use({ extensions: [{ name: 'cloze', level: 'inline', start(src) { const i = src.indexOf('{{'); return i < 0 ? undefined : i; },
@@ -8254,13 +8281,14 @@ function renderSecMenu() {
 async function deleteFolderWithNotes(id) {
   const sub = subtree(id);
   const ids = [...S.notes.values()].filter(n => sub.has(n.section)).map(n => n.id);
+  if (!confirmTrashLinks(ids)) return;
   const shared = !!spaceOfSection(id);
   for (const nid of ids) {
     const n = S.notes.get(nid), chain = [];
     if (!shared) for (let cur = n.section, i = 0; cur && sub.has(cur) && i < 64; i++) { const x = S.sections.get(cur); if (!x) break; chain.unshift({ ...x }); cur = x.parent; }
     if (chain.length) n.gone = chain.map(x => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined)));
   }
-  if (ids.length) await trashNotes(ids, false);
+  if (ids.length) await trashNotes(ids, false, true);
   // сначала самые глубокие, чтобы ни на миг не остался подраздел без родителя
   const T = tree(), depth = sid => (T.list[T.idx.get(sid)]?.depth ?? 0);
   const order = [...sub].sort((a, b) => depth(b) - depth(a));
@@ -8606,7 +8634,7 @@ function scrollArticleTo(el) {
 }
 let artObserver = null;
 const ART_STEP = 30, ART_CHARS = 300000;
-const artSig = (all, title) => S.artLimit + '|' + all.map(n => n.id + ':' + (n.updated || '') + ':' + (n.title || '').length + ':' + (n.body || '').length).join('|') + '|' + title + '|' + (S.q || '');
+const artSig = (all, title) => plusOn() + '|' + S.artLimit + '|' + all.map(n => n.id + ':' + (n.updated || '') + ':' + (n.title || '').length + ':' + (n.body || '').length).join('|') + '|' + title + '|' + (S.q || '');
 function artNoteHtml(n, i) {
   return `<section class="art-note" id="art-${esc(n.id)}" data-id="${esc(n.id)}">
       <div class="art-head"><h2><span class="num">${i + 1}.</span>${esc(noteTitle(n))}</h2><span class="art-acts"><button data-art-open="${esc(n.id)}" title="${tt('art.open.title')}">${tt('art.open')}</button>${S.canWrite ? `<button data-art-edit="${esc(n.id)}">${tt('art.edit')}</button>` : ''}</span></div>
@@ -8615,7 +8643,11 @@ function artNoteHtml(n, i) {
 }
 const artTail = (shown, total) => shown < total ? `<button type="button" class="list-more" id="art-more">${tt('list.show.more', { n: total - shown })}</button>` : total ? `<div class="art-end">${tt('art.end', { n: total })}</div>` : '';
 function artWire(root, terms) {
-  root.querySelectorAll('.art-note .md').forEach(md => enhance(md, null));
+  root.querySelectorAll('.art-note .md').forEach(md => {
+    enhance(md, null);
+    const note = S.notes.get(md.closest('.art-note').dataset.id);
+    if (note) addHeadingButtons(md, note);
+  });
   if (terms) root.querySelectorAll('.art-note .md, .art-head h2').forEach(el => markTerms(el, terms));
   root.querySelectorAll('[data-art-open]').forEach(b => b.onclick = () => { S.article = false; $('#read-all').setAttribute('aria-pressed', 'false'); openNote(b.dataset.artOpen); });
   root.querySelectorAll('[data-art-edit]').forEach(b => b.onclick = () => { S.noteId = b.dataset.artEdit; startEdit(b.dataset.artEdit); });
@@ -8690,7 +8722,7 @@ function renderArticle(box, scrollTop) {
   box.querySelectorAll('.art-note').forEach(el => artObserver.observe(el));
 }
 
-function openNote(id, dir) {
+function openNote(id, dir, followingLink = false) {
   // правишь заметку и открываешь другую — сначала сохранить (как Esc и «назад»; 02.11, решение Александра). Раньше правки оставались
   // черновиком только на этом устройстве. Карточка без вопроса остаётся черновиком
   const E = S.editing, f = E && document.getElementById('ed');
@@ -8705,7 +8737,7 @@ function openNote(id, dir) {
     if (sec) { $('#lib').classList.add('reading'); S.noteId = id; markListCurrent(id); scrollArticleTo(sec); return; }
   }
   S.article = false; $('#read-all')?.setAttribute('aria-pressed', 'false');
-  if (!S._following) S.linkBack = null;
+  if (!followingLink) { S.linkBack = null; S.headingVisit = null; }
   S.noteId = id; S.editing = null; store.set('note', id); S.slide = dir || null;
   // «Недавние» переупорядочиваются при каждом открытии: порядок листания замораживаем на момент открытия из списка (иначе всегда 1 / N и ходит между двумя заметками)
   if (!dir || S.section !== 'recent') S.navFrozen = null;
@@ -9081,11 +9113,12 @@ function renderReader(scrollTop) {
     $('#push-test-display').onclick = e => testPushDisplay(e.currentTarget);
   }
   const first = (() => { const md = $('#md'); enhance(md, null); if (terms) { markTerms(md, terms); markTerms(box.querySelector('h1'), terms); } return md.querySelector('mark'); })();
+  addHeadingButtons($('#md'), n);
   offerMaterialCard(n);
   setupHits(box);
   $('#pin') && ($('#pin').onclick = () => togglePin(n.id));
   if (S.canWrite) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
-  $('#link-back') && ($('#link-back').onclick = () => { const b = S.linkBack; S.linkBack = null; openNote(b); });
+  $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
   { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button type="button" data-bl="${esc(x.id)}">${esc(x.title)} <small>${esc(secPath(x.section))}</small></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id); }; } }
   if (S.canWrite) $('#md').querySelectorAll('input[type=checkbox]').forEach((cb, i) => { cb.disabled = false; cb.title = tt('reader.check'); cb.onchange = () => toggleTask(n.id, i, cb.checked); });
   if (S.readAnchor && S.readAnchor.id === n.id && !terms) { const A = S.readAnchor; S.readAnchor = null; const el = $('#md').children[Math.min(A.block, $('#md').children.length - 1)]; if (el) {
@@ -9118,7 +9151,7 @@ function renderReader(scrollTop) {
     $('#dr-cont') && ($('#dr-cont').onclick = () => startEdit(n.id, readerAnchor(), true));
   }
   if (S.slide) { const dcl = S.slide === 'next' ? 'slide-in-next' : 'slide-in-prev'; S.slide = null; box.classList.remove('slide-in-next', 'slide-in-prev'); void box.offsetWidth; box.classList.add(dcl); }
-  $('#back').onclick = () => returnFromNote(n.id);
+  $('#back').onclick = () => S.headingVisit ? backFromHeading() : returnFromNote(n.id);
   $('#sec-link').onclick = () => gotoInSection(n.id);
   S.nbr = nbr;
   $('#prev-note').onclick = () => nbr.prev && openNote(nbr.prev, 'prev');
@@ -9208,25 +9241,183 @@ function mdFormatState(ta) {
   return st;
 }
 /* ---------- links between notes: [текст](#note:ID) ---------- */
-const noteLinkId = href => { const m = /^#note:(.+)$/.exec(href || ''); return m ? decodeURIComponent(m[1]) : null; };
+const noteLinkId = href => {
+  if (!href?.startsWith('#note:')) return null;
+  try { return decodeURIComponent(href.slice(6).replace(/#rn-[a-f0-9]{32}$/, '')) || null; } catch { return null; }
+};
+const headingSelector = 'h1,h2,h3,h4,h5,h6';
+const headingWrites = new Set();
+
+function addHeadingButtons(root, note) {
+  if (!plusOn() || !root) return;
+  const canAssign = S.canWrite && canEditIn(spaceOfNote(note));
+  const renderedBody = note.body;
+  root.querySelectorAll(headingSelector).forEach((heading, index) => {
+    const label = heading.textContent.trim().replace(/\s+/g, ' ');
+    if (!label || (!canAssign && !heading.dataset.headingId)) return;
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'heading-copy';
+    button.title = tt('heading.copy'); button.setAttribute('aria-label', button.title);
+    button.innerHTML = VICO.link; heading.append(button);
+    button.onclick = async () => {
+      if (!plusOn() || headingWrites.has(note.id)) return;
+      headingWrites.add(note.id);
+      try {
+        if (S.notes.get(note.id)?.body !== renderedBody) throw new Error();
+        const existing = heading.dataset.headingId;
+        if (existing && root.querySelectorAll('[data-heading-id="' + existing + '"]').length !== 1) throw new Error();
+        const id = existing || 'rn-' + crypto.randomUUID().replace(/-/g, '');
+        const href = '#note:' + encodeURIComponent(note.id) + '#' + id;
+        const text = '[' + headingLinkLabel(label) + '](' + href + ')';
+        let saved = Promise.resolve();
+        if (!existing) {
+          const body = markSourceHeading(renderedBody, index, id);
+          if (!body) throw new Error();
+          saved = saveHeadingMarker(note, body).then(() => { heading.dataset.headingId = id; });
+        }
+        // Safari requires clipboard.write inside the tap. Supply the text only once the anchor exists.
+        let copying;
+        if (window.ClipboardItem && navigator.clipboard?.write) {
+          const data = saved.then(() => new Blob([text], {type: 'text/plain'}));
+          copying = navigator.clipboard.write([new ClipboardItem({'text/plain': data})]).then(() => true, () => false);
+        }
+        await saved;
+        const copied = await copying || await copyText(text);
+        toast(tt(copied ? 'heading.copied' : 'ver.copy.failed'));
+      } catch { toast(tt('heading.retry')); }
+      finally { headingWrites.delete(note.id); }
+    };
+  });
+}
+
+function headingLinkLabel(label) { return label.replace(/([\\\[\]*_`~<>])/g, '\\$1'); }
+
+function markdownHeadings(body) {
+  const headings = [];
+  marked.walkTokens(marked.lexer(withEmptyTasks(body)), t => { if (t.type === 'heading') headings.push(t.text); });
+  return headings;
+}
+
+// Marked strips indentation and quote/list prefixes. Probe candidate lines with their
+// source offsets, then verify the single insertion against the unmodified document.
+function markSourceHeading(body, index, id) {
+  const headings = markdownHeadings(body), title = headings[index];
+  if (!title || headingMarker.test(title)) return null;
+  const last = title.split('\n').pop().trimEnd();
+  const probe = body.replace(/[^\r\n]+/g, (line, start) => {
+    const trimmed = line.trimEnd();
+    const content = trimmed.endsWith(last) ? trimmed : trimmed.replace(/[ \t]+#+$/, '').trimEnd();
+    if (!content.endsWith(last)) return line;
+    const at = content.length;
+    return content + ' {' + id + ':' + (start + at) + '}' + line.slice(at);
+  });
+  const markedTitle = markdownHeadings(probe)[index] || '';
+  const position = markedTitle.match(/ \{rn-[a-f0-9]{32}:(\d+)\}$/);
+  if (!position || !position[0].startsWith(' {' + id + ':')) return null;
+  const at = Number(position[1]), marker = ' {#' + id + '}';
+  const markedBody = body.slice(0, at) + marker + body.slice(at);
+  return markdownHeadings(markedBody)[index] === title + marker ? markedBody : null;
+}
+
+async function saveHeadingMarker(note, body) {
+  if (!S.canWrite || !canEditIn(spaceOfNote(note))) throw new Error();
+  if (liveFor(note)) {
+    const original = {title: note.title, body: note.body};
+    const client = new RNCollab.Client(crypto.randomUUID(), original);
+    const sync = request => window.NOTES_COLLAB.sync(note.id, {...request, done: true});
+    const first = await sync(client.request(original, null));
+    if (first.off) throw new Error();
+    const base = client.response(first, original);
+    if (base.body !== note.body) throw new Error();
+    const result = await sync({...client.request({...base, body}, null), exactRevision: true});
+    if (result.off || result.stale || result.resync || !result.saved) throw new Error();
+    return;
+  }
+  const fields = {body, updated: new Date().toISOString()};
+  if (!spaceOfNote(note) && window.NOTES_NOTE_SYNC) {
+    const {id, ...data} = note;
+    await window.NOTES_NOTE_SYNC.save(id, {...data, ...fields});
+  } else {
+    await S.db.collection('notes').doc(note.id).update(fields);
+  }
+}
+
+// Only count navigable Markdown links in notes that remain accessible after this edit.
+function hasIncomingLink(matches, removedNotes, editedId, editedBody) {
+  for (const note of S.notes.values()) {
+    if (removedNotes?.has(note.id)) continue;
+    const body = note.id === editedId ? editedBody : note.body;
+    if (!body?.includes('#note:')) continue;
+    let found = false;
+    marked.walkTokens(marked.lexer(body), t => {
+      if (t.type === 'link' && matches(noteLinkId(t.href), t.href)) found = true;
+    });
+    if (found) return true;
+  }
+  return false;
+}
+function hasLinksToNotes(ids) {
+  const removed = new Set(ids);
+  return hasIncomingLink(id => removed.has(id), removed);
+}
+function confirmTrashLinks(ids, message = tt('link.trash.warn')) {
+  return !hasLinksToNotes(ids) || confirm(message);
+}
+function confirmHeadingRemoval(id, before, after) {
+  if (!before?.includes(' {#rn-') || before === after) return true;
+  const ids = body => markdownHeadings(body).map(title => headingMarker.exec(title)?.[1]).filter(Boolean);
+  const remaining = new Set(ids(after));
+  const removed = new Set(ids(before).filter(key => !remaining.has(key)));
+  return !removed.size || !hasIncomingLink((target, href) => target === id && removed.has(href.split('#').pop()),
+    null, id, after) || confirm(tt('link.heading.warn'));
+}
+
 function backlinks(id) {
   const key = '#note:' + id; const out = [];
   for (const n of S.notes.values()) if (n.id !== id && (n.body || '').includes(key)) out.push(n);
   const idx = tree().idx; return out.sort((a, b) => (idx.get(a.section) ?? 1e6) - (idx.get(b.section) ?? 1e6) || a.title.localeCompare(b.title, 'ru'));
 }
-function followNoteLink(id, fromId) {
+function followNoteLink(id, fromId, fragment, source) {
   if (!S.notes.has(id)) { toast(tt(S.trash.has(id) ? 'link.intrash' : 'link.gone')); return; }
   if (S.mode !== 'lib') setMode('lib');
-  S.linkBack = fromId && fromId !== id ? fromId : null;
+  const previous = S.headingVisit;
+  if (fragment && S.article && fromId && history.state?.nav && !NAV.popping) {
+    history.replaceState({...history.state, nav: {...navNow(), n: fromId}}, '');
+  }
+  S.headingVisit = fragment && fromId ? {fragment, from: fromId, top: $('#reader').scrollTop,
+    source: [...document.querySelectorAll('#md a, .art-note a')].indexOf(source), article: S.article, previous, previousBack: S.linkBack,
+    history: NAV.ready && history.state?.nav?.n === fromId && !(id === fromId && previous?.fragment === fragment)} : null;
+  S.linkBack = fromId && (fragment || fromId !== id) ? fromId : null;
   S.article = false; $('#read-all')?.setAttribute('aria-pressed', 'false');
-  S._following = true; try { openNote(id); } finally { S._following = false; }
+  openNote(id, null, true);
+  if (fragment) scrollToHeading(fragment);
   const r = listRow(id); if (r) scrollWithin($('#items'), r);
+}
+function scrollToHeading(fragment) {
+  const target = document.querySelector('#md [data-heading-id="' + CSS.escape(fragment) + '"]');
+  if (!target) { toast(tt('heading.missing')); return; }
+  scrollToY(target, ($('#reader .mbar')?.offsetHeight || 0) + 12);
+  target.tabIndex = -1;
+  target.focus({preventScroll: true});
+}
+function backFromHeading(fromHistory = false) {
+  const visit = S.headingVisit;
+  if (!visit || !S.notes.has(visit.from)) { S.headingVisit = null; returnFromNote(S.noteId); return; }
+  if (!fromHistory && visit.history && history.state?.nav?.fragment === visit.fragment) { history.back(); return; }
+  S.headingVisit = visit.previous;
+  S.linkBack = visit.previousBack;
+  openNote(visit.from, null, true);
+  if (visit.article) { S.article = true; $('#read-all').setAttribute('aria-pressed', 'true'); renderReader(true); }
+  $('#reader').scrollTop = visit.top;
+  document.querySelectorAll('#md a, .art-note a')[visit.source]?.focus({preventScroll: true});
+  histSync();
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#note:"]'); if (!a || a.closest('[contenteditable="true"]')) return;
   e.preventDefault(); e.stopPropagation();
   const from = a.closest('.art-note')?.dataset.id || (S.mode === 'lib' ? S.noteId : null);
-  followNoteLink(noteLinkId(a.getAttribute('href')), from);
+  const href = a.getAttribute('href');
+  followNoteLink(noteLinkId(href), from, href.match(/#(rn-[a-f0-9]{32})$/)?.[1], a);
 });
 // note picker: used by the toolbar button and by typing [[ in the editor
 function openNotePicker(anchor, onPick, exclude) { S.menu = { kind: 'pick', anchor, onPick, exclude, q: '', i: 0 }; renderMenu(); }
@@ -9717,6 +9908,9 @@ function liveOwn(E) {
   const L = E.L; if (!L) return;
   const now = Date.now(), nb = E.draft.body; L.typedAt = now;
   if (nb === L.last) return;
+  if (!confirmHeadingRemoval(E.id, L.last, nb)) {
+    L.c.edit('body', nb, L.last); liveSetBody(E, nb, L.last, Math.min(nb.length, L.last.length)); return;
+  }
   const top = L.undo[L.undo.length - 1];
   if (top && now - L.undoAt < 1000) top.after = nb; else { L.undo.push({ before: L.last, after: nb }); if (L.undo.length > 50) L.undo.shift(); }
   L.redo = []; L.undoAt = now; L.last = nb;
@@ -9725,9 +9919,11 @@ function liveOwn(E) {
 // отменить / повторить свою правку поверх того, что успели сделать другие
 function liveUndo(E, dir) {
   const L = E.L, st = dir < 0 ? L.undo : L.redo, e = st.pop(); if (!e) return;
-  (dir < 0 ? L.redo : L.undo).push(e); L.undoAt = 0;
+
   const cur = E.draft.body, from = dir < 0 ? e.after : e.before, to = dir < 0 ? e.before : e.after;
   const next = RNCollab.merge(from, cur, to);
+  if (!confirmHeadingRemoval(E.id, cur, next)) { st.push(e); return; }
+  (dir < 0 ? L.redo : L.undo).push(e); L.undoAt = 0;
   // курсор — туда, где изменение
   let p = 0; while (p < cur.length && p < next.length && cur[p] === next[p]) p++;
   let q = 0; while (q < cur.length - p && q < next.length - p && cur[cur.length - 1 - q] === next[next.length - 1 - q]) q++;
@@ -10878,6 +11074,13 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
         vis.dispatchEvent(new Event('input', { bubbles: true }));
         return;
       }
+      if (!closestIn(vis, 'pre') && /^\[.*\]\(#note:[^()\s]+#rn-[a-f0-9]{32}\)$/.test(t)) {
+        const box = document.createElement('div'); box.innerHTML = renderMd(t);
+        const link = box.querySelector(':scope > p:only-child > a:only-child');
+        if (link && link.parentNode.childNodes.length === 1 && noteLinkId(link.getAttribute('href'))) {
+          document.execCommand('insertHTML', false, link.outerHTML); return;
+        }
+      }
       if (!closestIn(vis, 'pre') && visPasteRich(vis, e.clipboardData, t)) return;
       visPastePlain(vis, t);
     });
@@ -11036,7 +11239,7 @@ function renderEditor(box) {
         </button>
         <button class="btn" type="button" id="ed-cancel">${tt('btn.cancel')}</button>`}
         <span class="spacer"></span>
-        ${E.id ? (E.confirmDel ? `<span class="confirm ed-del-confirm" role="group" aria-labelledby="ed-del-message"><span id="ed-del-message">${tt('ed.del.ask')}</span><button class="btn danger" type="button" id="ed-del-yes">${tt('bulk.del')}</button><button class="btn" type="button" id="ed-del-no">${tt('btn.no')}</button></span>` : `<button class="btn danger" type="button" id="ed-del" title="${tt('bulk.del')}" aria-label="${tt('bulk.del')}"><span class="ed-del-t">${tt('bulk.del')}</span><span class="ed-del-i" aria-hidden="true">${VICO.trash}</span></button>`) : ''}
+        ${E.id ? (E.confirmDel ? `<span class="confirm ed-del-confirm" role="group" aria-labelledby="ed-del-message"><span id="ed-del-message">${tt(E.warnDeleteLinks ? 'link.trash.warn' : 'ed.del.ask')}</span><button class="btn danger" type="button" id="ed-del-yes">${tt('bulk.del')}</button><button class="btn" type="button" id="ed-del-no">${tt('btn.no')}</button></span>` : `<button class="btn danger" type="button" id="ed-del" title="${tt('bulk.del')}" aria-label="${tt('bulk.del')}"><span class="ed-del-t">${tt('bulk.del')}</span><span class="ed-del-i" aria-hidden="true">${VICO.trash}</span></button>`) : ''}
       </div>
     </form>`;
   const editorLabel = box.querySelector('.editor-head .eyebrow');
@@ -11129,11 +11332,10 @@ function renderEditor(box) {
     }
   };
   $('#ed-cancel') && ($('#ed-cancel').onclick = () => { dropEditorDraft(E); closeEditor(); });
-  $('#ed-del') && ($('#ed-del').onclick = () => { sync(); E.confirmDel = true; renderEditor(box); $('#ed-del-no')?.focus({ preventScroll: true }); });
+  $('#ed-del') && ($('#ed-del').onclick = () => { sync(); E.warnDeleteLinks = hasLinksToNotes([E.id]); E.confirmDel = true; renderEditor(box); $('#ed-del-no')?.focus({ preventScroll: true }); });
   $('#ed-del-no') && ($('#ed-del-no').onclick = () => { E.confirmDel = false; renderEditor(box); $('#ed-del')?.focus({ preventScroll: true }); });
   $('#ed-del-yes') && ($('#ed-del-yes').onclick = async () => {
-    const id = E.id;
-    S.editing = null; trashNotes([id]);
+    await trashNotes([E.id], true, E.warnDeleteLinks);
   });
   const form = $('#ed');
   const finishEditor = () => {
@@ -11296,6 +11498,7 @@ function renderEditor(box) {
       if (E.leaving) openNote(E.leaving.id, E.leaving.dir);
       return;
     }
+    if (prev && !confirmHeadingRemoval(id, prev.body, d.body)) { E.leaving = null; return; }
     // пока правил, заметку удалили на другом устройстве (она уже в корзине): сохранение возвращает её с нашей правкой —
     // правка важнее удаления (как и без интернета), но говорим об этом: там удаление молча отменится (03.11, находка 39)
     let was = prev;
@@ -11623,7 +11826,7 @@ function mdBlocks(parent) {
 }
 function mdBlock(el) {
   const tag = el.tagName;
-  if (/^H[1-6]$/.test(tag)) { const t = mdInline([...el.childNodes]).replace(/\s+/g, ' ').trim(); return t ? '#'.repeat(+tag[1]) + ' ' + t : ''; }
+  if (/^H[1-6]$/.test(tag)) { const t = mdInline([...el.childNodes]).replace(/\s+/g, ' ').trim(); return t ? '#'.repeat(+tag[1]) + ' ' + t + (/^rn-[a-f0-9]{32}$/.test(el.dataset.headingId) ? ' {#' + el.dataset.headingId + '}' : '') : ''; }
   if (tag === 'PRE') {
     const code = el.querySelector('code');
     const lang = ((code?.className || '').match(/language-([\w+#-]+)/) || [])[1] || '';
@@ -11703,7 +11906,9 @@ function mdInline(nodes) {
     else if (t === 'SPAN' && tcOf(n)) { const inner = kids(); const lead = inner.match(/^\s*/)[0], trail = inner.match(/\s*$/)[0]; s += inner.trim() ? `${lead}<span class="tc-${tcOf(n)}">${inner.trim()}</span>${trail}` : inner; }
     else if (t === 'CODE') { const c = n.textContent.replace(/ /g, ' ').replace(/\u200b/g, ''); s += c.includes('`') ? '`` ' + c + ' ``' : '`' + c + '`'; }
     else if (t === 'A') {
-      const href = mdHref(n.getAttribute('href') || ''), label = kids().trim() || href;
+      const href = mdHref(n.getAttribute('href') || '');
+      const label = (n.childElementCount === 0 && /^#note:.*#rn-[a-f0-9]{32}$/.test(href)
+        ? headingLinkLabel(n.textContent) : kids()).trim() || href;
       if (attachmentLink(href)) { s += `[${attachmentLabel(n.textContent.trim() || href)}](${href})`; continue; }
       // ссылка, у которой текст — сам адрес (из <https://…> или голого адреса), остаётся голым адресом, а не [адрес](адрес)
       s += label === href && /^(https?:\/\/|mailto:)\S+$/i.test(href) && !/[<>()]/.test(href) ? href : `[${label}](${href})`;
@@ -11735,6 +11940,14 @@ function visPasteRich(vis, cd, plain) {
   box.innerHTML = DOMPurify.sanitize(html, { ALLOWED_TAGS: ['p', 'div', 'br', 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'a', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
     'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'span', 'hr'], ALLOWED_ATTR: ['href', 'style', 'align', 'start'] });
   if (!box.textContent.trim()) return false;
+  const pastedHeadings = box.querySelectorAll('[data-heading-id]');
+  if (pastedHeadings.length) {
+    const occupied = new Set([...vis.querySelectorAll('[data-heading-id]')].map(h => h.dataset.headingId));
+    for (const h of pastedHeadings) {
+      if (occupied.has(h.dataset.headingId)) h.removeAttribute('data-heading-id');
+      else occupied.add(h.dataset.headingId);
+    }
+  }
   for (const quote of box.querySelectorAll('blockquote[data-callout]')) {
     if (Object.hasOwn(CALLOUTS, quote.dataset.callout)) quote.querySelector(':scope > [data-callout-label]')?.remove();
   }
@@ -12016,7 +12229,7 @@ function visFixLists(vis) {
   try { if (a[0]?.isConnected && a[2]?.isConnected) sl.setBaseAndExtent(a[0], a[1], a[2], a[3]); } catch {}
 }
 function visRetag(vis, blocks, tag) {
-  const out = blocks.map(b => { const n = document.createElement(tag); while (b.firstChild) n.appendChild(b.firstChild); b.replaceWith(n); return n; });
+  const out = blocks.map(b => { const n = document.createElement(tag); if (b.dataset.headingId && /^h[1-6]$/.test(tag)) n.dataset.headingId = b.dataset.headingId; while (b.firstChild) n.appendChild(b.firstChild); b.replaceWith(n); return n; });
   const r = document.createRange(); r.setStart(out[0], 0); const l = out[out.length - 1]; r.setEnd(l, l.childNodes.length);
   const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r);
   vis.dispatchEvent(new Event('input', { bubbles: true }));
@@ -12052,7 +12265,7 @@ function visAction(act, vis) {
     case 'h1': case 'heading': case 'h2': case 'h3': {
       const tag = act === 'h1' ? 'h2' : act === 'h3' ? 'h4' : 'h3';
       const lvl = act === 'h1' ? 'h1,h2' : act === 'h3' ? 'h4,h5,h6' : 'h3';
-      { const bs = visSelBlocks(vis); if (bs.length > 1 && bs.every(b => /^(P|DIV|H[1-6])$/.test(b.tagName))) return visRetag(vis, bs, bs.every(b => b.matches(lvl)) ? 'p' : tag); }
+      { const bs = visSelBlocks(vis); if ((bs.length > 1 || bs[0]?.dataset.headingId) && bs.every(b => /^(P|DIV|H[1-6])$/.test(b.tagName))) return visRetag(vis, bs, bs.every(b => b.matches(lvl)) ? 'p' : tag); }
       if (closestIn(vis, lvl)) return exec('formatBlock', 'p');
       if (closestIn(vis, 'li')) visPlain(vis);   // из списка — в заголовок, а не заголовок со списком внутри
       return exec('formatBlock', tag);
@@ -12983,11 +13196,11 @@ async function loadPlan() {
   let plan;
   try { plan = await window.NOTES_PLAN(); } catch { return; }
   if (loadId !== planLoadId) return;
-  const wasPushTest = S.plan?.pushTestKey;
+  const wasPushTest = S.plan?.pushTestKey, wasPro = plusOn();
   S.plan = plan;
   renderDebugNotice();
   updateTemplateButtons();
-  if (wasPushTest !== S.plan.pushTestKey && S.mode === 'lib' && !S.editing) renderReader();
+  if ((wasPushTest !== S.plan.pushTestKey || wasPro !== plusOn()) && S.mode === 'lib' && !S.editing) renderReader();
   if (S.plan.pushTestKey && !pushTestRegistration && navigator.serviceWorker)
     navigator.serviceWorker.ready.then(reg => { pushTestRegistration = reg; });
   renderPlanBar(); applyLook(); if (S.mode === 'prog') renderProg();
@@ -14667,6 +14880,18 @@ function rerender(delay = 40) {
     if (S.mode === 'lib') { renderRail(); renderList(); if (!S.editing) renderReader(); }
     else if (S.mode === 'train') { if (!S.train) renderTrain(); else refreshSession(); }
     else if (S.mode === 'prog') renderProg();
+    if (NAV.reloadHeading && S.loaded.notes && S.loaded.sections) {
+      const entry = NAV.reloadHeading;
+      NAV.reloadHeading = null;
+      if (entry.m === 'lib' && S.mode === 'lib' && !S.editing && S.notes.has(entry.n) &&
+          (!entry.owner || entry.owner === S.uid) && /^rn-[a-f0-9]{32}$/.test(entry.fragment)) {
+        NAV.ready = true;
+        S.headingVisit = entry.visit || {fragment: entry.fragment};
+        S.linkBack = S.headingVisit.from;
+        openNote(entry.n, null, true);
+        scrollToHeading(entry.fragment);
+      }
+    }
     openPushTestNote();
     if (clipperPending && S.uid && !guestOn() && !S.guestBusy && S.loaded.notes && S.loaded.sections && S.loaded.settings && S.canWrite && !S.editing) {
       clipperPending = false;
@@ -14926,10 +15151,16 @@ async function boot() {
 }
 
 /* ---------- browser history: the phone's back gesture walks back through opened notes ---------- */
-var NAV = { ready: false, popping: false, t: 0 };
+var NAV = { ready: false, popping: false, t: 0, reloadHeading: history.state?.nav?.fragment ? history.state.nav : null };
 const isPhone = () => window.matchMedia('(max-width:760px)').matches;
-function navNow() { return { m: S.mode, s: S.section, n: S.noteId || null, r: isPhone() && $('#lib').classList.contains('reading') && !(S.editing && !S.editing.id) }; }   // редактор новой заметки — «окно» над списком, своей записи истории не получает: «назад» закрывает его и остаётся на списке
-const navKey = st => st ? [st.m, st.s, st.m === 'lib' ? st.n : '', st.m === 'lib' && st.r ? 1 : 0].join('|') : '';
+function navNow() {
+  const visit = S.mode === 'lib' && S.headingVisit;
+  // Новый редактор остаётся поверх списка и не создаёт запись чтения.
+  const reading = isPhone() && $('#lib').classList.contains('reading') && !(S.editing && !S.editing.id);
+  return {m: S.mode, s: S.section, n: S.noteId || null, r: reading,
+    ...(visit ? {fragment: visit.fragment, visit, owner: S.uid} : {})};
+}
+const navKey = st => st ? [st.m, st.s, st.m === 'lib' ? st.n : '', st.fragment || '', st.m === 'lib' && st.r ? 1 : 0].join('|') : '';
 function histSync() {
   if (!NAV || !NAV.ready || NAV.popping) return;
   // a microtask, not a timer: the entry must be pushed before the browser paints the new note,
@@ -14944,7 +15175,7 @@ function histSync() {
   });
 }
 function navStart() {
-  if (NAV.ready) return; NAV.ready = true;
+  if (NAV.ready || NAV.reloadHeading) return; NAV.ready = true;
   const had = history.state;   // после обновления страницы запись и её признак «первая» уже есть
   history.replaceState({ nav: navNow(), root: had?.nav ? !!had.root : true }, '');
 }
@@ -15003,6 +15234,7 @@ window.addEventListener('popstate', e => {
   if (e.state?.planTerms && link?.matches(sources)) { showPlanTerms(link); return; }
   if (!S.loaded.notes || !S.loaded.sections) {
     // Жест уже изменил запись браузера. Применим последнюю цель, когда будут известны её раздел и заметка.
+    NAV.reloadHeading = null;
     NAV.pending = e.state?.nav;
     return;
   }
@@ -15021,7 +15253,11 @@ function restoreHistoryEntry(st) {
     if (st.m !== S.mode) setMode(st.m);
     if (st.m === 'lib') {
       if (st.s && st.s !== S.section && (S.sections.has(st.s) || isVirtual(st.s))) selectSection(st.s, true);
-      if (st.n && st.n !== S.noteId && S.notes.has(st.n)) {
+      if (S.headingVisit && S.headingVisit.from === st.n && S.headingVisit.previous?.fragment === st.fragment) {
+        backFromHeading(true);
+      } else if (st.fragment && st.n && S.notes.has(st.n)) {
+        followNoteLink(st.n, here.n, st.fragment);
+      } else if (st.n && st.n !== S.noteId && S.notes.has(st.n)) {
         openNote(st.n);
         const r = listRow(st.n); if (r) scrollWithin($('#items'), r);
       }
