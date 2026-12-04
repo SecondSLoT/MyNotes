@@ -1065,22 +1065,36 @@ window.STR = {
   'set.ed.original': 'Загружать изображения в исходном качестве',
   'set.ed.original.advice': 'Обычно разница в качестве незаметна, а сжатие экономит место. Включай загрузку оригиналов, только если важна максимальная детализация',
   'set.ed.original.help': 'JPEG, PNG и WebP до 10 МБ. Вставка из буфера работает как обычно',
+  'push.settings': 'Уведомления',
+  'push.enable': 'Включить',
+  'push.disable': 'Отключить',
+  'push.enabled': 'Уведомления в этом браузере включены',
+  'push.disabled': 'Уведомления в этом браузере выключены',
+  'push.os': 'Разреши уведомления сайта в браузере. В Windows и macOS включи системные уведомления и разреши их для браузера. Если баннера нет, проверь центр уведомлений и режим «Не беспокоить»',
+  'push.ios': 'На iPhone и iPad открой ReteNote с экрана «Домой»',
+  'push.test.display': 'Отправить тестовое уведомление',
+  'push.test.display.body': 'Тестовое уведомление ReteNote',
+  'push.test.display.requested': 'Тест отправлен. Проверь баннер и центр уведомлений устройства',
+  'push.reminder': 'Напоминание',
+  'push.date': 'Дата',
+  'push.time': 'Местное время',
+  'push.date.placeholder': 'ДД.ММ.ГГГГ',
+  'push.time.placeholder': 'ЧЧ:ММ',
+  'push.date.format': 'Введи дату в формате ДД.ММ.ГГГГ',
+  'push.date.invalid': 'Такой даты нет. Проверь число, месяц и год',
+  'push.time.format': 'Введи время в формате ЧЧ:ММ, от 00:00 до 23:59',
+  'push.time.missing': 'Такого местного времени нет из-за перевода часов. Выбери другое время',
+  'push.subscription.expired': 'Подписка истекла. Нажми «Включить», чтобы подключить браузер заново',
+  'push.subscription.restart': 'Браузер сохранил старую подписку. Удали разрешение на уведомления для ReteNote в настройках браузера и подключись снова',
+  'push.devices': 'Отправим напоминание на все подключённые устройства',
+  'push.test.cancel': 'Убрать напоминание',
+  'push.test.notification': 'Напоминание о заметке. Нажми, чтобы открыть её',
+  'push.test.scheduled': 'Напоминание запланировано',
+  'push.test.cancelled': 'Напоминание отменено',
+  'push.test.unavailable': 'Уведомления недоступны. Проверь разрешения браузера и устройства',
+  'push.test.failed': 'Не удалось выполнить действие. {why}',
   'push.test.requested': 'Последний push в этом браузере: {time}. Браузер получил push и запросил показ. Появление баннера система не подтверждает',
   'push.test.failedDisplay': 'Последний push в этом браузере: {time}. Браузер получил его, но не смог показать уведомление',
-  'push.test.display': 'Проверить показ на этом устройстве',
-  'push.test.display.body': 'Проверка показа уведомлений на этом устройстве',
-  'push.test.display.requested': 'Запросили показ. Проверь баннер и центр уведомлений устройства',
-  'push.test.device': 'Подключить это устройство',
-  'push.test.connected': 'Этот браузер подключён к напоминаниям',
-  'push.test.start': 'Пробное напоминание',
-  'push.test.cancel': 'Отменить напоминание',
-  'push.test.help': 'Подключи каждый браузер один раз. Нажми «Пробное напоминание» на одном устройстве и через 2–3 минуты проверь уведомления на всех. На iPhone и iPad открой ReteNote с экрана «Домой»',
-  'push.test.notification': 'Пробное напоминание. Нажми, чтобы открыть заметку',
-  'push.test.scheduled': 'Напоминание запланировано. Можно закрыть ReteNote',
-  'push.test.cancelled': 'Напоминание отменено',
-  'push.test.none': 'Нет ожидающего напоминания',
-  'push.test.unavailable': 'Уведомления недоступны. Проверь разрешение в настройках браузера и устройства',
-  'push.test.failed': 'Не удалось выполнить действие. {why}',
   'set.ed.hint': 'Режим запоминается и при переключении прямо в редакторе',
   'fb.title': 'Обратная связь',
   'fb.sub': 'Нашёл ошибку или есть идея? Напиши — ты поможешь нам стать лучше и удобнее для тебя',
@@ -2899,7 +2913,7 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .tpl-sheet .tpl-example-actions{align-items:stretch}
 .tpl-sheet [data-tpl-new]{white-space:nowrap}
 .tpl-inline-action{appearance:none;padding:0;border:0;border-radius:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:.16em}
-.tpl-skeleton{display:block;height:40px;border-radius:var(--rad-m);background:linear-gradient(100deg,var(--surface) 30%,var(--line) 50%,var(--surface) 70%);background-size:230% 100%;animation:tpl-shimmer 1.6s ease-in-out infinite}
+.tpl-skeleton{display:block;height:40px;border-radius:var(--rad-m);background:linear-gradient(100deg,var(--surface) 30%,color-mix(in srgb,var(--surface),var(--line) 30%) 50%,var(--surface) 70%);background-size:230% 100%;animation:tpl-shimmer 1.6s ease-in-out infinite}
 @keyframes tpl-shimmer{from{background-position:100% 0}to{background-position:-80% 0}}
 @media(prefers-reduced-motion:reduce){.tpl-skeleton{animation:none}}
 .tpl-sheet .template-btn{flex:none;justify-content:center;min-width:44px;min-height:44px;padding:6px}
@@ -3001,6 +3015,12 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .shr{font-size:12px;margin-left:4px;opacity:.85}
 .collab{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}.collab h3{margin:0;font:600 16px/1.3 var(--f-display);display:flex;align-items:center;gap:8px}
 .collab .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px}
+#push-reminder-form{display:grid;gap:12px}
+.push-reminder-fields{display:grid;grid-template-columns:3fr 2fr;gap:8px}
+.push-reminder-fields label{min-width:0}
+.push-reminder-fields .ctl{min-width:0;width:100%;box-sizing:border-box}
+#push-reminder-form .bar{justify-content:flex-end}
+#push-os{margin-bottom:4px}
 .push-pilot-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:8px}
 .collab .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.collab select{font:inherit;padding:6px 8px;border-radius:var(--rad-m);border:1px solid var(--line-strong);background:var(--raised);color:inherit}
 .collab .who{display:flex;flex-direction:column;gap:6px}.collab .who>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.collab .who .nm{flex:1;min-width:120px}
@@ -4206,6 +4226,23 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   <h2 id="note-sync-heading">Синхронизация заметок</h2>
   <ul id="note-sync-items"></ul>
   <button class="btn" type="button" id="note-sync-close" autofocus>Закрыть</button>
+</dialog>
+<dialog class="note-sync-dialog" id="push-reminder-dialog" aria-labelledby="push-reminder-heading">
+  <h2 id="push-reminder-heading">Напоминание</h2>
+  <form id="push-reminder-form">
+    <div class="push-reminder-fields">
+      <label><span class="lbl">Дата</span>
+        <input class="ctl" type="text" id="push-reminder-date" placeholder="ДД.ММ.ГГГГ" autocomplete="off" aria-describedby="push-reminder-status"></label>
+      <label><span class="lbl">Местное время</span>
+        <input class="ctl" type="text" id="push-reminder-time" placeholder="ЧЧ:ММ" autocomplete="off" aria-describedby="push-reminder-status"></label>
+    </div>
+    <p class="hint" id="push-reminder-status" role="status"></p>
+    <div class="bar">
+      <button class="btn primary" id="push-reminder-save" type="submit">Сохранить</button>
+      <button class="btn" id="push-reminder-cancel" type="button" hidden>Убрать напоминание</button>
+      <button class="btn" type="submit" formmethod="dialog" formnovalidate>Закрыть</button>
+    </div>
+  </form>
 </dialog>
 <div class="edit-overlay" id="edit-overlay" hidden><div class="edit-sheet"><div class="doc"></div></div></div>
 <div class="help-overlay" id="help" hidden>
@@ -8376,6 +8413,7 @@ function renderMenu() {
     : `${(S.q || S.section !== n.section || S.tag) ? `<button data-act="goto" role="menuitem">${menuIcon(VICO.go)}${tt('note.goto')}</button><div class="sep" role="separator"></div>` : ''}
        <button data-act="rename" role="menuitem">${menuIcon(VICO.text)}${tt('tags.rename')}</button>
        <button data-act="edit" role="menuitem">${menuIcon(VICO.pencil)}${tt('note.edit')}</button>
+       ${reminderAvailable(n) ? `<button data-act="reminder" role="menuitem">${menuIcon(VICO.recent)}${tt('push.reminder')}</button>` : ''}
        <button data-act="pin" role="menuitem">${menuIcon(VICO.fav, n.pinned)}${tt(n.pinned ? 'note.unpin' : 'note.pin')}</button>
        <div class="sep" role="separator"></div>
        ${canReorder() ? `<button data-act="up" role="menuitem">${menuIcon(VICO.up)}${tt('note.up')}</button><button data-act="down" role="menuitem">${menuIcon(VICO.down)}${tt('note.down')}</button>` : ''}
@@ -8469,6 +8507,7 @@ menuEl.addEventListener('click', async e => {
   if (act === 'relearn') { closeMenu(); relearn([id]); return; }
   if (act === 'export') { S.menu.export = true; renderMenu(); return; }
   if (act === 'export-back') { backFromExport(); return; }
+  if (act === 'reminder') { const anchor = S.menu.anchor; closeMenu(); openReminder(S.notes.get(id), anchor); return; }
   if (act === 'note-print') { closeMenu(); printNote(S.notes.get(id)); return; }
   if (act === 'md-export') { closeMenu(); const note = S.notes.get(id); if (note) exportMarkdown(note); return; }
   if (act === 'history') { closeMenu(); openHistory(id); return; }
@@ -8748,69 +8787,192 @@ function openNote(id, dir, followingLink = false) {
   renderReader(true); histSync();
 }
 
-let pushTestRegistration;
-function pushTestControls(n) {
-  if (!S.plan?.pushTestKey || spaceOfNote(n)) return '';
-  const disabled = S.pushTestBusy ? 'disabled' : '';
-  return `<div class="push-pilot-actions"><button type="button" class="btn" id="push-test-device" ${disabled}>${tt('push.test.device')}</button>
-    <button type="button" class="btn" id="push-test-start" ${disabled}>${tt('push.test.start')}</button>
-    <button type="button" class="btn" id="push-test-cancel" ${disabled}>${tt('push.test.cancel')}</button></div>
-    <p class="hint">${tt('push.test.help')}</p><p class="hint" id="push-test-status" hidden></p>
-    <button type="button" class="btn small link-like" id="push-test-display">${tt('push.test.display')}</button>`;
+function pushPanelHtml() {
+  if (!S.plan?.pushTestKey || !window.NOTES_PUSH) return '';
+  return `<section class="panel" id="push-panel">
+    <h3>${tt('push.settings')}</h3>
+    <p id="push-device-state" class="sub" role="status">${tt('loading')}</p>
+    <p class="hint" id="push-os">${tt('push.os')}</p>
+    <p class="hint">${tt('push.ios')}</p>
+    <div class="push-pilot-actions">
+      <button class="btn" type="button" id="push-device-toggle" aria-describedby="push-os" disabled>${tt('push.enable')}</button>
+      <button class="btn" type="button" id="push-device-test" disabled>${tt('push.test.display')}</button>
+    </div>
+    <p class="hint" id="push-test-status" role="status" hidden></p>
+  </section>`;
 }
 
-async function testPushDisplay(button) {
-  button.disabled = true;
-  try {
-    if (!window.Notification) throw new Error();
-    const permission = Notification.permission === 'default'
-      ? await Notification.requestPermission()
-      : Notification.permission;
-    const registration = pushTestRegistration || await navigator.serviceWorker?.getRegistration();
-    if (permission !== 'granted' || !registration?.active) throw new Error();
-    await registration.showNotification('ReteNote', {
-      body: tt('push.test.display.body'),
-      icon: '/icons/icon-192.png',
-      tag: 'retenote-push-display-test',
-      renotify: true,
-    });
-    toast(tt('push.test.display.requested'));
-  } catch {
-    toast(tt('push.test.unavailable'));
-  } finally {
-    button.disabled = false;
+function wirePushPanel(root) {
+  const panel = root.querySelector('#push-panel');
+  if (!panel) return;
+  const toggle = panel.querySelector('#push-device-toggle'), test = panel.querySelector('#push-device-test');
+  const state = panel.querySelector('#push-device-state'), status = panel.querySelector('#push-test-status');
+  const uid = S.uid;
+  let manager, subscription, connected = false;
+  function refresh() {
+    toggle.textContent = tt(connected ? 'push.disable' : 'push.enable');
+    const denied = window.Notification?.permission === 'denied';
+    toggle.disabled = !manager;
+    test.disabled = !connected || denied;
+    state.textContent = tt(!manager || denied ? 'push.test.unavailable' : connected ? 'push.enabled' : 'push.disabled');
   }
-}
-
-async function runPushTest(note, connect = false) {
-  if (S.pushTestBusy) return;
-  const manager = pushTestRegistration?.pushManager;
-  if ((note || connect) && (!manager || window.Notification?.permission === 'denied')) {
-    toast(tt('push.test.unavailable')); return;
+  async function updateStatus() {
+    const last = await window.caches?.match('/api/local-push-status', { cacheName: 'retenote-push-pilot' })
+      .then(r => r?.json()).catch(() => null);
+    if (!last || !['requested', 'failed'].includes(last.status)) return;
+    status.textContent = tt(last.status === 'requested' ? 'push.test.requested' : 'push.test.failedDisplay',
+      { time: new Date(last.time).toLocaleString('ru-RU') });
+    status.hidden = false;
   }
-  const buttons = () => document.querySelectorAll('#push-test-device, #push-test-start, #push-test-cancel');
-  S.pushTestBusy = true;
-  buttons().forEach(b => { b.disabled = true; });
-  try {
-    if (note || connect) {
-      let subscription;
-      try {
+  updateStatus();
+  (async () => {
+    try {
+      let reg = await navigator.serviceWorker?.getRegistration();
+      if (reg?.installing && !reg.active) reg = await navigator.serviceWorker.ready;
+      if (!reg?.active || !reg.pushManager || !window.Notification) { refresh(); return; }
+      const sub = await reg.pushManager.getSubscription();
+      if (!panel.isConnected || S.uid !== uid) return;
+      const result = sub && await window.NOTES_PUSH.device('status', { endpoint: sub.endpoint });
+      manager = reg.pushManager;
+      subscription = sub;
+      connected = !!result?.connected;
+      refresh();
+    } catch (error) {
+      state.textContent = tt('push.test.failed', { why: error.message });
+    }
+  })();
+  async function act(action) {
+    if (!S.plan?.pushTestKey || S.uid !== uid || S.pushDeviceBusy) return;
+    S.pushDeviceBusy = true;
+    toggle.disabled = test.disabled = true;
+    try {
+      if (action === 'enable') {
+        if (Notification.permission === 'denied' ||
+            (Notification.permission === 'default' && await Notification.requestPermission() !== 'granted')) {
+          toast(tt('push.test.unavailable')); return;
+        }
+        if (S.uid !== uid || !S.plan?.pushTestKey) return;
         const key = S.plan.pushTestKey.replace(/-/g, '+').replace(/_/g, '/');
         const applicationServerKey = Uint8Array.from(atob(key + '='), c => c.charCodeAt(0));
+        // Если браузер ещё хранит отключённую на сервере подписку, subscribe вернёт её снова.
+        if (subscription) {
+          await subscription.unsubscribe();
+          subscription = await manager.getSubscription();
+          if (subscription) {
+            toast(tt('push.subscription.restart')); return;
+          }
+        }
         subscription = await manager.subscribe({ userVisibleOnly: true, applicationServerKey });
+        await window.NOTES_PUSH.device('enable', { subscription: subscription.toJSON() });
+        connected = true;
+        status.hidden = true;
+      } else {
+        const result = await window.NOTES_PUSH.device(action, { endpoint: subscription.endpoint });
+        if (action === 'disable') {
+          connected = false;
+          status.hidden = true;
+          if (await subscription.unsubscribe().catch(() => false)) subscription = null;
+        } else {
+          connected = result.connected;
+          status.hidden = false;
+          status.textContent = tt(result.accepted ? 'push.test.display.requested' : 'push.subscription.expired');
+        }
       }
-      catch { toast(tt('push.test.unavailable')); return; }
-      await window.NOTES_PUSH_TEST(note, subscription.toJSON());
-      toast(tt(connect ? 'push.test.connected' : 'push.test.scheduled'));
-    } else {
-      const result = await window.NOTES_PUSH_TEST();
-      toast(result.cancelled ? tt('push.test.cancelled') : tt('push.test.none'));
+    } catch (error) { toast(tt('push.test.failed', { why: error.message })); }
+    finally { S.pushDeviceBusy = false; refresh(); }
+  }
+  toggle.onclick = () => act(connected ? 'disable' : 'enable');
+  test.onclick = () => act('test');
+}
+
+const reminderDialog = $('#push-reminder-dialog');
+function reminderAvailable(note) {
+  return !!(note && S.canWrite && S.plan?.pushTestKey && window.NOTES_PUSH && !spaceOfNote(note));
+}
+async function openReminder(note, anchor) {
+  if (!reminderAvailable(note) || reminderDialog.open) return;
+  const form = $('#push-reminder-form'), dateField = $('#push-reminder-date'), timeField = $('#push-reminder-time');
+  const status = $('#push-reminder-status'), save = $('#push-reminder-save'), cancel = $('#push-reminder-cancel');
+  let savedFields;
+  const setFields = value => {
+    const date = new Date(value);
+    const two = n => String(n).padStart(2, '0');
+    dateField.value = `${two(date.getDate())}.${two(date.getMonth() + 1)}.${date.getFullYear()}`;
+    timeField.value = `${two(date.getHours())}:${two(date.getMinutes())}`;
+  };
+  setFields(Date.now() + 3600000);
+  dateField.disabled = timeField.disabled = save.disabled = true;
+  dateField.removeAttribute('aria-invalid');
+  timeField.removeAttribute('aria-invalid');
+  form.oninput = event => {
+    event.target.removeAttribute('aria-invalid');
+    status.textContent = tt('push.devices');
+  };
+  cancel.hidden = true;
+  status.textContent = tt('loading');
+  reminderDialog.onclose = () => anchor?.focus({ preventScroll: true });
+  const close = form.querySelector('[formmethod=dialog]');
+  close.disabled = false;
+  reminderDialog.oncancel = event => { if (close.disabled) event.preventDefault(); };
+  reminderDialog.showModal();
+
+  async function change(method, due) {
+    dateField.disabled = timeField.disabled = close.disabled = save.disabled = cancel.disabled = true;
+    try {
+      await window.NOTES_PUSH.reminder(method, note.id, due);
+      reminderDialog.close();
+      toast(tt(method === 'DELETE' ? 'push.test.cancelled' : 'push.test.scheduled'));
+    } catch (error) {
+      status.textContent = tt('push.test.failed', { why: error.message });
+    } finally { dateField.disabled = timeField.disabled = close.disabled = save.disabled = cancel.disabled = false; }
+  }
+  const submit = event => {
+    if (event.submitter?.formMethod === 'dialog') return;
+    event.preventDefault();
+    if (save.disabled) return;
+    const dateText = dateField.value.trim();
+    const timeText = timeField.value.trim();
+    // В повторяющийся час одна пара полей может означать два разных момента.
+    if (savedFields?.date === dateText && savedFields.time === timeText) {
+      reminderDialog.close();
+      return;
     }
-  } catch (err) {
-    toast(tt('push.test.failed', { why: err.message }));
-  } finally {
-    S.pushTestBusy = false;
-    buttons().forEach(b => { b.disabled = false; });
+    const invalid = (field, message) => {
+      field.setAttribute('aria-invalid', 'true');
+      status.textContent = message;
+      field.focus();
+    };
+    const date = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(dateText);
+    if (!date) return invalid(dateField, tt('push.date.format'));
+    const [, day, month, year] = date.map(Number);
+    const calendar = new Date(Date.UTC(year, month - 1, day));
+    if (calendar.getUTCFullYear() !== year || calendar.getUTCMonth() !== month - 1 || calendar.getUTCDate() !== day)
+      return invalid(dateField, tt('push.date.invalid'));
+
+    const time = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(timeText);
+    if (!time) return invalid(timeField, tt('push.time.format'));
+    const [, hours, minutes] = time.map(Number);
+    const local = new Date(year, month - 1, day, hours, minutes);
+    if (local.getDate() !== day || local.getMonth() !== month - 1 || local.getHours() !== hours || local.getMinutes() !== minutes)
+      return invalid(timeField, tt('push.time.missing'));
+
+    change('POST', local.getTime());
+  };
+  form.onsubmit = submit;
+  cancel.onclick = () => change('DELETE');
+  try {
+    const { due } = await window.NOTES_PUSH.reminder('GET', note.id);
+    if (!reminderDialog.open || form.onsubmit !== submit) return;
+    if (due) {
+      setFields(due);
+      savedFields = { date: dateField.value, time: timeField.value };
+    }
+    cancel.hidden = !due;
+    dateField.disabled = timeField.disabled = save.disabled = false;
+    status.textContent = tt('push.devices');
+  } catch (error) {
+    if (form.onsubmit !== submit) return;
+    status.textContent = tt('push.test.failed', { why: error.message });
   }
 }
 function setupHits(box) {
@@ -9092,26 +9254,13 @@ function renderReader(scrollTop) {
     <span class="note-sync-label" id="note-sync-label" hidden></span>
     ${S.canWrite || (n.tags || []).length ? tagRowHtml(n.id, 'reader') : ''}
     <div class="row">${srsPill(n.id)}${srsLine}
-      <span class="actions">${(n.body || '').trim() ? `<button class="btn icon-btn" id="find-in" title="${tt('find.title.key', { mod: MOD })}" aria-label="${tt('find.title')}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg></button><button class="btn icon-btn" id="stage-in" title="${tt('stage.open')}" aria-label="${tt('stage.open')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>` : ''}${n.ref && S.canWrite && isTrainFolder(n.section) ? `<button class="btn" id="unref">${tt('bulk.ref.off')}</button>` : ''}${trainable(n) && hasProgress(n.id) && S.uid ? `<button class="btn" id="relearn" title="${tt('reader.relearn.title')}">${tt('reader.relearn')}</button>` : ''}</span></div>
+      <span class="actions">${reminderAvailable(n) ? `<button class="btn icon-btn" id="push-reminder-open" type="button" aria-label="${tt('push.reminder')}" title="${tt('push.reminder')}">${VICO.recent}</button>` : ''}${(n.body || '').trim() ? `<button class="btn icon-btn" id="find-in" title="${tt('find.title.key', { mod: MOD })}" aria-label="${tt('find.title')}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg></button><button class="btn icon-btn" id="stage-in" title="${tt('stage.open')}" aria-label="${tt('stage.open')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>` : ''}${n.ref && S.canWrite && isTrainFolder(n.section) ? `<button class="btn" id="unref">${tt('bulk.ref.off')}</button>` : ''}${trainable(n) && hasProgress(n.id) && S.uid ? `<button class="btn" id="relearn" title="${tt('reader.relearn.title')}">${tt('reader.relearn')}</button>` : ''}</span></div>
     </div>
     ${trainable(n) || S.canWrite ? `<div class="r-cta">${trainable(n) ? `<button class="btn primary" id="drill">${tt('reader.drill')}</button>` : ''}${S.canWrite ? `<button class="btn" id="edit" title="${tt('note.edit')}" aria-label="${tt('note.edit')}"><span class="edit-t">${tt('note.edit')}</span><span class="edit-i" aria-hidden="true">${VICO.pencil}</span></button>` : ''}</div>` : ''}
     ${S.canWrite && getDraft(n.id) && draftDiffers(n.id, getDraft(n.id)) ? `<div class="draft-note"><span>${tt('draft.has', { time: hhmm(getDraft(n.id).ts) })}</span><button class="btn primary" id="dr-cont">${tt('draft.continue')}</button></div>` : ''}
-    ${pushTestControls(n)}
     <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body) : exactAnswerHtml(n.exactAnswer) || `<p class="hint">${tt('reader.noanswer')}</p>`}</div>`;
   renderNoteSyncLabel();
-  if ($('#push-test-start')) {
-    const status = $('#push-test-status');
-    window.caches?.match('/api/local-push-status', { cacheName: 'retenote-push-pilot' })
-      .then(r => r?.json()).then(last => {
-        if (!last || !['requested', 'failed'].includes(last.status)) return;
-        status.textContent = tt(last.status === 'requested' ? 'push.test.requested' : 'push.test.failedDisplay', { time: new Date(last.time).toLocaleString('ru-RU') });
-        status.hidden = false;
-      }).catch(() => {});
-    $('#push-test-device').onclick = () => runPushTest(null, true);
-    $('#push-test-start').onclick = () => runPushTest(n.id);
-    $('#push-test-cancel').onclick = () => runPushTest();
-    $('#push-test-display').onclick = e => testPushDisplay(e.currentTarget);
-  }
+  if ($('#push-reminder-open')) $('#push-reminder-open').onclick = event => openReminder(n, event.currentTarget);
   const first = (() => { const md = $('#md'); enhance(md, null); if (terms) { markTerms(md, terms); markTerms(box.querySelector('h1'), terms); } return md.querySelector('mark'); })();
   addHeadingButtons($('#md'), n);
   offerMaterialCard(n);
@@ -13234,13 +13383,11 @@ async function loadPlan() {
   let plan;
   try { plan = await window.NOTES_PLAN(); } catch { return; }
   if (loadId !== planLoadId) return;
-  const wasPushTest = S.plan?.pushTestKey, wasPro = plusOn();
+  const wasPro = plusOn(), hadPush = !!S.plan?.pushTestKey;
   S.plan = plan;
   renderDebugNotice();
   updateTemplateButtons();
-  if ((wasPushTest !== S.plan.pushTestKey || wasPro !== plusOn()) && S.mode === 'lib' && !S.editing) renderReader();
-  if (S.plan.pushTestKey && !pushTestRegistration && navigator.serviceWorker)
-    navigator.serviceWorker.ready.then(reg => { pushTestRegistration = reg; });
+  if ((wasPro !== plusOn() || hadPush !== !!plan.pushTestKey) && S.mode === 'lib' && !S.editing) renderReader();
   renderPlanBar(); applyLook(); if (S.mode === 'prog') renderProg();
   if (S.imgqNeedsPro && imageOriginalsPro()) imgqSoon(1500);
   if (S.imgqFull && planUsed('bytes') < planLimit('bytes')) imgqSoon(1500);   // место появилось (Pro, удалили лишнее) — догрузить ждущие изображения
@@ -14819,12 +14966,13 @@ function renderProg() {
       <p class="hint u-m8-0" id="ed-original-help">${tt('set.ed.original.help')}</p>` : ''}
 
     </section>
+    ${pushPanelHtml()}
     ${lookPanelHtml()}
     ${tagsPanelHtml()}
     ${window.NOTES_FEEDBACK ? `<section class="panel" id="fb-panel"><h3>${tt('fb.title')}</h3><p class="sub u-mt6" >${tt('fb.sub')}</p><div class="bar u-mt10" ><button class="btn" data-feedback="bug">${tt('fb.bug')}</button><button class="btn" data-feedback="idea">${tt('fb.idea')}</button></div>${fbMineHtml()}</section>` : ''}
     ${window.NOTES_STANDALONE ? (window.NOTES_FLAVOR === 'public' ? planPanelHtml() + debugPanelHtml() : ghPanelHtml()) + dataPanelHtml() + accountPanelHtml() + appPanelHtml() : ''}
     </div>`;
-  wireTagsPanel(root); wireLookPanel(root);
+  wireTagsPanel(root); wireLookPanel(root); wirePushPanel(root);
   const originalImages = root.querySelector('#ed-original-images');
   if (originalImages) originalImages.onchange = () => saveSettings({ imageOriginals: originalImages.checked });
   root.querySelectorAll('[data-edt]').forEach(b => b.onclick = () => { store.set('edTab', b.dataset.edt); renderProg(); });
