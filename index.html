@@ -713,6 +713,13 @@ window.STR = {
 
   // ===== Редактор: панель форматирования и вставки
   'ed.added': 'Заметка добавлена',
+  'callout.important': 'Важно',
+  'callout.tip': 'Совет',
+  'callout.warning': 'Предупреждение',
+  'callout.example': 'Пример',
+  'callout.menu': 'Информационный блок',
+  'callout.clear': 'Снять оформление',
+  'callout.pro': 'Информационные блоки — в Pro',
   'tb.label': 'Форматирование',
   'tb.emoji': 'Эмодзи',
   'emoji.group.faces': 'Эмоции',
@@ -1029,6 +1036,9 @@ window.STR = {
   'look.trainbar.help': 'На главной плашка появляется только когда на сегодня есть что тренировать; внутри раздела, добавленного в тренировку, она показывает его прогресс',
   'look.trainbar.on': 'Плашка тренировки включена',
   'look.trainbar.off': 'Плашка тренировки скрыта',
+  'tile.move.to': 'Переместить в «{title}»',
+  'tile.move.up': 'Переместить на верхний уровень',
+  'tile.nest': 'Вложить в «{title}»',
   'home.up': 'На уровень выше',
   'home.notes': 'Заметки раздела',
   'home.subs': 'Подразделы',
@@ -1587,6 +1597,7 @@ window.STR = {
   'help.edit.1': 'Двойной клик (на телефоне — двойное касание) по тексту заметки открывает редактор прямо на этом месте. То же делают кнопка «Редактировать» и клавиша <kbd>E</kbd>',
   'help.edit.2': '<kbd>MOD</kbd>+<kbd>S</kbd> сохраняет, <kbd>Esc</kbd> — сохраняет и закрывает. Если закрыл вкладку, не сохранив, правки не пропадут: в заметке появится «Продолжить редактирование»',
   'help.edit.3': 'Три режима: <b>Визуально</b> (сразу оформленный текст), <b>Markdown</b> (исходный текст) и <b>Рядом</b> (оба вместе). Каким открывать — в «Настройках» ⚙ → «Редактор»',
+  'help.edit.callout': 'Важное, совет, предупреждение или пример можно выделить информационным блоком. Выбери абзац и тип блока на панели редактора (Pro)',
   'help.edit.4': 'В «Визуально» разметку можно печатать как в Markdown — она превратится в оформление после пробела: <code>**жирный**</code>, <code>`код`</code>; в начале строки <code>#</code> — заголовок, <code>-</code> или <code>1.</code> — список, <code>[ ]</code> — чек-лист, <code>&gt;</code> — цитата, <code>```</code> — блок кода',
   'help.edit.5': 'Кнопки панели работают как переключатели: нажми ещё раз — оформление снимется. Там же цвет текста (кнопка <b>A</b>), таблица и разделитель',
   'help.edit.6': 'Выдели текст и вставь скопированную ссылку (<kbd>MOD</kbd>+<kbd>V</kbd>) — он сам станет ссылкой',
@@ -2761,6 +2772,14 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .sec.virt .ico{flex:none;width:18px;height:18px;display:grid;place-items:center;color:var(--faint)}
 .sec.virt .ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sec.virt[aria-current="true"] .ico{color:var(--accent)}
+.tile-up-zone{display:none;position:sticky;top:0;z-index:3;padding:10px;background:var(--surface);color:var(--accent);border:1px dashed var(--accent);border-radius:var(--rad-m)}
+.drag-section-tile .tile-up-zone{display:block}
+.tile-up-zone.drop-target,.tile[data-nest-hint]{outline:2px solid var(--accent)}
+.tile[data-nest-hint]::after{content:attr(data-nest-hint);position:absolute;inset:auto 0 0;padding:5px;background:var(--accent);color:var(--accent-ink);overflow-wrap:anywhere}
+.tile.drop-before::before,.tile.drop-after::before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);pointer-events:none}
+.tile.drop-after::before{left:auto;right:0}
+.tile.drop-single.drop-before::before,.tile.drop-single.drop-after::before{inset:0 0 auto;width:auto;height:3px}
+.tile.drop-single.drop-after::before{top:auto;bottom:0}
 .sec.drop-before{box-shadow:inset 0 3px 0 -1px var(--accent);border-radius:0}
 .sec.drop-after{box-shadow:inset 0 -3px 0 -1px var(--accent);border-radius:0}
 .sec.drop-target,.rail h4.drop-target,.tile.drop-target,.hl.drop-target{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--accent-soft)}
@@ -3122,8 +3141,9 @@ button.tag{border:0;background:none;padding:0}
 
 .reader{overflow:auto;min-width:0;background:var(--surface)}
 .doc{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-inline:clamp(16px,4vw,40px)}
-.selection-card-bar{position:sticky;bottom:0;z-index:11;height:0;pointer-events:none;display:flex;justify-content:center}
-.selection-card-bar .btn{align-self:flex-end;margin-bottom:12px;pointer-events:auto;box-shadow:var(--sh-pop)}
+.doc:has(> .selection-card-bar){min-height:100%}
+.selection-card-bar{position:sticky;top:calc(100% - 12px);z-index:11;height:0;pointer-events:none;display:flex;justify-content:center}
+.selection-card-bar .btn{align-self:flex-end;pointer-events:auto;box-shadow:var(--sh-pop)}
 .doc .eyebrow{font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .doc h1{font:600 clamp(20px,2.4vw,26px)/1.25 var(--f-display);letter-spacing:-.005em;margin:10px 0 12px;text-wrap:balance}
 .doc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
@@ -3186,6 +3206,17 @@ button.tag{border:0;background:none;padding:0}
 .grip-host{position:relative}
 .md img[width],.visual img[width]{height:auto}
 .visual img{cursor:pointer;display:inline-block;vertical-align:bottom;max-width:calc(100% - 6px)}   /* строчное изображение: курсор после него — справа снизу, как в документе */.visual img.vsel{outline:3px solid var(--accent);outline-offset:2px}
+blockquote[data-callout]{--callout-color:var(--tc-blue)}
+blockquote[data-callout="TIP"]{--callout-color:var(--tc-green)}
+blockquote[data-callout="WARNING"]{--callout-color:var(--tc-orange)}
+blockquote[data-callout="EXAMPLE"]{--callout-color:var(--tc-purple)}
+:is(.md,#note-print) blockquote[data-callout]{margin:0 0 1em;padding:.6em .85em;border:0;border-inline-start:3px solid var(--callout-color);border-radius:var(--rad-s);background:color-mix(in srgb,var(--callout-color) 7%,transparent);color:inherit}
+.callout-icon{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.callout-title{display:block;width:fit-content;font-size:.92em;font-weight:700;color:var(--callout-color);margin-bottom:.25em}
+.callout-title[role="button"]{cursor:pointer}
+blockquote[data-callout]>:nth-child(2){margin-top:0}
+blockquote[data-callout]>:last-child{margin-bottom:0}
+
 .md blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line-strong);color:var(--muted)}
 .md table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 1em}
 .md td,.md th{border:1px solid var(--line);padding:5px 9px;overflow-wrap:normal;word-break:normal;min-width:3.2em}  /* широкая таблица прокручивается, а не рвёт слова по буквам */
@@ -4057,13 +4088,30 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 .tpl-arrow .chev{width:16px;height:16px;transform:rotate(90deg)}
 @media(max-width:760px){.help-overlay.tpl-picker{align-items:flex-end;padding-bottom:env(safe-area-inset-bottom,0px)}.tpl-picker .tpl-sheet{margin:0;max-height:85dvh}}
 #note-print{display:none}
+@page note-public{
+  margin:12mm 12mm 16mm;
+  @top-left{content:""}
+  @top-right{content:""}
+  @bottom-left{content:"retenote.ru";color:var(--pdf-footer-ink);font:9pt system-ui,sans-serif}
+  @bottom-right{content:counter(page);color:var(--pdf-footer-ink);font:9pt system-ui,sans-serif}
+}
+@page note-personal{
+  margin:12mm 12mm 16mm;
+  @top-left{content:""}
+  @top-right{content:""}
+  @bottom-left{content:"secondslot.github.io/MyNotes";color:var(--pdf-footer-ink);font:9pt system-ui,sans-serif}
+  @bottom-right{content:counter(page);color:var(--pdf-footer-ink);font:9pt system-ui,sans-serif}
+}
 @media print{
+  :root{--pdf-footer-ink:#666}
   html:has(#note-print),body:has(> #note-print){display:block!important;position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:white!important;color:black!important}
   body:has(> #note-print)>:not(#note-print){display:none!important}
   #note-print{
     --print-ink:#111;--print-table-line:#999;
     --tc-red:#a92323;--tc-orange:#9c4600;--tc-green:#24672a;--tc-blue:#1565c0;--tc-purple:#7b1fa2;--tc-gray:#545b56;
     display:block;color-scheme:light;color:var(--print-ink);background:white;font:11pt/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+  html:has(#note-print){page:note-personal}
+  html:has(#note-print.public-print){page:note-public}
   #note-print h1,#note-print h2,#note-print h3,#note-print h4{break-after:avoid;line-height:1.2}
   #note-print p,#note-print li{orphans:3;widows:3}
   #note-print pre{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -4184,6 +4232,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
           <li><kbd>MOD</kbd>+<kbd>S</kbd> сохраняет, <kbd>Esc</kbd> — сохраняет и закрывает. Если закрыл вкладку, не сохранив, правки не пропадут: в заметке появится «Продолжить редактирование»</li>
           <li>Три режима: <b>Визуально</b> (сразу оформленный текст), <b>Markdown</b> (исходный текст) и <b>Рядом</b> (оба вместе). Каким открывать — в «Настройках» ⚙ → «Редактор»</li>
           <li>В «Визуально» разметку можно печатать как в Markdown — она превратится в оформление после пробела: <code>**жирный**</code>, <code>`код`</code>; в начале строки <code>#</code> — заголовок, <code>-</code> или <code>1.</code> — список, <code>[ ]</code> — чек-лист, <code>&gt;</code> — цитата, <code>```</code> — блок кода</li>
+          <li>Важное, совет, предупреждение или пример можно выделить информационным блоком. Выбери абзац и тип блока на панели редактора (Pro)</li>
           <li>Кнопки панели работают как переключатели: нажми ещё раз — оформление снимется. Там же цвет текста (кнопка <b>A</b>), таблица и разделитель</li>
           <li>Выдели текст и вставь скопированную ссылку (<kbd>MOD</kbd>+<kbd>V</kbd>) — он сам станет ссылкой</li>
           <li><b>Ссылка на другую заметку:</b> набери <code>[[</code> и начни вводить название. Ссылка держится за заметку, а не за название, поэтому при переименовании не ломается; внизу каждой заметки видно, кто на неё ссылается</li>
@@ -4778,16 +4827,30 @@ function toggleTask(id, idx, checked) {
 }
 
 /* ---------- notes helpers ---------- */
+// A note inserted among legacy ties carries its own position in that group.
+function noteOrderKey(note) {
+  const tie = note.orderTie;
+  if (tie?.order === (note.order ?? 0) && tie.section === note.section &&
+      typeof tie.title === 'string' && typeof tie.id === 'string' && Number.isFinite(tie.offset)) return tie;
+  return {title: note.title, id: note.id, offset: 0};
+}
+function compareOrderAnchor(a, b) {
+  return a.title.localeCompare(b.title, 'ru') || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+}
+function compareNoteTies(a, b) {
+  const left = noteOrderKey(a), right = noteOrderKey(b);
+  return compareOrderAnchor(left, right) || left.offset - right.offset || compareOrderAnchor(a, b);
+}
 function sortedNotes() {
   const idx = tree().idx; const so = id => idx.get(id) ?? 1e6;
-  return [...S.notes.values()].sort((a, b) => so(a.section) - so(b.section) || (a.order ?? 0) - (b.order ?? 0) || a.title.localeCompare(b.title, 'ru'));
+  return [...S.notes.values()].sort((a, b) => so(a.section) - so(b.section) || (a.order ?? 0) - (b.order ?? 0) || compareNoteTies(a, b));
 }
 const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');   // не текст интерфейса
 const plainCache = new Map();
 // Текст заметки для поиска: разметка убрана, а знаки в самом тексте остались — snake_case, C#, foo.*, #include, a > b ищутся как написаны.
 // Код (``` и `…`) берём как есть; вне кода снимаем только разметку: заголовки, цитаты, маркеры списка, **жирный**, *курсив*, ссылки, картинки.
 function plainText(body) {
-  const strip = s => s.replace(/```[a-z]*\n?/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<\/?span[^>]*>/g, '')
+  const strip = s => s.replace(/^> ?\[!(IMPORTANT|TIP|WARNING|EXAMPLE)\][ \t]*$/gim, (_, kind) => CALLOUTS[kind.toUpperCase()].label).replace(/```[a-z]*\n?/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<\/?span[^>]*>/g, '')
     .replace(/^[ \t]*#{1,6}[ \t]+/gm, '').replace(/^[ \t]*(?:>[ \t]?)+/gm, '').replace(/^[ \t]*[*+][ \t]+/gm, '')
     .replace(/(^|[^\w*])(\*\*|__)(?=\S)([^\n]*?\S)\2(?![\w*])/g, '$1$3').replace(/(^|[^\w*])([*_])(?=\S)([^*_\n]*?\S)\2(?![\w*])/g, '$1$3');
   return String(body || '').split(/(```[\s\S]*?```|`[^`\n]+`)/g).map((x, i) => i % 2 ? x.replace(/^```[a-z0-9+#-]*\n?|```$/gi, ' ').replace(/^`|`$/g, '') : strip(x)).join('').replace(/\s+/g, ' ').trim();
@@ -5393,6 +5456,63 @@ function visImgDrop(vis, img) {
 
 /* ---------- markdown ---------- */
 const HL_LANGS = ['kotlin', 'java', 'xml', 'json', 'bash', 'groovy', 'sql'];
+// Shared by the editor, reader, print view and public reading links.
+const CALLOUTS = {
+  IMPORTANT: {label: tt('callout.important'), path: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v5 M12 8v.1'},
+  TIP: {label: tt('callout.tip'), path: 'M9 17c0-3-3-3.5-3-8a6 6 0 0 1 12 0c0 4.5-3 5-3 8z M10 20h4'},
+  WARNING: {label: tt('callout.warning'), path: 'M12 3 2 20h20z M12 9v5 M12 17v.1'},
+  EXAMPLE: {label: tt('callout.example'), path: 'm8 7-5 5 5 5 M16 7l5 5-5 5'}
+};
+
+function calloutIcon(kind) {
+  return `<svg class="callout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${CALLOUTS[kind].path}"/></svg>`;
+}
+
+function calloutTitle(kind) {
+  return `<span class="callout-title" data-callout-label>${calloutIcon(kind)} ${CALLOUTS[kind].label}</span>`;
+}
+
+// Marked needs a nonspace character after a task marker, even for an empty task.
+function withEmptyTasks(markdown) {
+  let fence = '';
+  return markdown.split('\n').map(line => {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = '';
+      return line;
+    }
+    if (marker) { fence = marker[1]; return line; }
+    return /^\s*(?:[-*+]|\d+[.)]) \[[ xX]\]\s*$/.test(line) ? line.trimEnd() + ' \u200b' : line;
+  }).join('\n');
+}
+
+let calloutsRegistered = false;
+function registerCallouts() {
+  if (calloutsRegistered) return;
+  calloutsRegistered = true;
+  const header = /^> ?\[!(IMPORTANT|TIP|WARNING|EXAMPLE)\][ \t]*(?:\n|$)/i;
+  marked.use({extensions: [{
+    name: 'callout', level: 'block',
+    start(src) { const i = src.search(/\n> ?\[!(?:IMPORTANT|TIP|WARNING|EXAMPLE)\][ \t]*(?:\n|$)/i); return i < 0 ? undefined : i + 1; },
+    tokenizer(src) {
+      const match = header.exec(src);
+      if (!match) return;
+      let end = match[0].length;
+      const lines = [];
+      while (src[end] === '>') {
+        const next = src.indexOf('\n', end);
+        const line = src.slice(end, next < 0 ? src.length : next);
+        lines.push(line.replace(/^> ?/, ''));
+        end = next < 0 ? src.length : next + 1;
+      }
+      return {type: 'callout', raw: src.slice(0, end), kind: match[1].toUpperCase(), tokens: this.lexer.blockTokens(withEmptyTasks(lines.join('\n')))};
+    },
+    renderer(token) {
+      return `<blockquote data-callout="${token.kind}">${calloutTitle(token.kind)}${this.parser.parse(token.tokens) || '<p><br></p>'}</blockquote>\n`;
+    }
+  }]});
+}
+
 let mdReady = false;
 function renderMd(src) {
   const purifier = window.DOMPurify;
@@ -5401,6 +5521,7 @@ function renderMd(src) {
   }
   if (!mdReady) {
     mdReady = true;
+    registerCallouts();
     // raw HTML in notes is shown as text, so <activity> or List<String> never disappear; only the formatting tags explicitly allowed below pass
     // пропуск для тренировки {{…}} → <span class="cloze" data-c="<md5 текста>">…</span> (в коде не трогаем — код размечает marked раньше)
     try { marked.use({ extensions: [{ name: 'cloze', level: 'inline', start(src) { const i = src.indexOf('{{'); return i < 0 ? undefined : i; },
@@ -5414,9 +5535,7 @@ function renderMd(src) {
     } } }); } catch {}
     try { marked.use({ renderer: { html(t) { const raw = typeof t === 'string' ? t : (t && (t.raw || t.text)) || ''; return /^(<u>|<\/u>|<span class="tc-(red|orange|green|blue|purple|gray)">|<\/span>)$/.test(raw.trim()) ? raw.trim() : esc(raw); } } }); } catch {}
   }
-  // пустой пункт чек-листа «- [ ]» marked показывает текстом: даём ему невидимый символ, чтобы вышел квадратик
-  let fence = false;
-  src = (src || '').split('\n').map(l => { if (/^\s*(```|~~~)/.test(l)) fence = !fence; return !fence && /^\s*(?:[-*+]|\d+[.)]) \[[ xX]\]\s*$/.test(l) ? l.replace(/\s*$/, ' \u200b') : l; }).join('\n');
+  src = withEmptyTasks(src || '');
   const html = marked.parse(src, { gfm: true, breaks: true });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
   return purifier.sanitize(html, { ADD_ATTR: ['target'] });
 }
@@ -5425,6 +5544,7 @@ async function printNote(note) {
   if (!note || document.getElementById('note-print')) return;
   const uid = S.uid, root = document.createElement('article');
   root.id = 'note-print';
+  root.classList.toggle('public-print', window.NOTES_FLAVOR === 'public');
   root.innerHTML = `<h1>${esc(noteTitle(note))}</h1>${renderMd(note.body)}`;
   document.body.append(root);
   fixImgs(root, false);
@@ -5496,6 +5616,7 @@ function enhance(root, terms, editable = root.id === 'ed-prev') {
   });
   root.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; img.alt = img.alt || tt('img.alt'); });
   fixImgs(root);
+  if (editable) root.querySelectorAll('[data-callout-label]').forEach(editCalloutTitle);
   if (root.id === 'ed-prev') { visTidy(root); prepVisTasks(root); }
   if (window.hljs) root.querySelectorAll('pre code').forEach(c => {
     try {
@@ -5785,7 +5906,8 @@ let addingSection = false, renamingSection = null;
 const CH_L = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>', CH_R = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 const FOLDER_ICO = '<svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>';   // цвет — от темы (--accent)
 const VICO = {
-  export: '<svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>',
+  export: '<svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>',
+  markdown: '<svg viewBox="0 0 24 24"><path d="M3 17V7l4 5 4-5v10m4 0V7h2a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4z"/></svg>',
   print: '<svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>',
   all: '<svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
   eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -5920,19 +6042,72 @@ $('#rail').addEventListener('click', e => {
   if (e.target.closest('#add-sec')) { if (planBlocks('sections')) return; addingSection = true; renderRail(); }
 });
 /* ---------- drag & drop: notes and folders onto the rail (desktop) ---------- */
-let dragFolder = null;
+let dragFolder = null, dragNote = null;
+let tileHover = null, tileHoverTimer = 0;
+function resetTileHover() {
+  clearTimeout(tileHoverTimer);
+  tileHover?.removeAttribute('data-nest-hint');
+  tileHover = null;
+}
+function endNativeDrag() {
+  dragFolder = dragNote = null;
+  document.body.classList.remove('drag-section-tile');
+  resetTileHover(); clearDrop();
+}
+function tileUpZone(ctx) {
+  if (!ctx) return '';
+  const parent = parentOf(ctx);
+  return `<div class="tile-up-zone" data-tile-up="${esc(parent || '')}">↑ ${esc(parent ? tt('tile.move.to', {title: S.sections.get(parent)?.title}) : tt('tile.move.up'))}</div>`;
+}
+// Resolve grid gaps against the actual row and column, including incomplete last rows.
+function gridHit(e) {
+  const tile = e.target.closest('.tile');
+  if (tile || !e.target.matches('.tiles')) return tile;
+  const cells = [...e.target.children].filter(el => el.matches('.tile[data-sec],.ntile[data-note]'));
+  let best = null, distance = Infinity;
+  for (const cell of cells) {
+    const r = cell.getBoundingClientRect();
+    const dx = Math.max(r.left - e.clientX, e.clientX - r.right, 0);
+    const dy = Math.max(r.top - e.clientY, e.clientY - r.bottom, 0);
+    if (dx * dx + dy * dy < distance) { best = cell; distance = dx * dx + dy * dy; }
+  }
+  return best;
+}
 const clearDrop = () => document.querySelectorAll('.drop-target,.drop-before,.drop-after').forEach(x => x.classList.remove('drop-target', 'drop-before', 'drop-after'));
 document.addEventListener('dragstart', e => {
   const it = e.target.closest?.('#items .item[draggable="true"], #items .ntile[draggable="true"]');
-  if (it) { const nid = it.dataset.id || it.dataset.note; e.dataTransfer.setData('text/x-note', nid); e.dataTransfer.setData('text/plain', S.notes.get(nid)?.title || ''); e.dataTransfer.effectAllowed = 'move'; return; }
-  const f = e.target.closest?.('#rail .sec.tree[draggable="true"]');
-  if (f) { dragFolder = f.dataset.sec; e.dataTransfer.setData('text/x-folder', dragFolder); e.dataTransfer.effectAllowed = 'move'; }
+  if (it) { const nid = it.dataset.id || it.dataset.note; dragNote = nid; e.dataTransfer.setData('text/x-note', nid); e.dataTransfer.setData('text/plain', S.notes.get(nid)?.title || ''); e.dataTransfer.effectAllowed = 'move'; return; }
+  const f = e.target.closest?.('#rail .sec.tree[draggable="true"], .tile[data-sec][draggable="true"]');
+  if (f) { dragFolder = f.dataset.sec; if (f.matches('.tile')) requestAnimationFrame(() => { if (dragFolder === f.dataset.sec) document.body.classList.add('drag-section-tile'); }); e.dataTransfer.setData('text/x-folder', dragFolder); e.dataTransfer.effectAllowed = 'move'; }
 });
-document.addEventListener('dragend', () => { dragFolder = null; clearDrop(); });
+document.addEventListener('dragend', endNativeDrag);
+function tileFraction(cell, e) {
+  const r = cell.getBoundingClientRect();
+  if (e.clientY < r.top) return 0;
+  if (e.clientY > r.bottom) return 1;
+  const columns = getComputedStyle(cell.parentElement).gridTemplateColumns.split(' ').length;
+  return columns === 1 ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+}
 function dropTarget(e) {
   const types = [...(e.dataTransfer?.types || [])];
   const isNote = types.includes('text/x-note'), isFolder = types.includes('text/x-folder');
   if (!isNote && !isFolder) return null;
+  const up = e.target.closest('[data-tile-up]');
+  if (up && dragFolder && document.body.classList.contains('drag-section-tile')) return {el: up, to: up.dataset.tileUp || null, tileMove: true};
+  const cell = gridHit(e);
+  if (cell && dragNote && cell.matches('.ntile') && canReorder()) {
+    const source = S.notes.get(dragNote), target = S.notes.get(cell.dataset.note);
+    if (!source || !target || source.id === target.id || source.section !== target.section || sortMode(source.section) !== 'manual' || !canEditIn(spaceOfNote(source))) return null;
+    return {el: cell, noteTarget: target.id, where: tileFraction(cell, e) < .5 ? 'before' : 'after'};
+  }
+  if (cell?.matches('.tile[data-sec]') && dragFolder) {
+    const id = cell.dataset.sec;
+    if (subtree(dragFolder).has(id)) return null;
+    const x = tileFraction(cell, e);
+    const where = x < .28 ? 'before' : x > .72 ? 'after' : 'into';
+    if (where !== 'into' && alphaKids(parentOf(id))) return null;
+    return {el: cell, to: id, where, tileMove: true};
+  }
   const root = e.target.closest('#rail [data-drop-root]');
   if (root) return isFolder ? { el: root, to: null } : null;
   // Modern (плитки): заметку можно бросить на плитку раздела и на «Избранное» / «Корзину» — как на строки дерева в Classic (12.11)
@@ -5950,22 +6125,40 @@ function dropTarget(e) {
   if (dragFolder && where === 'into' && subtree(dragFolder).has(id)) return null;
   return { el: b, to: id, where };
 }
-const dropOver = e => { const t = dropTarget(e); clearDrop(); if (!t) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; t.el.classList.add(t.where === 'before' ? 'drop-before' : t.where === 'after' ? 'drop-after' : 'drop-target'); };
+const dropOver = e => { const t = dropTarget(e); clearDrop();
+  if (t?.where === 'into' && t.tileMove) {
+    if (tileHover !== t.el) {
+      resetTileHover(); tileHover = t.el;
+      tileHoverTimer = setTimeout(() => { t.el.dataset.nestHint = tt('tile.nest', {title: S.sections.get(t.to)?.title}); t.el.classList.add('drop-target'); }, 330);
+    }
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    if (!tileHover.hasAttribute('data-nest-hint')) return;
+  } else resetTileHover();
+  if (!t) return;
+  if (t.el.matches('.tile')) t.el.classList.toggle('drop-single', getComputedStyle(t.el.parentElement).gridTemplateColumns.split(' ').length === 1);
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move'; t.el.classList.add(t.where === 'before' ? 'drop-before' : t.where === 'after' ? 'drop-after' : 'drop-target'); };
 const dropDone = e => {
-  const t = dropTarget(e); clearDrop(); if (!t) return; e.preventDefault();
+  const t = dropTarget(e);
+  const ready = t && (!t.tileMove || t.where !== 'into' || t.el.hasAttribute('data-nest-hint'));
+  endNativeDrag(); if (!ready) return; e.preventDefault();
   const noteId = e.dataTransfer.getData('text/x-note'), folderId = e.dataTransfer.getData('text/x-folder');
+  if (noteId && t.noteTarget) {
+    const peers = sectionList(S.notes.get(noteId).section).filter(n => n.id !== noteId);
+    placeAt(noteId, peers.findIndex(n => n.id === t.noteTarget) + Number(t.where === 'after')); return;
+  }
   if (noteId) { if (t.to === 'trash') trashNotes([noteId]); else if (t.to === 'fav') { if (!S.notes.get(noteId)?.pinned) togglePin(noteId); } else moveToSection(noteId, t.to); }
-  else if (folderId) { if (t.where === 'before' || t.where === 'after') placeFolder(folderId, t.to, t.where); else moveFolder(folderId, t.to); }
+  else if (folderId) { if (t.where === 'before' || t.where === 'after') placeFolder(folderId, t.to, t.where); else moveFolder(folderId, t.to, t.tileMove); }
 };
 for (const box of [$('#rail'), $('#items')]) {
   box.addEventListener('dragover', dropOver);
-  box.addEventListener('dragleave', e => { if (!box.contains(e.relatedTarget)) clearDrop(); });
+  box.addEventListener('dragleave', e => { if (tileHover && !tileHover.contains(e.relatedTarget)) resetTileHover(); if (!box.contains(e.relatedTarget)) clearDrop(); });
   box.addEventListener('drop', dropDone);
 }
 // put a folder right before/after another one (same parent as that one)
 async function placeFolder(id, target, where) {
   const f = S.sections.get(id), tg = S.sections.get(target); if (!f || !tg || id === target) return;
   const parent = parentOf(target);
+  if (alphaKids(parent)) return;
   if (parent !== parentOf(id) && moveToSpace(id, parent, true)) return;
   let sibs = kids(parent).filter(x => x.id !== id);
   const ord = x => x.order ?? 0;
@@ -6164,7 +6357,7 @@ let tileIO = null;   // подгрузка плиток «Все заметки�
    Над шапкой на главной — плашка тренировки и плитки-ссылки (все разделы, избранное, недавние, корзина, + раздел) */
 /* плитка раздела: главная телефона и колонка разделов на компьютере (плитки) */
 function secTileHtml(s, rq, sel) { const st = secStats(s.id, rq), tr = isTrainFolder(s.id);
-    return `<button class="tile" data-sec="${esc(s.id)}"${scAttr(s.id)} aria-current="${S.section === s.id}">${S.canWrite && !sel ? `<span class="tl-more" role="button" tabindex="0" data-secmore="${esc(s.id)}" aria-label="${tt('list.more')}" aria-haspopup="menu">⋮</span>` : ''}<span class="tl-top"><span class="tl-ico">${FOLDER_ICO}<b class="tl-ltr">${esc(tileLetter(s.title))}</b></span>${st.today ? `<span class="tl-due" title="${tt('tree.due.n', { n: st.today })}">${st.today}</span>` : ''}</span>`
+    return `<button class="tile" data-sec="${esc(s.id)}"${FINE && S.canWrite && !sel && !S.select && canEditIn(spaceOfSection(s.id)) ? ' draggable="true"' : ''}${scAttr(s.id)} aria-current="${S.section === s.id}">${S.canWrite && !sel ? `<span class="tl-more" role="button" tabindex="0" data-secmore="${esc(s.id)}" aria-label="${tt('list.more')}" aria-haspopup="menu">⋮</span>` : ''}<span class="tl-top"><span class="tl-ico">${FOLDER_ICO}<b class="tl-ltr">${esc(tileLetter(s.title))}</b></span>${st.today ? `<span class="tl-due" title="${tt('tree.due.n', { n: st.today })}">${st.today}</span>` : ''}</span>`
       + `<span class="tl-name">${esc(s.title)}${spacesList().some(z => z.root === s.id) ? ' 👥' : ''}</span>${tr && st.cards ? `<span class="lbar"><i style="--w:${Math.round(st.pct * 100)}%"></i></span>` : ''}`
       + `<span class="tl-sub">${tt('notes.n', { n: st.notes })}${tr && st.cards ? ' · ' + Math.round(st.pct * 100) + '%' : ''}</span></button>`; }
 // плитки-ссылки: на телефоне «Все разделы» открывает шторку, на компьютере первая ссылка ведёт на главную
@@ -6182,7 +6375,7 @@ function renderRailTiles() {
   const rq = reviewQueue(), ctx = railCtx(), atTop = ctx === homeRoot();
   const sec = ctx ? S.sections.get(ctx) : null, list = kids(ctx);
   $('#rail').innerHTML = `<div class="rail-tiles">${atTop ? trainBarHtml(rq.due.length + rq.fresh.length, answeredToday()) + homeLinksHtml(true) : `<div class="rail-up"${scAttr(ctx)}><button class="home-up" data-rail-up="1" aria-label="${tt('home.up')}" title="${tt('home.up')}">${CH_L}</button><button class="ttl-up${S.section === ctx ? ' cur' : ''}" data-sec="${esc(ctx)}">${esc(sec?.title || '')}</button></div>`}`
-    + (list.length || S.canWrite ? `<div class="tiles">${list.map(x => secTileHtml(x, rq, false)).join('')}${S.canWrite ? (atTop ? addTopTile() : addSubTile(ctx)) : ''}</div>` : '') + `</div>`;
+    + tileUpZone(ctx) + (list.length || S.canWrite ? `<div class="tiles">${list.map(x => secTileHtml(x, rq, false)).join('')}${S.canWrite ? (atTop ? addTopTile() : addSubTile(ctx)) : ''}</div>` : '') + `</div>`;
 }
 const firstNoteAction = () => window.NOTES_FLAVOR === 'public' && S.canWrite && S.loaded.settings &&
   S.loaded.sections && !S.guestBusy && S.section === 'all' && !S.tag && !S.notes.size && !S.sections.size && !S.trash.size;
@@ -6247,6 +6440,7 @@ function renderHome(cl) {
     ${first ? firstNoteHtml() : ''}
     ${topHtml ? `<div class="home-top in-items">${topHtml}</div>` : ''}
     ${trashHead}
+    ${!desk && subs.length ? tileUpZone(sid) : ''}
     ${notes.length ? `${subs.length ? `<div class="home-h sub"><h3>${tt(atHome ? 'nav.lib' : 'home.notes')}</h3></div>` : ''}<div class="tiles">${notes.map(noteTile).join('')}</div>${moreNotes}` : ''}
     ${subs.length ? `${notes.length ? `<div class="home-h sub"><h3>${tt(atHome ? 'rail.label' : 'home.subs')}</h3></div>` : ''}<div class="tiles">${subs.map(secTile).join('')}</div>` : ''}
     ${addSub ? `<div class="tiles tiles-add">${addSub}</div>` : ''}
@@ -6437,10 +6631,19 @@ function gotoInSection(id) {
   renderRail(); renderList(); renderReader(true);
 }
 function sectionList(sec) { return sortedNotes().filter(n => n.section === sec); }
-async function setOrder(id, order) {
-  const n = S.notes.get(id); if (!n) return;
-  n.order = order; renderList();
-  await write(() => S.db.collection('notes').doc(id).update({ order }), null);
+async function setOrder(id, order, orderTie) {
+  const note = S.notes.get(id);
+  if (!note) return;
+  const fields = {order, orderTie};
+  const ok = await write(() => S.db.collection('notes').doc(id).update(fields), null);
+  if (!ok) {
+    // The local shim publishes optimistic snapshots before a request is settled.
+    const current = S.notes.get(id);
+    if (current?.order === order && JSON.stringify(current.orderTie) === JSON.stringify(orderTie)) {
+      Object.assign(current, {order: note.order, orderTie: note.orderTie});
+      renderList();
+    }
+  }
 }
 function orderBetween(prev, next) {
   if (prev == null && next == null) return 1;
@@ -6452,12 +6655,21 @@ async function placeAt(id, index) {
   const n = S.notes.get(id); if (!n) return;
   const list = sectionList(n.section).filter(x => x.id !== id);
   index = Math.max(0, Math.min(list.length, index));
-  const prev = list[index - 1]?.order, next = list[index]?.order;
-  if (list[index - 1]?.id === undefined && list[index]?.id === undefined) return;
+  const before = list[index - 1], after = list[index];
+  const prev = before ? before.order ?? 0 : null, next = after ? after.order ?? 0 : null;
   const cur = sectionList(n.section).findIndex(x => x.id === id);
   if (cur === index) return;
+  let order = orderBetween(prev, next), tie = null;
+  if (before && after && !(prev < order && order < next)) {
+    const left = noteOrderKey(before), right = noteOrderKey(after);
+    const sameAnchor = prev === next && compareOrderAnchor(left, right) === 0;
+    order = prev;
+    const offset = sameAnchor ? orderBetween(left.offset, right.offset) : left.offset + 1;
+    if (sameAnchor && !(left.offset < offset && offset < right.offset)) return;
+    tie = {order, section: n.section, title: left.title, id: left.id, offset};
+  }
   S.flash = id;
-  await setOrder(id, orderBetween(prev, next));
+  await setOrder(id, order, tie);
 }
 function moveBy(id, delta) {
   const n = S.notes.get(id); if (!n) return;
@@ -8066,15 +8278,20 @@ async function swapSections(id, dir) {
   a.order = ob; b.order = oa; renderRail();
   await write(async () => { await S.db.collection('sections').doc(a.id).update({ order: ob }); await S.db.collection('sections').doc(b.id).update({ order: oa }); }, null);
 }
-async function moveFolder(id, to) {
+async function moveFolder(id, to, undoable = false) {
   const f = S.sections.get(id); if (!f || (to && subtree(id).has(to)) || parentOf(id) === (to || null)) return;
   if (moveToSpace(id, to, true)) return;
   const order = Math.max(0, ...kids(to).map(s => s.order ?? 0)) + 1;
   const was = { parent: f.parent, order: f.order };
   f.parent = to; f.order = order; if (to) { collapsed.delete(to); store.set('collapsed', [...collapsed]); }
   rerender();
-  const ok = await write(() => S.db.collection('sections').doc(id).update({ parent: to, order }), `«${f.title}» → ${to ? '«' + S.sections.get(to).title + '»' : tt('sec.top.lower')}`);
+  const msg = `«${f.title}» → ${to ? '«' + S.sections.get(to).title + '»' : tt('sec.top.lower')}`;
+  const ok = await write(() => S.db.collection('sections').doc(id).update({ parent: to, order }), undoable ? null : msg);
   if (!ok) { Object.assign(f, was); rerender(); }
+  else if (undoable) toast(msg, { label: tt('btn.undo'), fn: async () => {
+    if (!S.sections.has(id) || parentOf(id) !== to || (was.parent && (!S.sections.has(was.parent) || subtree(id).has(was.parent)))) return;
+    await write(() => S.db.collection('sections').doc(id).update({parent: was.parent || null, order: was.order ?? 0}), null);
+  } });
 }
 async function setFolderBoth(id, val) {
   const f = S.sections.get(id); if (!f) return;
@@ -8122,7 +8339,7 @@ function renderMenu() {
        <div class="ask-row"><button class="yes" data-act="delete-yes" role="menuitem">${tt('btn.delete')}</button><button data-act="delete-no" role="menuitem">${tt('btn.cancel')}</button></div>`
     : M.export
     ? `<div class="ask u-muted">${tt('note.export')}</div>
-       <button data-act="md-export" role="menuitem">${menuIcon(VICO.text)}${tt('md.file.export')}</button>
+       <button data-act="md-export" role="menuitem">${menuIcon(VICO.markdown)}${tt('md.file.export')}</button>
        ${(plusOn() || planOn()) ? `<button data-act="note-print" role="menuitem">${menuIcon(VICO.print)}${tt('print.note')}${plusOn() ? '' : ' · Pro'}</button>` : ''}
        <div class="sep" role="separator"></div>
        <button data-act="export-back" role="menuitem">${menuIcon(CH_L)}${tt('btn.back')}</button>`
@@ -8721,7 +8938,7 @@ function offerMaterialCard(note) {
   const dock = document.createElement('div');
   dock.className = 'selection-card-bar';
   dock.innerHTML = `<button class="btn primary" type="button" id="selection-card" hidden>${tt('tpl.card')}</button>`;
-  md.parentElement.append(dock);
+  md.parentElement.prepend(dock);
   const button = dock.firstElementChild;
   let range, pressed = false;
   function refresh() {
@@ -8961,7 +9178,8 @@ function visFormatState(vis) {
   if (up('s,del,strike')) st.add('strike');
   if (up('pre')) st.add('block'); else if (up('code')) st.add('code');
   if (up('h1,h2')) st.add('h1'); else if (up('h3')) st.add('h2'); else if (up('h4,h5,h6')) st.add('h3');
-  if (up('blockquote')) st.add('quote');
+  if (up('blockquote[data-callout]')) st.add('callout');
+  else if (up('blockquote')) st.add('quote');
   const li = up('li');
   if (li) { if (li.classList.contains('task')) st.add('task'); else if (li.parentElement?.tagName === 'OL') st.add('ol'); else st.add('ul'); }
   const a = up('a[href]'); if (a) st.add(noteLinkId(a.getAttribute('href')) ? 'note' : 'link');
@@ -10503,6 +10721,18 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       if (li && prevLi?.classList.contains('task')) { li.classList.add('task'); if (!li.textContent.trim()) li.dataset.checked = 'false'; }
     });
     visHist(vis);
+    vis.addEventListener('mousedown', e => { if (e.target.closest('[data-callout-label]')) e.preventDefault(); });
+    const labelMenu = e => {
+      const label = e.target.closest('[data-callout-label][role="button"]');
+      if (!label || (e.type === 'keydown' && !['Enter', ' '].includes(e.key))) return;
+      e.preventDefault();
+      openCalloutMenu(label, vis, e.detail === 0, label.parentElement);
+    };
+    vis.addEventListener('click', labelMenu);
+    vis.addEventListener('keydown', labelMenu);
+    vis.addEventListener('beforeinput', e => {
+      if (e.cancelable && e.inputType === 'insertParagraph' && exitCallout(vis)) e.preventDefault();
+    });
     // изображения (27.10): Chrome не удаляет изображение-блок по Backspace/Delete. Нажал на изображение — оно выделено (рамка),
     // Backspace/Delete удаляют его; курсор вплотную к изображению (или в начале строки сразу после строки с изображением) — тоже
     vis.addEventListener('mousedown', e => { if (e.target.closest('a.vis-file')) e.preventDefault(); });
@@ -10583,7 +10813,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     vis.addEventListener('focus', () => { E.pane = 'vis'; });
     vis.addEventListener('blur', e => {
       if (vis._fileClipboard) return;
-      if (e.relatedTarget && (e.relatedTarget.closest('#link-bar, .ed-tools, .tbl-pop, [data-tpl-date]') || menuEl.contains(e.relatedTarget))) return;
+      if (e.relatedTarget && (e.relatedTarget.closest('[data-callout-label], #link-bar, .ed-tools, .tbl-pop, [data-tpl-date]') || menuEl.contains(e.relatedTarget))) return;
       if (S.menu?.kind === 'pick') return;
       if (visDirty) { visDirty = false; renderVis(); }
     });
@@ -10655,7 +10885,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
   }
   const tb = box.querySelector('.md-toolbar');
   const headingsButton = tb.querySelector('[data-md="headings"]');
-  for (const button of tb.querySelectorAll('[data-md="headings"], [data-md="links"]')) {
+  for (const button of tb.querySelectorAll('[data-md="headings"], [data-md="links"], [data-md="callout"]')) {
     button.setAttribute('aria-haspopup', 'menu');
     button.setAttribute('aria-expanded', 'false');
   }
@@ -10693,6 +10923,10 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
   tb.addEventListener('click', e => {
     if (E.saving) return;
     const b = e.target.closest('[data-md]'); if (!b) return;
+    if (b.dataset.md === 'callout') {
+      openCalloutMenu(b, E.pane === 'vis' ? vis : ta, e.detail === 0);
+      return;
+    }
     if (b.dataset.md === 'headings' || b.dataset.md === 'links') {
       const active = E.pane === 'vis' && vis ? visFormatState(vis) : ta ? mdFormatState(ta) : new Set();
       openEditorMenu(b, active, e.detail === 0, act => {
@@ -11070,6 +11304,7 @@ function renderEditor(box) {
     const order = was ? was.order : Math.max(0, ...[...S.notes.values()].filter(n => n.section === d.section).map(n => n.order ?? 0)) + 1;
     const doc = { section: d.section, title: d.title.trim(), body: d.body, tags: d.tags, ref: d.ref, order, created: was?.created || now, updated: now };
     if (d.exactAnswer) doc.exactAnswer = d.exactAnswer;
+    if (was?.orderTie && was.section === doc.section) doc.orderTie = was.orderTie;
     if (was?.pinned) doc.pinned = true;
     const stay = E.stay; E.stay = false;
     const A = !stay ? anchor : null;
@@ -11195,7 +11430,7 @@ function toolbarHtml(allowFiles = true) {
   const b = (act, label, title, cls = '') => `<button type="button" class="tb ${cls}" data-md="${act}" title="${toolbarLabel(title)}" aria-label="${toolbarLabel(title)}">${label}</button>`;
   return `<div class="md-toolbar" role="toolbar" aria-label="${tt('tb.label')}">
     <div class="tb-group">${b('bold', '<b>B</b>', tt('tb.bold', { mod: MOD }))}${b('italic', '<i>I</i>', tt('tb.italic', { mod: MOD }))}${b('underline', '<u>U</u>', tt('tb.underline', { mod: MOD }))}${b('strike', '<s>S</s>', tt('tb.strike', { mod: MOD }))}${b('code', ICO.code, tt('tb.code', { mod: MOD }))}${b('color', '<span class="tc-ico">A<i></i></span>', tt('tb.color'))}</div>
-    <div class="tb-group">${b('headings', '<span class="tb-h">H<small></small></span>' + TOOLBAR_CHEVRON, tt('tb.headings'))}${b('ul', ICO.ul, tt('tb.ul', { mod: MOD }))}${b('ol', ICO.ol, tt('tb.ol', { mod: MOD }))}${b('task', ICO.task, tt('tb.task'))}${b('quote', ICO.quote, tt('tb.quote'))}</div>
+    <div class="tb-group">${b('headings', '<span class="tb-h">H<small></small></span>' + TOOLBAR_CHEVRON, tt('tb.headings'))}${b('ul', ICO.ul, tt('tb.ul', { mod: MOD }))}${b('ol', ICO.ol, tt('tb.ol', { mod: MOD }))}${b('task', ICO.task, tt('tb.task'))}${b('quote', ICO.quote, tt('tb.quote'))}${plusOn() || planOn() ? b('callout', calloutIcon('IMPORTANT'), tt('callout.menu') + (plusOn() ? '' : tt('tb.pro')), plusOn() ? '' : 'pro-lock') : ''}</div>
     <div class="tb-group tb-list-level" hidden>${b('list-outdent', ICO.outdent, tt('tb.list.outdent'))}${b('list-indent', ICO.indent, tt('tb.list.indent'))}</div>
     <div class="tb-group">${b('block', ICO.block, tt('tb.block', { mod: MOD }))}${b('links', ICO.link + TOOLBAR_CHEVRON, tt('tb.links'))}${b('emoji', ICO.emoji, tt('tb.emoji'))}</div>
     ${allowFiles ? `<div class="tb-group">${b('img', ICO.img, tt('tb.img'))}${attachmentPickerOn() ? b('pdf', ICO.attach, tt('pdf.attach'), S.plan?.pro ? '' : 'pro-lock') : ''}</div>` : ''}
@@ -11379,6 +11614,7 @@ function mdBlocks(parent) {
   const out = []; let buf = [];
   const flush = () => { const t = mdLeadEsc(mdInline(buf)).replace(/^[ \t]+|\s+$/g, '').replace(/^\n+/, ''); if (t.trim()) out.push(t); buf = []; };
   for (const n of parent.childNodes) {
+    if (n.nodeType === 1 && n.hasAttribute('data-callout-label') && Object.hasOwn(CALLOUTS, parent.dataset?.callout)) continue;
     if (n.nodeType === 1 && BLOCK_TAGS.has(n.tagName)) { flush(); const b = mdBlock(n); if (b && b.trim()) out.push(b); }
     else buf.push(n);
   }
@@ -11396,7 +11632,11 @@ function mdBlock(el) {
     return '```' + lang + '\n' + text + '\n```';
   }
   if (tag === 'UL' || tag === 'OL') return mdList(el);
-  if (tag === 'BLOCKQUOTE') return mdBlocks(el).join('\n\n').split('\n').map(l => l ? '> ' + l : '>').join('\n');
+  if (tag === 'BLOCKQUOTE') {
+    const body = mdBlocks(el).join('\n\n');
+    return [Object.hasOwn(CALLOUTS, el.dataset.callout) ? '> [!' + el.dataset.callout + ']' : '',
+      ...body.split('\n').map(line => line ? '> ' + line : '>')].filter(Boolean).join('\n');
+  }
   if (tag === 'HR') return '---';
   if (tag === 'TABLE') return mdTable(el);
   if (tag === 'LI') return '- ' + mdBlocks(el).join('\n');
@@ -11495,6 +11735,9 @@ function visPasteRich(vis, cd, plain) {
   box.innerHTML = DOMPurify.sanitize(html, { ALLOWED_TAGS: ['p', 'div', 'br', 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'a', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
     'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'span', 'hr'], ALLOWED_ATTR: ['href', 'style', 'align', 'start'] });
   if (!box.textContent.trim()) return false;
+  for (const quote of box.querySelectorAll('blockquote[data-callout]')) {
+    if (Object.hasOwn(CALLOUTS, quote.dataset.callout)) quote.querySelector(':scope > [data-callout-label]')?.remove();
+  }
   const st = el => (el.getAttribute('style') || '').toLowerCase();
   if (!box.querySelector('pre') && [...box.querySelectorAll('div, span')].some(el => /white-space\s*:\s*pre/.test(st(el))) && /\n/.test(plain)) {
     document.execCommand('insertHTML', false, `<pre><code>${esc(plain.replace(/\r\n?/g, '\n').replace(/\n$/, ''))}</code></pre><p><br></p>`);
@@ -11815,7 +12058,14 @@ function visAction(act, vis) {
       return exec('formatBlock', tag);
     }
     case 'quote': {
-      if (closestIn(vis, 'blockquote')) return visUnquote(vis);
+      const current = closestIn(vis, 'blockquote');
+      if (current?.hasAttribute('data-callout')) {
+        current.removeAttribute('data-callout');
+        current.querySelector(':scope > [data-callout-label]')?.remove();
+        vis.dispatchEvent(new Event('input', {bubbles: true}));
+        return;
+      }
+      if (current) return visUnquote(vis);
       const bs = visSelBlocks(vis);
       if (bs.length > 1 && bs.every(b => /^(P|DIV|H[1-6]|UL|OL)$/.test(b.tagName))) {   // несколько абзацев — одна цитата, абзацы внутри остаются абзацами
         const bq = document.createElement('blockquote'); bs[0].before(bq); bs.forEach(b => bq.appendChild(b));
@@ -12047,6 +12297,134 @@ function placeColorPop(pop, btn) {
   pop.style.left = Math.max(x + 8, Math.min(right - w - 8, r.left + (r.width - w) / 2)) + 'px';
   pop.style.top = Math.max(y + 8, Math.min(bottom - h - 8, top)) + 'px';
 }
+function mdCalloutRange(field) {
+  const [lineStart, lineEnd] = lineBounds(field);
+  let start = lineStart, end = lineEnd, offset = 0;
+  // Work with the same Markdown tokens as the reader (including fenced code).
+  if (!window.marked) return {start, end};
+  registerCallouts();
+  for (const token of marked.lexer(field.value)) {
+    if (!field.value.startsWith(token.raw, offset)) break;
+    const tokenStart = offset;
+    offset += token.raw.length;
+    const tokenEnd = tokenStart + token.raw.replace(/\n+$/, '').length;
+    if (token.type === 'space' || tokenEnd < lineStart || tokenStart > lineEnd) continue;
+    if (token.type === 'callout' && lineStart >= tokenStart && lineEnd <= tokenEnd) {
+      return {start: tokenStart, end: tokenEnd, kind: token.kind};
+    }
+    start = Math.min(start, tokenStart);
+    end = Math.max(end, tokenEnd);
+  }
+  return {start, end};
+}
+
+function applyMdCallout(field, region, kind) {
+  const {start, end} = region;
+  let body = field.value.slice(start, end);
+  if (region.kind) body = body.split('\n').slice(1).map(line => line.replace(/^> ?/, '')).join('\n');
+  const text = kind ? '> [!' + kind + ']\n' + body.split('\n').map(line => '> ' + line).join('\n') : body;
+  replaceRange(field, start, end, text, start + text.length, start + text.length);
+}
+
+function editCalloutTitle(label) {
+  label.contentEditable = 'false';
+  if (!plusOn()) return;
+  label.setAttribute('role', 'button');
+  label.tabIndex = 0;
+  label.setAttribute('aria-haspopup', 'menu');
+}
+
+function applyVisCallout(field, range, quote, kind) {
+  histRecord(field);
+  field.focus({preventScroll: true});
+  if (!quote) {
+    let end = range?.endContainer;
+    if (range && !range.collapsed && range.endOffset === 0) {
+      // A boundary before the first character of a block selects none of that block.
+      while (end && end.parentNode !== field && !end.previousSibling) end = end.parentNode;
+      if (end?.parentNode !== field) end = null;
+    } else end = null;
+    const nodes = range ? [...field.childNodes].filter(n => n !== end && range.intersectsNode(n)) : [];
+    quote = document.createElement('blockquote');
+    if (nodes.length) nodes[0].before(quote);
+    else if (range?.startContainer === field) range.insertNode(quote);
+    else field.append(quote);
+    for (const node of nodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const p = document.createElement('p'); p.append(node); quote.append(p);
+      } else quote.append(node);
+    }
+    if (!quote.firstChild) quote.innerHTML = '<p><br></p>';
+  }
+  quote.querySelector(':scope > [data-callout-label]')?.remove();
+  const first = quote.firstElementChild || quote;
+  if (kind) {
+    quote.dataset.callout = kind;
+    quote.insertAdjacentHTML('afterbegin', calloutTitle(kind));
+    editCalloutTitle(quote.firstElementChild);
+  } else quote.replaceWith(...quote.childNodes);
+  const caret = document.createRange();
+  caret.selectNodeContents(first); caret.collapse(false);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(caret);
+  field.dispatchEvent(new Event('input', {bubbles: true}));
+}
+
+function openCalloutMenu(button, field, keyboard, quote = null) {
+  if (!field) return;
+  if (!plusOn()) { showPlanDialog('callout'); return; }
+  if (colorPop?.editorTrigger === button) { closeColorPop(); return; }
+  const visual = field.id === 'ed-prev';
+  const sel = getSelection();
+  let selected = null;
+  if (visual) {
+    if (sel.rangeCount && field.contains(sel.anchorNode)) selected = sel.getRangeAt(0).cloneRange();
+    else if (lastVisPos?.ge != null) selected = visRangeFromOffsets(field, [lastVisPos.g, lastVisPos.ge]);
+    else selected = visRangeAt(field, lastVisPos);
+  }
+  if (selected && !quote) {
+    const node = selected.commonAncestorContainer;
+    quote = (node.nodeType === 1 ? node : node.parentElement).closest('blockquote[data-callout]');
+  }
+  const region = visual ? null : mdCalloutRange(field);
+  const current = quote?.dataset.callout || region?.kind;
+  const pop = editorPop(button, 'menu');
+  pop.setAttribute('aria-label', tt('callout.menu'));
+  button.setAttribute('aria-expanded', 'true');
+  pop.innerHTML = Object.entries(CALLOUTS).map(([kind, {label}]) =>
+    `<button role="menuitemradio" type="button" data-kind="${kind}" aria-checked="${kind === current}">${calloutIcon(kind)} ${label}</button>`
+  ).join('') + (current ? `<button role="menuitem" type="button" data-kind="">${tt('callout.clear')}</button>` : '');
+  placeTablePop(pop, button);
+  if (keyboard) (pop.querySelector('[aria-checked="true"]') || pop.firstElementChild).focus({preventScroll: true});
+  pop.onclick = e => {
+    const choice = e.target.closest('button[data-kind]');
+    if (!choice || !field.isConnected) return;
+    closeColorPop();
+    if (!plusOn()) { showPlanDialog('callout'); return; }
+    if (visual) applyVisCallout(field, selected, quote, choice.dataset.kind);
+    else applyMdCallout(field, region, choice.dataset.kind);
+  };
+}
+
+function exitCallout(vis) {
+  const p = closestIn(vis, 'p, div');
+  const quote = p?.parentElement;
+  if (!getSelection().isCollapsed || !quote?.matches('blockquote[data-callout]') ||
+      p.textContent.trim() || p.querySelector('img, input')) return false;
+  histRecord(vis);
+  // An empty line between paragraphs splits the block without losing its tail.
+  if (p.nextElementSibling) {
+    const tail = quote.cloneNode(false);
+    tail.append(quote.firstElementChild.cloneNode(true));
+    while (p.nextSibling) tail.append(p.nextSibling);
+    quote.after(tail);
+  }
+  quote.after(p);
+  if (quote.children.length <= 1) quote.remove();
+  caretAfter(p, 0);
+  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  return true;
+}
+
 function openEditorMenu(btn, active, keyboard, apply) {
   if (colorPop?.editorTrigger === btn) { closeColorPop(); return; }
   const pop = editorPop(btn, 'menu');
@@ -12150,7 +12528,7 @@ function openEmojiPicker(btn, field, keyboard) {
     } else replaceRange(field, field.selectionStart, field.selectionEnd, emoji);
   };
 }
-document.addEventListener('pointerdown', e => { if (colorPop && !colorPop.contains(e.target) && !e.target.closest('[data-md="color"], [data-md="table"], [data-md="headings"], [data-md="links"], [data-md="emoji"]')) closeColorPop(); }, true);
+document.addEventListener('pointerdown', e => { if (colorPop && !colorPop.contains(e.target) && !e.target.closest('[data-md="color"], [data-md="table"], [data-md="headings"], [data-md="links"], [data-md="emoji"], [data-md="callout"], [data-callout-label]')) closeColorPop(); }, true);
 document.addEventListener('keydown', e => { if (colorPop && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); const trigger = colorPop.editorTrigger; closeColorPop(); if (trigger?.classList.contains('vis-file') && trigger.isConnected) selectVisFile(trigger.closest('#ed-prev'), trigger); else trigger?.focus({preventScroll: true}); } }, true);
 function updateEditorPopup(e) {
   if (!colorPop || (e.target instanceof Node && colorPop.contains(e.target))) return;
@@ -12524,6 +12902,7 @@ function visKeydown(e, vis) {
   }
   // Enter на пустой строке цитаты — выйти из цитаты (как в списке); раньше цитата росла пустыми строками
   if (e.key === 'Enter' && !mod && !e.shiftKey && !e.altKey && !e.isComposing) {
+    if (exitCallout(vis)) { e.preventDefault(); return; }
     const sl = getSelection(), el = sl.isCollapsed && sl.anchorNode && (sl.anchorNode.nodeType === 1 ? sl.anchorNode : sl.anchorNode.parentElement);
     const blk = el && el !== vis && el.closest('p, div');
     if (blk && vis.contains(blk) && blk.parentElement && blk.parentElement.tagName === 'BLOCKQUOTE' && !blk.textContent.replace(/\u200b/g, '').trim() && !blk.querySelector('img')) {
@@ -12646,7 +13025,7 @@ function showPlanDialog(kind, msg) {
   if (!pro && !renew && window.NOTES_PLAN && Date.now() - (S.planAt || 0) > 3000) loadPlan().then(() => {
     const o = $('#plan-ov'); if (S.plan?.pro && o && !o.hidden) { o.hidden = true; o.innerHTML = ''; toast(tt('plan.now.pro')); }
   });
-  const head = kind === 'note-print' ? tt('print.pro') : kind === 'templates' ? tt('tpl.pro') : kind === 'pdf' ? tt('pdf.pro') : kind === 'original' ? tt('img.original.pro') : kind === 'spaces' ? tt('plan.h.spaces') : kind === 'plus' ? tt('plan.h.plus') : kind === 'themes' ? tt('plan.h.themes') : kind === 'stage' ? tt('plan.h.stage') : renew ? tt(P.source === 'paid' ? 'plan.h.extend' : 'plan.h.get') : pro ? tt('plan.h.nospace') : (PLAN_LIMIT_HEAD[kind] || (() => tt('plan.h.get')))(P.limits?.[kind] ?? P.free?.[kind] ?? 0);
+  const head = kind === 'callout' ? tt('callout.pro') : kind === 'note-print' ? tt('print.pro') : kind === 'templates' ? tt('tpl.pro') : kind === 'pdf' ? tt('pdf.pro') : kind === 'original' ? tt('img.original.pro') : kind === 'spaces' ? tt('plan.h.spaces') : kind === 'plus' ? tt('plan.h.plus') : kind === 'themes' ? tt('plan.h.themes') : kind === 'stage' ? tt('plan.h.stage') : renew ? tt(P.source === 'paid' ? 'plan.h.extend' : 'plan.h.get') : pro ? tt('plan.h.nospace') : (PLAN_LIMIT_HEAD[kind] || (() => tt('plan.h.get')))(P.limits?.[kind] ?? P.free?.[kind] ?? 0);
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet plan-sheet" role="dialog" aria-modal="true" aria-labelledby="plan-title">
     <h2 id="plan-title">${esc(head)}</h2>
@@ -14279,6 +14658,11 @@ window.addEventListener('hashchange', openPushTestNote);
 function rerender(delay = 40) {
   clearTimeout(rerenderT);
   rerenderT = setTimeout(() => {
+    if (NAV.pending && S.loaded.notes && S.loaded.sections) {
+      const target = NAV.pending;
+      NAV.pending = null;
+      restoreHistoryEntry(target);
+    }
     updateBadge(); maybeOnboard();
     if (S.mode === 'lib') { renderRail(); renderList(); if (!S.editing) renderReader(); }
     else if (S.mode === 'train') { if (!S.train) renderTrain(); else refreshSession(); }
@@ -14617,12 +15001,22 @@ window.addEventListener('popstate', e => {
     return;
   }
   if (e.state?.planTerms && link?.matches(sources)) { showPlanTerms(link); return; }
-  if (!NAV.ready) { if (!S.loaded?.notes) return; NAV.ready = true; }   // «назад» сразу после обновления страницы, ещё ни одного касания
+  if (!S.loaded.notes || !S.loaded.sections) {
+    // Жест уже изменил запись браузера. Применим последнюю цель, когда будут известны её раздел и заметка.
+    NAV.pending = e.state?.nav;
+    return;
+  }
+  NAV.pending = null;
+  NAV.ready = true;
   const here = navNow();
   // защитная запись — только если окно было открыто на самой первой записи
   if (closeTopLayer()) { history.pushState(e.state?.root && navKey(e.state.nav) === navKey(here) ? { nav: here, guard: true } : { nav: here }, ''); return; }
-  const st = e.state?.nav; if (!st) return;
+  if (e.state?.nav) restoreHistoryEntry(e.state.nav);
+});
+function restoreHistoryEntry(st) {
+  NAV.ready = true;
   NAV.popping = true;
+  const here = navNow();
   try {
     if (st.m !== S.mode) setMode(st.m);
     if (st.m === 'lib') {
@@ -14637,7 +15031,7 @@ window.addEventListener('popstate', e => {
       }
     }
   } finally { setTimeout(() => { NAV.popping = false; }, 0); }
-});
+}
 
 /* Tab в открытом окне (справка, тариф, «Поделиться», история…) ходит по кругу внутри него: раньше фокус уходил на список и поле поиска под затемнением */
 document.addEventListener('keydown', e => {
