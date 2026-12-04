@@ -11037,6 +11037,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
         if (cut) removeVisFile(vis, link);
         return;
       }
+      if (cut && cutAnchoredHeading(vis, e.clipboardData)) { e.preventDefault(); return; }
       const im = vis.querySelector('img.vsel'); if (!im) return;
       e.preventDefault(); const dt = e.clipboardData, c = imgData(im);
       dt.setData('application/x-rn-img', JSON.stringify(c.d)); dt.setData('text/plain', c.text); S.imgBuf = c;
@@ -11933,6 +11934,43 @@ function visPasteHtml(t) {
 // ссылки, списки, цитаты, таблицы, код; шрифты, цвета, размеры, изображения с чужих сайтов — нет. Путь: html → чистка → Markdown (htmlToMd) → html
 // (renderMd) — в заметку попадает только то, что умеет Markdown. Код из IDE (VS Code — div со white-space: pre) — блоком кода как есть.
 // Ctrl+Shift+V браузер отдаёт без html — простой текст
+// A block cut must not let contenteditable merge the next paragraph into an anchored heading.
+function cutAnchoredHeading(vis, clipboard) {
+  const selection = getSelection();
+  if (!clipboard || !selection?.rangeCount || selection.isCollapsed) return false;
+  const range = selection.getRangeAt(0);
+  const start = range.startContainer;
+  const heading = start === vis ? vis.childNodes[range.startOffset] : vis.children[blockIndexOf(vis, start)];
+  if (!heading?.matches?.('[data-heading-id]:is(h1,h2,h3,h4,h5,h6)')) return false;
+  const next = heading.nextSibling;
+  const atStart = (node, offset, root) => {
+    if (offset !== 0 || !root.contains(node)) return false;
+    while (node !== root) {
+      if (node.previousSibling) return false;
+      node = node.parentNode;
+    }
+    return true;
+  };
+  if (start !== vis && !atStart(start, range.startOffset, heading)) return false;
+  const end = range.endContainer;
+  const afterHeading = end === vis && vis.childNodes[range.endOffset - 1] === heading;
+  if (!afterHeading && (!next || !atStart(end, range.endOffset, next))) return false;
+
+  clipboard.setData('text/html', heading.outerHTML);
+  clipboard.setData('text/plain', heading.textContent);
+  histRecord(vis);
+  let caret = next;
+  if (!caret) {
+    caret = document.createElement('p');
+    caret.append(document.createElement('br'));
+    heading.after(caret);
+  }
+  heading.remove();
+  selection.collapse(caret, 0);
+  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  return true;
+}
+
 function visPasteRich(vis, cd, plain) {
   const html = cd?.getData('text/html') || '';
   if (!html || !window.DOMPurify || html.length > 3e6) return false;
