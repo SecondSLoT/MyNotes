@@ -1135,6 +1135,7 @@ window.STR = {
   'push.reminders': 'Запланированные напоминания',
   'push.reminders.empty': 'Запланированных напоминаний пока нет',
   'push.reminders.cancel': 'Отменить',
+  'push.reminders.changed': 'Напоминание уже изменилось в аккаунте. Проверь обновлённый список',
   'push.settings': 'Уведомления',
   'push.enable': 'Включить',
   'push.disable': 'Отключить',
@@ -9648,18 +9649,20 @@ function wireReminderList(panel) {
   const list = panel.querySelector('#push-reminders'), status = panel.querySelector('#push-reminders-status');
   const retry = panel.querySelector('#push-reminders-retry'), uid = S.uid;
   const current = () => panel.isConnected && S.uid === uid && !!S.plan?.pushTestKey;
-  async function load(focusIndex, cancelled = false) {
+  async function load(focusIndex, message = '', changedNote = '') {
     retry.hidden = true;
     status.textContent = tt('loading');
     try {
       const { items } = await window.NOTES_PUSH.reminders();
       if (!current()) return;
-      list.innerHTML = items.map(({ note, due }) => `<li><div><b>${esc(S.notes.get(note)?.title || S.trash.get(note)?.title || tt('note.untitled'))}</b>
+      list.innerHTML = items.map(({ note, due }, index) => `<li><div id="push-reminder-target-${index}"><b>${esc(noteTitle(S.notes.get(note) || S.trash.get(note)))}</b>
         <time datetime="${new Date(due).toISOString()}">${new Date(due).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</time></div>
-        <button class="btn" type="button" data-reminder-note="${esc(note)}">${tt('push.reminders.cancel')}</button></li>`).join('');
-      status.textContent = items.length ? (cancelled ? tt('push.test.cancelled') : '') : tt('push.reminders.empty');
-      const buttons = list.querySelectorAll('button');
-      if (focusIndex != null) (buttons[Math.min(focusIndex, buttons.length - 1)] || panel.querySelector('#push-reminders-title')).focus({ preventScroll: true });
+        <button class="btn" type="button" aria-describedby="push-reminder-target-${index}" data-reminder-note="${esc(note)}" data-reminder-due="${due}">${tt('push.reminders.cancel')}</button></li>`).join('');
+      status.textContent = items.length ? message : tt('push.reminders.empty');
+      const buttons = [...list.querySelectorAll('button')];
+      const changedButton = changedNote && buttons.find(button => button.dataset.reminderNote === changedNote);
+      if (focusIndex != null) (changedButton || buttons[Math.min(focusIndex, buttons.length - 1)] ||
+        panel.querySelector('#push-reminders-title')).focus({ preventScroll: true });
     } catch (error) {
       if (!current()) return;
       status.textContent = tt('push.test.failed', { why: error.message });
@@ -9674,10 +9677,10 @@ function wireReminderList(panel) {
     const buttons = [...list.querySelectorAll('button')], index = buttons.indexOf(button);
     buttons.forEach(el => { el.disabled = true; });
     try {
-      await window.NOTES_PUSH.reminder('DELETE', button.dataset.reminderNote);
+      const { cancelled } = await window.NOTES_PUSH.reminder('DELETE', button.dataset.reminderNote, Number(button.dataset.reminderDue));
       if (!current()) return;
-      button.closest('li').remove();
-      await load(index, true);
+      if (cancelled) button.closest('li').remove();
+      await load(index, tt(cancelled ? 'push.test.cancelled' : 'push.reminders.changed'), cancelled ? '' : button.dataset.reminderNote);
     } catch (error) {
       if (!current()) return;
       status.textContent = tt('push.test.failed', { why: error.message });
