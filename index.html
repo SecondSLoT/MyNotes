@@ -2932,12 +2932,6 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .draft-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:var(--rad-l);padding:8px 12px;margin:0 0 12px;font-size:13px}
 .draft-note .btn{padding:3px 10px;font-size:13px}
 #md{cursor:text}
-.md a.note-link{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;background:var(--accent-soft);border-radius:var(--rad-xs);padding:0 3px;cursor:pointer}
-.md a.note-link::before{content:'↗ ';font-size:.85em;opacity:.7}
-.md a.note-link.broken{color:var(--faint);background:none;text-decoration:line-through;cursor:default}
-.md a:is(.pdf-link,.office-link){display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:6px 10px;border:1px solid var(--line-strong);border-radius:var(--rad-m);background:var(--surface);color:var(--accent);overflow-wrap:anywhere;text-decoration:none}
-.md a:is(.pdf-link,.office-link)::before{content:attr(data-file-type);flex:none;padding:2px 5px;border-radius:var(--rad-s);background:var(--accent-soft);font:700 11px/1.3 var(--f-body)}
-.md a:is(.pdf-link,.office-link):hover{text-decoration:underline}
 .md a.vis-file{cursor:pointer;user-select:all}
 .md a.vis-file::before{display:none}
 .md a.vis-file::selection{background:var(--accent);color:var(--bg)}
@@ -3200,11 +3194,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .row-item.flash{animation:flash 1.6s ease-out}
 .sec-link{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--accent);cursor:pointer}
 .sec-link:hover{text-decoration:underline}
-.tagrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 14px}
 .card .tagrow{margin:12px 0 0}
-.tchip{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-pill);font:12.5px/1 var(--f-mono);color:var(--accent);overflow:hidden}
-.tchip-t{border:0;background:none;color:inherit;font:inherit;padding:5px 4px 5px 10px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tchip{max-width:100%}
 .tag-more{color:var(--faint)}
 button.tchip-t{cursor:pointer}
 button.tchip-t:hover{text-decoration:underline}
@@ -3290,12 +3280,10 @@ button.tag{border:0;background:none;padding:0}
 .empty-state{padding:32px 20px;color:var(--muted);text-align:center}
 
 .reader{overflow:auto;min-width:0;background:var(--surface)}
-.doc{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-inline:clamp(16px,4vw,40px)}
 .doc:has(> .selection-card-bar){min-height:100%}
 .selection-card-bar{position:sticky;top:calc(100% - 12px);z-index:11;height:0;pointer-events:none;display:flex;justify-content:center}
 .selection-card-bar .btn{align-self:flex-end;pointer-events:auto;box-shadow:var(--sh-pop)}
 .doc .eyebrow{font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.doc h1{font:600 clamp(20px,2.4vw,26px)/1.25 var(--f-display);letter-spacing:-.005em;margin:10px 0 12px;text-wrap:balance}
 .doc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .doc .actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
 .mbar{display:none}
@@ -3319,6 +3307,29 @@ button.tag{border:0;background:none;padding:0}
 .btn.big{padding:11px 20px;font-size:15px;border-radius:var(--rad-l)}
 .btn:disabled{opacity:.5;cursor:default}
 
+.tb .tb-h{font:700 13px/1 var(--f-body);letter-spacing:-.02em}.tb .tb-h small{font-size:9px;font-weight:700;margin-left:1px}
+.heading-copy{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-inline-start:.35em;padding:4px;width:28px;height:28px;border:0;border-radius:var(--rad-s);background:transparent;color:var(--muted);cursor:pointer}
+.heading-copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.heading-copy:hover,.heading-copy:focus-visible{color:var(--accent);background:var(--accent-soft)}
+@media (hover:hover){.heading-copy{opacity:0}.md :is(h1,h2,h3,h4,h5,h6):hover .heading-copy,.heading-copy:focus-visible{opacity:1}}
+@media (pointer:coarse){.heading-copy{width:36px;height:36px}}
+.img-grip{position:absolute;left:var(--x);top:var(--y);width:22px;height:22px;margin:-14px 0 0 -14px;border-radius:var(--rad-s);background:var(--accent);border:2px solid var(--raised);box-shadow:var(--sh-pop);cursor:nwse-resize;touch-action:none;z-index:5}
+.img-grip[hidden]{display:none}
+.img-acts{position:absolute;left:var(--ax);top:var(--ay);z-index:5;display:flex;gap:6px;padding:4px;border-radius:var(--rad-xl);background:var(--raised);border:1px solid var(--line-strong);box-shadow:var(--sh-pop)}
+.img-acts[hidden]{display:none}
+.img-acts button{border:0;background:none;color:var(--ink);font:700 14px var(--f-body);padding:8px 12px;border-radius:var(--rad-l);min-height:36px}
+.img-acts button:active{background:var(--accent-soft)}
+.img-acts .danger{color:var(--again)}
+.grip-host{position:relative}
+.md img[width],.visual img[width]{height:auto}
+.visual img{cursor:pointer;display:inline-block;vertical-align:bottom;max-width:calc(100% - 6px)}   /* строчное изображение: курсор после него — справа снизу, как в документе */.visual img.vsel{outline:3px solid var(--accent);outline-offset:2px}
+.doc{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-inline:clamp(16px,4vw,40px)}
+.doc h1{font:600 clamp(20px,2.4vw,26px)/1.25 var(--f-display);letter-spacing:-.005em;margin:10px 0 12px;text-wrap:balance;overflow-wrap:anywhere}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 14px}
+.tchip{max-width:100%;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-pill);font:12.5px/1 var(--f-mono);color:var(--accent);overflow:hidden}
+.tchip-t{border:0;background:none;color:inherit;font:inherit;padding:5px 4px 5px 10px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tchip-t:only-child{padding-inline-end:10px}
+
 /* markdown */
 .md{font-size:15.5px;line-height:1.65;overflow-wrap:anywhere}
 .md>*:first-child{margin-top:0}
@@ -3328,7 +3339,6 @@ button.tag{border:0;background:none;padding:0}
 .md h4,.md h5,.md h6{font:600 15px/1.35 var(--f-body);margin:1.35em 0 .4em}
 .md > :is(h1,h2,h3,h4,h5,h6):first-child{margin-top:.2em}
 .md > :is(h1,h2):first-child{border-top:0;padding-top:0}
-.tb .tb-h{font:700 13px/1 var(--f-body);letter-spacing:-.02em}.tb .tb-h small{font-size:9px;font-weight:700;margin-left:1px}
 .md ul,.md ol{padding-left:1.4em;margin:0 0 .9em}
 .md li{margin:.15em 0}
 .md li>p{margin:0 0 .3em}
@@ -3343,11 +3353,6 @@ button.tag{border:0;background:none;padding:0}
 .heading-fold[aria-expanded="true"] .chev{transform:rotate(90deg)}
 .heading-fold:hover,.heading-fold:focus-visible{color:var(--accent);background:var(--accent-soft)}
 @media (pointer:coarse){.heading-fold{width:40px;height:40px}}
-.heading-copy{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-inline-start:.35em;padding:4px;width:28px;height:28px;border:0;border-radius:var(--rad-s);background:transparent;color:var(--muted);cursor:pointer}
-.heading-copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.heading-copy:hover,.heading-copy:focus-visible{color:var(--accent);background:var(--accent-soft)}
-@media (hover:hover){.heading-copy{opacity:0}.md :is(h1,h2,h3,h4,h5,h6):hover .heading-copy,.heading-copy:focus-visible{opacity:1}}
-@media (pointer:coarse){.heading-copy{width:36px;height:36px}}
 .code-copy{position:absolute;top:7px;right:7px;display:flex;align-items:center;gap:5px;height:28px;min-width:28px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--muted);font:500 12px var(--f-body);cursor:pointer;opacity:0;transition:opacity .15s,color .15s}
 .code-copy svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 /* скопировано — та же кнопка того же размера, значок меняется на галочку, без текста (12.11) */
@@ -3357,16 +3362,34 @@ button.tag{border:0;background:none;padding:0}
 .md img{max-width:100%;height:auto;border-radius:var(--rad-s);border:1px solid var(--line);background:var(--paper);display:block;margin:6px 0 14px}
 .md img.img-fail,.visual img.img-fail{box-sizing:border-box;width:100%;min-height:96px;font-size:0;color:transparent;background:var(--raised);border:1px dashed var(--line-strong);cursor:pointer}   /* изображение не загрузилось — рамка с подписью, а не пустота; font-size:0 прячет alt, подпись — из data-fail */
 .md img.img-fail::after,.visual img.img-fail::after{content:attr(data-fail);display:block;box-sizing:border-box;width:100%;padding:38px 14px 0;text-align:center;font:13px/1.4 var(--f-body);color:var(--muted)}
-.img-grip{position:absolute;left:var(--x);top:var(--y);width:22px;height:22px;margin:-14px 0 0 -14px;border-radius:var(--rad-s);background:var(--accent);border:2px solid var(--raised);box-shadow:var(--sh-pop);cursor:nwse-resize;touch-action:none;z-index:5}
-.img-grip[hidden]{display:none}
-.img-acts{position:absolute;left:var(--ax);top:var(--ay);z-index:5;display:flex;gap:6px;padding:4px;border-radius:var(--rad-xl);background:var(--raised);border:1px solid var(--line-strong);box-shadow:var(--sh-pop)}
-.img-acts[hidden]{display:none}
-.img-acts button{border:0;background:none;color:var(--ink);font:700 14px var(--f-body);padding:8px 12px;border-radius:var(--rad-l);min-height:36px}
-.img-acts button:active{background:var(--accent-soft)}
-.img-acts .danger{color:var(--again)}
-.grip-host{position:relative}
-.md img[width],.visual img[width]{height:auto}
-.visual img{cursor:pointer;display:inline-block;vertical-align:bottom;max-width:calc(100% - 6px)}   /* строчное изображение: курсор после него — справа снизу, как в документе */.visual img.vsel{outline:3px solid var(--accent);outline-offset:2px}
+.md blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line-strong);color:var(--muted)}
+.md table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 1em}
+.md td,.md th{border:1px solid var(--line);padding:5px 9px;overflow-wrap:normal;word-break:normal;min-width:3.2em}  /* широкая таблица прокручивается, а не рвёт слова по буквам */
+.md hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
+.md del{color:var(--muted)}
+.md a.note-link{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;background:var(--accent-soft);border-radius:var(--rad-xs);padding:0 3px;cursor:pointer}
+.md a.note-link::before{content:'↗ ';font-size:.85em;opacity:.7}
+.md a.note-link.broken{color:var(--faint);background:none;text-decoration:line-through;cursor:default}
+.md a:is(.pdf-link,.office-link){display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:6px 10px;border:1px solid var(--line-strong);border-radius:var(--rad-m);background:var(--surface);color:var(--accent);overflow-wrap:anywhere;text-decoration:none}
+.md a:is(.pdf-link,.office-link)::before{content:attr(data-file-type);flex:none;padding:2px 5px;border-radius:var(--rad-s);background:var(--accent-soft);font:700 11px/1.3 var(--f-body)}
+.md a:is(.pdf-link,.office-link):hover{text-decoration:underline}
+.u-offscreen{position:fixed;top:0;left:0;opacity:0}
+
+/* A task can start with a checkbox or with a paragraph containing one. */
+.md li:has(> input[type=checkbox], > p:first-child > input[type=checkbox]){list-style:none;color:var(--ink)}
+.md :is(ul,ol):has(> li):not(:has(> li:not(:has(> input[type=checkbox], > p:first-child > input[type=checkbox])))){padding-inline-start:.3em}
+.md :is(li > input[type=checkbox], li > p:first-child > input[type=checkbox]){margin:0 .5em 0 0;accent-color:var(--accent);vertical-align:-1px}
+.md li:has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked){color:var(--muted)}
+.md li:has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked) > :is(ul,ol){color:var(--ink)}
+.md .cloze{background:var(--accent-soft);border-radius:var(--rad-xs,4px);padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tc-red{color:var(--tc-red)}.tc-orange{color:var(--tc-orange)}.tc-green{color:var(--tc-green)}.tc-blue{color:var(--tc-blue)}.tc-purple{color:var(--tc-purple)}.tc-gray{color:var(--tc-gray)}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--hl-kw)}
+.hljs-string,.hljs-regexp{color:var(--hl-str)}
+.hljs-number{color:var(--hl-num)}
+.hljs-comment{color:var(--hl-com);font-style:italic}
+.hljs-title,.hljs-type,.hljs-class .hljs-title,.hljs-title.class_{color:var(--hl-type)}
+.hljs-attr,.hljs-attribute,.hljs-meta,.hljs-name,.hljs-tag{color:var(--hl-attr)}
+
 blockquote[data-callout]{--callout-color:var(--tc-blue)}
 blockquote[data-callout="TIP"]{--callout-color:var(--tc-green)}
 blockquote[data-callout="WARNING"]{--callout-color:var(--tc-orange)}
@@ -3377,11 +3400,6 @@ blockquote[data-callout="EXAMPLE"]{--callout-color:var(--tc-purple)}
 .callout-title[role="button"]{cursor:pointer}
 blockquote[data-callout]>:nth-child(2){margin-top:0}
 blockquote[data-callout]>:last-child{margin-bottom:0}
-
-.md blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--line-strong);color:var(--muted)}
-.md table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 1em}
-.md td,.md th{border:1px solid var(--line);padding:5px 9px;overflow-wrap:normal;word-break:normal;min-width:3.2em}  /* широкая таблица прокручивается, а не рвёт слова по буквам */
-.md hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
 
 /* editor */
 .editor{display:flex;flex-direction:column;gap:14px}
@@ -3522,21 +3540,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 #ed-exact summary{cursor:pointer;font-weight:600}
 #ed-exact .field{margin:8px 0}
 #ed-exact textarea{min-height:0;font:inherit}
-/* A task can start with a checkbox or with a paragraph containing one. */
-.md li:has(> input[type=checkbox], > p:first-child > input[type=checkbox]){list-style:none;color:var(--ink)}
-.md :is(ul,ol):has(> li):not(:has(> li:not(:has(> input[type=checkbox], > p:first-child > input[type=checkbox])))){padding-inline-start:.3em}
-.md :is(li > input[type=checkbox], li > p:first-child > input[type=checkbox]){margin:0 .5em 0 0;accent-color:var(--accent);vertical-align:-1px}
-.md li:has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked){color:var(--muted)}
-.md li:has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked) > :is(ul,ol){color:var(--ink)}
-.md .cloze{background:var(--accent-soft);border-radius:var(--rad-xs,4px);padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.tc-red{color:var(--tc-red)}.tc-orange{color:var(--tc-orange)}.tc-green{color:var(--tc-green)}.tc-blue{color:var(--tc-blue)}.tc-purple{color:var(--tc-purple)}.tc-gray{color:var(--tc-gray)}
-.hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--hl-kw)}
-.hljs-string,.hljs-regexp{color:var(--hl-str)}
-.hljs-number{color:var(--hl-num)}
-.hljs-comment{color:var(--hl-com);font-style:italic}
-.hljs-title,.hljs-type,.hljs-class .hljs-title,.hljs-title.class_{color:var(--hl-type)}
-.hljs-attr,.hljs-attribute,.hljs-meta,.hljs-name,.hljs-tag{color:var(--hl-attr)}
-
 #md li:has(> input[type=checkbox]:enabled, > p:first-child > input[type=checkbox]:enabled){cursor:pointer}
 #md li :is(a,ul,ol,pre,table){cursor:auto}
 #md li a[href]{cursor:pointer}
@@ -3547,7 +3550,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .visual li.task::before{content:'';position:absolute;left:0;top:.28em;width:.95em;height:.95em;border:1.5px solid var(--muted);border-radius:3px;background:var(--raised);box-sizing:border-box;cursor:pointer}
 .visual li.task[data-checked="true"]::before{background:var(--accent);border-color:var(--accent)}
 .visual li.task[data-checked="true"]::after{content:'';position:absolute;left:.3em;top:.36em;width:.28em;height:.55em;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
-.md del{color:var(--muted)}
 .preview.visual{cursor:text;min-height:360px;outline:none;transition:border-color .12s,box-shadow .12s}
 .preview.visual:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .preview.visual:empty::before{content:attr(data-empty);color:var(--faint)}
@@ -3647,7 +3649,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .sbar .count{font:13px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .card{background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-2xl);padding:clamp(18px,4vw,32px)}
 .card .q{font:600 clamp(19px,2.6vw,24px)/1.3 var(--f-display);margin:10px 0 0;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
-.reader h1,.item .t,.art-note h2{overflow-wrap:anywhere}
+.item .t,.art-note h2{overflow-wrap:anywhere}
 .title-input{display:block;width:100%;font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit;background:var(--bg);border:1px solid var(--accent);border-radius:var(--rad-m);padding:0 6px;margin:-1px -7px;resize:none;overflow:hidden;box-sizing:content-box}
 @media (max-width:760px){body:not(.mode-lib) .search{display:none}}
 .card .ans{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line-strong)}
@@ -3917,7 +3919,7 @@ html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 .color-pop button{background:var(--c)}
 .meter .mb i,.track i,.stack i{width:var(--w)}.fc-bar i{height:var(--h)}
 .sw-c i,.sw-c b{background:var(--a)}
-.u-offscreen{position:fixed;top:0;left:0;opacity:0}
+
 .peer-block{top:var(--y);height:var(--h)}
 /* ===== Стиль «Игровой» (settings.skin = play → :root[data-skin="play"]; classic — без атрибута). Только токены и оформление, разметка та же. docs/skins.md ===== */
 :root[data-skin="play"]{--rad-s:8px;--rad-m:12px;--rad-l:14px;--rad-xl:16px;--rad-2xl:24px;--line:color-mix(in srgb,var(--line-strong) 75%,var(--bg));
@@ -4500,7 +4502,6 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
-const noteTitle = n => (n?.title || '').trim() || tt('note.untitled');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let helpN = 0;
 // «?» к подписи: [кнопка, текст]; текст ставится строкой ниже, открывается по нажатию
@@ -5299,24 +5300,6 @@ function fixImgs(root, retryOnError = true) {
     };
   });
 }
-// Изображение не загрузилось (сервер не отвечает, нет сети) — вместо пустого места рамка с подписью; само пробует ещё раз (через 5, 20, 60 с),
-// при возвращении связи — тоже, а нажатие в чтении — сразу. Разметку заметки это не трогает: класс и data-fail в Markdown не попадают (htmlToMd берёт alt и src)
-const IMG_RETRY = [5000, 20000, 60000];
-function imgRetry(img) {
-  if (!img.isConnected) return;
-  const src = img.getAttribute('src'); if (!src) return;
-  img.removeAttribute('src'); img.setAttribute('src', src);
-}
-function imgFail(img) {
-  img.classList.add('img-fail'); img.dataset.fail = tt('img.fail');
-  const n = +img.dataset.tries || 0;
-  if (n < IMG_RETRY.length) { img.dataset.tries = n + 1; setTimeout(() => { if (img.classList.contains('img-fail')) imgRetry(img); }, IMG_RETRY[n]); }
-}
-const imgRetryAll = () => document.querySelectorAll('img.img-fail').forEach(i => { i.dataset.tries = 0; imgRetry(i); });
-document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG') imgFail(t); }, true);
-document.addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('img-fail')) { t.classList.remove('img-fail'); delete t.dataset.fail; delete t.dataset.tries; } }, true);
-document.addEventListener('click', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('img-fail') && !t.closest('.visual')) { e.preventDefault(); e.stopPropagation(); t.dataset.tries = 0; imgRetry(t); } }, true);
-window.addEventListener('online', imgRetryAll);
 window.addEventListener('notes-sync', e => { if (e.detail && e.detail.stale === false) imgRetryAll(); });
 const IMG_MAX_BYTES = 5 * 1048576;   // как на сервере (проверка изображений в plans.pb.js)
 const ORIGINAL_IMG_MAX_BYTES = 10 * 1048576;
@@ -5331,8 +5314,6 @@ const ATTACHMENT_MIME = {
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
-const attachmentExt = name => /\.(pdf|docx|xlsx|pptx)$/i.exec(name || '')?.[1].toLowerCase();
-const attachmentLink = href => /^\/api\/files\/files\/[a-z0-9]{15}\/[a-z0-9_]+\.(pdf|docx|xlsx|pptx)$/i.test(href || '');
 const attachmentLabel = text => text.replace(/&/g, '&amp;').replace(/([\\\[\]*_`~<>])/g, '\\$1');
 const attachmentPickerOn = () => window.NOTES_FLAVOR === 'public' && !!window.NOTES_UPLOAD && !guestOn() && planOn();
 const uploadAttachment = (blob, ext) => window.NOTES_UPLOAD(blob, 'attachment.' + ext, { pdf: ext === 'pdf', office: ext !== 'pdf' });
@@ -6157,7 +6138,6 @@ function visImgDrop(vis, img) {
 }
 
 /* ---------- markdown ---------- */
-const HL_LANGS = ['kotlin', 'java', 'xml', 'json', 'bash', 'groovy', 'sql'];
 // Markdown heading IDs travel with the heading through edits, export and sync.
 const headingMarker = / \{#(rn-[a-f0-9]{32})\}$/;
 function registerHeadingLinks() {
@@ -6167,6 +6147,111 @@ function registerHeadingLinks() {
     const label = this.parser.parseInline(token.tokens).replace(headingMarker, '');
     return `<h${token.depth} data-heading-id="${marker[1]}">${label}</h${token.depth}>\n`;
   }}]});
+}
+
+const headingSelector = 'h1,h2,h3,h4,h5,h6';
+const CH_R = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+const headingFoldStates = new Map();
+const readerHeadingFolds = new WeakMap();
+let headingLabelId = 0;
+
+// Let the browser compute the heading name from its content, including image alt text.
+function labelReaderHeading(heading) {
+  if (heading.querySelector(':scope > .heading-label')) return;
+  const label = document.createElement('span');
+  label.className = 'heading-label';
+  label.id = 'rn-heading-label-' + ++headingLabelId;
+  label.append(...heading.childNodes);
+  heading.append(label);
+  heading.setAttribute('aria-labelledby', label.id);
+}
+
+
+// Keep the Markdown blocks in place so the reader and editor can share their block indexes.
+function addHeadingFolds(root, stateKey) {
+  const headings = [...root.querySelectorAll(headingSelector)].filter(h => !h.classList.contains('stage-title'));
+  if (!headings.length) return;
+  const keys = new Map(), occurrences = new Map(), parents = new Set();
+  for (const heading of headings) {
+    const label = heading.textContent.trim();
+    const prefix = JSON.stringify([heading.tagName, label]);
+    const count = (occurrences.get(prefix) || 0) + 1;
+    occurrences.set(prefix, count);
+    keys.set(heading, heading.dataset.headingId || prefix + ':' + count);
+    parents.add(heading.parentElement);
+  }
+  const owners = new Map(), sections = new Map();
+  for (const parent of parents) {
+    const stack = [];
+    for (const block of parent.children) {
+      if (keys.has(block)) {
+        const level = Number(block.tagName[1]);
+        while (stack.length && stack.at(-1).level >= level) stack.pop();
+        owners.set(block, stack.at(-1));
+        const next = block.nextElementSibling;
+        if (!next || (keys.has(next) && Number(next.tagName[1]) <= level)) continue;
+        const label = block.textContent.trim() || block.querySelector('img')?.alt || '';
+        labelReaderHeading(block);
+        const button = document.createElement('button');
+        const section = { level, key: keys.get(block), button, label, parent: stack.at(-1) };
+        button.type = 'button';
+        button.className = 'heading-fold';
+        button.innerHTML = CH_R;
+        button.onclick = () => {
+          const closed = headingFoldStates.get(stateKey) || new Set();
+          if (!closed.delete(section.key)) closed.add(section.key);
+          if (closed.size) headingFoldStates.set(stateKey, closed);
+          else headingFoldStates.delete(stateKey);
+          update();
+        };
+        block.prepend(button);
+        sections.set(block, section);
+        stack.push(section);
+      } else {
+        owners.set(block, stack.at(-1));
+      }
+    }
+  }
+
+  function update() {
+    const closed = headingFoldStates.get(stateKey);
+    for (const [block, owner] of owners) {
+      const covered = !!owner && (owner.covered || !!closed?.has(owner.key));
+      block.classList.toggle('heading-fold-hidden', covered);
+      const section = sections.get(block);
+      if (!section) continue;
+      section.covered = covered;
+      const expanded = !closed?.has(section.key);
+      const label = expanded ? tt('heading.fold', { title: section.label }) : tt('heading.expand', { title: section.label });
+      section.button.setAttribute('aria-expanded', String(expanded));
+      section.button.setAttribute('aria-label', label);
+      section.button.title = label;
+    }
+  }
+  function reveal(target, includeHeading) {
+    const closed = headingFoldStates.get(stateKey);
+    if (!closed?.size) return;
+    if (includeHeading) closed.delete(sections.get(target)?.key);
+    for (let block = target; block && block !== root; block = block.parentElement) {
+      for (let owner = owners.get(block); owner; owner = owner.parent) closed.delete(owner.key);
+    }
+    if (!closed.size) headingFoldStates.delete(stateKey);
+    update();
+  }
+  function setKey(heading, key) {
+    const section = sections.get(heading);
+    if (!section) return;
+    const previous = section.key;
+    const closed = headingFoldStates.get(stateKey);
+    if (closed?.delete(previous)) closed.add(key);
+    section.key = key;
+    return previous;
+  }
+  readerHeadingFolds.set(root, { update, reveal, setKey });
+  update();
+}
+function revealFoldedContent(target, includeHeading = false) {
+  if (target) readerHeadingFolds.get(target.closest('.md'))?.reveal(target, includeHeading);
 }
 
 // Shared by the editor, reader, print view and public reading links.
@@ -6256,8 +6341,24 @@ function registerNoteFormatting(hashCloze) {
   });
 }
 
+const noteTitle = n => (n?.title || '').trim() || tt('note.untitled');
+function noteHeadingHtml(note, actions = '') {
+  return `<h1 class="note-title">${esc(noteTitle(note))}${actions}</h1>`;
+}
+
+function tagChipHtml(tag, { filter = false, remove = false } = {}) {
+  const name = esc(tag);
+  const label = filter
+    ? `<button class="tchip-t" data-tag-filter="${name}" title="${tt('tag.filter')}">#${name}</button>`
+    : `<span class="tchip-t">#${name}</span>`;
+  const removeButton = remove
+    ? `<button class="tchip-x" data-tag-remove="${name}" aria-label="${tt('tag.remove.label', { tag: name })}" title="${tt('tag.remove')}">×</button>`
+    : '';
+  return `<span class="tchip">${label}${removeButton}</span>`;
+}
+
 let mdReady = false;
-function renderMd(src) {
+function renderNoteMarkdown(src, hashCloze) {
   const purifier = window.DOMPurify;
   if (!window.marked || typeof purifier?.sanitize !== 'function' || purifier.isSupported === false) {
     return '<pre>' + esc(src) + '</pre>';
@@ -6266,12 +6367,111 @@ function renderMd(src) {
     mdReady = true;
     registerCallouts();
     registerHeadingLinks();
-    registerNoteFormatting(clozeHash);
+    registerNoteFormatting(hashCloze);
   }
   src = withEmptyTasks(src || '');
   const html = marked.parse(src, { gfm: true, breaks: true });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
   return purifier.sanitize(html, { ADD_ATTR: ['target'] });
 }
+const attachmentExt = name => /\.(pdf|docx|xlsx|pptx)$/i.exec(name || '')?.[1].toLowerCase();
+const attachmentLink = href => /^\/api\/files\/files\/[a-z0-9]{15}\/[a-z0-9_]+\.(pdf|docx|xlsx|pptx)$/i.test(href || '');
+function decorateMarkdownAttachment(a) {
+  const ext = attachmentExt(a.getAttribute('href'));
+  a.classList.add(ext === 'pdf' ? 'pdf-link' : 'office-link');
+  a.dataset.fileType = ext.toUpperCase();
+  if (ext !== 'pdf') {
+    a.removeAttribute('target');
+    a.download = a.textContent.trim();
+  }
+  return ext === 'pdf';
+}
+function prepareMarkdownImages(root) {
+  root.querySelectorAll('img').forEach(img => {
+    img.loading = 'lazy';
+    img.alt ||= tt('img.alt');
+  });
+}
+// Изображение не загрузилось (сервер не отвечает, нет сети) — вместо пустого места рамка с подписью; само пробует ещё раз (через 5, 20, 60 с),
+// при возвращении связи — тоже, а нажатие в чтении — сразу. Разметку заметки это не трогает: класс и data-fail в Markdown не попадают (htmlToMd берёт alt и src)
+const IMG_RETRY = [5000, 20000, 60000];
+function imgRetry(img) {
+  if (!img.isConnected) return;
+  const src = img.getAttribute('src'); if (!src) return;
+  img.removeAttribute('src'); img.setAttribute('src', src);
+}
+function imgFail(img) {
+  img.classList.add('img-fail'); img.dataset.fail = tt('img.fail');
+  const n = +img.dataset.tries || 0;
+  if (n < IMG_RETRY.length) { img.dataset.tries = n + 1; setTimeout(() => { if (img.classList.contains('img-fail')) imgRetry(img); }, IMG_RETRY[n]); }
+}
+const imgRetryAll = () => document.querySelectorAll('img.img-fail').forEach(i => { i.dataset.tries = 0; imgRetry(i); });
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG') imgFail(t); }, true);
+document.addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('img-fail')) { t.classList.remove('img-fail'); delete t.dataset.fail; delete t.dataset.tries; } }, true);
+document.addEventListener('click', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('img-fail') && !t.closest('.visual')) { e.preventDefault(); e.stopPropagation(); t.dataset.tries = 0; imgRetry(t); } }, true);
+window.addEventListener('online', imgRetryAll);
+
+const HL_LANGS = ['kotlin', 'java', 'xml', 'json', 'bash', 'groovy', 'sql'];
+function enhanceMarkdownCode(root) {
+  if (window.hljs) root.querySelectorAll('pre code').forEach(c => {
+    try {
+      const m = (c.className.match(/language-(\w+)/) || [])[1];
+      const r = m && hljs.getLanguage(m) ? hljs.highlight(c.textContent, { language: m }) : hljs.highlightAuto(c.textContent, HL_LANGS);
+      c.innerHTML = r.value;
+    } catch {}
+  });
+  if (!root.isContentEditable) addCodeCopy(root);
+}
+/* кнопка «Скопировать» у блока кода: на компьютере — при наведении, на телефоне видна всегда.
+   Блок оборачивается в .code-wrap, чтобы кнопка стояла в углу и не уезжала при прокрутке длинного кода вбок */
+const COPY_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.6c0-.9-.7-1.6-1.6-1.6H3.6C2.7 2 2 2.7 2 3.6v5.3c0 .9.7 1.6 1.6 1.6h1.9"/></svg>';
+function addCodeCopy(root) {
+  root.querySelectorAll('pre').forEach(pre => {
+    if (pre.parentElement?.classList.contains('code-wrap')) return;
+    const w = document.createElement('div'); w.className = 'code-wrap'; pre.replaceWith(w); w.append(pre);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'code-copy'; b.title = tt('code.copy'); b.setAttribute('aria-label', tt('code.copy'));
+    b.innerHTML = COPY_ICO + '<span class="cc-done" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>'; w.append(b);
+  });
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.className = 'u-offscreen';
+  document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
+}
+function selectedCode(code) {
+  const sel = getSelection();
+  if (!code || !sel?.rangeCount || sel.isCollapsed) return '';
+  const selected = sel.getRangeAt(0);
+  if (!selected.intersectsNode(code)) return '';
+  const range = document.createRange(); range.selectNodeContents(code);
+  if (code.contains(selected.startContainer)) range.setStart(selected.startContainer, selected.startOffset);
+  if (code.contains(selected.endContainer)) range.setEnd(selected.endContainer, selected.endOffset);
+  return range.toString();
+}
+function codeForCopy(button) {
+  const pre = button.parentElement.querySelector('pre');
+  return pre?.querySelector('code') || pre;
+}
+function wireCodeCopy(onFailure) {
+  let codePointerSelection;
+  document.addEventListener('pointerdown', e => {
+    const button = e.target.closest('.code-copy');
+    codePointerSelection = button ? { button, text: selectedCode(codeForCopy(button)) } : null;
+  }, true);
+  document.addEventListener('pointercancel', () => { codePointerSelection = null; }, true);
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.code-copy'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const code = codeForCopy(b);
+    const text = e.detail && codePointerSelection?.button === b ? codePointerSelection.text : selectedCode(code);
+    codePointerSelection = null;
+    if (!code || !await copyText(text || code.textContent.replace(/\n$/, ''))) { onFailure(tt('code.copy.failed')); return; }
+    b.classList.add('done'); b.setAttribute('aria-label', tt('code.copied')); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('done'); b.setAttribute('aria-label', tt('code.copy')); }, 1600);
+  }, true);
+  document.addEventListener('dblclick', e => { if (e.target.closest('.code-copy')) e.stopPropagation(); }, true);   // двойное нажатие на кнопку — не «редактировать здесь»
+}
+
+wireCodeCopy(message => toast(message));
+const renderMd = src => renderNoteMarkdown(src, clozeHash);
 async function printNote(note) {
   if (!plusOn()) { showPlanDialog('note-print'); return; }
   if (!note || document.getElementById('note-print')) return;
@@ -6324,9 +6524,7 @@ async function printNote(note) {
   }
 }
 function decorateAttachment(a, editable = false) {
-  const ext = attachmentExt(a.getAttribute('href'));
-  a.classList.add(ext === 'pdf' ? 'pdf-link' : 'office-link');
-  a.dataset.fileType = ext.toUpperCase();
+  const openInTab = decorateMarkdownAttachment(a);
   if (editable && !a.classList.contains('vis-file')) {
     a.classList.add('vis-file');
     a.contentEditable = 'false';
@@ -6334,11 +6532,7 @@ function decorateAttachment(a, editable = false) {
     a.tabIndex = -1;
     a.insertAdjacentHTML('afterbegin', ICO.attach);
   }
-  if (ext !== 'pdf') {
-    a.removeAttribute('target');
-    a.download = a.textContent.trim();
-  }
-  return ext === 'pdf';
+  return openInTab;
 }
 function enhance(root, terms, editable = root.id === 'ed-prev') {
   root.querySelectorAll('a[href]').forEach(a => {
@@ -6348,66 +6542,13 @@ function enhance(root, terms, editable = root.id === 'ed-prev') {
     if (nid) { a.classList.add('note-link'); const t = S.notes.get(nid); if (t) a.title = tt('link.note', { title: t.title }); else { a.classList.add('broken'); a.title = tt(S.trash.has(nid) ? 'trash.moved' : 'link.note.deleted'); } return; }
     a.target = '_blank'; a.rel = 'noopener';
   });
-  root.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; img.alt = img.alt || tt('img.alt'); });
+  prepareMarkdownImages(root);
   fixImgs(root);
   if (editable) root.querySelectorAll('[data-callout-label]').forEach(editCalloutTitle);
   if (root.id === 'ed-prev') { visTidy(root); prepVisTasks(root); }
-  if (window.hljs) root.querySelectorAll('pre code').forEach(c => {
-    try {
-      const m = (c.className.match(/language-(\w+)/) || [])[1];
-      const r = m && hljs.getLanguage(m) ? hljs.highlight(c.textContent, { language: m }) : hljs.highlightAuto(c.textContent, HL_LANGS);
-      c.innerHTML = r.value;
-    } catch {}
-  });
-  if (!root.isContentEditable) addCodeCopy(root);
+  enhanceMarkdownCode(root);
   if (terms) markTerms(root, terms);
 }
-/* кнопка «Скопировать» у блока кода: на компьютере — при наведении, на телефоне видна всегда.
-   Блок оборачивается в .code-wrap, чтобы кнопка стояла в углу и не уезжала при прокрутке длинного кода вбок */
-const COPY_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V3.6c0-.9-.7-1.6-1.6-1.6H3.6C2.7 2 2 2.7 2 3.6v5.3c0 .9.7 1.6 1.6 1.6h1.9"/></svg>';
-function addCodeCopy(root) {
-  root.querySelectorAll('pre').forEach(pre => {
-    if (pre.parentElement?.classList.contains('code-wrap')) return;
-    const w = document.createElement('div'); w.className = 'code-wrap'; pre.replaceWith(w); w.append(pre);
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'code-copy'; b.title = tt('code.copy'); b.setAttribute('aria-label', tt('code.copy'));
-    b.innerHTML = COPY_ICO + '<span class="cc-done" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>'; w.append(b);
-  });
-}
-async function copyText(t) {
-  try { await navigator.clipboard.writeText(t); return true; } catch {}
-  const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.className = 'u-offscreen';
-  document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
-}
-function selectedCode(code) {
-  const sel = getSelection();
-  if (!code || !sel?.rangeCount || sel.isCollapsed) return '';
-  const selected = sel.getRangeAt(0);
-  if (!selected.intersectsNode(code)) return '';
-  const range = document.createRange(); range.selectNodeContents(code);
-  if (code.contains(selected.startContainer)) range.setStart(selected.startContainer, selected.startOffset);
-  if (code.contains(selected.endContainer)) range.setEnd(selected.endContainer, selected.endOffset);
-  return range.toString();
-}
-function codeForCopy(button) {
-  const pre = button.parentElement.querySelector('pre');
-  return pre?.querySelector('code') || pre;
-}
-let codePointerSelection;
-document.addEventListener('pointerdown', e => {
-  const button = e.target.closest('.code-copy');
-  codePointerSelection = button ? { button, text: selectedCode(codeForCopy(button)) } : null;
-}, true);
-document.addEventListener('pointercancel', () => { codePointerSelection = null; }, true);
-document.addEventListener('click', async e => {
-  const b = e.target.closest('.code-copy'); if (!b) return;
-  e.preventDefault(); e.stopPropagation();
-  const code = codeForCopy(b);
-  const text = e.detail && codePointerSelection?.button === b ? codePointerSelection.text : selectedCode(code);
-  codePointerSelection = null;
-  if (!code || !await copyText(text || code.textContent.replace(/\n$/, ''))) { toast(tt('code.copy.failed')); return; }
-  b.classList.add('done'); b.setAttribute('aria-label', tt('code.copied')); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('done'); b.setAttribute('aria-label', tt('code.copy')); }, 1600);
-}, true);
-document.addEventListener('dblclick', e => { if (e.target.closest('.code-copy')) e.stopPropagation(); }, true);   // двойное нажатие на кнопку — не «редактировать здесь»
 function markTerms(root, Q, find) {   // find — поиск в заметке: и в блоках кода, обёртки .fmk снимаются unmarkFind
   if (!Q || !Q.re) return null;
   const re = new RegExp(Q.re.source, 'i');
@@ -6490,7 +6631,7 @@ function openStage(soft) {   // soft — переход к соседней за
   ov.querySelectorAll('.stage-text mark').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
   document.body.appendChild(ov); document.body.classList.add('stage-on');
   const sc = ov.querySelector('.stage-scroll'), text = ov.querySelector('.stage-text'), bar = ov.querySelector('.stage-bar'), sp = ov.querySelector('.stage-speed');
-  addHeadingFolds(text, n.id);
+  addHeadingFolds(text, JSON.stringify([S.uid, n.id]));
   const setFs = () => { text.style.setProperty('--stage-fs', STAGE_FS[fi] + 'px'); };
   const showSpeed = () => { if (sp) { sp.textContent = lvl; sp.title = sp.ariaLabel = tt('stage.speed', { n: lvl }); } };
   setFs(); showSpeed();
@@ -6653,7 +6794,7 @@ function revealFolder(id) { let ch = false; for (const a of ancestors(id)) if (c
 let addingSection = false, renamingSection = null;
 // значки «Все заметки», «Избранное», «Недавние», «Корзина» — в стиле иконок шапки
 /* стрелки «назад/вперёд» — значки, а не символы ‹ ›: глиф шрифта стоит ниже центра кнопки */
-const CH_L = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>', CH_R = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
+const CH_L = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>';
 const FOLDER_ICO = '<svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>';   // цвет — от темы (--accent)
 const VICO = {
   export: '<svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>',
@@ -8803,7 +8944,7 @@ function refreshTagViews() {
 function tagRowHtml(id, ctx) {
   const n = S.notes.get(id); if (!n) return '';
   const editing = S.tagEdit && S.tagEdit.id === id && S.tagEdit.ctx === ctx;
-  const chip = t => `<span class="tchip">${ctx === 'reader' ? `<button class="tchip-t" data-tag-filter="${esc(t)}" title="${tt('tag.filter')}">#${esc(t)}</button>` : `<span class="tchip-t">#${esc(t)}</span>`}${S.canWrite ? `<button class="tchip-x" data-tag-remove="${esc(t)}" aria-label="${tt('tag.remove.label', { tag: esc(t) })}" title="${tt('tag.remove')}">×</button>` : ''}</span>`;
+  const chip = t => tagChipHtml(t, { filter: ctx === 'reader', remove: S.canWrite });
   return `<div class="tagrow" data-tagrow="${esc(id)}" data-ctx="${ctx}">${(n.tags || []).map(chip).join('')}${S.canWrite ? (editing
     ? `<span class="tag-input-wrap"><input class="tag-input" data-tag-input value="${esc(S.tagEdit.value || '')}" placeholder="${tt('tag.input')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${tt('tag.add.label')}"><span class="tag-sugg" role="listbox"></span></span>`
     : `<button class="tag-add" data-tag-open>${tt('tag.add')}</button>`) : ''}</div>`;
@@ -9550,7 +9691,7 @@ function artWire(root, terms) {
     const note = S.notes.get(md.closest('.art-note').dataset.id);
     if (note) {
       addHeadingButtons(md, note);
-      addHeadingFolds(md, note.id);
+      addHeadingFolds(md, JSON.stringify([S.uid, note.id]));
     }
     if (terms) revealFoldedContent(markTerms(md, terms));
   });
@@ -9909,11 +10050,11 @@ function renderTrashed(box, n) {
   box.innerHTML = `
     <div class="mbar"${scAttr(S.section)}>${readerBackButton()}</div>
     <div class="eyebrow">${tt('trash.was', { section: esc(secPath(n.section) || tt('trash.sec.gone')) })}</div>
-    <h1>${esc(noteTitle(n))}</h1>
+    ${noteHeadingHtml(n)}
     ${S.canWrite ? `<div class="trash-banner"><span>${tt('trash.banner', { n: daysLeft(n) })}${n.deletedBy && spaceOfNote(n) ? '. ' + tt('trash.banner.by', { name: esc(personName(n.deletedBy) || tt('trash.member')) }) : ''}</span>${canEditIn(spaceOfNote(n)) ? '<button class="btn primary" id="tr-restore">' + tt('trash.restore') + '</button>' : ''}${canPurge(n) ? '<button class="btn danger" id="tr-purge">' + tt('trash.purge') + '</button>' : ''}</div>` : ''}
     <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body) : `<p class="hint">${tt('note.empty')}</p>`}</div>`;
   enhance($('#md'), null);
-  addHeadingFolds($('#md'), n.id);
+  addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
   $('#back').onclick = () => $('#lib').classList.remove('reading');
   $('#tr-restore') && ($('#tr-restore').onclick = () => restoreNotes([n.id]));
   $('#tr-purge') && ($('#tr-purge').onclick = () => purgeNotes([n.id]));
@@ -10184,7 +10325,7 @@ function renderReader(scrollTop) {
     ${window.NOTES_GUEST_DIRECT_NOTE ? '<div class="backup-bar" id="guest-reader-bar" role="status" hidden></div>' : ''}
     <div class="note-head"${scAttr(n.section)}>
     <div class="eyebrow"><button class="sec-link" id="sec-link" title="${tt('list.goto.title')}">${esc(secPath(n.section))}</button>${S.linkBack && S.notes.has(S.linkBack) ? `<button class="link-back" id="link-back" title="${tt('reader.linkback')}">← ${esc(S.notes.get(S.linkBack).title.slice(0, 40))}</button>` : ''}</div>
-    <h1>${esc(noteTitle(n))}${S.canWrite ? ` <button class="pin-btn" id="pin" aria-pressed="${!!n.pinned}" title="${tt(n.pinned ? 'note.unpin' : 'note.pin')}">${n.pinned ? '★' : '☆'}</button>` : ''}</h1>
+    ${noteHeadingHtml(n, S.canWrite ? ` <button class="pin-btn" id="pin" aria-pressed="${!!n.pinned}" title="${tt(n.pinned ? 'note.unpin' : 'note.pin')}">${n.pinned ? '★' : '☆'}</button>` : '')}
     <span class="note-sync-label" id="note-sync-label" hidden></span>
     ${S.canWrite || (n.tags || []).length ? tagRowHtml(n.id, 'reader') : ''}
     <div class="row">${srsPill(n.id)}${srsLine}
@@ -10197,7 +10338,7 @@ function renderReader(scrollTop) {
   if ($('#push-reminder-open')) $('#push-reminder-open').onclick = event => openReminder(n, event.currentTarget);
   const first = (() => { const md = $('#md'); enhance(md, null); if (terms) { markTerms(md, terms); markTerms(box.querySelector('h1'), terms); } return md.querySelector('mark'); })();
   addHeadingButtons($('#md'), n);
-  addHeadingFolds($('#md'), n.id);
+  addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
   offerMaterialCard(n);
   setupHits(box);
   $('#pin') && ($('#pin').onclick = () => togglePin(n.id));
@@ -10330,112 +10471,7 @@ const noteLinkId = href => {
   if (!href?.startsWith('#note:')) return null;
   try { return decodeURIComponent(href.slice(6).replace(/#rn-[a-f0-9]{32}$/, '')) || null; } catch { return null; }
 };
-const headingSelector = 'h1,h2,h3,h4,h5,h6';
 const headingWrites = new Set();
-
-const headingFoldStates = new Map();
-const readerHeadingFolds = new WeakMap();
-let headingLabelId = 0;
-
-// Let the browser compute the heading name from its content, including image alt text.
-function labelReaderHeading(heading) {
-  if (heading.querySelector(':scope > .heading-label')) return;
-  const label = document.createElement('span');
-  label.className = 'heading-label';
-  label.id = 'rn-heading-label-' + ++headingLabelId;
-  label.append(...heading.childNodes);
-  heading.append(label);
-  heading.setAttribute('aria-labelledby', label.id);
-}
-
-
-// Keep the Markdown blocks in place so the reader and editor can share their block indexes.
-function addHeadingFolds(root, noteId) {
-  const headings = [...root.querySelectorAll(headingSelector)].filter(h => !h.classList.contains('stage-title'));
-  if (!headings.length) return;
-  const stateKey = JSON.stringify([S.uid, noteId]);
-  const keys = new Map(), occurrences = new Map(), parents = new Set();
-  for (const heading of headings) {
-    const label = heading.textContent.trim();
-    const prefix = JSON.stringify([heading.tagName, label]);
-    const count = (occurrences.get(prefix) || 0) + 1;
-    occurrences.set(prefix, count);
-    keys.set(heading, heading.dataset.headingId || prefix + ':' + count);
-    parents.add(heading.parentElement);
-  }
-  const owners = new Map(), sections = new Map();
-  for (const parent of parents) {
-    const stack = [];
-    for (const block of parent.children) {
-      if (keys.has(block)) {
-        const level = Number(block.tagName[1]);
-        while (stack.length && stack.at(-1).level >= level) stack.pop();
-        owners.set(block, stack.at(-1));
-        const next = block.nextElementSibling;
-        if (!next || (keys.has(next) && Number(next.tagName[1]) <= level)) continue;
-        const label = block.textContent.trim() || block.querySelector('img')?.alt || '';
-        labelReaderHeading(block);
-        const button = document.createElement('button');
-        const section = { level, key: keys.get(block), button, label, parent: stack.at(-1) };
-        button.type = 'button';
-        button.className = 'heading-fold';
-        button.innerHTML = CH_R;
-        button.onclick = () => {
-          const closed = headingFoldStates.get(stateKey) || new Set();
-          if (!closed.delete(section.key)) closed.add(section.key);
-          if (closed.size) headingFoldStates.set(stateKey, closed);
-          else headingFoldStates.delete(stateKey);
-          update();
-        };
-        block.prepend(button);
-        sections.set(block, section);
-        stack.push(section);
-      } else {
-        owners.set(block, stack.at(-1));
-      }
-    }
-  }
-
-  function update() {
-    const closed = headingFoldStates.get(stateKey);
-    for (const [block, owner] of owners) {
-      const covered = !!owner && (owner.covered || !!closed?.has(owner.key));
-      block.classList.toggle('heading-fold-hidden', covered);
-      const section = sections.get(block);
-      if (!section) continue;
-      section.covered = covered;
-      const expanded = !closed?.has(section.key);
-      const label = tt(expanded ? 'heading.fold' : 'heading.expand', { title: section.label });
-      section.button.setAttribute('aria-expanded', String(expanded));
-      section.button.setAttribute('aria-label', label);
-      section.button.title = label;
-    }
-  }
-  function reveal(target, includeHeading) {
-    const closed = headingFoldStates.get(stateKey);
-    if (!closed?.size) return;
-    if (includeHeading) closed.delete(sections.get(target)?.key);
-    for (let block = target; block && block !== root; block = block.parentElement) {
-      for (let owner = owners.get(block); owner; owner = owner.parent) closed.delete(owner.key);
-    }
-    if (!closed.size) headingFoldStates.delete(stateKey);
-    update();
-  }
-  function setKey(heading, key) {
-    const section = sections.get(heading);
-    if (!section) return;
-    const previous = section.key;
-    const closed = headingFoldStates.get(stateKey);
-    if (closed?.delete(previous)) closed.add(key);
-    section.key = key;
-    return previous;
-  }
-  readerHeadingFolds.set(root, { update, reveal, setKey });
-  update();
-}
-function revealFoldedContent(target, includeHeading = false) {
-  if (target) readerHeadingFolds.get(target.closest('.md'))?.reveal(target, includeHeading);
-}
 
 function addHeadingButtons(root, note) {
   if (!plusOn() || !root) return;
