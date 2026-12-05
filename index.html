@@ -1100,6 +1100,31 @@ window.STR = {
   'look.colors.saved': 'Цвета сохранены',
   'look.oled.on': 'Чёрный фон включён',
   'look.oled.off': 'Чёрный фон выключен',
+  'study.open': 'План подготовки',
+  'study.all': 'Все тренировочные разделы',
+  'study.until': 'Подготовиться к',
+  'study.days': 'Дни занятий',
+  'study.pick.sections': 'Выбери хотя бы один раздел',
+  'study.pick.days': 'Выбери хотя бы один день занятий до указанной даты',
+  'study.pick.date': 'Выбери дату в пределах ближайших 180 дней',
+  'study.empty': 'В выбранных разделах пока нет карточек',
+  'study.material': 'Карточек в плане — {total}, готовы к дате по прогнозу памяти — {ready}',
+  'study.added': 'С момента сохранения карточек стало больше на {n}',
+  'study.removed': 'С момента сохранения карточек стало меньше на {n}',
+  'study.load': 'Ответов за занятие с запасом на ошибки — около {avg}, максимум {peak}',
+  'study.risk': 'Под риском — {n} {n|карточка|карточки|карточек} ({names}). Поможет ещё один день занятий или более поздняя дата',
+  'study.limit': 'Понадобится до {n} новых карточек за занятие при обычном лимите {limit}. Этот темп действует только в плане',
+  'study.expired': 'Дата подготовки прошла. Можно выбрать новую дату или завершить план',
+  'study.stop': 'Завершить план',
+  'study.edit': 'Настроить план',
+  'study.heading': 'Подготовка к {date}',
+  'study.start': 'Заняться по плану · {n}',
+  'study.method': 'Для закрепления нужны два ответа «Знаю» в разные дни. Расписание знакомых карточек учитывает, когда их пора повторить. В графе «Запас» — дополнительные ответы на случай ошибок',
+  'study.reserve': 'Запас',
+  'study.table': 'Нагрузка по дням',
+  'study.date': 'Дата',
+  'study.fresh': 'Новые',
+  'study.review': 'Повторения',
   'set.ed.open': 'Открывать в режиме',
   'set.ed.section': 'Раздел по умолчанию для новых заметок',
   'set.ed.section.first': 'Первый раздел',
@@ -1107,6 +1132,9 @@ window.STR = {
   'set.ed.original': 'Загружать изображения в исходном качестве',
   'set.ed.original.advice': 'Обычно разница в качестве незаметна, а сжатие экономит место. Включай загрузку оригиналов, только если важна максимальная детализация',
   'set.ed.original.help': 'JPEG, PNG и WebP до 10 МБ. Вставка из буфера работает как обычно',
+  'push.reminders': 'Запланированные напоминания',
+  'push.reminders.empty': 'Запланированных напоминаний пока нет',
+  'push.reminders.cancel': 'Отменить',
   'push.settings': 'Уведомления',
   'push.enable': 'Включить',
   'push.disable': 'Отключить',
@@ -1693,7 +1721,7 @@ window.STR = {
   'help.train.9': 'Нашёл неточность в карточке — <b>«✎ Править»</b> (или <kbd>E</kbd>) откроет редактор прямо в тренировке',
   'help.train.10': 'Карточку можно убрать из тренировки — она останется в заметках — или сбросить её прогресс кнопкой «Снова учить», если она вылетела из головы. И то и другое — в меню ⋮ заметки',
   'help.train.selection': 'В Pro выдели текст при чтении личной заметки и нажми «Создать карточку для тренировки». Выделенный текст станет ответом',
-  'help.train.11': '<b>Прогресс</b> — внизу вкладки «Тренировка»: сколько карточек новых, изучаемых и выученных. В Pro там ещё серия дней, прогноз и самые трудные карточки',
+  'help.train.11': '<b>Прогресс</b> — внизу вкладки «Тренировка»: сколько карточек новых, изучаемых и выученных. В Pro доступны план подготовки к дате, серия дней, прогноз и самые трудные карточки',
   'help.prog': 'Настройки и данные',
   'help.prog.1': '<b>Настройки</b> — шестерёнка ⚙ в шапке: оформление и темы, редактор, теги, тренировка, резервная копия, аккаунт',
   'help.prog.2': '<b>Резервная копия</b> — один файл со всеми заметками и изображениями: «Настройки → Резервное копирование и перенос». Оттуда же её можно загрузить обратно на любом устройстве',
@@ -2944,10 +2972,21 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .list-head h2{font:600 14px/1.3 var(--f-body);margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .list-head .count{font:12px var(--f-mono);color:var(--faint)}
 .list-head #read-all{margin-left:auto}
+.push-reminders{list-style:none;padding:0;margin:0}
+.push-reminders li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:8px;border-top:1px solid var(--line)}
+.push-reminders li div{min-width:0;overflow-wrap:anywhere}
+.push-reminders time{display:block;color:var(--muted)}
+.push-reminders .btn{flex:none}
+#push-reminders-status:empty{display:none}
 .list-head .btn{white-space:nowrap;flex:none}
 .list-heading,.list-tools,.list-actions{display:contents}
-#voice-quick{min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center}
-#voice-quick svg,.voice-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.note-actions{display:flex;align-items:stretch;gap:8px;min-width:0}
+.note-actions .note-split{flex:1}
+.note-actions #voice-quick{flex:none}
+:is(#home-all,#desk-home-all).btn{display:inline-grid;place-items:center;min-width:44px;padding-inline:0}
+:is(#home-all,#desk-home-all) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.quick-voice{min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center}
+.quick-voice svg,.voice-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .help-sheet.voice-sheet{width:min(100%,420px);padding:18px;display:grid;gap:12px}
 .voice-sheet h2,.voice-sheet p{margin:0}
 .voice-sheet [role=status]:empty{display:none}
@@ -3110,6 +3149,19 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .note-sync-label[data-issue]{color:var(--again)}
 .note-sync-strip .btn{flex:none}
 .note-sync-dialog{box-sizing:border-box;width:min(100% - 24px,480px);max-height:calc(100dvh - 32px);margin:auto;padding:18px;color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-xl);box-shadow:var(--sh-modal)}
+
+.study-plan-form{gap:10px}
+.study-plan-form fieldset{margin:0;padding:0;border:0;min-width:0}
+.study-plan-form legend{padding:0 0 6px}
+.study-plan-form fieldset label{display:flex;align-items:flex-start;gap:6px;color:var(--ink);font:inherit;text-transform:none;letter-spacing:normal}
+.study-plan-form input[type=checkbox]{flex:none;width:auto;margin:2px 0 0}
+.study-plan-sections{display:grid;gap:6px;max-height:144px;overflow:auto;overflow-wrap:anywhere}
+.study-plan-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.study-plan-form .study-weekday{align-items:center;justify-content:center;gap:4px;padding-block:4px}
+.study-plan-table{width:100%;margin-top:8px;border-collapse:collapse;font:13px var(--f-body);text-align:left}
+#study-summary,[data-study-status]{white-space:pre-line;overflow-wrap:anywhere}
+.study-plan-table :is(th,td){padding:4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.study-plan-table :is(th,td):not(:first-child){text-align:end}
 .note-sync-dialog::backdrop{background:rgba(0,0,0,.5333)}
 .note-sync-dialog h2{margin:0 0 10px;font:700 19px/1.25 var(--f-display)}
 .note-sync-dialog ul{list-style:none;margin:0 0 12px;padding:0}
@@ -3978,12 +4030,12 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .tl-grp[data-sc] .fico{fill:color-mix(in srgb,var(--sc) 22%,var(--raised));stroke:var(--sc)}
 .tl-gname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tl-sentinel{height:1px}
-#home-all .fico{width:18px;height:18px;margin-right:6px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8}
 .home-bar{position:fixed;left:0;right:0;bottom:0;z-index:11;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none}   /* без подложки (08.11): кнопки сами плотные */
 .home-bar .btn{pointer-events:auto;box-shadow:var(--sh-pop)}
 /* планшет / узкое окно (761–1100, 12.11): плитки в колонке списка, заметка рядом — кнопки внизу только под колонкой списка, а не поверх заметки */
 @media (min-width:761px) and (max-width:1100px){.home-bar{position:sticky;left:auto;right:auto;margin:0 -12px}}
-.home-bar .btn{flex:1;padding:12px 8px;font-size:16px;white-space:nowrap}
+.home-bar .btn{flex:none;padding:12px 8px;font-size:16px;white-space:nowrap}
+.home-bar #home-new{flex:1}
 .home-bar #home-template{flex:0 0 42px;justify-content:center}
 @media(max-width:380px){.home-bar:has(#home-template:not([hidden])){gap:6px}.home-bar:has(#home-template:not([hidden])) .btn{padding-inline:6px;font-size:14px}}
 /* компьютер с плитками (05.11): в колонке разделов и в колонке заметок плитки; колонка шире 300 px — по две квадратные, уже — по одной, высота по содержимому */
@@ -3998,7 +4050,7 @@ body.desk-tiles .list-tools{display:flex;gap:6px;justify-self:end}
 body.desk-tiles .list-actions:not(:has(.btn:not([hidden]))){display:none}
 body.desk-tiles .list-actions{display:flex;grid-column:1/-1;gap:8px}
 body.desk-tiles .list-actions .btn{min-height:40px}
-body.desk-tiles .list-actions #new-note{flex:1}
+body.desk-tiles .list-actions .note-actions,body.desk-tiles .list-actions #new-note{flex:1}
 
 body.desk-tiles .list-head .icon-btn{width:34px;height:34px;padding:0;justify-content:center}
 /* Modern: кнопки шапки списка — одной группой справа, как на телефоне */
@@ -4181,7 +4233,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   .list-head h2{flex:0 1 auto}.list-head .count{flex:none}
   .list-head #sort-btn{margin-left:auto}
   .list-head #read-all{margin-left:0}
-  .list-split{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:12}
+  .list-actions .note-actions{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:12}
   #new-note{padding:12px 20px;border-radius:var(--rad-pill);background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;box-shadow:var(--sh-pop)}
   #new-note:hover{border-color:var(--accent);filter:brightness(1.05)}
 
@@ -4299,7 +4351,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
       <div class="list-head">
         <div class="list-heading"><h2 id="list-title">Все заметки</h2><span class="count" id="list-count"></span></div>
         <div class="list-tools"><button class="btn icon-btn" id="sort-btn" title="Сортировка" aria-label="Сортировка" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M4.5 2.5v11M2 11l2.5 2.5L7 11M11.5 13.5v-11M9 5l2.5-2.5L14 5"/></svg></button><button class="btn icon-btn" id="tags-btn" hidden aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M6.2 2.5L5 13.5M11 2.5l-1.2 11M2.5 6h11M2.2 10h11"/></svg></button><button class="btn icon-btn" id="read-all" title="Читать все заметки списка подряд, одной статьёй" aria-label="Читать подряд"><svg viewBox="0 0 16 16"><path d="M8 3.5C6.5 2.5 4 2.2 1.5 2.5v10c2.5-.3 5 0 6.5 1 1.5-1 4-1.3 6.5-1v-10C12 2.2 9.5 2.5 8 3.5zM8 3.5v10"/></svg><span>Подряд</span></button><button class="btn icon-btn" id="select-btn" title="Выбрать несколько заметок" aria-label="Выбрать" aria-pressed="false"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 8.2l2 2 4-4.4"/></svg><span>Выбрать</span></button></div>
-        <div class="list-actions"><button class="btn" type="button" id="desk-home-all" aria-controls="items" hidden>Все заметки</button><div class="note-split list-split"><button class="btn primary" id="new-note" title="+ Заметка">+ Заметка</button><button class="btn primary tpl-arrow" type="button" id="template-new" title="Варианты создания заметки" aria-label="Варианты создания заметки" aria-haspopup="dialog" hidden></button></div><button class="btn" type="button" id="voice-quick" title="Быстрая аудиозапись" aria-label="Быстрая аудиозапись" aria-haspopup="dialog" hidden></button></div>
+        <div class="list-actions"><button class="btn" type="button" id="desk-home-all" aria-controls="items" hidden></button><div class="note-actions" id="list-note-actions"><button class="btn quick-voice" type="button" id="voice-quick" title="Быстрая аудиозапись" aria-label="Быстрая аудиозапись" aria-haspopup="dialog" hidden></button><div class="note-split list-split"><button class="btn primary" id="new-note" title="+ Заметка">+ Заметка</button><button class="btn primary tpl-arrow" type="button" id="template-new" title="Варианты создания заметки" aria-label="Варианты создания заметки" aria-haspopup="dialog" hidden></button></div></div></div>
       </div>
       <div class="ann-bar" id="ann-bar" role="status" hidden></div>
       <div class="backup-bar" id="debug-notice" role="status" hidden>
@@ -4404,7 +4456,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
           <li><b>Свободная тренировка</b> — любые разделы и теги без оглядки на расписание; «Сначала слабые» ставит вперёд то, что даётся хуже. Кнопка «Проверить себя» в заметке — быстрая проверка одной карточки</li>
           <li>Нашёл неточность в карточке — <b>«✎ Править»</b> (или <kbd>E</kbd>) откроет редактор прямо в тренировке</li>
           <li>Карточку можно убрать из тренировки — она останется в заметках — или сбросить её прогресс кнопкой «Снова учить», если она вылетела из головы. И то и другое — в меню ⋮ заметки</li>
-          <li><b>Прогресс</b> — внизу вкладки «Тренировка»: сколько карточек новых, изучаемых и выученных. В Pro там ещё серия дней, прогноз и самые трудные карточки</li>
+          <li><b>Прогресс</b> — внизу вкладки «Тренировка»: сколько карточек новых, изучаемых и выученных. В Pro доступны план подготовки к дате, серия дней, прогноз и самые трудные карточки</li>
           <li class="only-public">В Pro выдели текст при чтении личной заметки и нажми «Создать карточку для тренировки». Выделенный текст станет ответом</li>
         </ul></section>
       <section id="h-prog"><h3>Настройки и данные</h3>
@@ -4649,13 +4701,15 @@ function fsrsNext(prev, g, t) {   // → { st, d } после ответа g
   else st = p.st * (Math.exp(FSRS_W[8]) * (11 - p.d) * Math.pow(p.st, -FSRS_W[9]) * (Math.exp(FSRS_W[10] * (1 - r)) - 1) * (g === 2 ? FSRS_W[15] : 1) + 1);
   return { st: Math.max(0.1, +st.toFixed(3)), d: +d.toFixed(3) };
 }
-function schedule(prev, g, free) {
-  const t = today();
+function schedule(prev, g, free, t = today()) {
   const s = Object.assign({ reps: 0, ivl: 0, ease: 2.3, lapses: 0 }, prev || {});
-  const n = Object.assign({}, s, { last: t, lastGrade: g, seen: (s.seen || 0) + 1 });
+  const priorGood = studyRecallCount(s);
+  const goodDays = g === 3 && s.failedOn !== t ? Math.min(2, priorGood + Number((s.answeredOn || s.last) !== t)) : 0;
+  const recall = { goodDays, answeredOn: t };
+  const n = Object.assign({}, s, recall, { last: t, lastGrade: g, seen: (s.seen || 0) + 1 });
   if (!n.introduced) n.introduced = t;
   const notDue = free && prev && prev.due && prev.due > t;
-  if (notDue && g === 3) return Object.assign({}, s, { last: s.last, lastGrade: 3, seen: (s.seen || 0) + 1 });   // свободная тренировка: «знаю» раньше срока — срок не меняется
+  if (notDue && g === 3) return Object.assign({}, s, recall, { last: s.last, lastGrade: 3, seen: (s.seen || 0) + 1 });   // свободная тренировка: «знаю» раньше срока — срок не меняется
   const f = fsrsNext(prev && prev.introduced ? s : null, g, t);
   n.s = f.st; n.d = f.d;
   n.ease = +(1.3 + (10 - f.d) * 1.7 / 9).toFixed(2);   // для «сначала слабые» и прежнего кода
@@ -4723,6 +4777,18 @@ function dueAhead() {
   return { tomorrow, week };
 }
 function introducedToday() { let c = 0; const t = today(); for (const s of S.srs.values()) if (s.introduced === t) c++; return c; }
+function newCardLimitSection(id) {
+  return [id, ...ancestors(id)].find(section => typeof S.sections.get(section)?.newLimit === 'number');
+}
+function newCardsUsedBySection(date) {
+  const used = new Map();
+  for (const [card, state] of S.srs) {
+    if (state.introduced !== date) continue;
+    const note = noteOfCard(card), section = note && newCardLimitSection(note.section);
+    if (section) used.set(section, (used.get(section) || 0) + 1);
+  }
+  return used;
+}
 function reviewQueue() {
   const t = today(); const due = [], fresh = [];
   for (const n of sortedNotes()) for (const c of cardsOf(n)) {
@@ -4734,9 +4800,8 @@ function reviewQueue() {
   // лимит новых у раздела (тренировка плюс): ближайший раздел с newLimit (сам или предок) — не больше стольких новых в день из него
   let pick = fresh;
   if (plusOn()) {
-    const lim = sid => [sid, ...ancestors(sid)].find(a => typeof S.sections.get(a)?.newLimit === 'number'), used = new Map();
-    for (const [c, s] of S.srs) if (s.introduced === t) { const n = noteOfCard(c), l = n && lim(n.section); if (l) used.set(l, (used.get(l) || 0) + 1); }
-    pick = fresh.filter(c => { const l = lim(noteOfCard(c)?.section); if (!l) return true; const u = used.get(l) || 0; if (u >= S.sections.get(l).newLimit) return false; used.set(l, u + 1); return true; });
+    const used = newCardsUsedBySection(t);
+    pick = fresh.filter(c => { const l = newCardLimitSection(noteOfCard(c)?.section); if (!l) return true; const u = used.get(l) || 0; if (u >= S.sections.get(l).newLimit) return false; used.set(l, u + 1); return true; });
   }
   return { due, fresh: pick.slice(0, room), freshTotal: fresh.length };
 }
@@ -6959,8 +7024,13 @@ let listMarkup = '';
 function setListContent(html) {
   if (html === listMarkup) return;
   const list = $('#items'), top = list.scrollTop;
+  const voice = $('#voice-quick'), voiceFocused = document.activeElement === voice;
+  if (list.contains(voice)) $('#list-note-actions').prepend(voice);
   listMarkup = html;
   list.innerHTML = html;
+  const create = list.querySelector('.home-bar .note-split');
+  if (create) create.before(voice);
+  if (voiceFocused) voice.focus({ preventScroll: true });
   if (top) list.scrollTop = top;
 }
 function renderHome(cl) {
@@ -7001,7 +7071,11 @@ function renderHome(cl) {
   const deskSwitch = $('#desk-home-all');
   deskSwitch.hidden = !desk || virt || !!S.tag || sel || first;
   const flatLabel = tt(atHome ? 'home.flat' : 'home.with.subsections');
-  if (!deskSwitch.hidden) deskSwitch.textContent = flat ? tt('home.folders') : flatLabel;
+  const viewLabel = flat ? tt('home.folders') : flatLabel;
+  const viewIcon = flat ? FOLDER_ICO : ICO.ul;
+  deskSwitch.innerHTML = viewIcon;
+  deskSwitch.title = viewLabel;
+  deskSwitch.setAttribute('aria-label', viewLabel);
   const top = $('#home-top'); top.hidden = true; top.innerHTML = '';
   // закреплённые разделы и плашка тренировки — внутри прокручиваемой области, над плитками (иначе на телефоне съедают экран); кнопки списка остаются над ними (08.11)
   const topHtml = (atHome && !desk ? `${trainBarHtml(total, a)}${homeLinksHtml(false)}` : '')
@@ -7017,7 +7091,7 @@ function renderHome(cl) {
     ${addSub ? `<div class="tiles tiles-add">${addSub}</div>` : ''}
     ${flatHtml}
     ${!first && !flat && !subs.length && !notes.length ? `<p class="hint home-empty">${tt('home.empty')}</p>` : ''}
-    ${sel || desk || first ? '' : `<div class="home-bar">${virt || S.tag ? '' : `<button class="btn" id="home-all" aria-pressed="${flat}">${flat ? FOLDER_ICO + tt('home.folders') : flatLabel}</button>`}${S.canWrite && !trash ? `<div class="note-split"><button class="btn primary" id="home-new">${tt('list.new')}</button><button class="btn primary tpl-arrow" id="home-template" type="button" title="${tt('daily.actions')}" aria-label="${tt('daily.actions')}" aria-haspopup="dialog">${CH_R}</button></div>` : ''}</div>`}
+    ${sel || desk || first ? '' : `<div class="home-bar">${virt || S.tag ? '' : `<button class="btn" id="home-all" title="${esc(viewLabel)}" aria-label="${esc(viewLabel)}">${viewIcon}</button>`}${S.canWrite && !trash ? `<div class="note-split"><button class="btn primary" id="home-new">${tt('list.new')}</button><button class="btn primary tpl-arrow" id="home-template" type="button" title="${tt('daily.actions')}" aria-label="${tt('daily.actions')}" aria-haspopup="dialog">${CH_R}</button></div>` : ''}</div>`}
   </div>`);
   renderBulkBar(sel ? all : []);
   $('#trash-empty') && ($('#trash-empty').onclick = () => { S.emptyAsk = true; renderList(); });
@@ -8558,7 +8632,7 @@ async function relearn(ids) {
     const prev = S.srs.get(id); before.set(id, prev ? { ...prev } : null);
     const p = Object.assign({ reps: 0, ivl: 0, ease: 2.3, lapses: 0 }, prev || {});
     const f = fsrsNext(prev && prev.introduced ? p : null, 1, t);   // «снова учить» — как ответ «не знаю»
-    const next = Object.assign({}, p, { reps: 0, ivl: 0, due: t, lastGrade: 1, failedOn: t, last: t, s: f.st, d: f.d,
+    const next = Object.assign({}, p, { reps: 0, ivl: 0, due: t, goodDays: 0, answeredOn: t, lastGrade: 1, failedOn: t, last: t, s: f.st, d: f.d,
       lapses: (p.lapses || 0) + (prev && prev.introduced ? 1 : 0), ease: +(1.3 + (10 - f.d) * 1.7 / 9).toFixed(2), introduced: p.introduced || t });
     S.srs.set(id, next);
   }
@@ -9478,6 +9552,10 @@ function pushPanelHtml() {
       <button class="btn" type="button" id="push-device-test" disabled>${tt('push.test.display')}</button>
     </div>
     <p class="hint" id="push-test-status" role="status" hidden></p>
+    <h4 id="push-reminders-title" tabindex="-1">${tt('push.reminders')}</h4>
+    <p class="hint" id="push-reminders-status" role="status"></p>
+    <ul class="push-reminders" id="push-reminders" aria-labelledby="push-reminders-title"></ul>
+    <button class="btn" type="button" id="push-reminders-retry" hidden>${tt('tr.exact.retry')}</button>
   </section>`;
 }
 
@@ -9486,6 +9564,7 @@ function wirePushPanel(root) {
   if (!panel) return;
   const toggle = panel.querySelector('#push-device-toggle'), test = panel.querySelector('#push-device-test');
   const state = panel.querySelector('#push-device-state'), status = panel.querySelector('#push-test-status');
+  wireReminderList(panel);
   const uid = S.uid;
   let manager, subscription, connected = false;
   function refresh() {
@@ -9565,6 +9644,50 @@ function wirePushPanel(root) {
 }
 
 const reminderDialog = $('#push-reminder-dialog');
+function wireReminderList(panel) {
+  const list = panel.querySelector('#push-reminders'), status = panel.querySelector('#push-reminders-status');
+  const retry = panel.querySelector('#push-reminders-retry'), uid = S.uid;
+  const current = () => panel.isConnected && S.uid === uid && !!S.plan?.pushTestKey;
+  async function load(focusIndex, cancelled = false) {
+    retry.hidden = true;
+    status.textContent = tt('loading');
+    try {
+      const { items } = await window.NOTES_PUSH.reminders();
+      if (!current()) return;
+      list.innerHTML = items.map(({ note, due }) => `<li><div><b>${esc(S.notes.get(note)?.title || S.trash.get(note)?.title || tt('note.untitled'))}</b>
+        <time datetime="${new Date(due).toISOString()}">${new Date(due).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</time></div>
+        <button class="btn" type="button" data-reminder-note="${esc(note)}">${tt('push.reminders.cancel')}</button></li>`).join('');
+      status.textContent = items.length ? (cancelled ? tt('push.test.cancelled') : '') : tt('push.reminders.empty');
+      const buttons = list.querySelectorAll('button');
+      if (focusIndex != null) (buttons[Math.min(focusIndex, buttons.length - 1)] || panel.querySelector('#push-reminders-title')).focus({ preventScroll: true });
+    } catch (error) {
+      if (!current()) return;
+      status.textContent = tt('push.test.failed', { why: error.message });
+      retry.hidden = false;
+      if (focusIndex != null) retry.focus();
+    }
+  }
+  retry.onclick = () => load(0);
+  list.onclick = async event => {
+    const button = event.target.closest('[data-reminder-note]');
+    if (!button || !current() || button.disabled) return;
+    const buttons = [...list.querySelectorAll('button')], index = buttons.indexOf(button);
+    buttons.forEach(el => { el.disabled = true; });
+    try {
+      await window.NOTES_PUSH.reminder('DELETE', button.dataset.reminderNote);
+      if (!current()) return;
+      button.closest('li').remove();
+      await load(index, true);
+    } catch (error) {
+      if (!current()) return;
+      status.textContent = tt('push.test.failed', { why: error.message });
+      button.disabled = false;
+      button.focus();
+    } finally { buttons.forEach(el => { el.disabled = false; }); }
+  };
+  load();
+}
+
 function reminderAvailable(note) {
   return !!(note && S.canWrite && S.plan?.pushTestKey && window.NOTES_PUSH && !spaceOfNote(note));
 }
@@ -14260,7 +14383,7 @@ async function loadPlan() {
   if (S.imgqNeedsPro && imageOriginalsPro()) imgqSoon(1500);
   if (S.imgqFull && planUsed('bytes') < planLimit('bytes')) imgqSoon(1500);   // место появилось (Pro, удалили лишнее) — догрузить ждущие изображения
   if (!S.payChecked) { S.payChecked = true; payReturn(); }
-  if (trainingRestore) rerender();
+  if (trainingRestore || (wasPro !== plusOn() && S.mode === 'train')) rerender();
 }
 // тариф мог поменяться, пока вкладка была в фоне: оплатил в другой вкладке / на другом устройстве, кончился Pro (02.11: после оплаты
 // в другой вкладке открытое приложение продолжало предлагать Pro) — обновляем при возвращении во вкладку, не чаще раза в 15 с
@@ -15198,12 +15321,223 @@ async function createTrainingExample() {
     if (S.mode === 'train' && !S.train) renderTrain();
   }
 }
+const STUDY_PLAN_DAYS = 180;
+const studyDate = date => date.split('-').reverse().join('.');
+function savedStudyPlan() {
+  const plan = S.settings.studyPlan;
+  if (!plan || !backupValidDate(plan.end) || !Array.isArray(plan.sections) ||
+      !Array.isArray(plan.weekdays) || !plan.weekdays.length) return null;
+  return plan;
+}
+function studyRecallCount(state) {
+  if (!state?.introduced || state.lastGrade < 3 || (state.failedOn && state.failedOn === (state.answeredOn || state.last))) return 0;
+  if (Number.isInteger(state.goodDays)) return Math.max(0, Math.min(2, state.goodDays));
+  // Older cards have no distinct-day counter. Use their existing FSRS stage.
+  if (state.reps >= 2 && state.ivl >= 7) return 2;
+  return state.lastGrade === 3 ? 1 : 0;
+}
+function studySections(plan) {
+  return plan.sections.length ? new Set(plan.sections.flatMap(id => [...subtree(id)])) : null;
+}
+function studyErrorRate(start) {
+  const cutoff = addDays(start, -29);
+  let answers = 0, misses = 0;
+  for (const month of S.srsLog.values()) for (const [date, counts] of Object.entries(month.days || {})) {
+    if (date < cutoff || date > start) continue;
+    answers += counts.n || 0;
+    misses += counts.g1 || 0;
+  }
+  // With little history, start with five misses per twenty answers.
+  return Math.max(0.10, Math.min(0.75, (misses + 5) / (answers + 20)));
+}
+function calculateStudyPlan(plan, start = today()) {
+  const rows = [], todayIds = [], riskSections = new Set(), lastSlotByDate = new Map();
+  const totalDays = daysBetween(start, plan.end);
+  if (!Number.isInteger(totalDays) || totalDays < 0 || totalDays > STUDY_PLAN_DAYS) return null;
+  for (let offset = 0; offset <= totalDays; offset++) {
+    const date = addDays(start, offset);
+    if (plan.weekdays.includes(new Date(date + 'T12:00').getDay())) rows.push({ date, fresh: 0, reviews: 0 });
+    lastSlotByDate.set(date, rows.length - 1);
+  }
+  const scope = studySections(plan), fresh = [];
+  let total = 0, ready = 0, risk = 0, introducedToday = 0;
+  const last = rows.length - 1;
+  function forecast(id, state, firstSlot) {
+    let successes = studyRecallCount(state);
+    if (successes === 2 && state.due > plan.end) { ready++; return; }
+    let earliest = firstSlot;
+    if (rows[0]?.date === start && (state?.answeredOn || state?.last) === start) earliest = Math.max(1, earliest);
+    let nextState = state;
+    while (earliest <= last) {
+      let slot = earliest;
+      if (nextState?.introduced) {
+        const due = nextState.due || start;
+        if (successes >= 2 && due > plan.end) return;
+        // Repeat before the deadline, advancing to the last available session before due if needed.
+        const preferred = due > plan.end ? last : lastSlotByDate.get(due) ?? 0;
+        slot = Math.max(earliest, Math.min(preferred, successes < 2 ? Math.max(0, last - (2 - successes)) : last));
+      }
+      const row = rows[slot];
+      if (row.date === start) todayIds.push(id);
+      if (nextState?.introduced) row.reviews++; else row.fresh++;
+      nextState = schedule(nextState, 3, false, row.date);
+      successes = Math.min(2, successes + 1);
+      if (successes === 2 && nextState.due > plan.end) return;
+      earliest = slot + 1;
+    }
+    risk++;
+    riskSections.add(noteOfCard(id).section);
+  }
+  for (const note of S.notes.values()) {
+    if (scope && !scope.has(note.section)) continue;
+    for (const id of cardsOf(note)) {
+      total++;
+      const state = S.srs.get(id);
+      if (!state?.introduced) fresh.push(id);
+      else {
+        if (state.introduced === start) introducedToday++;
+        forecast(id, state, 0);
+      }
+    }
+  }
+  // Introduce new material in the first half, leaving time for spaced recalls and mistakes.
+  // Keep the cutoff anchored to creation even after a day is missed or the plan is reopened.
+  const created = backupValidDate(plan.created) ? plan.created : start;
+  const midpoint = addDays(created, Math.floor(Math.max(0, daysBetween(created, plan.end)) / 2));
+  // A late addition or missed week can bring a large backlog. Spread it over
+  // the first third of the remaining sessions instead of assigning it all today.
+  const introDays = Math.max(1, Math.ceil(rows.length / 3), rows.filter(row => row.date <= midpoint).length);
+  const used = rows[0]?.date === start ? introducedToday : 0;
+  const perDay = Math.ceil((fresh.length + used) / introDays);
+  fresh.sort().forEach((id, i) => forecast(id, null, Math.min(introDays - 1, Math.floor((used + i) / perDay))));
+  const rate = studyErrorRate(start);
+  let attempts = 0, peak = 0, peakFresh = 0, followUps = 0;
+  for (const row of rows) {
+    const cards = row.fresh + row.reviews;
+    row.reserve = followUps + Math.ceil(cards * rate / (1 - rate));
+    // A missed recall can also require a check on a later training day.
+    followUps = Math.round(cards * rate);
+    const load = row.fresh + row.reviews + row.reserve;
+    attempts += load;
+    peak = Math.max(peak, load);
+    peakFresh = Math.max(peakFresh, row.fresh);
+  }
+  return { rows, todayIds, total, ready, risk, riskSections, peak, peakFresh, average: Math.ceil(attempts / (rows.length || 1)) };
+}
+function studySummary(result, baseline) {
+  if (!result) return tt('study.expired');
+  const lines = [tt('study.material', { total: result.total, ready: result.ready })];
+  const delta = result.total - baseline;
+  if (delta) lines.push(tt(delta > 0 ? 'study.added' : 'study.removed', { n: Math.abs(delta) }));
+  if (!result.total) lines.push(tt('study.empty'));
+  else {
+    lines.push(tt('study.load', { avg: result.average, peak: result.peak }));
+    if (result.risk) lines.push(tt('study.risk', { n: result.risk, names: [...result.riskSections].map(id => secPath(id)).join(', ') }));
+    if (result.peakFresh > (S.settings.newPerDay ?? 10)) lines.push(tt('study.limit', { n: result.peakFresh, limit: S.settings.newPerDay ?? 10 }));
+  }
+  return lines.join('\n');
+}
+
+function openStudyPlan() {
+  if (!plusOn()) { showPlanDialog('plus'); return; }
+  const start = today(), uid = S.uid, saved = savedStudyPlan(), dialog = document.createElement('dialog');
+  const sections = tree().list.filter(({ s }) => isTrainFolder(s.id));
+  dialog.id = 'study-plan-dialog';
+  dialog.className = 'note-sync-dialog';
+  dialog.setAttribute('aria-labelledby', 'study-plan-title');
+  dialog.innerHTML = `<h2 id="study-plan-title">${tt('study.open')}</h2>
+    <form class="field study-plan-form">
+      <fieldset><legend>${tt('rail.label')}</legend>
+        <div class="study-plan-sections">
+          <label><input type="checkbox" name="all-sections" ${!saved?.sections.length ? 'checked' : ''}> ${tt('study.all')}</label>
+          ${sections.map(({ s }) => `<label><input type="checkbox" name="section" value="${esc(s.id)}" ${saved?.sections.includes(s.id) ? 'checked' : ''}> ${esc(secPath(s.id))}</label>`).join('')}
+        </div>
+      </fieldset>
+      <label for="study-plan-date">${tt('study.until')}</label>
+      <input id="study-plan-date" lang="ru" type="date" min="${start}" max="${addDays(start, STUDY_PLAN_DAYS)}" value="${saved?.end || addDays(start, 14)}" required>
+      <fieldset><legend>${tt('study.days')}</legend><div class="study-plan-weekdays">
+        ${[1, 2, 3, 4, 5, 6, 0].map(day => `<label class="study-weekday"><input type="checkbox" name="weekday" value="${day}" ${!saved || saved.weekdays.includes(day) ? 'checked' : ''}> ${tt('date.weekdays').split(' ')[(day + 6) % 7]}</label>`).join('')}
+      </div></fieldset>
+      <p class="hint" role="status" data-study-status></p>
+      <details data-study-calendar><summary>${tt('study.table')}</summary><p class="hint">${tt('study.method')}</p><div data-study-results></div></details>
+      <div class="bar"><button class="btn primary" type="submit">${tt('btn.save')}</button>
+        <button class="btn" type="button" data-study-close>${tt('btn.back')}</button></div>
+      ${saved ? `<button class="btn" type="button" data-study-stop>${tt('study.stop')}</button>` : ''}
+    </form>`;
+  const form = dialog.querySelector('form'), status = form.querySelector('[data-study-status]');
+  const results = form.querySelector('[data-study-results]'), calendar = form.querySelector('details');
+  const all = form.elements['all-sections'], submit = form.querySelector('[type=submit]');
+  const dateInput = form.querySelector('[type=date]');
+  let draft, result, busy = false;
+  function preview() {
+    if (busy) return;
+    const data = new FormData(form), selected = data.getAll('section');
+    draft = { created: saved && saved.end === dateInput.value ? saved.created : today(), end: dateInput.value,
+      sections: selected, weekdays: data.getAll('weekday').map(Number) };
+    result = dateInput.validity.valid && (all.checked || selected.length) ? calculateStudyPlan(draft) : null;
+    const valid = !!result?.rows.length && result.total > 0;
+    submit.disabled = busy || !valid;
+    calendar.hidden = !valid;
+    if (!all.checked && !selected.length) status.textContent = tt('study.pick.sections');
+    else if (!dateInput.validity.valid) status.textContent = tt('study.pick.date');
+    else if (!result?.rows.length) status.textContent = tt('study.pick.days');
+    else status.textContent = studySummary(result, result.total);
+    if (!calendar.open || !valid) return;
+    results.innerHTML = `<table class="study-plan-table"><thead><tr>
+      ${[tt('study.date'), tt('study.fresh'), tt('study.review'), tt('study.reserve')].map(label => `<th scope="col">${label}</th>`).join('')}
+      </tr></thead><tbody>${result.rows.map(row => `<tr><th scope="row">${studyDate(row.date)}</th><td>${row.fresh}</td><td>${row.reviews}</td><td>${row.reserve}</td></tr>`).join('')}</tbody></table>`;
+  }
+  async function persist(plan) {
+    if (busy || !plusOn() || !uid || S.uid !== uid || !S.loaded.settings) return;
+    busy = true;
+    const controls = [...form.querySelectorAll('input, button:not(:disabled)')];
+    controls.forEach(control => { control.disabled = true; });
+    const doc = S.db.doc(`data/users/${S.uid}/settings`);
+    const ok = await write(async () => {
+      try { await doc.update({ studyPlan: plan }); }
+      catch (error) {
+        if (error.code !== 'not-found') throw error;
+        await doc.set({ ...S.settings, studyPlan: plan });
+      }
+    });
+    if (ok && dialog.open && S.uid === uid) { S.settings.studyPlan = plan; dialog.close(); renderTrain(); }
+    else { busy = false; controls.forEach(control => { control.disabled = false; }); preview(); }
+  }
+  form.onchange = event => {
+    if (event.target === all && all.checked) form.querySelectorAll('[name="section"]:checked').forEach(input => { input.checked = false; });
+    if (event.target.name === 'section' && event.target.checked) all.checked = false;
+    preview();
+  };
+  calendar.ontoggle = preview;
+  form.onsubmit = event => {
+    event.preventDefault();
+    preview();
+    if (!submit.disabled) persist({ ...draft, count: result.total });
+  };
+  form.querySelector('[data-study-close]').onclick = () => dialog.close();
+  form.querySelector('[data-study-stop]')?.addEventListener('click', () => persist(null));
+  dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
+  dialog.addEventListener('study-refresh', preview);
+  dialog.addEventListener('close', () => { dialog.remove(); $('#study-plan-open')?.focus({ preventScroll: true }); });
+  document.body.append(dialog);
+  preview();
+  dialog.showModal();
+}
+function studyPanel(plan, result) {
+  if (!plan && !hasTrainingSection()) return '';
+  const label = tt(plan ? 'study.edit' : 'study.open');
+  return `<section class="panel">${plan ? `<h3>${tt('study.heading', { date: studyDate(plan.end) })}</h3>
+    <p class="sub" id="study-summary">${esc(studySummary(result, plan.count))}</p>` : ''}
+    <div class="bar">${result?.todayIds.length ? `<button class="btn primary" type="button" id="study-start">${tt('study.start', { n: result.todayIds.length })}</button>` : ''}
+    <button class="btn" type="button" id="study-plan-open">${label}${plusOn() ? '' : ' <span class="pro">Pro</span>'}</button></div></section>`;
+}
 function renderTrain() {
   const root = $('#train');
-  if (trainingRestore && S.loaded.notes && S.loaded.sections && S.loaded.trainPlan && (!S.uid || S.loaded.srs)) {
+  if (trainingRestore && S.loaded.notes && S.loaded.sections && S.loaded.trainPlan && (!S.uid || S.loaded.srs) &&
+      (trainingRestore.state?.kind !== 'study' || S.loaded.settings)) {
     const saved = trainingRestore.state;
-    if (window.NOTES_PLAN && !S.plan && Array.isArray(saved?.queue) &&
-        saved.queue.slice(saved.i).some(id => isReverse(id) || String(id).includes('~c'))) {
+    if (window.NOTES_PLAN && !S.plan && (saved?.kind === 'study' || Array.isArray(saved?.queue) &&
+        saved.queue.slice(saved.i).some(id => isReverse(id) || String(id).includes('~c')))) {
       root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('tr.restore.plan')}
         <button class="btn" id="training-retry-plan" type="button">${tt('tr.exact.retry')}</button></div></div>`;
       const retry = $('#training-retry-plan');
@@ -15212,12 +15546,21 @@ function renderTrain() {
     }
     restoreTraining();
   }
+  if (S.train?.kind === 'study' && !plusOn()) { clearTraining(); sessionClass(); }
   if (S.train) { renderSession(root); return; }
   if (!S.loaded.notes || trainingRestore) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('list.loading')}</div></div>`; return; }
+  const studyDialog = $('#study-plan-dialog');
+  if (studyDialog?.open) {
+    if (plusOn()) studyDialog.dispatchEvent(new Event('study-refresh')); else studyDialog.close();
+  }
+  const study = plusOn() ? savedStudyPlan() : null;
+  const forecast = study && calculateStudyPlan(study);
   const rq = reviewQueue(); const total = rq.due.length + rq.fresh.length;
   const o = S.trainOpts; const pool = freePool(Object.assign({}, o, { order: 'seq' })).length;
   const tags = allTags();
   const intro = canShowTrainIntro() && !hasTrainingSection();
+  const focusedButton = root.contains(document.activeElement) && document.activeElement.matches('button[id]')
+    ? document.activeElement.id : null;
   root.innerHTML = `<div class="wrap">
     ${intro ? `<div class="ann-bar train-intro"><div class="backup-bar">
       <p>${tt('onb.train.hint')}</p>
@@ -15231,8 +15574,10 @@ function renderTrain() {
         <div class="split"><span>${tt('tr.due', { n: rq.due.length })}</span><span>${tt('tr.fresh', { n: rq.fresh.length, of: S.settings.newPerDay ?? 10 })} <span class="hint">${tt('tr.fresh.total', { n: rq.freshTotal })}</span></span>${(f => `<span class="ahead" id="ahead">${tt('tr.ahead', { tomorrow: f.tomorrow, week: f.week })}</span>`)(dueAhead())}${total ? `<span class="eta" id="eta">${tt('tr.eta', { n: etaMin(total) })}</span>` : ''}</div>
         <button class="btn primary big" id="start-review" ${total ? '' : 'disabled'}>${tt(total ? 'tr.start' : 'tr.done')}</button>
       </div>
+
       ${!S.uid ? `<p class="notice u-m14-0" >${tt('tr.anon')}</p>` : ''}
     </section>
+    ${S.uid && S.loaded.settings && S.loaded.srs && S.loaded.sections && (plusOn() || planOn()) ? studyPanel(study, forecast) : ''}
     <section class="panel">
       ${(h => `<h3>${tt('tr.free')}${h[0]}</h3>${h[1]}`)(help(tt('tr.free.help')))}
       <div class="opts">
@@ -15252,6 +15597,12 @@ function renderTrain() {
   wireProgress(root); wireStats(root);
   $('#train-example') && ($('#train-example').onclick = createTrainingExample);
   $('#train-intro-close') && ($('#train-intro-close').onclick = () => { saveSettings({ trainIntroDone: true }, ''); renderTrain(); });
+  root.querySelector('#study-plan-open')?.addEventListener('click', openStudyPlan);
+  root.querySelector('#study-start')?.addEventListener('click', () => {
+    const plan = plusOn() && savedStudyPlan();
+    const ids = plan && calculateStudyPlan(plan)?.todayIds;
+    if (ids?.length) startSession(ids, 'study', tt('study.open')); else renderTrain();
+  });
   $('#start-review').onclick = () => startSession(shuffle(rq.due).concat(rq.fresh), 'review', tt('tr.review'));
   const save = () => { store.set('trainOpts', S.trainOpts); renderTrain(); };
   root.querySelectorAll('#o-secs [data-s]').forEach(b => b.onclick = () => { const v = b.dataset.s; o.sections = !v ? [] : o.sections.includes(v) ? o.sections.filter(x => x !== v) : o.sections.concat(v); save(); });
@@ -15259,6 +15610,7 @@ function renderTrain() {
   root.querySelectorAll('#o-order [data-o]').forEach(b => b.onclick = () => { o.order = b.dataset.o; save(); });
   root.querySelectorAll('#o-limit [data-l]').forEach(b => b.onclick = () => { o.limit = +b.dataset.l; save(); });
   $('#start-free').onclick = () => startSession(freePool(o), 'free', tt('tr.free'));
+  if (focusedButton) document.getElementById(focusedButton)?.focus({ preventScroll: true });
 }
 const trainingSessionKey = 'aw.trainingSession.v1';
 let trainingRestore;
@@ -15309,7 +15661,7 @@ function restoreTraining() {
 function startSession(ids, kind, label) {
   if (!ids.length) return;
   trainingRestore = null;
-  S.train = { queue: ids.slice(), i: 0, kind, label, shown: false, results: new Map(), exactMisses: new Set(), done: false, total: ids.length };
+  S.train = { ...(kind === 'study' ? { studyDate: today() } : {}), queue: ids.slice(), i: 0, kind, label, shown: false, results: new Map(), exactMisses: new Set(), done: false, total: ids.length };
   setMode('train');
 }
 // карточку «на сегодня» уже оценили на другом устройстве, пока шла эта сессия (срок ушёл за сегодня, а мы её ещё не отвечали) — повторно не спрашиваем
@@ -15343,9 +15695,30 @@ function sessionAside() {
   </aside>`;
 }
 const sessionSignature = n => n.title + '\u0001' + n.body + '\u0001' + exactKey(n.exactAnswer);
+function activeStudySession(session) {
+  const plan = plusOn() && savedStudyPlan(), date = today();
+  return plan && session.studyDate === date && plan.end >= date &&
+    plan.weekdays.includes(new Date(date + 'T12:00').getDay()) ? plan : null;
+}
+function studySessionCard(session, id, plan) {
+  const note = noteOfCard(id);
+  if (!note || !cardsOf(note).includes(id)) return false;
+  if (plan.sections.length && ![note.section, ...ancestors(note.section)].some(s => plan.sections.includes(s))) return false;
+  return session.results.has(id) || S.srs.get(id)?.answeredOn !== session.studyDate;
+}
 function renderSession(root) {
   const T = S.train;
   clearTimeout(T.exactAdvance);
+  if (T.kind === 'study') {
+    const plan = activeStudySession(T);
+    if (!plan) { clearTraining(); sessionClass(); renderTrain(); return; }
+    while (T.i < T.queue.length) {
+      const cid = T.queue[T.i];
+      if (studySessionCard(T, cid, plan)) break;
+      T.i++; T.shown = false;
+      if (!T.results.has(cid)) T.total = Math.max(T.results.size, T.total - 1);
+    }
+  }
   if (T.done || T.i >= T.queue.length) { T.done = true; saveTraining(); sessionClass(); renderSummary(root); return; }
   sessionClass();
   const id = T.queue[T.i]; const n = noteOfCard(id), cz = clozeOfCard(id);
@@ -15411,6 +15784,7 @@ function renderSession(root) {
   const isCurrent = () => S.mode === 'train' && S.train === T && !T.done && T.i === attempt && T.queue[attempt] === id;
   const reveal = (check = false) => {
     if (!isCurrent() || T.shown) return;
+    if (T.kind === 'study' && !activeStudySession(T)) { renderSession(root); return; }
     if (check) {
       if (!exact || !T.exactInput.trim()) return;
       const typed = normalizeExactAnswer(T.exactInput, exact.strict);
@@ -15531,6 +15905,7 @@ function logAnswer(g, wasNew, sec) {
 function gradeCurrent(g) {
   const T = S.train;
   if (!T || T.done || !T.shown) return;
+  if (T.kind === 'study' && !activeStudySession(T)) { renderSession($('#train')); return; }
   const id = T.queue[T.i]; if (!id) return;
   if (!T.exactMisses.has(id)) recordSessionGrade(T, id, g);
   advanceTrainingCard(T);
@@ -15876,7 +16251,7 @@ let badgeDay = new Date().toDateString();
 function dayTick() {
   updateBadge();
   const d = new Date().toDateString();
-  if (d !== badgeDay) { badgeDay = d; if (S.mode === 'train' && !S.train) renderTrain(); if (S.mode === 'prog') renderProg(); }
+  if (d !== badgeDay) { badgeDay = d; if (S.mode === 'train' && (!S.train || S.train.kind === 'study')) renderTrain(); if (S.mode === 'prog') renderProg(); }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) dayTick(); });
 window.addEventListener('focus', dayTick); window.addEventListener('pageshow', dayTick);
@@ -15912,6 +16287,10 @@ function refreshSession() {
   const id = T.queue[T.i]; if (id == null) return;
   const n = noteOfCard(id);
   if (!n) { toast(tt('tr.gone')); renderSession($('#train')); return; }
+  if (T.kind === 'study') {
+    const plan = activeStudySession(T);
+    if (!plan || !studySessionCard(T, id, plan)) { renderSession($('#train')); return; }
+  }
   if (answeredElsewhere(id)) { renderSession($('#train')); return; }
   if (T.sig !== sessionSignature(n)) renderSession($('#train'));
 }
@@ -16174,7 +16553,7 @@ async function boot() {
   document.body.classList.toggle('is-guest', guestOn());
   S.guestBusy = !guestOn() && !!window.NOTES_GUEST_DATA; guestCheck();   // на устройстве есть заметки, созданные без входа, — перенести в аккаунт
   fbCheck(true);   // ответы разработчика на свои сообщения (ReteNote)
-  brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; if (trainingRestore) rerender(); });
+  brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; if (trainingRestore || S.mode === 'train') rerender(); });
   setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
   db.collection('sections').onSnapshot(snap => {
     S.sections = new Map(snap.docs.map(d => { const v = d.data(); return [d.id, { id: d.id, title: v.title, order: v.order ?? 0, parent: v.parent, train: v.train, both: v.both, newLimit: v.newLimit, sort: v.sort, subSort: v.subSort, color: v.color }]; }));
