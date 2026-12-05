@@ -1685,7 +1685,7 @@ window.STR = {
   'help.notes.1': '<b>Разделы</b> — как папки, внутри могут быть подразделы. В меню ⋯ можно создать подраздел, переименовать, переместить или удалить раздел',
   'help.notes.2': '<b>Избранное</b> (☆) и <b>Недавние</b> — отдельные списки. В <b>Корзине</b> заметки хранятся 30 дней. На телефоне свайп листает заметки, а жест «Назад» возвращает на предыдущий экран',
   'help.notes.3': '<b>Порядок.</b> Под ⇅ — ручная сортировка, по дате и по алфавиту. При ручной сортировке перетаскивай заметки. Мышью можно менять порядок разделов, вкладывать их друг в друга и переносить выше. В плитках значки списка и папки переключают вид',
-  'help.notes.5': '<b>«Читать подряд»</b> собирает заметки раздела в одну статью. Стрелка у заголовка сворачивает текст под ним и подзаголовки',
+  'help.notes.5': '<b>«Читать подряд»</b> собирает заметки раздела в одну статью. Стрелка у заголовка сворачивает текст и подзаголовки. В открытой заметке нажатие на текст пункта переключает отметку чек-листа',
   'help.notes.6': '<b>«Сцена»</b> открывает заметку на весь экран крупным текстом и старается не дать экрану погаснуть. В ReteNote автопрокрутка доступна в Pro',
   'help.notes.7': '<b>Поделиться</b> (⋮ → «Поделиться…») — ссылка, по которой заметку или раздел читают без аккаунта. Раздел можно открыть и для совместной работы с другими людьми — это в Pro',
   'help.notes.8': '<b>История версий</b> в меню заметки показывает изменения и позволяет восстановить прежнюю версию. В Free доступна история за сутки, в Pro — за 90 дней и до 20 последних версий, даже если они старше',
@@ -3382,12 +3382,6 @@ blockquote[data-callout]>:last-child{margin-bottom:0}
 .md table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 1em}
 .md td,.md th{border:1px solid var(--line);padding:5px 9px;overflow-wrap:normal;word-break:normal;min-width:3.2em}  /* широкая таблица прокручивается, а не рвёт слова по буквам */
 .md hr{border:0;border-top:1px solid var(--line);margin:1.5em 0}
-.hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--hl-kw)}
-.hljs-string,.hljs-regexp{color:var(--hl-str)}
-.hljs-number{color:var(--hl-num)}
-.hljs-comment{color:var(--hl-com);font-style:italic}
-.hljs-title,.hljs-type,.hljs-class .hljs-title,.hljs-title.class_{color:var(--hl-type)}
-.hljs-attr,.hljs-attribute,.hljs-meta,.hljs-name,.hljs-tag{color:var(--hl-attr)}
 
 /* editor */
 .editor{display:flex;flex-direction:column;gap:14px}
@@ -3469,7 +3463,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .tb:active{background:var(--accent-soft)}
 .tb b{font-weight:700}.tb i{font-family:Georgia,serif;font-style:italic;font-size:16px}.tb s{text-decoration-thickness:1.5px}
 /* пропуски для тренировки {{…}}: в заметке — лёгкая подложка, в тренировке — «[…]» на месте нужного */
-.cloze{background:var(--accent-soft);border-radius:var(--rad-xs);padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .cloze-card .cloze.other{background:none;padding:0}
 .cloze-card .cloze.gap{background:none;border:1.5px dashed var(--accent);color:var(--accent);font-weight:600;padding:0 8px;letter-spacing:.05em}
 .cloze-card .cloze.hit{background:var(--good-soft);color:var(--good);font-weight:600;outline:1.5px solid var(--good);outline-offset:1px}
@@ -3478,7 +3471,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .q.rev-a{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--good)}
 .tb .cz-ico{font:600 12px/1 var(--f-mono, monospace);letter-spacing:-.5px}
 .tb.pro-lock{opacity:.6}
-.tc-red{color:var(--tc-red)}.tc-orange{color:var(--tc-orange)}.tc-green{color:var(--tc-green)}.tc-blue{color:var(--tc-blue)}.tc-purple{color:var(--tc-purple)}.tc-gray{color:var(--tc-gray)}
 .tb .tc-ico{display:grid;justify-items:center;line-height:1;font-weight:600;font-size:15px}
 .tb .tc-ico i{display:block;width:14px;height:3px;border-radius:2px;margin-top:2px;background:var(--cur-tc,var(--ink))}
 .color-pop{position:fixed;z-index:60;display:flex;gap:6px;align-items:center;padding:8px;background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-xl);box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -3530,8 +3522,24 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 #ed-exact summary{cursor:pointer;font-weight:600}
 #ed-exact .field{margin:8px 0}
 #ed-exact textarea{min-height:0;font:inherit}
-.md ul:has(> li > input[type=checkbox]),.md ul:has(> li > p:first-child > input[type=checkbox]){list-style:none;padding-left:.3em}   /* пункт с картинкой или абзацами — «рыхлый»: чекбокс внутри <p>, маркер • дублировал его (08.11) */
-.md li > input[type=checkbox],.md li > p:first-child > input[type=checkbox]{margin:0 .5em 0 0;accent-color:var(--accent);vertical-align:-1px}
+/* A task can start with a checkbox or with a paragraph containing one. */
+.md li:has(> input[type=checkbox], > p:first-child > input[type=checkbox]){list-style:none;color:var(--ink)}
+.md :is(ul,ol):has(> li):not(:has(> li:not(:has(> input[type=checkbox], > p:first-child > input[type=checkbox])))){padding-inline-start:.3em}
+.md :is(li > input[type=checkbox], li > p:first-child > input[type=checkbox]){margin:0 .5em 0 0;accent-color:var(--accent);vertical-align:-1px}
+.md li:has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked){color:var(--muted)}
+.md li:has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked) > :is(ul,ol){color:var(--ink)}
+.md .cloze{background:var(--accent-soft);border-radius:var(--rad-xs,4px);padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tc-red{color:var(--tc-red)}.tc-orange{color:var(--tc-orange)}.tc-green{color:var(--tc-green)}.tc-blue{color:var(--tc-blue)}.tc-purple{color:var(--tc-purple)}.tc-gray{color:var(--tc-gray)}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--hl-kw)}
+.hljs-string,.hljs-regexp{color:var(--hl-str)}
+.hljs-number{color:var(--hl-num)}
+.hljs-comment{color:var(--hl-com);font-style:italic}
+.hljs-title,.hljs-type,.hljs-class .hljs-title,.hljs-title.class_{color:var(--hl-type)}
+.hljs-attr,.hljs-attribute,.hljs-meta,.hljs-name,.hljs-tag{color:var(--hl-attr)}
+
+#md li:has(> input[type=checkbox]:enabled, > p:first-child > input[type=checkbox]:enabled){cursor:pointer}
+#md li :is(a,ul,ol,pre,table){cursor:auto}
+#md li a[href]{cursor:pointer}
 .visual ul:has(> li.task),.visual ol:has(> li.task){padding-left:.3em}
 .visual li.task{list-style:none;position:relative;padding-left:1.55em}
 .visual li{min-height:1.55em}
@@ -4414,7 +4422,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
           <li><b>Ежедневные записи.</b> Стрелка у «+ Заметка» → «Сегодня». Прошлые записи ищи в этом же меню по датам</li>
           <li class="only-public"><b>Шаблоны (Pro).</b> Стрелка у «+ Заметка» открывает готовые и личные шаблоны с примерами. Свой можно создать в каталоге или сохранить из меню личной заметки, а часто используемый — закрепить в разделе</li>
           <li><b>Экспорт и перенос.</b> В меню заметки ⋮ можно переместить её или скачать как .md, а в ReteNote Pro — открыть печать / PDF. Markdown импортируется через меню раздела или настройки данных</li>
-          <li><b>«Читать подряд»</b> собирает заметки раздела в одну статью. Стрелка у заголовка сворачивает текст под ним и подзаголовки</li>
+          <li><b>«Читать подряд»</b> собирает заметки раздела в одну статью. Стрелка у заголовка сворачивает текст и подзаголовки. В открытой заметке нажатие на текст пункта переключает отметку чек-листа</li>
           <li><b>«Сцена»</b> открывает заметку на весь экран крупным текстом и старается не дать экрану погаснуть. В ReteNote автопрокрутка доступна в Pro</li>
           <li class="only-guest"><b>Без входа</b> заметки хранятся только на этом устройстве. После входа они переносятся в аккаунт и появляются на других устройствах</li>
           <li class="only-public"><b>Поделиться</b> (⋮ → «Поделиться…») — ссылка, по которой заметку или раздел читают без аккаунта. Раздел можно открыть и для совместной работы с другими людьми — это в Pro</li>
@@ -5030,18 +5038,108 @@ function autoPurge() {
   if (old.length) purgeNotes(old, true);
 }
 const daysLeft = n => Math.max(0, TRASH_DAYS - Math.floor((Date.now() - Date.parse(n.deleted)) / 864e5));
-function toggleTask(id, idx, checked) {
-  const n = S.notes.get(id); if (!n) return;
-  const lines = (n.body || '').split('\n'); let fence = false, k = -1;
-  for (let i = 0; i < lines.length; i++) {
-    if (/^\s*(```|~~~)/.test(lines[i])) { fence = !fence; continue; }
-    if (fence) continue;
-    const m = lines[i].match(/^(\s*(?:[-*+]|\d+[.)])\s+)\[( |x|X)\]/);
-    if (m && ++k === idx) { lines[i] = m[1] + (checked ? '[x]' : '[ ]') + lines[i].slice(m[0].length); break; }
+const TASK_INPUT = ':scope > input[type=checkbox], :scope > p:first-child > input[type=checkbox]';
+const READER_TASK_INPUT = 'li > input[type=checkbox], li > p:first-child > input[type=checkbox]';
+
+// Let Marked distinguish real tasks from the same syntax in code or plain text.
+function checklistOffsets(source) {
+  const offsets = [];
+  let marker = '\uE000';
+  while (source.includes(marker)) marker += '\uE001';
+  const stamped = source.replace(/^(?:(?:[ \t]*>|[ \t]*(?:[-*+]|\d+[.)])[ \t]+))*[ \t]*(?:[-*+]|\d+[.)])[ \t]+\[[ xX]\](?=[ \t\r]|$)/gm,
+    (prefix, offset) => {
+      offsets.push(offset + prefix.length - 2);
+      return prefix + ' ' + marker + (offsets.length - 1) + ':';
+    });
+  function listItems(text) {
+    const items = [];
+    marked.walkTokens(marked.lexer(withEmptyTasks(text), { gfm: true, breaks: true }), token => {
+      if (token.type === 'list_item') items.push(token);
+    });
+    return items;
   }
-  if (k !== idx) return;
-  n.body = lines.join('\n'); n.updated = new Date().toISOString();
-  write(() => S.db.collection('notes').doc(id).update({ body: n.body, updated: n.updated }), null);
+  // Stamping can turn a literal empty marker in a quote into a task.
+  // Use the unstamped parse to decide which list items have checkboxes.
+  const actual = listItems(source), indexed = listItems(stamped);
+  if (actual.length !== indexed.length) return [];
+  return actual.flatMap((item, index) => {
+    if (!item.task) return [];
+    const { task, text } = indexed[index];
+    return [task && text.startsWith(marker) ? offsets[parseInt(text.slice(marker.length), 10)] : undefined];
+  });
+}
+function sameChecklistContent(source, body, offsets) {
+  if (source === body) return true;
+  if (source.length !== body?.length) return false;
+  let start = 0;
+  for (const offset of offsets) {
+    if (!(offset >= start) || !/[ xX]/.test(body[offset]) ||
+        source.slice(start, offset) !== body.slice(start, offset)) return false;
+    start = offset + 1;
+  }
+  return source.slice(start) === body.slice(start);
+}
+function taskTextCheckbox(target) {
+  if (target.closest('a,button,input,img,label,summary,pre,table,audio,video,.voice-player')) return null;
+  return target.closest('li')?.querySelector(TASK_INPUT);
+}
+function wireChecklist(root, note) {
+  if (!S.canWrite || !canEditIn(spaceOfNote(note))) return;
+  const boxes = [...root.querySelectorAll(READER_TASK_INPUT)];
+  if (!boxes.length) return;
+  root.dataset.checklistNote = note.id;
+  const pending = new Map();
+  let source = note.body || '', offsets;
+  boxes.forEach((box, index) => {
+    box.disabled = false;
+    box.title = tt('reader.check');
+    box.onchange = () => {
+      const current = S.notes.get(note.id);
+      if (current?.body !== source || !S.canWrite || !canEditIn(spaceOfNote(current))) {
+        box.checked = !box.checked;
+        return;
+      }
+      offsets ||= checklistOffsets(source);
+      const offset = offsets[index];
+      if (offsets.length !== boxes.length || offset == null) { box.checked = !box.checked; return; }
+      const previous = source, oldUpdated = current.updated;
+      const body = source.slice(0, offset) + (box.checked ? 'x' : ' ') + source.slice(offset + 1);
+      const updated = new Date().toISOString();
+      source = body;
+      Object.assign(current, { body, updated });
+      write(() => S.db.collection('notes').doc(note.id).update({ body, updated }), null).then(ok => {
+        if (ok || S.notes.get(note.id) !== current || current.body !== body || current.updated !== updated) return;
+        Object.assign(current, { body: previous, updated: oldUpdated });
+        rerender();
+      });
+    };
+  });
+
+  // Give double-click selection a chance to finish before changing the task.
+  root.addEventListener('click', event => {
+    const box = taskTextCheckbox(event.target);
+    if (!box || box.disabled) return;
+    const previous = pending.get(box);
+    if (event.detail > 1 && previous) {
+      clearTimeout(previous);
+      pending.delete(box);
+      return;
+    }
+    if (!getSelection().isCollapsed || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    clearTimeout(previous);
+    pending.set(box, setTimeout(() => {
+      pending.delete(box);
+      if (!getSelection().isCollapsed) return;
+      if (box.isConnected) { box.click(); return; }
+      // Saving a previous task can redraw the reader while this click is pending.
+      const currentRoot = $('#md'), current = S.notes.get(note.id);
+      if (currentRoot?.dataset.checklistNote !== note.id) return;
+      const currentBoxes = currentRoot.querySelectorAll(READER_TASK_INPUT);
+      if (currentBoxes.length !== boxes.length) return;
+      offsets ||= checklistOffsets(source);
+      if (sameChecklistContent(source, current?.body, offsets)) currentBoxes[boxes.indexOf(box)].click();
+    }, 300));
+  });
 }
 
 /* ---------- notes helpers ---------- */
@@ -6128,6 +6226,36 @@ function registerCallouts() {
   }]});
 }
 
+// Markdown formatting shared by the app and public reading links.
+function registerNoteFormatting(hashCloze) {
+  marked.use({
+    renderer: {
+      html(token) {
+        const raw = typeof token === 'string' ? token : (token?.raw || token?.text || '');
+        const tag = raw.trim();
+        return /^(<u>|<\/u>|<span class="tc-(red|orange|green|blue|purple|gray)">|<\/span>)$/.test(tag) ? tag : esc(raw);
+      },
+      image(href, title, text) {
+        const token = href && typeof href === 'object' ? href : { href, title, text };
+        const sized = /^(.*?)\s*\|\s*(\d{2,4})\s*$/.exec(token.text || '');
+        if (!sized) return false;
+        return `<img src="${esc(token.href || '')}" alt="${esc(sized[1])}" width="${Math.min(4000, +sized[2])}"${token.title ? ` title="${esc(token.title)}"` : ''}>`;
+      },
+    },
+    extensions: [{
+      name: 'cloze', level: 'inline',
+      start(src) { const i = src.indexOf('{{'); return i < 0 ? undefined : i; },
+      tokenizer(src) {
+        const match = /^\{\{([^{}\n]+?)\}\}/.exec(src);
+        if (match && match[1].trim()) return { type: 'cloze', raw: match[0], text: match[1], tokens: this.lexer.inlineTokens(match[1]) };
+      },
+      renderer(token) {
+        return `<span class="cloze"${hashCloze ? ` data-c="${hashCloze(token.text)}"` : ''}>${this.parser.parseInline(token.tokens)}</span>`;
+      },
+    }],
+  });
+}
+
 let mdReady = false;
 function renderMd(src) {
   const purifier = window.DOMPurify;
@@ -6138,18 +6266,7 @@ function renderMd(src) {
     mdReady = true;
     registerCallouts();
     registerHeadingLinks();
-    // raw HTML in notes is shown as text, so <activity> or List<String> never disappear; only the formatting tags explicitly allowed below pass
-    // пропуск для тренировки {{…}} → <span class="cloze" data-c="<md5 текста>">…</span> (в коде не трогаем — код размечает marked раньше)
-    try { marked.use({ extensions: [{ name: 'cloze', level: 'inline', start(src) { const i = src.indexOf('{{'); return i < 0 ? undefined : i; },
-      tokenizer(src) { const m = /^\{\{([^{}\n]+?)\}\}/.exec(src); if (m && m[1].trim()) return { type: 'cloze', raw: m[0], text: m[1], tokens: this.lexer.inlineTokens(m[1]) }; },
-      renderer(t) { return `<span class="cloze" data-c="${clozeHash(t.text)}">${this.parser.parseInline(t.tokens)}</span>`; } }] }); } catch {}
-    // размер изображения (05.11): ![подпись|320](адрес) — ширина 320 px (как в Obsidian); без числа — как раньше, по ширине текста
-    try { marked.use({ renderer: { image(href, title, text) {
-      const t = href && typeof href === 'object' ? href : { href, title, text };
-      const m = /^(.*?)\s*\|\s*(\d{2,4})\s*$/.exec(t.text || ''); if (!m) return false;
-      return `<img src="${esc(t.href || '')}" alt="${esc(m[1])}" width="${Math.min(4000, +m[2])}"${t.title ? ` title="${esc(t.title)}"` : ''}>`;
-    } } }); } catch {}
-    try { marked.use({ renderer: { html(t) { const raw = typeof t === 'string' ? t : (t && (t.raw || t.text)) || ''; return /^(<u>|<\/u>|<span class="tc-(red|orange|green|blue|purple|gray)">|<\/span>)$/.test(raw.trim()) ? raw.trim() : esc(raw); } } }); } catch {}
+    registerNoteFormatting(clozeHash);
   }
   src = withEmptyTasks(src || '');
   const html = marked.parse(src, { gfm: true, breaks: true });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
@@ -10087,7 +10204,7 @@ function renderReader(scrollTop) {
   if (S.canWrite) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
   $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
   { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button type="button" data-bl="${esc(x.id)}">${esc(x.title)} <small>${esc(secPath(x.section))}</small></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id); }; } }
-  if (S.canWrite) $('#md').querySelectorAll('input[type=checkbox]').forEach((cb, i) => { cb.disabled = false; cb.title = tt('reader.check'); cb.onchange = () => toggleTask(n.id, i, cb.checked); });
+  wireChecklist($('#md'), n);
   if (S.readAnchor && S.readAnchor.id === n.id && !terms) { const A = S.readAnchor; S.readAnchor = null; const el = $('#md').children[Math.min(A.block, $('#md').children.length - 1)]; if (el) {
     revealFoldedContent(el);
     let target = el;
@@ -10108,7 +10225,7 @@ function renderReader(scrollTop) {
   else if (first) { revealFoldedContent(first); scrollWithin($('#reader'), first); } else if (scrollTop) $('#reader').scrollTop = 0;
   if (S.canWrite) {
     $('#md').ondblclick = e => {
-      if (e.target.closest('a, input, button, img, .voice-player')) return;
+      if (e.target.closest('a, input, button, img, .voice-player') || taskTextCheckbox(e.target)) return;
       const md = $('#md'); const c = caretFromPoint(e.clientX, e.clientY); if (!c || !md.contains(c.node)) return;
       const bi = blockIndexOf(md, c.node); if (bi < 0) return;
       const el = md.children[bi]; const text = textOffsetIn(el, c.node, c.offset);
@@ -14887,7 +15004,7 @@ async function openShare(kind, id) {
       <label class="share-tog"><input type="checkbox" id="share-on" ${share ? 'checked' : ''} ${busy ? 'disabled' : ''}>${tt('share.toggle')}</label>
       <p class="hint u-m0" >${tt(kind === 'section' ? 'share.hint.sec' : 'share.hint.note')}</p>
       ${share ? `<div class="share-link"><input id="share-url" readonly value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>
-        <p class="hint u-m0" ><a href="${esc(url())}" target="_blank" rel="noopener">${tt('share.preview')}</a></p>` : ''}
+        <p class="hint u-m0" ><a href="/s.html?preview=1#${esc(share.token)}" target="_blank" rel="noopener">${tt('share.preview')}</a></p>` : ''}
       ${kind === 'section' ? collabHtml(sp0()) : ''}
       <p class="hint u-m0" id="share-status" aria-live="polite" >${esc(status || '')}</p>
       <div class="bar"><button class="btn" type="button" id="share-done">${tt('btn.done')}</button></div></div>`;
