@@ -3073,6 +3073,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
   body.kb .app{height:var(--vvh,100%);transform:translateY(var(--vvt,0px))}}
 /* телефон в альбомной ориентации (шире 760 px, но ниже 500): при правке верхняя панель тоже прячется — иначе редактору остаётся треть экрана */
 @media (max-height:500px) and (pointer:coarse){
+  #items > #backup-bar{margin:8px 12px 12px}
   body.editing .top{display:none}
   body.editing .lib{height:100%}
   body.kb{overflow:hidden}
@@ -4039,11 +4040,13 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .tl-grp[data-sc] .fico{fill:color-mix(in srgb,var(--sc) 22%,var(--raised));stroke:var(--sc)}
 .tl-gname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tl-sentinel{height:1px}
-.home-bar{position:fixed;left:0;right:0;bottom:0;z-index:11;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none}   /* без подложки (08.11): кнопки сами плотные */
+.home-bar{--home-action-size:3.125rem;position:fixed;left:0;right:0;bottom:0;z-index:11;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none}   /* без подложки (08.11): кнопки сами плотные */
 .home-bar .btn{pointer-events:auto;box-shadow:var(--sh-pop)}
 /* планшет / узкое окно (761–1100, 12.11): плитки в колонке списка, заметка рядом — кнопки внизу только под колонкой списка, а не поверх заметки */
 @media (min-width:761px) and (max-width:1100px){.home-bar{position:sticky;left:auto;right:auto;margin:0 -12px}}
-.home-bar .btn{flex:none;padding:12px 8px;font-size:16px;white-space:nowrap}
+.home-bar .btn{flex:none;min-height:var(--home-action-size);padding:0 8px;font-size:16px;white-space:nowrap}
+.home-bar > :is(#home-all,#voice-quick){flex:0 1 var(--home-action-size)}
+.home-bar .note-split{min-width:min-content}
 .home-bar #home-new{flex:1}
 .home-bar #home-template{flex:0 0 42px;justify-content:center}
 @media(max-width:380px){.home-bar:has(#home-template:not([hidden])){gap:6px}.home-bar:has(#home-template:not([hidden])) .btn{padding-inline:6px;font-size:14px}}
@@ -7279,13 +7282,15 @@ let listMarkup = '';
 function setListContent(html) {
   if (html === listMarkup) return;
   const list = $('#items'), top = list.scrollTop;
-  const voice = $('#voice-quick'), voiceFocused = document.activeElement === voice;
+  const voice = $('#voice-quick'), focused = document.activeElement;
+  const backup = $('#backup-bar'), backupInList = backup.parentElement === list;
   if (list.contains(voice)) $('#list-note-actions').prepend(voice);
   listMarkup = html;
   list.innerHTML = html;
+  if (backupInList) list.prepend(backup);
   const create = list.querySelector('.home-bar .note-split');
   if (create) create.before(voice);
-  if (voiceFocused) voice.focus({ preventScroll: true });
+  if (focused === voice || (backupInList && backup.contains(focused))) focused.focus({ preventScroll: true });
   if (top) list.scrollTop = top;
 }
 function renderHome(cl) {
@@ -8221,6 +8226,17 @@ function setDebugNotice(owner = '') {
   renderDebugNotice();
 }
 $('#dbg-notice-close').onclick = () => { setDebugNotice(); $('#m-lib').focus({ preventScroll: true }); };
+const shortTouchViewport = matchMedia('(max-height:500px) and (pointer:coarse)');
+function placeBackupBar() {
+  const bar = $('#backup-bar'), list = $('#items');
+  if (shortTouchViewport.matches === (bar.parentElement === list)) return;
+  const focused = document.activeElement;
+  if (shortTouchViewport.matches) list.prepend(bar);
+  else $('#imgq-bar').after(bar);
+  if (bar.contains(focused)) focused.focus({ preventScroll: true });
+}
+shortTouchViewport.addEventListener('change', placeBackupBar);
+placeBackupBar();
 function renderBackupBar() {
   const bar = $('#backup-bar'); if (!bar) return;
   const due = backupDue();
