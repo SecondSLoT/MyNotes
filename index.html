@@ -4005,8 +4005,11 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .flow-close.btn{width:40px;height:40px;padding:0;display:grid;place-items:center;flex:none;margin-inline-start:auto}
 .flow-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .home-up{width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:var(--rad-m);background:var(--raised);color:var(--ink);display:grid;place-items:center;padding:0}
-.editor-head .editor-back{display:none}
-@media (max-width:760px){.editor-head .editor-back{display:grid;width:44px;height:44px}.editor-back .chev{width:20px;height:20px}}
+@media (min-width:761px){
+  .lib:not(.wide-edit) .editor-head .editor-back{display:none}
+  .lib.wide-edit .editor-head{display:flex;align-items:center;gap:10px}
+}
+@media (max-width:760px){.editor-head .editor-back{width:44px;height:44px}}
 .home-up .chev{width:20px;height:20px}
 .home-empty{text-align:center;padding:30px 0}
 .tile{position:relative}
