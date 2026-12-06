@@ -6829,9 +6829,11 @@ const VICO = {
   training: '<svg viewBox="0 0 24 24"><rect x="4" y="8" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v11M8 14l2 2 3-4"/></svg>',
 };
 let chipJump = false;   // раздел выбран во всплывающем списке (☰): полоску разделов прокрутить к его чипу; от простых нажатий на чипы она не двигается
+let railTileMarkup = '';
 function renderRail() {
   document.body.classList.toggle('desk-tiles', deskTiles());
   if (deskTiles() && !S.secSheet) { renderRailTiles(); return; }
+  railTileMarkup = '';
   const { c, d } = sectionCounts();
   const favN = [...S.notes.values()].filter(n => n.pinned).length;
   const virt = (id, ico, n, label = VIRTUAL[id]) => `<button class="sec virt" data-sec="${id}" aria-current="${S.section === id}"><span class="ico" aria-hidden="true">${ico}</span><span class="name">${label}</span>${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
@@ -7270,8 +7272,12 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-addt
 function renderRailTiles() {
   const rq = reviewQueue(), ctx = railCtx(), atTop = ctx === homeRoot();
   const sec = ctx ? S.sections.get(ctx) : null, list = kids(ctx);
-  $('#rail').innerHTML = `<div class="rail-tiles">${atTop ? trainBarHtml(rq.due.length + rq.fresh.length, answeredToday()) + homeLinksHtml(true) : `<div class="rail-up"${scAttr(ctx)}><button class="home-up" data-rail-up="1" aria-label="${tt('home.up')}" title="${tt('home.up')}">${CH_L}</button><button class="ttl-up${S.section === ctx ? ' cur' : ''}" data-sec="${esc(ctx)}">${esc(sec?.title || '')}</button></div>`}`
+  const html = `<div class="rail-tiles">${atTop ? trainBarHtml(rq.due.length + rq.fresh.length, answeredToday()) + homeLinksHtml(true) : `<div class="rail-up"${scAttr(ctx)}><button class="home-up" data-rail-up="1" aria-label="${tt('home.up')}" title="${tt('home.up')}">${CH_L}</button><button class="ttl-up${S.section === ctx ? ' cur' : ''}" data-sec="${esc(ctx)}">${esc(sec?.title || '')}</button></div>`}`
     + tileUpZone(ctx) + (list.length || S.canWrite ? `<div class="tiles">${list.map(x => secTileHtml(x, rq, false)).join('')}${S.canWrite ? (atTop ? addTopTile() : addSubTile(ctx)) : ''}</div>` : '') + `</div>`;
+  // A sync update with the same tiles must preserve the active drag target.
+  if (html === railTileMarkup) return;
+  railTileMarkup = html;
+  $('#rail').innerHTML = html;
 }
 const firstNoteAction = () => window.NOTES_FLAVOR === 'public' && S.canWrite && S.loaded.settings &&
   S.loaded.sections && !S.guestBusy && S.section === 'all' && !S.tag && !S.notes.size && !S.sections.size && !S.trash.size;
