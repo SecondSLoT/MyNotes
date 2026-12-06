@@ -3078,7 +3078,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
   body.editing .lib{height:100%}
   body.kb{overflow:hidden}
   body.kb .app{height:var(--vvh,100%);transform:translateY(var(--vvt,0px))}}
-.items{overflow:auto;flex:1;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.items{--home-action-size:3.125rem;overflow:auto;flex:1;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .rail{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
 .item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding-block:11px;padding-inline:16px;color:var(--ink)}
 .item:hover{background:var(--surface)}
@@ -3322,8 +3322,6 @@ button.tag{border:0;background:none;padding:0}
 .img-acts button:active{background:var(--accent-soft)}
 .img-acts .danger{color:var(--again)}
 .grip-host{position:relative}
-.md img[width],.visual img[width]{height:auto}
-.visual img{cursor:pointer;display:inline-block;vertical-align:bottom;max-width:calc(100% - 6px)}   /* строчное изображение: курсор после него — справа снизу, как в документе */.visual img.vsel{outline:3px solid var(--accent);outline-offset:2px}
 .doc{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-inline:clamp(16px,4vw,40px)}
 .doc h1{font:600 clamp(20px,2.4vw,26px)/1.25 var(--f-display);letter-spacing:-.005em;margin:10px 0 12px;text-wrap:balance;overflow-wrap:anywhere}
 .tagrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 14px}
@@ -3392,6 +3390,8 @@ button.tag{border:0;background:none;padding:0}
 .hljs-title,.hljs-type,.hljs-class .hljs-title,.hljs-title.class_{color:var(--hl-type)}
 .hljs-attr,.hljs-attribute,.hljs-meta,.hljs-name,.hljs-tag{color:var(--hl-attr)}
 
+.md img[width],.visual img[width]{height:auto}
+.visual img{cursor:pointer;display:inline-block;vertical-align:bottom;max-width:calc(100% - 6px)}   /* строчное изображение: курсор после него — справа снизу, как в документе */.visual img.vsel{outline:3px solid var(--accent);outline-offset:2px}
 blockquote[data-callout]{--callout-color:var(--tc-blue)}
 blockquote[data-callout="TIP"]{--callout-color:var(--tc-green)}
 blockquote[data-callout="WARNING"]{--callout-color:var(--tc-orange)}
@@ -4041,7 +4041,7 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .tl-grp[data-sc] .fico{fill:color-mix(in srgb,var(--sc) 22%,var(--raised));stroke:var(--sc)}
 .tl-gname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tl-sentinel{height:1px}
-.home-bar{--home-action-size:3.125rem;position:fixed;left:0;right:0;bottom:0;z-index:11;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none}   /* без подложки (08.11): кнопки сами плотные */
+.home-bar{position:fixed;left:0;right:0;bottom:0;z-index:11;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none}   /* без подложки (08.11): кнопки сами плотные */
 .home-bar .btn{pointer-events:auto;box-shadow:var(--sh-pop)}
 /* планшет / узкое окно (761–1100, 12.11): плитки в колонке списка, заметка рядом — кнопки внизу только под колонкой списка, а не поверх заметки */
 @media (min-width:761px) and (max-width:1100px){.home-bar{position:sticky;left:auto;right:auto;margin:0 -12px}}
@@ -4251,6 +4251,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   #new-note:hover{border-color:var(--accent);filter:brightness(1.05)}
 
   #items{padding-bottom:84px}
+  #items:has(.home-bar){padding-bottom:calc(var(--home-action-size) + 30px + env(safe-area-inset-bottom,0px))}
 }
 :root[data-skin="play"] .row-item{border-bottom:0}
 :root[data-skin="play"] .item{margin-block:4px}
