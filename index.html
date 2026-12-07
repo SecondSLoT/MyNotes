@@ -249,9 +249,9 @@ window.STR = {
   'voice.unsupported': 'Запись аудио недоступна в этом браузере',
   'voice.permission': 'Разреши доступ к микрофону в настройках браузера и попробуй снова',
   'voice.start.failed': 'Не удалось включить микрофон. Проверь, что он подключён и доступен браузеру',
-  'voice.silent': 'Почти не слышно звука. Проверь выбранный микрофон и уровень входа в настройках звука.',
-  'voice.preview.failed': 'Браузер не смог воспроизвести запись. Можно сохранить её и открыть на другом устройстве.',
-  'voice.play.manual': 'Нажми «Воспроизвести» в плеере.',
+  'voice.silent': 'Почти не слышно звука. Проверь выбранный микрофон и уровень входа в настройках звука',
+  'voice.preview.failed': 'Браузер не смог воспроизвести запись. Можно сохранить её и открыть на другом устройстве',
+  'voice.play.manual': 'Нажми «Воспроизвести» в плеере',
   'voice.empty': 'Микрофон не передал аудио. Попробуй записать ещё раз',
   'voice.discard': 'Удалить эту запись?',
   'voice.interrupted': 'Запись прервалась. Можно сохранить то, что успело записаться',
@@ -458,7 +458,6 @@ window.STR = {
   'my.cheatsheet.failed': 'Не получилось обновить структуру разделов',
   'trash.move.failed': 'Не всё удалось переместить в корзину',
   'trash.restore.failed': 'Не удалось вернуть раздел заметки — попробуй ещё раз',
-  'trash.purge.foreign': 'Удалить навсегда заметку общего раздела может только его владелец',
 
   // ===== Меню заметки
   'sec.top.lower': 'верхний уровень',
@@ -495,6 +494,8 @@ window.STR = {
   'md.file.export': 'Скачать как .md',
   'md.file.invalid': 'Выбери текстовый файл .md или .markdown в UTF-8 длиной до 500 000 символов',
   'md.file.section': 'Раздел удалён. Выбери другой раздел',
+  'tpl.resume.draft': 'Продолжить черновик «{title}»',
+  'tpl.saving': 'Сохраняю шаблон…',
   'tpl.menu': 'Сохранить как шаблон',
   'tpl.title': 'Шаблоны заметок',
   'tpl.preview': 'Посмотреть пример',
@@ -695,7 +696,7 @@ window.STR = {
   'heading.expand': 'Развернуть раздел «{title}»',
   'heading.copy': 'Скопировать ссылку на заголовок',
   'heading.copied': 'Ссылка на заголовок скопирована',
-  'link.purge.warn': 'В других заметках останутся ссылки на удалённые записи.',
+  'link.purge.warn': 'В других заметках останутся ссылки на удалённые записи',
   'link.trash.warn': 'После переноса в корзину перестанут открываться ссылки из других заметок. Продолжить?',
   'link.heading.warn': 'На удаляемый заголовок ведёт ссылка. После удаления по ней откроется только сама заметка. Продолжить?',
   'heading.missing': 'Заголовок не найден',
@@ -913,6 +914,11 @@ window.STR = {
   'sync.edit.conflict': 'Заметку «{title}» за это время изменили на другом устройстве в тех же местах — там осталась та версия, а твоя сохранена рядом копией',
   'sync.edit.copy': '{title} (моя версия)',
   'sync.conflict.kept': 'Заметку «{title}» ты удалил, но за это время её изменили на другом устройстве — она осталась, с той правкой',
+  'tr.tags.empty': 'В выбранных разделах нет карточек с этими тегами',
+  'tr.tags.clear': 'Снять теги',
+  'tr.resume.ask': 'Продолжить текущую тренировку?',
+  'tr.resume.new': 'Начать новую',
+  'tr.resume.continue': 'Продолжить',
   'tr.today': 'Повторение на сегодня',
   'tr.today.help': 'Карточки, у которых подошёл срок, плюс порция новых. Оценка «знаю» отодвигает карточку дальше и дальше — насколько, зависит от того, как легко она тебе даётся',
   'tr.due': 'к повторению: <b>{n}</b>',
@@ -1303,18 +1309,23 @@ window.STR = {
   'imp.file.newattachments': 'Вложений, которых здесь ещё нет: {n}. Для загрузки документов нужен Pro',
   'imp.file.newimg': 'Изображений, которых здесь ещё нет: {n} — загрузятся при импорте',
   'imp.file.noimg': '<b>Сейчас не загрузятся</b> — нужна загрузка изображений (⚙ → «Изображения»), без неё в заметках останутся прежние ссылки',
-  'imp.plan': '<b>В бесплатной версии — до {limit} заметок.</b>\n    Новых в файле: {fresh}, места осталось: {room}. С Pro импортируется всё',
+  'imp.plan': '<b>В бесплатной версии — до {limit} заметок.</b>\n    Новых и восстанавливаемых заметок: {fresh}, места осталось: {room}. С Pro импортируется всё',
   'plan.trial.try': 'Попробовать Pro — {n} дней бесплатно',
   'imp.plan.room': 'Или импортируй только {n} самых свежих (по дате изменения) — кнопкой ниже, остальное подождёт Pro',
   'imp.plan.full': 'Места для новых заметок нет: удали ненужные или оформи Pro',
   'imp.new': 'Новых заметок: {n}',
   'imp.same.already': ', уже совпадают с сайтом: {n}',
   'imp.safe': 'Ничего на сайте не перезапишется',
+  'imp.safe.notes': 'Существующие заметки останутся без изменений',
+  'imp.settings.use': 'Применить настройки из копии',
+  'imp.settings.diff': 'Настройки в копии отличаются от текущих',
   'imp.diff.title': 'название',
   'imp.diff.body': 'текст',
   'imp.diff.section': 'раздел',
   'imp.diff.tags': 'теги',
   'imp.diff.train': 'тренировка',
+  'imp.diff.restore': 'здесь в корзине, в файле в списке заметок',
+  'imp.diff.trash': 'здесь в списке заметок, в файле в корзине',
   'imp.diff.rename': '→ в файле «{title}»',
   'imp.diff': 'отличается: {what}',
   'imp.extra.secs': 'названия разделов: {n} ({list})',
@@ -1424,10 +1435,13 @@ window.STR = {
   'imp.r.bad': 'повреждённых записей пропущено: {n}',
   'imp.restored': 'Из копии',
   'imp.r.done': 'Готово: {list}',
+  'imp.r.settings': 'настройки из копии применены',
+  'imp.r.restored': 'восстановлено из корзины: {n}',
   'imp.r.failed': 'Импорт прервался: {why}. Можно выбрать файл и запустить ещё раз',
   'enex.none': 'В выбранном нет файлов .enex из Evernote',
   'zip.reading': 'Читаю архив…',
   'backup.bad': 'Это не похоже на файл резервной копии заметок',
+  'backup.reading': 'Читаю резервную копию…',
   'imp.running': 'Импортирую…',
 
   // ===== Настройки → Изображения (GitHub, MyNotes)
@@ -1478,6 +1492,9 @@ window.STR = {
   // ===== Общие разделы: совместная работа
   'sp.ro.expired': 'Pro у владельца раздела закончился — пока можно только читать',
   'sp.ro': 'В этом общем разделе ты только читаешь',
+  'sp.reader.read.only': 'Только чтение',
+  'sp.access.lost': 'Доступ к разделу «{title}» прекращён',
+  'sp.access.draft': 'Доступ к разделу «{title}» прекращён. Твой текст сохранён в черновике новой заметки',
   'sp.lost.copy': 'Править этот общий раздел тебе больше нельзя — твой текст сохранён копией в разделе «{sec}»',
   'sp.lost.open': 'Открыть',
   'plan.now.pro': 'Pro уже включён — можно продолжать',
@@ -1510,6 +1527,7 @@ window.STR = {
   'sp.del.owner': 'Удалять в общем разделе может только его владелец',
   'sp.made': 'Раздел стал общим — теперь пригласи участников',
   'sp.inv.copied': 'Приглашение скопировано',
+  'sp.inv.copy.failed': 'Не удалось скопировать приглашение. Скопируй выделенную ссылку вручную',
   'sp.inv.revoked': 'Приглашение отозвано',
   'sp.role.changed': 'Роль изменена',
   'sp.kicked': 'Участник убран',
@@ -1540,7 +1558,8 @@ window.STR = {
   'spm.hint.note': 'Её увидят все участники раздела. Удалить навсегда сможет только владелец, забрать обратно — только копией. Изображения скопируются к владельцу, история версий перейдёт вместе с заметкой, ссылки на чтение (если были) отключатся',
   'spm.moving': 'Переношу…',
   'spm.done': 'Перенесено в общий раздел «{title}»',
-  'join.bad': 'Приглашение не работает',
+  'join.unavailable': 'Приглашение больше не действует. Попроси владельца прислать новую ссылку',
+  'join.retry.hint': 'Не удалось загрузить приглашение. Попробуй ещё раз',
   'join.title': 'Приглашение в общий раздел',
   'join.text.edit': '<b>{owner}</b> приглашает тебя читать и редактировать раздел «{title}»',
   'join.text.read': '<b>{owner}</b> приглашает тебя читать раздел «{title}»',
@@ -1559,7 +1578,8 @@ window.STR = {
   'loading': 'Загружаю…',
   'share.toggle': 'Ссылка для чтения',
   'share.hint.note': 'Кто угодно со ссылкой может читать — без входа и без аккаунта. Отключишь — ссылка перестанет работать',
-  'share.hint.sec': 'Кто угодно со ссылкой может читать — без входа и без аккаунта. Видны все заметки раздела и его подразделов, кроме корзины. Отключишь — ссылка перестанет работать',
+  'share.through.sections': 'Эта заметка также доступна по ссылкам разделов. Выбери раздел, чтобы управлять его ссылкой',
+  'share.hint.sec': 'Кто угодно со ссылкой может читать — без входа и без аккаунта. Видны все заметки раздела и подразделов, кроме корзины. Если отключить эту ссылку, доступ через неё пропадёт ко всему разделу и подразделам',
   'share.link': 'Ссылка',
   'share.preview': 'Открыть, как увидят другие',
   'share.turning.on': 'Включаю…',
@@ -3233,11 +3253,11 @@ button.tchip-t:hover{text-decoration:underline}
 .chip-manage{color:var(--muted);border-style:dashed}
 .chip-more{color:var(--accent);font-weight:600}
 .bulkbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
-dialog.trash-purge-sheet{box-sizing:border-box;margin:auto;width:min(440px,calc(100% - 32px));padding:20px;overflow:auto}
-.trash-purge-sheet:not([open]){display:none}
-.trash-purge-sheet::backdrop{background:rgba(0,0,0,.45)}
-.trash-purge-sheet h2{margin:0 0 14px;overflow-wrap:anywhere}
-.trash-purge-sheet .bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+dialog.action-confirm-sheet{box-sizing:border-box;margin:auto;width:min(440px,calc(100% - 32px));padding:20px;overflow:auto}
+.action-confirm-sheet:not([open]){display:none}
+.action-confirm-sheet::backdrop{background:rgba(0,0,0,.45)}
+.action-confirm-sheet h2{margin:0 0 14px;overflow-wrap:anywhere}
+.action-confirm-sheet .bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .bulk-sections{margin:0;padding:2px 10px 6px 26px;max-height:min(24vh,140px);overflow:auto;overflow-wrap:anywhere;color:var(--muted);font-size:13px}
 .bulkbar .btn{padding:4px 10px;font-size:13px}
 .bulkbar .bcount{font-size:13px;margin-right:auto;color:var(--ink)}
@@ -5080,7 +5100,7 @@ function askPurge(ids, anchor, filtered = false) {
     : tt(filtered ? 'trash.empty.ask.filtered' : 'trash.empty.ask', { n: notes.length });
   const selector = anchor.id ? '#' + CSS.escape(anchor.id) : `[data-purge="${CSS.escape(targets[0])}"]`;
   const dialog = document.createElement('dialog');
-  dialog.className = 'help-sheet trash-purge-sheet';
+  dialog.className = 'help-sheet action-confirm-sheet';
   dialog.id = 'trash-purge-dialog';
   dialog.setAttribute('aria-labelledby', 'trash-purge-title');
   dialog.innerHTML = `<form method="dialog">
@@ -6671,7 +6691,7 @@ function markTerms(root, Q, find) {   // find — поиск в заметке: 
 function unmarkFind(root) { root.querySelectorAll('span.fmk').forEach(s => s.replaceWith(document.createTextNode(s.textContent))); root.normalize(); }
 /* поиск внутри открытой заметки (27.10): 🔍 у заметки или Ctrl/⌘+F; совпадения — с теми же словоформами, что общий поиск, и в коде тоже */
 function matchEditButton() {
-  return S.canWrite ? `<button class="icon-btn hit-edit" type="button" aria-label="${tt('note.edit')}" title="${tt('note.edit')}">${VICO.pencil}</button>` : '';
+  return S.canWrite && canEditIn(spaceOfNote(S.notes.get(S.noteId))) ? `<button class="icon-btn hit-edit" type="button" aria-label="${tt('note.edit')}" title="${tt('note.edit')}">${VICO.pencil}</button>` : '';
 }
 function openFind(restore) {
   const md = $('#md'), n = S.notes.get(S.noteId); if (!md || !n || S.editing) return;
@@ -6690,7 +6710,7 @@ function openFind(restore) {
     unmarkFind(md); marks = []; cur = 0;
     const q = currentQuery = inp.value.trim();
     if (q) { markTerms(md, parseQuery(q), true); marks = [...md.querySelectorAll('span.fmk mark')]; }
-    const match = anchor && marks.findIndex(mark => isMatchAt(md, mark, anchor));
+    const match = anchor && findAnchoredMatch(md, marks, anchor);
     if (anchor && match < 0) cur = -1;
     bar.querySelectorAll('[data-f="1"],[data-f="-1"]').forEach(b => b.disabled = marks.length < (cur < 0 ? 1 : 2));
     cnt.textContent = !q ? '' : marks.length ? tt('find.remaining', { n: marks.length }) : tt('find.none');
@@ -7921,7 +7941,7 @@ function dataPanelHtml() {
     ${H[1]}
     <div class="bar">
       <button class="btn" id="data-export">${tt('backup.save')}</button>
-      <label class="btn u-ptr" for="data-file" >${tt('backup.load')}</label>
+      <button class="btn" type="button" id="data-load" ${D.busy ? 'disabled' : ''}>${tt('backup.load')}</button>
       <input type="file" id="data-file" accept=".zip,.json,application/zip,application/json" hidden>
     </div>
     <div class="bar"><button class="btn" type="button" id="md-import">${tt('md.file.import')}</button></div>
@@ -7940,7 +7960,7 @@ function dataPanelHtml() {
       <select id="backup-every" class="ctl">${[['week', tt('backup.every.week')], ['month', tt('backup.every.month')], ['off', tt('backup.every.off')]].map(([v, l]) => `<option value="${v}" ${c.every === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
 `; })()}
     ${D.pending ? importConfirmHtml(D.pending, D.diff) : ''}
-    ${D.status ? `<p class="hint u-mt10" >${esc(D.status)}</p>` : ''}
+    ${D.status ? `<p class="hint u-mt10" id="data-import-status" role="status" tabindex="-1">${esc(D.status)}</p>` : ''}
   </details>`;
 }
 function accountPanelHtml() {
@@ -8017,9 +8037,17 @@ function sanitizeBackup(d) {
   if (!isObj(d.log)) delete d.log;
   return d;
 }
+function backupValueKey(value) {
+  return JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
+    ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
+}
+function backupSettingsDiffer(settings) {
+  return !!S.uid && Object.entries(settings || {}).some(([key, value]) =>
+    !(key === 'trainIntroDone' && S.settings?.trainIntroDone) && backupValueKey(value) !== backupValueKey(S.settings?.[key]));
+}
 function importDiff(d) {
   const sameNote = (a, b) => a.title === b.title && bodyKey(a.body) === bodyKey(b.body) && a.section === b.section
-    && !!a.ref === !!b.ref && (a.tags || []).join('\u0001') === (b.tags || []).join('\u0001') && exactKey(a.exactAnswer) === exactKey(b.exactAnswer);
+    && !!a.deleted === !!b.deleted && !!a.ref === !!b.ref && (a.tags || []).join('\u0001') === (b.tags || []).join('\u0001') && exactKey(a.exactAnswer) === exactKey(b.exactAnswer);
   const notes = [], same = [];
   let fresh = 0;
   for (const n of d.notes) {
@@ -8030,7 +8058,7 @@ function importDiff(d) {
   }
   const secs = d.sections.filter(sc => { const c = S.sections.get(sc.id); return c && c.title !== sc.title; });
   const srs = Object.entries(d.srs || {}).filter(([id, v]) => { const c = S.srs.get(id); return c && JSON.stringify(c) !== JSON.stringify(v); }).map(([id]) => id);
-  return { notes, same, fresh, secs, srs, newSecs: d.sections.filter(sc => !S.sections.has(sc.id)).length };
+  return { notes, same, fresh, secs, srs, settings: backupSettingsDiffer(d.settings), newSecs: d.sections.filter(sc => !S.sections.has(sc.id)).length };
 }
 function importConfirmHtml(d, X) {
   const nSrs = Object.keys(d.srs || {}).length;
@@ -8045,7 +8073,7 @@ function importConfirmHtml(d, X) {
   return planImportHtml(d) + importConfirmBody(d, X, head, conflicts);
 }
 // импорт больше лимита Free: предложить Pro (14 дней бесплатно) — или импортировать только самые свежие, сколько влезает
-const importFresh = d => d.notes.filter(n => !S.notes.has(n.id) && !S.trash.has(n.id) && !n.deleted);
+const importFresh = d => d.notes.filter(n => !S.notes.has(n.id) && !n.deleted);
 const importRoom = () => planOn() && !S.plan.pro ? Math.max(0, planLimit('notes') - planUsed('notes')) : Infinity;
 function planImportHtml(d) {
   const fresh = importFresh(d).length, room = importRoom();
@@ -8057,8 +8085,10 @@ function planImportHtml(d) {
 }
 function importConfirmBody(d, X, head, conflicts) {
   const G = !!d.guest;   // перенос заметок, созданных без входа: не «файл» и «сайт», а «без входа» и «аккаунт» (15.11)
+  const settings = X.settings ? `<label class="pay-auto u-m0-10"><input type="checkbox" id="data-import-settings" ${S.dataPanel?.useSettings ? 'checked' : ''} aria-describedby="data-import-settings-hint"><span>${tt('imp.settings.use')} <small id="data-import-settings-hint" class="u-blk">${tt('imp.settings.diff')}</small></span></label>` : '';
   if (!conflicts) {
-    return `<div class="confirm imp-box"><p class="u-m0-10">${head}. ${tt('imp.new', { n: X.fresh })}${X.same.length ? tt(G ? 'guest.imp.same.already' : 'imp.same.already', { n: X.same.length }) : ''}. ${tt(G ? 'guest.imp.safe' : 'imp.safe')}</p>
+    return `<div class="confirm imp-box"><p class="u-m0-10" id="data-import-preview" tabindex="-1">${head}. ${tt('imp.new', { n: X.fresh })}${X.same.length ? tt(G ? 'guest.imp.same.already' : 'imp.same.already', { n: X.same.length }) : ''}. ${tt(G ? 'guest.imp.safe' : X.settings ? 'imp.safe.notes' : 'imp.safe')}</p>
+      ${settings}
       <div class="bar"><button class="btn primary" id="data-import-go" data-mode="replace">${tt(G ? 'guest.imp.go' : 'imp.go')}</button><button class="btn" id="data-import-cancel">${tt('btn.cancel')}</button></div></div>`;
   }
   const secTitle = id => S.sections.get(id)?.title || d.sections.find(s => s.id === id)?.title || id;
@@ -8070,6 +8100,7 @@ function importConfirmBody(d, X, head, conflicts) {
     if (c.site.section !== c.file.section) what.push(tt('imp.diff.section'));
     if ((c.site.tags || []).join() !== (c.file.tags || []).join()) what.push(tt('imp.diff.tags'));
     if (!!c.site.ref !== !!c.file.ref) what.push(tt('imp.diff.train'));
+    if (!!c.site.deleted !== !!c.file.deleted) what.push(tt(c.site.deleted ? 'imp.diff.restore' : 'imp.diff.trash'));
     const rename = c.site.title !== c.file.title ? ` <span class="hint">${tt(G ? 'guest.imp.rename' : 'imp.diff.rename', { title: esc(c.file.title) })}</span>` : '';
     return `<li><b>${esc(c.site.title)}</b>${rename} <span class="hint">· ${esc(secTitle(c.site.section))} · ${tt('imp.diff', { what: what.join(', ') })}</span></li>`;
   }).join('');
@@ -8079,10 +8110,11 @@ function importConfirmBody(d, X, head, conflicts) {
   const differs = [X.notes.length ? tt('imp.differ', { n: X.notes.length }) : '',
     extra.length ? tt('imp.differ.extra', { list: extra.join('; ') }) : ''].filter(Boolean).join('. ');
   return `<div class="confirm imp-box imp-conflict">
-    <p class="u-m0-6"><b>${tt(G ? 'guest.imp.conflict' : 'imp.conflict')}</b></p>
+    <p class="u-m0-6" id="data-import-preview" tabindex="-1"><b>${tt(G ? 'guest.imp.conflict' : 'imp.conflict')}</b></p>
     <p class="u-m0-8">${head}. ${tt('imp.new', { n: X.fresh })}${X.newSecs ? tt('imp.new.secs', { n: X.newSecs }) : ''}${X.same.length ? tt(G ? 'guest.imp.same' : 'imp.same', { n: X.same.length }) : ''}${differs ? '. ' + differs : ''}</p>
     ${X.notes.length ? `<details class="u-m0-10"><summary class="u-sum u-fw5">${tt('imp.show', { n: X.notes.length })}</summary><ul class="imp-list">${rows}</ul></details>` : ''}
     <p class="hint u-m0-10">${tt(G ? 'guest.imp.note' : 'imp.note')}</p>
+    ${settings}
     <div class="bar u-wrap" >
       <button class="btn primary" id="data-import-go" data-mode="replace">${tt(G ? 'guest.imp.replace' : 'imp.replace')}</button>
       <button class="btn" id="data-import-keep" data-mode="keep">${tt(G ? 'guest.imp.keep' : 'imp.keep')}</button>
@@ -8630,7 +8662,9 @@ async function importRun(d, X, mode, say, opts = {}) {
       secs = secs.filter(sc => S.sections.has(sc.id) || need.has(sc.id));
     } }
   const srs = Object.entries(d.srs || {}).filter(([id, v]) => (S.notes.has(baseId(id)) || S.trash.has(baseId(id)) || notes.some(n => n.id === baseId(id))) && (!S.srs.has(id) || (!keep && JSON.stringify(S.srs.get(id)) !== JSON.stringify(v))));
-  const settings = d.settings && (!keep || opts.fresh || !S.settings || !Object.keys(S.settings).length) ? d.settings : null;
+  const settings = S.uid && (opts.useSettings || opts.fresh) && backupSettingsDiffer(d.settings) ? d.settings : null;
+  const conflicts = new Map(X.notes.map(note => [note.id, note]));
+  const restored = notes.filter(n => !n.deleted && conflicts.get(n.id)?.site.deleted).length;
   say(tt(d.guest ? 'guest.imp.running' : 'imp.running'));
   // изображения из Evernote: загрузить туда же, куда обычные изображения заметок, и подставить ссылки
   // и изображения из архива копии, которых нет в этом аккаунте (zipToBackup)
@@ -8693,7 +8727,11 @@ async function importRun(d, X, mode, say, opts = {}) {
     await inChunks(notes, n => S.db.collection('notes').doc(n.id).set(strip(n)));
     if (S.uid) {
       await inChunks(srs, ([id, v]) => srsCol().doc(id).set(v));
-      if (settings) await S.db.doc(`data/users/${S.uid}/settings`).set(S.settings.trainIntroDone ? { ...settings, trainIntroDone: true } : settings);
+      if (settings) {
+        const next = { ...S.settings, ...settings };
+        if (S.settings.trainIntroDone) next.trainIntroDone = true;
+        await S.db.doc(`data/users/${S.uid}/settings`).set(next);
+      }
       // журнал ответов (статистика, серия дней): берём только дни, которых здесь ещё нет, — повторная загрузка и загрузка в тот же аккаунт ничего не задваивают
       for (const [m, x] of Object.entries(d.log || {})) {
         if (!/^\d{4}-\d\d$/.test(m)) continue;
@@ -8704,10 +8742,12 @@ async function importRun(d, X, mode, say, opts = {}) {
         S.srsLogRaw.set(id, next); rebuildLog(); await logCol().doc(id).set(next);
       }
     }
-    const added = notes.filter(n => !X.notes.some(c => c.id === n.id)).length;
-    const replaced = notes.length - added;
+    const added = notes.filter(n => !conflicts.has(n.id)).length;
+    const replaced = notes.length - added - restored;
     const parts = [tt('imp.r.added', { n: added })];
     if (replaced) parts.push(tt('imp.r.replaced', { n: replaced }));
+    if (restored) parts.push(tt('imp.r.restored', { n: restored }));
+    if (settings) parts.push(tt('imp.r.settings'));
     if (keep && X.notes.length) parts.push(tt(d.guest ? 'guest.imp.r.kept' : 'imp.r.kept', { n: X.notes.length }));
     if (secs.length) parts.push(tt('imp.r.secs', { n: secs.length }));
     if (srs.length) parts.push(tt('imp.r.srs', { n: srs.length }));
@@ -8755,6 +8795,7 @@ function wireDataPanel() {
   $('#data-export').onclick = saveBackup;
   $('#backup-every') && ($('#backup-every').onchange = e => { backupSet('schedule', { every: e.target.value }); renderList(); });
   const enexImport = async (list, e) => {
+    if (S.dataPanel?.busy) { e.target.value = ''; return; }
     const fs = [...list].filter(f => /\.enex$/i.test(f.name) && !f.name.startsWith('._') && !/(^|\/)__MACOSX\//.test(f.webkitRelativePath || ''));
     e.target.value = '';
     if (!fs.length) { S.dataPanel = { status: tt('enex.none') }; renderProg(); return; }
@@ -8770,25 +8811,49 @@ function wireDataPanel() {
   };
   $('#data-dir').onchange = e => enexImport(e.target.files, e);
   $('#data-enex').onchange = e => enexImport(e.target.files, e);
-  $('#data-file').onchange = async e => {
-    // поле запоминаем сразу: после await у события может уже не быть target (Chromium CI 13.11 — «не похоже на файл копии» у правильного архива)
-    const inp = e.currentTarget || e.target, f = inp.files[0]; if (!f) return;
-    if ([...inp.files].some(x => /\.enex$/i.test(x.name))) return enexImport(inp.files, e);
+  const showDataState = (state, focus) => {
+    S.dataPanel = state; S.dataOpen = true;
+    if (S.mode !== 'prog') return;
+    renderProg();
+    const target = focus && document.getElementById(focus);
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: focus === 'data-load' ? 'nearest' : 'center' });
+    }
+  };
+  const input = $('#data-file'), upload = $('#data-load');
+  upload.onclick = () => input.click();
+  input.oncancel = () => { if (S.mode === 'prog') $('#data-load')?.focus(); };
+  input.onchange = async () => {
+    const file = input.files[0]; if (!file || S.dataPanel?.busy) return;
+    if (/\.enex$/i.test(file.name)) return enexImport(input.files, { target: input });
+    input.value = '';
+    const zipped = /\.zip$/i.test(file.name) || /zip/.test(file.type);
+    showDataState({ busy: true, status: tt(zipped ? 'zip.reading' : 'backup.reading') });
     try {
-      let d;
-      if (/\.zip$/i.test(f.name) || /zip/.test(f.type)) { S.dataPanel = { status: tt('zip.reading') }; renderProg(); d = await zipToBackup(f); }
-      else d = JSON.parse(await f.text());
+      const d = zipped ? await zipToBackup(file) : JSON.parse(await file.text());
       if (!d || d.format !== 'android-notes' || !Array.isArray(d.notes) || !Array.isArray(d.sections)) throw new Error('format');
       sanitizeBackup(d);
-      inp.value = '';
-      S.dataPanel = { pending: d, diff: importDiff(d) }; S.dataOpen = true; renderProg();
-    } catch (err) { console.warn('backup load', err); S.dataPanel = { status: tt('backup.bad') }; renderProg(); }
+      showDataState({ pending: d, diff: importDiff(d) }, 'data-import-preview');
+    } catch (err) {
+      console.warn('backup load', err);
+      showDataState({ status: tt('backup.bad') }, 'data-load');
+    }
   };
-  $('#data-import-cancel') && ($('#data-import-cancel').onclick = () => { S.dataPanel = null; renderProg(); });
+  const importSettings = $('#data-import-settings');
+  if (importSettings) importSettings.onchange = () => { S.dataPanel.useSettings = importSettings.checked; };
+  $('#data-import-cancel') && ($('#data-import-cancel').onclick = () => showDataState(null, 'data-load'));
   const runImport = async mode => {
-    const d = S.dataPanel.pending;
-    const r = await importRun(d, S.dataPanel.diff, mode, st => { S.dataPanel = { status: st }; renderProg(); });
+    const { pending: d, useSettings } = S.dataPanel;
+    let r;
+    try {
+      r = await importRun(d, importDiff(d), mode, status => showDataState({ status, busy: true }), { useSettings });
+    } catch (err) {
+      showDataState({ status: tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }) }, 'data-load');
+      return;
+    }
     if (d.guest) guestAfterImport(r);   // это были заметки, созданные без входа: перенеслись все — убрать их с устройства
+    showDataState({ status: r.text }, r.ok ? 'data-import-status' : 'data-load');
   };
   $('#imp-trial') && ($('#imp-trial').onclick = () => startTrial($('#imp-trial'), () => renderProg()));
   $('#data-import-go') && ($('#data-import-go').onclick = () => runImport('replace'));
@@ -9092,9 +9157,10 @@ function refreshTagViews() {
 }
 function tagRowHtml(id, ctx) {
   const n = S.notes.get(id); if (!n) return '';
+  const canEdit = S.canWrite && canEditIn(spaceOfNote(n));
   const editing = S.tagEdit && S.tagEdit.id === id && S.tagEdit.ctx === ctx;
-  const chip = t => tagChipHtml(t, { filter: ctx === 'reader', remove: S.canWrite });
-  return `<div class="tagrow" data-tagrow="${esc(id)}" data-ctx="${ctx}">${(n.tags || []).map(chip).join('')}${S.canWrite ? (editing
+  const chip = t => tagChipHtml(t, { filter: ctx === 'reader', remove: canEdit });
+  return `<div class="tagrow" data-tagrow="${esc(id)}" data-ctx="${ctx}">${(n.tags || []).map(chip).join('')}${canEdit ? (editing
     ? `<span class="tag-input-wrap"><input class="tag-input" data-tag-input value="${esc(S.tagEdit.value || '')}" placeholder="${tt('tag.input')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${tt('tag.add.label')}"><span class="tag-sugg" role="listbox"></span></span>`
     : `<button class="tag-add" data-tag-open>${tt('tag.add')}</button>`) : ''}</div>`;
 }
@@ -9686,7 +9752,7 @@ menuEl.addEventListener('click', async e => {
     else if (act === 'sec-sub') { S.menu.mode = 'sub'; renderMenu(); }
     else if (act === 'sec-move') { S.menu.mode = 'moveTo'; renderMenu(); }
     else if (act === 'sec-move-to') { closeMenu(); moveFolder(id, b.dataset.to || null); }
-    else if (act === 'sec-share') { closeMenu(); openShare('section', id); }
+    else if (act === 'sec-share') { const anchor = S.menu.anchor; closeMenu(); openShare('section', id, anchor); }
     else if (act === 'sec-train') { closeMenu(); setFolderTrain(id, !S.sections.get(id)?.train); }
     else if (act === 'sec-both') { closeMenu(); if (!plusOn()) showPlanDialog('plus'); else setFolderBoth(id, !S.sections.get(id)?.both); }
     else if (act === 'sec-subsort') { closeMenu(); setSubSort(id, S.sections.get(id)?.subSort === 'title' ? 'manual' : 'title'); }
@@ -9707,7 +9773,7 @@ menuEl.addEventListener('click', async e => {
   if (act === 'md-export') { closeMenu(); const note = S.notes.get(id); if (note) exportMarkdown(note); return; }
   if (act === 'history') { closeMenu(); openHistory(id); return; }
   if (act === 'template') { const anchor = S.menu.anchor; closeMenu(); saveNoteTemplate(id, anchor); return; }
-  if (act === 'share') { closeMenu(); openShare('note', id); return; }
+  if (act === 'share') { const anchor = S.menu.anchor; closeMenu(); openShare('note', id, anchor); return; }
   if (act === 'tags') { S.menu.tags = true; renderMenu(); return; }
   if (act === 'tags-back') { S.menu.tags = false; renderMenu(); return; }
   if (act === 'goto') { closeMenu(); gotoInSection(id); return; }
@@ -9912,10 +9978,11 @@ function scrollArticleTo(el) {
 }
 let artObserver = null;
 const ART_STEP = 30, ART_CHARS = 300000;
-const artSig = (all, title) => plusOn() + '|' + S.artLimit + '|' + all.map(n => n.id + ':' + (n.updated || '') + ':' + (n.title || '').length + ':' + (n.body || '').length).join('|') + '|' + title + '|' + (S.q || '');
+const artSig = (all, title) => plusOn() + '|' + S.artLimit + '|' + all.map(n => n.id + ':' + (n.updated || '') + ':' + (n.title || '').length + ':' + (n.body || '').length + ':' + canEditIn(spaceOfNote(n))).join('|') + '|' + title + '|' + (S.q || '');
 function artNoteHtml(n, i) {
+  const readOnly = !canEditIn(spaceOfNote(n));
   return `<section class="art-note" id="art-${esc(n.id)}" data-id="${esc(n.id)}">
-      <div class="art-head"><h2><span class="num">${i + 1}.</span>${esc(noteTitle(n))}</h2><span class="art-acts"><button data-art-open="${esc(n.id)}" title="${tt('art.open.title')}">${tt('art.open')}</button>${S.canWrite ? `<button data-art-edit="${esc(n.id)}">${tt('art.edit')}</button>` : ''}</span></div>
+      <div class="art-head"><h2><span class="num">${i + 1}.</span>${esc(noteTitle(n))}</h2><span class="art-acts"><button data-art-open="${esc(n.id)}" title="${tt('art.open.title')}">${tt('art.open')}</button>${readOnly ? `<span class="hint">${tt('sp.reader.read.only')}</span>` : S.canWrite ? `<button data-art-edit="${esc(n.id)}">${tt('art.edit')}</button>` : ''}</span></div>
       <div class="md">${(n.body || '').trim() ? renderMd(n.body) : `<p class="hint">${tt('art.noanswer')}</p>`}</div>
     </section>`;
 }
@@ -10272,7 +10339,7 @@ async function openReminder(note, anchor) {
 function setupHits(box, anchor) {
   const marks = [...box.querySelectorAll('#md mark')];
   if (!marks.length) return;
-  let cur = anchor ? marks.findIndex(mark => isMatchAt($('#md'), mark, anchor)) : 0;
+  let cur = anchor ? findAnchoredMatch($('#md'), marks, anchor) : 0;
   const bar = document.createElement('div'); bar.className = 'hitbar';
   bar.innerHTML = `<span>${cur < 0 ? tt('find.remaining', { n: marks.length }) : tt('hits', { n: marks.length })}</span><button type="button" data-hit="-1" aria-label="${tt('hits.prev')}">${CH_L}</button><button type="button" data-hit="1" aria-label="${tt('hits.next')}">${CH_R}</button>` + matchEditButton();
   $('#md').before(bar);
@@ -10580,6 +10647,8 @@ function renderReader(scrollTop) {
   }
   S.readAnchor = null;
   box.dataset.readingNote = n.id;
+  const readOnly = !canEditIn(spaceOfNote(n));
+  const canEdit = S.canWrite && !readOnly;
   const s = S.srs.get(n.id); S.hitNav = null;
   const terms = S.q ? parseQuery(S.q) : null;
   const neighbours = S.section === 'recent' && S.navFrozen?.includes(n.id)
@@ -10599,14 +10668,14 @@ function renderReader(scrollTop) {
     ${window.NOTES_GUEST_DIRECT_NOTE ? '<div class="backup-bar" id="guest-reader-bar" role="status" hidden></div>' : ''}
     <div class="note-head"${scAttr(n.section)}>
     <div class="eyebrow"><button class="sec-link" id="sec-link" title="${tt('list.goto.title')}">${esc(secPath(n.section))}</button>${S.linkBack && S.notes.has(S.linkBack) ? `<button class="link-back" id="link-back" title="${tt('reader.linkback')}">← ${esc(S.notes.get(S.linkBack).title.slice(0, 40))}</button>` : ''}</div>
-    ${noteHeadingHtml(n, S.canWrite ? ` <button class="pin-btn" id="pin" aria-pressed="${!!n.pinned}" title="${tt(n.pinned ? 'note.unpin' : 'note.pin')}">${n.pinned ? '★' : '☆'}</button>` : '')}
+    ${noteHeadingHtml(n, canEdit ? ` <button class="pin-btn" id="pin" aria-pressed="${!!n.pinned}" title="${tt(n.pinned ? 'note.unpin' : 'note.pin')}">${n.pinned ? '★' : '☆'}</button>` : '')}
     <span class="note-sync-label" id="note-sync-label" hidden></span>
-    ${S.canWrite || (n.tags || []).length ? tagRowHtml(n.id, 'reader') : ''}
-    <div class="row">${srsPill(n.id)}${srsLine}
-      <span class="actions">${reminderAvailable(n) ? `<button class="btn icon-btn" id="push-reminder-open" type="button" aria-label="${tt('push.reminder')}" title="${tt('push.reminder')}">${VICO.alarm}</button>` : ''}${window.NOTES_VERSIONS && planOn() && S.canWrite ? `<button class="btn icon-btn" id="note-history-open" type="button" aria-label="${tt('note.history')}" title="${tt('note.history')}">${VICO.recent}</button>` : ''}${(n.body || '').trim() ? `<button class="btn icon-btn" id="find-in" title="${tt('find.title.key', { mod: MOD })}" aria-label="${tt('find.title')}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg></button><button class="btn icon-btn" id="stage-in" title="${tt('stage.open')}" aria-label="${tt('stage.open')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>` : ''}${n.ref && S.canWrite && isTrainFolder(n.section) ? `<button class="btn" id="unref">${tt('bulk.ref.off')}</button>` : ''}${trainable(n) && hasProgress(n.id) && S.uid ? `<button class="btn" id="relearn" title="${tt('reader.relearn.title')}">${tt('reader.relearn')}</button>` : ''}</span></div>
+    ${canEdit || (n.tags || []).length ? tagRowHtml(n.id, 'reader') : ''}
+    <div class="row">${srsPill(n.id)}${srsLine}${readOnly ? `<span class="hint" id="sp-read-only">${tt('sp.reader.read.only')}</span>` : ''}
+      <span class="actions">${reminderAvailable(n) ? `<button class="btn icon-btn" id="push-reminder-open" type="button" aria-label="${tt('push.reminder')}" title="${tt('push.reminder')}">${VICO.alarm}</button>` : ''}${window.NOTES_VERSIONS && planOn() && S.canWrite ? `<button class="btn icon-btn" id="note-history-open" type="button" aria-label="${tt('note.history')}" title="${tt('note.history')}">${VICO.recent}</button>` : ''}${(n.body || '').trim() ? `<button class="btn icon-btn" id="find-in" title="${tt('find.title.key', { mod: MOD })}" aria-label="${tt('find.title')}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg></button><button class="btn icon-btn" id="stage-in" title="${tt('stage.open')}" aria-label="${tt('stage.open')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>` : ''}${n.ref && canEdit && isTrainFolder(n.section) ? `<button class="btn" id="unref">${tt('bulk.ref.off')}</button>` : ''}${trainable(n) && hasProgress(n.id) && S.uid ? `<button class="btn" id="relearn" title="${tt('reader.relearn.title')}">${tt('reader.relearn')}</button>` : ''}</span></div>
     </div>
-    ${trainable(n) || S.canWrite ? `<div class="r-cta">${trainable(n) ? `<button class="btn primary" id="drill">${tt('reader.drill')}</button>` : ''}${S.canWrite ? `<button class="btn" id="edit" title="${tt('note.edit')}" aria-label="${tt('note.edit')}"><span class="edit-t">${tt('note.edit')}</span><span class="edit-i" aria-hidden="true">${VICO.pencil}</span></button>` : ''}</div>` : ''}
-    ${S.canWrite && getDraft(n.id) && draftDiffers(n.id, getDraft(n.id)) ? `<div class="draft-note"><span>${tt('draft.has', { time: hhmm(getDraft(n.id).ts) })}</span><button class="btn primary" id="dr-cont">${tt('draft.continue')}</button></div>` : ''}
+    ${trainable(n) || canEdit ? `<div class="r-cta">${trainable(n) ? `<button class="btn primary" id="drill">${tt('reader.drill')}</button>` : ''}${canEdit ? `<button class="btn" id="edit" title="${tt('note.edit')}" aria-label="${tt('note.edit')}"><span class="edit-t">${tt('note.edit')}</span><span class="edit-i" aria-hidden="true">${VICO.pencil}</span></button>` : ''}</div>` : ''}
+    ${canEdit && getDraft(n.id) && draftDiffers(n.id, getDraft(n.id)) ? `<div class="draft-note"><span>${tt('draft.has', { time: hhmm(getDraft(n.id).ts) })}</span><button class="btn primary" id="dr-cont">${tt('draft.continue')}</button></div>` : ''}
     <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body) : exactAnswerHtml(n.exactAnswer) || `<p class="hint">${tt('reader.noanswer')}</p>`}</div>`;
   renderNoteSyncLabel();
   if ($('#note-history-open')) $('#note-history-open').onclick = event => openHistory(n.id, event.currentTarget);
@@ -10620,7 +10689,7 @@ function renderReader(scrollTop) {
   if (localFind) openFind(match);
   else setupHits(box, match?.query === S.q ? match : null);
   $('#pin') && ($('#pin').onclick = () => togglePin(n.id));
-  if (S.canWrite) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
+  if (canEdit) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
   $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
   { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button type="button" data-bl="${esc(x.id)}">${esc(x.title)} <small>${esc(secPath(x.section))}</small></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id); }; } }
   wireChecklist($('#md'), n);
@@ -10648,7 +10717,7 @@ function renderReader(scrollTop) {
       if (A.focus) focusReadingPoint(selected || el);
     } else if (A.focus) focusReadingPoint();
   } else if (first) { revealFoldedContent(first); scrollWithin($('#reader'), first); } else if (scrollTop) $('#reader').scrollTop = 0;
-  if (S.canWrite) {
+  if (canEdit) {
     $('#md').ondblclick = e => {
       if (e.target.closest('a, input, button, img, .voice-player') || taskTextCheckbox(e.target)) return;
       const md = $('#md'); const c = caretFromPoint(e.clientX, e.clientY); if (!c || !md.contains(c.node)) return;
@@ -10671,7 +10740,7 @@ function renderReader(scrollTop) {
   $('#stage-in') && ($('#stage-in').onclick = () => openStage());
   $('#unref') && ($('#unref').onclick = () => setRef(n.id, false));
   $('#relearn') && ($('#relearn').onclick = () => relearn([n.id]));
-  $('#drill') && ($('#drill').onclick = () => startSession(cardsOf(n), 'free', tt('drill.one')));
+  $('#drill') && ($('#drill').onclick = () => startNoteTraining(n, $('#drill')));
   restoreTagEdit();
   if (window.NOTES_GUEST_DIRECT_NOTE) renderGuestBar();
 }
@@ -11007,6 +11076,17 @@ function getDraft(id) {
   }
   return d;
 }
+function newNoteDrafts() {
+  const keys = [null];
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith('aw.draft.new~')) keys.push(key.slice('aw.draft.'.length));
+  } catch {}
+  return keys.map(key => ({ key, draft: getDraft(key) })).filter(({ draft }) => draft && draftDiffers(null, draft))
+    .sort((a, b) => a.draft.ts - b.draft.ts);
+}
+function resumeNewDraft(entry) {
+  return entry?.draft && newNote(false, null, null, null, null, null, entry);
+}
 function getDailyDraft(id) {
   getDraft(id); // перенос черновика из прежней версии
   return getDraft(dailyDraftKey(id));
@@ -11021,13 +11101,13 @@ const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exac
 function saveDraft(E) {
   const d = E.draft;
   if (E.clipId) { window.NOTES_CLIPPER.save(E.clipId, S.uid, d); return; }
-  const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : null);
+  const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey);
   if (dailyUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
   store.set(draftKey(key), { dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body, exactAnswer: d.exactAnswer, ts: Date.now(), uid: S.uid || '' });
 }
 function dropEditorDraft(E) {
   if (E.clipId) { window.NOTES_CLIPPER.clear(); E.clipId = null; }
-  else dropDraft(E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : null));
+  else dropDraft(E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey));
 }
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
 // недавние, выбранный раздел; вид (тема) и прочее про устройство — остаются
@@ -11192,9 +11272,31 @@ function editorAnchor(E) {
   if (ta) { const offs = blockOffsets(ta.value); const p = ta.selectionStart; let i = 0; offs.forEach((o, k) => { if (o.start <= p) i = k; }); return { block: i, viewY: Math.max(0, ta.getBoundingClientRect().top + caretY(ta, p) - box.getBoundingClientRect().top) }; }
   return null;
 }
-function isMatchAt(md, mark, anchor) {
+function matchOffsetAfterEdit(before, after, start, end) {
+  if (before === after || after.startsWith(before.slice(0, end))) return start;
+  const suffix = before.slice(start);
+  if (after.endsWith(suffix)) return after.length - suffix.length;
+  const unchanged = after.indexOf(before);
+  if (unchanged >= 0 && unchanged === after.lastIndexOf(before)) return unchanged + start;
+
+  // Если менялись обе стороны, переносим диапазон только по непрерывно совпавшему тексту.
+  let oldOffset = 0, newOffset = 0, mapped = -1;
+  for (const [type, text] of lcsOps(diffWordTokens(before), diffWordTokens(after))) {
+    if (type === '=') {
+      if (oldOffset <= start && start < oldOffset + text.length) mapped = newOffset + start - oldOffset;
+      if (mapped >= 0 && end <= oldOffset + text.length) return mapped;
+    } else mapped = -1;
+    if (type !== '+') oldOffset += text.length;
+    if (type !== '-') newOffset += text.length;
+  }
+  return -1;
+}
+function findAnchoredMatch(md, marks, anchor) {
   const block = md.children[anchor.block];
-  return block?.contains(mark) && mark.textContent === anchor.match && textOffsetIn(block, mark, 0) === anchor.text;
+  if (!block) return -1;
+  const offset = matchOffsetAfterEdit(anchor.blockText, block.textContent, anchor.text, anchor.text + anchor.match.length);
+  if (offset < 0) return -1;
+  return marks.findIndex(mark => block.contains(mark) && mark.textContent === anchor.match && textOffsetIn(block, mark, 0) === offset);
 }
 function readerMatchAnchor() {
   const md = $('#md'), mark = md?.querySelector('mark.cur');
@@ -11205,7 +11307,7 @@ function readerMatchAnchor() {
   const before = el.textContent.slice(0, text);
   const local = $('#findbar input');
   return {
-    block, text, match, occurrence: before.split(match).length - 1, snip: before.slice(-16),
+    block, text, match, blockText: el.textContent, occurrence: before.split(match).length - 1, snip: before.slice(-16),
     query: local?.value ?? S.q, local: !!local,
     viewY: mark.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top,
   };
@@ -11668,8 +11770,7 @@ function updateTemplateButtons() {
   const first = $('[data-first-template]'); if (first) first.hidden = !S.canWrite;
 }
 function unfinishedTemplateDraft() {
-  const draft = getDraft(null);
-  if (!S.editing && !(draft && draftDiffers(null, draft))) return false;
+  if (!S.editing && !newNoteDrafts().length) return false;
   toast(tt('tpl.finish.draft')); return true;
 }
 function resetTemplateChecks(body) {
@@ -11820,7 +11921,8 @@ function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate)
   }
   const initialFields = JSON.stringify(readFields());
   function leaveEditor() {
-    if (save.disabled || JSON.stringify(readFields()) === initialFields) { back(); return; }
+    if (save.disabled) return;
+    if (JSON.stringify(readFields()) === initialFields) { back(); return; }
     const scroll = D.list.scrollTop, status = D.status.textContent;
     const selection = getSelection();
     const range = lastField?.isContentEditable && lastField.contains(selection.anchorNode) && selection.rangeCount
@@ -11872,12 +11974,14 @@ function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate)
     }
   };
   D.root.querySelector('[data-tpl-back]').focus({ preventScroll: true });
+  guardCheck();
   form.onsubmit = async e => {
     e.preventDefault();
     if (uid !== S.uid || save.disabled) return;
     const fields = readFields();
     form.inert = save.disabled = true;
-    D.status.textContent = '';
+    D.status.textContent = tt('tpl.saving');
+    D.root.querySelector('[data-tpl-back]').focus({ preventScroll: true });
     try {
       const key = JSON.stringify(fields);
       if (!id && !requests.has(key)) requests.set(key, crypto.randomUUID());
@@ -12065,12 +12169,25 @@ async function openDaily(D, anchor, blank = false, day = today(), draftId = null
   const section = personalSection(draft?.section) ? draft.section : dailySection();
   if (newNote(false, null, null, null, {id, title, section, body, tags, draft})) D.close(false);
 }
+function showNewNoteDrafts(D) {
+  const drafts = newNoteDrafts();
+  if (!drafts.length) return;
+  const actions = document.createElement('div');
+  actions.className = 'bar';
+  actions.innerHTML = drafts.map(({ draft }) =>
+    `<button class="btn" type="button" data-tpl-draft>${tt('tpl.resume.draft', { title: esc(noteTitle(draft)) })}</button>`).join('');
+  actions.querySelectorAll('button').forEach((button, index) => {
+    button.onclick = () => { if (resumeNewDraft(drafts[index])) D.close(false); };
+  });
+  D.list.prepend(actions);
+}
 function openNoteActions(anchor) {
   if (!S.loaded.notes || !S.loaded.sections || !S.loaded.settings) { toast(tt('loading')); return; }
   if (S.editing) { toast(tt('tpl.finish.draft')); return; }
   if (templatesShown()) { openTemplates(anchor); return; }
   const D = templateSheet(tt('daily.actions'), anchor);
   dailyCommands(D, anchor);
+  showNewNoteDrafts(D);
 }
 function dailyUntouched(E) {
   if (!E.dailyId || E.id) return false;
@@ -12132,6 +12249,7 @@ async function openTemplates(anchor) {
       : `<div class="bar"><button class="btn primary" type="button" data-tpl-pro>${tt('tpl.pro')}</button></div>`;
     const focused = D.list.contains(document.activeElement) && document.activeElement.dataset.tplReady;
     D.list.innerHTML = catalog ? personal + standard : quickList();
+    showNewNoteDrafts(D);
     if (focused) D.list.querySelector(`[data-tpl-ready="${focused}"]`)?.focus();
     else if (refocus) D.list.querySelector('[data-tpl-open], [data-tpl-pro], [data-tpl-ready]')?.focus();
   }
@@ -12287,9 +12405,9 @@ async function openTemplates(anchor) {
     refreshVisibleList();
   }
 }
-function newNote(direct = false, clip = null, template = null, card = null, daily = null, markdown = null) {
+function newNote(direct = false, clip = null, template = null, card = null, daily = null, markdown = null, resume = null) {
   if (S.editing?.saving || planBlocks('notes')) return;
-  if (S.editing?.dailyId && !S.editing.id) { S.editing.sync?.(); saveDraft(S.editing); }
+  if (S.editing && !S.editing.id) { S.editing.sync?.(); saveDraft(S.editing); }
   if (template && unfinishedTemplateDraft()) return;
   const current = !isVirtual(S.section) && S.sections.has(S.section) ? S.section : '';
   // Личный текст шаблона не отправляем в общий раздел без явного выбора в редакторе.
@@ -12324,10 +12442,20 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
     Object.assign(S.editing.draft, markdown);
     S.editing.fromFile = true;
   }
-  const dr = daily || markdown || clip || template || card ? null : getDraft(null);
-  if (dr && (dr.title || dr.body)) {
-    if (direct) Object.assign(S.editing.draft, { title: dr.title, body: dr.body, tags: dr.tags || [], ref: !!dr.ref, section: S.sections.has(dr.section) ? dr.section : '', exactAnswer: exactAnswerConfig(dr.exactAnswer) });
-    else S.editing.draftOffer = dr;
+  const drafts = newNoteDrafts();
+  const entry = resume || drafts[0];
+  const plain = !daily && !markdown && !clip && !template && !card;
+  const E = S.editing;
+  if (!daily && !clip) E.newDraftKey = 'new~' + crypto.randomUUID();
+  if (entry && plain) {
+    if (resume || direct) {
+      const dr = entry.draft;
+      E.newDraftKey = entry.key;
+      Object.assign(E.draft, { ...dr, section: S.sections.has(dr.section) ? dr.section : sec, exactAnswer: exactAnswerConfig(dr.exactAnswer) });
+    } else {
+      E.draftOffer = entry.draft;
+      E.offerDraftKey = entry.key;
+    }
   }
   $('#lib').classList.add('reading'); renderReader(true);
   return true;
@@ -12983,8 +13111,13 @@ function renderEditor(box) {
       saveDraft(E);
     }, 500);
   });
-  $('#dr-restore') && ($('#dr-restore').onclick = () => { const dr = E.draftOffer; E.draftOffer = null; Object.assign(d, { title: dr.title, section: S.sections.has(dr.section) ? dr.section : d.section, tags: dr.tags || [], ref: !!dr.ref, body: dr.body, exactAnswer: draftExact(dr, S.notes.get(E.id)) }); renderReader(); });
-  $('#dr-drop') && ($('#dr-drop').onclick = () => { E.draftOffer = null; dropDraft(E.id); renderReader(); });
+  $('#dr-restore') && ($('#dr-restore').onclick = () => {
+    const dr = E.draftOffer; E.draftOffer = null;
+    if (!E.id) { sync(); saveDraft(E); E.newDraftKey = E.offerDraftKey; }
+    Object.assign(d, { title: dr.title, section: S.sections.has(dr.section) ? dr.section : d.section, tags: dr.tags || [], ref: !!dr.ref, body: dr.body, exactAnswer: draftExact(dr, S.notes.get(E.id)) });
+    renderReader();
+  });
+  $('#dr-drop') && ($('#dr-drop').onclick = () => { E.draftOffer = null; dropDraft(E.id || E.offerDraftKey); renderReader(); });
   if (E.anchor) {
     // Пользователь успел выбрать другое поле до первого кадра редактора.
     const cancelAnchor = () => { E.anchor = null; };
@@ -13097,7 +13230,9 @@ function renderEditor(box) {
       const cid = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const cdoc = { section: competingDaily ? d.section : original.section, title: copyOf.title, body: copyOf.body, tags: copyOf.tags, ref: competingDaily ? d.ref : !!original.ref, order: (original.order ?? 0) + 0.5, created: now, updated: now };
       if (d.exactAnswer) cdoc.exactAnswer = d.exactAnswer;
-      if (!await save(cid, cdoc, null)) { saveDraft(E); return; }
+      const saved = await save(cid, cdoc, null);
+      if (E.revoked) return;
+      if (!saved) { saveDraft(E); return; }
       S.notes.set(cid, Object.assign({ id: cid }, cdoc)); dropEditorDraft(E);
       toast(tt(competingDaily?.deleted ? 'daily.conflict.trash' : 'sync.edit.conflict', { title: noteTitle(original) }), { label: tt('btn.ok'), fn() {} });
       S.editing = null; S.noteId = cid; store.set('note', cid); renderList(); renderReader(true);
@@ -13121,6 +13256,7 @@ function renderEditor(box) {
     const templateSource = wasNew ? E.templateSource : was?._templateSource;   // may still be waiting for its first sync
     if (templateSource && window.NOTES_FLAVOR === 'public') doc._templateSource = templateSource;
     const ok = await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!E.dailyId);
+    if (E.revoked) return;
     if (!ok) {
       saveDraft(E);
       E.leaving = null;   // не сохранилось — остаёмся в редакторе (переход на другую заметку отменён)
@@ -15159,7 +15295,7 @@ async function guestCheck() {
       if (S.mode === 'lib') renderLib();
       // человек вошёл посреди правки: открыть недописанное — заметку с «есть несохранённые правки» или новую с её черновиком
       const dr = (S.guestDrafts || [])[0];
-      if (dr && S.mode === 'lib' && !S.editing) { if (!dr.id) $('#new-note').click(); else if (S.notes.has(dr.id)) openNote(dr.id); }
+      if (dr && S.mode === 'lib' && !S.editing) { if (!dr.id || dr.id.startsWith('new~')) $('#new-note').click(); else if (S.notes.has(dr.id)) openNote(dr.id); }
     } else { S.guestLeft = { d }; renderGuestBar(); if (!r.ok) toast(r.text); }
   } catch (e) { console.warn('guest move', e); }
   finally { S.guestBusy = false; rerender(); }
@@ -15167,8 +15303,8 @@ async function guestCheck() {
 
 /* ---------- общие разделы (Pro владельца, под переключателем тарифов): участники читают или правят ---------- */
 const spacesList = () => window.NOTES_SPACES ? window.NOTES_SPACES.list() : [];
-function spaceOfSection(id) {   // общий раздел, в котором лежит раздел (сам или его предок)
-  const roots = new Map(spacesList().map(x => [x.root, x])); if (!roots.size) return null;
+function spaceOfSection(id, spaces = spacesList()) {   // общий раздел, в котором лежит раздел (сам или его предок)
+  const roots = new Map(spaces.map(x => [x.root, x])); if (!roots.size) return null;
   for (let cur = id, i = 0; cur && i < 64; i++) { if (roots.has(cur)) return roots.get(cur); cur = S.sections.get(cur)?.parent || null; }
   return null;
 }
@@ -15219,8 +15355,36 @@ function wireCollab(sp, redraw) {
     if (!S.plan?.pro) { showPlanDialog('spaces'); return; }
     const id = S.shareSection; run(() => S2.create(id), tt('sp.made'));
   });
-  $('#sp-invite') && ($('#sp-invite').onclick = () => run(async () => { const r = await S2.invite(sp.id, $('#sp-inv-role').value); try { await navigator.clipboard.writeText(joinUrl(r.token)); } catch {} }, tt('sp.inv.copied')));
-  document.querySelectorAll('[data-sp-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(joinUrl(b.dataset.spCopy)); toast(tt('sp.inv.copied')); } catch {} });
+  async function copyInvite(token) {
+    const button = [...document.querySelectorAll('[data-sp-copy]')].find(b => b.dataset.spCopy === token);
+    const input = button?.closest('.inv').querySelector('input');
+    const status = $('#share-status');
+    try {
+      await navigator.clipboard.writeText(joinUrl(token));
+      if (status?.isConnected) status.textContent = '';
+      toast(tt('sp.inv.copied'));
+    } catch {
+      if (!input?.isConnected) return;
+      input.focus();
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+      status.textContent = tt('sp.inv.copy.failed');
+      toast(tt('sp.inv.copy.failed'));
+    }
+  }
+  $('#sp-invite') && ($('#sp-invite').onclick = async e => {
+    const button = e.currentTarget;
+    button.disabled = true;
+    try {
+      const r = await S2.invite(sp.id, $('#sp-inv-role').value);
+      if (!button.isConnected) return;
+      redraw('');
+      await copyInvite(r.token);
+    } catch (err) {
+      if (button.isConnected) redraw(tt('err.failed', { why: err?.message || err }));
+    }
+  });
+  document.querySelectorAll('[data-sp-copy]').forEach(b => b.onclick = () => copyInvite(b.dataset.spCopy));
   document.querySelectorAll('[data-sp-revoke]').forEach(b => b.onclick = () => run(() => S2.revoke(sp.id, b.dataset.spRevoke), tt('sp.inv.revoked')));
   document.querySelectorAll('[data-sp-role]').forEach(c => c.onchange = () => run(() => S2.setRole(sp.id, c.dataset.spRole, c.value), tt('sp.role.changed')));
   document.querySelectorAll('[data-sp-kick]').forEach(b => b.onclick = () => run(() => S2.leave(sp.id, b.dataset.spKick), tt('sp.kicked')));
@@ -15307,9 +15471,28 @@ function moveToSpace(id, sec, folder) {
 // пришёл по ссылке-приглашению (?join=…): спросить, принять ли
 async function joinCheck() {
   const t = window.NOTES_PENDING_JOIN?.(); if (!t || !window.NOTES_SPACES || !S.uid) return;
-  let info; try { info = await window.NOTES_SPACES.joinInfo(t); } catch (e) { window.NOTES_PENDING_JOIN(true); toast(e?.message || tt('join.bad')); return; }
-  let ov = $('#join-ov'); if (!ov) { ov = document.createElement('div'); ov.id = 'join-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
-  const close = () => { ov.hidden = true; ov.innerHTML = ''; window.NOTES_PENDING_JOIN(true); };
+  let ov = $('#join-ov'); if (!ov) { ov = document.createElement('div'); ov.id = 'join-ov'; ov.className = 'help-overlay'; ov.hidden = true; document.body.appendChild(ov); }
+  const close = () => {
+    ov.hidden = true; ov.innerHTML = '';
+    if (window.NOTES_PENDING_JOIN() === t) window.NOTES_PENDING_JOIN(true);
+  };
+  const failed = err => {
+    const unavailable = err.status === 403 || err.status === 404;
+    if (unavailable && window.NOTES_PENDING_JOIN() === t) window.NOTES_PENDING_JOIN(true);
+    ov.hidden = false;
+    ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="join-title">
+      <h2 id="join-title">${tt('join.title')}</h2>
+      <p class="u-m0" role="status">${unavailable ? (err.status === 403 ? esc(err.message) : tt('join.unavailable')) : tt('join.retry.hint')}</p>
+      <div class="bar">${unavailable ? '' : `<button class="btn primary" type="button" id="join-retry">${tt('sync.note.retry')}</button>`}<button class="btn" type="button" id="join-no">${tt(unavailable ? 'help.close' : 'join.decline')}</button></div></div>`;
+    $('#join-no').onclick = close;
+    const retry = $('#join-retry');
+    if (retry) retry.onclick = () => { retry.disabled = true; joinCheck(); };
+    (retry || $('#join-no')).focus();
+  };
+  let info;
+  try { info = await window.NOTES_SPACES.joinInfo(t); }
+  catch (err) { if (window.NOTES_PENDING_JOIN() === t) failed(err); return; }
+  if (window.NOTES_PENDING_JOIN() !== t) return;
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="join-title">
     <h2 id="join-title">${tt('join.title')}</h2>
@@ -15318,6 +15501,7 @@ async function joinCheck() {
     <p class="hint u-m0" id="join-status" ></p>
     <div class="bar">${info.already === 'owner' ? '' : `<button class="btn primary" type="button" id="join-yes">${tt(info.already ? 'join.update' : 'join.accept')}</button>`}<button class="btn" type="button" id="join-no">${tt(info.already ? 'help.close' : 'join.decline')}</button></div></div>`;
   $('#join-no').onclick = close;
+  ($('#join-yes') || $('#join-no')).focus();
   $('#join-yes') && ($('#join-yes').onclick = async e => {
     e.target.disabled = true;
     try {
@@ -15325,33 +15509,122 @@ async function joinCheck() {
       toast(tt('join.done', { title: info.title }));
       for (let i = 0; i < 40 && !S.sections.has(sp.root); i++) await new Promise(r => setTimeout(r, 250));
       if (S.sections.has(sp.root)) { if (S.mode !== 'lib') setMode('lib'); selectSection(sp.root); $('#lib').classList.remove('reading'); }   // на телефоне — сразу список раздела
-    } catch (err) { e.target.disabled = false; $('#join-status').textContent = tt('err.failed', { why: err?.message || err }); }
+    } catch (err) {
+      if (err.status === 403 || err.status === 404) failed(err);
+      else if (e.target.isConnected) { e.target.disabled = false; $('#join-status').textContent = tt('err.failed', { why: err?.message || err }); }
+    }
   });
 }
-window.addEventListener('notes-spaces', () => { if (S.mode === 'lib') renderRail(); renderSpaceBar(); });
+
+const revokedSections = new Map();
+function revokedSpaceForSection(id, sections = S.sections) {
+  if (!revokedSections.size) return;
+  for (let i = 0; id && i < 64; i++, id = sections.get(id)?.parent) {
+    if (revokedSections.has(id)) return revokedSections.get(id);
+  }
+}
+window.addEventListener('notes-spaces', ({ detail: { items, previous = [] } }) => {
+  const old = id => spaceOfSection(id, previous);
+  const current = new Set(items.map(sp => sp.id));
+  const roots = new Set(items.map(sp => sp.root));
+  const lost = previous.filter(sp => sp.role !== 'owner' && !current.has(sp.id) && !roots.has(sp.root));
+  const opened = S.notes.get(S.noteId) || S.trash.get(S.noteId);
+  const E = S.editing;
+  const view = old(E ? S.notes.get(E.id)?.section || E.draft.section : opened?.section);
+  const selected = old(S.section);
+  const revocation = lost.find(sp => sp === view) || lost.find(sp => sp === selected) || lost[0];
+
+  for (const [id, root] of revokedSections) if (roots.has(root)) revokedSections.delete(id);
+  for (const sp of lost) for (const id of subtree(sp.root)) revokedSections.set(id, sp.root);
+  if (revocation) {
+    const lostView = lost.includes(view), lostSelection = lost.includes(selected);
+    let recovery, recoveryKey;
+    if (lostView && E) {
+      E.revoked = true;
+      E.sync?.();
+      if (draftDiffers(E.id, E.draft)) {
+        recovery = { ...E.draft, section: '' };
+        recoveryKey = 'new~' + crypto.randomUUID();
+        saveDraft({ newDraftKey: recoveryKey, draft: recovery });
+        if (getDraft(recoveryKey)) dropEditorDraft(E);
+      }
+      if (E.L) { E.L.done = true; clearTimeout(E.L.t); E.L.flight = null; }
+      S.editing = null;
+    }
+    if (revokedSpaceForSection(S.notes.get(S.history?.id)?.section)) S.history.close?.();
+    for (const notes of [S.notes, S.trash]) for (const [id, note] of notes) {
+      if (revokedSpaceForSection(note.section)) notes.delete(id);
+    }
+    for (const id of revokedSections.keys()) S.sections.delete(id);
+    if (lostView || lostSelection) {
+      if (lostView || S.article) closeStage();
+      S.article = false;
+      if (!S.editing) {
+        S.noteId = null; S.linkBack = null; S.headingVisit = null; S.readAnchor = null;
+        store.set('note', null);
+        $('#lib').classList.remove('reading');
+      }
+      if (lostView || revokedSpaceForSection(S.shareSection)) $('#share-done')?.click();
+      selectSection(kids(null).find(sec => !spaceOfSection(sec.id))?.id || 'all');
+    }
+    toast(tt('sp.access.lost', { title: revocation.title }), { label: tt('btn.ok'), fn() {} });
+    if (recovery) keepOwnCopy(recovery).then(ok => {
+      if (ok) {
+        if (S.editing?.newDraftKey !== recoveryKey && S.editing?.offerDraftKey !== recoveryKey) dropDraft(recoveryKey);
+        if (E.id && S.editing?.id !== E.id) dropEditorDraft(E);
+      } else if (getDraft(recoveryKey)) {
+        toast(tt('sp.access.draft', { title: revocation.title }), { label: tt('btn.ok'), fn() {} });
+      }
+      renderList();
+    });
+    rerender();
+    if (lostView && !S.editing) renderReader();
+  } else {
+    if (S.mode === 'lib') {
+      renderRail();
+      if (!E && (S.article || (opened && canEditIn(view) !== canEditIn(spaceOfNote(opened))))) renderReader();
+    }
+  }
+  renderSpaceBar();
+});
 /* ---------- ссылка на чтение (ReteNote, бесплатно): заметка или раздел с подразделами, без входа ---------- */
-async function openShare(kind, id) {
+async function openShare(kind, id, anchor) {
   S.shareSection = kind === 'section' ? id : null; S.spStop = false;
   const item = kind === 'note' ? (S.notes.get(id)) : S.sections.get(id); if (!item || !window.NOTES_SHARE) return;
   let ov = $('#share-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'share-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
-  const close = () => { ov.hidden = true; ov.innerHTML = ''; };
-  let share = null, busy = false, loaded = false;
+  const uid = S.uid;
+  const current = () => !ov.hidden && ov.onclick === onBackground && S.uid === uid;
+  const onBackground = e => { if (e.target === ov) close(); };
+  const close = () => {
+    if (!current()) return;
+    ov.hidden = true; ov.innerHTML = '';
+    const noteId = anchor?.dataset.more;
+    const target = anchor?.isConnected ? anchor : noteId
+      ? $(`#items [data-more="${CSS.escape(noteId)}"]`)
+      : kind === 'section' ? sectionMenuAnchor({ id, anchor }) : null;
+    target?.focus({ preventScroll: true });
+  };
+  let share = null, sections = [], busy = false, loaded = false;
   const url = () => share ? `${location.origin}/s.html#${share.token}` : '';
   const sp0 = () => kind === 'note' ? spaceOfNote(item) : spaceOfSection(id);
   const foreign = () => { const x = sp0(); return !!x && x.role !== 'owner'; };
   const draw = (status) => {
+    if (!current()) return;
     const isForeign = foreign();
-    const titleKey = (isForeign ? 'share.h.' : 'share.title.') + (kind === 'note' ? 'note' : 'sec');
-    const title = tt(titleKey, { title: esc(item.title || tt('note.untitled')) });
-    const closeFocused = document.activeElement?.id === 'share-done';
+    const titleVars = { title: esc(item.title || tt('note.untitled')) };
+    const title = isForeign ? tt(kind === 'note' ? 'share.h.note' : 'share.h.sec', titleVars)
+      : tt(kind === 'note' ? 'share.title.note' : 'share.title.sec', titleVars);
+    const focused = document.activeElement?.id;
     let content = '';
     if (isForeign) content = `<p class="hint u-m0">${tt('share.foreign', { owner: esc(sp0().owner.name) })}</p>
         ${kind === 'section' && sp0().root === id ? collabHtml(sp0()) : ''}`;
     else if (loaded) content = `<label class="share-tog"><input type="checkbox" id="share-on" ${share ? 'checked' : ''} ${busy ? 'disabled' : ''}>${tt('share.toggle')}</label>
         <p class="hint u-m0">${tt(kind === 'section' ? 'share.hint.sec' : 'share.hint.note')}</p>
-        ${share ? `<div class="share-link"><input id="share-url" readonly value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>
+        ${share ? `<div class="share-link"><input id="share-url" readonly tabindex="-1" value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>
           <p class="hint u-m0"><a href="/s.html?preview=1#${esc(share.token)}" target="_blank" rel="noopener">${tt('share.preview')}</a></p>` : ''}
+        ${sections.length ? `<div><p class="hint">${tt('share.through.sections')}</p><ul>${sections.map(section =>
+          `<li><button class="btn" type="button" data-share-section="${esc(section.id)}">${esc(section.title)}</button></li>`).join('')}</ul></div>` : ''}
         ${kind === 'section' ? collabHtml(sp0()) : ''}`;
     ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
       <header class="flow-head"><h2 id="share-title">${title}</h2>${flowButton('close', 'id="share-done"')}</header>
@@ -15360,25 +15633,31 @@ async function openShare(kind, id) {
       </div>`;
     const done = $('#share-done');
     done.onclick = close;
-    if (closeFocused) done.focus({ preventScroll: true });
+    if (focused === 'share-done' || focused === 'share-on') {
+      (ov.querySelector(`#${focused}:enabled`) || done).focus({ preventScroll: true });
+    }
     if (isForeign) { wireCollab(sp0(), draw); return; }
     if (!loaded) return;
     if (kind === 'section') wireCollab(sp0(), draw);
     $('#share-on').onchange = async e => {
       busy = true; const on = e.target.checked; draw(tt(on ? 'share.turning.on' : 'share.turning.off'));
-      try { share = (on ? await window.NOTES_SHARE.on(kind, id) : await window.NOTES_SHARE.off(kind, id)).share; busy = false; draw(on ? '' : tt('share.off')); if (on) copy(); }
-      catch (err) { busy = false; draw(tt('err.failed', { why: err?.message || err })); }
+      try { share = (on ? await window.NOTES_SHARE.on(kind, id) : await window.NOTES_SHARE.off(kind, id)).share; if (!current()) return; busy = false; draw(on ? '' : tt('share.off')); $('#share-on')?.focus({ preventScroll: true }); if (on) copy(false); }
+      catch (err) { if (!current()) return; busy = false; draw(tt('err.failed', { why: err?.message || err })); $('#share-on')?.focus({ preventScroll: true }); }
     };
-    const copy = async () => { try { await navigator.clipboard.writeText(url()); toast(tt('share.copied')); } catch { $('#share-url')?.select(); } };
-    $('#share-copy') && ($('#share-copy').onclick = copy);
+    const copy = async (selectOnFailure) => {
+      try { await navigator.clipboard.writeText(url()); if (current()) toast(tt('share.copied')); }
+      catch { if (current() && selectOnFailure) $('#share-url')?.select(); }
+    };
+    $('#share-copy') && ($('#share-copy').onclick = () => copy(true));
+    ov.querySelectorAll('[data-share-section]').forEach(button => button.onclick = () => openShare('section', button.dataset.shareSection, anchor));
   };
+  ov.onclick = onBackground;
   ov.hidden = false; busy = true; draw(tt('loading'));
   $('#share-done').focus();
-  ov.onclick = e => { if (e.target === ov) close(); };
   ov.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   if (foreign()) { loaded = true; busy = false; draw(); return; }
-  try { share = (await window.NOTES_SHARE.get(kind, id)).share; busy = false; loaded = true; draw(); } catch (err) { busy = false; draw(tt('err.failed', { why: err?.message || err })); }
-  $('#share-on')?.focus();
+  try { const response = await window.NOTES_SHARE.get(kind, id); share = response.share; sections = response.sections || []; busy = false; loaded = true; draw(); } catch (err) { busy = false; draw(tt('err.failed', { why: err?.message || err })); }
+  if (current()) $('#share-on')?.focus({ preventScroll: true });
 }
 /* ---------- история версий заметки (ReteNote): сервер хранит прежний текст перед правкой ---------- */
 // сравнение по строкам (LCS), внутри изменённой строки — по словам; без библиотек
@@ -15392,10 +15671,10 @@ function lcsOps(a, b) {
   while (i < n) out.push(['-', a[i++]]); while (j < m) out.push(['+', b[j++]]);
   return out;
 }
+const diffWordTokens = s => s.split(/(\s+|[.,;:!?()«»"])/).filter(Boolean);
 function wordDiff(a, b) {
-  const tok = s => s.split(/(\s+|[.,;:!?()«»"])/).filter(Boolean);
   // подряд идущие удалённые / добавленные слова — одним куском (пробел между ними — туда же)
-  const ops = lcsOps(tok(a), tok(b)), out = [];
+  const ops = lcsOps(diffWordTokens(a), diffWordTokens(b)), out = [];
   for (let k = 0; k < ops.length; k++) {
     const [t, w] = ops[k];
     if (t === '=') { out.push(esc(w)); continue; }
@@ -15762,9 +16041,14 @@ function weakness(id) {
   const s = S.srs.get(id); if (!s || !s.introduced) return 1.5;
   return (s.lastGrade === 1 ? 3 : s.lastGrade === 2 ? 2 : 0) + (s.lapses || 0) * 0.6 + (2.5 - s.ease) + (s.ivl < 3 ? 0.5 : 0) + (isDue(id) ? 0.8 : 0);
 }
+function trainingNotes(sections) {
+  const list = sortedNotes().filter(trainable);   // дальше — карточки (у заметки с пропусками их несколько)
+  if (!sections.length) return list;
+  const allow = new Set(sections.flatMap(id => [...subtree(id)]));
+  return list.filter(n => allow.has(n.section));
+}
 function freePool(o) {
-  let list = sortedNotes().filter(trainable);   // дальше — карточки (у заметки с пропусками их несколько)
-  if (o.sections.length) { const allow = new Set(); for (const id of o.sections) for (const x of subtree(id)) allow.add(x); list = list.filter(n => allow.has(n.section)); }
+  let list = trainingNotes(o.sections);
   if (o.tags.length) list = list.filter(n => (n.tags || []).some(t => o.tags.includes(t)));
   let ids = list.flatMap(cardsOf);
   if (o.order === 'shuffle') ids = shuffle(ids);
@@ -16055,7 +16339,12 @@ function renderTrain() {
   const forecast = study && calculateStudyPlan(study);
   const rq = reviewQueue(); const total = rq.due.length + rq.fresh.length;
   const o = S.trainOpts; const pool = freePool(Object.assign({}, o, { order: 'seq' })).length;
-  const tags = allTags();
+  const counts = new Map(o.tags.map(tag => [tag, 0]));
+  for (const note of trainingNotes(o.sections)) {
+    const cards = cardsOf(note).length;
+    if (cards) for (const tag of new Set(note.tags || [])) counts.set(tag, (counts.get(tag) || 0) + cards);
+  }
+  const tags = [...counts].sort(([a], [b]) => a.localeCompare(b, 'ru'));
   const intro = canShowTrainIntro() && !hasTrainingSection();
   const focusedButton = root.contains(document.activeElement) && document.activeElement.matches('button[id]')
     ? document.activeElement.id : null;
@@ -16088,6 +16377,7 @@ function renderTrain() {
           ${[['seq', tt('tr.order.seq')], ['shuffle', tt('tr.order.shuffle')], ['weak', tt('tr.order.weak')]].map(([k, l]) => `<button data-o="${k}" aria-pressed="${o.order === k}">${l}</button>`).join('')}</div></div>
         <div class="opt-row"><span class="lbl u-mr6" >${tt('tr.limit')}</span><div class="seg" id="o-limit">
           ${[[5, '5'], [10, '10'], [15, '15'], [25, '25'], [0, tt('chips.all')]].map(([k, l]) => `<button data-l="${k}" aria-pressed="${o.limit === k}">${l}</button>`).join('')}</div></div>
+        ${o.tags.length && !pool ? `<p class="hint">${tt('tr.tags.empty')} <button class="btn" id="o-tags-clear">${tt('tr.tags.clear')}</button></p>` : ''}
         <div><button class="btn primary big" id="start-free" ${pool ? '' : 'disabled'}>${tt('tr.free.start', { n: o.limit ? Math.min(o.limit, pool) : pool })}</button></div>
       </div>
     </section>
@@ -16102,11 +16392,21 @@ function renderTrain() {
     if (ids?.length) startSession(ids, 'study', tt('study.open')); else renderTrain();
   });
   $('#start-review').onclick = () => startSession(shuffle(rq.due).concat(rq.fresh), 'review', tt('tr.review'));
-  const save = () => { store.set('trainOpts', S.trainOpts); renderTrain(); };
-  root.querySelectorAll('#o-secs [data-s]').forEach(b => b.onclick = () => { const v = b.dataset.s; o.sections = !v ? [] : o.sections.includes(v) ? o.sections.filter(x => x !== v) : o.sections.concat(v); save(); });
-  root.querySelectorAll('#o-tags [data-t]').forEach(b => b.onclick = () => { const v = b.dataset.t; o.tags = o.tags.includes(v) ? o.tags.filter(x => x !== v) : o.tags.concat(v); save(); });
-  root.querySelectorAll('#o-order [data-o]').forEach(b => b.onclick = () => { o.order = b.dataset.o; save(); });
-  root.querySelectorAll('#o-limit [data-l]').forEach(b => b.onclick = () => { o.limit = +b.dataset.l; save(); });
+  const save = button => {
+    const selector = ['s', 't', 'o', 'l'].find(key => Object.hasOwn(button.dataset, key));
+    store.set('trainOpts', S.trainOpts);
+    renderTrain();
+    if (selector) (root.querySelector(`[data-${selector}="${CSS.escape(button.dataset[selector])}"]`) ||
+      root.querySelector('#o-secs [data-s=""]'))?.focus({ preventScroll: true });
+  };
+  root.querySelector('#o-tags-clear')?.addEventListener('click', event => {
+    o.tags = []; save(event.currentTarget);
+    (root.querySelector('#o-tags button') || root.querySelector('#start-free:enabled'))?.focus({ preventScroll: true });
+  });
+  root.querySelectorAll('#o-secs [data-s]').forEach(b => b.onclick = () => { const v = b.dataset.s; o.sections = !v ? [] : o.sections.includes(v) ? o.sections.filter(x => x !== v) : o.sections.concat(v); save(b); });
+  root.querySelectorAll('#o-tags [data-t]').forEach(b => b.onclick = () => { const v = b.dataset.t; o.tags = o.tags.includes(v) ? o.tags.filter(x => x !== v) : o.tags.concat(v); save(b); });
+  root.querySelectorAll('#o-order [data-o]').forEach(b => b.onclick = () => { o.order = b.dataset.o; save(b); });
+  root.querySelectorAll('#o-limit [data-l]').forEach(b => b.onclick = () => { o.limit = +b.dataset.l; save(b); });
   $('#start-free').onclick = () => startSession(freePool(o), 'free', tt('tr.free'));
   if (focusedButton) document.getElementById(focusedButton)?.focus({ preventScroll: true });
 }
@@ -16156,11 +16456,36 @@ function restoreTraining() {
     S.train = T;
   } catch { saveTraining(); }
 }
+function focusTraining() {
+  const target = $('#train .card .q, #train .card .rev-q, #train .summary-grid');
+  if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); }
+}
+function startNoteTraining(note, anchor) {
+  const start = () => startSession(cardsOf(note), 'free', tt('drill.one'));
+  if (!S.train && trainingRestore?.uid === S.uid) restoreTraining();
+  if (!S.train || S.train.done) { start(); return; }
+  const dialog = document.createElement('dialog');
+  dialog.className = 'help-sheet action-confirm-sheet';
+  dialog.setAttribute('aria-labelledby', 'training-switch-title');
+  dialog.innerHTML = `<form method="dialog">
+    <h2 id="training-switch-title">${tt('tr.resume.ask')}</h2>
+    <div class="bar"><button class="btn" value="new">${tt('tr.resume.new')}</button>
+      <button class="btn primary" value="resume" autofocus>${tt('tr.resume.continue')}</button></div>
+  </form>`;
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (dialog.returnValue === 'new') start();
+    else if (dialog.returnValue === 'resume') { setMode('train'); focusTraining(); }
+    else anchor?.focus({ preventScroll: true });
+  }, { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
+}
 function startSession(ids, kind, label) {
   if (!ids.length) return;
   trainingRestore = null;
   S.train = { ...(kind === 'study' ? { studyDate: today() } : {}), queue: ids.slice(), i: 0, kind, label, shown: false, results: new Map(), exactMisses: new Set(), done: false, total: ids.length };
-  setMode('train');
+  setMode('train'); focusTraining();
 }
 // карточку «на сегодня» уже оценили на другом устройстве, пока шла эта сессия (срок ушёл за сегодня, а мы её ещё не отвечали) — повторно не спрашиваем
 const answeredElsewhere = id => { const T = S.train, s = S.srs.get(id); return !!(T && T.kind === 'review' && !T.results.has(id) && s && s.introduced && s.due > today()); };
@@ -16294,7 +16619,8 @@ function renderSession(root) {
       }
     } else if (exact && missedExact) return;
     T.shown = true; renderSession(root);
-    $('#exact-retry')?.focus({ preventScroll: true });
+    const next = $('#exact-retry') || $('#exact-status') || $('#train .grades');
+    if (next) { next.tabIndex = next.matches('button') ? 0 : -1; next.focus({ preventScroll: true }); }
   };
   const exactForm = $('#exact-question');
   const input = $('#exact-input');
@@ -16410,7 +16736,7 @@ function gradeCurrent(g) {
 }
 function advanceTrainingCard(T) {
   T.i++; T.shown = false;
-  renderSession($('#train'));
+  renderSession($('#train')); focusTraining();
 }
 async function recordSessionGrade(T, id, g) {
   T.results.set(id, T.results.has(id) ? Math.min(T.results.get(id), g) : g);
@@ -16465,6 +16791,7 @@ document.addEventListener('keydown', e => {
     else if (S.section !== 'trash' && S.noteId && S.notes.has(S.noteId)) { e.preventDefault(); trashNotes([S.noteId]); }
   }
   if (S.mode === 'lib' && !typing && S.hitNav && !S.editing && (e.key === ']' || e.key === '[' || e.key === 'F3')) { e.preventDefault(); S.hitNav(e.key === '[' || (e.key === 'F3' && e.shiftKey) ? -1 : 1); }
+  if (S.mode === 'train' && (e.defaultPrevented || S.menu || $('.help-overlay:not([hidden]), dialog[open]'))) return;
   if (S.mode === 'train' && S.train && !S.train.done && !typing && !S.editing && (e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') && !e.ctrlKey && !e.metaKey && !e.altKey && S.canWrite) { e.preventDefault(); startTrainEdit(); return; }   // не текст интерфейса
   if (S.mode === 'train' && S.train && !S.train.done && !typing && !S.editing && !e.isComposing && !e.repeat) {
     if ((e.key === ' ' || e.key === 'Enter') && !S.train.shown && !e.target.closest?.('button, summary, a')) { e.preventDefault(); ($('#exact-check:enabled') || $('#reveal'))?.click(); }
@@ -16696,6 +17023,7 @@ function wireLookPanel(root) {
 function renderProg() {
   const root = $('#prog');
   const focused = document.activeElement;
+  const backupFocus = focused?.id && focused.closest('#data-panel') ? focused.id : null;
   const sessionFocus = focused?.closest('#acc-sessions') && (focused.hasAttribute('data-session-more')
     ? '[data-session-more]' : focused.dataset.session ? `[data-session="${CSS.escape(focused.dataset.session)}"]` : null);
   if (!S.loaded.notes) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('loading')}</div></div>`; return; }
@@ -16735,6 +17063,7 @@ function renderProg() {
   root.querySelectorAll('[data-edt]').forEach(b => b.onclick = () => { store.set('edTab', b.dataset.edt); renderProg(); });
   if (window.NOTES_STANDALONE) { wirePlanPanel(); wireDebugPanel(); wireDataPanel(); wireAccountPanel(); wireGhPanel(); $('#install-go2') && ($('#install-go2').onclick = doInstall); }
   if (sessionFocus) root.querySelector('#acc-sessions ' + sessionFocus)?.focus({ preventScroll: true });
+  if (backupFocus) document.getElementById(backupFocus)?.focus({ preventScroll: true });
   $('#set-form').onsubmit = async e => {
     e.preventDefault();
     const v = Math.max(0, Math.min(100, parseInt($('#npd').value, 10) || 0));
@@ -17054,7 +17383,14 @@ async function boot() {
   brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; if (trainingRestore || S.mode === 'train') rerender(); });
   setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
   db.collection('sections').onSnapshot(snap => {
-    S.sections = new Map(snap.docs.map(d => { const v = d.data(); return [d.id, { id: d.id, title: v.title, order: v.order ?? 0, parent: v.parent, train: v.train, both: v.both, newLimit: v.newLimit, sort: v.sort, subSort: v.subSort, color: v.color }]; }));
+    for (const root of window.NOTES_SPACES?.revokedRoots?.() || []) revokedSections.set(root, root);
+    const sections = new Map(snap.docs.map(d => { const v = d.data(); return [d.id, { id: d.id, title: v.title, order: v.order ?? 0, parent: v.parent, train: v.train, both: v.both, newLimit: v.newLimit, sort: v.sort, subSort: v.subSort, color: v.color }]; }));
+    for (const id of sections.keys()) {
+      const revoked = revokedSpaceForSection(id, sections);
+      if (revoked) revokedSections.set(id, revoked);
+    }
+    for (const id of revokedSections.keys()) sections.delete(id);
+    S.sections = sections;
     S.loaded.sections = true; syncTrainIntro(); rerender(); updateBadge(); migrateTree(); pinAutoColorsSoon();
   }, () => {});
   const notesCollection = db.collection('notes');
@@ -17075,7 +17411,7 @@ async function boot() {
     SYNC.notesError = false;
     notesRetryDelay = 5000;
     const act = new Map(), tr = new Map();
-    for (const d of snap.docs) { const v = Object.assign({ id: d.id }, d.data()); (v.deleted ? tr : act).set(d.id, v); }
+    for (const d of snap.docs) { const v = Object.assign({ id: d.id }, d.data()); if (revokedSpaceForSection(v.section)) continue; (v.deleted ? tr : act).set(d.id, v); }
     const same = (prev, next) => prev.size === next.size && [...next].every(([id, v]) => JSON.stringify(prev.get(id)) === JSON.stringify(v));
     if (!first && same(S.notes, act) && same(S.trash, tr)) {
       if (recovering) renderNotesLoadStatus();
@@ -17146,7 +17482,9 @@ function cwSync(open) {
 function guardCheck() {
   if (!NAV.ready || NAV.popping) return;
   const hs = history.state, open = layerOpen();
-  if (cwSync(open) && !hs?.guard) return;
+  // Переход по истории Chromium может обойти CloseWatcher. Пока открыта форма
+  // шаблона, на первой странице подстраховываем введённый текст записью истории.
+  if (cwSync(open) && !hs?.guard && !$('#tpl-editor')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
