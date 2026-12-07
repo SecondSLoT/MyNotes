@@ -1280,6 +1280,14 @@ window.STR = {
   'acc.unlinked.password': 'Вход по почте и паролю отключён',
   'acc.unlinked': '{name} отвязан',
   'acc.signout.pending': 'Есть неотправленные изменения ({n}) — при выходе они пропадут. Нажми «Выйти» ещё раз, чтобы выйти всё равно',
+  'acc.del.pending': 'Удаляем аккаунт…',
+  'acc.del.checking': 'Проверяем результат удаления…',
+  'acc.del.unknown': 'Подтверждение удаления не получено. Проверь соединение и запроси результат ещё раз.',
+  'acc.del.exists': 'Аккаунт пока доступен. Чтобы повторить удаление, подтверди его ещё раз.',
+  'acc.del.check': 'Проверить результат',
+  'acc.del.done': 'Аккаунт удалён. Теперь можно войти в другой аккаунт.',
+  'acc.del.pro': 'Доступ к Pro прекратится.',
+  'acc.del.billing': 'Сведения об оплатах и согласиях на списания хранятся ещё 5 лет.',
   'acc.del.word': 'удалить',
   'acc.del.failed': 'Не получилось удалить аккаунт: {why}',
   'acc.linked.ok': 'Готово: способ входа привязан',
@@ -1299,7 +1307,7 @@ window.STR = {
   'backup.every.month': 'раз в месяц',
   'backup.every.off': 'не напоминать',
   'acc.title': 'Аккаунт',
-  'acc.del.text': '<b>Удалить аккаунт и все данные?</b> Заметки, разделы, изображения и прогресс тренировок будут удалены без возможности восстановления. Если они ещё нужны — сначала сохрани резервную копию',
+  'acc.del.text': '<b>Удалить аккаунт и библиотеку?</b> Заметки, разделы, файлы и прогресс тренировок будут удалены. Сохрани копию, если они ещё нужны.',
   'acc.docs': 'Документы:',
   'acc.consent': 'Согласие на обработку персональных данных',
   'imp.enex': 'Из Evernote: {notes} {notes|заметка|заметки|заметок}, {sections} {sections|раздел|раздела|разделов}',
@@ -2044,6 +2052,15 @@ window.STR = {
   // админка (/admin.html): аналитика, обратная связь, деньги — фразы собираются в коде из фрагментов
   'adm.title': 'Аналитика — ReteNote',
   'adm.loading': 'Загружаю…',
+  'adm.load.old': 'Не удалось обновить данные. На экране предыдущие сведения.',
+  'adm.imap.port': 'Введи целый порт от 1 до 65535',
+  'adm.imap.late': 'Первая проверка задерживается. Проверь работу почтового таймера на сервере.',
+  'adm.imap.off.wait': 'Отключаем ящик…',
+  'adm.login.wait': 'Проверяем данные…',
+  'adm.login.retry': 'Не получилось войти. Проверь почту, пароль и актуальность кода, затем повтори вход.',
+  'adm.topic.willfix': 'Тема «{t}» будет отмечена исправленной.',
+  'adm.security.pending': 'Сохраняем настройки защиты…',
+  'adm.security.loading': 'Проверяем состояние защиты…',
   'adm.analitika_retenote': 'Аналитика ReteNote',
   'adm.tolko_dlya_administratora': 'Только для администратора',
   'adm.pochta': 'Почта',
@@ -8022,7 +8039,7 @@ function accountPanelHtml() {
     <summary>${tt('acc.title')}${who ? ` <span>· ${esc(who)}</span>` : ''}</summary>
     ${window.NOTES_USER_NAME && window.NOTES_USER_EMAIL ? `<p class="sub u-mt8" >${esc(window.NOTES_USER_EMAIL)}</p>` : ''}
     <div class="bar u-mt12" >
-      <button class="btn" id="data-signout">${tt('acc.signout')}</button>
+      <button class="btn" id="data-signout" ${A.deleting ? 'disabled' : ''}>${tt('acc.signout')}</button>
       ${window.NOTES_DELETE_ACCOUNT && !A.delAsk ? `<button class="btn danger" id="del-ask">${tt('acc.del')}</button>` : ''}
     </div>
     ${S.voiceSignoutAsk ? `<div class="del-account">
@@ -8035,11 +8052,15 @@ function accountPanelHtml() {
       <div id="acc-session-content"></div>
     </details>` : ''}
     ${window.NOTES_DELETE_ACCOUNT && A.delAsk ? `<div class="del-account">
-      <p>${tt('acc.del.text')}</p>
+      <p>${tt('acc.del.text')} ${S.plan?.pro ? tt('acc.del.pro') : ''}</p>
+      <p class="hint">${tt('acc.del.billing')} <a href="/privacy.html" target="_blank" rel="noopener">${tt('login.privacy')}</a> · <a href="/offer.html" target="_blank" rel="noopener">${tt('land.foot.offer')}</a></p>
+      ${A.deleting || A.unknown ? '' : `<button class="btn" type="button" id="del-backup">${tt('backup.save')}</button>
       <label class="lbl" for="del-confirm">${tt('acc.del.confirm', { word: tt('acc.del.word') })}</label>
-      <div class="bar"><input id="del-confirm" autocomplete="off" class="u-mw180"><button class="btn danger" id="del-yes" disabled>${tt('trash.purge')}</button><button class="btn" id="del-no">${tt('btn.cancel')}</button></div>
+      <div class="bar"><input id="del-confirm" autocomplete="off" class="u-mw180"><button class="btn danger" id="del-yes" disabled>${tt('trash.purge')}</button><button class="btn" id="del-no">${tt('btn.cancel')}</button></div>`}
+      <p role="status" id="del-status" tabindex="-1">${esc(A.status || '')}</p>
+      ${A.unknown && !A.deleting ? `<button class="btn" id="del-check">${tt('acc.del.check')}</button>` : ''}
     </div>` : ''}
-    ${A.status ? `<p class="hint u-mt10" >${esc(A.status)}</p>` : ''}
+    ${A.status && !A.delAsk ? `<p class="hint u-mt10" >${esc(A.status)}</p>` : ''}
     ${window.NOTES_LEGAL ? `<p class="hint legal-links u-mt12" >${tt('acc.docs')} <a href="${window.NOTES_LEGAL.privacy}" target="_blank" rel="noopener">${tt('login.privacy')}</a> ·
       <a href="${window.NOTES_LEGAL.consent}" target="_blank" rel="noopener">${tt('acc.consent')}</a>${window.NOTES_LEGAL.terms ? ` · <a href="${window.NOTES_LEGAL.terms}" target="_blank" rel="noopener">${tt('land.foot.terms')}</a>` : ''}${window.NOTES_LEGAL.offer ? ` · <a href="${window.NOTES_LEGAL.offer}" target="_blank" rel="noopener">${tt('land.foot.offer')}</a>` : ''}</p>` : ''}
   </details>`;
@@ -9297,13 +9318,35 @@ function wireAccountPanel() {
     window.NOTES_SIGN_OUT();
   };
   $('#del-ask') && ($('#del-ask').onclick = () => { S.accPanel = { delAsk: true }; renderProg(); requestAnimationFrame(() => $('#del-confirm')?.focus()); });
-  $('#del-no') && ($('#del-no').onclick = () => { S.accPanel = {}; renderProg(); });
-  $('#del-confirm') && ($('#del-confirm').oninput = e => { $('#del-yes').disabled = e.target.value.trim().toLowerCase() !== tt('acc.del.word'); });
-  $('#del-yes') && ($('#del-yes').onclick = async () => {
-    $('#del-yes').disabled = true;
-    try { await window.NOTES_DELETE_ACCOUNT(); }
-    catch (err) { S.accPanel = { status: tt('acc.del.failed', { why: err?.message || err }) }; renderProg(); }
-  });
+  const cancel = $('#del-no'), confirm = $('#del-confirm'), backup = $('#del-backup');
+  if (cancel) cancel.onclick = () => { S.accPanel = {}; renderProg(); $('#del-ask')?.focus(); };
+  if (confirm) {
+    confirm.oninput = () => { $('#del-yes').disabled = confirm.value.trim().toLowerCase() !== tt('acc.del.word'); };
+    confirm.closest('.del-account').onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel.click(); }
+    };
+  }
+  if (backup) backup.onclick = async () => {
+    confirm.value = ''; confirm.oninput(); backup.disabled = true;
+    await saveBackup();
+    if (backup.isConnected) backup.disabled = false;
+    if (S.mode === 'prog' && S.accOpen) $('#del-backup')?.focus({ preventScroll: true });
+  };
+  const submitDeletion = async checkOnly => {
+    const panel = S.accPanel;
+    if (panel.deleting) return;
+    panel.deleting = true; panel.status = tt(checkOnly ? 'acc.del.checking' : 'acc.del.pending');
+    renderProg(); $('#del-status')?.focus({ preventScroll: true });
+    try { await window.NOTES_DELETE_ACCOUNT(checkOnly); }
+    catch (err) {
+      panel.deleting = false; panel.unknown = !!err.unconfirmed;
+      panel.status = panel.unknown ? tt('acc.del.unknown') : err.stillExists ? err.message : tt('acc.del.failed', { why: err.message || err });
+      if (S.mode === 'prog') { renderProg(); if (S.accOpen) $('#del-status')?.focus({ preventScroll: true }); else toast(panel.status); }
+      else toast(panel.status);
+    }
+  };
+  if ($('#del-check')) $('#del-check').onclick = () => submitDeletion(true);
+  if ($('#del-yes')) $('#del-yes').onclick = () => submitDeletion(false);
 }
 
 /* ---------- reset progress: «снова учить» ---------- */
