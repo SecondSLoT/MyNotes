@@ -1229,12 +1229,12 @@ window.STR = {
   'plan.h.free': 'В бесплатной версии — {what}',
   'plan.renew.paid': 'Pro действует до {date}. Оплаченный срок добавится к текущему',
   'plan.renew.trial': 'Пробный Pro действует до {date}. Оплаченный срок добавится к текущему',
-  'plan.pro.details.failed': 'Не удалось открыть условия Pro. Вернись назад и попробуй ещё раз',
+  'plan.pro.details.failed': 'Не удалось открыть условия Pro',
   'plan.pro.details': 'Полные условия Pro',
   'plan.pro.short': 'В Pro неограниченное количество заметок и разделов, готовые и свои шаблоны заметок, диктофон, история версий и совместная работа',
   'plan.pro.storage': 'В Pro доступно {size} на заметки и файлы, а также готовые и свои шаблоны заметок, диктофон, история версий и совместная работа',
   'plan.pro': '<b>Pro</b> — заметки и разделы без ограничений, {size} на заметки и файлы, готовые и свои шаблоны заметок, история версий — до 100 копий на заметку, общие разделы для совместной работы, тренировка «плюс» — пропуски, обратные карточки, статистика и настройка расписания, цветовые темы и чёрный фон, автопрокрутка текста на весь экран',
-  'plan.trial.on': 'Pro включён на {n} дней — без ограничений',
+  'plan.trial.on': 'Pro включён на {n} дней. Можно создавать сколько угодно заметок и разделов',
   'plan.trial.pending': 'Включаем пробный Pro…',
   'plan.notes.trash': 'Чтобы освободить место на Free, перемести любую свою заметку в корзину',
   'plan.notes.trash.many': 'Чтобы освободить место на Free, перемести в корзину {n} {n|свою заметку|свои заметки|своих заметок}',
@@ -1475,6 +1475,7 @@ window.STR = {
   'gh.disconnect': 'Отключить на этом устройстве',
   'gh.how': 'Как получить токен',
   'size.mb': '{n} МБ',
+  'size.byte': '{n} Б',
   'size.kb': '{n} КБ',
   'orph.loading': 'Смотрю, что лежит в папке img…',
   'orph.clean': 'Всё чисто: все {n} {n|изображение|изображения|изображений} в img используются в заметках',
@@ -1690,6 +1691,10 @@ window.STR = {
   'dbg.recurring': 'Автопродление',
   'dbg.recurring.on': 'сейчас включено для всех',
   'dbg.recurring.off': 'галочка «Продлевать автоматически» при оплате',
+  'dbg.pay.unavailable': 'Тестовая оплата недоступна. Проверь настройки тестового магазина.',
+  'dbg.trial.library': 'Посмотреть напоминание в библиотеке',
+  'dbg.limit.integer': 'Введи целое число от нуля или оставь поле пустым',
+  'dbg.save.pending': 'Сохраняем изменение…',
   'dbg.paytest': 'Тестовая оплата Robokassa',
   'dbg.paytest.on': 'платежи — в тестовом режиме, деньги не списываются',
   'dbg.paytest.broken': 'не работает: в app_config нет robokassa_test_pass1 / robokassa_test_pass2',
@@ -1711,7 +1716,7 @@ window.STR = {
   'dbg.a.trialreset': 'Сбросить «пробный был»',
   'dbg.a.renew': 'Имитировать автосписание',
   'dbg.a.autorenew': 'Pro с автопродлением',
-  'dbg.a.remind': 'Письмо-напоминание себе',
+  'dbg.a.remind': 'Отправить себе письмо об окончании оплаченного Pro',
   'dbg.mail.sent': 'Письмо отправлено',
   'dbg.notice.show': 'Показать тестовое уведомление',
   'dbg.notice.text': 'Тестовое уведомление',
@@ -15187,6 +15192,7 @@ const yearSave = p => Math.round((1 - p.year / (12 * p.month)) * 100);   // вы
 // кнопки оплаты (разовая оплата через Robokassa); пока оплата не подключена — подсказка
 function payHtml(primary, { noAuto = false, compact = false, inSettings = false } = {}) {   // noAuto — ниже своя галочка «включить снова» (в «Тарифе»), вторая не нужна
   const P = S.plan || {};
+  if (P.payTest && !P.payReady) return `<p class="hint">${tt('dbg.pay.unavailable')}</p>`;
   if (!P.payReady) return P.pro || !P.trialUsed ? '' : `<p class="hint">${tt('pay.soon')}</p>`;
   const p = P.prices || {};
   return `<div class="bar pay-bar"><button class="btn${primary && !compact ? ' primary' : ''}" type="button" data-pay="month">${tt(P.pro ? 'pay.extend.month' : compact ? 'pay.compact.month' : 'pay.month', { price: rub(p.month) })}</button>
@@ -15233,7 +15239,8 @@ async function payReturn() {
   toast(tt('pay.pending', { email: window.NOTES_CONTACT || 'support@retenote.ru' }));
 }
 const planOn = () => !!(S.plan && S.plan.enabled);
-const fmtBytes = b => b >= 1073741824 ? tt('size.gb', { n: String(+(b / 1073741824).toFixed(1)).replace('.', ',') }) : tt('size.mb', { n: Math.round(b / 1048576) });
+const fmtBytes = b => b >= 1073741824 ? tt('size.gb', { n: String(+(b / 1073741824).toFixed(1)).replace('.', ',') }) : b >= 1048576 ? tt('size.mb', { n: String(+(b / 1048576).toFixed(1)).replace('.', ',') })
+  : b >= 1024 ? tt('size.kb', { n: Math.round(b / 1024) }) : tt('size.byte', { n: b });
 const planLimit = kind => !planOn() ? Infinity : (S.plan.limits[kind] ?? Infinity);
 // в лимиты идут только свои заметки и разделы (общие разделы чужих — в лимитах их владельцев)
 const ownCount = m => { let k = 0; for (const x of m.values()) { const sp = m === S.notes ? spaceOfNote(x) : spaceOfSection(x.id); if (!sp || sp.role === 'owner') k++; } return k; };
@@ -15301,7 +15308,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1 } = {}) {
     ${msg && !pro ? '' : msg ? `<p>${esc(msg)}</p>` : ''}
     ${kind === 'notes' && !pro && !guest ? `<p>${tt(shortage > 1 ? 'plan.notes.trash.many' : 'plan.notes.trash', { n: shortage })}</p>` : ''}
     ${renew ? `<p>${tt(P.source === 'paid' ? 'plan.renew.paid' : 'plan.renew.trial', { date: esc(planDate(P.until)) })}</p>` : pro ? '' : guest ? `<p>${tt('guest.plan')}</p>` : `
-    <p>${kind === 'bytes' ? tt('plan.pro.storage', { size: fmtBytes(P.proBytes || 2147483648) }) : tt('plan.pro.short')}</p>`}
+    <p>${kind === 'bytes' ? tt('plan.pro.storage', { size: fmtBytes(P.proBytes ?? 2147483648) }) : tt('plan.pro.short')}</p>`}
     ${proOfferHtml({
       termsId: !renew && !pro && !guest ? 'plan-terms-link' : null,
       primary: !canTrial,
@@ -15379,33 +15386,53 @@ function showPlanTerms(link) {
   back.onclick = () => { if (history.state?.planTerms) history.back(); };
   ov.onclick = e => { if (e.target === ov) back.click(); };
   ov.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); back.click(); } };
-  back.focus();
-  fetch(link.pathname).then(r => {
-    if (!r.ok) throw new Error(String(r.status));
-    return r.text();
-  }).then(html => {
-    if (!ov.isConnected) return;
-    const doc = new DOMParser().parseFromString(html, 'text/html').querySelector('article.doc');
-    if (!doc?.querySelector('#pro') || !window.DOMPurify) throw new Error();
-    body.innerHTML = DOMPurify.sanitize(doc.innerHTML);
-    const op = window.__rnOp || {};
-    for (const el of body.querySelectorAll('[data-op]')) {
-      const k = el.dataset.op, price = op.prices?.[k];
-      if (price != null) el.textContent = Number(price).toLocaleString('ru-RU');
-      else if (op[k]) el.textContent = op[k];
-    }
-    for (const el of body.querySelectorAll('[data-op-row]')) el.hidden = !op[el.dataset.opRow];
-    for (const a of body.querySelectorAll('a[href^="mailto:"]')) {
-      if (op.email) { a.href = 'mailto:' + op.email; a.textContent = op.email; }
-    }
-    body.scrollTop = body.querySelector('#pro').offsetTop;
-  }).catch(() => { body.textContent = tt('plan.pro.details.failed'); })
-    .finally(() => body.setAttribute('aria-busy', 'false'));
+  const controller = new AbortController();
+  ov.addEventListener('termsclose', () => controller.abort(), { once: true });
+  function loadTerms() {
+    body.textContent = tt('loading'); body.setAttribute('aria-busy', 'true');
+    back.focus({ preventScroll: true });
+    fetch(link.pathname, { signal: controller.signal }).then(r => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.text();
+    }).then(html => {
+      if (!ov.isConnected) return;
+      const doc = new DOMParser().parseFromString(html, 'text/html').querySelector('article.doc');
+      if (!doc?.querySelector('#pro') || !window.DOMPurify) throw new Error();
+      body.innerHTML = DOMPurify.sanitize(doc.innerHTML);
+      const op = window.__rnOp || {};
+      for (const el of body.querySelectorAll('[data-op]')) {
+        const k = el.dataset.op, price = op.prices?.[k];
+        if (price != null) el.textContent = Number(price).toLocaleString('ru-RU');
+        else if (op[k]) el.textContent = op[k];
+      }
+      for (const el of body.querySelectorAll('[data-op-row]')) el.hidden = !op[el.dataset.opRow];
+      for (const a of body.querySelectorAll('a[href^="mailto:"]')) {
+        if (op.email) { a.href = 'mailto:' + op.email; a.textContent = op.email; }
+      }
+      body.scrollTop = body.querySelector('#pro').offsetTop;
+    }).catch(() => {
+      if (!ov.isConnected) return;
+      const retry = document.createElement('button');
+      retry.type = 'button'; retry.className = 'btn'; retry.textContent = tt('acc.sessions.retry');
+      retry.onclick = loadTerms;
+      body.replaceChildren(document.createTextNode(tt('plan.pro.details.failed') + ' '), retry);
+      retry.focus({ preventScroll: true });
+    }).finally(() => body.setAttribute('aria-busy', 'false'));
+  }
+  loadTerms();
 }
 async function startTrial(btn, done) {
-  btn.disabled = true;
+  if (S.trialPending) return false;
+  S.trialPending = true; btn.disabled = true;
   try { S.plan = await window.NOTES_TRIAL(); }
-  catch (e) { btn.disabled = false; const st = btn.closest('#plan-ov')?.querySelector('#plan-status'); if (st) st.textContent = tt('err.failed', { why: e?.message || e }); else toast(tt('err.failed', { why: e?.message || e })); return false; }
+  catch (e) {
+    const current = document.getElementById(btn.id);
+    if (current) current.disabled = false;
+    const status = current?.closest('#plan-ov, #plan-panel')?.querySelector('#plan-status, #plan-settings-status');
+    const message = tt('err.failed', { why: e?.message || e });
+    if (status) status.textContent = message; else toast(message);
+    return false;
+  } finally { S.trialPending = false; }
   ++planLoadId; S.planAt = Date.now();
   done?.(); toast(tt('plan.trial.on', { n: S.plan.trialDays || 14 })); renderPlanBar(); if (S.mode === 'prog') renderProg();
   return true;
@@ -15439,7 +15466,7 @@ function planPanelHtml() {
         ${proOfferHtml({
           termsId: 'plan-settings-terms-link',
           primary: !!P.trialUsed,
-          trial: !P.trialUsed ? `<div class="bar"><button class="btn primary" type="button" id="plan-trial2">${tt('plan.trial.try', { n: P.trialDays })}</button></div>` : '',
+          trial: !P.trialUsed ? `<div class="bar"><button class="btn primary" type="button" id="plan-trial2" ${S.trialPending ? 'disabled' : ''}>${tt('plan.trial.try', { n: P.trialDays })}</button></div><p class="hint" role="status" id="plan-settings-status">${S.trialPending ? tt('plan.trial.pending') : ''}</p>` : '',
           inSettings: true,
         })}
       </div>`}
@@ -16139,14 +16166,14 @@ function debugPanelHtml() {
     <div class="dbg-row"><button class="btn" type="button" id="dbg-test-notice">${tt('dbg.notice.show')}</button></div>
     ${tog('plans', tt('dbg.plans'), d.plans ? '' : tt(P.enabled ? 'dbg.plans.on' : 'dbg.plans.off'))}
     ${tog('recurring', tt('dbg.recurring'), tt(P.recurringReady && !d.recurring ? 'dbg.recurring.on' : 'dbg.recurring.off'))}
-    ${tog('pay_test', tt('dbg.paytest'), tt(P.payTest ? 'dbg.paytest.on' : d.pay_test ? 'dbg.paytest.broken' : 'dbg.paytest.off'))}
+    ${tog('pay_test', tt('dbg.paytest'), tt(P.payTest ? (P.payReady ? 'dbg.paytest.on' : 'dbg.paytest.broken') : 'dbg.paytest.off'))}
     <div class="dbg-lim">${tt('dbg.lim')}
       <input type="number" min="0" id="dbg-notes" placeholder="${P.free.notes}" value="${d.free_notes ?? ''}" aria-label="${tt('dbg.lim.notes.label')}"> ${tt('dbg.lim.notes')}
       <input type="number" min="0" id="dbg-secs" placeholder="${P.free.sections}" value="${d.free_sections ?? ''}" aria-label="${tt('dbg.lim.secs.label')}"> ${tt('dbg.lim.secs')}
       <input type="number" min="0" step="0.1" id="dbg-mb" placeholder="${Math.round(P.free.bytes / 1048576)}" value="${d.free_mb ?? ''}" aria-label="${tt('dbg.lim.mb')}"> ${tt('dbg.lim.mb')}
       <button class="btn" type="button" id="dbg-lim-go">${tt('dbg.lim.go')}</button><button class="btn" type="button" id="dbg-lim-reset">${tt('dbg.lim.reset')}</button></div>
     <div class="dbg-row">${btn('free', tt('dbg.a.free'))}${btn('trial', tt('dbg.a.trial'))}${btn('paid', tt('dbg.a.paid'))}${btn('ending', tt('dbg.a.ending'))}${btn('expired', tt('dbg.a.expired'))}
-      ${btn('forever', tt(P.forever ? 'dbg.a.unforever' : 'plan.sub.forever'))}${btn('trial_reset', tt('dbg.a.trialreset'))}${P.recurringReady && !P.autorenew ? btn('autorenew', tt('dbg.a.autorenew')) : ''}${P.autorenew ? btn('renew_sim', tt('dbg.a.renew')) : ''}${btn('remind', tt('dbg.a.remind'))}</div>
+      ${btn('forever', tt(P.forever ? 'dbg.a.unforever' : 'plan.sub.forever'))}${btn('trial_reset', tt('dbg.a.trialreset'))}${P.recurringReady && !P.autorenew ? btn('autorenew', tt('dbg.a.autorenew')) : ''}${P.autorenew ? btn('renew_sim', tt('dbg.a.renew')) : ''}${P.pro && P.source === 'paid' && !P.forever && !P.autorenew ? btn('remind', tt('dbg.a.remind')) : P.source === 'trial' || P.autorenew ? '<button class="btn" type="button" id="dbg-library">' + tt('dbg.trial.library') + '</button>' : ''}</div>
     <p class="hint" id="dbg-status" aria-live="polite"></p>
   </details>`;
 }
@@ -16160,24 +16187,54 @@ function wireDebugPanel() {
     setMode('lib');
     $('#dbg-notice-close').focus();
   };
-  const go = async (body, msg) => {
+  const library = p.querySelector('#dbg-library');
+  if (library) library.onclick = () => { setMode('lib'); renderPlanBar(); };
+  const go = async (body, msg, control) => {
+    p.querySelector('#dbg-status').textContent = tt('dbg.save.pending');
     p.querySelectorAll('button, input').forEach(x => x.disabled = true);
     try {
       S.plan = await window.NOTES_DEBUG(body);
       store.set('planRemind.' + (S.uid || ''), '');   // напоминание показать снова
       S.planWarned = false; renderPlanBar(); renderProg(); toast(msg || tt('btn.done'));
-    } catch (e) { p.querySelectorAll('button, input').forEach(x => x.disabled = false); const st = $('#dbg-status'); if (st) st.textContent = tt('err.failed', { why: e?.message || e }); }
+      if (control) document.querySelector(control)?.focus({ preventScroll: true });
+    } catch (e) { p.querySelectorAll('button, input').forEach(x => x.disabled = false); const st = $('#dbg-status'); if (st) {
+      st.textContent = tt('err.failed', { why: e?.message || e }) + ' ';
+      const retry = document.createElement('button');
+      retry.type = 'button'; retry.className = 'btn'; retry.textContent = tt('acc.sessions.retry');
+      retry.onclick = () => go(body, msg, control); st.append(retry); retry.focus();
+    } }
   };
-  p.querySelectorAll('[data-dbg]').forEach(c => c.onchange = () => go({ set: { [c.dataset.dbg]: c.checked } }));
+  p.querySelectorAll('[data-dbg]').forEach(c => c.onchange = () => {
+    const key = c.dataset.dbg, desired = c.checked;
+    c.checked = !!S.plan.debug?.[key];
+    go({ set: { [key]: desired } }, null, '[data-dbg="' + key + '"]');
+  });
   p.querySelectorAll('[data-dbg-act]').forEach(b => b.onclick = () => go({ action: b.dataset.dbgAct }, b.dataset.dbgAct === 'remind' ? tt('dbg.mail.sent') : tt('dbg.done', { what: b.textContent })));
   const val = id => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
-  $('#dbg-lim-go').onclick = () => go({ set: { free_notes: val('#dbg-notes'), free_sections: val('#dbg-secs'), free_mb: val('#dbg-mb') } }, tt('dbg.lim.set'));
+  $('#dbg-lim-go').onclick = () => {
+    for (const id of ['#dbg-notes', '#dbg-secs', '#dbg-mb']) {
+      const field = $(id);
+      if (field.validity.badInput || val(id) < 0 || (id !== '#dbg-mb' && val(id) !== null && !Number.isSafeInteger(val(id)))) {
+        field.setCustomValidity(tt(id === '#dbg-mb' ? 'dbg.lim.mb' : 'dbg.limit.integer'));
+        field.reportValidity(); field.oninput = () => field.setCustomValidity(''); return;
+      }
+    }
+    go({ set: { free_notes: val('#dbg-notes'), free_sections: val('#dbg-secs'), free_mb: val('#dbg-mb') } }, tt('dbg.lim.set'));
+  };
   $('#dbg-lim-reset').onclick = () => go({ set: { free_notes: null, free_sections: null, free_mb: null } }, tt('dbg.lim.unset'));
 }
 function wirePlanPanel() {
   const p = $('#plan-panel'); if (!p) return;
   p.ontoggle = () => { S.planOpen = p.open; };
-  $('#plan-trial2') && ($('#plan-trial2').onclick = () => startTrial($('#plan-trial2')));
+  const trial = $('#plan-trial2');
+  if (trial) trial.onclick = async () => {
+    const status = $('#plan-settings-status');
+    status.textContent = tt('plan.trial.pending');
+    const activated = await startTrial(trial);
+    if (S.mode !== 'prog') return;
+    if (activated) $('#plan-panel summary')?.focus({ preventScroll: true });
+    else $('#plan-trial2')?.focus({ preventScroll: true });
+  };
   $('#plan-guest-in2') && ($('#plan-guest-in2').onclick = guestLogin);
   const terms = p.querySelector('#plan-settings-terms-link');
   if (terms) wirePlanTerms(terms);
@@ -17860,7 +17917,7 @@ window.addEventListener('popstate', e => {
   const sources = '#plan-ov:not([hidden]) #plan-terms-link, #plan-panel[open] #plan-settings-terms-link';
   const link = document.getElementById(terms?.dataset.source || e.state?.planTerms || '');
   if (terms) {
-    terms.remove();
+    terms.dispatchEvent(new Event('termsclose')); terms.remove();
     const plan = link?.closest('#plan-ov, #plan-panel');
     if (plan) plan.inert = false;
     link?.focus({ preventScroll: true });
