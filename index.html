@@ -10684,17 +10684,20 @@ function renderReader(scrollTop) {
   addHeadingButtons($('#md'), n);
   addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
   offerMaterialCard(n);
-  const match = A?.matchAnchor;
-  const localFind = match?.local;
-  if (localFind) openFind(match);
+  const md = $('#md'), anchor = A?.matchAnchor;
+  const match = anchor?.blocks
+    ? { ...anchor, block: matchBlockAfterEdit(anchor.blocks, readerBlockTexts(md), anchor.block) }
+    : anchor;
+  if (match?.local) openFind(match);
   else setupHits(box, match?.query === S.q ? match : null);
   $('#pin') && ($('#pin').onclick = () => togglePin(n.id));
   if (canEdit) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
   $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
   { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button type="button" data-bl="${esc(x.id)}">${esc(x.title)} <small>${esc(secPath(x.section))}</small></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id); }; } }
-  wireChecklist($('#md'), n);
+  wireChecklist(md, n);
   if (A) {
-    const el = $('#md').children[Math.min(A.block, $('#md').children.length - 1)];
+    const block = match?.block >= 0 ? match.block : A.block;
+    const el = md.children[Math.min(block, md.children.length - 1)];
     if (el) {
       revealFoldedContent(el);
       let target = el;
@@ -10710,7 +10713,7 @@ function renderReader(scrollTop) {
           left -= node.length;
         }
       }
-      const selected = A.matchAnchor && $('#md mark.cur');
+      const selected = match && md.querySelector('mark.cur');
       if (selected) target = selected;
       if (A.matchAnchor) scrollWithin($('#reader'), target);
       else scrollToY(target, A.viewY ?? 80);
@@ -11272,6 +11275,31 @@ function editorAnchor(E) {
   if (ta) { const offs = blockOffsets(ta.value); const p = ta.selectionStart; let i = 0; offs.forEach((o, k) => { if (o.start <= p) i = k; }); return { block: i, viewY: Math.max(0, ta.getBoundingClientRect().top + caretY(ta, p) - box.getBoundingClientRect().top) }; }
   return null;
 }
+const readerBlockTexts = root => Array.from(root.children, child => child.textContent);
+function matchBlockAfterEdit(before, after, index) {
+  let first = 0, oldEnd = before.length, newEnd = after.length;
+  while (first < oldEnd && first < newEnd && before[first] === after[first]) first++;
+  if (index < first) return index;
+  while (oldEnd > first && newEnd > first && before[oldEnd - 1] === after[newEnd - 1]) {
+    oldEnd--; newEnd--;
+  }
+  if (index >= oldEnd) return newEnd + index - oldEnd;
+
+  // Сопоставляем изменившийся участок по неизменным блокам. Между ними
+  // переносим номер изменённого блока, если число блоков в промежутке совпало.
+  let old = first, next = first, oldStart = first, newStart = first;
+  const inGap = () => old - oldStart === next - newStart ? newStart + index - oldStart : -1;
+  for (const [type] of lcsOps(before.slice(first, oldEnd), after.slice(first, newEnd))) {
+    if (type === '=') {
+      if (index === old) return next;
+      if (index < old) return inGap();
+      oldStart = old + 1; newStart = next + 1;
+    }
+    if (type !== '+') old++;
+    if (type !== '-') next++;
+  }
+  return inGap();
+}
 function matchOffsetAfterEdit(before, after, start, end) {
   if (before === after || after.startsWith(before.slice(0, end))) return start;
   const suffix = before.slice(start);
@@ -11307,7 +11335,7 @@ function readerMatchAnchor() {
   const before = el.textContent.slice(0, text);
   const local = $('#findbar input');
   return {
-    block, text, match, blockText: el.textContent, occurrence: before.split(match).length - 1, snip: before.slice(-16),
+    block, text, match, blocks: readerBlockTexts(md), blockText: el.textContent, occurrence: before.split(match).length - 1, snip: before.slice(-16),
     query: local?.value ?? S.q, local: !!local,
     viewY: mark.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top,
   };
