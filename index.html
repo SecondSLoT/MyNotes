@@ -4600,7 +4600,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let helpN = 0;
 // «?» к подписи: [кнопка, текст]; текст ставится строкой ниже, открывается по нажатию
-function help(text) { const id = 'help-' + (++helpN);
+function help(text, id = 'help-' + (++helpN)) {
   return [`<button type="button" class="help-q" aria-expanded="false" aria-controls="${id}" aria-label="${tt('help.q')}" title="${tt('help.q')}">?</button>`, `<p class="help-t" id="${id}" hidden>${text}</p>`]; }
 document.addEventListener('click', e => { const b = e.target.closest('.help-q'); if (!b) return; e.preventDefault(); e.stopPropagation();
   const t = document.getElementById(b.getAttribute('aria-controls')); if (!t) return;
@@ -7992,8 +7992,9 @@ function wireGhPanel() {
 }
 function dataPanelHtml() {
   const D = S.dataPanel || {};
-  const H = help(tt(window.NOTES_FLAVOR === 'public' ? 'backup.help' : 'backup.help.personal')), H2 = help(tt('enex.help'));
-  return `<details class="panel" id="data-panel" ${S.dataOpen ? 'open' : ''}>
+  const H = help(tt(window.NOTES_FLAVOR === 'public' ? 'backup.help' : 'backup.help.personal'), 'help-data-backup');
+  const H2 = help(tt('enex.help'), 'help-data-evernote');
+  return `<details class="panel" id="data-panel">
     <summary>${tt('backup.title')}${H[0]} <span>· ${tt('backup.sub')}</span></summary>
     ${H[1]}
     <div class="bar">
@@ -17430,6 +17431,7 @@ function wireLookPanel(root) {
   };
 }
 
+let renderedDataPanel = null;
 function renderProg() {
   const root = $('#prog');
   const focused = document.activeElement;
@@ -17438,7 +17440,9 @@ function renderProg() {
     ? '#' + CSS.escape(focused.id) : focused.dataset.session ? `[data-session="${CSS.escape(focused.dataset.session)}"]`
     : ['more', 'retry', 'confirm', 'cancel'].map(name => `[data-session-${name}]`).find(selector => focused.matches(selector)));
   if (!S.loaded.notes) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('loading')}</div></div>`; return; }
-  root.innerHTML = `<div class="wrap">
+  const dataHtml = window.NOTES_STANDALONE ? dataPanelHtml() : '';
+  const dataPanel = renderedDataPanel === dataHtml ? $('#data-panel', root) : null;
+  const html = `<div class="wrap">
     <h2 class="page-title">${tt('nav.prog')}</h2>
     <section class="panel">
       <h3>${tt('nav.train')}</h3>
@@ -17465,14 +17469,35 @@ function renderProg() {
     ${lookPanelHtml()}
     ${tagsPanelHtml()}
     ${window.NOTES_FEEDBACK ? `<section class="panel" id="fb-panel"><h3>${tt('fb.title')}</h3><p class="sub u-mt6" >${tt('fb.sub')}</p><div class="bar u-mt10" ><button class="btn" data-feedback="bug">${tt('fb.bug')}</button><button class="btn" data-feedback="idea">${tt('fb.idea')}</button></div>${fbMineHtml()}</section>` : ''}
-    ${window.NOTES_STANDALONE ? (window.NOTES_FLAVOR === 'public' ? planPanelHtml() + debugPanelHtml() : ghPanelHtml()) + dataPanelHtml() + accountPanelHtml() + appPanelHtml() : ''}
+    ${window.NOTES_STANDALONE ? (window.NOTES_FLAVOR === 'public' ? planPanelHtml() + debugPanelHtml() : ghPanelHtml()) + dataHtml + accountPanelHtml() + appPanelHtml() : ''}
     </div>`;
+  if (dataPanel) {
+    // Keep native file controls connected across settings refreshes while the chooser is in use.
+    const next = document.createElement('template');
+    next.innerHTML = html;
+    const panels = [...next.content.firstElementChild.children];
+    const index = panels.findIndex(panel => panel.id === 'data-panel');
+    for (const panel of [...dataPanel.parentElement.children]) {
+      if (panel !== dataPanel) panel.remove();
+    }
+    dataPanel.before(...panels.slice(0, index));
+    dataPanel.after(...panels.slice(index + 1));
+  } else {
+    root.innerHTML = html;
+    const nextDataPanel = $('#data-panel', root);
+    if (nextDataPanel) nextDataPanel.open = !!S.dataOpen;
+  }
+  renderedDataPanel = dataHtml;
   wireTagsPanel(root); wireLookPanel(root); wirePushPanel(root);
   const originalImages = root.querySelector('#ed-original-images');
   if (originalImages) originalImages.onchange = () => saveSettings({ imageOriginals: originalImages.checked });
   root.querySelector('#ed-default-section').onchange = e => saveSettings({ defaultNoteSection: e.target.value });
   root.querySelectorAll('[data-edt]').forEach(b => b.onclick = () => { store.set('edTab', b.dataset.edt); renderProg(); });
-  if (window.NOTES_STANDALONE) { wirePlanPanel(); wireDebugPanel(); wireDataPanel(); wireAccountPanel(); wireGhPanel(); $('#install-go2') && ($('#install-go2').onclick = doInstall); }
+  if (window.NOTES_STANDALONE) {
+    wirePlanPanel(); wireDebugPanel(); wireAccountPanel(); wireGhPanel();
+    if (!dataPanel) wireDataPanel();
+    $('#install-go2') && ($('#install-go2').onclick = doInstall);
+  }
   if (sessionFocus) root.querySelector('#acc-sessions ' + sessionFocus)?.focus({ preventScroll: true });
   if (backupFocus) document.getElementById(backupFocus)?.focus({ preventScroll: true });
   $('#set-form').onsubmit = async e => {
