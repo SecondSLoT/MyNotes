@@ -1235,6 +1235,10 @@ window.STR = {
   'plan.pro.storage': 'В Pro доступно {size} на заметки и файлы, а также готовые и свои шаблоны заметок, диктофон, история версий и совместная работа',
   'plan.pro': '<b>Pro</b> — заметки и разделы без ограничений, {size} на заметки и файлы, готовые и свои шаблоны заметок, история версий — до 100 копий на заметку, общие разделы для совместной работы, тренировка «плюс» — пропуски, обратные карточки, статистика и настройка расписания, цветовые темы и чёрный фон, автопрокрутка текста на весь экран',
   'plan.trial.on': 'Pro включён на {n} дней — без ограничений',
+  'plan.trial.pending': 'Включаем пробный Pro…',
+  'plan.notes.trash': 'Чтобы освободить место на Free, перемести любую свою заметку в корзину',
+  'plan.notes.trash.many': 'Чтобы освободить место на Free, перемести в корзину {n} {n|свою заметку|свои заметки|своих заметок}',
+  'plan.notes.list': 'К списку заметок',
   'plan.meter.of': 'из {n}',
   'plan.meter.unlimited': 'без ограничений',
   'plan.sub.forever': 'Pro навсегда',
@@ -1353,6 +1357,11 @@ window.STR = {
   'acc.sessions.ended': 'Сеанс завершён',
   'acc.sessions.ended.others': 'Выполнен выход на остальных устройствах',
   'acc.sessions.loading': 'Загружаем сеансы…',
+  'acc.sessions.device': '{device}, код сеанса {code}',
+  'acc.sessions.code': 'Код {code}',
+  'acc.sessions.ending': 'Завершаем сеансы…',
+  'acc.sessions.revoke.failed': 'Завершение сеанса не подтверждено. Проверь соединение и попробуй снова',
+  'acc.sessions.sign.in.again': 'Сохранённый сеанс завершился. Войди снова, чтобы открыть заметки',
   'acc.sessions.error': 'Не удалось обновить сеансы. Проверь соединение и попробуй снова',
   'acc.sessions.retry': 'Повторить',
   'acc.sessions.more': 'Показать ещё',
@@ -1415,6 +1424,19 @@ window.STR = {
   // ===== Импорт: ход и итог
   'enex.reading': 'Читаю заметки из Evernote ({n} {n|файл|файла|файлов})…',
   'enex.unread': 'не получилось прочитать: {files}',
+  'enex.duplicates': 'Уже импортировано: {n}. Эти заметки будут пропущены',
+  'enex.duplicates.detected': 'Уже импортировано: {n}',
+  'enex.copies': 'Импортировать их отдельными копиями',
+  'enex.duplicates.skipped': 'повторных заметок пропущено: {n}',
+  'enex.repair.preview': 'Можно догрузить изображения в {n} {n|заметку|заметки|заметок}. Текст и правки сохранятся',
+  'enex.repair.go': 'Догрузить изображения',
+  'enex.repair.done': 'заметок с догруженными изображениями: {n}',
+  'enex.image.missing': 'изображение из Evernote не перенесено',
+  'enex.image.missing.named': 'изображение «{name}» из Evernote не перенесено',
+  'enex.attachment.other': 'другие вложения',
+  'enex.omitted.preview': 'Останутся в Evernote: {types}',
+  'enex.omitted.result': 'остались в Evernote {types}',
+  'enex.omitted.notes': 'Заметки с пропусками ({n})',
   'enex.empty': 'в файлах нет заметок',
   'enex.failed': 'Импорт из Evernote не получился: {why}',
   'imp.img': 'Загружаю изображения… {n} из {total}',
@@ -1623,6 +1645,7 @@ window.STR = {
   'fb.read': 'Прочитать',
   'fb.mine': 'Мои сообщения · {n}',
   'fb.new.reply': 'новый ответ',
+  'fb.next': 'Следующий новый ответ',
   'fb.more': 'Показать полностью',
   'fb.del': 'Убрать из списка — у разработчика сообщение останется',
   'fb.deleted': 'Сообщение убрано из списка',
@@ -2230,11 +2253,11 @@ window.STR = {
   'adm.ann.list': 'Все объявления',
   'adm.ann.empty': 'Пока ничего не отправляли',
   'adm.ann.st.active': 'Висит',
-  'adm.ann.st.scheduled': 'Ждёт начала',
+  'adm.ann.st.scheduled': 'Запланировано',
   'adm.ann.st.ended': 'Закончилось',
   'adm.ann.st.withdrawn': 'Снято',
-  'adm.ann.till': 'до {d}',
-  'adm.ann.work': 'работы {a} — {b}',
+  'adm.ann.show_window': 'Показ {a} — {b} МСК',
+  'adm.ann.work': 'Работы {a} — {b} МСК',
   'adm.ann.closed': 'закрыли {n}',
   'adm.ann.noclose': 'не закрывается',
   'adm.ann.withdraw': 'Снять',
@@ -2657,15 +2680,17 @@ window.STR = {
   'adm.fb.sel': 'Выбрано: {n}',
   'adm.fb.sel.reply': 'Ответить выбранным',
   'adm.fb.sel.clear': 'Снять выбор',
-  'adm.fb.bulk.title': 'Ответ сразу {n} {n|человеку|людям|людям}',
+  'adm.fb.bulk.title': 'Групповой ответ',
   'adm.fb.bulk.who': 'Кому ({n})',
   'adm.fb.bulk.add_hint': 'Снять галочку — убрать из ответа. Добавить — отметить обращение в списке, в том числе в другой теме или в «Все»',
-  'adm.fb.bulk.ph': 'Общий ответ: каждый получит его в приложении и на почту',
+  'adm.fb.bulk.ph': 'Текст общего ответа',
   'adm.fb.bulk.fixed': 'Отметить тему «{t}» исправленной',
   'adm.fb.bulk.send': 'Отправить {n}',
   'adm.fb.bulk.close': 'Закрыть',
-  'adm.fb.bulk.confirm': 'Отправить ответ {n} {n|человеку|людям|людям}? Отменить будет нельзя',
-  'adm.fb.bulk.done': 'Ответ сохранён у {n}, писем в очереди {m} — уходят по 20 в минуту',
+  'adm.fb.bulk.confirm': 'Отправить ответы?',
+  'adm.fb.bulk.count.loading': 'Уточняем получателей…',
+  'adm.fb.bulk.count': '{n} {n|обращение|обращения|обращений} · {m} {m|получатель|получателя|получателей} · {k} {k|письмо|письма|писем}',
+  'adm.fb.bulk.done': 'Ответы сохранены. {counts}',
   'adm.fb.bulk.skipped': ', пропущено {n} (нет адреса или почта не настроена)',
   'adm.fb.tpl': 'Шаблон…',
   'adm.fb.tpl.save': 'Сохранить как шаблон',
@@ -3630,6 +3655,8 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .fb-meta{font-size:12px;color:var(--muted)}
 .fb-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin-top:4px}
 .fb-reply{margin-top:10px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.fb-reply-end{display:block;height:1px}
+.md a[href^="#enex-image-"]{color:inherit;text-decoration:none;pointer-events:none}
 .fb-wait{margin-top:6px}
 .fb-item>.fb-text.clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
 .fb-more{border:0;background:none;padding:0;margin-top:2px;color:var(--accent);font:inherit;font-size:13px;cursor:pointer}
@@ -6661,6 +6688,11 @@ function decorateAttachment(a, editable = false) {
 }
 function enhance(root, terms, editable = root.id === 'ed-prev') {
   root.querySelectorAll('a[href]').forEach(a => {
+    if (/^#enex-image-[a-f0-9]{32}$/.test(a.getAttribute('href'))) {
+      a.tabIndex = -1; a.setAttribute('aria-disabled', 'true');
+      a.onclick = e => e.preventDefault();
+      return;
+    }
     if (voiceLink(a.getAttribute('href'))) { decorateVoice(a, editable); return; }
     if (attachmentLink(a.getAttribute('href')) && !decorateAttachment(a, editable)) return;
     const nid = noteLinkId(a.getAttribute('href'));
@@ -7948,9 +7980,9 @@ function dataPanelHtml() {
     <h4 class="sub-h">${tt('enex.title')}${H2[0]}</h4>
     ${H2[1]}
     <div class="bar">
-      <label class="btn u-ptr" for="data-enex" >${tt('enex.import')}</label>
+      <button class="btn" type="button" id="data-enex-pick" ${D.busy ? 'disabled' : ''}>${tt('enex.import')}</button>
       <input type="file" id="data-enex" accept=".enex" multiple hidden>
-      <label class="btn link-like u-ptr" for="data-dir" >${tt('enex.dir')}</label>
+      <button class="btn link-like" type="button" id="data-dir-pick" ${D.busy ? 'disabled' : ''}>${tt('enex.dir')}</button>
       <input type="file" id="data-dir" webkitdirectory multiple hidden>
     </div>
     
@@ -7961,6 +7993,9 @@ function dataPanelHtml() {
 `; })()}
     ${D.pending ? importConfirmHtml(D.pending, D.diff) : ''}
     ${D.status ? `<p class="hint u-mt10" id="data-import-status" role="status" tabindex="-1">${esc(D.status)}</p>` : ''}
+    ${D.omissions?.length ? `<details class="u-mt10"><summary>${tt('enex.omitted.notes', { n: D.omissions.length })}</summary><ul class="imp-list">
+      ${D.omissions.map(n => `<li><button class="btn link-like" type="button" data-import-note="${esc(n.id)}">${esc(n.title)}</button></li>`).join('')}
+    </ul></details>` : ''}
   </details>`;
 }
 function accountPanelHtml() {
@@ -8002,7 +8037,10 @@ function accountPanelHtml() {
   </details>`;
 }
 // изображения при импорте из Evernote меняют вид ссылки (enex:… → адрес загруженной изображения или пометка) — при сравнении не в счёт
-const bodyKey = b => (b || '').replace(/!\[[^\]]*\]\([^)]*\)|\*\(изображение[^)]*из Evernote не перенесена\)\*/g, '\u{1F5BC}');   // не текст интерфейса
+const ENEX_IMAGE = /!\[([^\]]*)\]\(enex:([0-9a-f]{32})\)/g;
+const ENEX_MISSING = /\*?\[\([^\]\n]*\)\]\(#enex-image-([0-9a-f]{32})\)\*?/g;
+const ENEX_LEGACY_MISSING = /\*\(изображение[^\n]*?из Evernote не перенесена\)\*/g;   // не текст интерфейса
+const bodyKey = b => (b || '').replace(ENEX_MISSING, '🖼').replace(ENEX_LEGACY_MISSING, '🖼').replace(/!\[[^\]]*\]\([^)]*\)/g, '🖼');
 /* Копия из файла — чужой или повреждённый ввод: приводим к виду, который понимает страница. Битые записи пропускаем (их число — d.dropped), годные грузим;
    заметки без существующего раздела складываем в раздел «Из копии» — иначе они пропали бы из дерева. Идентификаторы без «/» (из них строится путь записи). */
 function sanitizeBackup(d) {
@@ -8061,12 +8099,10 @@ function importDiff(d) {
   return { notes, same, fresh, secs, srs, settings: backupSettingsDiffer(d.settings), newSecs: d.sections.filter(sc => !S.sections.has(sc.id)).length };
 }
 function importConfirmHtml(d, X) {
+  if (d.source === 'evernote') return enexConfirmHtml(d);
   const nSrs = Object.keys(d.srs || {}).length;
   const nImg = Object.keys(d.images || {}).length;
-  const head = d.guest ? tt('guest.imp', { sections: d.sections.length, notes: d.notes.length }) : d.source === 'evernote'
-    ? tt('imp.enex', { notes: d.notes.length, sections: d.sections.length }) + (nImg ? tt('imp.enex.img', { n: nImg }) : '')
-      + (nImg && !uploadReady() ? '. ' + tt('imp.enex.noimg') : '')
-      + (d.warn?.length ? '. ' + tt('imp.enex.warn', { files: esc(d.warn.join(', ')) }) : '')
+  const head = d.guest ? tt('guest.imp', { sections: d.sections.length, notes: d.notes.length })
     : tt('imp.file', { sections: d.sections.length, notes: d.notes.length }) + (nSrs ? tt('imp.file.srs', { n: nSrs }) : '') + (d.imgTotal ? tt(d.attachmentTotal ? 'imp.file.attachments' : 'imp.file.img', { n: d.imgTotal }) : '')
       + (nImg ? '. ' + tt(d.attachmentTotal ? 'imp.file.newattachments' : 'imp.file.newimg', { n: nImg }) + (!uploadReady() ? '. ' + tt('imp.file.noimg') : '') : '');
   const conflicts = X.notes.length + X.secs.length + X.srs.length;
@@ -8337,19 +8373,36 @@ function backupDue() {
 }
 /* ---------- объявления всем (13.11): администратор пишет в админке, плашка как у напоминаний; закрытое лежит в настройках человека (едет на другие устройства) ---------- */
 const ANN_EVERY = 5 * 60e3, ANN_SHOW = 3, ANN_ORDER = { maint: 0, important: 1, news: 2 };
+let annPoll, annExpiry, annLoading = false;
 const annKind = k => k === 'maint' ? tt('ann.maint') : k === 'important' ? tt('ann.important') : tt('ann.news');
 const annClosed = () => Array.isArray(S.settings.annClosed) ? S.settings.annClosed : [];
+const annNow = () => Date.now() + (S.ann?.offset || 0);
 function annVisible() {
   const done = new Set(annClosed());
-  return (S.ann?.items || []).filter(i => !i.closable || !done.has(i.id)).sort((a, b) => (ANN_ORDER[a.kind] ?? 9) - (ANN_ORDER[b.kind] ?? 9)).slice(0, ANN_SHOW);
+  const now = annNow();
+  return (S.ann?.items || []).filter(i => i.until > now && (!i.closable || !done.has(i.id)))
+    .sort((a, b) => (ANN_ORDER[a.kind] ?? 9) - (ANN_ORDER[b.kind] ?? 9)).slice(0, ANN_SHOW);
 }
 function renderAnnBar() {
   const bar = $('#ann-bar'); if (!bar) return;
   const list = S.uid && S.loaded.settings ? annVisible() : [];
-  if (!list.length) { bar.hidden = true; bar.innerHTML = ''; return; }
-  bar.innerHTML = list.map(i => `<div class="backup-bar ${esc(i.kind)}" data-ann="${esc(i.id)}"><p><span class="ann-kind">${annKind(i.kind)}</span>${esc(i.text)}${i.link ? ` <a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.linkLabel || i.link)}</a>` : ''}</p>${i.closable ? `<button class="ann-x" type="button" data-ann-x="${esc(i.id)}" aria-label="${tt('ann.close')}" title="${tt('ann.close')}">×</button>` : ''}</div>`).join('');
-  bar.hidden = false;
+  clearTimeout(annExpiry);
+  if (list.length) {
+    const delay = Math.min(...list.map(i => i.until)) - annNow();
+    annExpiry = setTimeout(renderAnnBar, Math.max(1, Math.min(delay, 2 ** 31 - 1)));
+  }
+  const html = list.map(i => `<div class="backup-bar ${esc(i.kind)}" data-ann="${esc(i.id)}"><p><span class="ann-kind">${annKind(i.kind)}</span>${esc(i.text)}${i.link ? ` <a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.linkLabel || i.link)}</a>` : ''}</p>${i.closable ? `<button class="ann-x" type="button" data-ann-x="${esc(i.id)}" aria-label="${tt('ann.close')}" title="${tt('ann.close')}">×</button>` : ''}</div>`).join('');
+  if (bar._annHtml === html) return;
+  const active = document.activeElement;
+  const focused = bar.contains(active) && active.closest('[data-ann]');
+  bar._annHtml = html;
+  bar.innerHTML = html;
+  bar.hidden = !list.length;
   bar.querySelectorAll('[data-ann-x]').forEach(b => b.onclick = () => annClose(b.dataset.annX));
+  if (focused) {
+    const item = bar.querySelector('[data-ann="' + CSS.escape(focused.dataset.ann) + '"]');
+    (item?.querySelector(active.matches('a') ? 'a' : 'button') || $('#m-lib')).focus({ preventScroll: true });
+  }
 }
 async function annClose(id) {
   const keep = annClosed().filter(x => x !== id); keep.push(id);
@@ -8357,19 +8410,32 @@ async function annClose(id) {
   await saveSettings({ annClosed: keep.slice(-30) }, '');   // '' — без «Сохранено»: закрыл плашку, а не менял настройки
   renderAnnBar();
 }
-async function annLoad(force) {
-  if (!window.NOTES_ANNOUNCE || !S.uid || (!force && Date.now() - (S.annAt || 0) < ANN_EVERY)) return;
-  S.annAt = Date.now();
+function annSchedule() {
+  clearTimeout(annPoll);
+  if (document.visibilityState === 'visible' && navigator.onLine && S.uid && window.NOTES_ANNOUNCE)
+    annPoll = setTimeout(annLoad, Math.max(0, (S.annNext || 0) - Date.now()));
+}
+async function annLoad(force = false) {
+  if (!window.NOTES_ANNOUNCE || !S.uid || annLoading || !navigator.onLine || document.hidden) return;
+  if (!force && Date.now() < S.annNext) { annSchedule(); return; }
+  clearTimeout(annPoll);
+  annLoading = true;
   try {
-    const d = await window.NOTES_ANNOUNCE(); S.ann = { items: Array.isArray(d?.items) ? d.items : [] };
+    const d = await window.NOTES_ANNOUNCE();
+    S.ann = { items: Array.isArray(d?.items) ? d.items : [], offset: Number.isFinite(d?.now) ? d.now - Date.now() : 0 };
+    S.annNext = Date.now() + ANN_EVERY;
     // список закрытых не растёт: оставляем только то, что ещё висит
     const ids = new Set(S.ann.items.map(i => i.id)), cur = annClosed(), keep = cur.filter(x => ids.has(x));
     if (S.loaded.settings && keep.length !== cur.length) saveSettings({ annClosed: keep }, '');
-  } catch { S.annAt = Date.now() - ANN_EVERY + 30000; }   // нет связи — прежние остаются, повторим через 30 с
-  renderAnnBar();
+  } catch { S.annNext = Date.now() + 30000; }
+  finally { annLoading = false; renderAnnBar(); annSchedule(); }
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') annLoad(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearTimeout(annPoll);
+  else { renderAnnBar(); annLoad(); }
+});
 window.addEventListener('focus', () => annLoad());
+window.addEventListener('online', () => annLoad(true));
 const debugNoticeKey = 'aw.debugNotice';
 let debugNoticeOwner = '';
 try {
@@ -8517,7 +8583,7 @@ function md5hex(bytes) {
 }
 const enexDate = s => (s || '').replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/, '$1-$2-$3T$4:$5:$6.000Z') || new Date().toISOString();
 // ENML (HTML Evernote) → HTML, который понимает htmlToMd
-function enmlToMd(enml, media) {
+function enmlToMd(enml, media, omitted = []) {
   // <en-todo/> и <en-media/> в Evernote самозакрывающиеся, а разбор HTML затянул бы следующий текст внутрь тега
   const src = (enml || '').replace(/<\?xml[^>]*\?>|<!DOCTYPE[^>]*>/gi, '').replace(/<(en-todo|en-media|en-crypt)\b([^>]*?)\/>/gi, '<$1$2></$1>');
   const doc = new DOMParser().parseFromString('<body>' + src + '</body>', 'text/html');
@@ -8552,7 +8618,10 @@ function enmlToMd(enml, media) {
   root.querySelectorAll('en-media').forEach(m => {
     const r = media[(m.getAttribute('hash') || '').toLowerCase()];
     if (r && /^image\//.test(r.mime)) { const img = doc.createElement('img'); img.setAttribute('src', 'enex:' + r.hash); img.setAttribute('alt', ''); m.replaceWith(img); }
-    else m.replaceWith(doc.createTextNode(`📎 ${(r && r.name) || 'вложение'} (вложение из Evernote не перенесено)`));   // не текст интерфейса
+    else {
+      omitted.push(r?.mime || m.getAttribute('type') || 'other');
+      m.replaceWith(doc.createTextNode(`📎 ${r?.name || 'вложение'} (вложение из Evernote не перенесено)`));   // не текст интерфейса
+    }
   });
   // зашифрованные фрагменты расшифровать нельзя — вместо base64-шифротекста пометка
   root.querySelectorAll('en-crypt').forEach(c => c.replaceWith(doc.createTextNode('🔒 (зашифрованный фрагмент Evernote не перенесён)')));   // не текст интерфейса
@@ -8591,7 +8660,7 @@ function enmlToMd(enml, media) {
 // files: [{ path: ['Папка', 'Подпапка', 'Блокнот.enex'], text }] → резервная копия (как в «Импорт из файла») + изображения
 function enexToBackup(files) {
   const idSeen = new Map();
-  const sections = new Map(), notes = [], images = {}, warn = [];
+  const sections = new Map(), notes = [], images = {}, warn = [], omissions = new Map();
   const rootOrder = Math.max(0, ...[...S.sections.values()].filter(x => !x.parent).map(x => x.order ?? 0)) + 1;
   const secId = path => 'ev' + md5hex('sec:' + path.join('/')).slice(0, 14);
   const ensure = path => {
@@ -8605,8 +8674,9 @@ function enexToBackup(files) {
   };
   const sorted = [...files].sort((a, b) => a.path.join('/').localeCompare(b.path.join('/'), 'ru', { numeric: true }));
   for (const f of sorted) {
-    const xml = new DOMParser().parseFromString(f.text, 'application/xml');
-    if (xml.querySelector('parsererror') || !xml.querySelector('en-export')) { warn.push(f.path.join('/')); continue; }
+    const xml = f.text == null ? null : new DOMParser().parseFromString(f.text, 'application/xml');
+    if (!xml || xml.querySelector('parsererror') || !xml.querySelector('en-export')) { warn.push(f.path.join('/')); continue; }
+    const fileKey = md5hex(f.text);
     const list = [...xml.querySelectorAll('en-export > note')];
     // «Стопка@@@Блокнот.enex» — стопка Evernote в имени файла (как у импорта Obsidian)
     const parts = f.path[f.path.length - 1].replace(/\.enex$/i, '').split('@@@').map(x => x.trim()).filter(Boolean);
@@ -8621,10 +8691,10 @@ function enexToBackup(files) {
         const b64 = (r.querySelector('data')?.textContent || '').replace(/\s+/g, '');
         let bytes; try { bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0)); } catch { return; }
         const hash = md5hex(bytes), mime = r.querySelector('mime')?.textContent || '';
-        media[hash] = { hash, mime, name: r.querySelector('resource-attributes > file-name')?.textContent || '', bytes };
+        if (bytes.length) media[hash] = { hash, mime, name: r.querySelector('resource-attributes > file-name')?.textContent || '', bytes };
       });
       const created = enexDate(n.querySelector('created')?.textContent), updated = enexDate(n.querySelector('updated')?.textContent || n.querySelector('created')?.textContent);
-      const body = enmlToMd(n.querySelector('content')?.textContent || '', media);
+      const omitted = [], body = enmlToMd(n.querySelector('content')?.textContent || '', media, omitted);
       // у заметок без заголовка Evernote пишет «Заметка без названия» — берём первую строку текста
       let title = (n.querySelector('title')?.textContent || '').trim();
       if (!title || /^(заметка без названия|без названия|untitled( note)?)$/i.test(title)) {   // не текст интерфейса
@@ -8635,12 +8705,86 @@ function enexToBackup(files) {
       // id из пути, названия и даты создания (повторный импорт — без дублей). Одинаковые название и время (до секунды) бывают — клиппер, копии:
       // первая заметка сохраняет прежний id, следующие — с номером по порядку в файле, иначе остальные пропали бы молча
       const idBase = `note:${f.path.join('/')}|${title}|${created}`, idN = idSeen.get(idBase) || 0; idSeen.set(idBase, idN + 1);
-      notes.push({ id: 'ev' + md5hex(idN ? `${idBase}|${idN}` : idBase).slice(0, 14), section: sec, title, body,
+      const id = 'ev' + md5hex(idN ? `${idBase}|${idN}` : idBase).slice(0, 14);
+      if (omitted.length) omissions.set(id, omitted);
+      notes.push({ id, evernoteKey: fileKey + ':' + i, section: sec, title, body,
         tags: [...n.querySelectorAll('tag')].map(t => t.textContent.trim().replace(/\s+/g, '_')).filter(Boolean),
         order: i, created, updated, pinned: false });
     });
   }
-  return { format: 'android-notes', version: 1, sections: [...sections.values()], notes, srs: {}, images, source: 'evernote', warn };
+  return { format: 'android-notes', version: 1, sections: [...sections.values()], notes, srs: {}, images, source: 'evernote', warn, omissions };
+}
+function enexImageLabel(image) {
+  const name = image?.name?.replace(/[\[\]()*\\\r\n]/g, ' ').trim();
+  return tt(name ? 'enex.image.missing.named' : 'enex.image.missing', { name });
+}
+function replaceEnexMissing(body, source, images, replace) {
+  // Старые импорты оставляли только имя файла. Восстанавливаем его, если имя однозначно указывает на изображение.
+  const legacy = new Map();
+  const hashes = new Set([...source.body.matchAll(ENEX_IMAGE)].map(m => m[2]));
+  for (const hash of hashes) {
+    const name = images[hash]?.name;
+    const old = `*(изображение${name ? ` «${name}»` : ''} из Evernote не перенесена)*`;   // не текст интерфейса
+    legacy.set(old, legacy.has(old) ? null : hash);
+  }
+  return body.replace(ENEX_MISSING, (all, hash) => hashes.has(hash) ? replace(all, hash) : all)
+    .replace(ENEX_LEGACY_MISSING, all => legacy.get(all) ? replace(all, legacy.get(all)) : all);
+}
+function enexSelection(d, copies) {
+  const byKey = new Map(), legacy = new Map();
+  const legacyKey = n => JSON.stringify([n.created, n.title, bodyKey(n.body), [...(n.tags || [])].sort()]);
+  for (const n of [...S.notes.values(), ...S.trash.values()]) {
+    if (n.evernoteKey) byKey.set(n.evernoteKey, n);
+    else if (/^ev[a-f0-9]{14}$/.test(n.id)) {
+      const key = legacyKey(n);
+      legacy.set(key, legacy.has(key) ? null : n);
+    }
+  }
+  const notes = [], duplicates = [], repairs = [], neededSections = new Set(), omissions = new Map(), selected = new Map();
+  const sections = new Map(d.sections.map(sc => [sc.id, sc]));
+  for (const source of d.notes) {
+    const current = S.notes.get(source.id) || S.trash.get(source.id) || byKey.get(source.evernoteKey) || legacy.get(legacyKey(source)) || selected.get(source.evernoteKey);
+    if (current) duplicates.push(current);
+    if (current && !copies) {
+      if (S.notes.has(current.id) && canEditIn(spaceOfNote(current))) {
+        const hashes = new Set();
+        replaceEnexMissing(current.body || '', source, d.images, (all, hash) => { hashes.add(hash); return all; });
+        if (hashes.size) repairs.push({ id: current.id, source, hashes });
+      }
+      continue;
+    }
+    const note = { ...source, id: current ? 'ev' + crypto.randomUUID().replace(/-/g, '').slice(0, 14) : source.id };
+    notes.push(note);
+    selected.set(note.evernoteKey, note);
+    if (d.omissions.has(source.id)) omissions.set(note.id, d.omissions.get(source.id));
+    for (let id = note.section; id && !neededSections.has(id); id = sections.get(id)?.parent) neededSections.add(id);
+  }
+  return { ...d, notes, sections: d.sections.filter(sc => neededSections.has(sc.id)), duplicates, repairs, omissions };
+}
+function enexTypes(omissions) {
+  const counts = new Map();
+  for (const type of [...omissions.values()].flat()) {
+    const name = type === 'application/pdf' ? 'PDF' : /^[a-z0-9.+-]+\/[a-z0-9.+-]+$/i.test(type) ? type : tt('enex.attachment.other');
+    counts.set(name, (counts.get(name) || 0) + 1);
+  }
+  return [...counts].map(([name, count]) => `${name} — ${count}`).join(', ');
+}
+function enexConfirmHtml(d) {
+  const X = enexSelection(d, false), nImg = Object.keys(d.images).length, repair = uploadReady() && X.repairs.length;
+  const omissions = enexTypes(d.omissions);
+  const head = tt('imp.enex', { notes: d.notes.length, sections: d.sections.length }) + (nImg ? tt('imp.enex.img', { n: nImg }) : '');
+  const copy = !!S.dataPanel?.enexCopies;
+  const selected = copy ? enexSelection(d, true) : X;
+  return `${planImportHtml(selected)}<div class="confirm imp-box">
+    <p id="data-import-preview" class="u-m0-8" tabindex="-1">${head}. ${tt('imp.new', { n: selected.notes.length })}</p>
+    ${X.duplicates.length ? `<p class="hint">${tt(copy ? 'enex.duplicates.detected' : 'enex.duplicates', { n: X.duplicates.length })}</p>
+      <label class="pay-auto"><input type="checkbox" id="enex-copies" ${copy ? 'checked' : ''}><span>${tt('enex.copies')}</span></label>` : ''}
+    ${repair && !copy ? `<p>${tt('enex.repair.preview', { n: X.repairs.length })}</p>` : ''}
+    ${nImg && !uploadReady() ? `<p class="hint">${tt('imp.enex.noimg')}</p>` : ''}
+    ${omissions ? `<p class="hint">${tt('enex.omitted.preview', { types: esc(omissions) })}</p>` : ''}
+    ${d.warn.length ? `<p class="hint">${tt('imp.enex.warn', { files: esc(d.warn.join(', ')) })}</p>` : ''}
+    <div class="bar"><button class="btn primary" type="button" id="data-import-go">${tt(repair && !copy && !X.notes.length ? 'enex.repair.go' : 'imp.go')}</button>
+    <button class="btn" type="button" id="data-import-cancel">${tt('btn.cancel')}</button></div></div>`;
 }
 // загрузка данных в аккаунт — копия, Evernote, заметки, созданные без входа (guestMove): mode keep — что уже есть, не трогаем; say(текст) — ход работы.
 // Возвращает { ok, skipped — сколько заметок не влезло в лимит Free, added, text }
@@ -8649,7 +8793,7 @@ async function importRun(d, X, mode, say, opts = {}) {
   const same = new Set(X.same);
   // keep: anything that already exists on the site stays untouched; replace: rewrite whatever differs
   let secs = d.sections.filter(sc => !S.sections.has(sc.id) || (!keep && S.sections.get(sc.id).title !== sc.title));
-  let notes = d.notes.filter(n => !(S.notes.has(n.id) || S.trash.has(n.id)) || (!keep && !same.has(n.id)));
+  let notes = d.notes.filter(n => !(S.notes.has(n.id) || S.trash.has(n.id)) || (!keep && !same.has(n.id))).map(n => ({ ...n }));
   // Free и новых больше, чем влезает: только самые свежие по дате изменения; разделы — те, где они лежат (с родителями), сколько бы ни было
   let skipped = 0; const room = importRoom();
   { const fresh = importFresh({ notes });
@@ -8679,11 +8823,15 @@ async function importRun(d, X, mode, say, opts = {}) {
       if (existing) for (const path of imgLinks(existing.body)) retainedImages.add(path);
     }
   }
-  const need = Object.keys(imgs).filter(h => notes.some(n => n.body.includes('enex:' + h)) ||
+  const fromEn = d.source === 'evernote', repairs = uploadReady() ? d.repairs || [] : [];
+  const referenced = new Set(repairs.flatMap(repair => [...repair.hashes]));
+  for (const n of notes) for (const [, hash] of n.body.matchAll(/enex:([0-9a-f]{32})/g)) referenced.add(hash);
+  const need = Object.keys(imgs).filter(h => referenced.has(h) ||
     (/^img\/[^/]+$/.test(imgs[h].orig || '') && retainedImages.has(imgs[h].orig)));
-  const fromEn = d.source === 'evernote'; let upOk = 0, upFail = 0, upLater = 0;
+  let upOk = 0, upFail = 0, upLater = 0;
+  const url = {}, omittedNotes = new Map(), uid = S.uid;
   if (need.length) {
-    const url = {}; let k = 0;
+    let k = 0;
     for (const h of need) {
       const m = imgs[h];
       const audio = voiceLink(m.orig)?.[2], ext = attachmentLink(m.orig) ? attachmentExt(m.orig) : null;
@@ -8712,12 +8860,16 @@ async function importRun(d, X, mode, say, opts = {}) {
         }
       } else { url[h] = null; upFail++; }
     }
-    for (const n of notes) n.body = n.body.replace(/!\[([^\]]*)\]\(enex:([0-9a-f]{32})\)/g, (all, alt, h) => url[h] ? `![${alt}](${url[h]})`
-      : fromEn ? `*(изображение${imgs[h]?.name ? ` «${imgs[h].name}»` : ''} из Evernote не перенесена)*` : `![${alt}](${imgs[h]?.orig || ''})`)   // не текст интерфейса
+    for (const n of notes) n.body = n.body.replace(ENEX_IMAGE, (all, alt, h) => {
+      if (url[h]) return `![${alt}](${url[h]})`;
+      if (!fromEn) return `![${alt}](${imgs[h]?.orig || ''})`;
+      omittedNotes.set(n.id, n);
+      return `*[(${enexImageLabel(imgs[h])})](#enex-image-${h})*`;
+    })
       .replace(/(\]\(\s*<?)enex:([0-9a-f]{32})(?=[>)\s])/g, (all, pre, h) => fileAttachment(imgs[h]?.orig) ? pre + (url[h] || imgs[h].orig) : all);
   }
   const strip = o => { const c = { ...o }; delete c.id; return c; };
-  let done = 0; const total = secs.length + notes.length + srs.length;
+  let done = 0; const total = secs.length + notes.length + repairs.length + srs.length;
   const tick = () => { done++; if (done % 20 === 0) say(tt(d.guest ? 'guest.imp.progress' : 'imp.progress', { n: done, total })); };
   try {
     // по 50 записей за раз: хранилище может отправить их одной пачкой
@@ -8725,6 +8877,24 @@ async function importRun(d, X, mode, say, opts = {}) {
     // imported: true — лимит разделов Free при импорте не действует (решение 23.10: «разделов не жалко»)
     await inChunks(secs, sc => { const ref = S.db.collection('sections').doc(sc.id); return S.sections.has(sc.id) ? ref.update(strip(sc)) : ref.set(Object.assign(strip(sc), { imported: true })); });
     await inChunks(notes, n => S.db.collection('notes').doc(n.id).set(strip(n)));
+    let repaired = 0;
+    await inChunks(repairs, async repair => {
+      if (S.uid !== uid) return;
+      const current = S.notes.get(repair.id);
+      if (!current || !canEditIn(spaceOfNote(current))) return;
+      const ref = S.db.collection('notes').doc(repair.id);
+      const latest = (await ref.get()).data();
+      if (!latest || latest.deleted || S.uid !== uid) return;
+      const body = replaceEnexMissing(latest.body || '', repair.source, imgs, (all, hash) => {
+        if (url[hash]) return `![](${url[hash]})`;
+        omittedNotes.set(repair.id, { id: repair.id, title: latest.title });
+        return all;
+      });
+      if (body !== latest.body) {
+        await ref.update({ body, updated: new Date().toISOString() });
+        repaired++;
+      }
+    });
     if (S.uid) {
       await inChunks(srs, ([id, v]) => srsCol().doc(id).set(v));
       if (settings) {
@@ -8754,10 +8924,21 @@ async function importRun(d, X, mode, say, opts = {}) {
     if (upOk) parts.push(tt(d.attachmentTotal ? 'imp.r.attachments' : 'imp.r.img', { n: upOk }));
     if (upLater) parts.push(tt('imp.r.imglater', { n: upLater }));
     if (upFail) parts.push(tt(d.attachmentTotal ? 'imp.r.attachments.fail' : 'imp.r.imgfail', { n: upFail }) + (fromEn ? '' : ' ' + tt('imp.r.imgfail.links')));
+    if (repaired) parts.push(tt('enex.repair.done', { n: repaired }));
+    if (fromEn && d.warn?.length) parts.push(tt('imp.enex.warn', { files: d.warn.join(', ') }));
+    if (fromEn && d.duplicates?.length && keep) parts.push(tt('enex.duplicates.skipped', { n: d.duplicates.length }));
+    if (fromEn && d.omissions?.size) {
+      const importedOmissions = new Map();
+      for (const n of notes) if (d.omissions.has(n.id)) {
+        omittedNotes.set(n.id, n);
+        importedOmissions.set(n.id, d.omissions.get(n.id));
+      }
+      if (importedOmissions.size) parts.push(tt('enex.omitted.result', { types: enexTypes(importedOmissions) }));
+    }
     if (d.dropped) parts.push(tt('imp.r.bad', { n: d.dropped }));
     if (skipped) parts.push(tt('imp.r.skipped', { n: skipped, limit: planLimit('notes') }));
     const text = tt('imp.r.done', { list: parts.join(', ') }); say(text);
-    return { ok: true, skipped, added, text };
+    return { ok: true, skipped, added, text, omissions: [...omittedNotes.values()] };
   } catch (err) { const text = tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }); say(text); return { ok: false, text }; }
 }
 function pickMarkdown(section) {
@@ -8794,23 +8975,29 @@ function wireDataPanel() {
   p.ontoggle = () => { S.dataOpen = p.open; };
   $('#data-export').onclick = saveBackup;
   $('#backup-every') && ($('#backup-every').onchange = e => { backupSet('schedule', { every: e.target.value }); renderList(); });
-  const enexImport = async (list, e) => {
-    if (S.dataPanel?.busy) { e.target.value = ''; return; }
+  const enexImport = async (list, input, trigger) => {
+    if (S.dataPanel?.busy) { input.value = ''; return; }
     const fs = [...list].filter(f => /\.enex$/i.test(f.name) && !f.name.startsWith('._') && !/(^|\/)__MACOSX\//.test(f.webkitRelativePath || ''));
-    e.target.value = '';
-    if (!fs.length) { S.dataPanel = { status: tt('enex.none') }; renderProg(); return; }
-    S.dataPanel = { status: tt('enex.reading', { n: fs.length }) }; renderProg();
+    input.value = '';
+    if (!fs.length) { showDataState({ status: tt('enex.none') }, trigger); return; }
+    showDataState({ status: tt('enex.reading', { n: fs.length }), busy: true });
     try {
       // имена файлов с Mac приходят в «разложенном» Unicode (й = и + ˘) — приводим к обычному виду, иначе не найдутся поиском
-      const files = await Promise.all(fs.map(async f => ({ path: (f.webkitRelativePath || f.name).normalize('NFC').split('/').filter(Boolean), text: await f.text() })));
+      const files = await Promise.all(fs.map(async f => ({
+        path: (f.webkitRelativePath || f.name).normalize('NFC').split('/').filter(Boolean),
+        text: await f.text().catch(() => null),
+      })));
       const d = enexToBackup(files);
       if (!d.notes.length) throw new Error(d.warn.length ? tt('enex.unread', { files: d.warn.join(', ') }) : tt('enex.empty'));
-      S.dataPanel = { pending: d, diff: importDiff(d) }; S.dataOpen = true;
-    } catch (err) { S.dataPanel = { status: tt('enex.failed', { why: err?.message || err }) }; }
-    renderProg();
+      showDataState({ pending: d, trigger }, 'data-import-preview');
+    } catch (err) { showDataState({ status: tt('enex.failed', { why: err?.message || err }) }, trigger); }
   };
-  $('#data-dir').onchange = e => enexImport(e.target.files, e);
-  $('#data-enex').onchange = e => enexImport(e.target.files, e);
+  for (const id of ['data-dir', 'data-enex']) {
+    const input = document.getElementById(id), trigger = id + '-pick';
+    document.getElementById(trigger).onclick = () => input.click();
+    input.oncancel = () => { if (S.mode === 'prog') document.getElementById(trigger)?.focus(); };
+    input.onchange = () => enexImport(input.files, input, trigger);
+  }
   const showDataState = (state, focus) => {
     S.dataPanel = state; S.dataOpen = true;
     if (S.mode !== 'prog') return;
@@ -8826,7 +9013,7 @@ function wireDataPanel() {
   input.oncancel = () => { if (S.mode === 'prog') $('#data-load')?.focus(); };
   input.onchange = async () => {
     const file = input.files[0]; if (!file || S.dataPanel?.busy) return;
-    if (/\.enex$/i.test(file.name)) return enexImport(input.files, { target: input });
+    if (/\.enex$/i.test(file.name)) return enexImport(input.files, input, 'data-load');
     input.value = '';
     const zipped = /\.zip$/i.test(file.name) || /zip/.test(file.type);
     showDataState({ busy: true, status: tt(zipped ? 'zip.reading' : 'backup.reading') });
@@ -8842,18 +9029,29 @@ function wireDataPanel() {
   };
   const importSettings = $('#data-import-settings');
   if (importSettings) importSettings.onchange = () => { S.dataPanel.useSettings = importSettings.checked; };
-  $('#data-import-cancel') && ($('#data-import-cancel').onclick = () => showDataState(null, 'data-load'));
+  $('#data-import-cancel') && ($('#data-import-cancel').onclick = () => showDataState(null, S.dataPanel?.trigger || 'data-load'));
+  $('#enex-copies')?.addEventListener('change', e => {
+    showDataState({ ...S.dataPanel, enexCopies: e.target.checked }, 'enex-copies');
+  });
+  p.querySelectorAll('[data-import-note]').forEach(button => button.onclick = () => {
+    const note = S.notes.get(button.dataset.importNote);
+    if (!note) return;
+    setMode('lib'); if (S.sections.has(note.section)) selectSection(note.section);
+    openNote(note.id);
+  });
   const runImport = async mode => {
-    const { pending: d, useSettings } = S.dataPanel;
+    const { pending, useSettings, trigger = 'data-load', enexCopies } = S.dataPanel;
+    const d = pending.source === 'evernote' ? enexSelection(pending, enexCopies) : pending;
+    if (d.source === 'evernote') mode = enexCopies ? 'replace' : 'keep';
     let r;
     try {
       r = await importRun(d, importDiff(d), mode, status => showDataState({ status, busy: true }), { useSettings });
     } catch (err) {
-      showDataState({ status: tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }) }, 'data-load');
+      showDataState({ status: tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }) }, trigger);
       return;
     }
     if (d.guest) guestAfterImport(r);   // это были заметки, созданные без входа: перенеслись все — убрать их с устройства
-    showDataState({ status: r.text }, r.ok ? 'data-import-status' : 'data-load');
+    showDataState({ status: r.text, omissions: r.omissions }, r.ok ? 'data-import-status' : trigger);
   };
   $('#imp-trial') && ($('#imp-trial').onclick = () => startTrial($('#imp-trial'), () => renderProg()));
   $('#data-import-go') && ($('#data-import-go').onclick = () => runImport('replace'));
@@ -8935,23 +9133,25 @@ function wireAccountSessions() {
   if (!panel) return;
   const root = $('#acc-session-content'), state = S.accSessions ||= {};
   const date = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'short', timeStyle: 'short' });
+  const code = row => row.id.slice(-8).toUpperCase();
+  const device = row => esc(tt('acc.sessions.device', { device: row.device, code: code(row) }));
   function render(focus) {
-    root.setAttribute('aria-busy', String(!!state.busy));
     const rows = state.rows || [], target = rows.find(row => row.id === state.ask);
     const description = state.ask === 'others' ? tt('acc.sessions.ask.others')
-      : target ? tt('acc.sessions.ask.one', { device: esc(target.device) }) : '';
+      : target ? tt('acc.sessions.ask.one', { device: device(target) }) : '';
     root.innerHTML = `
-      ${state.error ? `<p class="hint" role="status">${tt('acc.sessions.error')}</p>` : ''}
       ${state.rows ? `<ul class="methods">${rows.map(row => `<li>
-        <span class="nm">${esc(row.device)}<span class="hint">${row.current ? tt('acc.sessions.current') + ' · ' : ''}${esc(date.format(row.seen * 1000))}</span></span>
-        ${row.current ? '' : `<button class="btn small" type="button" data-session="${esc(row.id)}" aria-label="${tt('acc.sessions.end.one', { device: esc(row.device) })}" ${state.busy || state.ask ? 'disabled' : ''}>${tt('acc.sessions.end')}</button>`}
+        <span class="nm">${esc(row.device)}<span class="hint">${row.current ? tt('acc.sessions.current') + ' · ' : ''}${esc(date.format(row.seen * 1000))}<br>${tt('acc.sessions.code', { code: code(row) })}</span></span>
+        ${row.current ? '' : `<button class="btn small" type="button" data-session="${esc(row.id)}" aria-label="${tt('acc.sessions.end.one', { device: device(row) })}" ${state.busy || state.ask ? 'disabled' : ''}>${tt('acc.sessions.end')}</button>`}
       </li>`).join('')}</ul>` : state.busy ? `<p class="hint" role="status">${tt('acc.sessions.loading')}</p>` : ''}
       ${description ? `<p class="hint" id="acc-session-ask">${description}</p><div class="bar">
-        <button class="btn small danger" type="button" data-session-confirm ${state.busy ? 'disabled' : ''}>${tt('acc.sessions.end')}</button>
+        <button class="btn small danger" type="button" data-session-confirm ${state.busy ? 'disabled' : ''}>${tt(state.error ? 'acc.sessions.retry' : 'acc.sessions.end')}</button>
         <button class="btn small" type="button" data-session-cancel ${state.busy ? 'disabled' : ''}>${tt('btn.cancel')}</button></div>`
         : state.rows ? `<button class="btn small" type="button" data-session="others" ${state.busy ? 'disabled' : ''}>${tt('acc.sessions.others')}</button>` : ''}
       ${state.next && !state.ask ? `<button class="btn small" type="button" data-session-more ${state.busy ? 'aria-disabled="true"' : ''}>${tt('acc.sessions.more')}</button>` : ''}
       ${state.error && !state.busy && !state.ask ? `<button class="btn small" type="button" data-session-retry>${tt('acc.sessions.retry')}</button>` : ''}
+      <p class="hint" role="status" id="acc-session-status" tabindex="-1">${state.revoking ? tt('acc.sessions.ending') : state.error
+        ? tt(state.ask ? 'acc.sessions.revoke.failed' : 'acc.sessions.error') : state.result || ''}</p>
     `;
     if (focus) root.querySelector(focus)?.focus();
   }
@@ -8998,27 +9198,34 @@ function wireAccountSessions() {
     if (button.dataset.session) {
       state.ask = button.dataset.session;
       state.error = false;
+      state.result = '';
       render('[data-session-cancel]');
     } else if (button.hasAttribute('data-session-cancel')) {
       const previous = state.ask;
       state.ask = null;
+      state.error = false;
       render(`[data-session="${CSS.escape(previous)}"]`);
     } else if (button.hasAttribute('data-session-confirm') && state.ask) {
       const id = state.ask;
       state.busy = true;
+      state.revoking = true;
       state.error = false;
-      render();
+      render('#acc-session-status');
       try {
         await window.NOTES_SESSIONS.revoke(id);
         state.rows = state.rows.filter(row => id === 'others' ? row.current : row.id !== id);
         if (id === 'others') state.next = '';
         state.ask = null;
-        toast(tt(id === 'others' ? 'acc.sessions.ended.others' : 'acc.sessions.ended'));
+        state.result = tt(id === 'others' ? 'acc.sessions.ended.others' : 'acc.sessions.ended');
       } catch { state.error = true; }
       finally {
         state.busy = false;
-        $('#acc-sessions')?._renderSessions(state.ask ? '[data-session-confirm]' : '[data-session="others"]');
-        refreshQueuedAccountSessions(state);
+        state.revoking = false;
+        const active = $('#acc-sessions');
+        const focus = active?.open && active.contains(document.activeElement)
+          ? state.ask ? '[data-session-confirm]' : '#acc-session-status' : null;
+        active?._renderSessions(focus);
+        if (!state.ask) refreshQueuedAccountSessions(state);
       }
     }
   };
@@ -10636,13 +10843,13 @@ function renderReader(scrollTop) {
   const focused = box.querySelector('[data-reading-focus]:focus');
   const previousBody = box.querySelector('#md');
   let A = S.readAnchor?.id === n.id ? S.readAnchor : null;
-  if (!A && !scrollTop && focused && previousBody && box.dataset.readingNote === n.id) {
-    const block = blockIndexOf(previousBody, focused);
-    const local = $('#findbar input');
-    A = {
-      block, focus: true,
-      viewY: focused.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top,
-      matchAnchor: readerMatchAnchor() || (local && { local: true, query: local.value }),
+  if (!A && !scrollTop && previousBody && box.dataset.readingNote === n.id) {
+    const matchAnchor = readerSearchAnchor();
+    if (focused || matchAnchor) A = {
+      ...(focused ? { block: blockIndexOf(previousBody, focused), focus: true,
+        viewY: focused.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top }
+        : matchAnchor.block != null ? matchAnchor : readerAnchor()),
+      matchAnchor,
     };
   }
   S.readAnchor = null;
@@ -10686,7 +10893,7 @@ function renderReader(scrollTop) {
   offerMaterialCard(n);
   const md = $('#md'), anchor = A?.matchAnchor;
   const match = anchor?.blocks
-    ? { ...anchor, block: matchBlockAfterEdit(anchor.blocks, readerBlockTexts(md), anchor.block) }
+    ? { ...anchor, block: matchBlockAfterEdit(anchor, readerBlockTexts(md)) }
     : anchor;
   if (match?.local) openFind(match);
   else setupHits(box, match?.query === S.q ? match : null);
@@ -11276,7 +11483,8 @@ function editorAnchor(E) {
   return null;
 }
 const readerBlockTexts = root => Array.from(root.children, child => child.textContent);
-function matchBlockAfterEdit(before, after, index) {
+function matchBlockAfterEdit(anchor, after) {
+  const { blocks: before, block: index, text, match } = anchor;
   let first = 0, oldEnd = before.length, newEnd = after.length;
   while (first < oldEnd && first < newEnd && before[first] === after[first]) first++;
   if (index < first) return index;
@@ -11288,7 +11496,22 @@ function matchBlockAfterEdit(before, after, index) {
   // Сопоставляем изменившийся участок по неизменным блокам. Между ними
   // переносим номер изменённого блока, если число блоков в промежутке совпало.
   let old = first, next = first, oldStart = first, newStart = first;
-  const inGap = () => old - oldStart === next - newStart ? newStart + index - oldStart : -1;
+  const inGap = () => {
+    if (old - oldStart === next - newStart) return newStart + index - oldStart;
+    const original = before[index], end = text + match.length;
+    let best = -1, strength = 0;
+    for (let i = newStart; i < next; i++) {
+      const candidate = after[i], offset = matchOffsetAfterEdit(original, candidate, text, end);
+      if (offset < 0 || candidate.slice(offset, offset + match.length) !== match) continue;
+      let left = 0, right = 0;
+      while (left < text && left < offset && original[text - left - 1] === candidate[offset - left - 1]) left++;
+      while (end + right < original.length && original[end + right] === candidate[offset + match.length + right]) right++;
+      const score = original.slice(text - left, text).trim().length + original.slice(end, end + right).trim().length;
+      if (score > strength) { strength = score; best = i; }
+      else if (score === strength) best = -1;
+    }
+    return best;
+  };
   for (const [type] of lcsOps(before.slice(first, oldEnd), after.slice(first, newEnd))) {
     if (type === '=') {
       if (index === old) return next;
@@ -11339,6 +11562,10 @@ function readerMatchAnchor() {
     query: local?.value ?? S.q, local: !!local,
     viewY: mark.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top,
   };
+}
+function readerSearchAnchor() {
+  const local = $('#findbar input');
+  return readerMatchAnchor() || (local && { local: true, query: local.value });
 }
 function editHere(id, anchor) {
   if (!S.canWrite || !S.notes.has(id)) return;
@@ -12434,7 +12661,9 @@ async function openTemplates(anchor) {
   }
 }
 function newNote(direct = false, clip = null, template = null, card = null, daily = null, markdown = null, resume = null) {
-  if (S.editing?.saving || planBlocks('notes')) return;
+  if (S.editing?.saving || planBlocks('notes', 1, {
+    resume: () => newNote(direct, clip, template, card, daily, markdown, resume),
+  })) return;
   if (S.editing && !S.editing.id) { S.editing.sync?.(); saveDraft(S.editing); }
   if (template && unfinishedTemplateDraft()) return;
   const current = !isVirtual(S.section) && S.sections.has(S.section) ? S.section : '';
@@ -12488,7 +12717,7 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
   $('#lib').classList.add('reading'); renderReader(true);
   return true;
 }
-$('#new-note').addEventListener('click', () => newNote());
+$('#new-note').addEventListener('click', e => { e.currentTarget.focus({ preventScroll: true }); newNote(); });
 $('#voice-quick').addEventListener('click', e => openVoice(e.currentTarget));
 $('#template-new').insertAdjacentHTML('afterbegin', CH_R);
 $('#template-new').addEventListener('click', e => openNoteActions(e.currentTarget));
@@ -12496,7 +12725,7 @@ function startEdit(id, anchor, restore, overlay) {
   if (S.editing?.saving) return;
   const n = S.notes.get(id);
   if (roRefuse(spaceOfNote(n))) return;   // общий раздел: читатель не правит
-  S.editing = { id, draft: { title: n.title, section: n.section, tags: [...(n.tags || [])], ref: !!n.ref, body: n.body || '', exactAnswer: exactAnswerConfig(n.exactAnswer) }, tab: editorTab(), confirmDel: false, anchor: anchor || null, matchAnchor: anchor?.match ? anchor : null, overlay: !!overlay, focusBody: !!overlay,
+  S.editing = { id, draft: { title: n.title, section: n.section, tags: [...(n.tags || [])], ref: !!n.ref, body: n.body || '', exactAnswer: exactAnswerConfig(n.exactAnswer) }, tab: editorTab(), confirmDel: false, anchor: anchor || null, matchAnchor: !overlay && id === S.noteId ? readerSearchAnchor() : null, overlay: !!overlay, focusBody: !!overlay,
     base: editBase(n) };   // какой заметка была, когда открыли редактор: пока правишь, её могут изменить на другом устройстве (mergeEdit)
   if (liveFor(n)) { liveStart(S.editing, n); renderReader(!anchor); return; }   // общая заметка: живая правка, без черновиков
   const dr = getDraft(id);
@@ -13170,7 +13399,7 @@ function renderEditor(box) {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (S.editing !== E || E.saving || E.L?.finish) return;
-    const anchor = saveAnchor || (E.id ? editorAnchor(E) : null);
+    const anchor = saveAnchor || (E.id ? editorAnchor(E) || E.matchAnchor : null);
     saveAnchor = null;
     sync();
     if (!E.live) setSaving(true);
@@ -13278,6 +13507,7 @@ function renderEditor(box) {
     if (d.exactAnswer) doc.exactAnswer = d.exactAnswer;
     if (was?.orderTie && was.section === doc.section) doc.orderTie = was.orderTie;
     if (was?.pinned) doc.pinned = true;
+    if (was?.evernoteKey) doc.evernoteKey = was.evernoteKey;
     const stay = E.stay; E.stay = false;
     const A = !stay ? anchor : null;
     const wasNew = !E.id;
@@ -15028,14 +15258,14 @@ function planFresh() { if (window.NOTES_PLAN && S.uid && Date.now() - (S.planAt 
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') planFresh(); });
 window.addEventListener('focus', planFresh);
 // уткнулись в лимит Free: true — действие делать не надо (показано окно про Pro)
-function planBlocks(kind, add = 1) {
+function planBlocks(kind, add = 1, action) {
   if (!planOn() || planUsed(kind) + add <= planLimit(kind)) {
     // предупредить заранее: осталось 10% (один раз за открытие)
     const lim = planLimit(kind), left = lim - planUsed(kind) - add;
     if (planOn() && kind === 'notes' && isFinite(lim) && left < lim * 0.1 && !S.planWarned) { S.planWarned = true; setTimeout(() => toast(tt('plan.notes.left', { n: Math.max(0, left), limit: lim })), 1500); }
     return false;
   }
-  showPlanDialog(kind); return true;
+  showPlanDialog(kind, null, { ...action, shortage: planUsed(kind) + add - planLimit(kind) }); return true;
 }
 const PLAN_LIMIT_HEAD = {
   notes: n => tt('plan.limit.notes', { n }),
@@ -15043,19 +15273,25 @@ const PLAN_LIMIT_HEAD = {
   bytes: n => tt('plan.limit.bytes', { size: fmtBytes(n) }),
   history: () => tt('plan.h.free', { what: tt('land.free.versions') }),
 };
-function showPlanDialog(kind, msg) {
+function showPlanDialog(kind, msg, { resume, shortage = 1 } = {}) {
   let ov = $('#plan-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'plan-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
+  else if (!ov.hidden) return;
+  const trigger = document.activeElement;
+  let pending = false;
   const P = S.plan || {}, pro = !!P.pro, guest = !!P.guest, canTrial = planOn() && !pro && !guest && !P.trialUsed, renew = kind === 'renew';
   // окно «нужен Pro», а Pro, может, уже оплачен (на другом устройстве) — сверяемся с сервером; оказался Pro — окно закрываем
   if (!pro && !renew && window.NOTES_PLAN && Date.now() - (S.planAt || 0) > 3000) loadPlan().then(() => {
-    const o = $('#plan-ov'); if (S.plan?.pro && o && !o.hidden) { o.hidden = true; o.innerHTML = ''; toast(tt('plan.now.pro')); }
+    if (S.plan?.pro && sheet.isConnected && !pending && !ov.inert) {
+      close(); toast(tt('plan.now.pro')); resume?.();
+    }
   });
   const head = kind === 'voice' ? tt('voice.pro') : kind === 'callout' ? tt('callout.pro') : kind === 'note-print' ? tt('print.pro') : kind === 'templates' ? tt('tpl.pro') : kind === 'pdf' ? tt('pdf.pro') : kind === 'original' ? tt('img.original.pro') : kind === 'spaces' ? tt('plan.h.spaces') : kind === 'plus' ? tt('plan.h.plus') : kind === 'themes' ? tt('plan.h.themes') : kind === 'stage' ? tt('plan.h.stage') : renew ? tt(P.source === 'paid' ? 'plan.h.extend' : 'plan.h.get') : pro ? tt('plan.h.nospace') : (PLAN_LIMIT_HEAD[kind] || (() => tt('plan.h.get')))(P.limits?.[kind] ?? P.free?.[kind] ?? 0);
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet plan-sheet" role="dialog" aria-modal="true" aria-labelledby="plan-title">
     <h2 id="plan-title">${esc(head)}</h2>
     ${msg && !pro ? '' : msg ? `<p>${esc(msg)}</p>` : ''}
+    ${kind === 'notes' && !pro && !guest ? `<p>${tt(shortage > 1 ? 'plan.notes.trash.many' : 'plan.notes.trash', { n: shortage })}</p>` : ''}
     ${renew ? `<p>${tt(P.source === 'paid' ? 'plan.renew.paid' : 'plan.renew.trial', { date: esc(planDate(P.until)) })}</p>` : pro ? '' : guest ? `<p>${tt('guest.plan')}</p>` : `
     <p>${kind === 'bytes' ? tt('plan.pro.storage', { size: fmtBytes(P.proBytes || 2147483648) }) : tt('plan.pro.short')}</p>`}
     ${proOfferHtml({
@@ -15064,14 +15300,48 @@ function showPlanDialog(kind, msg) {
       showPayment: !guest && (renew || (!pro && planOn())),
     })}
     <div class="bar">${guest ? `<button class="btn primary" type="button" id="plan-guest-in">${tt('guest.in.short')}</button><button class="btn" type="button" id="plan-no">${tt('offer.skip')}</button>` : canTrial ? `<button class="btn primary" type="button" id="plan-trial">${tt('plan.trial.try', { n: P.trialDays || 14 })}</button><button class="btn" type="button" id="plan-no">${tt('offer.skip')}</button>`
-      : `<button class="btn" type="button" id="plan-no">${tt(renew || P.payReady ? 'offer.skip' : 'btn.ok')}</button>`}</div>
-    <p class="hint" id="plan-status" aria-live="polite"></p>
+      : `<button class="btn" type="button" id="plan-no">${tt(renew || P.payReady ? 'offer.skip' : 'btn.ok')}</button>`}
+      ${kind === 'notes' && !pro && !guest ? `<button class="btn" type="button" id="plan-to-list">${tt('plan.notes.list')}</button>` : ''}</div>
+    <p class="hint" id="plan-status" role="status" tabindex="-1"></p>
   </div>`;
-  const close = () => { ov.hidden = true; ov.innerHTML = ''; };
+  const sheet = ov.firstElementChild, status = $('#plan-status');
+  const close = () => {
+    if (pending) return;
+    ov.hidden = true; ov.innerHTML = '';
+    const target = trigger?.getClientRects().length && trigger !== document.body ? trigger : kind === 'notes' ? $('#new-note') : null;
+    target?.focus({ preventScroll: true });
+  };
   $('#plan-no').onclick = close;
   ov.onclick = e => { if (e.target === ov) close(); };
-  ov.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  $('#plan-trial') && ($('#plan-trial').onclick = () => startTrial($('#plan-trial'), close));
+  ov.onkeydown = e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+    if (pending && e.key === 'Tab') e.preventDefault();
+  };
+  const toList = $('#plan-to-list');
+  if (toList) toList.onclick = () => {
+    close();
+    setMode('lib'); if (!S.editing) $('#lib').classList.remove('reading');
+    $('#new-note').focus({ preventScroll: true });
+  };
+  const trial = $('#plan-trial');
+  if (trial) trial.onclick = async () => {
+    if (pending) return;
+    pending = true;
+    ov.dataset.pending = 'true';
+    guardCheck();
+    status.textContent = tt('plan.trial.pending');
+    status.focus({ preventScroll: true });
+    const active = [...sheet.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled)')];
+    active.forEach(el => { el.inert = true; if ('disabled' in el) el.disabled = true; });
+    const activated = await startTrial(trial);
+    pending = false;
+    delete ov.dataset.pending;
+    if (activated) { close(); resume?.(); }
+    else {
+      active.forEach(el => { el.inert = false; if ('disabled' in el) el.disabled = false; });
+      trial.focus({ preventScroll: true });
+    }
+  };
   $('#plan-guest-in') && ($('#plan-guest-in').onclick = () => { close(); guestLogin(); });
   const terms = ov.querySelector('#plan-terms-link');
   if (terms) wirePlanTerms(terms);
@@ -15126,8 +15396,11 @@ function showPlanTerms(link) {
 }
 async function startTrial(btn, done) {
   btn.disabled = true;
-  try { S.plan = await window.NOTES_TRIAL(); done?.(); toast(tt('plan.trial.on', { n: S.plan.trialDays || 14 })); renderPlanBar(); if (S.mode === 'prog') renderProg(); }
-  catch (e) { btn.disabled = false; const st = $('#plan-status'); if (st) st.textContent = tt('err.failed', { why: e?.message || e }); else toast(tt('err.failed', { why: e?.message || e })); }
+  try { S.plan = await window.NOTES_TRIAL(); }
+  catch (e) { btn.disabled = false; const st = btn.closest('#plan-ov')?.querySelector('#plan-status'); if (st) st.textContent = tt('err.failed', { why: e?.message || e }); else toast(tt('err.failed', { why: e?.message || e })); return false; }
+  ++planLoadId; S.planAt = Date.now();
+  done?.(); toast(tt('plan.trial.on', { n: S.plan.trialDays || 14 })); renderPlanBar(); if (S.mode === 'prog') renderProg();
+  return true;
 }
 // включить автопродление снова — новое согласие по текущей цене (сервер берёт её же, оферта п. 4.6.6)
 const renewPrice = P => (P.prices || {})[P.renewPeriod === 'year' ? 'year' : 'month'] ?? P.renewAmount;
@@ -17052,8 +17325,9 @@ function renderProg() {
   const root = $('#prog');
   const focused = document.activeElement;
   const backupFocus = focused?.id && focused.closest('#data-panel') ? focused.id : null;
-  const sessionFocus = focused?.closest('#acc-sessions') && (focused.hasAttribute('data-session-more')
-    ? '[data-session-more]' : focused.dataset.session ? `[data-session="${CSS.escape(focused.dataset.session)}"]` : null);
+  const sessionFocus = focused?.closest('#acc-sessions') && (focused.id
+    ? '#' + CSS.escape(focused.id) : focused.dataset.session ? `[data-session="${CSS.escape(focused.dataset.session)}"]`
+    : ['more', 'retry', 'confirm', 'cancel'].map(name => `[data-session-${name}]`).find(selector => focused.matches(selector)));
   if (!S.loaded.notes) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('loading')}</div></div>`; return; }
   root.innerHTML = `<div class="wrap">
     <h2 class="page-title">${tt('nav.prog')}</h2>
@@ -17243,8 +17517,10 @@ function fbMineHtml() {
   if (!f || !f.items?.length) return '<div id="fb-mine-wrap"></div>';
   const when = x => shortDate(String(x).replace(' ', 'T'));
   return `<div id="fb-mine-wrap"><details class="fb-mine" id="fb-mine"${f.unseen ? ' open' : ''}><summary>${tt('fb.mine', { n: f.items.length })}${f.unseen ? ` <span class="fb-new">${tt('fb.new.reply')}</span>` : ''}</summary>
+    ${f.unseen ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}
     ${f.items.map(x => `<div class="fb-item" data-fb="${esc(x.id)}">${window.NOTES_FEEDBACK_HIDE ? `<button type="button" class="fb-del" data-fb-del aria-label="${tt('fb.del')}" title="${tt('fb.del')}">✕</button>` : ''}<div class="fb-meta">${FB_KIND[x.kind] || ''} · ${esc(when(x.created))}</div><div class="fb-text${x.text.length > 300 || x.text.split('\n').length > 6 ? ' clamp' : ''}">${esc(x.text)}</div>${x.text.length > 300 || x.text.split('\n').length > 6 ? `<button type="button" class="fb-more">${tt('fb.more')}</button>` : ''}${x.shots?.length ? `<div class="fb-shots">${x.shots.map(u => `<a class="fb-shot" href="${esc(u)}" target="_blank" rel="noopener" title="${tt('fb.shot.open')}"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
-      ${x.reply ? `<div class="fb-reply${x.seen ? '' : ' unseen'}"><div class="fb-meta">${tt('fb.reply')} · ${esc(when(x.replied))}${x.seen ? '' : ` <span class="fb-new">${tt('fb.new')}</span>`}</div><div class="fb-text">${esc(x.reply)}</div></div>`
+      ${x.reply ? `<div class="fb-reply${x.seen ? '' : ' unseen'}" tabindex="-1"><div class="fb-meta">${tt('fb.reply')} · ${esc(when(x.replied))}${x.seen ? '' : ` <span class="fb-new">${tt('fb.new')}</span>`}</div><div class="fb-text">${esc(x.reply)}</div><span class="fb-reply-end" aria-hidden="true"></span>
+        ${f.unseen > (x.seen ? 0 : 1) ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}</div>`
         : `<div class="fb-meta fb-wait">${tt('fb.wait')}</div>`}</div>`).join('')}
   </details></div>`;
 }
@@ -17259,29 +17535,64 @@ async function fbHide(id) {
   try { await window.NOTES_FEEDBACK_HIDE(id, true); toast(tt('fb.deleted'), { label: tt('btn.undo'), fn: back }); }
   catch { S.fb.items.splice(i, 0, x); fbRedraw(); toast(tt('fb.del.fail')); }
 }
-function fbSeen() {
-  if (!S.fb?.unseen) return;
-  S.fb.unseen = 0; S.fb.items.forEach(x => { if (x.reply) x.seen = true; }); fbDot();
-  window.NOTES_FEEDBACK_SEEN?.().catch(() => {});
+const fbReading = new Set();
+async function fbSeen(id) {
+  const item = S.fb?.items.find(x => x.id === id);
+  if (!item?.reply || item.seen || fbReading.has(id)) return;
+  const uid = S.uid;
+  fbReading.add(id);
+  try {
+    const r = await window.NOTES_FEEDBACK_SEEN(id, item.replied);
+    if (!r.ok || S.uid !== uid) return;
+    const current = S.fb?.items.find(x => x.id === id && x.replied === item.replied);
+    if (!current || current.seen) return;
+    current.seen = true;
+    S.fb.unseen = Math.max(0, S.fb.unseen - 1);
+    fbDot();
+    const reply = $('#fb-mine [data-fb="' + CSS.escape(id) + '"] .fb-reply');
+    reply?.classList.remove('unseen');
+    reply?.querySelector('.fb-new')?.remove();
+    if (!S.fb.unseen) {
+      $('#fb-mine summary .fb-new')?.remove();
+      for (const button of document.querySelectorAll('#fb-mine [data-fb-next]')) {
+        if (document.activeElement === button) (button.closest('.fb-reply') || $('#fb-mine summary')).focus();
+        button.remove();
+      }
+    }
+  } catch { /* просмотр можно сохранить при следующем показе ответа */ }
+  finally { fbReading.delete(id); }
 }
+let fbObserver;
 function wireFbMine() {
+  fbObserver?.disconnect();
   const d = $('#fb-mine'); if (!d) return;
   d.querySelectorAll('.fb-more').forEach(b => b.onclick = () => { b.previousElementSibling.classList.remove('clamp'); b.remove(); });
   d.querySelectorAll('[data-fb-del]').forEach(b => b.onclick = () => fbHide(b.closest('.fb-item').dataset.fb));
   if (!S.fb?.unseen) return;
-  const r = d.querySelector('.fb-reply.unseen'); if (!r) return;
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && d.open) { io.disconnect(); fbSeen(); } }, { threshold: 0.5 });
-  io.observe(r);
-  d.addEventListener('toggle', () => { if (!d.open) return; io.disconnect(); io.observe(r); });
+  d.querySelectorAll('[data-fb-next]').forEach(button => button.onclick = () => {
+    const replies = [...d.querySelectorAll('.fb-reply')], from = replies.indexOf(button.closest('.fb-reply'));
+    const next = replies.slice(from + 1).concat(replies.slice(0, Math.max(0, from))).find(r => r.classList.contains('unseen'));
+    if (next) { next.scrollIntoView({ block: 'start' }); next.focus({ preventScroll: true }); }
+    else button.hidden = true;
+  });
+  fbObserver = new IntersectionObserver(entries => {
+    if (!d.open || !d.isConnected || S.mode !== 'prog') return;
+    for (const entry of entries) if (entry.isIntersecting) fbSeen(entry.target.closest('.fb-item').dataset.fb);
+  }, { threshold: 1 });
+  d.querySelectorAll('.fb-reply.unseen .fb-reply-end').forEach(end => fbObserver.observe(end));
 }
 // «Прочитать»: настройки перерисовываются ещё раз, когда придёт тариф, — прокручиваем к ответам при каждой перерисовке в ближайшие 2 с
-function openFbMine() { S.fbJumpUntil = Date.now() + 2000; setMode('prog'); fbJump(); }
+function openFbMine() {
+  S.fbJumpId = S.fb?.items.find(x => x.reply && !x.seen)?.id;
+  S.fbJumpUntil = Date.now() + 2000;
+  setMode('prog'); fbJump();
+}
 function fbJump() {
   if (!(Date.now() < S.fbJumpUntil)) return;
   const d = $('#fb-mine'); if (!d) return;
   d.open = true;
-  const r = d.querySelector('.fb-reply.unseen');   // сразу к новому ответу (сообщения — от новых к старым, ответ может быть в самом низу)
-  (r ? r.closest('.fb-item') : d).scrollIntoView({ block: r ? 'center' : 'start' });
+  const r = S.fbJumpId && d.querySelector('[data-fb="' + CSS.escape(S.fbJumpId) + '"] .fb-reply');
+  (r || d).scrollIntoView({ block: 'start' });
 }
 window.addEventListener('focus', () => fbCheck());
 
@@ -17408,6 +17719,7 @@ async function boot() {
   document.body.classList.toggle('is-guest', guestOn());
   S.guestBusy = !guestOn() && !!window.NOTES_GUEST_DATA; guestCheck();   // на устройстве есть заметки, созданные без входа, — перенести в аккаунт
   fbCheck(true);   // ответы разработчика на свои сообщения (ReteNote)
+  annLoad();
   brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; if (trainingRestore || S.mode === 'train') rerender(); });
   setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
   db.collection('sections').onSnapshot(snap => {
@@ -17512,7 +17824,7 @@ function guardCheck() {
   const hs = history.state, open = layerOpen();
   // Переход по истории Chromium может обойти CloseWatcher. Пока открыта форма
   // шаблона, на первой странице подстраховываем введённый текст записью истории.
-  if (cwSync(open) && !hs?.guard && !$('#tpl-editor')) return;
+  if (cwSync(open) && !hs?.guard && !$('#tpl-editor, #plan-ov[data-pending]')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
