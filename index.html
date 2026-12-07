@@ -6761,7 +6761,10 @@ function openFind(restore) {
   };
   bar.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === 'x') close(); else if (marks.length) go(cur < 0 ? (b.dataset.f === '-1' ? marks.length - 1 : 0) : cur + +b.dataset.f); });
   bar.querySelector('.hit-edit')?.addEventListener('click', () => editHere(n.id));
-  if (restore) { inp.value = restore.query; run(restore); }
+  if (restore) {
+    inp.value = restore.query; run(restore);
+    if (restore.selection) { inp.focus({ preventScroll: true }); inp.setSelectionRange(...restore.selection); }
+  }
   else inp.focus();
 }
 document.addEventListener('keydown', e => {   // Ctrl/⌘+F при открытой заметке — поиск в ней (во время правки — как обычно в браузере)
@@ -10847,6 +10850,9 @@ function renderReader(scrollTop) {
   let A = S.readAnchor?.id === n.id ? S.readAnchor : null;
   if (!A && !scrollTop && previousBody && box.dataset.readingNote === n.id) {
     const matchAnchor = readerSearchAnchor();
+    if (matchAnchor?.local && active === box.querySelector("#findbar input")) {
+      matchAnchor.selection = [active.selectionStart, active.selectionEnd, active.selectionDirection];
+    }
     if (focused || matchAnchor) A = {
       ...(focused ? { block: blockIndexOf(previousBody, focused), focus: true,
         viewY: focused.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top }
