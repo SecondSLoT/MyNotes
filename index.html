@@ -249,6 +249,9 @@ window.STR = {
   'voice.unsupported': 'Запись аудио недоступна в этом браузере',
   'voice.permission': 'Разреши доступ к микрофону в настройках браузера и попробуй снова',
   'voice.start.failed': 'Не удалось включить микрофон. Проверь, что он подключён и доступен браузеру',
+  'voice.silent': 'Почти не слышно звука. Проверь выбранный микрофон и уровень входа в настройках звука.',
+  'voice.preview.failed': 'Браузер не смог воспроизвести запись. Можно сохранить её и открыть на другом устройстве.',
+  'voice.play.manual': 'Нажми «Воспроизвести» в плеере.',
   'voice.empty': 'Микрофон не передал аудио. Попробуй записать ещё раз',
   'voice.discard': 'Удалить эту запись?',
   'voice.interrupted': 'Запись прервалась. Можно сохранить то, что успело записаться',
@@ -407,8 +410,9 @@ window.STR = {
   'list.star': 'В избранном',
   'trash.info': 'Удалённые заметки хранятся {n} дней, потом исчезают насовсем',
   'trash.info.shared': 'Заметки общих разделов удаляет навсегда только их владелец',
-  'trash.empty.ask': 'Удалить {n} навсегда?',
-  'trash.empty.ask.all': 'Удалить все {n} навсегда?',
+  'trash.empty.ask': 'Удалить навсегда {n} {n|заметку|заметки|заметок} из корзины?',
+  'trash.empty.ask.filtered': 'Удалить навсегда {n} {n|заметку|заметки|заметок} из отфильтрованного списка?',
+  'trash.purge.note.ask': 'Удалить заметку «{title}» навсегда?',
   'trash.sec.gone': 'раздел удалён',
   'trash.deleted.by': 'удалил(а): {name}',
   'trash.member': 'участник',
@@ -575,6 +579,10 @@ window.STR = {
   'btn.back': 'Назад',
   'bulk.n': 'Выбрано: <b>{n}</b>',
   'bulk.none': 'Отметь заметки',
+  'bulk.hidden': 'Вне списка {n}',
+  'bulk.hidden.clear': 'Снять скрытые отметки',
+  'bulk.visible.all': 'Выбрать все в списке',
+  'bulk.visible.clear': 'Снять все в списке',
   'bulk.tags': 'Теги для {n} {n|заметки|заметок|заметок}',
   'bulk.move': 'Перенести {n} {n|заметку|заметки|заметок} в раздел',
   'bulk.relearn': 'Снова учить (сбросить прогресс)',
@@ -651,6 +659,7 @@ window.STR = {
   'find.ph': 'Найти в заметке…',
   'find.count': '{n} из {total}',
   'find.none': 'Не найдено',
+  'find.remaining': 'Осталось {n}',
   'find.close': 'Закрыть поиск',
   'stage.open': 'На весь экран',
   'stage.close': 'Выйти из полноэкранного режима',
@@ -686,7 +695,7 @@ window.STR = {
   'heading.expand': 'Развернуть раздел «{title}»',
   'heading.copy': 'Скопировать ссылку на заголовок',
   'heading.copied': 'Ссылка на заголовок скопирована',
-  'link.purge.warn': 'В других заметках останутся ссылки на удалённые записи. Удалить навсегда?',
+  'link.purge.warn': 'В других заметках останутся ссылки на удалённые записи.',
   'link.trash.warn': 'После переноса в корзину перестанут открываться ссылки из других заметок. Продолжить?',
   'link.heading.warn': 'На удаляемый заголовок ведёт ссылка. После удаления по ней откроется только сама заметка. Продолжить?',
   'heading.missing': 'Заголовок не найден',
@@ -3061,6 +3070,8 @@ body:has(#tpl-editor) .menu{z-index:45}
 .hitbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--ink);border-radius:var(--rad-l);padding:6px 10px;margin:0 0 12px;font-size:13px;width:max-content;max-width:100%}
 .chev{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
+@media (max-width:760px){.hitbar .hit-edit{display:none}}
+.hitbar .hit-edit{flex:none;padding-inline:5px}
 .hitbar button{border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-s);min-width:28px;height:26px;color:var(--ink)}
 .md mark.cur,.art-note mark.cur{outline:2px solid var(--accent);outline-offset:1px}
 .findbar{width:100%;max-width:520px;box-sizing:border-box;padding:5px 6px 5px 10px}.findbar input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);outline:none;padding:4px 0}
@@ -3222,6 +3233,12 @@ button.tchip-t:hover{text-decoration:underline}
 .chip-manage{color:var(--muted);border-style:dashed}
 .chip-more{color:var(--accent);font-weight:600}
 .bulkbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+dialog.trash-purge-sheet{box-sizing:border-box;margin:auto;width:min(440px,calc(100% - 32px));padding:20px;overflow:auto}
+.trash-purge-sheet:not([open]){display:none}
+.trash-purge-sheet::backdrop{background:rgba(0,0,0,.45)}
+.trash-purge-sheet h2{margin:0 0 14px;overflow-wrap:anywhere}
+.trash-purge-sheet .bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.bulk-sections{margin:0;padding:2px 10px 6px 26px;max-height:min(24vh,140px);overflow:auto;overflow-wrap:anywhere;color:var(--muted);font-size:13px}
 .bulkbar .btn{padding:4px 10px;font-size:13px}
 .bulkbar .bcount{font-size:13px;margin-right:auto;color:var(--ink)}
 .selbox{position:absolute;left:10px;top:13px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:5px;display:grid;place-items:center;font:12px/1 var(--f-body);color:var(--accent-ink);background:var(--raised);pointer-events:none}
@@ -3873,6 +3890,9 @@ details.panel summary span{font:400 14px var(--f-body);color:var(--muted)}
   .mbar .note-back{margin:0}
   .mnav{margin-left:auto;display:flex;align-items:center;gap:6px}
   .list-head .home-up,.list-head .icon-btn,.mbar .home-up,.mbar .icon-btn{box-sizing:border-box;width:40px;height:40px;padding:0;justify-content:center}
+  .list-head #home-up,.mbar .note-back,.note-head .actions .icon-btn{min-width:44px;min-height:44px;justify-content:center}
+  .note-head .note-title{overflow-wrap:anywhere}
+  .note-head .actions{max-width:100%}
   .mnav .chev{width:18px;height:18px}
   .mnav button:disabled{opacity:.35}
   .mpos{font:12px var(--f-mono);color:var(--faint);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
@@ -5022,20 +5042,63 @@ async function restoreNotes(ids) {
   await writeAll(done.map(id => { const sec = S.notes.get(id).section; return () => S.db.collection('notes').doc(id).update({ deleted: null, section: sec, gone: null }); }));
   toast(done.length > 1 ? tt('trash.restored.n', { n: done.length }) : tt('trash.restored', { section: S.sections.get(S.notes.get(done[0])?.section)?.title || '' }));
 }
+const purgingNotes = new Set();
 async function purgeNotes(ids, quiet) {
-  const foreign = ids.filter(id => !canPurge(S.trash.get(id)));   // общий раздел: навсегда удаляет только владелец
-  if (foreign.length) { if (!quiet) toast(tt('trash.purge.foreign')); ids = ids.filter(id => !foreign.includes(id)); if (!ids.length) return; }
-  if (!quiet && !confirmTrashLinks(ids, tt('link.purge.warn'))) return;
-  const cards = [];
-  for (const id of ids) {
-    S.trash.delete(id);
-    if (S.uid) for (const c of [...S.srs.keys()].filter(k => baseId(k) === id)) { S.srs.delete(c); cards.push(c); }   // и карточки пропусков
+  const targets = ids.filter(id => !purgingNotes.has(id) && canPurge(S.trash.get(id)));
+  if (!targets.length || !S.canWrite || !S.db) return;
+  const done = [], uid = S.uid;
+  const collection = S.db.collection('notes');
+  for (const id of targets) purgingNotes.add(id);
+  await writeAll(targets.map(id => async () => {
+    try { await collection.doc(id).delete(); done.push(id); }
+    finally { purgingNotes.delete(id); }
+  }));
+  if (uid !== S.uid) return;
+  for (const id of done) S.trash.delete(id);
+  const removed = new Set(done);
+  if (S.uid) {
+    const cards = [...S.srs.keys()].filter(id => removed.has(baseId(id)));
+    for (const id of cards) S.srs.delete(id);
+    if (cards.length) await Promise.allSettled(cards.map(id => Promise.resolve().then(() => srsCol().doc(id).delete())));
   }
-  await writeAll(ids.map(id => () => S.db.collection('notes').doc(id).delete()));
-  if (cards.length) await Promise.allSettled(cards.map(c => Promise.resolve().then(() => srsCol().doc(c).delete())));
-  if (ids.includes(S.noteId)) { S.noteId = null; $('#lib').classList.remove('reading'); }
+  if (removed.has(S.noteId)) { S.noteId = null; $('#lib').classList.remove('reading'); }
   rerender();
-  if (!quiet) toast(ids.length > 1 ? tt('trash.purged.n', { n: ids.length }) : tt('trash.purged'));
+  if (!quiet && done.length) toast(done.length > 1 ? tt('trash.purged.n', { n: done.length }) : tt('trash.purged'));
+}
+function trashTools(list) {
+  const shared = list.some(n => spaceOfNote(n));
+  const clear = S.canWrite && list.some(canPurge) ? `<button class="btn" id="trash-empty">${tt('trash.empty')}</button>` : '';
+  return `<div class="trash-tools"><span>${tt('trash.info', { n: TRASH_DAYS })}${shared ? '. ' + tt('trash.info.shared') : ''}</span><span class="spacer"></span>${clear}</div>`;
+}
+function askPurge(ids, anchor, filtered = false) {
+  const notes = ids.map(id => S.trash.get(id)).filter(canPurge);
+  if (!S.canWrite || !notes.length || $('#trash-purge-dialog')) return;
+  const targets = notes.map(note => note.id), uid = S.uid;
+  const single = anchor.id !== 'trash-empty';
+  const heading = single
+    ? tt('trash.purge.note.ask', { title: esc(noteTitle(notes[0])) })
+    : tt(filtered ? 'trash.empty.ask.filtered' : 'trash.empty.ask', { n: notes.length });
+  const selector = anchor.id ? '#' + CSS.escape(anchor.id) : `[data-purge="${CSS.escape(targets[0])}"]`;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'help-sheet trash-purge-sheet';
+  dialog.id = 'trash-purge-dialog';
+  dialog.setAttribute('aria-labelledby', 'trash-purge-title');
+  dialog.innerHTML = `<form method="dialog">
+    <h2 id="trash-purge-title">${heading}</h2>
+    ${hasLinksToNotes(targets) ? `<p class="hint">${tt('link.purge.warn')}</p>` : ''}
+    <div class="bar">
+      <button class="btn" id="trash-empty-no" value="cancel" autofocus>${tt('btn.cancel')}</button>
+      <button class="btn danger" id="trash-empty-yes" value="purge">${tt('trash.purge')}</button>
+    </div>
+  </form>`;
+  dialog.addEventListener('keydown', e => e.stopPropagation());
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (dialog.returnValue === 'purge' && uid === S.uid) purgeNotes(targets);
+    else (anchor.isConnected ? anchor : $(selector))?.focus({ preventScroll: true });
+  }, { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
 }
 let purgedOnce = false;
 function autoPurge() {
@@ -5711,7 +5774,7 @@ window.addEventListener('online', () => {
 });
 window.addEventListener('notes-sync', e => { if (!e.detail?.offline && !e.detail?.stale) voiceQueueSoon(); });
 
-function voiceDuration(audio) {
+function voiceDuration(audio, type) {
   return new Promise(resolve => {
     let timer;
     function done() {
@@ -5723,7 +5786,7 @@ function voiceDuration(audio) {
     }
     function rewind() { try { audio.currentTime = 0; } finally { done(); } }
     function metadata() {
-      if (Number.isFinite(audio.duration)) { done(); return; }
+      if (type !== VOICE_MIME.webm || Number.isFinite(audio.duration)) { done(); return; }
       // У WebM из MediaRecorder браузер узнаёт длительность после чтения конца файла.
       try {
         audio.addEventListener('seeked', rewind, { once: true });
@@ -5773,13 +5836,20 @@ function voicePlayer(path, label) {
       voicePlaying = dispose;
       observer.observe(document.body, { childList: true, subtree: true });
       audio.onerror = () => { dispose(); status.textContent = tt('voice.unavailable'); };
-      const duration = voiceDuration(audio);
+      const duration = voiceDuration(audio, blob.type);
       audio.src = url;
       button.hidden = true;
       status.textContent = '';
       block.prepend(audio);
       await duration;
-      if (voicePlaying === dispose) audio.play().catch(() => {});
+      if (voicePlaying === dispose) {
+        try { await audio.play(); }
+        catch (error) {
+          if (voicePlaying !== dispose) return;
+          if (error?.name === 'NotAllowedError') status.textContent = tt('voice.play.manual');
+          else { dispose(); status.textContent = tt('voice.unavailable'); }
+        }
+      }
     } catch { status.textContent = tt('voice.unavailable'); }
     finally { button.disabled = false; }
   };
@@ -5851,8 +5921,10 @@ function openVoice(anchor, editor = null) {
   if (!voicePro()) { showPlanDialog('voice'); return; }
   if (!editor && S.editing) { toast(tt('voice.finish.note')); return; }
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast(tt('voice.unsupported')); return; }
-  const format = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/mp4']
-    .find(type => MediaRecorder.isTypeSupported(type));
+  const player = document.createElement('audio');
+  const formats = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/mp4']
+    .filter(type => MediaRecorder.isTypeSupported(type));
+  const format = formats.find(type => player.canPlayType(type)) || formats[0];
   if (!format) { toast(tt('voice.unsupported')); return; }
 
   const uid = S.uid, id = voiceId(), ext = format.startsWith('audio/mp4') ? 'm4a' : 'webm';
@@ -5879,10 +5951,21 @@ function openVoice(anchor, editor = null) {
   const clock = $('#voice-time'), status = $('#voice-status'), preview = $('#voice-preview');
   let stream, recorder, timer, url, chunks = [], size = 0, started, busy = false, finishWhy = '';
   let writes = Promise.resolve();
+  let audioContext, analyser, waveform, samples = 0, peak = 0;
+  try {
+    audioContext = new AudioContext();
+    audioContext.resume().catch(() => {});
+  } catch { /* Запись доступна без замера сигнала. */ }
+  function stopMeter() {
+    analyser = null;
+    audioContext?.close().catch(() => {});
+    audioContext = null;
+  }
   const current = () => voiceSession === session && uid === S.uid;
   function close() {
     voiceSession = null;
     clearInterval(timer);
+    stopMeter();
     stream?.getTracks().forEach(track => track.stop());
     if (url) URL.revokeObjectURL(url);
     document.removeEventListener('visibilitychange', interrupt);
@@ -5898,6 +5981,11 @@ function openVoice(anchor, editor = null) {
     return writes;
   }
   function updateTime() {
+    if (analyser && audioContext?.state === 'running') {
+      analyser.getFloatTimeDomainData(waveform);
+      samples++;
+      for (const value of waveform) peak = Math.max(peak, Math.abs(value));
+    }
     const elapsed = Math.floor((Date.now() - started) / 1000);
     clock.textContent = String(Math.floor(elapsed / 60)).padStart(2, '0') + ':' + String(elapsed % 60).padStart(2, '0');
     if (Date.now() - started >= VOICE_MAX_MS) finish(tt('voice.max.time'));
@@ -5907,8 +5995,8 @@ function openVoice(anchor, editor = null) {
     finishWhy = reason;
     stop.disabled = true;
     clearInterval(timer);
+    // MediaRecorder может дочитывать дорожку до последнего dataavailable и события stop.
     recorder.stop();
-    stream?.getTracks().forEach(track => track.stop());
   }
   function interrupt(event) {
     if (event.type === 'pagehide' || document.visibilityState === 'hidden') finish(tt('voice.interrupted'));
@@ -5920,12 +6008,12 @@ function openVoice(anchor, editor = null) {
       cancel.focus();
       return;
     }
-    const duration = voiceDuration(preview);
+    const duration = voiceDuration(preview, rec.blob.type);
     preview.src = url = URL.createObjectURL(rec.blob);
     await duration;
     if (!current()) return;
     preview.hidden = false;
-    status.textContent = message;
+    status.textContent = preview.error ? tt('voice.preview.failed') : [message, rec.silent && tt('voice.silent')].filter(Boolean).join(' ');
     stop.hidden = true;
     save.hidden = false;
     save.focus();
@@ -5979,11 +6067,18 @@ function openVoice(anchor, editor = null) {
       (r.quick ? !S.notes.has(r.noteId) && !S.trash.has(r.noteId)
         : r.noteId === rec.noteId && (!r.inserted || !editor.draft.body.includes(r.path))))
       .sort((a, b) => b.at - a.at)[0];
-    if (recovered) { rec = recovered; ready(tt('voice.recovered')); return; }
+    if (recovered) { stopMeter(); rec = recovered; ready(tt('voice.recovered')); return; }
     if (!entries) { status.textContent = tt('voice.local.failed'); return; }
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
       if (!current()) { stream.getTracks().forEach(track => track.stop()); return; }
+      if (audioContext) {
+        try {
+          analyser = audioContext.createAnalyser();
+          waveform = new Float32Array(analyser.fftSize);
+          audioContext.createMediaStreamSource(stream).connect(analyser);
+        } catch { stopMeter(); }
+      }
       recorder = new MediaRecorder(stream, { mimeType: format, audioBitsPerSecond: 48000 });
       recorder.ondataavailable = ({ data }) => {
         if (!current() || !data.size) return;
@@ -5995,7 +6090,9 @@ function openVoice(anchor, editor = null) {
       recorder.onstop = async () => {
         clearInterval(timer);
         stream.getTracks().forEach(track => track.stop());
+        stopMeter();
         if (!current()) return;
+        rec.silent = samples >= 3 && peak < 0.003;
         const persisted = await checkpoint();
         if (current()) ready(persisted === null ? tt('voice.local.failed') : finishWhy);
       };
@@ -6011,6 +6108,7 @@ function openVoice(anchor, editor = null) {
       updateTime();
       timer = setInterval(updateTime, 250);
     } catch (error) {
+      stopMeter();
       stream?.getTracks().forEach(track => track.stop());
       if (current()) status.textContent = tt(error?.name === 'NotAllowedError' ? 'voice.permission' : 'voice.start.failed');
     }
@@ -6572,34 +6670,47 @@ function markTerms(root, Q, find) {   // find — поиск в заметке: 
 
 function unmarkFind(root) { root.querySelectorAll('span.fmk').forEach(s => s.replaceWith(document.createTextNode(s.textContent))); root.normalize(); }
 /* поиск внутри открытой заметки (27.10): 🔍 у заметки или Ctrl/⌘+F; совпадения — с теми же словоформами, что общий поиск, и в коде тоже */
-function openFind() {
+function matchEditButton() {
+  return S.canWrite ? `<button class="icon-btn hit-edit" type="button" aria-label="${tt('note.edit')}" title="${tt('note.edit')}">${VICO.pencil}</button>` : '';
+}
+function openFind(restore) {
   const md = $('#md'), n = S.notes.get(S.noteId); if (!md || !n || S.editing) return;
   let bar = $('#findbar'); if (bar) { bar.querySelector('input').select(); return; }
+  S.hitNav = null;
   document.querySelector('#reader .hitbar')?.remove();   // плашка совпадений общего поиска — её заменяет поиск в заметке
   unmarkFind(md); md.querySelectorAll('mark').forEach(m => m.replaceWith(document.createTextNode(m.textContent))); md.normalize();
   bar = document.createElement('div'); bar.className = 'hitbar findbar'; bar.id = 'findbar';
   bar.innerHTML = `<input type="search" placeholder="${tt('find.ph')}" aria-label="${tt('find.title')}" enterkeyhint="search" autocomplete="off" spellcheck="false"><span class="fcount" aria-live="polite"></span>`
-    + `<button type="button" data-f="-1" aria-label="${tt('hits.prev')}" disabled>${CH_L}</button><button type="button" data-f="1" aria-label="${tt('hits.next')}" disabled>${CH_R}</button><button type="button" data-f="x" aria-label="${tt('find.close')}" title="${tt('find.close')}">✕</button>`;
+    + `<button type="button" data-f="-1" aria-label="${tt('hits.prev')}" disabled>${CH_L}</button><button type="button" data-f="1" aria-label="${tt('hits.next')}" disabled>${CH_R}</button><button type="button" data-f="x" aria-label="${tt('find.close')}" title="${tt('find.close')}">✕</button>` + matchEditButton();
   md.before(bar);
   const inp = bar.querySelector('input'), cnt = bar.querySelector('.fcount');
-  let marks = [], cur = 0, timer;
-  const go = i => { marks[cur]?.classList.remove('cur'); cur = (i + marks.length) % marks.length; marks[cur].classList.add('cur'); cnt.textContent = tt('find.count', { n: cur + 1, total: marks.length }); revealFoldedContent(marks[cur]); scrollWithin($('#reader'), marks[cur]); };
-  const run = () => {
+  let marks = [], cur = 0, timer, currentQuery = '';
+  const go = (i, scroll = true) => { marks[cur]?.classList.remove('cur'); cur = (i + marks.length) % marks.length; marks[cur].classList.add('cur'); cnt.textContent = tt('find.count', { n: cur + 1, total: marks.length }); revealFoldedContent(marks[cur]); if (scroll) scrollWithin($('#reader'), marks[cur]); };
+  const run = anchor => {
     unmarkFind(md); marks = []; cur = 0;
-    const q = inp.value.trim();
+    const q = currentQuery = inp.value.trim();
     if (q) { markTerms(md, parseQuery(q), true); marks = [...md.querySelectorAll('span.fmk mark')]; }
-    bar.querySelectorAll('[data-f="1"],[data-f="-1"]').forEach(b => b.disabled = marks.length < 2);
-    cnt.textContent = !q ? '' : marks.length ? '' : tt('find.none');
-    if (marks.length) go(0);
+    const match = anchor && marks.findIndex(mark => isMatchAt(md, mark, anchor));
+    if (anchor && match < 0) cur = -1;
+    bar.querySelectorAll('[data-f="1"],[data-f="-1"]').forEach(b => b.disabled = marks.length < (cur < 0 ? 1 : 2));
+    cnt.textContent = !q ? '' : marks.length ? tt('find.remaining', { n: marks.length }) : tt('find.none');
+    if (marks.length && cur >= 0) go(anchor ? match : 0, !anchor);
   };
   const close = () => { clearTimeout(timer); unmarkFind(md); bar.remove(); };
   inp.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 150); };
   inp.onkeydown = e => {
-    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); if (!marks.length) run(); else go(cur + (e.shiftKey ? -1 : 1)); }
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      clearTimeout(timer);
+      if (inp.value.trim() !== currentQuery || !marks.length) run();
+      else go(cur < 0 ? (e.shiftKey ? marks.length - 1 : 0) : cur + (e.shiftKey ? -1 : 1));
+    }
     else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
   };
-  bar.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === 'x') close(); else if (marks.length) go(cur + +b.dataset.f); });
-  inp.focus();
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; if (b.dataset.f === 'x') close(); else if (marks.length) go(cur < 0 ? (b.dataset.f === '-1' ? marks.length - 1 : 0) : cur + +b.dataset.f); });
+  bar.querySelector('.hit-edit')?.addEventListener('click', () => editHere(n.id));
+  if (restore) { inp.value = restore.query; run(restore); }
+  else inp.focus();
 }
 document.addEventListener('keydown', e => {   // Ctrl/⌘+F при открытой заметке — поиск в ней (во время правки — как обычно в браузере)
   if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === 'KeyF') && S.mode === 'lib' && !S.editing && !S.article && S.noteId && $('#md') && !$('#help:not([hidden])') && !STAGE.on) { e.preventDefault(); openFind(); }
@@ -7210,8 +7321,10 @@ function renderScopeBar(cl) {
   const bar = $('#scopebar'); if (!bar) return;
   if (!cl.terms || !cl.scope) { bar.hidden = true; bar.innerHTML = ''; return; }
   const name = cl.scope === 'fav' ? tt('search.in.fav') : tt('search.in.sec', { section: esc(S.sections.get(cl.scope)?.title || '') });
+  const focused = bar.contains(document.activeElement) && document.activeElement.dataset.scope;
   bar.hidden = false;
   bar.innerHTML = `<span class="lbl">${tt('search.scope')}</span><div class="seg"><button data-scope="all" aria-pressed="${!S.searchHere}">${tt('search.everywhere')} <span class="tag">${cl.allN}</span></button><button data-scope="here" aria-pressed="${!!S.searchHere}">${name} <span class="tag">${cl.hereN}</span></button></div>`;
+  if (focused) bar.querySelector(`[data-scope="${focused}"]`)?.focus({ preventScroll: true });
 }
 /* плашка раздела над списком (компьютер, раздел с тренировкой): кольцо «выучено %», заметок, ждут сегодня */
 const trainBarOn = () => S.settings?.trainBar !== false;   // «Плашка тренировки»: включается и выключается в «Настройки → Оформление» (по умолчанию включена)
@@ -7304,6 +7417,8 @@ function setListContent(html) {
   if (html === listMarkup) return;
   const list = $('#items'), top = list.scrollTop;
   const voice = $('#voice-quick'), focused = document.activeElement;
+  const focusedResult = S.q && focused?.matches('#items .item[data-id]') ? focused : null;
+  const resultIndex = focusedResult ? [...list.querySelectorAll('.item[data-id]')].indexOf(focusedResult) : -1;
   const backup = $('#backup-bar'), backupInList = backup.parentElement === list;
   if (list.contains(voice)) $('#list-note-actions').prepend(voice);
   listMarkup = html;
@@ -7313,6 +7428,7 @@ function setListContent(html) {
   if (create) create.before(voice);
   if (focused === voice || (backupInList && backup.contains(focused))) focused.focus({ preventScroll: true });
   if (top) list.scrollTop = top;
+  if (focusedResult) focusListNote(focusedResult.dataset.id, resultIndex);
 }
 function renderHome(cl) {
   const rq = reviewQueue(), total = rq.due.length + rq.fresh.length, a = answeredToday();
@@ -7361,7 +7477,7 @@ function renderHome(cl) {
   // закреплённые разделы и плашка тренировки — внутри прокручиваемой области, над плитками (иначе на телефоне съедают экран); кнопки списка остаются над ними (08.11)
   const topHtml = (atHome && !desk ? `${trainBarHtml(total, a)}${homeLinksHtml(false)}` : '')
     + (!atHome && !virt && sid && trainBarOn() && isTrainFolder(sid) && !S.q ? secHeroHtml(sid) : '');
-  const trashHead = trash && all.length && S.canWrite && all.some(canPurge) ? `<div class="trash-tools"><span>${tt('trash.info', { n: TRASH_DAYS })}</span><span class="spacer"></span>${S.emptyAsk ? `<button class="btn danger" id="trash-empty-yes">${tt('btn.delete')}</button><button class="btn" id="trash-empty-no">${tt('btn.cancel')}</button>` : `<button class="btn" id="trash-empty">${tt('trash.empty')}</button>`}</div>` : '';
+  const trashHead = trash ? trashTools(all) : '';
   setListContent(`<div class="home">
     ${first ? firstNoteHtml() : ''}
     ${topHtml ? `<div class="home-top in-items">${topHtml}</div>` : ''}
@@ -7375,9 +7491,6 @@ function renderHome(cl) {
     ${sel || desk || first ? '' : `<div class="home-bar">${virt || S.tag ? '' : `<button class="btn" id="home-all" title="${esc(viewLabel)}" aria-label="${esc(viewLabel)}">${viewIcon}</button>`}${S.canWrite && !trash ? `<div class="note-split"><button class="btn primary" id="home-new">${tt('list.new')}</button><button class="btn primary tpl-arrow" id="home-template" type="button" title="${tt('daily.actions')}" aria-label="${tt('daily.actions')}" aria-haspopup="dialog">${CH_R}</button></div>` : ''}</div>`}
   </div>`);
   renderBulkBar(sel ? all : []);
-  $('#trash-empty') && ($('#trash-empty').onclick = () => { S.emptyAsk = true; renderList(); });
-  $('#trash-empty-no') && ($('#trash-empty-no').onclick = () => { S.emptyAsk = false; renderList(); });
-  $('#trash-empty-yes') && ($('#trash-empty-yes').onclick = () => { S.emptyAsk = false; purgeNotes([...S.trash.values()].filter(canPurge).map(n => n.id)); });
   const up = () => { if (virt || !sid) { goHome(); return; } const p = parentOf(sid); if (p && p !== homeRoot()) selectSection(p); else goHome(); };
   $('#home-up') && ($('#home-up').onclick = up); $('#ttl-up') && ($('#ttl-up').onclick = up);
   $('#items').querySelectorAll('.home-top [data-hl]').forEach(b => b.onclick = () => { const k = b.dataset.hl; if (k === 'tree') openSecSheet(); else if (k === 'add') openSecMenu(null, b, 'new'); else selectSection(k); });
@@ -7419,7 +7532,7 @@ function renderHome(cl) {
     b.onclick = e => { if (fired) { fired = false; return; } const m = e.target.closest('[data-secmore]'); if (m) { e.stopPropagation(); if (S.menu?.id === m.dataset.secmore) closeMenu(); else openSecMenu(m.dataset.secmore, m); return; }
       if (e.target.closest('[data-more], [data-restore], [data-purge]')) return;   // ⋮ заметки и кнопки корзины — общие обработчики #items
       if (b.dataset.sec) { selectSection(b.dataset.sec); return; }
-      if (sel) { toggleSelect(b.dataset.note, e.shiftKey); return; }
+      if (sel) { toggleSelect(b.dataset.note, e.shiftKey, b); return; }
       if (!trash) openNote(b.dataset.note); };
     b.oncontextmenu = e => { e.preventDefault(); clearTimeout(t); fired = tileMenu(b); };
     b.onpointerdown = e => { st = { x: e.clientX, y: e.clientY }; fired = false; clearTimeout(t); t = setTimeout(() => { fired = tileMenu(b); }, 500); };
@@ -7517,11 +7630,7 @@ function listRow(id) {
 }
 function renderTrashList(list) {
   renderBulkBar([]);
-  const purgeable = list.filter(canPurge), shared = list.some(n => spaceOfNote(n));
-  const head = `<div class="trash-tools"><span>${tt('trash.info', { n: TRASH_DAYS })}${shared ? '. ' + tt('trash.info.shared') : ''}</span><span class="spacer"></span>${purgeable.length && S.canWrite ? (S.emptyAsk
-    ? `<span>${tt(purgeable.length === list.length ? 'trash.empty.ask.all' : 'trash.empty.ask', { n: purgeable.length })}</span><button class="btn danger" id="trash-empty-yes">${tt('btn.delete')}</button><button class="btn" id="trash-empty-no">${tt('btn.cancel')}</button>`
-    : `<button class="btn" id="trash-empty">${tt('trash.empty')}</button>`) : ''}</div>`;
-  setListContent(head + (list.length ? list.map(n => `
+  setListContent(trashTools(list) + (list.length ? list.map(n => `
     <div class="row-item" data-id="${esc(n.id)}">
       <button class="item" data-id="${esc(n.id)}" aria-current="${n.id === S.noteId}">
         <span class="t">${esc(noteTitle(n))}</span>
@@ -7529,13 +7638,16 @@ function renderTrashList(list) {
       </button>
       ${S.canWrite && canEditIn(spaceOfNote(n)) ? `<div class="tr-acts"><button class="btn" data-restore="${esc(n.id)}">${tt('trash.restore')}</button>${canPurge(n) ? `<button class="btn danger" data-purge="${esc(n.id)}">${tt('trash.purge')}</button>` : ''}</div>` : ''}
     </div>`).join('') : `<div class="empty-state">${tt('trash.none')}</div>`));
-  $('#trash-empty') && ($('#trash-empty').onclick = () => { S.emptyAsk = true; renderList(); });
-  $('#trash-empty-no') && ($('#trash-empty-no').onclick = () => { S.emptyAsk = false; renderList(); });
-  $('#trash-empty-yes') && ($('#trash-empty-yes').onclick = () => { S.emptyAsk = false; purgeNotes([...S.trash.values()].filter(canPurge).map(n => n.id)); });
 }
 $('#items').addEventListener('click', e => {
   const r = e.target.closest('[data-restore]'); if (r) { e.stopPropagation(); restoreNotes([r.dataset.restore]); return; }
-  const p = e.target.closest('[data-purge]'); if (p) { e.stopPropagation(); purgeNotes([p.dataset.purge]); }
+  const p = e.target.closest('[data-purge]');
+  if (p) { e.stopPropagation(); askPurge([p.dataset.purge], p); return; }
+  const empty = e.target.closest('#trash-empty');
+  if (empty && S.section === 'trash') {
+    e.stopPropagation();
+    askPurge(currentList().list.map(note => note.id), empty, !!S.tag);
+  }
 }, true);
 
 /* ---------- navigation & ordering ---------- */
@@ -9081,14 +9193,22 @@ function renderTagChecklist(ids, heading, withBack) {
 }
 
 /* select several notes */
-function toggleSelect(id, range) {
+function toggleSelect(id, range, trigger) {
   if (!S.select) return;
-  if (range && S.selAnchor) {
-    const l = currentList().list.map(n => n.id); const a = l.indexOf(S.selAnchor), b = l.indexOf(id);
-    if (a >= 0 && b >= 0) { for (let i = Math.min(a, b); i <= Math.max(a, b); i++) S.select.add(l[i]); renderList(); return; }
+  const focused = document.activeElement === trigger;
+  const list = range && S.selAnchor ? currentList().list.map(n => n.id) : [];
+  const a = list.indexOf(S.selAnchor), b = list.indexOf(id);
+  if (a >= 0 && b >= 0) {
+    for (let i = Math.min(a, b); i <= Math.max(a, b); i++) S.select.add(list[i]);
+  } else {
+    if (S.select.has(id)) S.select.delete(id); else S.select.add(id);
+    S.selAnchor = id;
   }
-  if (S.select.has(id)) S.select.delete(id); else S.select.add(id);
-  S.selAnchor = id; renderList();
+  renderList();
+  if (focused && !trigger.isConnected) {
+    const key = CSS.escape(id);
+    $(`#items .item[data-id="${key}"], #items .ntile[data-note="${key}"]`)?.focus({ preventScroll: true });
+  }
 }
 function setSelectMode(on) {
   S.select = on ? new Set() : null; S.selAnchor = null;
@@ -9100,40 +9220,82 @@ document.addEventListener('keydown', e => { if (S.select && e.key === 'Escape' &
 function renderBulkBar(list) {
   const bar = $('#bulkbar'); if (!bar) return;
   if (!S.select) { bar.hidden = true; bar.innerHTML = ''; return; }
-  const n = S.select.size; const allSel = list.length && list.every(x => S.select.has(x.id));
+  const n = S.select.size;
+  const visible = list.reduce((count, note) => count + Number(S.select.has(note.id)), 0);
+  const hidden = n - visible;
+  const focused = bar.contains(document.activeElement) && document.activeElement.dataset.bulk;
   bar.hidden = false;
-  bar.innerHTML = `<span class="bcount">${n ? tt('bulk.n', { n }) : tt('bulk.none')}</span>
-    <button class="btn" data-bulk="all">${tt(allSel ? 'orph.none' : 'chips.all')}</button>
+  const html = `<span class="bcount" aria-live="polite">${n ? tt('bulk.n', { n }) : tt('bulk.none')}${hidden ? ` · ${tt('bulk.hidden', { n: hidden })}` : ''}</span>
+    <button class="btn" data-bulk="all" ${list.length ? '' : 'disabled'}>${tt(visible === list.length && visible ? 'bulk.visible.clear' : 'bulk.visible.all')}</button>
+    ${hidden ? `<button class="btn" data-bulk="clear-hidden">${tt('bulk.hidden.clear')}</button>` : ''}
     <button class="btn" data-bulk="tags" ${n ? '' : 'disabled'}>${tt('bulk.tags.btn')}</button>
     <button class="btn" data-bulk="move" ${n ? '' : 'disabled'}>${tt('bulk.move.btn')}</button>
     <button class="btn" data-bulk="train" ${n ? '' : 'disabled'}>${tt('nav.train')}</button>
     <button class="btn danger" data-bulk="del" ${n ? '' : 'disabled'}>${tt('btn.delete')}</button>
     <button class="btn primary" data-bulk="done">${tt('btn.done')}</button>`;
+  if (bar.dataset.markup === html && bar.firstChild) return;
+  bar.dataset.markup = html;
+  bar.innerHTML = html;
+  if (focused) (bar.querySelector(`[data-bulk="${focused}"]:enabled`) || bar.querySelector('[data-bulk="done"]'))?.focus({ preventScroll: true });
 }
 $('#bulkbar').addEventListener('click', e => {
   const b = e.target.closest('[data-bulk]'); if (!b || b.disabled) return;
   const k = b.dataset.bulk;
   if (k === 'done') { setSelectMode(false); return; }
-  if (k === 'all') { const l = currentList().list; const all = l.every(x => S.select.has(x.id)); if (all) l.forEach(x => S.select.delete(x.id)); else l.forEach(x => S.select.add(x.id)); renderList(); return; }
-  S.menu = { kind: 'bulk', mode: k, anchor: b }; renderMenu();
+  if (k === 'all' || k === 'clear-hidden') {
+    const list = currentList().list;
+    if (k === 'clear-hidden') {
+      const shown = new Set(list.map(note => note.id));
+      for (const id of S.select) if (!shown.has(id)) S.select.delete(id);
+    } else {
+      const all = list.every(note => S.select.has(note.id));
+      for (const note of list) {
+        if (all) S.select.delete(note.id); else S.select.add(note.id);
+      }
+    }
+    renderList(); return;
+  }
+  S.menu = { kind: 'bulk', mode: k, ids: [...S.select], anchor: b }; renderMenu();
 });
 function renderBulkMenu() {
-  const M = S.menu; const ids = [...S.select]; const n = ids.length;
+  const M = S.menu, ids = M.ids.filter(id => S.notes.has(id)), n = ids.length;
+  const focusedTag = menuEl.contains(document.activeElement) && document.activeElement.dataset.mtag;
   if (M.mode === 'tags') renderTagChecklist(ids, tt('bulk.tags', { n }), false);
-  else if (M.mode === 'move') menuEl.innerHTML = `<div class="ask u-muted" >${tt('bulk.move', { n })}</div><div class="menu-scroll">${menuFolderButtons('bulk-move', null)}</div>`;
+  else if (M.mode === 'move') menuEl.innerHTML = `<div class="ask u-muted">${tt('bulk.move', { n })}</div><div class="menu-scroll">${menuFolderButtons('bulk-move', null)}</div>`;
   else if (M.mode === 'train') menuEl.innerHTML = `${S.uid ? `<button data-act="bulk-relearn" role="menuitem"><span class="ico">⟲</span>${tt('bulk.relearn')}</button>` : ''}<button data-act="bulk-ref-on" role="menuitem"><span class="ico">⊘</span>${tt('bulk.ref.on')}</button><button data-act="bulk-ref-off" role="menuitem"><span class="ico">↺</span>${tt('bulk.ref.off')}</button>`;
   else if (M.mode === 'del') menuEl.innerHTML = `<div class="ask">${tt('bulk.del.ask', { n })}</div><div class="ask-row"><button class="yes" data-act="bulk-del-yes">${tt('bulk.del')}</button><button data-act="bulk-cancel">${tt('btn.cancel')}</button></div>`;
-  placeMenu(M.anchor?.isConnected ? M.anchor : document.querySelector(`#bulkbar [data-bulk="${M.mode}"]`) || $('#bulkbar'));
-  const inp = $('#mtag-new'); if (!inp) menuEl.querySelector('button:not([disabled]), input')?.focus();
+  const sections = new Map();
+  for (const id of ids) {
+    const section = S.notes.get(id).section;
+    sections.set(section, (sections.get(section) || 0) + 1);
+  }
+  if (sections.size && M.mode !== 'train') {
+    const summary = [...sections].map(([section, count]) => `<li>${esc(S.sections.has(section) ? secPath(section) : tt('ed.sec.none'))} · ${count}</li>`).join('');
+    menuEl.firstElementChild.after(Object.assign(document.createElement('ul'), { className: 'bulk-sections', innerHTML: summary }));
+  }
+  placeMenu(M.anchor?.isConnected ? M.anchor : $(`#bulkbar [data-bulk="${M.mode}"]`) || $('#bulkbar'));
+  const target = focusedTag ? menuEl.querySelector(`[data-mtag="${CSS.escape(focusedTag)}"]`) : null;
+  (target || menuEl.querySelector('button:not([disabled]), input'))?.focus({ preventScroll: true });
 }
 async function bulkMenuAct(act, b) {
-  const ids = [...S.select];
+  const ids = S.menu.ids.filter(id => S.notes.has(id));
   if (act === 'bulk-cancel' || act === 'bulk-back') { closeMenu(); return; }
   if (act === 'bulk-move') {
-    closeMenu(); const sec = b.dataset.sec; let order = Math.max(0, ...sectionList(sec).map(x => x.order ?? 0));
+    const selection = S.select;
+    closeMenu(true); const sec = b.dataset.sec; let order = Math.max(0, ...sectionList(sec).map(x => x.order ?? 0));
     if (ids.some(id => S.notes.has(id) && spaceMoveTarget(S.notes.get(id), sec))) { toast(tt('bulk.space')); return; }
     const fns = [], now = new Date().toISOString();
-    for (const id of ids) { const n = S.notes.get(id); if (!n || n.section === sec) continue; order += 1; n.section = sec; n.order = order; const o = order; fns.push(() => S.db.collection('notes').doc(id).update({ section: sec, order: o, updated: now })); }
+    for (const id of ids) {
+      const n = S.notes.get(id);
+      if (n.section === sec) { selection.delete(id); continue; }
+      const position = ++order;
+      fns.push(async () => {
+        await S.db.collection('notes').doc(id).update({ section: sec, order: position, updated: now });
+        const current = S.notes.get(id);
+        if (current) { current.section = sec; current.order = position; }
+        selection.delete(id);
+      });
+    }
     const okAll = await writeAll(fns);
     toast(okAll ? tt('bulk.moved', { section: S.sections.get(sec)?.title || '', n: ids.length }) : tt('bulk.moved.part')); renderRail(); renderList(); return;
   }
@@ -9248,12 +9410,15 @@ function sectionMenuAnchor(menu) {
 }
 function closeMenu(refocus) {
   if (!S.menu) return;
-  const { id, kind, anchor } = S.menu;
+  const { id, kind, anchor, mode } = S.menu;
   S.menu = null; menuEl.hidden = true;
   if (kind === 'backup') {
     anchor.setAttribute('aria-expanded', 'false');
     if (refocus) anchor.focus({ preventScroll: true });
     return;
+  }
+  if (kind === 'bulk' && refocus) {
+    (anchor.isConnected ? anchor : $(`#bulkbar [data-bulk="${mode}"]`))?.focus({ preventScroll: true });
   }
   if (kind) return;
   const trigger = anchor.matches('[data-more]') && anchor.isConnected
@@ -9469,7 +9634,7 @@ menuEl.addEventListener('submit', async e => {
   e.preventDefault();
   if (e.target.id === 'mtag-form') {
     const t = normTag($('#mtag-new').value); if (!t) return;
-    const ids = S.menu?.kind === 'bulk' ? [...S.select] : [S.menu.id];
+    const ids = S.menu?.kind === 'bulk' ? S.menu.ids : [S.menu.id];
     await setTagForMany(ids, t, true); $('#mtag-new').value = ''; renderMenu(); $('#mtag-new')?.focus(); return;
   }
   const M = S.menu; if (!M || M.kind !== 'sec') return;
@@ -9492,7 +9657,7 @@ menuEl.addEventListener('submit', async e => {
 });
 menuEl.addEventListener('change', e => {
   const cb = e.target.closest('[data-mtag]'); if (!cb || !S.menu) return;
-  const ids = S.menu.kind === 'bulk' ? [...S.select] : [S.menu.id];
+  const ids = S.menu.kind === 'bulk' ? S.menu.ids : [S.menu.id];
   const tag = cb.dataset.mtag;
   if (!cb.checked) {
     const had = ids.filter(id => (S.notes.get(id)?.tags || []).includes(tag)).map(id => [id, S.notes.get(id).tags.indexOf(tag)]);
@@ -9567,6 +9732,15 @@ function backFromExport() {
   menuEl.querySelector('[data-act="export"]')?.focus();
 }
 menuEl.addEventListener('keydown', e => {
+  if (S.menu?.kind === 'bulk' && S.menu.mode === 'tags') {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    if (e.key === 'Tab') {
+      const controls = [...menuEl.querySelectorAll('button:enabled, input:enabled')];
+      const edge = e.shiftKey ? controls[0] : controls.at(-1);
+      if (e.target === edge) { e.preventDefault(); (e.shiftKey ? controls.at(-1) : controls[0])?.focus(); }
+    }
+    return;
+  }
   if (e.key === 'Escape' && S.menu?.export) { e.preventDefault(); e.stopPropagation(); backFromExport(); return; }
   if (e.target.matches('input[type=text], input:not([type])')) { if (e.key === 'Escape') { e.preventDefault(); closeMenu(); } return; }
   const items = [...menuEl.querySelectorAll('button')]; const i = items.indexOf(document.activeElement);
@@ -9600,10 +9774,14 @@ $('#items').addEventListener('scroll', () => {
 async function saveRename() {
   const R = S.renaming; if (!R) return;
   const title = R.draft.trim(); const n = S.notes.get(R.id);
+  const query = S.q;
+  const index = query && $('#rename-input') ? currentList().list.findIndex(note => note.id === R.id) : -1;
   S.renaming = null;
-  if (!title || !n || title === n.title) { renderList(); return; }
-  const ok = await write(() => S.db.collection('notes').doc(R.id).update({ title, updated: new Date().toISOString() }), tt('note.renamed'));
-  renderList(); if (ok && S.noteId === R.id && !S.editing) renderReader();
+  const changed = title && n && title !== n.title;
+  const ok = changed && await write(() => S.db.collection('notes').doc(R.id).update({ title, updated: new Date().toISOString() }), tt('note.renamed'));
+  renderList();
+  if (ok && S.noteId === R.id && !S.editing) renderReader();
+  if (index >= 0 && S.q === query && (document.activeElement === document.body || !document.activeElement?.isConnected)) focusListNote(R.id, index);
 }
 $('#items').addEventListener('click', e => {
   const m = e.target.closest('[data-more]');
@@ -9611,8 +9789,8 @@ $('#items').addEventListener('click', e => {
   const g = e.target.closest('[data-goto]'); if (g) { gotoInSection(g.dataset.goto); return; }
   if (e.target.closest('[data-rename-cancel]')) { S.renaming = null; renderList(); return; }
   const b = e.target.closest('.item'); if (!b) return;
-  if (S.select) { toggleSelect(b.dataset.id, e.shiftKey); return; }
-  openNote(b.dataset.id);
+  if (S.select) { toggleSelect(b.dataset.id, e.shiftKey, b); return; }
+  openSearchResult(b.dataset.id, e.detail === 0);
 });
 // phone: the rename sheet covers the screen; a tap outside it cancels instead of opening what is underneath
 document.addEventListener('click', e => {
@@ -9657,7 +9835,11 @@ $('#items').addEventListener('keydown', e => {
   else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); S.renaming.draft = e.target.value.replace(/\s*\n\s*/g, ' '); saveRename(); }
 });
 $('#items').addEventListener('contextmenu', e => { const r = e.target.closest('.row-item:not(form)'); if (r && S.canWrite) { e.preventDefault(); openMenu(r.dataset.id, r.querySelector('.more') || r); } });
-$('#scopebar').addEventListener('click', e => { const b = e.target.closest('[data-scope]'); if (!b) return; S.searchHere = b.dataset.scope === 'here'; store.set('searchHere', S.searchHere); renderList(); if (S.article) renderReader(true); });
+$('#scopebar').addEventListener('click', e => {
+  const b = e.target.closest('[data-scope]'); if (!b) return;
+  S.searchHere = b.dataset.scope === 'here'; store.set('searchHere', S.searchHere);
+  renderList(); if (S.article) renderReader(true);
+});
 $('#tagbar').addEventListener('click', e => { if (e.target.closest('#tags-more')) { S.tagsAll = !S.tagsAll; fitTags(); return; } });
 $('#tagbar').addEventListener('click', e => { if (e.target.closest('#tags-manage')) { S.tagsOpen = true; setMode('prog'); requestAnimationFrame(() => { const p = $('#tags-panel'); if (p) $('#prog').scrollTop = p.offsetTop - 16; }); return; } });
 $('#tagbar').addEventListener('click', e => {
@@ -9668,7 +9850,17 @@ $('#tagbar').addEventListener('click', e => {
 });
 
 let qT;
-$('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; renderList(); if (S.article) renderReader(true); }, S.article ? 250 : 90); });
+function applySearchQuery(value) {
+  clearTimeout(qT);
+  if (S.q === value) return;
+  S.q = value;
+  renderList();
+  if (S.article) renderReader(true);
+}
+$('#q').addEventListener('input', e => {
+  clearTimeout(qT);
+  qT = setTimeout(() => applySearchQuery(e.target.value), S.article ? 250 : 90);
+});
 /* На телефоне поиск раскрывается в верхней строке шапки. Закрытие сбрасывает запрос. */
 function setSearchOpen(on) {
   const button = $('#search-btn'), q = $('#q'), label = tt(on ? 'search.close' : 'search.label');
@@ -9684,7 +9876,13 @@ function setSearchOpen(on) {
 }
 $('#search-btn').addEventListener('click', () => setSearchOpen(!document.body.classList.contains('sq-open')));
 $('#q').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { const first = $('#items .item'); if (first) openNote(first.dataset.id); }
+  if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    applySearchQuery(e.target.value);
+    if (!S.q.trim()) return;
+    const first = $('#items .item');
+    if (first) openSearchResult(first.dataset.id, true);
+  }
   if (e.key === 'Escape') {
     e.preventDefault();
     if (matchMedia('(max-width:760px)').matches) { setSearchOpen(false); return; }
@@ -10071,17 +10269,30 @@ async function openReminder(note, anchor) {
     status.textContent = tt('push.test.failed', { why: error.message });
   }
 }
-function setupHits(box) {
+function setupHits(box, anchor) {
   const marks = [...box.querySelectorAll('#md mark')];
   if (!marks.length) return;
-  let cur = 0;
+  let cur = anchor ? marks.findIndex(mark => isMatchAt($('#md'), mark, anchor)) : 0;
   const bar = document.createElement('div'); bar.className = 'hitbar';
-  bar.innerHTML = `<span>${tt('hits', { n: marks.length })}</span><button type="button" data-hit="-1" aria-label="${tt('hits.prev')}">${CH_L}</button><button type="button" data-hit="1" aria-label="${tt('hits.next')}">${CH_R}</button>`;
+  bar.innerHTML = `<span>${cur < 0 ? tt('find.remaining', { n: marks.length }) : tt('hits', { n: marks.length })}</span><button type="button" data-hit="-1" aria-label="${tt('hits.prev')}">${CH_L}</button><button type="button" data-hit="1" aria-label="${tt('hits.next')}">${CH_R}</button>` + matchEditButton();
   $('#md').before(bar);
-  const go = i => { marks[cur]?.classList.remove('cur'); cur = (i + marks.length) % marks.length; marks[cur].classList.add('cur'); bar.querySelector('.hn').textContent = cur + 1; revealFoldedContent(marks[cur]); scrollWithin($('#reader'), marks[cur]); };
-  marks[0].classList.add('cur');
-  bar.addEventListener('click', e => { const b = e.target.closest('[data-hit]'); if (b) go(cur + +b.dataset.hit); });
-  S.hitNav = go.bind(null); S.hitNav = d => go(cur + d);
+  const count = bar.firstElementChild;
+  const showCurrent = () => {
+    if (!count.querySelector('.hn')) count.innerHTML = tt('hits', { n: marks.length });
+    count.querySelector('.hn').textContent = cur + 1;
+    marks[cur].classList.add('cur');
+  };
+  if (cur >= 0) showCurrent();
+  const go = i => {
+    marks[cur]?.classList.remove('cur');
+    cur = (i + marks.length) % marks.length;
+    showCurrent();
+    revealFoldedContent(marks[cur]);
+    scrollWithin($('#reader'), marks[cur]);
+  };
+  S.hitNav = d => go(cur < 0 ? (d < 0 ? marks.length - 1 : 0) : cur + d);
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-hit]'); if (b) S.hitNav(+b.dataset.hit); });
+  bar.querySelector('.hit-edit')?.addEventListener('click', () => editHere(S.noteId));
 }
 function renderTrashed(box, n) {
   box.innerHTML = `
@@ -10094,7 +10305,7 @@ function renderTrashed(box, n) {
   addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
   $('#back').onclick = () => $('#lib').classList.remove('reading');
   $('#tr-restore') && ($('#tr-restore').onclick = () => restoreNotes([n.id]));
-  $('#tr-purge') && ($('#tr-purge').onclick = () => purgeNotes([n.id]));
+  $('#tr-purge') && ($('#tr-purge').onclick = event => askPurge([n.id], event.currentTarget));
 }
 /* phone keyboard: browsers that overlay the keyboard instead of resizing the page would scroll the whole
    page to reach the caret and push the toolbar off-screen; pin the app to the visible area instead */
@@ -10297,14 +10508,26 @@ function revealNoteTile(id) {
 }
 
 let readerListPosition;
+function openSearchResult(id, keyboard) {
+  openNote(id);
+  if (keyboard && S.q && isPhone() && S.noteId === id && !S.editing && !S.article) focusReadingPoint();
+}
+function focusReadingPoint(target = $('#md mark.cur') || $('#reader .note-title')) {
+  if (!target?.getClientRects().length) return;
+  target.tabIndex = -1;
+  target.dataset.readingFocus = '';
+  target.focus({ preventScroll: true });
+}
 function returnFromNote(id) {
   $('#lib').classList.remove('reading');
+  focusListNote(id, readerListPosition?.id === id ? readerListPosition.index : 0);
+}
+function focusListNote(id, index) {
   const box = $('#items');
   const find = id => homeShown() ? revealNoteTile(id) : listRow(id)?.querySelector('.item');
   let target = find(id);
   if (!target) {
     const { list } = currentList();
-    const index = readerListPosition?.id === id ? readerListPosition.index : 0;
     const nearest = list[Math.min(index, list.length - 1)];
     if (nearest) target = find(nearest.id);
   }
@@ -10343,6 +10566,20 @@ function renderReader(scrollTop) {
   if (!S.notes.has(S.noteId) && S.trash.has(S.noteId)) { renderTrashed(box, S.trash.get(S.noteId)); return; }
   const n = S.notes.get(S.noteId);
   if (!n) { box.innerHTML = S.loaded.notes ? `<div class="empty-state">${tt('reader.empty')}</div>` : ''; return; }
+  const focused = box.querySelector('[data-reading-focus]:focus');
+  const previousBody = box.querySelector('#md');
+  let A = S.readAnchor?.id === n.id ? S.readAnchor : null;
+  if (!A && !scrollTop && focused && previousBody && box.dataset.readingNote === n.id) {
+    const block = blockIndexOf(previousBody, focused);
+    const local = $('#findbar input');
+    A = {
+      block, focus: true,
+      viewY: focused.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top,
+      matchAnchor: readerMatchAnchor() || (local && { local: true, query: local.value }),
+    };
+  }
+  S.readAnchor = null;
+  box.dataset.readingNote = n.id;
   const s = S.srs.get(n.id); S.hitNav = null;
   const terms = S.q ? parseQuery(S.q) : null;
   const neighbours = S.section === 'recent' && S.navFrozen?.includes(n.id)
@@ -10378,30 +10615,39 @@ function renderReader(scrollTop) {
   addHeadingButtons($('#md'), n);
   addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
   offerMaterialCard(n);
-  setupHits(box);
+  const match = A?.matchAnchor;
+  const localFind = match?.local;
+  if (localFind) openFind(match);
+  else setupHits(box, match?.query === S.q ? match : null);
   $('#pin') && ($('#pin').onclick = () => togglePin(n.id));
   if (S.canWrite) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
   $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
   { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button type="button" data-bl="${esc(x.id)}">${esc(x.title)} <small>${esc(secPath(x.section))}</small></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id); }; } }
   wireChecklist($('#md'), n);
-  if (S.readAnchor && S.readAnchor.id === n.id && !terms) { const A = S.readAnchor; S.readAnchor = null; const el = $('#md').children[Math.min(A.block, $('#md').children.length - 1)]; if (el) {
-    revealFoldedContent(el);
-    let target = el;
-    if (A.text > 0) {
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      let left = A.text, node;
-      while ((node = walker.nextNode())) {
-        if (left <= node.length) {
-          const range = document.createRange(); range.setStart(node, left); range.collapse(true);
-          if (range.getBoundingClientRect().height) target = range;
-          break;
+  if (A) {
+    const el = $('#md').children[Math.min(A.block, $('#md').children.length - 1)];
+    if (el) {
+      revealFoldedContent(el);
+      let target = el;
+      if (A.text > 0) {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let left = A.text, node;
+        while ((node = walker.nextNode())) {
+          if (left <= node.length) {
+            const range = document.createRange(); range.setStart(node, left); range.collapse(true);
+            if (range.getBoundingClientRect().height) target = range;
+            break;
+          }
+          left -= node.length;
         }
-        left -= node.length;
       }
-    }
-    scrollToY(target, A.viewY ?? 80);
-  } }
-  else if (first) { revealFoldedContent(first); scrollWithin($('#reader'), first); } else if (scrollTop) $('#reader').scrollTop = 0;
+      const selected = A.matchAnchor && $('#md mark.cur');
+      if (selected) target = selected;
+      if (A.matchAnchor) scrollWithin($('#reader'), target);
+      else scrollToY(target, A.viewY ?? 80);
+      if (A.focus) focusReadingPoint(selected || el);
+    } else if (A.focus) focusReadingPoint();
+  } else if (first) { revealFoldedContent(first); scrollWithin($('#reader'), first); } else if (scrollTop) $('#reader').scrollTop = 0;
   if (S.canWrite) {
     $('#md').ondblclick = e => {
       if (e.target.closest('a, input, button, img, .voice-player') || taskTextCheckbox(e.target)) return;
@@ -10421,7 +10667,7 @@ function renderReader(scrollTop) {
   $('#prev-note').onclick = () => nbr.prev && openNote(nbr.prev, 'prev');
   $('#next-note').onclick = () => nbr.next && openNote(nbr.next, 'next');
   $('#edit') && ($('#edit').onclick = () => editHere(n.id));
-  $('#find-in') && ($('#find-in').onclick = openFind);
+  $('#find-in') && ($('#find-in').onclick = () => openFind());
   $('#stage-in') && ($('#stage-in').onclick = () => openStage());
   $('#unref') && ($('#unref').onclick = () => setRef(n.id, false));
   $('#relearn') && ($('#relearn').onclick = () => relearn([n.id]));
@@ -10907,11 +11153,23 @@ function applyEditAnchor(E) {
   const offs = blockOffsets(ta.value); const b = offs[Math.min(A.block, offs.length - 1)];
   let pos = 0;
   if (b) {
-    pos = b.start;
-    if (A.snip) for (let L = Math.min(16, A.snip.length); L >= 3; L--) { const k = b.raw.indexOf(A.snip.slice(-L)); if (k >= 0) { pos = b.start + k + L; break; } }
+    let at = -1;
+    if (A.match) {
+      for (let i = 0; i <= A.occurrence; i++) {
+        at = b.raw.indexOf(A.match, at + 1);
+        if (at < 0) break;
+      }
+    }
+    if (at < 0 && A.snip) {
+      for (let length = Math.min(16, A.snip.length); length >= 3; length--) {
+        const found = b.raw.indexOf(A.snip.slice(-length));
+        if (found >= 0) { at = found + length; break; }
+      }
+    }
+    pos = b.start + Math.max(0, at);
   }
   ta.focus({ preventScroll: true }); ta.setSelectionRange(pos, pos); E.pane = 'md';
-  if (isPhone()) keepEditorCaretVisible(true);
+  if (isPhone() || A.match) keepEditorCaretVisible(true);
   else { const box = $('#reader'); box.scrollTop += ta.getBoundingClientRect().top + caretY(ta, pos) - box.getBoundingClientRect().top - Math.max(A.viewY ?? 80, 110); }
 }
 // from the editor back to reading: remember which block the caret was in
@@ -10934,7 +11192,28 @@ function editorAnchor(E) {
   if (ta) { const offs = blockOffsets(ta.value); const p = ta.selectionStart; let i = 0; offs.forEach((o, k) => { if (o.start <= p) i = k; }); return { block: i, viewY: Math.max(0, ta.getBoundingClientRect().top + caretY(ta, p) - box.getBoundingClientRect().top) }; }
   return null;
 }
-function editHere(id, anchor) { if (!S.canWrite || !S.notes.has(id)) return; startEdit(id, anchor || readerAnchor()); }
+function isMatchAt(md, mark, anchor) {
+  const block = md.children[anchor.block];
+  return block?.contains(mark) && mark.textContent === anchor.match && textOffsetIn(block, mark, 0) === anchor.text;
+}
+function readerMatchAnchor() {
+  const md = $('#md'), mark = md?.querySelector('mark.cur');
+  if (!mark) return null;
+  const block = blockIndexOf(md, mark), el = md.children[block];
+  if (!el) return null;
+  const text = textOffsetIn(el, mark, 0), match = mark.textContent;
+  const before = el.textContent.slice(0, text);
+  const local = $('#findbar input');
+  return {
+    block, text, match, occurrence: before.split(match).length - 1, snip: before.slice(-16),
+    query: local?.value ?? S.q, local: !!local,
+    viewY: mark.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top,
+  };
+}
+function editHere(id, anchor) {
+  if (!S.canWrite || !S.notes.has(id)) return;
+  startEdit(id, anchor || readerMatchAnchor() || readerAnchor());
+}
 
 /* ---------- живая совместная правка (ReteNote: заметка в общем разделе, Pro владельца, под переключателем тарифов) ----------
    Редактор без «Сохранить / Отмена»: каждые ~0,4 с (если что-то набрано; иначе раз в 1–3 с) отправляем правку серверу
@@ -12061,7 +12340,7 @@ function startEdit(id, anchor, restore, overlay) {
   if (S.editing?.saving) return;
   const n = S.notes.get(id);
   if (roRefuse(spaceOfNote(n))) return;   // общий раздел: читатель не правит
-  S.editing = { id, draft: { title: n.title, section: n.section, tags: [...(n.tags || [])], ref: !!n.ref, body: n.body || '', exactAnswer: exactAnswerConfig(n.exactAnswer) }, tab: editorTab(), confirmDel: false, anchor: anchor || null, overlay: !!overlay, focusBody: !!overlay,
+  S.editing = { id, draft: { title: n.title, section: n.section, tags: [...(n.tags || [])], ref: !!n.ref, body: n.body || '', exactAnswer: exactAnswerConfig(n.exactAnswer) }, tab: editorTab(), confirmDel: false, anchor: anchor || null, matchAnchor: anchor?.match ? anchor : null, overlay: !!overlay, focusBody: !!overlay,
     base: editBase(n) };   // какой заметка была, когда открыли редактор: пока правишь, её могут изменить на другом устройстве (mergeEdit)
   if (liveFor(n)) { liveStart(S.editing, n); renderReader(!anchor); return; }   // общая заметка: живая правка, без черновиков
   const dr = getDraft(id);
@@ -12645,13 +12924,13 @@ function renderEditor(box) {
     sync(); E.tab = b.dataset.tab; E.focusBody = E.tab !== 'prev'; store.set('edTab', E.tab); renderReader();
   });
   const closeEditor = () => {
-    const A = E.id ? editorAnchor(E) : null;
+    const A = E.id ? E.matchAnchor || editorAnchor(E) : null;
     const source = !E.id && E.cardSource?.id === S.noteId ? E.cardSource : null;
     S.editing = null;
     if (!E.id && !S.article && isPhone() && !source) $('#lib').classList.remove('reading');
     if (S.article) { S.artJumpToCurrent = true; renderReader(true); }
     else {
-      if (A) S.readAnchor = Object.assign({ id: E.id }, A);
+      if (A) S.readAnchor = { ...A, id: E.id, matchAnchor: E.matchAnchor, focus: !!E.matchAnchor };
       renderReader();
       if (source) $('#reader').scrollTop = source.scrollTop;
     }
@@ -12758,7 +13037,7 @@ function renderEditor(box) {
       if (S.editing !== E) return;
       const prev = S.notes.get(id); if (prev) S.notes.set(id, Object.assign({}, prev, { title: d.title || prev.title, body: d.body, tags: d.tags }));
       S.editing = null; S.artJumpToCurrent = true; renderList();
-      if (A && !S.article) { S.readAnchor = Object.assign({ id }, A); renderReader(); } else renderReader(true);
+      if (A && !S.article) { S.readAnchor = { ...A, id, matchAnchor: E.matchAnchor, focus: !E.leaving }; renderReader(); } else renderReader(true);
       if (E.leaving) openNote(E.leaving.id, E.leaving.dir);
       return;
     }
@@ -12868,7 +13147,7 @@ function renderEditor(box) {
       $('#lib').classList.remove('reading');
     }
     if (background && mergedMsg && !revived) toast(mergedMsg);
-    if (A && !S.article) { S.readAnchor = Object.assign({ id }, A); renderReader(); } else renderReader(true);
+    if (A && !S.article) { S.readAnchor = { ...A, id, matchAnchor: E.matchAnchor, focus: !E.leaving }; renderReader(); } else renderReader(true);
     if (spaceTarget) moveToSpace(id, spaceTarget);
     else if (E.leaving) openNote(E.leaving.id, E.leaving.dir);   // сохранили по переходу на другую заметку — открыть её
   }
@@ -14897,7 +15176,7 @@ const spaceOfNote = n => n ? spaceOfSection(n.section) : null;
 const canEditIn = sp => !sp || sp.role === 'owner' || (sp.role === 'edit' && sp.active);
 function roRefuse(sp) { if (canEditIn(sp)) return false; toast(tt(sp.role === 'edit' ? 'sp.ro.expired' : 'sp.ro')); return true; }
 function delRefuse(sp) { if (!sp || sp.role === 'owner') return false; toast(tt('sp.del.owner')); return true; }
-const canPurge = n => { const sp = n ? spaceOfNote(n) : null; return !sp || sp.role === 'owner'; };   // навсегда — только своё
+const canPurge = n => { const space = n && spaceOfNote(n); return !!n && (!space || space.role === 'owner'); };   // навсегда — только своё
 function personName(uid) {
   if (uid === S.uid) return tt('sp.you');
   for (const sp of spacesList()) { if (sp.owner?.id === uid) return sp.owner.name; const m = (sp.members || []).find(x => x.id === uid); if (m) return m.name; }
@@ -15062,29 +15341,28 @@ async function openShare(kind, id) {
   const sp0 = () => kind === 'note' ? spaceOfNote(item) : spaceOfSection(id);
   const foreign = () => { const x = sp0(); return !!x && x.role !== 'owner'; };
   const draw = (status) => {
-    if (foreign()) {   // чужой общий раздел: ссылкой на чтение делится владелец; для раздела — участники и «Выйти»
-      ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
-        <header class="flow-head"><h2 id="share-title">${tt(kind === 'note' ? 'share.h.note' : 'share.h.sec', { title: esc(item.title || tt('note.untitled')) })}</h2>${flowButton('close', 'id="share-done"')}</header>
-        <p class="hint u-m0" >${tt('share.foreign', { owner: esc(sp0().owner.name) })}</p>
-        ${kind === 'section' && sp0().root === id ? collabHtml(sp0()) : ''}
-        <p class="hint u-m0" id="share-status" aria-live="polite" >${esc(status || '')}</p>
-        </div>`;
-      $('#share-done').onclick = close; wireCollab(sp0(), draw); return;
-    }
-    if (!loaded) {   // пока не знаем, есть ли ссылка, — не показываем галочку «выключено»
-      ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true"><header class="flow-head"><h2>${tt(kind === 'note' ? 'share.title.note' : 'share.title.sec', { title: esc(item.title || tt('note.untitled')) })}</h2>${flowButton('close', 'id="share-done"')}</header><p class="hint u-m0" id="share-status" >${esc(status || tt('loading'))}</p></div>`;
-      $('#share-done').onclick = close; return;
-    }
+    const isForeign = foreign();
+    const titleKey = (isForeign ? 'share.h.' : 'share.title.') + (kind === 'note' ? 'note' : 'sec');
+    const title = tt(titleKey, { title: esc(item.title || tt('note.untitled')) });
+    const closeFocused = document.activeElement?.id === 'share-done';
+    let content = '';
+    if (isForeign) content = `<p class="hint u-m0">${tt('share.foreign', { owner: esc(sp0().owner.name) })}</p>
+        ${kind === 'section' && sp0().root === id ? collabHtml(sp0()) : ''}`;
+    else if (loaded) content = `<label class="share-tog"><input type="checkbox" id="share-on" ${share ? 'checked' : ''} ${busy ? 'disabled' : ''}>${tt('share.toggle')}</label>
+        <p class="hint u-m0">${tt(kind === 'section' ? 'share.hint.sec' : 'share.hint.note')}</p>
+        ${share ? `<div class="share-link"><input id="share-url" readonly value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>
+          <p class="hint u-m0"><a href="/s.html?preview=1#${esc(share.token)}" target="_blank" rel="noopener">${tt('share.preview')}</a></p>` : ''}
+        ${kind === 'section' ? collabHtml(sp0()) : ''}`;
     ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
-      <header class="flow-head"><h2 id="share-title">${tt(kind === 'note' ? 'share.title.note' : 'share.title.sec', { title: esc(item.title || tt('note.untitled')) })}</h2>${flowButton('close', 'id="share-done"')}</header>
-      <label class="share-tog"><input type="checkbox" id="share-on" ${share ? 'checked' : ''} ${busy ? 'disabled' : ''}>${tt('share.toggle')}</label>
-      <p class="hint u-m0" >${tt(kind === 'section' ? 'share.hint.sec' : 'share.hint.note')}</p>
-      ${share ? `<div class="share-link"><input id="share-url" readonly value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>
-        <p class="hint u-m0" ><a href="/s.html?preview=1#${esc(share.token)}" target="_blank" rel="noopener">${tt('share.preview')}</a></p>` : ''}
-      ${kind === 'section' ? collabHtml(sp0()) : ''}
-      <p class="hint u-m0" id="share-status" aria-live="polite" >${esc(status || '')}</p>
+      <header class="flow-head"><h2 id="share-title">${title}</h2>${flowButton('close', 'id="share-done"')}</header>
+      ${content}
+      <p class="hint u-m0" id="share-status" aria-live="polite">${esc(status || '')}</p>
       </div>`;
-    $('#share-done').onclick = close;
+    const done = $('#share-done');
+    done.onclick = close;
+    if (closeFocused) done.focus({ preventScroll: true });
+    if (isForeign) { wireCollab(sp0(), draw); return; }
+    if (!loaded) return;
     if (kind === 'section') wireCollab(sp0(), draw);
     $('#share-on').onchange = async e => {
       busy = true; const on = e.target.checked; draw(tt(on ? 'share.turning.on' : 'share.turning.off'));
@@ -15095,6 +15373,7 @@ async function openShare(kind, id) {
     $('#share-copy') && ($('#share-copy').onclick = copy);
   };
   ov.hidden = false; busy = true; draw(tt('loading'));
+  $('#share-done').focus();
   ov.onclick = e => { if (e.target === ov) close(); };
   ov.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   if (foreign()) { loaded = true; busy = false; draw(); return; }
@@ -15209,7 +15488,8 @@ function renderHistory() {
 async function pickVersion(id) {
   const H = S.history, ov = $('#ver-ov'); if (!H || !ov) return;
   const request = H.request = {};
-  H.sel = id; H.data = null; renderHistory();
+  H.sel = id; H.data = null;
+  ov.querySelectorAll('.ver-list [data-ver]').forEach(row => row.setAttribute('aria-current', row.dataset.ver === id));
   const view = ov.querySelector('.ver-view'); ov.querySelector('.ver-sheet').classList.add('show-view');
   const narrow = matchMedia('(max-width:700px)').matches;
   if (narrow) {
