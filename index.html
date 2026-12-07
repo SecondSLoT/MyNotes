@@ -10840,7 +10840,9 @@ function renderReader(scrollTop) {
   if (!S.notes.has(S.noteId) && S.trash.has(S.noteId)) { renderTrashed(box, S.trash.get(S.noteId)); return; }
   const n = S.notes.get(S.noteId);
   if (!n) { box.innerHTML = S.loaded.notes ? `<div class="empty-state">${tt('reader.empty')}</div>` : ''; return; }
-  const focused = box.querySelector('[data-reading-focus]:focus');
+  // В узком WebKit :focus может не увидеть совпадение, хотя оно остаётся activeElement.
+  const active = document.activeElement;
+  const focused = active?.hasAttribute('data-reading-focus') && box.contains(active) ? active : null;
   const previousBody = box.querySelector('#md');
   let A = S.readAnchor?.id === n.id ? S.readAnchor : null;
   if (!A && !scrollTop && previousBody && box.dataset.readingNote === n.id) {
