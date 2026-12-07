@@ -1189,6 +1189,7 @@ window.STR = {
 
   // ===== Тарифы: цены и оплата
   'ed.ins.text': 'текст',
+  'pay.test.invoice': 'Тестовый счёт за месяц или год. Деньги не спишутся.',
   'pay.soon': 'Пробный период уже был. Оплата Pro появится совсем скоро',
   'pay.month': 'Pro на месяц — {price}',
   'pay.year': 'Pro на год — {price}',
@@ -15238,7 +15239,8 @@ function payHtml(primary, { noAuto = false, compact = false, inSettings = false 
   if (P.payTest && !P.payReady) return `<p class="hint">${tt('dbg.pay.unavailable')}</p>`;
   if (!P.payReady) return P.pro || !P.trialUsed ? '' : `<p class="hint">${tt('pay.soon')}</p>`;
   const p = P.prices || {};
-  return `<div class="bar pay-bar"><button class="btn${primary && !compact ? ' primary' : ''}" type="button" data-pay="month">${tt(P.pro ? 'pay.extend.month' : compact ? 'pay.compact.month' : 'pay.month', { price: rub(p.month) })}</button>
+  return `${P.payTest ? `<p class="hint">${tt('pay.test.invoice')}</p>` : ''}
+    <div class="bar pay-bar"><button class="btn${primary && !compact ? ' primary' : ''}" type="button" data-pay="month">${tt(P.pro ? 'pay.extend.month' : compact ? 'pay.compact.month' : 'pay.month', { price: rub(p.month) })}</button>
     <button class="btn${primary ? ' primary' : ''}" type="button" data-pay="year">${tt(P.pro ? 'pay.extend.year' : compact ? 'pay.compact.year' : 'pay.year', { price: rub(p.year) })} <span class="save">−${yearSave(p)}%</span></button></div>
     ${P.recurringReady && !P.autorenew && !noAuto ? `<label class="pay-auto"><input type="checkbox" id="pay-auto"><span>${tt('pay.auto.agree')}</span></label>
       <p class="pay-auto-info">${compact ? tt(inSettings ? 'pay.auto.short.settings' : 'pay.auto.short') : tt('pay.auto.info', { month: rub(p.month), year: rub(p.year) })}</p>` : ''}
