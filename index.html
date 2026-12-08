@@ -288,6 +288,7 @@ window.STR = {
   'sync.notes.cached': 'Не удалось обновить заметки. Показана локальная копия, обновим её автоматически',
   'sync.notes.retry': 'Не удалось загрузить заметки. Попробуем снова автоматически',
   'sync.refreshed': 'Заметки обновлены',
+  'sync.note.sent': 'Заметки синхронизированы',
   'sync.note.sending': '{n|Синхронизируется|Синхронизируются|Синхронизируются} {n} {n|заметка|заметки|заметок}',
   'sync.note.issue': '{n} {n|заметка ещё не синхронизирована|заметки ещё не синхронизированы|заметок ещё не синхронизированы}',
   'sync.note.device': 'Правки на этом устройстве. На других они появятся после синхронизации',
@@ -1181,7 +1182,10 @@ window.STR = {
   'push.date': 'Дата',
   'push.time': 'Местное время',
   'push.date.placeholder': 'ДД.ММ.ГГГГ',
-  'push.time.placeholder': 'ЧЧ:ММ',
+  'push.hour': 'Часы',
+  'push.hour.placeholder': 'ЧЧ',
+  'push.minute': 'Минуты',
+  'push.minute.placeholder': 'ММ',
   'push.date.format': 'Введи дату в формате ДД.ММ.ГГГГ',
   'push.date.invalid': 'Такой даты нет. Проверь число, месяц и год',
   'push.time.format': 'Введи время в формате ЧЧ:ММ, от 00:00 до 23:59',
@@ -1387,6 +1391,22 @@ window.STR = {
   'acc.sessions.code': 'Код {code}',
   'acc.sessions.ending': 'Завершаем сеансы…',
   'acc.sessions.revoke.failed': 'Завершение сеанса не подтверждено. Проверь соединение и попробуй снова',
+  'acc.sessions.temporary.choice': 'Оставаться в аккаунте на этом устройстве?',
+  'acc.sessions.temporary.choice.help': 'Если устройством пользуются другие, выбери временный вход на час',
+  'acc.sessions.temporary.trust': 'Остаться в аккаунте',
+  'acc.sessions.temporary.keep': 'Войти на час',
+  'acc.sessions.temporary.warning': 'Временный вход скоро закончится',
+  'acc.sessions.temporary.warning.help': 'Черновики сохраняются автоматически. Чтобы продолжить, войди в тот же аккаунт в этом браузере и нажми «Продолжить черновик»',
+  'acc.sessions.temporary.renew': 'Войти снова',
+  'acc.sessions.temporary.ended': 'Временный вход закончился',
+  'acc.sessions.temporary.ended.help': 'Войди в тот же аккаунт в этом браузере и нажми «Продолжить черновик», чтобы вернуть несохранённые правки. Правки, ожидающие отправки, синхронизируются автоматически',
+  'acc.sessions.temporary.push': 'Подключить уведомления можно после выбора «Остаться в аккаунте»',
+  'acc.sessions.prepare.failed': 'Не удалось подготовить безопасное сохранение черновиков. Попробуй снова',
+  'acc.sessions.recovery.failed': 'Не удалось сохранить защищённую копию. Сохрани заметку, пока временный вход действует',
+  'acc.sessions.recovery.ready': 'Есть восстановленные черновики',
+  'acc.sessions.recovery.open': 'Продолжить черновик',
+  'acc.sessions.recovery.finish': 'Сначала закончи редактирование текущей заметки',
+  'acc.sessions.trust.failed': 'Не удалось сохранить вход. Проверь соединение и попробуй снова',
   'acc.sessions.sign.in.again': 'Сохранённый сеанс завершился. Войди снова, чтобы открыть заметки',
   'acc.sessions.error': 'Не удалось обновить сеансы. Проверь соединение и попробуй снова',
   'acc.sessions.retry': 'Повторить',
@@ -2995,6 +3015,9 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .backup-bar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:var(--rad-l);padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.45}
 @media (min-width:761px){#guest-reader-bar{display:none}}
 .backup-bar p{margin:0;flex:1 1 260px}
+#session-notice{margin:8px 12px;justify-content:space-between}
+#session-notice > div:first-child{flex:1 1 260px}
+#session-notice .bar{margin-inline-start:auto}
 #backup-bar:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px}
 #backup-bar p,.backup-actions{grid-column:1/-1}
 #backup-more{width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:var(--rad-m);background:none;color:var(--ink);font-size:22px;line-height:1}
@@ -3221,9 +3244,12 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .collab .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px}
 #push-reminder-form{display:grid;gap:12px}
 .push-reminder-fields{display:grid;grid-template-columns:3fr 2fr;gap:8px}
-.push-reminder-fields label{min-width:0}
+.push-reminder-fields > *{min-width:0}
 .push-reminder-fields .ctl{min-width:0;width:100%;box-sizing:border-box}
+.push-reminder-time{display:flex;align-items:center;gap:3px}
+.push-reminder-time input{min-width:0;width:2ch;padding:0;border:0;border-radius:var(--rad-xs);background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
 #push-reminder-form .bar{justify-content:flex-end}
+#push-reminder-status:focus{outline:none}
 #push-os{margin-bottom:4px}
 .push-pilot-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:8px}
 .collab .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.collab select{font:inherit;padding:6px 8px;border-radius:var(--rad-m);border:1px solid var(--line-strong);background:var(--raised);color:inherit}
@@ -3241,6 +3267,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .note-sync-strip .sync-copy span,.note-sync-label{color:var(--muted);font-size:12px}
 .note-sync-label[data-issue]{color:var(--again)}
 .note-sync-strip .btn{flex:none}
+.note-sync-strip .btn[aria-disabled=true]{visibility:hidden}
 .note-sync-dialog{box-sizing:border-box;width:min(100% - 24px,480px);max-height:calc(100dvh - 32px);margin:auto;padding:18px;color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-xl);box-shadow:var(--sh-modal)}
 
 .study-plan-form{gap:10px}
@@ -3439,11 +3466,9 @@ button.tag{border:0;background:none;padding:0}
 .md>*:first-child{margin-top:0}
 .md p{margin:0 0 .8em}
 .md h1,.md h2{font:600 21px/1.3 var(--f-display);letter-spacing:-.01em;margin:1.6em 0 .55em}
-.md h2{padding-top:.65em;border-top:1px solid var(--line)}
 .md h3{font:600 16.5px/1.35 var(--f-body);margin:1.35em 0 .4em}
 .md h4,.md h5,.md h6{font:600 15px/1.35 var(--f-body);margin:1.35em 0 .4em}
 .md > :is(h1,h2,h3,h4,h5,h6):first-child{margin-top:.2em}
-.md > h2:first-child{border-top:0;padding-top:0}
 .md ul,.md ol{padding-left:1.4em;margin:0 0 .9em}
 .md li{margin:.15em 0}
 .md li>p{margin:0 0 .3em}
@@ -4452,6 +4477,10 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
     </div>
   </header>
   <div class="notes-load-status" id="notes-load-status" role="status" hidden></div>
+  <section class="backup-bar" id="session-notice" aria-labelledby="session-notice-title" hidden>
+    <div role="status"><strong id="session-notice-title"></strong><p id="session-notice-copy"></p></div>
+    <div class="bar"><button class="btn primary" id="session-notice-main" type="button"></button><button class="btn" id="session-notice-alt" type="button"></button></div>
+  </section>
   <div class="note-sync-strip" id="note-sync-strip" hidden>
     <div class="sync-copy" role="status"><strong id="note-sync-summary"></strong><span id="note-sync-local" hidden>Правки на этом устройстве. На других они появятся после синхронизации</span></div>
     <button class="btn" type="button" id="note-sync-details" aria-haspopup="dialog">Подробнее</button>
@@ -4512,10 +4541,16 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
     <div class="push-reminder-fields">
       <label><span class="lbl">Дата</span>
         <input class="ctl" type="text" id="push-reminder-date" placeholder="ДД.ММ.ГГГГ" autocomplete="off" aria-describedby="push-reminder-status"></label>
-      <label><span class="lbl">Местное время</span>
-        <input class="ctl" type="text" id="push-reminder-time" placeholder="ЧЧ:ММ" autocomplete="off" aria-describedby="push-reminder-status"></label>
+      <div>
+        <span class="lbl" id="push-reminder-time-label">Местное время</span>
+        <div class="ctl push-reminder-time" id="push-reminder-time" role="group" aria-labelledby="push-reminder-time-label" aria-describedby="push-reminder-status">
+          <input type="text" id="push-reminder-hour" maxlength="2" inputmode="numeric" placeholder="ЧЧ" autocomplete="off" aria-label="Часы">
+          <span aria-hidden="true">:</span>
+          <input type="text" id="push-reminder-minute" maxlength="2" inputmode="numeric" placeholder="ММ" autocomplete="off" aria-label="Минуты">
+        </div>
+      </div>
     </div>
-    <p class="hint" id="push-reminder-status" role="status"></p>
+    <p class="hint" id="push-reminder-status" role="status" tabindex="-1"></p>
     <div class="bar">
       <button class="btn primary" id="push-reminder-save" type="submit">Сохранить</button>
       <button class="btn" type="button" id="push-reminder-connect" hidden>Включить</button>
@@ -4628,9 +4663,20 @@ function help(text, id = 'help-' + (++helpN)) {
 document.addEventListener('click', e => { const b = e.target.closest('.help-q'); if (!b) return; e.preventDefault(); e.stopPropagation();
   const t = document.getElementById(b.getAttribute('aria-controls')); if (!t) return;
   const d = b.closest('summary')?.parentElement; if (d && !d.open) { d.open = true; t.hidden = false; } else t.hidden = !t.hidden; b.setAttribute('aria-expanded', String(!t.hidden)); }, true);
+const tempSession = () => !!window.NOTES_TEMPORARY_SESSION?.();
+const temporaryPrefs = new Map();
+const protectedDrafts = window.NOTES_SESSION_DRAFTS;
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('aw.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('aw.' + k, JSON.stringify(v)); } catch {} }
+  get(k, d) {
+    if (k.startsWith('draft.') && protectedDrafts?.has(k)) return protectedDrafts.get(k);
+    if (tempSession()) return temporaryPrefs.get(k) ?? d;
+    try { const v = localStorage.getItem('aw.' + k); return v == null ? d : JSON.parse(v); } catch { return d; }
+  },
+  set(k, v) {
+    if (k.startsWith('draft.') && (tempSession() || protectedDrafts?.has(k))) return protectedDrafts.put(k, v);
+    if (tempSession()) { temporaryPrefs.set(k, v); return; }
+    try { localStorage.setItem('aw.' + k, JSON.stringify(v)); } catch {}
+  },
 };
 
 /* ---------- state ---------- */
@@ -4960,7 +5006,10 @@ const SEC_COLORS = [['orange', tt('col.orange')], ['violet', tt('col.violet')], 
 const AUTO_COLORS = SEC_COLORS.map(k => k[0]).filter(c => c !== 'gray');
 let autoColorCache = { t: null, m: null };
 function autoColor(id) {
-  const t = tree(); if (autoColorCache.t !== t || autoColorCache.sig !== t.sig) { const lv = homeLevel(), used = new Set(lv.map(x => x.color).filter(Boolean)), m = new Map(); 
+  const t = tree(); if (autoColorCache.t !== t || autoColorCache.sig !== t.sig) {
+    // Auto colors follow the section identity, independent of its position in the rail.
+    const lv = [...homeLevel()].sort((a, b) => a.id.localeCompare(b.id));
+    const used = new Set(lv.map(x => x.color).filter(Boolean)), m = new Map();
     for (const x of lv) { if (x.color) continue; let c = AUTO_COLORS.find(z => !used.has(z)); if (!c) { const cnt = z => lv.filter(y => (y.color || m.get(y.id)) === z).length; c = AUTO_COLORS.reduce((b, z) => cnt(z) < cnt(b) ? z : b); }   // свободный цвет, которого ещё нет у соседей; все заняты — наименее частый (иначе каждый новый раздел получал бы первый)
       used.add(c); m.set(x.id, c); }
     autoColorCache = { t, sig: t.sig, m }; }
@@ -5719,16 +5768,35 @@ async function imgqTx(mode, fn) {
   const db = await imgqOpen(); if (!db) return null;
   return new Promise(res => { try { const tx = db.transaction('q', mode), out = fn(tx.objectStore('q')); tx.oncomplete = () => res(typeof out === 'function' ? out() : true); tx.onerror = tx.onabort = () => res(null); } catch { res(null); } });
 }
-const imgqPut = (key, rec) => imgqTx('readwrite', st => { st.put(rec, key); });
-const imgqDel = key => imgqTx('readwrite', st => { st.delete(key); });
-const imgqAll = () => imgqTx('readonly', st => { const v = st.getAll(), k = st.getAllKeys(); return () => (v.result || []).map((r, i) => [k.result[i], r]); });
-// временный адрес в черновиках на устройстве (aw.draft.*) — тоже меняем на настоящий: черновик «Продолжить» после перезагрузки иначе навсегда останется с адресом uploading-… (12.11)
+const sessionAssets = window.NOTES_SESSION_ASSETS;
+const imgqPut = (key, rec) => sessionAssets?.protected('image', key) ? sessionAssets.put('image', key, rec)
+  : imgqTx('readwrite', st => { st.put(rec, key); });
+const imgqDel = key => sessionAssets?.protected('image', key) ? sessionAssets.remove('image', key)
+  : imgqTx('readwrite', st => { st.delete(key); });
+function ordinaryImgqEntries() {
+  return imgqTx('readonly', st => {
+    const v = st.getAll(), k = st.getAllKeys();
+    return () => (v.result || []).map((r, i) => [k.result[i], r]);
+  });
+}
+async function imgqAll() {
+  const local = sessionAssets?.list('image') || [];
+  return tempSession() ? local : [...((await ordinaryImgqEntries()) || []), ...local];
+}
+// Обновляем ссылки и в восстановленных черновиках, если отложенное изображение уже отправлено.
 function imgqInDrafts(key, path) {
+  for (const k of protectedDrafts?.keys() || []) {
+    const draft = protectedDrafts.get(k);
+    if (draft.body?.includes(key)) protectedDrafts.put(k, { ...draft, body: draft.body.split(key).join(path) });
+  }
+  if (tempSession()) return;
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('aw.draft')) { const v = localStorage.getItem(k) || ''; if (v.includes(key)) localStorage.setItem(k, v.split(key).join(path)); } } catch {}
 }
 function imgqUsed(key) {
   if ([...S.notes.values(), ...S.trash.values()].some(n => (n.body || '').includes(key))) return true;
   if ((S.editing?.draft?.body || '').includes(key) || ($('#ed-body')?.value || '').includes(key) || document.querySelector(`#ed-prev img[data-src="${CSS.escape(key)}"]`)) return true;
+  if (protectedDrafts?.keys().some(k => protectedDrafts.get(k).body?.includes(key))) return true;
+  if (tempSession()) return false;
   try { return Object.keys(localStorage).some(k => k.startsWith('aw.draft') && (localStorage.getItem(k) || '').includes(key)); } catch { return false; }
 }
 let imgqBusy = false, imgqT = 0;
@@ -5822,13 +5890,25 @@ function voiceTx(mode, action) {
   }));
 }
 const voiceStoreKey = (uid, path) => uid + '\n' + path;
-const voicePut = rec => voiceTx('readwrite', st => st.put(rec, voiceStoreKey(rec.uid, rec.path)));
-const voiceDelete = (uid, path) => voiceTx('readwrite', st => st.delete(voiceStoreKey(uid, path)));
+const voicePut = rec => {
+  const key = voiceStoreKey(rec.uid, rec.path);
+  return sessionAssets?.protected('voice', key) ? sessionAssets.put('voice', key, rec) : voiceTx('readwrite', st => st.put(rec, key));
+};
+const voiceDelete = (uid, path) => {
+  const key = voiceStoreKey(uid, path);
+  return sessionAssets?.protected('voice', key) ? sessionAssets.remove('voice', key) : voiceTx('readwrite', st => st.delete(key));
+};
 const voiceRange = uid => IDBKeyRange.bound(uid + '\n', uid + '\n\uffff');
-const voiceEntries = uid => voiceTx('readonly', st => st.getAll(voiceRange(uid)));
+async function voiceEntries(uid) {
+  const protectedEntries = (sessionAssets?.list('voice') || []).map(([, rec]) => rec).filter(rec => rec.uid === uid);
+  if (tempSession()) return protectedEntries;
+  const ordinary = await voiceTx('readonly', st => st.getAll(voiceRange(uid)));
+  return ordinary ? [...ordinary, ...protectedEntries] : protectedEntries.length ? protectedEntries : null;
+}
 async function voiceBlob(path, uid) {
   if (!uid || !window.NOTES_VOICE) throw new Error(tt('voice.unavailable'));
-  const rec = await voiceTx('readonly', st => st.get(voiceStoreKey(uid, path)));
+  const key = voiceStoreKey(uid, path);
+  const rec = sessionAssets?.get('voice', key) || (!tempSession() && await voiceTx('readonly', st => st.get(key)));
   if (rec?.blob instanceof Blob) return rec.blob;
   return window.NOTES_VOICE.read(path, uid);
 }
@@ -6197,6 +6277,9 @@ function openVoice(anchor, editor = null) {
       document.addEventListener('visibilitychange', interrupt);
       window.addEventListener('pagehide', interrupt);
       recorder.start(5000);
+      if (!editor) {
+        try { navigator.vibrate?.(20); } catch { /* Виброотклик поддерживается не во всех браузерах. */ }
+      }
       started = Date.now();
       status.textContent = tt('voice.recording');
       clock.hidden = stop.hidden = false;
@@ -7025,7 +7108,7 @@ function flowButton(kind, attrs = '', classes = '', submit = false) {
 }
 $('#help-close').outerHTML = flowButton('close', 'id="help-close"');
 const reminderClose = $('#push-reminder-form [formmethod=dialog]');
-reminderClose.outerHTML = flowButton('close', 'id="push-reminder-close" form="push-reminder-form" formmethod="dialog" formnovalidate', '', true);
+reminderClose.outerHTML = flowButton('close', 'id="push-reminder-close"');
 const reminderTitle = $('#push-reminder-heading');
 reminderTitle.insertAdjacentHTML('beforebegin', '<header class="flow-head"></header>');
 reminderTitle.previousElementSibling.append(reminderTitle, $('#push-reminder-close'));
@@ -7059,11 +7142,12 @@ const VICO = {
   training: '<svg viewBox="0 0 24 24"><rect x="4" y="8" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v11M8 14l2 2 3-4"/></svg>',
 };
 let chipJump = false;   // раздел выбран во всплывающем списке (☰): полоску разделов прокрутить к его чипу; от простых нажатий на чипы она не двигается
-let railTileMarkup = '';
+let railTileMarkup = '', railTileContext;
+let railRenderDeferred = false;
 function renderRail() {
   document.body.classList.toggle('desk-tiles', deskTiles());
   if (deskTiles() && !S.secSheet) { renderRailTiles(); return; }
-  railTileMarkup = '';
+  railTileMarkup = ''; railTileContext = undefined;
   const { c, d } = sectionCounts();
   const favN = [...S.notes.values()].filter(n => n.pinned).length;
   const virt = (id, ico, n, label = VIRTUAL[id]) => `<button class="sec virt" data-sec="${id}" aria-current="${S.section === id}"><span class="ico" aria-hidden="true">${ico}</span><span class="name">${label}</span>${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
@@ -7181,6 +7265,10 @@ function endNativeDrag() {
   dragFolder = dragNote = null;
   document.body.classList.remove('drag-section-tile');
   resetTileHover(); clearDrop();
+  if (railRenderDeferred) {
+    railRenderDeferred = false;
+    requestAnimationFrame(renderRail);
+  }
 }
 function tileUpZone(ctx) {
   if (!ctx) return '';
@@ -7283,24 +7371,53 @@ for (const box of [$('#rail'), $('#items')]) {
   box.addEventListener('drop', dropDone);
 }
 // put a folder right before/after another one (same parent as that one)
+const pendingFolderPlacements = new Map();
 async function placeFolder(id, target, where) {
   const f = S.sections.get(id), tg = S.sections.get(target); if (!f || !tg || id === target) return;
   const parent = parentOf(target);
   if (alphaKids(parent)) return;
   if (parent !== parentOf(id) && moveToSpace(id, parent, true)) return;
-  let sibs = kids(parent).filter(x => x.id !== id);
-  const ord = x => x.order ?? 0;
-  if (new Set(sibs.map(ord)).size !== sibs.length) { // duplicate orders: renumber the siblings first
-    sibs.forEach((x, i) => { x.order = i + 1; });
-    for (const x of sibs) await write(() => S.db.collection('sections').doc(x.id).update({ order: x.order }), null);
+  const siblings = kids(parent), sameParent = parentOf(id) === parent;
+  const peers = siblings.filter(section => section.id !== id);
+  const index = peers.findIndex(section => section.id === target) + Number(where === 'after');
+  if (sameParent && siblings.findIndex(section => section.id === id) === index) return;
+
+  const prev = peers[index - 1]?.order ?? null, next = peers[index]?.order ?? null;
+  const order = orderBetween(prev, next);
+  const changes = new Map();
+  if (Number.isFinite(order) && (prev == null || prev < order) && (next == null || order < next)) {
+    changes.set(id, {parent, order});
+  } else {
+    // Equal or exhausted ranks in the destination slot: prepare the entire order before publishing it.
+    peers.splice(index, 0, f);
+    peers.forEach((section, i) => {
+      if (section.id === id) changes.set(id, {parent, order: i + 1});
+      else if (section.order !== i + 1) changes.set(section.id, {order: i + 1});
+    });
   }
-  const i = sibs.findIndex(x => x.id === target);
-  const prev = where === 'before' ? sibs[i - 1] : tg, next = where === 'before' ? tg : sibs[i + 1];
-  const order = orderBetween(prev ? ord(prev) : null, next ? ord(next) : null);
-  const was = { parent: f.parent, order: f.order };
-  f.parent = parent; f.order = order; rerender();
-  const ok = await write(() => S.db.collection('sections').doc(id).update({ parent, order }), null);
-  if (!ok) { Object.assign(f, was); rerender(); }
+  const previous = new Map(), failed = new Set();
+  for (const [sid, patch] of changes) {
+    const section = S.sections.get(sid);
+    previous.set(sid, Object.fromEntries(Object.keys(patch).map(key => [key, section[key]])));
+    pendingFolderPlacements.set(sid, patch);
+    Object.assign(section, patch);
+  }
+  rerender();
+  const ok = await writeAll([...changes].map(([sid, patch]) => async () => {
+    try {
+      await S.db.collection('sections').doc(sid).update(patch);
+    } catch (error) {
+      failed.add(sid);
+      throw error;
+    }
+  }));
+  for (const [sid, patch] of changes) {
+    if (pendingFolderPlacements.get(sid) !== patch) continue;
+    pendingFolderPlacements.delete(sid);
+    const section = S.sections.get(sid);
+    if (section && failed.has(sid)) Object.assign(section, previous.get(sid));
+  }
+  if (!ok) rerender();
 }
 /* ---------- resizable columns: sections rail and notes list (компьютер) ---------- */
 function makeResizer(h, col, cssVar, key, MIN, maxOf, DEF) {
@@ -7381,19 +7498,26 @@ $('#chips').addEventListener('contextmenu', e => { const b = e.target.closest('[
 $('#rail').addEventListener('contextmenu', e => { const b = e.target.closest('.sec[data-sec]'); if (b && !isVirtual(b.dataset.sec) && S.canWrite) { e.preventDefault(); openSecMenu(b.dataset.sec, b); } });
 // Плитки: прокрутка каждого уровня запоминается — вернулся из подраздела (наверх или «назад»), и ты там же, где был (и сколько плиток было дорисовано);
 // вход в раздел — всегда сверху
-const tileScroll = new Map();
+const tileScroll = new Map(), railScroll = new Map();
 const tileKey = () => (tileFlatOn() ? '\u0001' : '') + (S.section || 'all');
 function keepTileScroll(fn, back) {
   if (homePref() !== 'tiles') return fn();
-  const els = ['#items', '#rail'].map(q => $(q)).filter(Boolean), from = S.section;
-  tileScroll.set(tileKey(), { y: els.map(e => e.scrollTop), lim: S.tileLimit });
+  const items = $('#items'), rail = $('#rail'), from = S.section;
+  const fromCtx = deskTiles() ? railCtx() : undefined;
+  tileScroll.set(tileKey(), { y: items.scrollTop, lim: S.tileLimit });
+  if (fromCtx !== undefined) railScroll.set(fromCtx, rail.scrollTop);
   fn();
   let up = back || S.section === 'all';
   for (let p = parentOf(from), i = 0; !up && p && i < 50; p = parentOf(p), i++) if (p === S.section) up = true;
   const m = up ? tileScroll.get(tileKey()) : null;
   if (m) S.tileLimit = m.lim;
   if (m?.lim) renderList();
-  const put = () => els.forEach((e, i) => { e.scrollTop = m ? m.y[i] : 0; });
+  const ctx = fromCtx === undefined ? undefined : railCtx(), section = S.section;
+  const put = () => {
+    if (S.section !== section) return;
+    items.scrollTop = m?.y ?? 0;
+    if (ctx !== undefined && ctx !== fromCtx) rail.scrollTop = up ? railScroll.get(ctx) ?? 0 : 0;
+  };
   put(); requestAnimationFrame(put);
 }
 function selectSection(id, back) { keepTileScroll(() => selectSectionNow(id), back); }
@@ -7506,10 +7630,18 @@ function renderRailTiles() {
   const sec = ctx ? S.sections.get(ctx) : null, list = kids(ctx);
   const html = `<div class="rail-tiles">${atTop ? trainBarHtml(rq.due.length + rq.fresh.length, answeredToday()) + homeLinksHtml(true) : `<div class="rail-up"${scAttr(ctx)}><button class="home-up" data-rail-up="1" aria-label="${tt('home.up')}" title="${tt('home.up')}">${CH_L}</button><button class="ttl-up${S.section === ctx ? ' cur' : ''}" data-sec="${esc(ctx)}">${esc(sec?.title || '')}</button></div>`}`
     + tileUpZone(ctx) + (list.length || S.canWrite ? `<div class="tiles">${list.map(x => secTileHtml(x, rq, false)).join('')}${S.canWrite ? (atTop ? addTopTile() : addSubTile(ctx)) : ''}</div>` : '') + `</div>`;
-  // A sync update with the same tiles must preserve the active drag target.
   if (html === railTileMarkup) return;
-  railTileMarkup = html;
-  $('#rail').innerHTML = html;
+  // Keep the native drag source and target connected until the pointer is released.
+  if (dragFolder || dragNote) { railRenderDeferred = true; return; }
+  const rail = $('#rail'), top = rail.scrollTop, sameLevel = ctx === railTileContext;
+  const focused = document.activeElement?.closest('#rail button[data-sec], #rail button[data-hl]');
+  railTileMarkup = html; railTileContext = ctx;
+  rail.innerHTML = html;
+  if (sameLevel) {
+    rail.scrollTop = top;
+    if (focused?.dataset.sec) rail.querySelector(`button[data-sec="${CSS.escape(focused.dataset.sec)}"]`)?.focus({ preventScroll: true });
+    else if (focused?.dataset.hl) rail.querySelector(`button[data-hl="${CSS.escape(focused.dataset.hl)}"]`)?.focus({ preventScroll: true });
+  }
 }
 const firstNoteAction = () => window.NOTES_FLAVOR === 'public' && S.canWrite && S.loaded.settings &&
   S.loaded.sections && !S.guestBusy && S.section === 'all' && !S.tag && !S.notes.size && !S.sections.size && !S.trash.size;
@@ -8531,6 +8663,63 @@ function placeBackupBar() {
 }
 shortTouchViewport.addEventListener('change', placeBackupBar);
 placeBackupBar();
+function resumeProtectedDraft() {
+  if (S.editing) { toast(tt('acc.sessions.recovery.finish')); return; }
+  const key = protectedDrafts?.recovered()[0], draft = protectedDrafts?.get(key);
+  if (!draft) return;
+  const id = key.slice('draft.'.length), original = S.notes.get(id);
+  if (S.mode !== 'lib') setMode('lib');
+  if (original && canEditIn(spaceOfNote(original)) && !liveFor(original)) {
+    selectSection(original.section || 'all');
+    openNote(id);
+    startEdit(id, null, true);
+    if (!S.editing) return;
+  } else if (!resumeNewDraft({ key: id, draft })) return;
+  protectedDrafts.use(key);
+}
+let noticeError = '';
+function renderSessionNotice() {
+  const api = window.NOTES_SESSION_NOTICE, bar = $('#session-notice');
+  if (!api || !S.uid) { bar.hidden = true; return; }
+  const state = api.state(), hasDraft = !!protectedDrafts?.recovered().length;
+  const canResume = S.loaded.notes && S.loaded.sections;
+  const mode = hasDraft && (!state || state === 'choice') ? (canResume ? 'restore' : '') : state;
+  bar.hidden = !mode;
+  if (!mode) return;
+  const title = $('#session-notice-title'), copy = $('#session-notice-copy');
+  const main = $('#session-notice-main'), alt = $('#session-notice-alt');
+  const titleText = {
+    choice: tt('acc.sessions.temporary.choice'), warning: tt('acc.sessions.temporary.warning'),
+    error: tt('acc.sessions.recovery.failed'), restore: tt('acc.sessions.recovery.ready'),
+  }[mode];
+  if (title.textContent !== titleText) title.textContent = titleText;
+  const text = noticeError || (api.failed() && mode !== 'error' ? tt('acc.sessions.recovery.failed')
+    : mode === 'choice' ? tt('acc.sessions.temporary.choice.help') : mode === 'warning' ? tt('acc.sessions.temporary.warning.help') : '');
+  if (copy.textContent !== text) copy.textContent = text;
+  copy.hidden = !text;
+  main.hidden = mode === 'error';
+  alt.hidden = mode === 'error' || mode === 'restore';
+  main.disabled = alt.disabled = api.busy();
+  if (mode === 'restore') {
+    main.textContent = tt('acc.sessions.recovery.open');
+    main.onclick = resumeProtectedDraft;
+  } else if (mode === 'warning') {
+    main.textContent = tt('acc.sessions.temporary.renew');
+    alt.textContent = tt('acc.signout');
+    main.onclick = api.renew;
+    alt.onclick = () => window.NOTES_SIGN_OUT();
+  } else if (mode === 'choice') {
+    main.textContent = tt('acc.sessions.temporary.trust');
+    alt.textContent = tt('acc.sessions.temporary.keep');
+    main.onclick = async () => {
+      noticeError = '';
+      try { await api.trust(); } catch { noticeError = tt('acc.sessions.trust.failed'); }
+      renderSessionNotice();
+    };
+    alt.onclick = () => { noticeError = ''; api.temporary(); };
+  }
+}
+window.addEventListener('notes-session', renderSessionNotice);
 function renderBackupBar() {
   const bar = $('#backup-bar'); if (!bar) return;
   const due = backupDue();
@@ -10495,6 +10684,7 @@ async function pushManagerReady() {
   return reg?.active && window.Notification ? reg.pushManager : null;
 }
 async function connectPush(manager, subscription, uid) {
+  if (tempSession()) throw new Error(tt('acc.sessions.temporary.push'));
   if (!manager || Notification.permission === 'denied' ||
       (Notification.permission === 'default' && await Notification.requestPermission() !== 'granted'))
     throw new Error(tt('push.test.unavailable'));
@@ -10625,6 +10815,7 @@ function wirePushPanel(root) {
 }
 
 const reminderDialog = $('#push-reminder-dialog');
+reminderDialog.addEventListener('keydown', event => event.stopPropagation());
 function wireReminderList(panel) {
   const list = panel.querySelector('#push-reminders'), status = panel.querySelector('#push-reminders-status');
   const retry = panel.querySelector('#push-reminders-retry'), uid = S.uid;
@@ -10677,37 +10868,65 @@ function reminderAvailable(note) {
 }
 async function openReminder(note, anchor) {
   if (!reminderAvailable(note) || reminderDialog.open) return;
-  const form = $('#push-reminder-form'), dateField = $('#push-reminder-date'), timeField = $('#push-reminder-time');
+  const form = $('#push-reminder-form'), dateField = $('#push-reminder-date');
+  const hourField = $('#push-reminder-hour'), minuteField = $('#push-reminder-minute');
+  const fields = [dateField, hourField, minuteField];
   const status = $('#push-reminder-status'), save = $('#push-reminder-save'), cancel = $('#push-reminder-cancel');
   const retry = $('#push-reminder-retry'), connect = $('#push-reminder-connect');
   const uid = S.uid;
   let savedFields, savedDue, hasDevices = true;
   const current = () => reminderDialog.open && form.onsubmit === submit && S.uid === uid;
   const hint = () => tt(hasDevices ? 'push.devices' : 'push.device.first');
+  const two = n => String(n).padStart(2, '0');
+  const timeValue = () => hourField.value && minuteField.value ? two(hourField.value) + ':' + two(minuteField.value) : '';
   const setFields = value => {
     const date = new Date(value);
-    const two = n => String(n).padStart(2, '0');
     dateField.value = `${two(date.getDate())}.${two(date.getMonth() + 1)}.${date.getFullYear()}`;
-    timeField.value = `${two(date.getHours())}:${two(date.getMinutes())}`;
+    hourField.value = two(date.getHours());
+    minuteField.value = two(date.getMinutes());
   };
   setFields(Date.now() + 3600000);
-  dateField.disabled = timeField.disabled = save.disabled = true;
-  dateField.removeAttribute('aria-invalid');
-  timeField.removeAttribute('aria-invalid');
-  form.oninput = event => {
-    event.target.removeAttribute('aria-invalid');
+  for (const field of fields) {
+    field.disabled = true;
+    field.removeAttribute('aria-invalid');
+  }
+  save.disabled = true;
+  const clearValidation = () => {
+    fields.forEach(field => field.removeAttribute('aria-invalid'));
     status.textContent = hint();
+  };
+  form.oninput = event => {
+    if (event.target === hourField || event.target === minuteField)
+      event.target.value = event.target.value.replace(/[^0-9]/g, '').slice(0, 2);
+    clearValidation();
+  };
+  hourField.onkeydown = event => {
+    if (event.key !== ':') return;
+    event.preventDefault();
+    minuteField.focus(); minuteField.select();
+  };
+  $('#push-reminder-time').onpaste = event => {
+    const pasted = event.clipboardData?.getData('text').trim() || '';
+    const match = /^(\d{1,2}):(\d{2})$/.exec(pasted);
+    if (!match) return;
+    event.preventDefault();
+    hourField.value = two(match[1]);
+    minuteField.value = match[2];
+    clearValidation();
   };
   cancel.hidden = retry.hidden = connect.hidden = true;
   status.textContent = tt('loading');
   reminderDialog.onclose = () => (anchor?.isConnected ? anchor : $('#push-reminder-open'))?.focus({ preventScroll: true });
   const close = $('#push-reminder-close');
   close.disabled = false;
+  close.onclick = () => reminderDialog.close();
   reminderDialog.oncancel = event => { if (close.disabled) event.preventDefault(); };
   reminderDialog.showModal();
+  close.focus({ preventScroll: true });
 
   function pending(wait) {
-    dateField.disabled = timeField.disabled = close.disabled = save.disabled = cancel.disabled = connect.disabled = wait;
+    for (const element of [...fields, close, save, cancel, connect]) element.disabled = wait;
+    if (wait) status.focus({ preventScroll: true });
   }
   async function change(method, due) {
     const button = method === 'DELETE' ? cancel : save;
@@ -10730,11 +10949,10 @@ async function openReminder(note, anchor) {
     }
   }
   const submit = event => {
-    if (event.submitter?.formMethod === 'dialog') return;
     event.preventDefault();
     if (save.disabled) return;
     const dateText = dateField.value.trim();
-    const timeText = timeField.value.trim();
+    const timeText = timeValue();
     // В повторяющийся час одна пара полей может означать два разных момента.
     if (savedFields?.date === dateText && savedFields.time === timeText) {
       reminderDialog.close();
@@ -10752,12 +10970,12 @@ async function openReminder(note, anchor) {
     if (calendar.getUTCFullYear() !== year || calendar.getUTCMonth() !== month - 1 || calendar.getUTCDate() !== day)
       return invalid(dateField, tt('push.date.invalid'));
 
-    const time = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(timeText);
-    if (!time) return invalid(timeField, tt('push.time.format'));
-    const [, hours, minutes] = time.map(Number);
+    const hours = Number(hourField.value), minutes = Number(minuteField.value);
+    if (!hourField.value || hours > 23) return invalid(hourField, tt('push.time.format'));
+    if (!minuteField.value || minutes > 59) return invalid(minuteField, tt('push.time.format'));
     const local = new Date(year, month - 1, day, hours, minutes);
     if (local.getDate() !== day || local.getMonth() !== month - 1 || local.getHours() !== hours || local.getMinutes() !== minutes)
-      return invalid(timeField, tt('push.time.missing'));
+      return invalid(hourField, tt('push.time.missing'));
 
     change('POST', local.getTime());
   };
@@ -10765,7 +10983,7 @@ async function openReminder(note, anchor) {
   cancel.onclick = () => { if (!cancel.disabled && savedDue) change('DELETE', savedDue); };
   async function load(focus = false, message = '') {
     retry.hidden = true; retry.disabled = true;
-    dateField.disabled = timeField.disabled = save.disabled = cancel.disabled = connect.disabled = true;
+    for (const element of [...fields, save, cancel, connect]) element.disabled = true;
     status.textContent = tt('loading');
     try {
       const result = await window.NOTES_PUSH.reminder('GET', note.id);
@@ -10773,12 +10991,12 @@ async function openReminder(note, anchor) {
       savedDue = result.due;
       hasDevices = result.hasDevices !== false;
       if (savedDue || message) setFields(savedDue || Date.now() + 3600000);
-      savedFields = savedDue ? { date: dateField.value, time: timeField.value } : null;
+      savedFields = savedDue ? { date: dateField.value, time: timeValue() } : null;
       cancel.hidden = !savedDue;
       connect.hidden = hasDevices;
       pending(false);
       status.textContent = message || hint();
-      if (focus) (message && savedDue ? cancel : dateField).focus();
+      if (focus || document.activeElement === close) (message && savedDue ? cancel : dateField).focus();
     } catch (error) {
       if (!current()) return;
       close.disabled = false;
@@ -11634,11 +11852,14 @@ function getDraft(id) {
   return d;
 }
 function newNoteDrafts() {
-  const keys = [null];
-  try {
-    for (const key of Object.keys(localStorage)) if (key.startsWith('aw.draft.new~')) keys.push(key.slice('aw.draft.'.length));
-  } catch {}
-  return keys.map(key => ({ key, draft: getDraft(key) })).filter(({ draft }) => draft && draftDiffers(null, draft))
+  const keys = new Set([null]);
+  for (const key of protectedDrafts?.keys() || []) if (key.startsWith('draft.new~')) keys.add(key.slice('draft.'.length));
+  if (!tempSession()) {
+    try {
+      for (const key of Object.keys(localStorage)) if (key.startsWith('aw.draft.new~')) keys.add(key.slice('aw.draft.'.length));
+    } catch {}
+  }
+  return [...keys].map(key => ({ key, draft: getDraft(key) })).filter(({ draft }) => draft && draftDiffers(null, draft))
     .sort((a, b) => a.draft.ts - b.draft.ts);
 }
 function resumeNewDraft(entry) {
@@ -11648,22 +11869,41 @@ function getDailyDraft(id) {
   getDraft(id); // перенос черновика из прежней версии
   return getDraft(dailyDraftKey(id));
 }
-function dropDraft(id) { try { localStorage.removeItem('aw.' + draftKey(id)); } catch {} }
+function dropDraft(id) {
+  const key = draftKey(id);
+  if (protectedDrafts?.has(key)) protectedDrafts.remove(key);
+  if (!tempSession()) { try { localStorage.removeItem('aw.' + key); } catch {} }
+}
 function draftDiffers(id, d) {
   const n = id ? S.notes.get(id) : null;
   if (!n) return !!(d.title || d.body || d.exactAnswer);
   return d.title !== n.title || d.body !== (n.body || '') || d.section !== n.section || (d.tags || []).join(' ') !== (n.tags || []).join(' ') || !!d.ref !== !!n.ref || (Object.hasOwn(d, 'exactAnswer') && exactKey(d.exactAnswer) !== exactKey(n.exactAnswer));
 }
 const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exactAnswer') ? draft.exactAnswer : note?.exactAnswer);
+function applyEditorDraft(editor, draft, note) {
+  Object.assign(editor.draft, { title: draft.title, section: S.sections.has(draft.section) ? draft.section : editor.draft.section,
+    tags: draft.tags || [], ref: !!draft.ref, body: draft.body, exactAnswer: draftExact(draft, note) });
+  if (editor.id && draft.recoveryBase) editor.base = draft.recoveryBase;
+}
 function saveDraft(E) {
   const d = E.draft;
-  if (E.clipId) { window.NOTES_CLIPPER.save(E.clipId, S.uid, d); return; }
+  if (E.clipId && !tempSession()) { window.NOTES_CLIPPER.save(E.clipId, S.uid, d); return; }
   const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey);
   if (dailyUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
-  store.set(draftKey(key), { dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body, exactAnswer: d.exactAnswer, ts: Date.now(), uid: S.uid || '' });
+  const protectedWrite = tempSession() || protectedDrafts?.has(draftKey(key));
+  return store.set(draftKey(key), {
+    dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body,
+    exactAnswer: d.exactAnswer, ts: Date.now(), uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
+  });
 }
+window.NOTES_CAPTURE_SESSION_DRAFT = () => {
+  const editor = S.editing;
+  if (!tempSession() || !editor) return;
+  editor.sync?.();
+  return saveDraft(editor);
+};
 function dropEditorDraft(E) {
-  if (E.clipId) { window.NOTES_CLIPPER.clear(); E.clipId = null; }
+  if (E.clipId && !tempSession()) { window.NOTES_CLIPPER.clear(); E.clipId = null; }
   else dropDraft(E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey));
 }
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
@@ -13083,7 +13323,10 @@ function startEdit(id, anchor, restore, overlay) {
     base: editBase(n) };   // какой заметка была, когда открыли редактор: пока правишь, её могут изменить на другом устройстве (mergeEdit)
   if (liveFor(n)) { liveStart(S.editing, n); renderReader(!anchor); return; }   // общая заметка: живая правка, без черновиков
   const dr = getDraft(id);
-  if (dr && draftDiffers(id, dr)) { if (restore) Object.assign(S.editing.draft, { title: dr.title, section: S.sections.has(dr.section) ? dr.section : n.section, tags: dr.tags || [], ref: !!dr.ref, body: dr.body, exactAnswer: draftExact(dr, n) }); else S.editing.draftOffer = dr; }
+  if (dr && draftDiffers(id, dr)) {
+    if (restore) applyEditorDraft(S.editing, dr, n);
+    else S.editing.draftOffer = dr;
+  }
   renderReader(!anchor);
 }
 function selectVisFile(vis, link) {
@@ -13714,7 +13957,7 @@ function renderEditor(box) {
   E.sync = sync;   // openNote: свежий текст из полей (черновик пишется с задержкой 0,5 с)
   let drT;
   form.addEventListener('input', () => {
-    if (E.live) return;
+    if (E.live && !tempSession()) return;
     clearTimeout(drT);
     drT = setTimeout(() => {
       if (S.editing !== E) return;
@@ -13725,7 +13968,7 @@ function renderEditor(box) {
   $('#dr-restore') && ($('#dr-restore').onclick = () => {
     const dr = E.draftOffer; E.draftOffer = null;
     if (!E.id) { sync(); saveDraft(E); E.newDraftKey = E.offerDraftKey; }
-    Object.assign(d, { title: dr.title, section: S.sections.has(dr.section) ? dr.section : d.section, tags: dr.tags || [], ref: !!dr.ref, body: dr.body, exactAnswer: draftExact(dr, S.notes.get(E.id)) });
+    applyEditorDraft(E, dr, S.notes.get(E.id));
     renderReader();
   });
   $('#dr-drop') && ($('#dr-drop').onclick = () => { E.draftOffer = null; dropDraft(E.id || E.offerDraftKey); renderReader(); });
@@ -15912,10 +16155,16 @@ function guestDropOnboarding(d) {
 // гость ничего своего не написал: только нетронутые заметки первого входа — переносить нечего
 const guestTrivial = d => d.notes.every(n => ONB_NOTES.includes(n.id) && n.updated === n.created);
 async function imgqAdopt(to) {   // изображения гостя, ждавшие входа: to — id аккаунта (теперь его), null — удалить
-  for (const [key, rec] of (await imgqAll()) || []) if (rec.uid === 'guest') await (to ? imgqPut(key, Object.assign({}, rec, { uid: to })) : imgqDel(key));
+  for (const [key, rec] of (await ordinaryImgqEntries()) || []) {
+    if (rec.uid !== 'guest') continue;
+    if (to) {
+      const ok = await imgqPut(key, { ...rec, uid: to });
+      if (ok && tempSession()) await imgqTx('readwrite', st => { st.delete(key); });
+    } else await imgqTx('readwrite', st => { st.delete(key); });
+  }
 }
 // незаконченные заметки гостя (черновики в браузере): to — id аккаунта, вместе с заметками; null — выбросить. Возвращает, чьи черновики перешли
-function guestDrafts(to) {
+async function guestDrafts(to) {
   const out = [];
   try {
     for (const k of Object.keys(localStorage)) {
@@ -15928,17 +16177,25 @@ function guestDrafts(to) {
       if (d.dailySeed && dailyPattern.test(id)) {
         id = dailyDraftKey('daily-' + dailyPattern.exec(id)[1] + '-' + to);
         key = 'aw.' + draftKey(id);
-        if (key !== k && localStorage.getItem(key)) { key = k; id = k.slice('aw.draft.'.length); }
+        if (key !== k && (localStorage.getItem(key) || protectedDrafts?.has(key.slice(3)))) {
+          key = k; id = k.slice('aw.draft.'.length);
+        }
       }
-      localStorage.setItem(key, JSON.stringify(Object.assign(d, {uid: to})));
-      if (key !== k) localStorage.removeItem(k);
+      const moved = { ...d, uid: to };
+      if (tempSession()) {
+        if (!await protectedDrafts.put(key.slice(3), moved)) continue;
+        localStorage.removeItem(k);
+      } else {
+        localStorage.setItem(key, JSON.stringify(moved));
+        if (key !== k) localStorage.removeItem(k);
+      }
       out.push({id, ts: d.ts || 0});
     }
   } catch {}
   return out.sort((a, b) => b.ts - a.ts);
 }
 async function guestFinish(moved) {
-  S.guestDrafts = guestDrafts(moved ? S.uid : null);
+  S.guestDrafts = await guestDrafts(moved ? S.uid : null);
   await imgqAdopt(moved ? S.uid : null);
   try { await window.NOTES_GUEST_DONE?.(); } catch {}
   S.guestLeft = null; renderGuestBar();
@@ -15952,7 +16209,10 @@ async function guestCheck() {
     while (!(S.loaded.notes && S.loaded.sections && S.loaded.settings)) await new Promise(r => setTimeout(r, 50));
     const d = guestBackup(docs || []);
     if (!d.notes.length || guestTrivial(d)) {
-      const guestDaily = Object.keys(localStorage).some(k => k.startsWith('aw.draft.daily-') && store.get(k.slice(3), null)?.uid === 'guest');
+      const guestDaily = Object.keys(localStorage).some(k => {
+        if (!k.startsWith('aw.draft.daily-')) return false;
+        try { return JSON.parse(localStorage.getItem(k))?.uid === 'guest'; } catch { return false; }
+      });
       await guestFinish(guestDaily); return;
     }
     const fresh = !S.settings?.onboarded && !S.sections.size && !S.notes.size && !S.trash.size;
@@ -16642,7 +16902,8 @@ const NOTE_SYNC_REASON = {
   rejected: tt('sync.note.reason.rejected'),
   attachment: tt('sync.note.reason.attachment'),
 };
-let noteSyncItems = [], noteSyncTimer, syncNavigating = false;
+const NOTE_SYNC_SHOW_DELAY = 2000, NOTE_SYNC_MIN_VISIBLE = 1500;
+let noteSyncItems = [], noteSyncTimer, noteSyncVisibleUntil = 0, syncNavigating = false;
 const noteSyncConflicts = new Map();
 const noteSyncConflictPrefix = () => 'aw.syncConflicts.' + S.uid + '.';
 function restoreNoteSyncConflicts() {
@@ -16690,14 +16951,23 @@ function renderNoteSync() {
   clearTimeout(noteSyncTimer);
   renderNoteSyncLabel();
   const strip = $('#note-sync-strip'), n = noteSyncItems.length, conflictCount = noteSyncConflicts.size, errors = noteSyncItems.filter(item => item.error).length;
-  const showAt = n ? Math.min(...noteSyncItems.map(item => item.at)) + 1000 : 0;
-  strip.hidden = !conflictCount && !errors && (!n || Date.now() < showAt);
+  const now = Date.now(), busy = n || conflictCount;
+  const showAt = n ? Math.min(...noteSyncItems.map(item => item.at)) + NOTE_SYNC_SHOW_DELAY : 0;
+  if (errors || conflictCount) noteSyncVisibleUntil = 0;
+  else if (strip.hidden && n && now >= showAt) noteSyncVisibleUntil = now + NOTE_SYNC_MIN_VISIBLE;
+  const holding = now < noteSyncVisibleUntil;
+  strip.hidden = !errors && !conflictCount && !holding && (!n || now < showAt);
   strip.toggleAttribute('data-issue', !!errors);
   const summary = [n ? tt(errors ? 'sync.note.issue' : 'sync.note.sending', { n: errors || n }) : '',
-    conflictCount ? tt('sync.note.conflicts', { n: conflictCount }) : ''].filter(Boolean).join(' · ');
+    conflictCount ? tt('sync.note.conflicts', { n: conflictCount }) : '',
+    !busy && holding ? tt('sync.note.sent') : ''].filter(Boolean).join(' · ');
   if ($('#note-sync-summary').textContent !== summary) $('#note-sync-summary').textContent = summary;
   $('#note-sync-local').hidden = !errors;
-  if (n && strip.hidden) noteSyncTimer = setTimeout(renderNoteSync, Math.max(0, showAt - Date.now()));
+  const details = $('#note-sync-details');
+  if (!busy && document.activeElement === details) focusAfterNoteSync();
+  details.setAttribute('aria-disabled', String(!busy));
+  const next = holding ? noteSyncVisibleUntil : n && strip.hidden ? showAt : 0;
+  if (next) noteSyncTimer = setTimeout(renderNoteSync, Math.max(0, next - now));
   if (!noteSyncDialog.open) return;
   if (!n && !conflictCount) { noteSyncDialog.close(); return; }
   const items = $('#note-sync-items'), focused = document.activeElement?.dataset;
@@ -16729,14 +16999,19 @@ function renderNoteSync() {
     }
   }
 }
-$('#note-sync-details').onclick = () => { noteSyncDialog.showModal(); renderNoteSync(); };
+$('#note-sync-details').onclick = event => {
+  if (event.currentTarget.getAttribute('aria-disabled') === 'true') return;
+  noteSyncDialog.showModal(); renderNoteSync();
+};
+function focusAfterNoteSync() {
+  if (S.mode === 'lib' && $('#lib').classList.contains('reading')) focusReadingPoint();
+  else $(`[data-mode="${S.mode}"]`)?.focus({ preventScroll: true });
+}
 $('#note-sync-close').onclick = () => noteSyncDialog.close();
 noteSyncDialog.onclose = () => {
   if (syncNavigating) { syncNavigating = false; return; }
-  if ($('#note-sync-strip').hidden) {
-    if (S.mode === 'lib' && $('#lib').classList.contains('reading')) focusReadingPoint();
-    else $(`[data-mode="${S.mode}"]`)?.focus({ preventScroll: true });
-  } else $('#note-sync-details').focus({ preventScroll: true });
+  if (!noteSyncItems.length && !noteSyncConflicts.size) focusAfterNoteSync();
+  else $('#note-sync-details').focus({ preventScroll: true });
 };
 function openSyncedNote(id) {
   const note = S.notes.get(id);
@@ -17200,6 +17475,7 @@ function clearTraining() {
   saveTraining();
 }
 function saveTraining() {
+  if (tempSession()) return;
   const T = S.train;
   try {
     if (!T || T.done) { sessionStorage.removeItem(trainingSessionKey); return; }
@@ -17553,6 +17829,7 @@ function renderSummary(root) {
   root.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { S.train = null; setMode('lib'); openNote(b.dataset.open); });
 }
 document.addEventListener('keydown', e => {
+  if (reminderDialog.open) return;
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
   if (S.mode === 'lib' && !typing && !S.editing && !S.article && !S.menu && (e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') && !e.ctrlKey && !e.metaKey && !e.altKey && S.noteId && S.notes.has(S.noteId) && $('#md')) { e.preventDefault(); editHere(S.noteId); }   // не текст интерфейса
   if (S.mode === 'lib' && e.key === '/' && !typing && !e.defaultPrevented && !S.editing && !STAGE.on &&
@@ -18225,6 +18502,7 @@ async function boot() {
   S.db = db;
   try { S.uid = user ? await user.id() : null; } catch { S.uid = null; }
   restoreNoteSyncConflicts();
+  renderSessionNotice();
   if (trainingRestore && trainingRestore.uid !== S.uid) clearTraining();
   try { const cw = user ? await user.can('data.write') : null; if (cw === false) S.canWrite = false; } catch {}
   if (!S.canWrite) $('#new-note').hidden = true;
@@ -18242,8 +18520,13 @@ async function boot() {
       if (revoked) revokedSections.set(id, revoked);
     }
     for (const id of revokedSections.keys()) sections.delete(id);
+    // Keep the new placement visible while snapshot updates for the individual writes arrive.
+    for (const [id, patch] of pendingFolderPlacements) {
+      const section = sections.get(id);
+      if (section) Object.assign(section, patch);
+    }
     S.sections = sections;
-    S.loaded.sections = true; syncTrainIntro(); rerender(); updateBadge(); migrateTree(); pinAutoColorsSoon();
+    S.loaded.sections = true; renderSessionNotice(); syncTrainIntro(); rerender(); updateBadge(); migrateTree(); pinAutoColorsSoon();
   }, () => {});
   const notesCollection = db.collection('notes');
   let notesRetryDelay = 5000, notesRetryTimer = 0;
@@ -18273,6 +18556,7 @@ async function boot() {
     if (noteSyncConflicts.size) renderNoteSync();
     if (first && window.BOOT_READ && !S.notes.has(S.noteId)) $('#lib').classList.remove('reading');   // открытой заметки уже нет — к списку
     S.loaded.notes = true;
+    renderSessionNotice();
     renderNotesLoadStatus();
     rerender(first ? 0 : 40); autoPurge(); renderSpaceBar(); imgqSoon(300);
   }
@@ -18417,7 +18701,7 @@ function restoreHistoryEntry(st) {
 
 /* Tab в открытом окне (справка, тариф, «Поделиться», история…) ходит по кругу внутри него: раньше фокус уходил на список и поле поиска под затемнением */
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Tab' || e.defaultPrevented) return;
+  if (e.key !== 'Tab' || e.defaultPrevented || reminderDialog.open) return;
   const ovs = document.querySelectorAll('.help-overlay:not([hidden])'), ov = ovs[ovs.length - 1]; if (!ov) return;
   const f = [...ov.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [contenteditable=true], [tabindex]:not([tabindex="-1"])')]
     .filter(x => x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
