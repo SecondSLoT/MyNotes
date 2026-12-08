@@ -838,7 +838,6 @@ window.STR = {
   'tb.links': 'Ссылки',
   'tb.link': 'Внешняя ссылка ({mod}+K)',
   'tb.cloze': 'Пропуск для тренировки {{…}}: в тренировке этот кусок будет скрыт',
-  'tb.pro': ' — в Pro',
   'tb.undo': 'Отменить ({mod}+Z)',
   'tb.redo': 'Повторить ({mod}+Shift+Z)',
   'ed.ins.linktext': 'текст ссылки',
@@ -1255,6 +1254,7 @@ window.STR = {
   'plan.h.themes': 'Цветовые темы — в Pro',
   'plan.h.stage': 'Автопрокрутка — в Pro',
   'plan.h.extend': 'Продлить Pro',
+  'plan.action.pro': ' — в Pro',
   'plan.h.get': 'Оформить Pro',
   'plan.h.nospace': 'Место закончилось',
   'plan.meter.space': 'Место',
@@ -1666,6 +1666,16 @@ window.STR = {
   'share.hint.sec': 'Кто угодно со ссылкой может читать — без входа и без аккаунта. Видны все заметки раздела и подразделов, кроме корзины. Если отключить эту ссылку, доступ через неё пропадёт ко всему разделу и подразделам',
   'share.link': 'Ссылка',
   'share.preview': 'Открыть, как увидят другие',
+  'share.reader.footer': 'Опубликовано в <a href="/">ReteNote</a> — заметки с тренировкой · <a href="/contacts.html">Контакты и реквизиты</a>',
+  'share.reader.date': 'изменено {date}',
+  'share.reader.load.failed': 'Не удалось загрузить',
+  'share.reader.unavailable': 'Ссылка не работает',
+  'share.reader.about': 'Что такое ReteNote',
+  'share.reader.choose': 'Выбери заметку слева',
+  'share.reader.bad.code': 'В ссылке нет подходящего кода. Попроси прислать её ещё раз',
+  'share.reader.bad.link': 'Её отключили или она неверная',
+  'share.reader.server.failed': 'Сервер временно недоступен. Попробуй ещё раз',
+  'share.reader.network.failed': 'Проверь соединение и попробуй ещё раз',
   'share.turning.on': 'Включаю…',
   'share.turning.off': 'Отключаю…',
   'share.off': 'Ссылка отключена',
@@ -1679,7 +1689,7 @@ window.STR = {
   'ver.list': 'Версии',
   'ver.load.failed': 'Не получилось загрузить: {why}',
   'ver.none': 'Версий пока нет. Когда заметку правят, прежний текст сохраняется сюда — не чаще раза в 10 минут',
-  'ver.locked': '🔒 в Pro',
+  'ver.locked': 'в Pro',
   'ver.before.restore': 'до восстановления',
   'ver.more': 'Версии старше суток — в Pro (ещё {n})',
   'ver.detail': 'Версия',
@@ -3122,7 +3132,14 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 :is(#home-all,#desk-home-all).btn{display:inline-grid;place-items:center;min-width:44px;padding-inline:0}
 :is(#home-all,#desk-home-all) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .quick-voice{min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center}
-.quick-voice svg,.voice-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.quick-voice>svg,.voice-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pro-mark{display:inline-flex;align-items:center;gap:3px;flex:none;padding:2px 5px;border:1px solid var(--line-strong);border-radius:var(--rad-xl);background:var(--raised);color:var(--ink);font:600 .75rem/1.1 var(--f-body);white-space:nowrap;vertical-align:middle}
+.pro-mark>svg,.tb .pro-mark>svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.pro-icon{position:relative}
+.pro-icon>.pro-mark{position:absolute;inset:auto 0 0 auto;padding:1px;pointer-events:none}
+.quick-voice.pro-icon>.pro-mark{inset:auto 4px 4px auto;padding:2px}
+.menu .pro-mark{margin-inline-start:auto}
+[data-tpl-pro] .pro-mark{margin-inline-start:.45em}
 .help-sheet.voice-sheet{width:min(100%,420px);padding:18px;display:grid;gap:12px}
 .voice-sheet h2,.voice-sheet p{margin:0}
 .voice-sheet [role=status]:empty{display:none}
@@ -3546,6 +3563,28 @@ button.tag{border:0;background:none;padding:0}
 .hljs-title,.hljs-type,.hljs-class .hljs-title,.hljs-title.class_{color:var(--hl-type)}
 .hljs-attr,.hljs-attribute,.hljs-meta,.hljs-name,.hljs-tag{color:var(--hl-attr)}
 
+.shared-reader-layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1200px;margin:0 auto;min-height:calc(100vh - 110px)}
+.shared-reader-layout.single{grid-template-columns:minmax(0,1fr)}
+.shared-reader nav{border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
+.shared-reader nav .sec{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 8px 4px;overflow-wrap:anywhere}
+.shared-reader nav .sec:first-child{margin-top:0}
+.shared-reader nav a{display:block;padding:7px 10px;border-radius:var(--rad-m);color:inherit;text-decoration:none;line-height:1.35;overflow-wrap:anywhere}
+.shared-reader nav a:hover{background:var(--accent-soft)}.shared-reader nav a[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.shared-reader nav .empty{color:var(--muted);padding:8px 10px;font-size:14px}
+.shared-reader main{min-width:0;background:var(--surface)}
+.shared-reader .meta{color:var(--muted);font-size:13px;margin:0 0 18px}
+.shared-reader .clipboard-status:empty{display:none}
+.shared-reader .clipboard-status{color:var(--again);margin:.5em 0}
+.shared-reader .back{display:none;margin-bottom:12px}
+.shared-reader .err{max-width:520px;margin:15vh auto;text-align:center;padding:0 16px}.shared-reader .err h1{font:600 22px/1.3 Unbounded,'Golos Text',sans-serif}
+@media (max-width:760px){.shared-reader-layout{grid-template-columns:minmax(0,1fr)}.shared-reader nav{border-right:0}.shared-reader-layout.reading nav{display:none}.shared-reader-layout:not(.reading):not(.single) main{display:none}.shared-reader-layout.reading .back{display:inline-block}}
+.shared-reader .share-focus-target:focus{outline:none}
+.shared-reader-footer{text-align:center;color:var(--muted);font-size:13px;padding:18px 16px;border-top:1px solid var(--line)}
+
+#share-preview{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.share-preview-head{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--raised)}
+@media (max-width:760px){.share-preview-head .home-up{width:44px;height:44px}}
+
 .md img[width],.visual img[width]{height:auto}
 .visual img{cursor:pointer;display:inline-block;vertical-align:bottom;max-width:calc(100% - 6px)}   /* строчное изображение: курсор после него — справа снизу, как в документе */.visual img.vsel{outline:3px solid var(--accent);outline-offset:2px}
 blockquote[data-callout]{--callout-color:var(--tc-blue)}
@@ -3641,7 +3680,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .rev-hint{margin:2px 0 6px;color:var(--accent);font-weight:600}
 .q.rev-a{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--good)}
 .tb .cz-ico{font:600 12px/1 var(--f-mono, monospace);letter-spacing:-.5px}
-.tb.pro-lock{opacity:.6}
 .tb .tc-ico{display:grid;justify-items:center;line-height:1;font-weight:600;font-size:15px}
 .tb .tc-ico i{display:block;width:14px;height:3px;border-radius:2px;margin-top:2px;background:var(--cur-tc,var(--ink))}
 .color-pop{position:fixed;z-index:60;display:flex;gap:6px;align-items:center;padding:8px;background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-xl);box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -3861,8 +3899,9 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .totals b{display:block;font:600 24px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
 .totals span{font-size:12.5px;color:var(--muted)}
 .notice{padding:12px 14px;border-radius:var(--rad-l);background:var(--hard-soft);color:var(--hard);font-size:14px}
-.stage{position:fixed;inset:0;z-index:38;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.stage{position:fixed;inset:0;z-index:38;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:clip}
 .stage-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 35vh max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent}
+.stage-outgoing{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .stage-text{font-size:var(--stage-fs,24px);line-height:1.45;max-width:none;margin:0}
 .stage-text h1.stage-title{font:600 1.05em/1.25 var(--f-display);margin:0 0 .7em;color:var(--muted)}
 .stage-text h1,.stage-text h2{font-size:1.15em;padding-top:.4em}.stage-text h3,.stage-text h4,.stage-text h5,.stage-text h6{font-size:1.05em}
@@ -4006,9 +4045,6 @@ details.panel summary span{font:400 14px var(--f-body);color:var(--muted)}
 .top-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 #search-btn[aria-expanded="true"]{color:var(--accent);background:var(--accent-soft)}
 #search-btn[aria-expanded="false"] .search-close-icon,#search-btn[aria-expanded="true"] .search-open-icon{display:none}
-@media (prefers-reduced-motion:no-preference){
-  @keyframes search-expand{from{clip-path:inset(-4px -4px -4px 100%)}to{clip-path:inset(-4px)}}
-}
 @media (max-width:760px){
   .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px 0}
   .top > :is(.brand,.brand-home){grid-area:1/1}
@@ -4018,8 +4054,8 @@ details.panel summary span{font:400 14px var(--f-body);color:var(--muted)}
   body:not(.mode-lib) #search-btn{visibility:hidden;pointer-events:none}
   .search{grid-area:1/2/2/4;min-width:0;max-width:none;margin:0 0 0 8px;display:none}
   .mode-lib.sq-open .top :is(.brand > span,.streak){display:none}
-  .mode-lib.sq-open .search{display:block;animation:search-expand .18s ease-out}
-  .search input{height:36px;padding:4px 10px;font-size:max(16px,1em)}
+  .mode-lib.sq-open .search{display:block}
+  .search input{display:block;height:36px;margin-inline-start:auto;min-width:0;padding:4px 10px;font-size:max(16px,1em)}
   .search kbd{display:none}
   .modes{grid-area:2/1/3/-1;justify-self:end}
   .modes button{padding:6px 10px}
@@ -4684,7 +4720,6 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let helpN = 0;
 // «?» к подписи: [кнопка, текст]; текст ставится строкой ниже, открывается по нажатию
 function help(text, id = 'help-' + (++helpN)) {
@@ -6368,7 +6403,14 @@ function insertVoice(E, path) {
 function openVoice(anchor, editor = null) {
   if (voiceSession || !voicePickerOn() || !S.uid) return;
   if (editor ? !voiceEditorOn(editor) : !voiceButtonOn()) return;
-  if (!voicePro()) { showPlanDialog('voice'); return; }
+  if (!voicePro()) {
+    anchor.focus({preventScroll: true});
+    const uid = S.uid;
+    showPlanDialog('voice', null, {resume: () => {
+      if (uid === S.uid && anchor.isConnected && (!editor || S.editing === editor)) openVoice(anchor, editor);
+    }});
+    return;
+  }
   if (!editor && S.editing) { toast(tt('voice.finish.note')); return; }
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast(tt('voice.unsupported')); return; }
   const player = document.createElement('audio');
@@ -6812,6 +6854,146 @@ function revealFoldedContent(target, includeHeading = false) {
   if (target) readerHeadingFolds.get(target.closest('.md'))?.reveal(target, includeHeading);
 }
 
+function sharedReaderFooter() {
+  return '<footer class="shared-reader-footer">' + tt('share.reader.footer') + '</footer>';
+}
+
+// Same reader for a public link and the preview opened from the sharing dialog.
+function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () => {}, signal } = {}) {
+  let shared = null, token = '', path = '';
+  function enhanceSharedNote(root, ids) {
+    root.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (href.startsWith('#note:')) {
+        const [key, anchor] = href.slice(6).split('#');
+        let id;
+        try { id = decodeURIComponent(key); } catch {}
+        if (ids[id]) {
+          const heading = /^rn-[a-f0-9]{32}$/.test(anchor) ? '#' + anchor : '';
+          a.href = '#' + token + '/' + encodeURIComponent(id) + heading;
+          a.classList.add('note-link');
+        } else a.replaceWith(...a.childNodes);
+        return;
+      }
+      if (href.startsWith('/api/retenote/voice/')) {
+        a.replaceWith(document.createTextNode(a.textContent));
+        return;
+      }
+      const attachment = attachmentLink(href);
+      if (attachment && !decorateMarkdownAttachment(a)) return;
+      if (attachment || /^https?:/i.test(href)) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+    root.querySelectorAll('input[type=checkbox]').forEach(box => { box.disabled = true; });
+    prepareMarkdownImages(root);
+    enhanceMarkdownCode(root);
+  }
+  function when(updated) {
+    const date = new Date(String(updated).replace(' ', 'T'));
+    if (isNaN(date)) return '';
+    return tt('share.reader.date', {date: date.toLocaleDateString('ru-RU', {day: 'numeric', month: 'long', year: 'numeric'})});
+  }
+  function fail(msg, retry = false) {
+    const title = retry ? tt('share.reader.load.failed') : tt('share.reader.unavailable');
+    app.innerHTML = '<div class="err"><h1>' + title + '</h1><p>' + esc(msg) + '</p>' +
+      (retry ? '<p><button type="button" id="share-retry">' + tt('btn.retry') + '</button></p>' : '') +
+      '<p><a href="/">' + tt('share.reader.about') + '</a></p></div>';
+    onTitle(title + ' — ReteNote', '');
+    if (retry) app.querySelector('#share-retry').onclick = load;
+  }
+  let previousNote = '';
+  function focusTarget(target) {
+    if (!target) return;
+    if (!target.matches('a, button')) {
+      target.tabIndex = -1;
+      target.classList.add('share-focus-target');
+    }
+    target.focus({ preventScroll: true });
+  }
+  function render() {
+    const parts = path.startsWith('/') ? path.slice(1).split('#') : [];
+    var want = '';
+    try { want = decodeURIComponent(parts[0] || ''); } catch {}
+    var ids = Object.create(null); shared.notes.forEach(function (n) { ids[n.id] = n; });
+    var cur = ids[want] || null, single = shared.kind === 'note';
+    if (single) cur = shared.notes[0];
+    var nav = '';
+    if (!single) {
+      var kids = function (p) { return shared.sections.filter(function (s) { return (s.parent || '') === p; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0) || a.title.localeCompare(b.title, 'ru'); }); };
+      var notesOf = function (sid) { return shared.notes.filter(function (n) { return n.section === sid; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0) || a.title.localeCompare(b.title, 'ru'); }); };
+      var walk = function (sid, path) {
+        var list = notesOf(sid), out = '';
+        if (list.length || sid === shared.root) out += '<div class="sec">' + esc(path) + '</div>';
+        out += list.map(function (n) { return '<a data-note="' + esc(n.id) + '" href="#' + token + '/' + encodeURIComponent(n.id) + '" aria-current="' + (cur && cur.id === n.id) + '">' + esc(noteTitle(n)) + '</a>'; }).join('');
+        kids(sid).forEach(function (s) { out += walk(s.id, path + ' / ' + s.title); });
+        return out;
+      };
+      var root = shared.sections.filter(function (s) { return s.id === shared.root; })[0];
+      nav = '<nav aria-label="' + tt('nav.lib') + '">' + walk(shared.root, root ? root.title : '') + (shared.notes.length ? '' : '<p class="empty">' + tt('empty.section') + '</p>') + '</nav>';
+    }
+    const tags = cur?.tags?.map(tag => tagChipHtml(tag)).join('');
+    var body = cur
+      ? (single ? '' : '<a class="back" href="#' + token + '">← ' + tt('list.all') + '</a>') + noteHeadingHtml(cur) +
+        (tags ? '<div class="tagrow">' + tags + '</div>' : '') + '<p class="meta">' + esc(when(cur.updated)) +
+        '</p><p class="clipboard-status" role="status"></p><div class="md">' + renderNoteMarkdown(cur.body) + '</div>'
+      : '<p class="meta">' + tt('share.reader.choose') + '</p>';
+    app.innerHTML = '<div class="shared-reader-layout' + (single ? ' single' : '') + (cur ? ' reading' : '') + '">' + nav + '<main><article class="doc">' + body + '</article></main></div>';
+    onTitle((cur ? noteTitle(cur) + ' — ' : '') + (single ? '' : (shared.title || '') + ' — ') + 'ReteNote', shared.title || '');
+    if (cur) {
+      const root = app.querySelector('.md');
+      enhanceSharedNote(root, ids);
+      addHeadingFolds(root, cur.id);
+      var heading = /^rn-[a-f0-9]{32}$/.test(parts[1]) && app.querySelector('[data-heading-id="' + parts[1] + '"]');
+      if (heading) { revealFoldedContent(heading, true); heading.scrollIntoView(); }
+      else scroll();
+      focusTarget(heading || app.querySelector('main h1'));
+      previousNote = cur.id;
+    } else if (previousNote) {
+      scroll();
+      const link = app.querySelector(`nav [data-note="${CSS.escape(previousNote)}"]`);
+      focusTarget(link);
+      link?.scrollIntoView({block: 'nearest'});
+      previousNote = '';
+    }
+  }
+  let request = 0;
+  async function load() {
+    const id = ++request;
+    shared = null;
+    previousNote = '';
+    if (!/^[a-zA-Z0-9]+$/.test(token)) { fail(tt('share.reader.bad.code')); return; }
+    app.innerHTML = '<p class="err" role="status">' + tt('loading') + '</p>';
+    try {
+      // Токен передаётся в теле запроса.
+      const response = await fetch('/api/retenote/shared', {
+        method: 'POST', credentials: 'omit', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token })
+      });
+      if (id !== request || signal?.aborted) return;
+      if (!response.ok) {
+        if (response.status === 404 || response.status === 410) fail(tt('share.reader.bad.link'));
+        else fail(tt('share.reader.server.failed'), true);
+        return;
+      }
+      const data = await response.json();
+      if (id !== request || signal?.aborted) return;
+      shared = data;
+      render();
+    } catch {
+      if (id === request && !signal?.aborted) fail(tt('share.reader.network.failed'), true);
+    }
+  }
+  function show(hash) {
+    const next = hash.slice(1).split('/')[0];
+    path = hash.slice(next.length + 1);
+    if (token !== next || !request) { token = next; load(); }
+    else if (shared) render();
+  }
+  show(initialHash);
+  return show;
+}
+
 // Shared by the editor, reader, print view and public reading links.
 const CALLOUTS = {
   IMPORTANT: {label: tt('callout.important'), path: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v5 M12 8v.1'},
@@ -6869,6 +7051,7 @@ function registerCallouts() {
   }]});
 }
 
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 // Markdown formatting shared by the app and public reading links.
 function registerNoteFormatting(hashCloze) {
   marked.use({
@@ -7028,7 +7211,11 @@ function wireCodeCopy(onFailure) {
   document.addEventListener('dblclick', e => { if (e.target.closest('.code-copy')) e.stopPropagation(); }, true);   // двойное нажатие на кнопку — не «редактировать здесь»
 }
 
-wireCodeCopy(message => toast(message));
+wireCodeCopy(message => {
+  const status = $('#share-preview[open] .clipboard-status');
+  if (status) status.textContent = message;
+  else toast(message);
+});
 const renderMd = src => renderNoteMarkdown(src, clozeHash);
 async function printNote(note) {
   if (!plusOn()) { showPlanDialog('note-print'); return; }
@@ -7303,19 +7490,19 @@ function openStage(soft) {   // soft — переход к соседней за
     if (y < 0.3) page(-1); else if (y > 0.7) page(1); else bar.hidden = !bar.hidden;
   });
   let t0 = null;   // смахнуть вбок — соседняя заметка
-  sc.addEventListener('touchstart', e => {
+  ov.addEventListener('touchstart', e => {
     const touch = e.touches[0];
-    t0 = e.touches.length === 1 && touch.clientX >= 24 && touch.clientX <= innerWidth - 24
+    t0 = e.touches.length === 1 && !bar.contains(e.target) && touch.clientX >= 24 && touch.clientX <= innerWidth - 24
       ? { x: touch.clientX, y: touch.clientY } : null;
   }, { passive: true });
-  sc.addEventListener('touchmove', e => {
+  ov.addEventListener('touchmove', e => {
     if (!t0) return;
     if (e.touches.length !== 1) { t0 = null; return; }
     const touch = e.touches[0], dx = Math.abs(touch.clientX - t0.x), dy = Math.abs(touch.clientY - t0.y);
     if (dx > 8 && dx > 2 * dy && e.cancelable) e.preventDefault();
   }, { passive: false });
-  sc.addEventListener('touchcancel', () => { t0 = null; }, { passive: true });
-  sc.addEventListener('touchend', e => {
+  ov.addEventListener('touchcancel', () => { t0 = null; }, { passive: true });
+  ov.addEventListener('touchend', e => {
     if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y; t0 = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) stageGo(dx < 0 ? 1 : -1);
   }, { passive: true });
@@ -7336,13 +7523,28 @@ function stageGo(d) {
   if (!STAGE.on || !S.notes.has(id)) return;
   const bar = !STAGE.bar.hidden, playing = STAGE.playing;
   const focused = document.activeElement?.dataset.st;
+  const outgoing = STAGE.sc, top = outgoing.scrollTop;
   closeStage(true); openNote(id, d > 0 ? 'next' : 'prev'); openStage({ bar });
+  if (STAGE.on && !matchMedia('(prefers-reduced-motion: reduce)').matches) animateStageTurn(outgoing, top, d);
   if (playing && plusOn()) STAGE.play?.(true);
   if (bar && focused) {
     const target = STAGE.bar.querySelector(`[data-st="${CSS.escape(focused)}"]:enabled`) ||
       STAGE.bar.querySelector('[data-st="x"]');
     target?.focus({ preventScroll: true });
   }
+}
+function animateStageTurn(outgoing, top, direction) {
+  outgoing.getAnimations().forEach(animation => animation.cancel());
+  outgoing.classList.add('stage-outgoing');
+  outgoing.inert = true;
+  outgoing.setAttribute('aria-hidden', 'true');
+  outgoing.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+  STAGE.ov.insertBefore(outgoing, STAGE.bar);
+  outgoing.scrollTop = top;
+  const options = { duration: 240, easing: 'ease-in-out' };
+  STAGE.sc.animate({ translate: [direction * 100 + '%', '0%'] }, options);
+  const leavingMotion = outgoing.animate({ translate: ['0%', -direction * 100 + '%'] }, options);
+  leavingMotion.finished.then(() => outgoing.remove(), () => outgoing.remove());
 }
 async function stageWake() {
   const session = STAGE.session;
@@ -7417,6 +7619,7 @@ function setMode(m) {
   for (const b of document.querySelectorAll('.modes button[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
   $('#lib').hidden = m !== 'lib'; $('#train').hidden = m !== 'train'; $('#prog').hidden = m !== 'prog';
   $('#search-box').style.visibility = m === 'lib' ? 'visible' : 'hidden';
+  if (m !== 'lib') searchOpening?.cancel();
   if (m === 'train') renderTrain();
   if (m === 'prog') {
     if (openingSettings && pushSettings.uid === S.uid && !pushSettings.failure) pushSettings.loaded = false;
@@ -10895,7 +11098,7 @@ function renderMenu() {
        ${window.NOTES_SHARE ? `<button data-act="share" role="menuitem">${menuIcon(VICO.link)}${tt('share.menu')}</button>` : ''}
        ${window.NOTES_VERSIONS && planOn() ? `<button data-act="history" role="menuitem">${menuIcon(VICO.recent)}${tt('note.history')}</button>` : ''}
        <button data-act="export" role="menuitem" aria-haspopup="menu">${menuIcon(VICO.export)}${tt('note.export')}</button>
-       ${templatesShown() && !spaceOfNote(n) ? `<button data-act="template" role="menuitem">${menuIcon(COPY_ICO)}${tt('tpl.menu')}</button>` : ''}
+       ${templatesShown() && !spaceOfNote(n) ? `<button data-act="template" role="menuitem">${menuIcon(COPY_ICO)}${tt('tpl.menu')}${proMark('Pro', !!S.plan?.pro)}</button>` : ''}
        <div class="sep" role="separator"></div>
        <button class="danger" data-act="delete" role="menuitem">${menuIcon(VICO.trash)}${tt('bulk.del')}</button>`;
   menuEl.hidden = false;
@@ -11240,7 +11443,7 @@ $('#tagbar').addEventListener('click', e => {
   histSync();
 });
 
-let qT;
+let qT, searchOpening;
 function applySearchQuery(value) {
   clearTimeout(qT);
   if (S.q === value) return;
@@ -11259,7 +11462,14 @@ function setSearchOpen(on) {
   button.setAttribute('aria-expanded', String(on));
   button.setAttribute('aria-label', label);
   button.title = label;
-  if (on) { q.focus({ preventScroll: true }); return; }
+  searchOpening?.cancel();
+  if (on) {
+    q.focus({ preventScroll: true });
+    if (isPhone() && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      searchOpening = q.animate({ inlineSize: ['min(36px, 100%)', '100%'] }, { duration: 200, easing: 'ease-out' });
+    }
+    return;
+  }
   clearTimeout(qT);
   q.blur();
   if (S.q || q.value) { q.value = ''; S.q = ''; renderList(); if (S.article) renderReader(true); }
@@ -11948,6 +12158,7 @@ if (window.visualViewport) {
 function syncEditingClass() {
   const on = !!S.editing && !(isPhone() && !$('#lib').classList.contains('reading'));
   document.body.classList.toggle('editing', on);
+  if (on) searchOpening?.cancel();
   const focus = on && S.mode === 'lib' && !S.editing?.overlay && !!S.editing?.focusMode;
   document.body.classList.toggle('focus-edit', focus);
   const button = $('#ed-focus');
@@ -14079,7 +14290,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
       ${S.plan?.pro ? `<button class="btn icon-btn template-btn" type="button" data-tpl-edit="${esc(t.id)}" aria-label="${esc(tt('tpl.edit') + ' · ' + templateLabel(t))}" title="${tt('tpl.edit')}">${VICO.pencil}</button>` : ''}
       <button class="btn icon-btn template-btn" type="button" data-tpl-delete="${esc(t.id)}" aria-label="${esc(tt('tpl.delete') + ' · ' + templateLabel(t))}" title="${tt('tpl.delete')}">${VICO.trash}</button>
     </div>`).join('') : S.plan?.pro ? `<p class="hint">${tt('tpl.empty')} <button class="tpl-inline-action" type="button" data-tpl-new>${tt('tpl.create.inline')}</button></p>`
-      : `<div class="bar"><button class="btn primary" type="button" data-tpl-pro>${tt('tpl.pro')}</button></div>`;
+      : `<div class="bar"><button class="btn" type="button" data-tpl-pro>${tt('tpl.new')}${proMark('Pro')}</button></div>`;
     const focused = D.list.contains(document.activeElement) && document.activeElement.dataset.tplReady;
     D.list.innerHTML = catalog ? personal + standard : quickList();
     if (catalog && templates?.length < templateLimit && (returnToEditor || returnToNote)) {
@@ -14207,7 +14418,10 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
       } catch (err) { if (b.isConnected) D.status.textContent = err.message; b.disabled = false; }
     } else if (e.target.closest('[data-tpl-pro]')) {
       e.target.closest('[data-tpl-pro]').focus({preventScroll: true});
-      showPlanDialog('templates', null, {resume: () => { if (D.root.isConnected && uid === S.uid) { if (proAction) proAction(); else showList(true); } }});
+      const resume = proAction || (() => createPersonalTemplate());
+      showPlanDialog('templates', null, {resume: () => {
+        if (D.root.isConnected && uid === S.uid) resume();
+      }});
     }
     else if (open && !open.disabled) {
       if (opening) return;
@@ -14227,7 +14441,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
           proAction = () => launch(id, template);
           D.screen(template.title || template.name, () => returnTo(`[data-tpl-open="${CSS.escape(id)}"]`));
           D.list.innerHTML = `<article class="md">${renderMd(template.body)}</article>`;
-          D.footerAction(`<button class="btn primary" type="button" data-tpl-pro>${tt('tpl.pro.use')}</button>`);
+          D.footerAction(`<button class="btn" type="button" data-tpl-pro>${tt('tpl.use')}${proMark('Pro')}</button>`);
           D.root.querySelector('[data-tpl-back]:not([hidden]), [data-tpl-close]:not([hidden])').focus();
         }
       } catch (err) {
@@ -14596,7 +14810,8 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     vis.addEventListener('beforeinput', e => {
       if (e.inputType !== 'deleteContentBackward' || e.defaultPrevented || !e.cancelable) return;
       const li = visCaretLiStart(vis); if (!li) return;
-      e.preventDefault(); visUnlist(vis, li);
+      e.preventDefault();
+      if (!deleteMiddleBullet(vis, li)) visUnlist(vis, li);
     });
     vis.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') { e.preventDefault(); histStep(vis, e.inputType === 'historyUndo' ? -1 : 1); } });
     vis.addEventListener('input', e => visAutoFormat(e, vis));
@@ -14760,7 +14975,11 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       else toast(tt('voice.personal'));
       return;
     }
-    if (b.dataset.md === 'pdf') { if (S.plan?.pro) pdfInput?.click(); else showPlanDialog('pdf'); return; }
+    if (b.dataset.md === 'pdf') {
+      if (S.plan?.pro) pdfInput?.click();
+      else { b.focus({preventScroll: true}); showPlanDialog('pdf'); }
+      return;
+    }
     if (b === emojiButton) {
       openEmojiPicker(b, E.pane === 'vis' ? vis : ta, e.detail === 0);
       return;
@@ -14771,7 +14990,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       else openTablePicker(b, E.pane === 'vis' ? vis : ta, e.detail === 0);
       return;
     }
-    if (b.dataset.md === 'cloze' && !plusOn()) { showPlanDialog('plus'); return; }   // пропуски — «тренировка плюс» (Pro)
+    if (b.dataset.md === 'cloze' && !plusOn()) { b.focus({preventScroll: true}); showPlanDialog('plus'); return; }
     if (E.pane === 'vis' && vis) visActionKeep(b.dataset.md, vis); else if (ta) mdAction(b.dataset.md, ta);
     requestAnimationFrame(refreshTb);
   });
@@ -15284,18 +15503,43 @@ const ICO = {
   indent: '<svg viewBox="0 0 16 16"><path d="M3 5l3 3-3 3M8 4h5M8 8h5M8 12h5"/></svg>',
   redo: '<svg viewBox="0 0 16 16"><path d="M11 3l3 3-3 3"/><path d="M13.5 6H6a4 4 0 000 8h3"/></svg>',
 };
-$('#voice-quick').innerHTML = ICO.mic;
+function proMark(text = '', hidden = false) {
+  const lock = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg>';
+  return `<span class="pro-mark"${hidden ? ' hidden' : ''}>${lock}${esc(text)}</span>`;
+}
+const proIconLabel = (label, locked) => label + (locked ? tt('plan.action.pro') : '');
+const toolbarLocked = {callout: () => !plusOn(), cloze: () => !plusOn(), pdf: () => !S.plan?.pro, voice: () => !voicePro()};
+const quickVoice = $('#voice-quick');
+quickVoice.classList.add('pro-icon');
+quickVoice.innerHTML = ICO.mic + proMark('', true);
+function refreshProIcons() {
+  const set = (button, label, locked) => {
+    button.querySelector('.pro-mark').hidden = !locked;
+    button.title = proIconLabel(label, locked);
+    button.setAttribute('aria-label', button.title);
+  };
+  set(quickVoice, tt('voice.quick'), !voicePro());
+  document.querySelectorAll('.md-toolbar [data-pro-label]').forEach(button => {
+    set(button, button.dataset.proLabel, toolbarLocked[button.dataset.md]());
+  });
+  const templateMark = menuEl.querySelector('[data-act="template"] .pro-mark');
+  if (templateMark) templateMark.hidden = !!S.plan?.pro;
+}
 const toolbarLabel = label => (isPhone() || matchMedia('(hover:none) and (pointer:coarse)').matches) ? label.replace(/ \((?:(?:Ctrl|⌘)\+|\[\[)[^()]*\)$/, '') : label;
 const TOOLBAR_CHEVRON = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
 function toolbarHtml(allowFiles, E) {
-  const b = (act, label, title, cls = '') => `<button type="button" class="tb ${cls}" data-md="${act}" title="${toolbarLabel(title)}" aria-label="${toolbarLabel(title)}">${label}</button>`;
+  const b = (act, icon, title) => {
+    const label = toolbarLabel(title), gate = toolbarLocked[act], locked = gate?.();
+    const name = esc(proIconLabel(label, locked));
+    return `<button type="button" class="tb${gate ? ' pro-icon' : ''}" data-md="${act}" title="${name}" aria-label="${name}"${gate ? ` data-pro-label="${esc(label)}"` : ''}>${icon}${gate ? proMark('', !locked) : ''}</button>`;
+  };
   return `<div class="md-toolbar" role="toolbar" aria-label="${tt('tb.label')}">
     <div class="tb-group">${b('bold', '<b>B</b>', tt('tb.bold', { mod: MOD }))}${b('italic', '<i>I</i>', tt('tb.italic', { mod: MOD }))}${b('underline', '<u>U</u>', tt('tb.underline', { mod: MOD }))}${b('strike', '<s>S</s>', tt('tb.strike', { mod: MOD }))}${b('code', ICO.code, tt('tb.code', { mod: MOD }))}${b('color', '<span class="tc-ico">A<i></i></span>', tt('tb.color'))}</div>
-    <div class="tb-group">${b('headings', '<span class="tb-h">H<small></small></span>' + TOOLBAR_CHEVRON, tt('tb.headings'))}${b('ul', ICO.ul, tt('tb.ul', { mod: MOD }))}${b('ol', ICO.ol, tt('tb.ol', { mod: MOD }))}${b('task', ICO.task, tt('tb.task'))}${b('quote', ICO.quote, tt('tb.quote'))}${plusOn() || planOn() ? b('callout', calloutIcon('IMPORTANT'), tt('callout.menu') + (plusOn() ? '' : tt('tb.pro')), plusOn() ? '' : 'pro-lock') : ''}</div>
+    <div class="tb-group">${b('headings', '<span class="tb-h">H<small></small></span>' + TOOLBAR_CHEVRON, tt('tb.headings'))}${b('ul', ICO.ul, tt('tb.ul', { mod: MOD }))}${b('ol', ICO.ol, tt('tb.ol', { mod: MOD }))}${b('task', ICO.task, tt('tb.task'))}${b('quote', ICO.quote, tt('tb.quote'))}${plusOn() || planOn() ? b('callout', calloutIcon('IMPORTANT'), tt('callout.menu')) : ''}</div>
     <div class="tb-group tb-list-level" hidden>${b('list-outdent', ICO.outdent, tt('tb.list.outdent'))}${b('list-indent', ICO.indent, tt('tb.list.indent'))}</div>
     <div class="tb-group">${b('block', ICO.block, tt('tb.block', { mod: MOD }))}${b('links', ICO.link + TOOLBAR_CHEVRON, tt('tb.links'))}${b('emoji', ICO.emoji, tt('tb.emoji'))}</div>
-    ${allowFiles ? `<div class="tb-group">${b('img', ICO.img, tt('tb.img'))}${attachmentPickerOn() ? b('pdf', ICO.attach, tt('pdf.attach'), S.plan?.pro ? '' : 'pro-lock') : ''}${voiceEditorOn(E) ? b('voice', ICO.mic, tt('voice.record'), voicePro() ? '' : 'pro-lock') : ''}</div>` : ''}
-    <div class="tb-group">${b('table', ICO.table, tt('tb.table'))}${b('hr', ICO.hr, tt('tb.hr'))}${plusOn() || planOn() ? b('cloze', '<span class="cz-ico">[…]</span>', tt('tb.cloze') + (plusOn() ? '' : tt('tb.pro')), plusOn() ? '' : 'pro-lock') : ''}</div>
+    ${allowFiles ? `<div class="tb-group">${b('img', ICO.img, tt('tb.img'))}${attachmentPickerOn() ? b('pdf', ICO.attach, tt('pdf.attach')) : ''}${voiceEditorOn(E) ? b('voice', ICO.mic, tt('voice.record')) : ''}</div>` : ''}
+    <div class="tb-group">${b('table', ICO.table, tt('tb.table'))}${b('hr', ICO.hr, tt('tb.hr'))}${plusOn() || planOn() ? b('cloze', '<span class="cz-ico">[…]</span>', tt('tb.cloze')) : ''}</div>
     <div class="tb-group tb-end">${b('undo', ICO.undo, tt('tb.undo', { mod: MOD }))}${b('redo', ICO.redo, tt('tb.redo', { mod: MOD }))}</div>
   </div>`;
 }
@@ -15810,6 +16054,24 @@ function visImageTail(vis) {
   const tail = vis.lastElementChild;
   return tail?.tagName === 'P' && tail.childNodes.length === 1 && tail.firstChild.nodeName === 'BR' && endsInImage(tail.previousElementSibling) ? tail : null;
 }
+// Keep a tight list intact when Backspace joins or removes a middle bullet.
+function deleteMiddleBullet(vis, li) {
+  const previous = li.previousElementSibling;
+  if (li.parentElement.tagName !== 'UL' || !previous || !li.nextElementSibling || li.classList.contains('task') ||
+      li.querySelector('ul, ol')) return false;
+  const empty = !li.textContent.replace(/[\u200b\s]/g, '') && !li.querySelector('img, a, input, hr, table');
+  if (!empty && (li.querySelector('p, div, blockquote, pre, table') ||
+      previous.querySelector(':scope > :is(ul, ol, p, div, blockquote, pre, table)'))) return false;
+  histRecord(vis);
+  const target = empty && previous.lastElementChild?.matches('p') ? previous.lastElementChild : previous;
+  if (!empty) previous.querySelector(':scope > br:only-child')?.remove();
+  const joinAt = target.childNodes.length;
+  if (!empty) target.append(...li.childNodes);
+  li.remove();
+  caretAfter(target, joinAt);
+  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  return true;
+}
 // убрать список у пункта: вложенный — на уровень выше, обычный — в обычную строку (на месте, курсор там же); изображения и текст не трогаем
 function visUnlist(vis, li) {
   li.classList.remove('task'); delete li.dataset.checked;
@@ -16279,7 +16541,7 @@ function applyVisCallout(field, range, quote, kind) {
 
 function openCalloutMenu(button, field, keyboard, quote = null) {
   if (!field) return;
-  if (!plusOn()) { showPlanDialog('callout'); return; }
+  if (!plusOn()) { button.focus({preventScroll: true}); showPlanDialog('callout'); return; }
   if (colorPop?.editorTrigger === button) { closeColorPop(); return; }
   const visual = field.id === 'ed-prev';
   const sel = getSelection();
@@ -17594,6 +17856,52 @@ window.addEventListener('notes-spaces', ({ detail: { items, previous = [] } }) =
   renderSpaceBar();
 });
 /* ---------- ссылка на чтение (ReteNote, бесплатно): заметка или раздел с подразделами, без входа ---------- */
+function openSharePreview(token, trigger) {
+  if ($('#share-preview')) return;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'share-preview';
+  dialog.setAttribute('aria-label', tt('share.preview'));
+  dialog.innerHTML = '<header class="share-preview-head">' + flowButton('back', 'id="share-preview-back"') +
+    '</header><div class="shared-reader"></div>' + sharedReaderFooter();
+  const bar = dialog.querySelector('header'), brand = $('.top .brand').cloneNode(true);
+  brand.querySelector('.brand-pro')?.remove();
+  bar.append(brand);
+  const controller = new AbortController();
+  const back = bar.querySelector('button');
+  let returning = false;
+  function returnToShare() {
+    if (returning) return;
+    if (history.state?.sharePreview) { returning = true; history.back(); }
+    else dialog.close();
+  }
+  back.onclick = returnToShare;
+  dialog.addEventListener('cancel', event => { event.preventDefault(); returnToShare(); });
+  dialog.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key === 'Escape') { event.preventDefault(); returnToShare(); }
+  });
+  dialog.addEventListener('close', () => {
+    controller.abort();
+    dialog.remove();
+    ($('#share-preview-open') || trigger).focus({preventScroll: true});
+  }, {once: true});
+  document.body.append(dialog);
+  if (!history.state?.sharePreview) history.pushState({ nav: navNow(), sharePreview: true }, '');
+  dialog.showModal();
+  back.focus({preventScroll: true});
+  const root = dialog.querySelector('.shared-reader');
+  const show = mountSharedReader(root, '#' + token, {
+    scroll: () => { dialog.scrollTop = 0; },
+    signal: controller.signal,
+  });
+  root.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    event.preventDefault();
+    const hash = link.getAttribute('href'), section = '#' + token;
+    if (hash === section || hash.startsWith(section + '/')) show(hash);
+  });
+}
 async function openShare(kind, id, anchor) {
   S.shareSection = kind === 'section' ? id : null; S.spStop = false;
   const item = kind === 'note' ? (S.notes.get(id)) : S.sections.get(id); if (!item || !window.NOTES_SHARE) return;
@@ -17628,7 +17936,7 @@ async function openShare(kind, id, anchor) {
     else if (loaded) content = `<label class="share-tog"><input type="checkbox" id="share-on" ${share ? 'checked' : ''} ${busy ? 'disabled' : ''}>${tt('share.toggle')}</label>
         <p class="hint u-m0">${tt(kind === 'section' ? 'share.hint.sec' : 'share.hint.note')}</p>
         ${share ? `<div class="share-link"><input id="share-url" readonly tabindex="-1" value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>
-          <p class="hint u-m0"><a href="/s.html?preview=1#${esc(share.token)}" target="_blank" rel="noopener">${tt('share.preview')}</a></p>` : ''}
+          <p class="hint u-m0"><button id="share-preview-open" type="button" class="btn link-like">${tt('share.preview')}</button></p>` : ''}
         ${sections.length ? `<div><p class="hint">${tt('share.through.sections')}</p><ul>${sections.map(section =>
           `<li><button class="btn" type="button" data-share-section="${esc(section.id)}">${esc(section.title)}</button></li>`).join('')}</ul></div>` : ''}
         ${kind === 'section' ? collabHtml(sp0()) : ''}`;
@@ -17655,6 +17963,8 @@ async function openShare(kind, id, anchor) {
       catch { if (current() && selectOnFailure) $('#share-url')?.select(); }
     };
     $('#share-copy') && ($('#share-copy').onclick = () => copy(true));
+    const preview = $('#share-preview-open');
+    if (preview) preview.onclick = () => openSharePreview(share.token, preview);
     ov.querySelectorAll('[data-share-section]').forEach(button => button.onclick = () => openShare('section', button.dataset.shareSection, anchor));
   };
   ov.onclick = onBackground;
@@ -17815,7 +18125,7 @@ function renderHistory() {
   for (const v of H.items) {
     const d = verDay(v.created); if (d !== day) { html += `<div class="day">${esc(d)}</div>`; day = d; }
     html += `<button type="button" data-ver="${esc(v.id)}" class="${v.locked ? 'locked' : ''}" aria-current="${H.sel === v.id}"><span class="t">${versionListTime(H.items, v)}</span>
-      <span class="r">${v.locked ? tt('ver.locked') : v.reason === 'restore' ? tt('ver.before.restore') : ''}</span></button>`;
+      ${v.locked ? proMark(tt('ver.locked')) : v.reason === 'restore' ? `<span class="r">${tt('ver.before.restore')}</span>` : ''}</button>`;
   }
   if (locked) html += `<p class="ver-more">${tt('ver.more', { n: locked })}</p>`;
   list.innerHTML = html;
@@ -17845,22 +18155,32 @@ async function pickVersion(id, top) {
   ov.querySelectorAll('.ver-list [data-ver]').forEach(row => row.setAttribute('aria-current', row.dataset.ver === id));
   const view = ov.querySelector('.ver-view'); ov.querySelector('.ver-sheet').classList.add('show-view');
   const narrow = matchMedia('(max-width:700px)').matches;
+  const fromView = view.contains(document.activeElement);
   if (narrow) {
     $('#ver-title').textContent = tt('ver.detail');
     $('#ver-back').focus();
   }
-  const retryFocus = view.contains(document.activeElement) || narrow && document.activeElement === $('#ver-back');
   view.innerHTML = `<p class="hint" role="status">${tt('loading')}</p>`;
+  const loading = view.firstElementChild;
+  if (fromView && !narrow) {
+    loading.tabIndex = -1;
+    loading.focus({preventScroll: true});
+  }
   let data;
   try { data = await window.NOTES_VERSION(id); }
   catch (e) {
-    if (S.history === H && H.sel === id && H.request === request) showHistoryError(view, e, () => pickVersion(id, top), retryFocus);
+    const focused = document.activeElement;
+    if (S.history === H && H.sel === id && H.request === request) {
+      showHistoryError(view, e, () => pickVersion(id, top), focused === loading || (narrow && focused === $('#ver-back')));
+    }
     return;
   }
   if (S.history !== H || H.sel !== id || H.request !== request) return;
+  const focusVersion = document.activeElement === loading;
   H.data = data;
   renderVersion();
   view.scrollTop = top || 0;
+  if (focusVersion) view.querySelector('.ver-tabs [aria-pressed="true"]')?.focus({preventScroll: true});
 }
 function renderVersion() {
   const H = S.history, ov = $('#ver-ov'), v = H?.data; if (!v || !ov) return;
@@ -18031,6 +18351,7 @@ function brandPro() {
 // пробный Pro заканчивается через 2 дня — одно напоминание (черновик текста, согласовать с Александром)
 function renderPlanBar() {
   brandPro();
+  refreshProIcons();
   const bar = $('#plan-bar'); if (!bar) return;
   const P = S.plan, end = P && planOn() && P.pro && !P.forever && P.until ? Date.parse(String(P.until).replace(' ', 'T')) : 0;
   const paid = P?.source === 'paid', key = 'planRemind.' + (S.uid || '');
@@ -19832,6 +20153,8 @@ function guardCheck() {
 new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'), { attributes: true, attributeFilter: ['class'] });
 // something "on top" (menu, help, editor, selection) is closed by back instead of leaving the note
 function closeTopLayer() {
+  const preview = $('#share-preview[open]');
+  if (preview) { $('#share-preview-back').click(); return true; }
   const trashDialog = $('#trash-purge-dialog[open]');
   if (trashDialog) { trashDialog.close('cancel'); return true; }
   if (noteSyncDialog.open) { noteSyncDialog.close(); return true; }
@@ -19851,6 +20174,9 @@ function closeTopLayer() {
   return false;
 }
 window.addEventListener('popstate', e => {
+  const preview = $('#share-preview[open]');
+  if (preview) { preview.close(); return; }
+  if (e.state?.sharePreview && $('#share-preview-open')) { $('#share-preview-open').click(); return; }
   const terms = $('#plan-terms');
   const sources = '#plan-ov:not([hidden]) #plan-terms-link, #plan-panel[open] #plan-settings-terms-link';
   const link = document.getElementById(terms?.dataset.source || e.state?.planTerms || '');
@@ -19938,7 +20264,7 @@ function restoreHistoryEntry(st) {
 
 /* Tab в открытом окне (справка, тариф, «Поделиться», история…) ходит по кругу внутри него: раньше фокус уходил на список и поле поиска под затемнением */
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Tab' || e.defaultPrevented || reminderDialog.open) return;
+  if (e.key !== 'Tab' || e.defaultPrevented || reminderDialog.open || $('#share-preview[open]')) return;
   const ovs = document.querySelectorAll('.help-overlay:not([hidden])'), ov = ovs[ovs.length - 1]; if (!ov) return;
   const f = [...ov.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [contenteditable=true], [tabindex]:not([tabindex="-1"])')]
     .filter(x => x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
