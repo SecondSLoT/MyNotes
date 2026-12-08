@@ -198,6 +198,11 @@ window.STR = {
   'pdf.type': 'Выбери файл PDF',
   'pdf.damaged': 'PDF повреждён или не полностью скачан',
   'attachment.size': 'Файл должен быть не больше {mb} МБ',
+  'attachment.drop.hint': 'Документ можно прикрепить скрепкой',
+  'attachment.choose': 'Выбрать файл',
+  'attachment.choose.hint': 'Теперь можно прикрепить документ к этой заметке',
+  'attachment.remove': 'Убрать файл',
+  'attachment.without': 'Сохранить без файла',
   'attachment.failed': 'Файл не прикрепился: {why}',
   'voice.quick': 'Быстрая аудиозапись',
   'voice.record': 'Записать аудио',
@@ -781,6 +786,7 @@ window.STR = {
   'ed.tab.vis': 'Визуально',
   'ed.link.url': 'Адрес ссылки',
   'ed.link.insert': 'Вставить',
+  'ed.link.invalid': 'Введи адрес ссылки без пробелов',
   'ed.link.tip': 'Быстрее: выдели текст и вставь скопированную ссылку — текст сам станет ссылкой',
 
   // ===== Редактор: панель форматирования и вставки
@@ -912,6 +918,8 @@ window.STR = {
   'img.camera': 'Сфотографировать',
   'img.choose': 'Выбрать изображения',
   'btn.cancel': 'Отмена',
+  'img.store.help': 'Здесь можно указать файл, который уже есть в папке img/. Для загрузки с устройства подключи GitHub',
+  'img.store.open': 'Настроить загрузку изображений',
   'img.picker': 'Изображение',
 
   // ===== Совместная правка: строка состояния
@@ -1128,6 +1136,7 @@ window.STR = {
   'look.oled.help': 'Фон становится совсем чёрным — на телефонах с OLED-экраном это экономит батарею. Действует только в тёмной теме',
   'look.mode.saved': 'Тема сохранена',
   'look.change.ask': '«{theme}» — тема из Pro: без Pro вернуть её не получится. Сменить тему?',
+  'look.saving': 'Сохраняю оформление…',
   'look.colors.saved': 'Цвета сохранены',
   'look.oled.on': 'Чёрный фон включён',
   'look.oled.off': 'Чёрный фон выключен',
@@ -3698,6 +3707,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .color-pop.tbl-pop .tbl-grid button.tbl-selected{background:var(--accent-soft);border-color:var(--accent)}
 .tbl-size{margin:6px;text-align:center;font-size:14px;color:var(--muted)}
 .tbl-sheet{overflow:auto;max-height:var(--tbl-height);width:min(calc(100vw - 16px),380px)}
+.color-pop.tbl-sheet.table-actions button{text-align:center;white-space:normal}
 .tbl-confirm{padding:8px 14px;color:var(--muted)}
 .color-pop.tbl-pop button:disabled{opacity:.4;cursor:default}
 .color-pop.tbl-pop button{width:auto;height:auto;border:0;box-shadow:none;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;white-space:nowrap;padding:9px 14px;border-radius:var(--rad-m);cursor:pointer}
@@ -3753,7 +3763,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bar .spacer{flex:1}
 .hint{font-size:12.5px;color:var(--faint)}
-.pick-sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.38);display:flex;align-items:flex-end;justify-content:center;animation:fade-in .15s ease-out}
+.help-overlay.pick-sheet{z-index:70;padding:0;align-items:flex-end;background:rgba(0,0,0,.38);animation:fade-in .15s ease-out}
 .ps-card{width:min(480px,100%);background:var(--bg);border-radius:18px 18px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;animation:sheet-up .2s ease-out}
 .ps-card button{font:500 16px var(--f-body);padding:14px;border-radius:var(--rad-xl);border:1px solid var(--line);background:var(--raised);color:var(--ink);cursor:pointer}
 .ps-card .ps-no{background:none;border-color:transparent;color:var(--muted)}
@@ -4292,7 +4302,11 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 .sh-name{font:600 19px/1.2 var(--f-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sh-sub{color:var(--muted);font-size:13px;margin-top:4px}
 .sh-sub b{color:var(--kt);font-weight:700}
-@media (max-width:760px){.sec-hero{display:none}}
+@media (max-width:760px){
+  #sec-hero{gap:10px;padding:8px 12px}
+  #sec-hero .pring{--rs:40px}
+  #sec-hero .pr-in b{font-size:11px}
+}
 #ed-del .ed-del-i{display:none}
 #edit .edit-i{display:none}#edit .edit-i svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Classic, телефон, рядом «Проверить себя»: «Редактировать» не влезает и переносится — значок карандаша, как корзина в редакторе (12.11) */
@@ -6019,46 +6033,137 @@ async function uploadBlob(blob, original = false) {
   if (window.NOTES_UPLOAD) { const p = await window.NOTES_UPLOAD(blob, newImgPath(blob).slice(4), { original }); if (S.plan?.usage) S.plan.usage.bytes += blob.size; return p; }
   const p = newImgPath(blob); await ghPut(p, blob, `Add ${p} (MyNotes)`); return p;
 }
-function setAttachmentBusy(E, busy) {
-  E.attachmentBusy = busy;
-  const button = document.querySelector('#ed [data-md="pdf"]');
-  if (button) { button.disabled = busy; button.setAttribute('aria-busy', String(busy)); }
+function attachmentPosition(E) {
+  const visual = E.pane === 'vis' && $('#ed-prev');
+  if (!visual) {
+    const field = $('#ed-body');
+    return {body: field?.value || E.draft.body, offset: field?.selectionEnd ?? E.draft.body.length};
+  }
+  saveSel();
+  const pos = savedRange && visPosOf(visual, savedRange);
+  const end = savedRange?.cloneRange();
+  end?.collapse(false);
+  const target = end ? visPosOf(visual, end) || pos : pos;
+  const copy = visual.cloneNode(true), marker = 'rn-attachment-position-' + crypto.randomUUID();
+  const paragraph = document.createElement('p');
+  paragraph.textContent = marker;
+  visPlacePara(copy, visRangeAt(copy, target && {...target, g: null}), paragraph);
+  const marked = htmlToMd(copy), offset = marked.indexOf(marker);
+  const body = htmlToMd(visual);
+  const before = marked.slice(0, offset), after = marked.slice(offset + marker.length);
+  const [mdOffset] = liveSelectionOffsets(liveSelectionDiff(before + after, body), before.length, before.length);
+  return {body, offset: mdOffset, pos: target};
 }
-function attachFile(E, file) {
-  if (!file || S.editing !== E || E.attachmentBusy) return;
+function insertAttachment(E, {position, name}, path) {
+  const visual = E.pane === 'vis' && $('#ed-prev');
+  const body = visual ? htmlToMd(visual) : $('#ed-body').value;
+  if (visual && position.pos && body === position.body) {
+    histRecord(visual);
+    const p = document.createElement('p'), a = document.createElement('a');
+    a.href = path; a.textContent = name; decorateAttachment(a, true); p.append(a);
+    visPlacePara(visual, visRangeAt(visual, {...position.pos, g: null}), p);
+    const caret = document.createRange();
+    caret.setStartAfter(p); caret.collapse(true);
+    savedRange = caret;
+    visual.dispatchEvent(new Event('input', {bubbles: true}));
+    return;
+  }
+  const [offset] = liveSelectionOffsets(liveSelectionDiff(position.body, body), position.offset, position.offset);
+  const link = `[${attachmentLabel(name)}](${path})`;
+  let at = offset, tokenStart = 0, fallback = 0;
+  registerCallouts();
+  for (const token of marked.lexer(body)) {
+    const end = tokenStart + token.raw.length;
+    if (at >= tokenStart && at < end) {
+      fallback = tokenStart;
+      if (!['space', 'paragraph', 'text'].includes(token.type)) at = end;
+      else {
+        let inline = tokenStart;
+        for (const part of token.tokens || []) {
+          const next = inline + part.raw.length;
+          if (inline < at && at < next && part.type !== 'text') { at = next; break; }
+          inline = next;
+        }
+      }
+      break;
+    }
+    if (at === end && end === body.length) fallback = tokenStart;
+    tokenStart = end;
+  }
+  const fragment = i => (i ? '\n\n' : '') + link + (i < body.length ? '\n\n' : '');
+  const withLink = i => body.slice(0, i) + fragment(i) + body.slice(i);
+  if (!renderMd(withLink(at)).includes(`href="${path}"`)) at = fallback;
+  if (!renderMd(withLink(at)).includes(`href="${path}"`)) at = 0;
+  if (!visual) {
+    const field = $('#ed-body'), focused = document.activeElement;
+    replaceRange(field, at, at, fragment(at));
+    if (focused && focused !== document.body && focused !== field) focused.focus({preventScroll: true});
+  } else {
+    histRecord(visual); E.draft.body = withLink(at);
+    E.ui.renderVis();
+    visual.dispatchEvent(new Event('input', {bubbles: true}));
+  }
+}
+function renderAttachmentStatus(E) {
+  const region = $('#ed-attachment-status');
+  const button = $('#ed [data-md="pdf"]');
+  if (!region || !button) return;
+  const task = E.attachment;
+  button.disabled = !!task?.busy;
+  button.setAttribute('aria-busy', String(!!task?.busy));
+  region.hidden = !task || (!task.error && !task.choose);
+  if (region.hidden) { region.replaceChildren(); return; }
+  region.innerHTML = task.choose
+    ? `<span>${tt('attachment.choose.hint')}</span><button type="button" class="btn" data-attachment-choose>${tt('attachment.choose')}</button>`
+    : `<span>${esc(task.name)} · ${esc(task.error)}</span>
+       <button type="button" class="btn" data-attachment-retry>${tt('btn.retry')}</button>
+       <button type="button" class="btn" data-attachment-remove>${tt('attachment.remove')}</button>
+       ${task.saveRequested ? `<button type="button" class="btn" data-attachment-skip>${tt('attachment.without')}</button>` : ''}`;
+  region.querySelector('[data-attachment-choose]')?.addEventListener('click', () => $('#ed-pdf').click());
+  region.querySelector('[data-attachment-retry]')?.addEventListener('click', () => attachFile(E, task.file, task.position));
+  for (const action of region.querySelectorAll('[data-attachment-remove], [data-attachment-skip]')) {
+    action.onclick = () => {
+      E.attachment = null;
+      renderAttachmentStatus(E);
+      if (action.hasAttribute('data-attachment-skip')) $('#ed').requestSubmit();
+      else button.focus({preventScroll: true});
+    };
+  }
+}
+function attachFile(E, file, position) {
+  if (!file || S.editing !== E || E.attachment?.busy) return;
   if (!S.plan?.pro) { showPlanDialog('pdf'); return; }
   const ext = attachmentExt(file.name);
   if (!ext || !file.size) { toast(tt('attachment.type')); return; }
   if (file.size > ATTACHMENT_MAX_BYTES) { toast(tt('attachment.size', { mb: ATTACHMENT_MAX_BYTES / 1048576 })); return; }
   if (planBlocks('bytes', file.size)) return;
-  setAttachmentBusy(E, true);
   const name = file.name.replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+  const resumeSave = !!(E.attachment?.error && E.attachment.saveRequested);
+  const task = E.attachment = {file, position, name, busy: true, saveRequested: resumeSave};
+  let inserted = false;
+  renderAttachmentStatus(E);
   const job = (async () => {
     try {
       if (ext === 'pdf' && await file.slice(0, 5).text() !== '%PDF-') { toast(tt('pdf.type')); return; }
       if (ext === 'pdf' && !await pdfComplete(file)) { toast(tt('pdf.damaged')); return; }
-      const path = await uploadAttachment(new Blob([file], { type: ATTACHMENT_MIME[ext] }), ext);
+      const path = await uploadAttachment(new Blob([file], {type: ATTACHMENT_MIME[ext]}), ext);
       if (S.plan?.usage) S.plan.usage.bytes += file.size;
-      if (S.editing !== E) return;
-      const ta = $('#ed-body'), vis = $('#ed-prev');
-      if (ta) {
-        const end = ta.value.length;
-        const link = `[${attachmentLabel(name)}](${path})`, appendix = (end ? '\n\n' : '') + link + '\n';
-        // Незакрытый блок кода может поглотить всё в конце заметки.
-        if (renderMd(ta.value + appendix).includes(`href="${path}"`)) replaceRange(ta, end, end, appendix);
-        else replaceRange(ta, 0, 0, link + '\n\n');
-      } else if (vis) {
-        histRecord(vis);
-        const p = document.createElement('p'), a = document.createElement('a');
-        a.href = path; a.textContent = name; decorateAttachment(a, true); p.append(a); vis.append(p);
-        vis.dispatchEvent(new Event('input', { bubbles: true }));
-      }
+      if (S.editing === E) { insertAttachment(E, task, path); inserted = true; }
     } catch (err) {
       if (S.editing !== E) return;
-      if (err?.limit === 'limit_pdf' || err?.limit === 'limit_office') { await loadPlan(); if (S.editing === E) showPlanDialog('pdf'); }
-      else if (err?.code === 'limit') showPlanDialog('bytes', err.message);
-      else toast(tt('attachment.failed', { why: err?.message || err }));
-    } finally { if (S.editing === E) setAttachmentBusy(E, false); }
+      task.error = tt('attachment.failed', {why: err?.message || err});
+      if (err?.limit === 'limit_pdf' || err?.limit === 'limit_office') {
+        await loadPlan();
+        if (S.editing === E) showPlanDialog('pdf');
+      } else if (err?.code === 'limit') showPlanDialog('bytes', err.message);
+    } finally {
+      if (S.editing === E) {
+        task.busy = false;
+        if (!task.error) E.attachment = null;
+        renderAttachmentStatus(E);
+        if (inserted && resumeSave && !E.saving) $('#ed').requestSubmit();
+      }
+    }
   })();
   uploads.add(job); job.finally(() => uploads.delete(job));
 }
@@ -6611,9 +6716,21 @@ function openVoice(anchor, editor = null) {
 }
 
 function imageFiles(dt) { return [...(dt?.files || [])].filter(f => /^image\//.test(imgType(f))); }
+function hintDocumentDrop(e, transfer) {
+  if (!attachmentPickerOn()) return;
+  const files = [...(transfer?.files || [])].filter(file => !/^image\//.test(imgType(file)));
+  if (!files.length) return;
+  e.preventDefault();
+  const hint = $('#ed-attachment-hint');
+  if (hint) {
+    hint.hidden = false;
+    hint.textContent = tt(files.some(file => attachmentExt(file.name)) ? 'attachment.drop.hint' : 'attachment.type');
+  }
+}
+
 // изображение: на телефоне — выбор «Сфотографировать» (камера сразу) или «Выбрать изображения» (галерея и файлы, можно несколько);
 // Android с выбором нескольких файлов камеру не предлагает, поэтому отдельный пункт. На компьютере — сразу выбор файлов
-function pickImages() {
+function pickImages(trigger = document.querySelector('.md-toolbar [data-md="img"]')) {
   const E = S.editing, vis = $('#ed-prev'), ta = $('#ed-body') || $('#te-body');
   const keep = E?.pane === 'vis' ? { pos: lastVisPos || (savedRange && vis?.contains(savedRange.startContainer) && visPosOf(vis, savedRange)) } : ta ? { s: ta.selectionStart, e: ta.selectionEnd } : null;
   const go = cam => {
@@ -6623,16 +6740,21 @@ function pickImages() {
     inp.click();
   };
   if (!matchMedia('(pointer:coarse)').matches) return go(false);
-  document.querySelector('.pick-sheet')?.remove();
-  const ov = document.createElement('div'); ov.className = 'pick-sheet';
-  ov.innerHTML = `<div class="ps-card" role="dialog" aria-label="${tt('img.picker')}"><button type="button" data-ps="cam">${tt('img.camera')}</button>
+  if ($('.pick-sheet')) return;
+  const ov = document.createElement('div'); ov.className = 'help-overlay pick-sheet';
+  ov.innerHTML = `<div class="ps-card" role="dialog" aria-modal="true" aria-label="${tt('img.picker')}"><button type="button" data-ps="cam">${tt('img.camera')}</button>
     <button type="button" data-ps="file">${tt('img.choose')}</button><button type="button" data-ps="no" class="ps-no">${tt('btn.cancel')}</button></div>`;
-  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey, true); };
-  const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-  ov.addEventListener('mousedown', e => e.preventDefault());   // не забирать фокус и выделение у редактора
-  ov.onclick = e => { const b = e.target.closest('[data-ps]'); if (!b && e.target !== ov) return; close(); if (b && b.dataset.ps !== 'no') go(b.dataset.ps === 'cam'); };
-  document.addEventListener('keydown', onKey, true);
+  const close = () => { ov.remove(); trigger?.focus({preventScroll: true}); guardCheck(); };
+  ov.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+  ov.onclick = e => {
+    const b = e.target.closest('[data-ps]');
+    if (!b && e.target !== ov) return;
+    close();
+    if (b && b.dataset.ps !== 'no') go(b.dataset.ps === 'cam');
+  };
   document.body.append(ov);
+  ov.querySelector('[data-ps="cam"]').focus({preventScroll: true});
+  guardCheck();
 }
 function noGhHint() { if (window.NOTES_STANDALONE) toast(tt('img.nogh')); }
 
@@ -8719,19 +8841,22 @@ document.addEventListener('keydown', e => { if (drag && e.key === 'Escape') endD
 
 
 /* ---------- backup: export / import (standalone build only) ---------- */
+function ghFormHtml(prefix = 'gh') {
+  const c = ghConf();
+  return `<form id="${prefix}-form" class="opts u-gap10 u-mt10" >
+      <label class="field"><span class="lbl">${tt('gh.repo')}</span><input id="${prefix}-repo" class="ctl-gh" value="${esc(c.repo)}" placeholder="login/my-notes" autocomplete="off"></label>
+      <label class="field"><span class="lbl">${tt('gh.branch')}</span><input id="${prefix}-branch" class="ctl-gh" value="${esc(c.branch)}" placeholder="main" autocomplete="off"></label>
+      <label class="field"><span class="lbl">${tt('gh.token')}</span><input id="${prefix}-token" type="password" class="ctl-gh" value="${esc(c.token)}" placeholder="github_pat_…" autocomplete="off"></label>
+      <div class="bar"><button class="btn primary" type="submit">${tt('gh.save')}</button>${c.token && prefix === 'gh' ? `<button class="btn" type="button" id="${prefix}-off">${tt('gh.disconnect')}</button>` : ''}</div>
+      <p class="hint u-m0" role="status">${esc(S.ghStatus || '')}</p>
+    </form>`;
+}
 function ghPanelHtml() {
-  const c = ghConf(); const st = S.ghStatus || '';
   const H = help(tt('gh.help'));
   return `<details class="panel" id="gh-panel" ${S.ghOpen ? 'open' : ''}>
     <summary>${tt('gh.title')}${H[0]} <span>· ${tt(ghReady() ? 'gh.on' : 'gh.off')}</span></summary>
     ${H[1]}
-    <form id="gh-form" class="opts u-gap10 u-mt10" >
-      <label class="field"><span class="lbl">${tt('gh.repo')}</span><input id="gh-repo" class="ctl-gh" value="${esc(c.repo)}" placeholder="login/my-notes" autocomplete="off"></label>
-      <label class="field"><span class="lbl">${tt('gh.branch')}</span><input id="gh-branch" class="ctl-gh" value="${esc(c.branch)}" placeholder="main" autocomplete="off"></label>
-      <label class="field"><span class="lbl">${tt('gh.token')}</span><input id="gh-token" type="password" class="ctl-gh" value="${esc(c.token)}" placeholder="github_pat_…" autocomplete="off"></label>
-      <div class="bar"><button class="btn primary" type="submit">${tt('gh.save')}</button>${c.token ? `<button class="btn" type="button" id="gh-off">${tt('gh.disconnect')}</button>` : ''}</div>
-      ${st ? `<p class="hint u-m0" >${esc(st)}</p>` : ''}
-    </form>
+    ${ghFormHtml()}
     ${ghReady() ? orphansHtml() : ''}
     <details class="u-mt10"><summary class="u-sum">${tt('gh.how')}</summary>
       <ol class="help-list">
@@ -8809,27 +8934,62 @@ async function deleteOrphans() {
   O.busy = false; O.total -= done; O.progress = failed ? tt('orph.deleted.some', { n: done, failed }) : tt('orph.deleted', { n: done });
   renderProg(); toast(O.progress);
 }
+function wireGhForm(form, prefix, done) {
+  const field = name => form.querySelector('#' + prefix + '-' + name);
+  const status = form.querySelector('[role="status"]');
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const repo = field('repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
+    const selectedBranch = field('branch').value.trim(), token = field('token').value.trim();
+    if (!repo || !token) { status.textContent = tt('gh.need'); return; }
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    status.textContent = tt('gh.checking');
+    try {
+      const r = await fetch(`https://api.github.com/repos/${repo}`, {headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json'}});
+      if (r.status === 401) throw new Error(tt('gh.err.401.long'));
+      if (r.status === 404) throw new Error(tt('gh.err.404'));
+      if (!r.ok) throw new Error(tt('gh.err.http', {status: r.status}));
+      const info = await r.json();
+      if (info.permissions && !info.permissions.push) throw new Error(tt('gh.err.push'));
+      if (!form.isConnected) return;
+      const branch = selectedBranch || info.default_branch || 'main';
+      store.set('gh', {repo, branch, token});
+      S.ghStatus = tt('gh.ok', {repo, branch});
+      done();
+    } catch (err) {
+      status.textContent = err.message || String(err);
+    } finally { button.disabled = false; }
+  };
+}
+function configureImageStorage(trigger) {
+  if ($('#img-gh-ov')) return;
+  const ov = document.createElement('div');
+  ov.id = 'img-gh-ov'; ov.className = 'help-overlay';
+  ov.innerHTML = `<div class="help-sheet plan-sheet" role="dialog" aria-modal="true" aria-labelledby="img-gh-title">
+    <h2 id="img-gh-title">${tt('gh.title')}</h2>
+    <p>${tt('gh.help')}</p>${ghFormHtml('img-gh')}
+    <div class="bar"><button class="btn" type="button" id="img-gh-close">${tt('btn.cancel')}</button></div>
+  </div>`;
+  const close = () => { ov.remove(); trigger?.focus({preventScroll: true}); guardCheck(); };
+  ov.querySelector('#img-gh-close').onclick = close;
+  ov.onclick = e => { if (e.target === ov) close(); };
+  ov.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+  wireGhForm(ov.querySelector('form'), 'img-gh', () => {
+    close();
+    const bar = $('#link-bar'); if (bar) bar.hidden = true;
+    const imageButton = document.querySelector('.md-toolbar [data-md="img"]');
+    imageButton?.focus({preventScroll: true});
+    toast(S.ghStatus);
+  });
+  document.body.append(ov);
+  ov.querySelector('#img-gh-repo').focus({preventScroll: true});
+  guardCheck();
+}
 function wireGhPanel() {
   const p = $('#gh-panel'); if (!p) return;
   p.ontoggle = () => { S.ghOpen = p.open; };
-  $('#gh-form').onsubmit = async e => {
-    e.preventDefault();
-    const repo = $('#gh-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, ''), branch = $('#gh-branch').value.trim() || 'main', token = $('#gh-token').value.trim();
-    store.set('gh', { repo, branch, token });
-    if (!repo || !token) { S.ghStatus = tt('gh.need'); renderProg(); return; }
-    S.ghStatus = tt('gh.checking'); renderProg();
-    try {
-      const r = await fetch(`https://api.github.com/repos/${repo}`, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } });
-      if (r.status === 401) throw new Error(tt('gh.err.401.long'));
-      if (r.status === 404) throw new Error(tt('gh.err.404'));
-      if (!r.ok) throw new Error(tt('gh.err.http', { status: r.status }));
-      const info = await r.json();
-      if (info.permissions && !info.permissions.push) throw new Error(tt('gh.err.push'));
-      if (!$('#gh-branch').value.trim() && info.default_branch) store.set('gh', { repo, branch: info.default_branch, token });
-      S.ghStatus = tt('gh.ok', { repo, branch: ghConf().branch });
-    } catch (err) { S.ghStatus = err.message || String(err); }
-    renderProg();
-  };
+  wireGhForm($('#gh-form'), 'gh', renderProg);
   $('#orph-scan') && ($('#orph-scan').onclick = scanOrphans);
   p.querySelectorAll('[data-orph]').forEach(cb => cb.onchange = () => { const O = S.orphans; cb.checked ? O.sel.add(cb.dataset.orph) : O.sel.delete(cb.dataset.orph); O.confirm = false; renderProg(); });
   $('#orph-all') && ($('#orph-all').onclick = () => { const O = S.orphans; O.sel = O.sel.size === O.list.length ? new Set() : new Set(O.list.map(f => f.path)); O.confirm = false; renderProg(); });
@@ -14679,7 +14839,9 @@ function editorBodyHtml(E) {
           </button>` : ''}
         </div>
         ${!E.template && attachmentPickerOn() ? '<input type="file" id="ed-pdf" accept=".pdf,.docx,.xlsx,.pptx" hidden>' : ''}
-        <div class="link-bar" id="link-bar" hidden><label for="link-url" id="link-label">${tt('ed.link.url')}</label><input id="link-url" type="text" inputmode="url" placeholder="https://" autocomplete="off"><button class="btn primary" type="button" id="link-ok">${tt('ed.link.insert')}</button><button class="btn" type="button" id="link-cancel">${tt('btn.cancel')}</button><div class="link-tip" id="link-tip" hidden>${tt('ed.link.tip')}</div></div>
+        <div class="link-bar" id="link-bar" hidden><label for="link-url" id="link-label">${tt('ed.link.url')}</label><input id="link-url" type="text" inputmode="url" placeholder="https://" autocomplete="off" aria-describedby="link-error"><button class="btn primary" type="button" id="link-ok">${tt('ed.link.insert')}</button><button class="btn" type="button" id="link-cancel">${tt('btn.cancel')}</button><div class="link-tip" id="link-tip" hidden>${tt('ed.link.tip')}</div><p class="link-tip u-again u-m0" id="link-error" role="alert" hidden></p><p class="link-tip u-m0" id="img-store-help" hidden>${tt('img.store.help')} <button class="btn link-like" type="button" id="img-store-open">${tt('img.store.open')}</button></p></div>
+        <p class="hint u-m0" id="ed-attachment-hint" role="status" hidden></p>
+        <div class="draft-note" id="ed-attachment-status" role="status" hidden></div>
         <div class="ed-panes ${E.tab === 'split' ? 'split' : ''}">
           ${E.tab !== 'prev' ? `<textarea id="ed-body" spellcheck="true" aria-labelledby="ed-content-label">
 ${esc(d.body)}</textarea>` : ''}
@@ -14730,9 +14892,9 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       const md = `${lead}[${sel.trim().replace(/([\[\]])/g, '\\$1')}](${url})${trail}`;
       if (!document.execCommand('insertText', false, md)) { ta.setRangeText(md, a0, a1, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
     });
-    ta.addEventListener('paste', e => { const f = imageFiles(e.clipboardData); if (!f.length) return; if (!uploadReady()) { noGhHint(); return; } e.preventDefault(); f.forEach(file => insertUpload(file)); });
+    ta.addEventListener('paste', e => { hintDocumentDrop(e, e.clipboardData); const f = imageFiles(e.clipboardData); if (!f.length) return; if (!uploadReady()) { noGhHint(); return; } e.preventDefault(); f.forEach(file => insertUpload(file)); });
     ta.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
-    ta.addEventListener('drop', e => { const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } ta.focus(); f.forEach(file => insertUpload(file, null, true)); });
+    ta.addEventListener('drop', e => { hintDocumentDrop(e, e.dataTransfer); const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } ta.focus(); f.forEach(file => insertUpload(file, null, true)); });
     ta.addEventListener('focus', () => { E.pane = 'md'; });
     requestAnimationFrame(grow);
   }
@@ -14839,7 +15001,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     vis.addEventListener('focus', () => { E.pane = 'vis'; });
     vis.addEventListener('blur', e => {
       if (vis._fileClipboard) return;
-      if (e.relatedTarget && (e.relatedTarget.closest('[data-callout-label], #link-bar, .ed-tools, .tbl-pop, [data-tpl-date]') || menuEl.contains(e.relatedTarget))) return;
+      if (e.relatedTarget && (e.relatedTarget.closest('[data-callout-label], #link-bar, .ed-tools, .color-pop, .pick-sheet, [data-tpl-date]') || menuEl.contains(e.relatedTarget))) return;
       if (S.menu?.kind === 'pick') return;
       if (visDirty) { visDirty = false; renderVis(); }
     });
@@ -14875,7 +15037,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     };
     vis.addEventListener('copy', e => editorClip(e, false));
     vis.addEventListener('cut', e => editorClip(e, true));
-    vis.addEventListener('drop', e => { const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } E.pane = 'vis'; vis.focus(); saveSel(); f.forEach(file => insertUpload(file, null, true)); });
+    vis.addEventListener('drop', e => { hintDocumentDrop(e, e.dataTransfer); const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } E.pane = 'vis'; vis.focus(); saveSel(); f.forEach(file => insertUpload(file, null, true)); });
     vis.addEventListener('paste', e => {
       histRecord(vis);
       const rn = e.clipboardData?.getData('application/x-rn-img') || (S.imgBuf && (e.clipboardData?.getData('text/plain') || '').trim() === S.imgBuf.text ? JSON.stringify(S.imgBuf.d) : '');   // на телефоне системное «Вставить» отдаёт только текст — узнаём по нему
@@ -14890,8 +15052,10 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
           visImgSel(vis, im); vis.dispatchEvent(new Event('input', { bubbles: true })); return;
         } catch {}
       }
+      hintDocumentDrop(e, e.clipboardData);
       const f = imageFiles(e.clipboardData);
       if (f.length) { e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } saveSel(); f.forEach(file => insertUpload(file)); return; }
+      if (e.clipboardData?.files.length) return;
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
       if (pasteVisFile(vis, t.trim())) return;
@@ -14949,9 +15113,16 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     if (tb.scrollLeft !== before) e.preventDefault();
   }, {passive: false});
   const pdfInput = box.querySelector('#ed-pdf');
+  let filePosition;
   if (pdfInput) {
-    setAttachmentBusy(E, !!E.attachmentBusy);
-    pdfInput.onchange = () => { const file = pdfInput.files[0]; pdfInput.value = ''; attachFile(E, file); };
+    renderAttachmentStatus(E);
+    pdfInput.onchange = () => {
+      const file = pdfInput.files[0];
+      pdfInput.value = '';
+      attachFile(E, file, filePosition || (E.attachment?.choose ? E.attachment.position : attachmentPosition(E)));
+      filePosition = null;
+    };
+    pdfInput.oncancel = () => { filePosition = null; };
   }
   tb.addEventListener('mousedown', e => { if (e.target.closest('[data-md]')) e.preventDefault(); });
   tb.addEventListener('click', e => {
@@ -14976,21 +15147,60 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       return;
     }
     if (b.dataset.md === 'pdf') {
+      $('#ed-attachment-hint').hidden = true;
+      filePosition = attachmentPosition(E);
       if (S.plan?.pro) pdfInput?.click();
-      else { b.focus({preventScroll: true}); showPlanDialog('pdf'); }
+      else {
+        const position = filePosition;
+        b.focus({preventScroll: true});
+        showPlanDialog('pdf', null, {resume: () => {
+          if (S.editing !== E || !S.plan?.pro) return;
+          filePosition = null; E.attachment = {position, choose: true};
+          renderAttachmentStatus(E);
+          $('[data-attachment-choose]')?.focus({preventScroll: true});
+        }});
+      }
       return;
     }
     if (b === emojiButton) {
       openEmojiPicker(b, E.pane === 'vis' ? vis : ta, e.detail === 0);
       return;
     }
-    if (b.dataset.md === 'color') { openColorPop(b, c => { if (E.pane === 'vis' && vis) visColor(vis, c); else if (ta) mdColor(ta, c); requestAnimationFrame(refreshTb); }, E.pane === 'vis' && vis ? visColorAt(vis) : ta ? mdColorAt(ta) : null); return; }
+    if (b.dataset.md === 'color') {
+      const visual = E.pane === 'vis' && vis;
+      if (visual) saveSel();
+      const selection = savedRange;
+      openColorPop(b, c => {
+        if (visual) {
+          vis.focus({preventScroll: true});
+          if (selection && vis.contains(selection.startContainer)) {
+            const current = getSelection(); current.removeAllRanges(); current.addRange(selection);
+          }
+          visColor(vis, c);
+        } else if (ta) mdColor(ta, c);
+        requestAnimationFrame(refreshTb);
+      }, visual ? visColorAt(vis) : ta ? mdColorAt(ta) : null, e.detail === 0);
+      return;
+    }
     if (b.dataset.md === 'table') {
       if (E.pane === 'vis' && tableCell?.isConnected) openTblPop(b, vis, tableCell, e.detail === 0);
       else openTablePicker(b, E.pane === 'vis' ? vis : ta, e.detail === 0);
       return;
     }
-    if (b.dataset.md === 'cloze' && !plusOn()) { b.focus({preventScroll: true}); showPlanDialog('plus'); return; }
+    if (b.dataset.md === 'cloze' && !plusOn()) {
+      const field = E.pane === 'vis' ? vis : ta;
+      if (!field) return;
+      const start = field.selectionStart, end = field.selectionEnd;
+      if (field === vis) saveSel();
+      const selection = savedRange;
+      b.focus({preventScroll: true});
+      showPlanDialog('plus', null, {resume: () => {
+        if (!field.isConnected || !plusOn()) return;
+        if (field === vis) { savedRange = selection; visActionKeep('cloze', vis); } else { field.setSelectionRange(start, end); mdAction('cloze', ta); }
+        requestAnimationFrame(refreshTb);
+      }});
+      return;
+    }
     if (E.pane === 'vis' && vis) visActionKeep(b.dataset.md, vis); else if (ta) mdAction(b.dataset.md, ta);
     requestAnimationFrame(refreshTb);
   });
@@ -15027,10 +15237,33 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
   if (vis) for (const ev of ['keyup', 'mouseup', 'input', 'focus']) vis.addEventListener(ev, () => requestAnimationFrame(refreshTb));
   E.refreshTb = refreshTb;
   const lb = $('#link-bar');
-  const linkOk = () => { const v = $('#link-url').value.trim(); if (lb.dataset.mode === 'img') applyVisImg(vis, v); else applyVisLink(vis, v); lb.hidden = true; };
+  const address = $('#link-url'), error = $('#link-error');
+  const clearAddressError = () => { address.removeAttribute('aria-invalid'); error.textContent = ''; error.hidden = true; };
+  const cancelLink = () => { clearAddressError(); lb.hidden = true; (E.pane === 'vis' ? vis : ta)?.focus(); if (E.pane === 'vis') restoreSel(); };
+  const linkOk = () => {
+    const v = address.value.trim();
+    if (lb.dataset.mode === 'img') {
+      if (E.pane === 'vis') applyVisImg(vis, v);
+      else if (v) insertBlock(ta, `![](img/${v.replace(/^img\//, '')})`, 8, v.length);
+    } else {
+      const url = externalEditorUrl(v);
+      if (!url) {
+        address.setAttribute('aria-invalid', 'true'); error.hidden = false;
+        error.textContent = tt('ed.link.invalid'); address.focus(); return;
+      }
+      applyVisLink(vis, url);
+    }
+    clearAddressError(); lb.hidden = true;
+  };
+  address.oninput = clearAddressError;
+  $('#img-store-open').onclick = e => configureImageStorage(e.currentTarget);
   $('#link-ok').onclick = linkOk;
-  $('#link-cancel').onclick = () => { lb.hidden = true; vis?.focus(); restoreSel(); };
-  $('#link-url').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); linkOk(); return; } if (e.key === 'Escape') { e.preventDefault(); lb.hidden = true; vis?.focus(); restoreSel(); } });
+  $('#link-cancel').onclick = cancelLink;
+  address.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== 'Escape') return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.key === 'Enter') linkOk(); else cancelLink();
+  });
 }
 
 const notepadIntro = document.getElementById('notepad-intro');
@@ -15274,8 +15507,16 @@ function renderEditor(box) {
     finally { if (!E.live) E.setSaving(false); }
   });
   async function saveEditor(anchor) {
+    if (E.attachment?.busy) E.attachment.saveRequested = true;
     if (uploads.size) { toast(tt('ed.wait.img')); await Promise.allSettled([...uploads]); }
     if (S.editing !== E || E.L?.finish || !form.isConnected) return;
+    if (E.attachment?.error) {
+      E.attachment.saveRequested = true;
+      renderAttachmentStatus(E);
+      setSaving(false);
+      $('[data-attachment-retry]')?.focus({preventScroll: true});
+      return;
+    }
     sync();
     if (E.live) {   // совместная правка: всё уже у сервера — досылаем последнее и выходим
       const A = anchor, id = E.id;
@@ -15662,6 +15903,7 @@ function mdAction(act, ta) {
     }
     case 'img': {
       if (uploadReady()) { pickImages(); return; }
+      if (window.NOTES_STANDALONE && window.NOTES_FLAVOR !== 'public' && $('#img-store-help')) return openEditorImageReference(sel);
       const name = sel.trim().replace(/^img\//, '') || tt('ed.ins.imgname');
       const base = name.replace(/\.[a-z0-9]+$/i, '');
       return insertBlock(ta, `![](img/${name})`, 8, base.length);
@@ -16319,7 +16561,7 @@ function visAction(act, vis) {
       if (a) { const r = document.createRange(); r.selectNodeContents(a); sel.removeAllRanges(); sel.addRange(r); exec('unlink'); return; }
       saveSel();
       const lb = $('#link-bar'); lb.dataset.mode = 'link'; lb.hidden = false;
-      $('#link-label').textContent = tt('ed.link.url');
+      $('#link-label').textContent = tt('ed.link.url'); $('#img-store-help').hidden = true;
       const tip = $('#link-tip'); if (tip) tip.hidden = !linkTipDue();
       const inp = $('#link-url'); inp.placeholder = 'https://'; inp.inputMode = 'url'; inp.value = /^https?:\/\//.test(text.trim()) ? text.trim() : ''; inp.focus();
       if (!inp.value) clipUrl().then(u => { if (u && !lb.hidden && lb.dataset.mode === 'link' && !inp.value) { inp.value = u; inp.select(); } });
@@ -16328,10 +16570,7 @@ function visAction(act, vis) {
     case 'img': {
       saveSel();
       if (uploadReady()) { pickImages(); return; }
-      const lb = $('#link-bar'); lb.dataset.mode = 'img'; lb.hidden = false;
-      $('#link-label').textContent = tt('ed.img.file');
-      if ($('#link-tip')) $('#link-tip').hidden = true;
-      const inp = $('#link-url'); inp.placeholder = tt('ed.ins.imgname'); inp.inputMode = 'text'; inp.value = text.trim().replace(/^img\//, ''); inp.focus();
+      openEditorImageReference(text);
       return;
     }
     case 'note': return pickForVis(vis, document.querySelector('.md-toolbar [data-md="note"]') || vis);
@@ -16344,6 +16583,17 @@ function visAction(act, vis) {
     case 'redo': return histStep(vis, 1);
   }
 }
+function openEditorImageReference(text) {
+  const bar = $('#link-bar'), input = $('#link-url');
+  bar.dataset.mode = 'img'; bar.hidden = false;
+  $('#link-label').textContent = tt('ed.img.file');
+  $('#link-tip').hidden = true;
+  $('#img-store-help').hidden = !window.NOTES_STANDALONE || window.NOTES_FLAVOR === 'public';
+  $('#link-error').hidden = true;
+  input.removeAttribute('aria-invalid');
+  input.placeholder = tt('ed.ins.imgname'); input.inputMode = 'text';
+  input.value = text.trim().replace(/^img\//, ''); input.focus();
+}
 function applyVisImg(vis, name) {
   if (!vis) return;
   vis.focus(); restoreSel();
@@ -16352,11 +16602,21 @@ function applyVisImg(vis, name) {
   if (!/\.[a-z0-9]{2,5}$/i.test(name)) name += '.png';
   exec('insertHTML', `<p><img src="img/${esc(name)}" alt=""></p><p><br></p>`);
 }
+function externalEditorUrl(value) {
+  if (!value || /[\s\\]/.test(value)) return '';
+  const text = /^[a-z][a-z\d+.-]*:|^#/i.test(value) ? value : 'https://' + value;
+  if (text.startsWith('#')) return text;
+  try {
+    const url = new URL(text);
+    if (['http:', 'https:', 'ftp:', 'tg:'].includes(url.protocol) && url.hostname) return text;
+    if (url.protocol === 'mailto:' && url.pathname.includes('@')) return text;
+  } catch {}
+  return '';
+}
 function applyVisLink(vis, url) {
   if (!vis) return;
   vis.focus(); restoreSel();
   if (!url) return;
-  if (!/^[a-z]+:\/\//i.test(url) && !url.startsWith('#')) url = 'https://' + url;
   const sel = getSelection();
   if (sel.isCollapsed) exec('insertHTML', `<a href="${esc(url)}">${esc(url)}</a>&#8203;`);
   else exec('createLink', url);
@@ -16541,7 +16801,6 @@ function applyVisCallout(field, range, quote, kind) {
 
 function openCalloutMenu(button, field, keyboard, quote = null) {
   if (!field) return;
-  if (!plusOn()) { button.focus({preventScroll: true}); showPlanDialog('callout'); return; }
   if (colorPop?.editorTrigger === button) { closeColorPop(); return; }
   const visual = field.id === 'ed-prev';
   const sel = getSelection();
@@ -16556,6 +16815,18 @@ function openCalloutMenu(button, field, keyboard, quote = null) {
     quote = (node.nodeType === 1 ? node : node.parentElement).closest('blockquote[data-callout]');
   }
   const region = visual ? null : mdCalloutRange(field);
+  if (!plusOn()) {
+    const start = field.selectionStart, end = field.selectionEnd;
+    button.focus({preventScroll: true});
+    showPlanDialog('callout', null, {resume: () => {
+      if (!button.isConnected || !field.isConnected || !plusOn()) return;
+      field.focus({preventScroll: true});
+      if (visual && selected) { const s = getSelection(); s.removeAllRanges(); s.addRange(selected); }
+      if (!visual) field.setSelectionRange(start, end);
+      openCalloutMenu(button, field, true, quote);
+    }});
+    return;
+  }
   const current = quote?.dataset.callout || region?.kind;
   const pop = editorPop(button, 'menu');
   pop.setAttribute('aria-label', tt('callout.menu'));
@@ -16613,16 +16884,28 @@ function openEditorMenu(btn, active, keyboard, visual, apply) {
     closeColorPop(); apply(choice.dataset.heading || choice.dataset.linkAction);
   };
 }
-function openColorPop(btn, apply, cur) {
-  if (colorPop) { closeColorPop(); return; }
-  const pop = colorPop = document.createElement('div');
-  pop.className = 'color-pop'; pop.setAttribute('role', 'menu');
-  pop.innerHTML = TEXT_COLORS.map(([c, name]) => `<button type="button" data-c="${c}" title="${name}" aria-label="${name}" aria-pressed="${cur === c}" style="--c:var(--tc-${c})"></button>`).join('')
-    + `<button type="button" class="clear" data-c="" title="${tt('color.none')}" aria-label="${tt('color.none')}">✕</button>`;
-  document.body.appendChild(pop);
+function openColorPop(btn, apply, cur, keyboard) {
+  if (colorPop?.editorTrigger === btn) { closeColorPop(); return; }
+  const pop = editorPop(btn, 'menu');
+  pop.classList.remove('tbl-pop');
+  pop.setAttribute('aria-label', tt('tb.color'));
+  btn.setAttribute('aria-expanded', 'true');
+  pop.innerHTML = TEXT_COLORS.map(([c, name]) => `<button type="button" role="menuitemradio" data-c="${c}" title="${name}" aria-label="${name}" aria-checked="${cur === c}" aria-pressed="${cur === c}" style="--c:var(--tc-${c})"></button>`).join('')
+    + `<button type="button" role="menuitem" class="clear" data-c="" title="${tt('color.none')}" aria-label="${tt('color.none')}">✕</button>`;
   placeColorPop(pop, btn);
-  pop.addEventListener('mousedown', e => e.preventDefault());   // keep the text selection
-  pop.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; closeColorPop(); apply(b.dataset.c); });
+  if (keyboard) (pop.querySelector('[aria-checked="true"]') || pop.firstElementChild).focus({preventScroll: true});
+  const navigate = pop.onkeydown;
+  pop.onkeydown = e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      const buttons = [...pop.querySelectorAll('button')], current = buttons.indexOf(e.target);
+      buttons[(current + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length].focus();
+    } else navigate(e);
+  };
+  pop.onclick = e => {
+    const choice = e.target.closest('[data-c]');
+    if (choice) { closeColorPop(); apply(choice.dataset.c); }
+  };
 }
 function openEmojiPicker(btn, field, keyboard) {
   if (!field) return;
@@ -16703,7 +16986,7 @@ document.addEventListener('keydown', e => { if (colorPop && e.key === 'Escape') 
 function updateEditorPopup(e) {
   if (!colorPop || (e.target instanceof Node && colorPop.contains(e.target))) return;
   const btn = colorPop.editorTrigger;
-  if (btn?.isConnected) placeTablePop(colorPop, btn);
+  if (btn?.isConnected) (colorPop.classList.contains('tbl-pop') ? placeTablePop : placeColorPop)(colorPop, btn);
   else closeColorPop();
 }
 window.addEventListener('scroll', updateEditorPopup, true);
@@ -16807,6 +17090,7 @@ function tblAct(vis, cell, act) {
 }
 function openTblPop(btn, vis, cell, keyboard) {
   const pop = editorPop(btn, 'menu');
+  pop.classList.add('table-actions');
   pop.setAttribute('aria-label', tt('tbl.actions'));
   const inHead = cell.parentElement.parentElement.tagName === 'THEAD';
   const lastColumn = cell.parentElement.cells.length <= 1;
@@ -16815,17 +17099,19 @@ function openTblPop(btn, vis, cell, keyboard) {
     ['col-left', tt('tbl.col.left')], ['col', tt('tbl.col')],
     ['delrow', tt('tbl.delrow'), inHead], ['delcol', tt('tbl.delcol'), lastColumn], ['confirm', tt('tbl.del')]
   ];
-  const render = items => {
+  const render = (items, focus) => {
     pop.innerHTML = items.map(([act, label, disabled]) => `<button type="button" role="menuitem" data-tbl="${act}"${disabled ? ' disabled' : ''}${act === 'del' || act === 'confirm' ? ' class="danger"' : ''}>${label}</button>`).join('');
     placeTablePop(pop, btn);
-    if (keyboard) pop.querySelector('button:not(:disabled)').focus({preventScroll: true});
+    if (focus || keyboard) pop.querySelector(focus ? `[data-tbl="${focus}"]` : 'button:not(:disabled)').focus({preventScroll: true});
   };
   render(actions);
+  const navigate = pop.onkeydown;
+  pop.onkeydown = e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); else navigate(e); };
   pop.onclick = e => {
     const b = e.target.closest('[data-tbl]'); if (!b || b.disabled) return;
     const act = b.dataset.tbl;
-    if (act === 'confirm') { render([['del', tt('tbl.del.confirm')], ['back', tt('btn.cancel')]]); return; }
-    if (act === 'back') { render(actions); return; }
+    if (act === 'confirm') { render([['del', tt('tbl.del.confirm')], ['back', tt('btn.cancel')]], 'back'); return; }
+    if (act === 'back') { render(actions, 'confirm'); return; }
     closeColorPop(); tblAct(vis, cell, act);
   };
 }
@@ -16882,10 +17168,27 @@ function mdColorAt(ta) {
   while ((m = re.exec(v)) && m.index < p) { if (m[1]) depth.push(m[1]); else depth.pop(); }
   return depth[depth.length - 1] || null;
 }
+function mdColorableBlocks(body) {
+  registerCallouts();
+  const blocks = [];
+  let start = 0;
+  for (const token of marked.lexer(body)) {
+    const end = start + token.raw.length;
+    let protectedBlock = !['paragraph', 'text', 'heading', 'list', 'blockquote'].includes(token.type);
+    if (!protectedBlock) marked.walkTokens([token], t => {
+      if (['code', 'table', 'callout'].includes(t.type) || t.type === 'html' && t.block) protectedBlock = true;
+    });
+    if (!protectedBlock) blocks.push([start, end]);
+    start = end;
+  }
+  return blocks;
+}
 function mdColor(ta, c) {
   let s = ta.selectionStart, e = ta.selectionEnd; const v = ta.value;
   while (s < e && /\s/.test(v[s])) s++;
   while (e > s && /\s/.test(v[e - 1])) e--;
+  const blocks = mdColorableBlocks(v);
+  if (!blocks.some(([start, end]) => s === e ? s >= start && s <= end : s < end && e > start) && v.trim()) return;
   const open = c ? `<span class="tc-${c}">` : '';
   // the selection is exactly the inside of a coloured span → recolour or unwrap it
   const lm = v.slice(0, s).match(/<span class="tc-[a-z]+">$/), rm = v.slice(e).match(/^<\/span>/);
@@ -16904,14 +17207,44 @@ function mdColor(ta, c) {
     }
     const ph = tt('ed.ins.text'); return replaceRange(ta, s, e, open + ph + '</span>', s + open.length, s + open.length + ph.length);
   }
-  const sel = strip(v.slice(s, e));
-  const lines = sel.split('\n');
-  const t = lines.map(l => {
-    if (!c || !l.trim()) return l;
-    const m = l.match(/^(\s*(?:#{1,6} |[-*+] \[[ xX]\] |[-*+] |\d+\. |> )?)(.*?)(\s*)$/);
-    return m[2] ? m[1] + open + m[2] + '</span>' + m[3] : l;
-  }).join('\n');
-  replaceRange(ta, s, e, t, s, s + t.length);
+  let result = '', offset = s;
+  for (const [start, end] of blocks) {
+    if (end <= s || start >= e) continue;
+    const left = Math.max(start, s), right = Math.min(end, e);
+    result += v.slice(offset, left);
+    let at = left;
+    for (const piece of v.slice(left, right).split(/(?<=\n)/)) {
+      const row = piece.replace(/\n$/, ''), newline = piece.slice(row.length);
+      const fullStart = v.lastIndexOf('\n', at - 1) + 1;
+      const fullEnd = v.indexOf('\n', at);
+      const line = v.slice(fullStart, fullEnd < 0 ? v.length : fullEnd);
+      const prefix = line.match(/^(?:[ \t]*>[ \t]?)*[ \t]*(?:(?:#{1,6}|[-*+]|\d+[.)])[ \t]+(?:\[[ xX]\][ \t]+)?)?/)[0].length;
+      const keep = Math.max(0, Math.min(row.length, fullStart + prefix - at));
+      const selected = row.slice(keep);
+      // Не разрезаем синтаксис ссылок и форматирования и не окрашиваем inline-код.
+      let inlineOffset = fullStart + prefix;
+      const unsafe = marked.Lexer.lexInline(line.slice(prefix)).some(token => {
+        const start = inlineOffset, end = inlineOffset += token.raw.length;
+        return at < end && at + row.length > start &&
+          (token.type === 'codespan' || token.type !== 'text' && (at > start || at + row.length < end));
+      });
+      const partialSpan = [...line.matchAll(/<span class="tc-[a-z]+">.*?<\/span>/g)].some(match => {
+        const a = fullStart + match.index, b = a + match[0].length;
+        return at < b && at + row.length > a && (at > a || at + row.length < b);
+      });
+      if (/^\s*(?:=+|-+)\s*$/.test(line) || partialSpan || unsafe) {
+        result += piece;
+      } else {
+        const clean = strip(selected);
+        result += row.slice(0, keep) + (c ? clean.replace(/^(\s*)(.*?)(\s*)$/, (all, lead, text, trail) =>
+          text ? lead + open + text + '</span>' + trail : all) : clean) + newline;
+      }
+      at += piece.length;
+    }
+    offset = right;
+  }
+  result += v.slice(offset, e);
+  if (result !== v.slice(s, e)) replaceRange(ta, s, e, result, s, s + result.length);
 }
 
 // Подсказка про быструю вставку ссылки (выделил текст → «Вставить» с ссылкой в буфере → текст стал ссылкой): один раз, при первом нажатии на «Ссылка».
@@ -17197,6 +17530,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1 } = {}) {
   if (!ov) { ov = document.createElement('div'); ov.id = 'plan-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   else if (!ov.hidden) return;
   const trigger = document.activeElement;
+  const settingsTrigger = settingsControlSelector(trigger);
   document.body.append(ov);
   let pending = false;
   const P = S.plan || {}, pro = !!P.pro, guest = !!P.guest, canTrial = planOn() && !pro && !guest && !P.trialUsed, renew = kind === 'renew';
@@ -17228,7 +17562,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1 } = {}) {
   const close = () => {
     if (pending) return;
     ov.hidden = true; ov.innerHTML = '';
-    const target = trigger?.getClientRects().length && trigger !== document.body ? trigger : kind === 'notes' ? $('#new-note') : null;
+    const target = trigger?.getClientRects().length && trigger !== document.body ? trigger : settingsTrigger ? $(settingsTrigger, $('#prog')) : kind === 'notes' ? $('#new-note') : null;
     target?.focus({ preventScroll: true });
   };
   $('#plan-no').onclick = close;
@@ -19501,7 +19835,12 @@ function wireTrainPlus(root) {
 const THEMES = [['forest', tt('theme.forest'), 0], ['sea', tt('theme.sea'), 0], ['graphite', tt('theme.graphite'), 0], ['plum', tt('theme.plum'), 1], ['terra', tt('theme.terra'), 1], ['rose', tt('theme.rose'), 1], ['sepia', tt('theme.sepia'), 1]];
 const THEME_SW = {"forest": ["#f3f4ef", "#121513", "#2f6b55", "#7cc4a3"], "sea": ["#eef2f5", "#0f141a", "#1f6aa5", "#6fb2ec"], "plum": ["#f3f1f6", "#141218", "#6a4bb5", "#b39cf0"], "terra": ["#f6f1ea", "#17120f", "#b04f2a", "#f0956b"], "rose": ["#f7f0f1", "#171214", "#b4466b", "#f08fae"], "graphite": ["#f2f2f2", "#0b0b0b", "#2b2b2b", "#e6e6e6"], "sepia": ["#f1e7d0", "#1a160f", "#8a5a1f", "#d9a65e"]};   // [светлый фон, тёмный фон, акцент светлой, акцент тёмной]
 const proOn = () => plusOn();
-const lookPrefs = () => { const s = S.settings || {}; return { theme: s.theme || 'forest', mode: s.mode || 'system', oled: !!s.oled, skin: s.skin === 'play' ? 'play' : 'classic' }; };
+let appearancePending = null;
+const lookPrefs = () => {
+  const previous = appearancePending?.uid === S.uid ? appearancePending.previous : null;
+  const s = previous ? {...S.settings, ...previous} : S.settings || {};
+  return {theme: s.theme || 'forest', mode: s.mode || 'system', oled: !!s.oled, skin: s.skin === 'play' ? 'play' : 'classic'};
+};
 function effLook() {
   const p = lookPrefs(), t = THEMES.find(x => x[0] === p.theme), keep = proOn() || planOn();   // planOn без Pro — уже выбранное остаётся
   // ReteNote: тариф ещё не загружен (настройки приходят раньше) — цвета и чёрный фон те же, что были (aw.look), иначе мигает «Лес»
@@ -19534,6 +19873,7 @@ function lookPanelHtml() {
     <div class="opt-row u-mt10" ><span class="lbl u-mr6" >${tt('look.mode')}</span><div class="seg seg-wrap" id="look-mode">
       ${[['light', tt('look.light')], ['dark', tt('look.dark')], ['system', tt('look.system')]].map(([k, l]) => `<button type="button" data-look-mode="${k}" aria-pressed="${p.mode === k}">${l}</button>`).join('')}</div></div>
     <div class="lbl u-m16-8" >${tt('look.colors')}</div>
+    <p id="look-save-status" class="hint u-m0" role="status"${appearancePending ? '' : ' hidden'}>${appearancePending ? tt('look.saving') : ''}</p>
     <div class="swatches">${THEMES.filter(t => !t[2] || showPro).map(t => { const c = THEME_SW[t[0]];
       return `<button type="button" class="sw${lock(t) ? ' locked' : ''}" data-look-theme="${t[0]}" aria-pressed="${p.theme === t[0]}" title="${t[1]}">
         <span class="sw-c"><i style="--a:${c[0]}"><b style="--a:${c[2]}"></b></i><i style="--a:${c[1]}"><b style="--a:${c[3]}"></b></i></span>
@@ -19544,16 +19884,38 @@ function lookPanelHtml() {
     ${showPro ? (h => `<div class="look-oled"><label><input type="checkbox" id="look-oled" ${p.oled ? 'checked' : ''}> ${tt('look.oled')}</label>${pro || p.oled ? '' : ' <span class="pro">Pro</span>'}${h[0]}</div>${h[1]}`)(help(tt('look.oled.help'))) : ''}
   </section>`;
 }
+async function saveAppearance(patch, message) {
+  if (appearancePending || !S.db || !S.uid) return;
+  const uid = S.uid;
+  const previous = Object.fromEntries(Object.keys(patch).map(key => [key, S.settings[key]]));
+  appearancePending = {uid, previous};
+  const status = $('#look-save-status');
+  if (status) { status.hidden = false; status.textContent = tt('look.saving'); }
+  try {
+    const saved = await write(() => S.db.doc(`data/users/${uid}/settings`).set({...S.settings, ...patch}), message);
+    if (S.uid === uid) Object.assign(S.settings, saved ? patch : previous);
+  } finally {
+    appearancePending = null;
+    applyLook();
+    if (S.mode === 'prog') renderProg();
+  }
+}
+function saveLookTheme(theme) { return saveAppearance({theme}, tt('look.colors.saved')); }
 function wireLookPanel(root) {
   root.querySelectorAll('[data-look-home]').forEach(b => b.onclick = async () => { if (b.getAttribute('aria-pressed') === 'true') return; await saveSettings({ home: b.dataset.lookHome }, tt('look.home.saved')); renderProg(); });
   root.querySelectorAll('[data-look-skin]').forEach(b => b.onclick = async () => { if (b.getAttribute('aria-pressed') === 'true') return; await saveSettings({ skin: b.dataset.lookSkin }, tt('look.skin.saved')); applyLook(); renderProg(); });
   root.querySelectorAll('[data-look-mode]').forEach(b => b.onclick = async () => { await saveSettings({ mode: b.dataset.lookMode }, tt('look.mode.saved')); applyLook(); renderProg(); });
-  root.querySelectorAll('[data-look-theme]').forEach(b => b.onclick = async () => {
-    if (b.classList.contains('locked')) { showPlanDialog('themes'); return; }
+  root.querySelectorAll('[data-look-theme]').forEach(b => b.onclick = () => {
+    if (appearancePending) return;
+    const theme = b.dataset.lookTheme;
     if (b.getAttribute('aria-pressed') === 'true') return;
+    if (b.classList.contains('locked')) {
+      showPlanDialog('themes', null, {resume: () => saveLookTheme(theme)});
+      return;
+    }
     const cur = THEMES.find(t => t[0] === effLook().theme);
-    if (cur && cur[2] && !proOn() && !confirm(tt('look.change.ask', { theme: cur[1] }))) return;
-    await saveSettings({ theme: b.dataset.lookTheme }, tt('look.colors.saved')); applyLook(); renderProg();
+    if (cur && cur[2] && !proOn() && !confirm(tt('look.change.ask', {theme: cur[1]}))) return;
+    saveLookTheme(theme);
   });
   const sf = root.querySelector('#look-stagefs');
   if (sf) sf.onchange = () => saveSettings({ stagePerNote: sf.checked }, tt(sf.checked ? 'look.stagefs.on' : 'look.stagefs.off'));
@@ -19563,11 +19925,20 @@ function wireLookPanel(root) {
   if (tb) tb.onchange = async () => { await saveSettings({ trainBar: tb.checked }, tt(tb.checked ? 'look.trainbar.on' : 'look.trainbar.off')); };
   const o = root.querySelector('#look-oled');
   if (o) o.onchange = async () => {
-    if (o.checked && !proOn()) { o.checked = false; showPlanDialog('themes'); return; }   // выключить можно всегда, включить — с Pro
-    await saveSettings({ oled: o.checked }, tt(o.checked ? 'look.oled.on' : 'look.oled.off')); applyLook();
+    const enabled = o.checked;
+    o.checked = effLook().oled;
+    if (enabled && !proOn()) { showPlanDialog('themes', null, {resume: () => saveAppearance({oled: true}, tt('look.oled.on'))}); return; }
+    await saveAppearance({oled: enabled}, tt(enabled ? 'look.oled.on' : 'look.oled.off'));
   };
 }
 
+function settingsControlSelector(control) {
+  const attr = ['data-look-skin', 'data-look-home', 'data-look-mode', 'data-look-theme', 'data-edt']
+    .find(key => control?.hasAttribute(key));
+  if (attr) return `[${attr}="${CSS.escape(control.getAttribute(attr))}"]`;
+  if (control?.id && control.matches('#look-panel input, #ed-default-section, #ed-original-images')) return '#' + CSS.escape(control.id);
+  return null;
+}
 let renderedDataPanel = null;
 function renderProg() {
   const root = $('#prog');
@@ -19578,6 +19949,7 @@ function renderProg() {
       const attr = 'data-tm-' + key;
       return focused.hasAttribute(attr) ? { selector: `[${attr}="${CSS.escape(focused.getAttribute(attr))}"]` } : null;
     }).find(Boolean));
+  const settingSelector = root.contains(focused) ? settingsControlSelector(focused) : null;
   const backupFocus = focused?.id && focused.closest('#data-panel') ? focused.id : null;
   const sessionFocus = focused?.closest('#acc-sessions') && (focused.id
     ? '#' + CSS.escape(focused.id) : focused.dataset.session ? `[data-session="${CSS.escape(focused.dataset.session)}"]`
@@ -19640,6 +20012,10 @@ function renderProg() {
     wirePlanPanel(); wireDebugPanel(); wireAccountPanel(); wireGhPanel();
     if (!dataPanel) wireDataPanel();
     $('#install-go2') && ($('#install-go2').onclick = doInstall);
+  }
+  if (settingSelector && !focused.isConnected) {
+    const target = root.querySelector(settingSelector) || root.querySelector('#look-panel [data-look-theme][aria-pressed="true"]');
+    target?.focus({preventScroll: true});
   }
   if (sessionFocus) root.querySelector('#acc-sessions ' + sessionFocus)?.focus({ preventScroll: true });
   if (backupFocus) document.getElementById(backupFocus)?.focus({ preventScroll: true });
@@ -20144,7 +20520,7 @@ function guardCheck() {
   const hs = history.state, open = layerOpen();
   // Переход по истории Chromium может обойти CloseWatcher. Пока открыта форма
   // шаблона, на первой странице подстраховываем введённый текст записью истории.
-  if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #plan-ov[data-pending]')) return;
+  if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
@@ -20168,7 +20544,7 @@ function closeTopLayer() {
   // окна «Тариф», «Поделиться», «Перенести…», приглашение, история, обратная связь — по своей кнопке закрытия
   const dlgs = document.querySelectorAll('.help-overlay:not([hidden])'), dlg = dlgs[dlgs.length - 1];
   if (dlg?.id === 'ver-ov') { historyBackOrClose(); return true; }
-  if (dlg) { const c = dlg.querySelector('[data-tpl-back]:not([hidden]), [data-tpl-close]:not([hidden]), #tpl-cancel, #help-close, #plan-terms-back, #plan-no, #guest-no, #share-done, #move-no, #join-no, #ver-close'); if (c) c.click(); else dlg.hidden = true; return true; }
+  if (dlg) { const c = dlg.querySelector('[data-tpl-back]:not([hidden]), [data-tpl-close]:not([hidden]), #tpl-cancel, #help-close, #plan-terms-back, #plan-no, #guest-no, #share-done, #move-no, #join-no, #ver-close, [data-ps="no"], #img-gh-close'); if (c) c.click(); else dlg.hidden = true; return true; }
   if (S.editing) { const f = $('#edit-overlay #ed') || $('#ed'); if (f) { f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); return true; } }
   if (S.select) { setSelectMode(false); return true; }
   return false;
