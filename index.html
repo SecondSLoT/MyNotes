@@ -304,6 +304,9 @@ window.STR = {
   'sync.note.retry': 'Повторить',
   'sync.note.local': 'Не удалось записать правки на этом устройстве. Попробуй сохранить ещё раз',
   'sync.note.other_tab': 'Эта заметка ещё сохраняется в другой вкладке. Дождись синхронизации и попробуй снова',
+  'sync.note.conflicts': '{n} {n|конфликт|конфликта|конфликтов} синхронизации',
+  'sync.note.conflict.mine': 'Открыть мою версию',
+  'sync.note.conflict.original': 'Открыть исходную заметку',
   'sync.note.conflict': 'У заметки «{title}» появилась более свежая версия. Твоя правка сохранена рядом отдельной копией',
 
   // ===== Шапка, список заметок, окно справки
@@ -465,7 +468,8 @@ window.STR = {
   'sec.both.off': '«{section}»: только по вопросу',
   'sec.train.on': 'Тренировка включена для «{section}»',
   'sec.train.off': 'Тренировка выключена для «{section}»',
-  'pick.ph': 'Найти заметку…',
+  'pick.ph': 'Название заметки или раздела…',
+  'pick.more': 'Показать ещё',
   'pick.label': 'Найти заметку',
   'sort.title.sec': 'Сортировка в разделе',
   'note.tags': 'Теги заметки',
@@ -715,7 +719,8 @@ window.STR = {
   'pick.none': 'Ничего не нашлось',
   'pick.start': 'Начни вводить название заметки',
   'link.intrash': 'Эта заметка в корзине',
-  'link.gone': 'Заметка, на которую ведёт ссылка, удалена',
+  'link.open.trash': 'Открыть в корзине',
+  'link.gone': 'Заметка, на которую ведёт ссылка, недоступна',
   'reader.check': 'Отметить',
   'drill.one': 'Одна карточка',
 
@@ -841,6 +846,7 @@ window.STR = {
   'tb.color': 'Цвет текста',
   'tb.task': 'Чек-лист',
   'tb.quote': 'Цитата',
+  'tb.note.visual': 'Ссылка на заметку',
   'tb.note': 'Ссылка на заметку ([[ в тексте)',
   'tb.img': 'Изображение из папки img',
   'tb.table': 'Таблица',
@@ -869,7 +875,7 @@ window.STR = {
   'gh.err.status': 'ошибка {status}',
   'img.failed': 'Изображение не загрузилось: {why}',
   'link.note': 'Заметка: {title}',
-  'link.note.deleted': 'Заметка удалена',
+  'link.note.deleted': 'Заметка недоступна',
   'img.loading': 'Загружаю изображение…',
   'img.nospace': 'не хватает места',
   'img.notimg': 'это не изображение (подходят PNG, JPEG, WebP и GIF)',
@@ -1149,7 +1155,18 @@ window.STR = {
   'push.reminders': 'Запланированные напоминания',
   'push.reminders.empty': 'Запланированных напоминаний пока нет',
   'push.reminders.cancel': 'Отменить',
+  'push.reminder.changed': 'Напоминание уже изменилось в аккаунте. Проверь актуальное время перед отменой',
   'push.reminders.changed': 'Напоминание уже изменилось в аккаунте. Проверь обновлённый список',
+  'push.device.wait': 'Обновляем подключение уведомлений…',
+  'push.devices.limit': 'Подключено восемь браузеров. Отключи один из списка, чтобы добавить этот',
+  'push.devices.list': 'Подключённые браузеры',
+  'push.devices.current': 'Этот браузер',
+  'push.devices.other': 'Браузер {id} ({provider})',
+  'push.last.confirm': 'Это последний подключённый браузер. Запланированные напоминания не придут, если до их срока не подключить браузер. Отключить?',
+  'push.device.first': 'Включи уведомления хотя бы на одном устройстве, чтобы сохранить напоминание',
+  'push.save.wait': 'Сохраняем напоминание…',
+  'push.cancel.wait': 'Отменяем напоминание…',
+  'push.note.unavailable': 'Заметка из напоминания недоступна',
   'push.settings': 'Уведомления',
   'push.enable': 'Включить',
   'push.disable': 'Отключить',
@@ -1280,7 +1297,7 @@ window.STR = {
   'acc.m.last': 'Единственный способ входа отвязать нельзя — сначала привяжи другой',
   'acc.unlinked.password': 'Вход по почте и паролю отключён',
   'acc.unlinked': '{name} отвязан',
-  'acc.signout.pending': 'Есть неотправленные изменения ({n}) — при выходе они пропадут. Нажми «Выйти» ещё раз, чтобы выйти всё равно',
+  'acc.signout.pending': 'Есть неотправленные изменения ({n}). При выходе они пропадут. Можно остаться и дождаться синхронизации',
   'acc.del.pending': 'Удаляем аккаунт…',
   'acc.del.checking': 'Проверяем результат удаления…',
   'acc.del.unknown': 'Подтверждение удаления не получено. Проверь соединение и запроси результат ещё раз',
@@ -1428,6 +1445,9 @@ window.STR = {
   'install.go2': 'Установить приложение',
   'install.ios': 'На iPhone и iPad: нажми «Поделиться» {icon} в Safari и выбери «На экран „Домой“» — {app} откроется как приложение',
   'install.none': 'Кнопки установки нет — значит, приложение уже установлено или этот браузер не умеет устанавливать сайты (например, Firefox). В Chrome и Edge установка — в меню браузера («Установить приложение» или значок в адресной строке), на iPhone — в Safari: «Поделиться» → «На экран „Домой“»',
+  'install.wait': 'Ждём решения в окне установки браузера…',
+  'install.retry': 'Установка не завершена. Чтобы попробовать снова, выбери «Установить приложение» в меню браузера',
+  'install.installed': '✓ {app} установлен. Открой его через значок на устройстве',
   'install.title': 'Приложение',
 
   // ===== Импорт: ход и итог
@@ -3022,6 +3042,7 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .pick-list{display:flex;flex-direction:column;max-height:min(50vh,360px);overflow:auto}
 .pick-list button{flex-direction:column;align-items:flex-start !important;gap:2px !important}
 .pick-list button.on{background:var(--accent-soft)}
+.pick-list span,.pick-list small{overflow-wrap:anywhere;max-width:100%}
 .pick-list small{color:var(--faint);font-size:11.5px}
 .t-edit-btn{border:1px solid var(--line);background:var(--raised);color:var(--muted);border-radius:var(--rad-pill);padding:2px 10px;font:500 12px/1.6 var(--f-body);vertical-align:middle;margin-left:6px;cursor:pointer}
 .t-edit-btn:hover{color:var(--ink);border-color:var(--line-strong)}
@@ -3212,7 +3233,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .meter{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}.meter .ml{font-weight:500}.meter .mv{justify-self:end;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 .meter .help-t{grid-column:1/-1;margin:0}.meter .mb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.meter .mb i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .meter.warn .mb i{background:var(--hard)}.meter.warn .mv{color:var(--hard)}
-.sync-badge{cursor:pointer;font-size:12px;line-height:1;padding:5px 9px;border-radius:var(--rad-pill);background:var(--hard-soft);color:var(--hard);white-space:nowrap;align-self:center}
+.sync-badge{border:0;cursor:pointer;font-size:12px;line-height:1;padding:5px 9px;border-radius:var(--rad-pill);background:var(--hard-soft);color:var(--hard);white-space:nowrap;align-self:center}
 .note-sync-strip:not([hidden]){display:flex;align-items:center;gap:12px;justify-content:space-between;flex:none;padding:8px clamp(12px,3vw,24px);background:var(--surface);border-bottom:1px solid var(--line)}
 .note-sync-strip[data-issue]{background:var(--hard-soft);border-color:var(--hard)}
 .note-sync-strip .sync-copy{display:grid;gap:2px;font-size:13px;line-height:1.35;min-width:0}
@@ -4417,7 +4438,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   <header class="top">
     <div class="brand" aria-label="MyNotes">‹/›<span><b>My</b>Notes</span><span class="brand-pro" id="brand-pro" hidden>Pro</span></div>
     <span class="streak" id="streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.8 5.2 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.6.2 1.6 1 2.6 2 3 0-3.2-.6-5.6.8-8.4z"/></svg><b id="streak-n">0</b><span class="st-days" id="streak-d"></span></span>
-    <span class="sync-badge" id="sync-badge" role="status" hidden></span>
+    <button class="sync-badge" id="sync-badge" type="button" aria-live="polite" hidden></button>
     <button id="search-btn" class="top-btn" type="button" aria-expanded="false" aria-controls="search-box" title="Поиск по заметкам" aria-label="Поиск по заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="search-open-icon"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g><path class="search-close-icon" d="M6 6l12 12M18 6L6 18"/></svg></button>
     <nav class="modes" aria-label="Режим">
       <button id="m-lib" data-mode="lib" aria-pressed="true" title="Заметки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6"/></svg><span class="ml">Заметки</span></button>
@@ -4497,6 +4518,8 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
     <p class="hint" id="push-reminder-status" role="status"></p>
     <div class="bar">
       <button class="btn primary" id="push-reminder-save" type="submit">Сохранить</button>
+      <button class="btn" type="button" id="push-reminder-connect" hidden>Включить</button>
+      <button class="btn" type="button" id="push-reminder-retry" hidden>Попробовать снова</button>
       <button class="btn" id="push-reminder-cancel" type="button" hidden>Убрать напоминание</button>
       <button class="btn" type="submit" formmethod="dialog" formnovalidate>Закрыть</button>
     </div>
@@ -5352,17 +5375,18 @@ function parseQuery(q) {
 }
 function normPlain(n) { const p = plain(n); const c = plainCache.get(n.id); if (c.norm == null) c.norm = norm(p).replace(/\s+/g, ' '); return c.norm; }
 function countOcc(h, k, max) { let c = 0, i = h.indexOf(k); while (i >= 0 && c < max) { c++; i = h.indexOf(k, i + k.length); } return c; }
-function scoreNote(n, Q) {
+function scoreNote(n, Q, path = '') {
   const t = norm(n.title), tags = (n.tags || []).map(norm), b = normPlain(n);
   let score = 0;
   for (const p of Q.parts) {
     let inT = false, inG = false, inB = false, cnt = 0;
     if (p.kind === 'tag') inG = tags.some(x => x.startsWith(p.t));
     else { inT = t.includes(p.s); inG = tags.some(x => x.includes(p.s)); inB = b.includes(p.s); if (inB) cnt = countOcc(b, p.s, 6); }
-    const hit = inT || inG || inB;
+    const inPath = p.kind !== 'tag' && path.includes(p.s);
+    const hit = inT || inG || inB || inPath;
     if (p.neg) { if (hit) return 0; continue; }
     if (!hit) return 0;
-    score += (inT ? 8 : 0) + (inG ? 4 : 0) + (inB ? 1 + cnt * 0.4 : 0) + (p.kind === 'phrase' ? 3 : 0);
+    score += (inPath ? 1 : 0) + (inT ? 8 : 0) + (inG ? 4 : 0) + (inB ? 1 + cnt * 0.4 : 0) + (p.kind === 'phrase' ? 3 : 0);
     if (p.kind === 'word') {
       if (t.startsWith(p.s) || t.includes(' ' + p.s)) score += 2;  // matches at a word start in the title
       if (p.t !== p.s && (t.includes(p.t) || b.includes(p.t))) score += 1; // exact word form
@@ -5372,10 +5396,13 @@ function scoreNote(n, Q) {
   if (words.length > 1) { const whole = words.join(' '); if (t.includes(whole)) score += 6; else if (b.includes(whole)) score += 3; }
   return score;
 }
-function searchNotes(q) {
+function searchNotes(q, includeSection = false) {
   const Q = parseQuery(q); if (!Q) return null;
   const out = [];
-  for (const n of S.notes.values()) { const sc = scoreNote(n, Q); if (sc > 0) out.push({ n, sc }); }
+  const paths = new Map();
+  for (const n of S.notes.values()) {
+    if (includeSection && !paths.has(n.section)) paths.set(n.section, norm(secPath(n.section)));
+    const sc = scoreNote(n, Q, paths.get(n.section)); if (sc > 0) out.push({ n, sc }); }
   const idx = tree().idx;
   out.sort((a, b) => b.sc - a.sc || (idx.get(a.n.section) ?? 1e6) - (idx.get(b.n.section) ?? 1e6));
   return { terms: Q, list: out.map(x => x.n) };
@@ -6918,6 +6945,7 @@ const softBreaks = t => esc(t).replace(/[A-Za-z0-9_.]{16,}/g, w => w.replace(/([
 function sessionClass() { document.body.classList.toggle('in-session', S.mode === 'train' && !!S.train && !S.train.done); }
 function setMode(m) {
   const openingSettings = m === 'prog' && S.mode !== 'prog';
+  if (m !== 'prog') S.noteSignoutAsk = S.voiceSignoutAsk = false;
   delete document.documentElement.dataset.boot;
   S.mode = m; for (const x of ['lib', 'train', 'prog']) document.body.classList.toggle('mode-' + x, x === m);
   for (const b of document.querySelectorAll('.modes button[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
@@ -6925,6 +6953,7 @@ function setMode(m) {
   $('#search-box').style.visibility = m === 'lib' ? 'visible' : 'hidden';
   if (m === 'train') renderTrain();
   if (m === 'prog') {
+    if (openingSettings && pushSettings.uid === S.uid && !pushSettings.failure) pushSettings.loaded = false;
     renderProg();
     if (openingSettings) refreshOpenAccountSessions();
     loadPlan();
@@ -8043,6 +8072,10 @@ function accountPanelHtml() {
       <button class="btn" id="data-signout" ${A.deleting ? 'disabled' : ''}>${tt('acc.signout')}</button>
       ${window.NOTES_DELETE_ACCOUNT && !A.delAsk ? `<button class="btn danger" id="del-ask">${tt('acc.del')}</button>` : ''}
     </div>
+    ${S.noteSignoutAsk ? `<div class="del-account">
+      <p id="note-signout-warning" role="status">${tt('acc.signout.pending', { n: window.NOTES_PENDING?.() || 0 })}</p>
+      <div class="bar"><button class="btn danger" id="note-signout-yes" type="button" aria-describedby="note-signout-warning">${tt('voice.signout.confirm')}</button><button class="btn" id="note-signout-no" type="button">${tt('btn.cancel')}</button></div>
+    </div>` : ''}
     ${S.voiceSignoutAsk ? `<div class="del-account">
       <p id="voice-signout-message">${tt('voice.signout.warning')}</p>
       <div class="bar"><button class="btn danger" id="voice-signout-yes" type="button" aria-describedby="voice-signout-message">${tt('voice.signout.confirm')}</button><button class="btn" id="voice-signout-no" type="button" aria-describedby="voice-signout-message">${tt('btn.cancel')}</button></div>
@@ -8546,13 +8579,19 @@ function disableBackupReminder(keyboard) {
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const SHARE_ICO = '<svg class="share-ico" viewBox="0 0 24 24" aria-label="' + tt('install.share') + '"><path d="M12 15V4M8 7.5L12 3.5l4 4M7 10.5H5.5v10h13v-10H17"/></svg>';
-let installEvt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; renderInstallBar(); if (S.mode === 'prog' && $('#app-panel')) renderProg(); });
-window.addEventListener('appinstalled', () => { installEvt = null; store.set('installHint', { done: true }); renderInstallBar(); toast(tt('install.done')); });
+let installEvt = null, installBusy = false, installResult = '';
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installEvt = e; installResult = ''; refreshInstall();
+});
+window.addEventListener('appinstalled', () => {
+  installEvt = null; installResult = 'installed';
+  store.set('installHint', { done: true, installed: true });
+  refreshInstall(); toast(tt('install.done'));
+});
 // дни, когда сайт открывали: подсказку показываем не в первый же день, а с третьего
 (() => { const d = store.get('visitDays', []), t = today(); if (!d.includes(t)) store.set('visitDays', [...d, t].slice(-5)); })();
 function installMode() {
-  if (!window.NOTES_STANDALONE || isStandalone()) return null;
+  if (!window.NOTES_STANDALONE || isStandalone() || store.get('installHint', {}).installed) return null;
   return installEvt ? 'prompt' : isIOS() ? 'ios' : null;
 }
 function installHintDue() {
@@ -8561,18 +8600,46 @@ function installHintDue() {
   if (h.done || (h.snooze && h.snooze > today()) || store.get('visitDays', []).length < 3) return null;
   return m;
 }
-async function doInstall() {
-  const e = installEvt; if (!e) return;
-  e.prompt();
-  const r = await e.userChoice.catch(() => null);
-  if (r && r.outcome === 'accepted') { installEvt = null; store.set('installHint', { done: true }); }
-  renderInstallBar(); if ($('#app-panel')) renderProg();
+function refreshInstall(focusId) {
+  renderInstallBar();
+  const panel = $('#app-panel');
+  if (panel && S.mode === 'prog') {
+    const focused = panel.contains(document.activeElement);
+    panel.outerHTML = appPanelHtml();
+    const button = $('#install-go2');
+    if (button) button.onclick = doInstall;
+    if (focused || focusId === 'install-go2') (button || $('#install-status'))?.focus({ preventScroll: true });
+  }
+  if (focusId === 'install-go' && S.mode === 'lib') {
+    ($('#install-go') || $('#install-result') || $('#m-lib'))?.focus({ preventScroll: true });
+  }
+}
+async function doInstall(event) {
+  if (!installEvt || installBusy) return;
+  const source = event.currentTarget.id, e = installEvt;
+  installEvt = null; installBusy = true; installResult = '';
+  refreshInstall();
+  try {
+    await e.prompt();
+    const result = await e.userChoice;
+    if (installResult !== 'installed' && result?.outcome === 'accepted') {
+      installResult = 'accepted';
+      store.set('installHint', { done: true });
+    } else if (installResult !== 'installed' && !installEvt) installResult = 'retry';
+  } catch {
+    if (installResult !== 'installed' && !installEvt) installResult = 'retry';
+  } finally {
+    installBusy = false; refreshInstall(source);
+  }
 }
 function renderInstallBar() {
   const bar = $('#install-bar'); if (!bar) return;
   const m = installHintDue();
-  if (!m || !$('#backup-bar').hidden) { bar.hidden = true; bar.innerHTML = ''; return; }   // одна подсказка за раз, резервная копия важнее
-  bar.innerHTML = m === 'ios'
+  const recent = (installBusy || installResult === 'retry') && !store.get('installHint', {}).snooze;
+  if ((!m && !recent) || !$('#backup-bar').hidden) { bar.hidden = true; bar.innerHTML = ''; return; }   // одна подсказка за раз, резервная копия важнее
+  bar.innerHTML = installBusy || (!m && recent)
+    ? `<p id="install-result" tabindex="-1" role="status">${tt(installBusy ? 'install.wait' : 'install.retry')}</p><div class="bar"><button class="btn" type="button" id="install-later" ${installBusy ? 'disabled' : ''}>${tt('btn.ok')}</button></div>`
+    : m === 'ios'
     ? `<p>${tt('install.bar.ios', { icon: SHARE_ICO })}</p><div class="bar"><button class="btn" type="button" id="install-later">${tt('btn.ok')}</button></div>`
     : `<p>${tt('install.bar')}</p><div class="bar"><button class="btn primary" type="button" id="install-go">${tt('install.go')}</button><button class="btn" type="button" id="install-later">${tt('offer.skip')}</button></div>`;
   bar.hidden = false;
@@ -8581,11 +8648,16 @@ function renderInstallBar() {
 }
 function appPanelHtml() {
   const m = isStandalone() ? 'standalone' : installMode();
-  const body = m === 'standalone' ? `<p class="sub">${tt('install.standalone')}</p>`
-    : m === 'prompt' ? `<p class="sub">${tt('install.prompt')}</p><div class="bar u-mt10" ><button class="btn primary" type="button" id="install-go2">${tt('install.go2')}</button></div>`
-    : m === 'ios' ? `<p class="sub">${tt('install.ios', { icon: SHARE_ICO })}</p>`
-    : `<p class="sub">${tt('install.none')}</p>`;
-  return `<section class="panel" id="app-panel"><h3>${tt('install.title')}</h3>${body}</section>`;
+  const message = installBusy ? tt('install.wait')
+    : m === 'standalone' ? tt('install.standalone')
+    : installResult === 'installed' || store.get('installHint', {}).installed ? tt('install.installed')
+    : installResult === 'accepted' ? tt('install.done')
+    : m === 'prompt' ? tt('install.prompt')
+    : m === 'ios' ? tt('install.ios', { icon: SHARE_ICO })
+    : tt(installResult === 'retry' ? 'install.retry' : 'install.none');
+  const action = m === 'prompt' || installBusy
+    ? `<div class="bar u-mt10"><button class="btn primary" type="button" id="install-go2" ${installBusy ? 'disabled' : ''}>${tt('install.go2')}</button></div>` : '';
+  return `<section class="panel" id="app-panel"><h3>${tt('install.title')}</h3><p class="sub" id="install-status" role="status" tabindex="-1">${message}</p>${action}</section>`;
 }
 /* ---------- импорт из Evernote (.enex): файл = блокнот, папки = разделы, заметка = заметка ---------- */
 // MD5 — Evernote связывает изображение в тексте с вложением по MD5 его байтов (в WebCrypto MD5 нет)
@@ -9287,34 +9359,48 @@ function wireAccountPanel() {
     store.set('guestWarned', 0); store.set('guestBar', {});
     window.NOTES_GUEST_WIPE();
   });
-  $('#data-signout') && ($('#data-signout').onclick = async e => {
+  const requestSignout = async (e, confirmedNotes = false) => {
     // Неотправленные правки исчезнут с устройства. Состояние очереди аудио проверяем отдельно.
-    const n = window.NOTES_PENDING ? window.NOTES_PENDING() : 0;
-    if (n && !S.signoutAnyway) { S.signoutAnyway = true; toast(tt('acc.signout.pending', { n })); return; }
+    const n = window.NOTES_PENDING?.() || 0;
+    if (n && !confirmedNotes) {
+      S.noteSignoutAsk = true; renderProg(); $('#note-signout-no')?.focus(); return;
+    }
     if (S.voiceSignoutAsk) { $('#voice-signout-no')?.focus(); return; }
     const uid = S.uid, button = e.currentTarget;
     if (uid && window.NOTES_VOICE) {
       button.disabled = true;
       const pending = await voiceTx('readonly', st => st.count(voiceRange(uid)));
       button.disabled = false;
-      if (S.uid !== uid) return;
+      if (S.uid !== uid || S.mode !== 'prog') return;
+      if ((window.NOTES_PENDING?.() || 0) > n) {
+        S.noteSignoutAsk = true; renderProg(); $('#note-signout-no')?.focus(); return;
+      }
       if (pending) {
-        S.voiceSignoutAsk = true;
+        S.noteSignoutAsk = false; S.voiceSignoutAsk = true; S.signoutCheckedNotes = n;
         renderProg();
         $('#voice-signout-no')?.focus();
         return;
       }
     }
     window.NOTES_SIGN_OUT();
+  };
+  $('#data-signout') && ($('#data-signout').onclick = requestSignout);
+  $('#note-signout-yes') && ($('#note-signout-yes').onclick = e => requestSignout(e, true));
+  $('#note-signout-no') && ($('#note-signout-no').onclick = () => {
+    S.noteSignoutAsk = false; renderProg(); $('#data-signout')?.focus();
   });
   const signoutCancel = $('#voice-signout-no');
   if (signoutCancel) signoutCancel.onclick = () => {
-    S.voiceSignoutAsk = S.signoutAnyway = false;
+    S.voiceSignoutAsk = S.noteSignoutAsk = false;
     renderProg();
     $('#data-signout')?.focus();
   };
   const signoutConfirm = $('#voice-signout-yes');
   if (signoutConfirm) signoutConfirm.onclick = () => {
+    if ((window.NOTES_PENDING?.() || 0) > S.signoutCheckedNotes) {
+      S.voiceSignoutAsk = false; S.noteSignoutAsk = true;
+      renderProg(); $('#note-signout-no')?.focus(); return;
+    }
     signoutConfirm.disabled = true;
     window.NOTES_SIGN_OUT();
   };
@@ -9735,7 +9821,7 @@ function sectionMenuAnchor(menu) {
 }
 function closeMenu(refocus) {
   if (!S.menu) return;
-  const { id, kind, anchor, mode } = S.menu;
+  const { id, kind, anchor, mode, onClose } = S.menu;
   S.menu = null; menuEl.hidden = true;
   if (kind === 'backup') {
     anchor.setAttribute('aria-expanded', 'false');
@@ -9745,6 +9831,7 @@ function closeMenu(refocus) {
   if (kind === 'bulk' && refocus) {
     (anchor.isConnected ? anchor : $(`#bulkbar [data-bulk="${mode}"]`))?.focus({ preventScroll: true });
   }
+  if (kind === 'pick') { menuEl.style.maxHeight = ''; menuEl.style.overflowY = ''; onClose?.(); }
   if (kind) return;
   const trigger = anchor.matches('[data-more]') && anchor.isConnected
     ? anchor : $('#items').querySelector(`[data-more="${CSS.escape(id)}"]`);
@@ -9894,14 +9981,16 @@ function renderMenu() {
   const M = S.menu; if (!M) return;
   if (M.kind === 'sec') { renderSecMenu(); return; }
   if (M.kind === 'pick') {
-    menuEl.innerHTML = `<form class="pick" id="pick-form"><input id="pick-q" placeholder="${tt('pick.ph')}" autocomplete="off" aria-label="${tt('pick.label')}"><div class="pick-list" id="pick-list"></div></form>`;
-    renderPickList(); placeMenu(M.anchor);
+    menuEl.innerHTML = `<form class="pick" id="pick-form"><input id="pick-q" placeholder="${tt('pick.ph')}" autocomplete="off" aria-label="${tt('pick.label')}" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="pick-list">
+      <div class="pick-list" id="pick-list" role="listbox" aria-label="${tt('pick.label')}"></div><p id="pick-status" class="ask u-muted" role="status" hidden></p>
+      <button type="button" data-act="pick-more" hidden>${tt('pick.more')}</button></form>`;
+    renderPickList();
     const q = $('#pick-q'); q.focus();
-    q.oninput = () => { M.q = q.value; M.i = 0; renderPickList(); };
+    q.oninput = () => { M.q = q.value; M.i = 0; M.limit = 40; renderPickList(); };
     q.onkeydown = e => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = M.res?.length || 0; if (n) { M.i = (M.i + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; renderPickList(); $('#pick-list .on')?.scrollIntoView({ block: 'nearest' }); } }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = M.res?.length || 0; if (n) { M.i = (M.i + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; if (M.i >= M.limit) M.limit = M.i + 1; renderPickList(); $('#pick-list .on')?.scrollIntoView({ block: 'nearest' }); } }
     };
-    $('#pick-form').onsubmit = e => { e.preventDefault(); const n = M.res?.[M.i]; if (n) { const f = M.onPick; closeMenu(); f(n); } };
+    $('#pick-form').onsubmit = e => { e.preventDefault(); const n = M.res?.[M.i]; if (n) { chooseNote(n); } };
     return;
   }
   if (M.kind === 'sort') {
@@ -9997,7 +10086,14 @@ menuEl.addEventListener('click', async e => {
   const id = S.menu.id; const act = b.dataset.act;
   if (S.menu.kind === 'bulk') { bulkMenuAct(act, b); return; }
   if (S.menu.kind === 'backup') { if (act === 'backup-off') disableBackupReminder(e.detail === 0); return; }
-  if (S.menu.kind === 'pick') { if (act === 'pick') { const n = S.notes.get(b.dataset.id); const f = S.menu.onPick; closeMenu(); if (n) f(n); } return; }
+  if (S.menu.kind === 'pick') {
+    if (act === 'pick') chooseNote(S.notes.get(b.dataset.id));
+    if (act === 'pick-more') {
+      const M = S.menu; M.i = M.limit; M.limit += 40;
+      renderPickList(); $('#pick-q').focus(); $('#pick-list .on')?.scrollIntoView({ block: 'nearest' });
+    }
+    return;
+  }
   if (S.menu.kind === 'sort') { if (act === 'sort-set') { const sec = S.menu.id; closeMenu(); setSortMode(sec, b.dataset.sort); } return; }
   if (S.menu.kind === 'sec') {
     if (act === 'sec-rename') { S.menu.mode = 'rename'; renderMenu(); }
@@ -10067,7 +10163,7 @@ menuEl.addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'Escape' && S.menu?.export) { e.preventDefault(); e.stopPropagation(); backFromExport(); return; }
-  if (e.target.matches('input[type=text], input:not([type])')) { if (e.key === 'Escape') { e.preventDefault(); closeMenu(); } return; }
+  if (e.target.matches('input[type=text], input:not([type])')) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); } return; }
   const items = [...menuEl.querySelectorAll('button')]; const i = items.indexOf(document.activeElement);
   if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length]?.focus(); }
   if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
@@ -10089,11 +10185,12 @@ window.addEventListener('contextmenu', e => { if (swallowClick) { e.preventDefau
 window.addEventListener('resize', () => { if (menuEl.querySelector('form')) { if (S.menu) renderMenuPositionOnly(); return; } closeMenu(); });
 function renderMenuPositionOnly() {
   const M = S.menu, anchor = M.kind === 'sec' ? sectionMenuAnchor(M) : M.anchor;
-  if (anchor?.isConnected) placeMenu(anchor);
+  if (M.kind === 'pick') placeNotePicker();
+  else if (anchor?.isConnected) placeMenu(anchor);
 }
 $('#items').addEventListener('scroll', () => {
   // При тапе браузер может прокрутить список к кнопке и доставить событие уже после открытия меню.
-  if (S.menu && S.menu.listScroll !== $('#items').scrollTop) closeMenu();
+  if (S.menu && S.menu.kind !== 'pick' && S.menu.listScroll !== $('#items').scrollTop) closeMenu();
 }, { passive: true });
 
 async function saveRename() {
@@ -10368,6 +10465,8 @@ function pushPanelHtml() {
       <button class="btn" type="button" id="push-device-test" disabled>${tt('push.test.display')}</button>
     </div>
     <p class="hint" id="push-test-status" role="status" hidden></p>
+    <button class="btn" type="button" id="push-device-retry" hidden>${tt('tr.exact.retry')}</button>
+    <details id="push-devices" hidden><summary>${tt('push.devices.list')}</summary><ul class="push-reminders" id="push-devices-list"></ul></details>
     <h4 id="push-reminders-title" tabindex="-1">${tt('push.reminders')}</h4>
     <p class="hint" id="push-reminders-status" role="status"></p>
     <ul class="push-reminders" id="push-reminders" aria-labelledby="push-reminders-title"></ul>
@@ -10375,88 +10474,154 @@ function pushPanelHtml() {
   </section>`;
 }
 
+const pushSettings = { uid: null };
+let pushTestResult;
+function showPushTestResult(result) {
+  if (!['requested', 'failed'].includes(result?.status) || result.time < (pushSettings.testAt || 0)) return;
+  if (pushTestResult && result.time < pushTestResult.time) return;
+  pushTestResult = result;
+  const status = $('#push-test-status');
+  if (!status || !S.plan?.pushTestKey) return;
+  status.textContent = tt(result.status === 'requested' ? 'push.test.requested' : 'push.test.failedDisplay',
+    { time: new Date(result.time).toLocaleString('ru-RU') });
+  status.hidden = false;
+}
+navigator.serviceWorker?.addEventListener('message', event => {
+  if (event.data?.type === 'retenote-push-test') showPushTestResult(event.data);
+});
+async function pushManagerReady() {
+  let reg = await navigator.serviceWorker?.getRegistration();
+  if (reg?.installing && !reg.active) reg = await navigator.serviceWorker.ready;
+  return reg?.active && window.Notification ? reg.pushManager : null;
+}
+async function connectPush(manager, subscription, uid) {
+  if (!manager || Notification.permission === 'denied' ||
+      (Notification.permission === 'default' && await Notification.requestPermission() !== 'granted'))
+    throw new Error(tt('push.test.unavailable'));
+  if (S.uid !== uid || !S.plan?.pushTestKey) return null;
+  const key = S.plan.pushTestKey.replace(/-/g, '+').replace(/_/g, '/');
+  const applicationServerKey = Uint8Array.from(atob(key + '='), c => c.charCodeAt(0));
+  if (subscription) {
+    await subscription.unsubscribe();
+    if (await manager.getSubscription()) throw new Error(tt('push.subscription.restart'));
+  }
+  const sub = await manager.subscribe({ userVisibleOnly: true, applicationServerKey });
+  await window.NOTES_PUSH.device('enable', { subscription: sub.toJSON() });
+  return sub;
+}
+
 function wirePushPanel(root) {
   const panel = root.querySelector('#push-panel');
   if (!panel) return;
+  if (pushSettings.uid !== S.uid) {
+    Object.assign(pushSettings, { uid: S.uid, busy: '', message: '', testAt: 0, loading: false, loaded: false, failure: '', manager: null, subscription: null, devices: [], connected: false });
+    pushTestResult = null;
+  }
+  const uid = S.uid;
   const toggle = panel.querySelector('#push-device-toggle'), test = panel.querySelector('#push-device-test');
   const state = panel.querySelector('#push-device-state'), status = panel.querySelector('#push-test-status');
+  const retry = panel.querySelector('#push-device-retry'), devicesPanel = panel.querySelector('#push-devices');
+  const devicesList = panel.querySelector('#push-devices-list');
+  const current = () => panel.isConnected && S.uid === uid && !!S.plan?.pushTestKey;
+  const P = pushSettings;
   wireReminderList(panel);
-  const uid = S.uid;
-  let manager, subscription, connected = false;
   function refresh() {
-    toggle.textContent = tt(connected ? 'push.disable' : 'push.enable');
+    if (!current()) return;
+    const { busy, loading, failure, manager, connected, devices } = P;
     const denied = window.Notification?.permission === 'denied';
-    toggle.disabled = !manager;
-    test.disabled = !connected || denied;
-    state.textContent = tt(!manager || denied ? 'push.test.unavailable' : connected ? 'push.enabled' : 'push.disabled');
+    toggle.textContent = tt(connected ? 'push.disable' : 'push.enable');
+    toggle.disabled = !!(busy || loading || failure || !manager);
+    test.disabled = !!(busy || loading || !connected || denied);
+    retry.hidden = !failure;
+    retry.disabled = loading || !!busy;
+    state.textContent = busy ? tt('push.device.wait') : loading ? tt('loading') : failure ||
+      tt(!manager || denied ? 'push.test.unavailable' : connected ? 'push.enabled'
+        : devices.length >= 8 ? 'push.devices.limit' : 'push.disabled');
+    devicesPanel.hidden = !devices.length;
+    if (!connected && devices.length >= 8) toggle.disabled = true;
+    devicesList.innerHTML = devices.map(({id, provider, current}) =>
+      `<li><b id="push-device-${esc(id)}">${esc(current ? tt('push.devices.current') : tt('push.devices.other', { id: id.slice(-5), provider }))}</b>
+      ${current ? '' : `<button class="btn" type="button" data-push-revoke="${esc(id)}" aria-describedby="push-device-${esc(id)}" ${busy || loading ? 'disabled' : ''}>${tt('push.disable')}</button>`}</li>`).join('');
+    if (devices.length >= 8 && !connected) devicesPanel.open = true;
+    if (pushTestResult) showPushTestResult(pushTestResult);
+    else { status.hidden = !pushSettings.message; status.textContent = pushSettings.message; }
   }
-  async function updateStatus() {
-    const last = await window.caches?.match('/api/local-push-status', { cacheName: 'retenote-push-pilot' })
-      .then(r => r?.json()).catch(() => null);
-    if (!last || !['requested', 'failed'].includes(last.status)) return;
-    status.textContent = tt(last.status === 'requested' ? 'push.test.requested' : 'push.test.failedDisplay',
-      { time: new Date(last.time).toLocaleString('ru-RU') });
-    status.hidden = false;
-  }
-  updateStatus();
-  (async () => {
+  async function load(restoreFocus = false) {
+    if (S.uid !== uid || P.loading || P.busy) return;
+    P.failure = ''; P.loading = true; P.draw?.();
     try {
-      let reg = await navigator.serviceWorker?.getRegistration();
-      if (reg?.installing && !reg.active) reg = await navigator.serviceWorker.ready;
-      if (!reg?.active || !reg.pushManager || !window.Notification) { refresh(); return; }
-      const sub = await reg.pushManager.getSubscription();
-      if (!panel.isConnected || S.uid !== uid) return;
-      const result = sub && await window.NOTES_PUSH.device('status', { endpoint: sub.endpoint });
-      manager = reg.pushManager;
-      subscription = sub;
-      connected = !!result?.connected;
-      refresh();
+      const manager = await pushManagerReady();
+      const subscription = await manager?.getSubscription();
+      if (S.uid !== uid) return;
+      const result = await window.NOTES_PUSH.device('list', { endpoint: subscription?.endpoint });
+      if (S.uid !== uid) return;
+      const devices = result.devices || [];
+      Object.assign(P, { manager, subscription, devices, connected: devices.some(device => device.current) });
     } catch (error) {
-      state.textContent = tt('push.test.failed', { why: error.message });
-    }
-  })();
-  async function act(action) {
-    if (!S.plan?.pushTestKey || S.uid !== uid || S.pushDeviceBusy) return;
-    S.pushDeviceBusy = true;
-    toggle.disabled = test.disabled = true;
-    try {
-      if (action === 'enable') {
-        if (Notification.permission === 'denied' ||
-            (Notification.permission === 'default' && await Notification.requestPermission() !== 'granted')) {
-          toast(tt('push.test.unavailable')); return;
-        }
-        if (S.uid !== uid || !S.plan?.pushTestKey) return;
-        const key = S.plan.pushTestKey.replace(/-/g, '+').replace(/_/g, '/');
-        const applicationServerKey = Uint8Array.from(atob(key + '='), c => c.charCodeAt(0));
-        // Если браузер ещё хранит отключённую на сервере подписку, subscribe вернёт её снова.
-        if (subscription) {
-          await subscription.unsubscribe();
-          subscription = await manager.getSubscription();
-          if (subscription) {
-            toast(tt('push.subscription.restart')); return;
-          }
-        }
-        subscription = await manager.subscribe({ userVisibleOnly: true, applicationServerKey });
-        await window.NOTES_PUSH.device('enable', { subscription: subscription.toJSON() });
-        connected = true;
-        status.hidden = true;
-      } else {
-        const result = await window.NOTES_PUSH.device(action, { endpoint: subscription.endpoint });
-        if (action === 'disable') {
-          connected = false;
-          status.hidden = true;
-          if (await subscription.unsubscribe().catch(() => false)) subscription = null;
-        } else {
-          connected = result.connected;
-          status.hidden = false;
-          status.textContent = tt(result.accepted ? 'push.test.display.requested' : 'push.subscription.expired');
+      if (S.uid === uid) P.failure = tt('push.test.failed', { why: error.message });
+    } finally {
+      if (S.uid === uid) {
+        P.loading = false; P.loaded = true; P.draw?.();
+        if (restoreFocus && S.mode === 'prog') {
+          const button = P.failure ? $('#push-device-retry') : $('#push-device-toggle:enabled') || $('#push-device-state');
+          button?.focus({ preventScroll: true });
         }
       }
-    } catch (error) { toast(tt('push.test.failed', { why: error.message })); }
-    finally { S.pushDeviceBusy = false; refresh(); }
+    }
   }
-  toggle.onclick = () => act(connected ? 'disable' : 'enable');
+  retry.onclick = () => load(true);
+  window.caches?.match('/api/local-push-status', { cacheName: 'retenote-push-pilot' })
+    .then(r => r?.json()).then(result => { if (current()) showPushTestResult(result); }).catch(() => {});
+
+  async function act(action, id) {
+    if (!current() || P.busy || P.loading) return;
+    pushSettings.busy = action;
+    if (action === 'test') { pushSettings.testAt = Date.now(); pushTestResult = null; pushSettings.message = ''; }
+    P.draw?.();
+    try {
+      if (action === 'enable') {
+        const subscription = await connectPush(P.manager, P.subscription, uid);
+        if (!subscription || S.uid !== uid) return;
+        P.subscription = subscription; P.connected = true; pushSettings.message = '';
+      } else {
+        const payload = id ? { id } : { endpoint: P.subscription?.endpoint };
+        let result = await window.NOTES_PUSH.device(action, { ...payload, protectLast: true });
+        if (result.confirmation && S.uid === uid && confirm(tt('push.last.confirm'))) {
+          result = await window.NOTES_PUSH.device(action, payload);
+        }
+        if (S.uid !== uid) return;
+        if (action === 'disable' && !result.confirmation) {
+          P.connected = false; pushSettings.message = ''; pushTestResult = null;
+          if (await P.subscription?.unsubscribe().catch(() => false)) P.subscription = null;
+        }
+        if (action === 'test') {
+          P.connected = result.connected;
+          if (!pushTestResult) pushSettings.message = tt(result.accepted ? 'push.test.display.requested' : 'push.subscription.expired');
+        }
+      }
+    } catch (error) {
+      if (S.uid === uid) {
+        pushTestResult = null; pushSettings.message = tt('push.test.failed', { why: error.message }); toast(pushSettings.message);
+      }
+    } finally {
+      if (S.uid === uid) {
+        pushSettings.busy = '';
+        window.dispatchEvent(new CustomEvent('notes-push-device', { detail: { refocus: action === 'revoke' } }));
+      }
+    }
+  }
+  toggle.onclick = () => act(P.connected ? 'disable' : 'enable');
   test.onclick = () => act('test');
+  devicesList.onclick = event => {
+    const id = event.target.closest('[data-push-revoke]')?.dataset.pushRevoke;
+    if (id) act('revoke', id);
+  };
+  if (pushSettings.onDevice) window.removeEventListener('notes-push-device', pushSettings.onDevice);
+  pushSettings.onDevice = event => { if (current()) load(event.detail?.refocus && S.mode === 'prog'); };
+  window.addEventListener('notes-push-device', pushSettings.onDevice);
+  state.tabIndex = -1;
+  P.draw = refresh; refresh();
+  if (!P.loaded) load();
 }
 
 const reminderDialog = $('#push-reminder-dialog');
@@ -10465,7 +10630,7 @@ function wireReminderList(panel) {
   const retry = panel.querySelector('#push-reminders-retry'), uid = S.uid;
   const current = () => panel.isConnected && S.uid === uid && !!S.plan?.pushTestKey;
   async function load(focusIndex, message = '', changedNote = '') {
-    retry.hidden = true;
+    retry.hidden = true; retry.disabled = true;
     status.textContent = tt('loading');
     try {
       const { items } = await window.NOTES_PUSH.reminders();
@@ -10481,7 +10646,7 @@ function wireReminderList(panel) {
     } catch (error) {
       if (!current()) return;
       status.textContent = tt('push.test.failed', { why: error.message });
-      retry.hidden = false;
+      retry.hidden = false; retry.disabled = false;
       if (focusIndex != null) retry.focus();
     }
   }
@@ -10491,6 +10656,7 @@ function wireReminderList(panel) {
     if (!button || !current() || button.disabled) return;
     const buttons = [...list.querySelectorAll('button')], index = buttons.indexOf(button);
     buttons.forEach(el => { el.disabled = true; });
+    status.textContent = tt('push.cancel.wait');
     try {
       const { cancelled } = await window.NOTES_PUSH.reminder('DELETE', button.dataset.reminderNote, Number(button.dataset.reminderDue));
       if (!current()) return;
@@ -10513,7 +10679,11 @@ async function openReminder(note, anchor) {
   if (!reminderAvailable(note) || reminderDialog.open) return;
   const form = $('#push-reminder-form'), dateField = $('#push-reminder-date'), timeField = $('#push-reminder-time');
   const status = $('#push-reminder-status'), save = $('#push-reminder-save'), cancel = $('#push-reminder-cancel');
-  let savedFields;
+  const retry = $('#push-reminder-retry'), connect = $('#push-reminder-connect');
+  const uid = S.uid;
+  let savedFields, savedDue, hasDevices = true;
+  const current = () => reminderDialog.open && form.onsubmit === submit && S.uid === uid;
+  const hint = () => tt(hasDevices ? 'push.devices' : 'push.device.first');
   const setFields = value => {
     const date = new Date(value);
     const two = n => String(n).padStart(2, '0');
@@ -10526,25 +10696,38 @@ async function openReminder(note, anchor) {
   timeField.removeAttribute('aria-invalid');
   form.oninput = event => {
     event.target.removeAttribute('aria-invalid');
-    status.textContent = tt('push.devices');
+    status.textContent = hint();
   };
-  cancel.hidden = true;
+  cancel.hidden = retry.hidden = connect.hidden = true;
   status.textContent = tt('loading');
-  reminderDialog.onclose = () => anchor?.focus({ preventScroll: true });
+  reminderDialog.onclose = () => (anchor?.isConnected ? anchor : $('#push-reminder-open'))?.focus({ preventScroll: true });
   const close = $('#push-reminder-close');
   close.disabled = false;
   reminderDialog.oncancel = event => { if (close.disabled) event.preventDefault(); };
   reminderDialog.showModal();
 
+  function pending(wait) {
+    dateField.disabled = timeField.disabled = close.disabled = save.disabled = cancel.disabled = connect.disabled = wait;
+  }
   async function change(method, due) {
-    dateField.disabled = timeField.disabled = close.disabled = save.disabled = cancel.disabled = true;
+    const button = method === 'DELETE' ? cancel : save;
+    pending(true);
+    status.textContent = tt(method === 'DELETE' ? 'push.cancel.wait' : 'push.save.wait');
     try {
-      await window.NOTES_PUSH.reminder(method, note.id, due);
+      const result = await window.NOTES_PUSH.reminder(method, note.id, due);
+      if (!current()) return;
+      if (method === 'DELETE' && !result.cancelled) {
+        await load(true, tt('push.reminder.changed'));
+        return;
+      }
       reminderDialog.close();
       toast(tt(method === 'DELETE' ? 'push.test.cancelled' : 'push.test.scheduled'));
     } catch (error) {
+      if (!current()) return;
+      pending(false);
       status.textContent = tt('push.test.failed', { why: error.message });
-    } finally { dateField.disabled = timeField.disabled = close.disabled = save.disabled = cancel.disabled = false; }
+      button.focus();
+    }
   }
   const submit = event => {
     if (event.submitter?.formMethod === 'dialog') return;
@@ -10579,21 +10762,47 @@ async function openReminder(note, anchor) {
     change('POST', local.getTime());
   };
   form.onsubmit = submit;
-  cancel.onclick = () => change('DELETE');
-  try {
-    const { due } = await window.NOTES_PUSH.reminder('GET', note.id);
-    if (!reminderDialog.open || form.onsubmit !== submit) return;
-    if (due) {
-      setFields(due);
-      savedFields = { date: dateField.value, time: timeField.value };
+  cancel.onclick = () => { if (!cancel.disabled && savedDue) change('DELETE', savedDue); };
+  async function load(focus = false, message = '') {
+    retry.hidden = true; retry.disabled = true;
+    dateField.disabled = timeField.disabled = save.disabled = cancel.disabled = connect.disabled = true;
+    status.textContent = tt('loading');
+    try {
+      const result = await window.NOTES_PUSH.reminder('GET', note.id);
+      if (!current()) return;
+      savedDue = result.due;
+      hasDevices = result.hasDevices !== false;
+      if (savedDue || message) setFields(savedDue || Date.now() + 3600000);
+      savedFields = savedDue ? { date: dateField.value, time: timeField.value } : null;
+      cancel.hidden = !savedDue;
+      connect.hidden = hasDevices;
+      pending(false);
+      status.textContent = message || hint();
+      if (focus) (message && savedDue ? cancel : dateField).focus();
+    } catch (error) {
+      if (!current()) return;
+      close.disabled = false;
+      status.textContent = tt('push.test.failed', { why: error.message });
+      retry.hidden = false; retry.disabled = false; retry.focus();
     }
-    cancel.hidden = !due;
-    dateField.disabled = timeField.disabled = save.disabled = false;
-    status.textContent = tt('push.devices');
-  } catch (error) {
-    if (form.onsubmit !== submit) return;
-    status.textContent = tt('push.test.failed', { why: error.message });
   }
+  retry.onclick = () => load(true);
+  connect.onclick = async () => {
+    pending(true); status.textContent = tt('push.device.wait');
+    try {
+      const manager = await pushManagerReady();
+      const sub = await connectPush(manager, await manager?.getSubscription(), uid);
+      if (!sub || !current()) return;
+      hasDevices = true; connect.hidden = true;
+      status.textContent = hint();
+      window.dispatchEvent(new Event('notes-push-device'));
+    } catch (error) {
+      if (current()) status.textContent = tt('push.test.failed', { why: error.message });
+    } finally {
+      if (current()) { pending(false); (connect.hidden ? save : connect).focus(); }
+    }
+  };
+  await load();
 }
 function setupHits(box, anchor) {
   const marks = [...box.querySelectorAll('#md mark')];
@@ -10629,7 +10838,7 @@ function renderTrashed(box, n) {
     <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body) : `<p class="hint">${tt('note.empty')}</p>`}</div>`;
   enhance($('#md'), null);
   addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
-  $('#back').onclick = () => $('#lib').classList.remove('reading');
+  $('#back').onclick = () => S.headingVisit ? backFromHeading() : returnFromNote(n.id);
   $('#tr-restore') && ($('#tr-restore').onclick = () => restoreNotes([n.id]));
   $('#tr-purge') && ($('#tr-purge').onclick = event => askPurge([n.id], event.currentTarget));
 }
@@ -10957,7 +11166,7 @@ function renderReader(scrollTop) {
   $('#pin') && ($('#pin').onclick = () => togglePin(n.id));
   if (canEdit) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
   $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
-  { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button type="button" data-bl="${esc(x.id)}">${esc(x.title)} <small>${esc(secPath(x.section))}</small></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id); }; } }
+  { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button type="button" data-bl="${esc(x.id)}">${esc(x.title)} <small>${esc(secPath(x.section))}</small></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id, undefined, b); }; } }
   wireChecklist(md, n);
   if (A) {
     const block = match?.block >= 0 ? match.block : A.block;
@@ -11223,26 +11432,69 @@ function confirmHeadingRemoval(id, before, after) {
     null, id, after) || confirm(tt('link.heading.warn'));
 }
 
+const backlinkCache = new WeakMap();
 function backlinks(id) {
-  const key = '#note:' + id; const out = [];
-  for (const n of S.notes.values()) if (n.id !== id && (n.body || '').includes(key)) out.push(n);
-  const idx = tree().idx; return out.sort((a, b) => (idx.get(a.section) ?? 1e6) - (idx.get(b.section) ?? 1e6) || a.title.localeCompare(b.title, 'ru'));
+  const out = [];
+  for (const note of S.notes.values()) {
+    if (note.id === id || !note.body?.includes('#note:')) continue;
+    let cached = backlinkCache.get(note);
+    if (cached?.body !== note.body) {
+      const targets = new Set();
+      marked.walkTokens(marked.lexer(note.body), token => {
+        if (token.type === 'link') {
+          const target = noteLinkId(token.href);
+          if (target) targets.add(target);
+        }
+      });
+      cached = { body: note.body, targets };
+      backlinkCache.set(note, cached);
+    }
+    if (cached.targets.has(id)) out.push(note);
+  }
+  const idx = tree().idx;
+  return out.sort((a, b) => (idx.get(a.section) ?? 1e6) - (idx.get(b.section) ?? 1e6) || a.title.localeCompare(b.title, 'ru'));
+}
+const noteLinkSources = () => document.querySelectorAll('#md a, .art-note a, .backlinks button');
+function noteLinkVisit(id, from, fragment, source) {
+  if (!from || (!fragment && from === id)) return null;
+  const previous = S.headingVisit;
+  return { fragment, from, section: S.section, top: $('#reader').scrollTop,
+    source: [...noteLinkSources()].indexOf(source), article: S.article, previous, previousBack: S.linkBack,
+    history: NAV.ready && (S.article || history.state?.nav?.n === from) && !(id === from && previous?.fragment === fragment) };
+}
+function startNoteLinkVisit(visit) {
+  if (S.article && visit && history.state?.nav && !NAV.popping) {
+    history.replaceState({...history.state, nav: {...navNow(), n: visit.from}}, '');
+  }
+  S.headingVisit = visit;
+  S.linkBack = visit?.from || null;
+  S.article = false; $('#read-all')?.setAttribute('aria-pressed', 'false');
+}
+function openLinkedTrash(id, visit = null) {
+  if (!S.trash.has(id)) { toast(tt('link.gone')); return; }
+  if (S.mode !== 'lib') setMode('lib');
+  if (STAGE.on) closeStage();
+  startNoteLinkVisit(visit);
+  selectSection('trash');
+  openNote(id, null, true);
+  $('#reader').scrollTop = 0;
+  focusReadingPoint($('#reader .note-title'));
 }
 function followNoteLink(id, fromId, fragment, source) {
-  if (!S.notes.has(id)) { toast(tt(S.trash.has(id) ? 'link.intrash' : 'link.gone')); return; }
-  if (S.mode !== 'lib') setMode('lib');
-  const previous = S.headingVisit;
-  if (fragment && S.article && fromId && history.state?.nav && !NAV.popping) {
-    history.replaceState({...history.state, nav: {...navNow(), n: fromId}}, '');
+  const note = S.notes.get(id);
+  const visit = noteLinkVisit(id, fromId, fragment, source);
+  if (!note) {
+    if (S.trash.has(id)) toast(tt('link.intrash'), { label: tt('link.open.trash'), fn: () => openLinkedTrash(id, visit), focus: !!source, returnFocus: source });
+    else toast(tt('link.gone'));
+    return;
   }
-  S.headingVisit = fragment && fromId ? {fragment, from: fromId, top: $('#reader').scrollTop,
-    source: [...document.querySelectorAll('#md a, .art-note a')].indexOf(source), article: S.article, previous, previousBack: S.linkBack,
-    history: NAV.ready && history.state?.nav?.n === fromId && !(id === fromId && previous?.fragment === fragment)} : null;
-  S.linkBack = fromId && (fragment || fromId !== id) ? fromId : null;
-  S.article = false; $('#read-all')?.setAttribute('aria-pressed', 'false');
+  if (S.mode !== 'lib') setMode('lib');
+  startNoteLinkVisit(visit);
+  if (note.section && note.section !== S.section) selectSection(note.section);
   openNote(id, null, true);
   if (fragment) scrollToHeading(fragment);
-  const r = listRow(id); if (r) scrollWithin($('#items'), r);
+  else focusReadingPoint($('#reader .note-title'));
+  const row = listRow(id); if (row) scrollWithin($('#items'), row);
 }
 function scrollToHeading(fragment) {
   const target = document.querySelector('#md [data-heading-id="' + CSS.escape(fragment) + '"]');
@@ -11255,12 +11507,13 @@ function scrollToHeading(fragment) {
 function backFromHeading(fromHistory = false) {
   const visit = S.headingVisit;
   if (!visit || !S.notes.has(visit.from)) { S.headingVisit = null; returnFromNote(S.noteId); return; }
-  if (!fromHistory && visit.history && history.state?.nav?.fragment === visit.fragment) { history.back(); return; }
+  if (!fromHistory && visit.history && history.state?.nav?.visit?.from === visit.from && history.state.nav.fragment === visit.fragment) { history.back(); return; }
   S.headingVisit = visit.previous;
   S.linkBack = visit.previousBack;
+  if (visit.section && visit.section !== S.section && (S.sections.has(visit.section) || isVirtual(visit.section))) selectSection(visit.section, true);
   openNote(visit.from, null, true);
   if (visit.article) { S.article = true; $('#read-all').setAttribute('aria-pressed', 'true'); renderReader(true); }
-  const source = document.querySelectorAll('#md a, .art-note a')[visit.source];
+  const source = noteLinkSources()[visit.source];
   revealFoldedContent(source);
   const reader = $('#reader');
   reader.scrollTop = visit.top;
@@ -11279,7 +11532,7 @@ document.addEventListener('click', e => {
   const href = a.getAttribute('href'), id = noteLinkId(href);
   const stage = a.closest('.stage-text');
   let source = a;
-  if (stage && S.notes.has(id)) {
+  if (stage && (S.notes.has(id) || S.trash.has(id))) {
     const index = [...stage.querySelectorAll('a')].indexOf(a);
     source = $('#md')?.querySelectorAll('a')[index];
     closeStage();
@@ -11287,39 +11540,76 @@ document.addEventListener('click', e => {
   followNoteLink(id, from, href.match(/#(rn-[a-f0-9]{32})$/)?.[1], source);
 });
 // note picker: used by the toolbar button and by typing [[ in the editor
-function openNotePicker(anchor, onPick, exclude) { S.menu = { kind: 'pick', anchor, onPick, exclude, q: '', i: 0 }; renderMenu(); }
-function pickResults() {
-  const M = S.menu; const q = M.q.trim();
-  const list = q ? (searchNotes(q)?.list || []) : recentList();
-  return list.filter(n => n.id !== M.exclude).slice(0, 8);
+function openNotePicker(anchor, onPick, exclude, onClose) {
+  S.menu = { kind: 'pick', anchor, onPick, onClose, exclude, q: '', i: 0, limit: 40 };
+  renderMenu();
 }
+function chooseNote(note) {
+  if (!note) return;
+  const M = S.menu;
+  M.onClose = null; closeMenu(); M.onPick(note);
+}
+function placeNotePicker() {
+  const view = visualViewport;
+  const height = view?.height || innerHeight, top = view?.offsetTop || 0;
+  menuEl.style.maxHeight = Math.max(0, height - 16) + 'px';
+  menuEl.style.overflowY = 'auto';
+  const list = $('#pick-list');
+  list.style.maxHeight = '';
+  placeMenu(S.menu.anchor);
+  const chrome = menuEl.scrollHeight - list.offsetHeight;
+  list.style.maxHeight = Math.max(40, Math.min(360, height - chrome - 16)) + 'px';
+  placeMenu(S.menu.anchor);
+  menuEl.style.top = Math.max(top + 8, Math.min(parseFloat(menuEl.style.top), top + height - menuEl.offsetHeight - 8)) + 'px';
+}
+window.visualViewport?.addEventListener('resize', () => { if (S.menu?.kind === 'pick') placeNotePicker(); });
 function renderPickList() {
-  const M = S.menu; const res = pickResults(); M.res = res; M.i = Math.min(M.i, Math.max(0, res.length - 1));
-  const Q = M.q.trim() ? parseQuery(M.q) : null;
-  $('#pick-list').innerHTML = res.length ? res.map((n, i) => `<button type="button" data-act="pick" data-id="${esc(n.id)}" class="${i === M.i ? 'on' : ''}"><span>${hl(n.title, Q)}</span><small>${esc(secPath(n.section))}</small></button>`).join('')
-    : `<div class="ask u-muted" >${tt(M.q.trim() ? 'pick.none' : 'pick.start')}</div>`;
+  const M = S.menu, q = M.q.trim();
+  const res = (q ? searchNotes(q, true)?.list || [] : recentList()).filter(n => n.id !== M.exclude);
+  M.res = res; M.i = Math.min(M.i, Math.max(0, res.length - 1));
+  const terms = parseQuery(q), list = $('#pick-list'), status = $('#pick-status');
+  list.innerHTML = res.slice(0, M.limit).map((n, i) => `<button type="button" tabindex="-1" role="option" aria-selected="${i === M.i}" id="pick-result-${i}" data-act="pick" data-id="${esc(n.id)}" class="${i === M.i ? 'on' : ''}"><span>${hl(n.title, terms)}</span><small>${esc(secPath(n.section))}</small></button>`).join('');
+  if (res.length) $('#pick-q').setAttribute('aria-activedescendant', 'pick-result-' + M.i);
+  else $('#pick-q').removeAttribute('aria-activedescendant');
+  status.hidden = res.length > 0;
+  status.textContent = tt(q ? 'pick.none' : 'pick.start');
+  $('[data-act="pick-more"]', menuEl).hidden = res.length <= M.limit;
+  placeNotePicker();
 }
 function caretAnchor(ta) {
   const r = ta.getBoundingClientRect(); const y = r.top + caretY(ta, ta.selectionStart) - ta.scrollTop;
   return { isConnected: true, getBoundingClientRect: () => ({ left: r.left + 12, right: r.left + 12, top: y, bottom: y + 22, width: 0, height: 22 }) };
 }
 function insertNoteLinkMd(ta, n, from, to) {
-  const sel = ta.value.slice(from, to); const text = (sel && sel !== '[[' ? sel : n.title).replace(/[\[\]]/g, '');
+  const sel = ta.value.slice(from, to); const text = (sel && sel !== '[[' ? sel : n.title).replace(/[\\[\]]/g, '\\$&');
   const md = `[${text}](#note:${n.id})`;
   replaceRange(ta, from, to, md, from + md.length);
 }
 function pickForMd(ta, from, to) {
-  openNotePicker(caretAnchor(ta), n => { ta.focus(); insertNoteLinkMd(ta, n, from, to); }, S.editing?.id);
+  const start = ta.selectionStart, end = ta.selectionEnd, direction = ta.selectionDirection;
+  const restore = () => {
+    if (!ta.isConnected) return;
+    ta.focus({ preventScroll: true }); ta.setSelectionRange(start, end, direction);
+  };
+  openNotePicker(caretAnchor(ta), n => { restore(); insertNoteLinkMd(ta, n, from, to); }, S.editing?.id, restore);
 }
 function pickForVis(vis, anchorEl) {
   saveSel();
+  const range = savedRange?.cloneRange();
+  const restore = () => {
+    if (!vis.isConnected) return;
+    vis.focus({ preventScroll: true });
+    if (range && vis.contains(range.commonAncestorContainer)) {
+      const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+    }
+  };
   openNotePicker(anchorEl, n => {
-    vis.focus(); restoreSel();
+    restore();
     const sel = getSelection(); const href = '#note:' + n.id;
     if (sel.rangeCount && !sel.isCollapsed) exec('createLink', href);
     else exec('insertHTML', `<a href="${esc(href)}">${esc(n.title)}</a>&#8203;`);
     vis.dispatchEvent(new Event('input', { bubbles: true }));
-  }, S.editing?.id);
+  }, S.editing?.id, restore);
 }
 
 /* ---------- editing where you read: anchors, drafts ---------- */
@@ -11386,7 +11676,14 @@ window.NOTES_LOCAL_CLEAR = function (keepNoteWrites) {
   voicePlaying?.();
   window.NOTES_CLIPPER?.clear();
   $('#tpl-overlay')?.remove();
-  try { for (const k of Object.keys(localStorage)) if (/^aw\.(draft\.|pro\.|note$|recent$|section$|lastFolder$|guestWarned$|guestBar$|guestPersist$|imgqBar$)/.test(k)) localStorage.removeItem(k); } catch {}
+  const conflictPrefix = S.uid ? noteSyncConflictPrefix() : '';
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if ((conflictPrefix && key.startsWith(conflictPrefix)) ||
+          /^aw\.(draft\.|pro\.|note$|recent$|section$|lastFolder$|guestWarned$|guestBar$|guestPersist$|imgqBar$)/.test(key))
+        localStorage.removeItem(key);
+    }
+  } catch {}
   if (!keepNoteWrites && S.uid && window.NOTES_VOICE) {
     const uid = S.uid;
     return voiceTx('readwrite', st => st.delete(voiceRange(uid)));
@@ -13163,7 +13460,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     }
     if (b.dataset.md === 'headings' || b.dataset.md === 'links') {
       const active = E.pane === 'vis' && vis ? visFormatState(vis) : ta ? mdFormatState(ta) : new Set();
-      openEditorMenu(b, active, e.detail === 0, act => {
+      openEditorMenu(b, active, e.detail === 0, E.pane === 'vis', act => {
         if (E.pane === 'vis' && vis) visActionKeep(act, vis); else if (ta) mdAction(act, ta);
         requestAnimationFrame(refreshTb);
       });
@@ -14737,7 +15034,7 @@ function exitCallout(vis) {
   return true;
 }
 
-function openEditorMenu(btn, active, keyboard, apply) {
+function openEditorMenu(btn, active, keyboard, visual, apply) {
   if (colorPop?.editorTrigger === btn) { closeColorPop(); return; }
   const pop = editorPop(btn, 'menu');
   const headings = btn.dataset.md === 'headings';
@@ -14745,7 +15042,7 @@ function openEditorMenu(btn, active, keyboard, apply) {
   btn.setAttribute('aria-expanded', 'true');
   const options = headings
     ? [['h1', tt('tb.h1', { mod: MOD })], ['h2', tt('tb.h2', { mod: MOD })], ['h3', tt('tb.h3', { mod: MOD })]]
-    : [['link', tt('tb.link', { mod: MOD })], ['note', tt('tb.note')]];
+    : [['link', tt('tb.link', { mod: MOD })], ['note', visual ? tt('tb.note.visual') : tt('tb.note')]];
   pop.innerHTML = options.map(([act, label]) => `<button type="button" ${headings ? `role="menuitemradio" data-heading="${act}" aria-checked="${active.has(act)}"` : `role="menuitem" data-link-action="${act}"`}>${toolbarLabel(label)}</button>`).join('');
   placeTablePop(pop, btn);
   if (keyboard) (pop.querySelector('[aria-checked="true"]') || pop.firstElementChild).focus({preventScroll: true});
@@ -16345,52 +16642,119 @@ const NOTE_SYNC_REASON = {
   rejected: tt('sync.note.reason.rejected'),
   attachment: tt('sync.note.reason.attachment'),
 };
-let noteSyncItems = [], noteSyncTimer;
+let noteSyncItems = [], noteSyncTimer, syncNavigating = false;
+const noteSyncConflicts = new Map();
+const noteSyncConflictPrefix = () => 'aw.syncConflicts.' + S.uid + '.';
+function restoreNoteSyncConflicts() {
+  noteSyncConflicts.clear();
+  if (!S.uid) return;
+  const prefix = noteSyncConflictPrefix();
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(prefix)) continue;
+      const original = localStorage.getItem(key);
+      if (original) noteSyncConflicts.set(key.slice(prefix.length), original);
+    }
+  } catch {}
+}
+function saveNoteSyncConflict(copy, original) {
+  noteSyncConflicts.set(copy, original);
+  if (!S.uid) return;
+  // Store each conflict separately so two tabs can record different results at the same time.
+  try { localStorage.setItem(noteSyncConflictPrefix() + copy, original); } catch {}
+}
+function dismissNoteSyncConflict(copy) {
+  noteSyncConflicts.delete(copy);
+  if (S.uid) {
+    try { localStorage.removeItem(noteSyncConflictPrefix() + copy); } catch {}
+  }
+  renderNoteSync();
+}
+window.addEventListener('storage', event => {
+  if (!S.uid || !event.key?.startsWith(noteSyncConflictPrefix())) return;
+  const copy = event.key.slice(noteSyncConflictPrefix().length);
+  if (event.newValue) noteSyncConflicts.set(copy, event.newValue);
+  else noteSyncConflicts.delete(copy);
+  renderNoteSync();
+});
 const noteSyncDialog = $('#note-sync-dialog');
 function renderNoteSyncLabel() {
   const label = $('#note-sync-label'); if (!label) return;
   const note = noteSyncItems.find(n => n.id === S.noteId);
   label.hidden = !note;
-  label.toggleAttribute('data-issue', !!note?.error);
-  label.textContent = note ? tt(note.error ? 'sync.note.label.issue' : 'sync.note.label.sending') : '';
+  const issue = !!note?.error && !note.retrying;
+  label.toggleAttribute('data-issue', issue);
+  label.textContent = note ? tt(issue ? 'sync.note.label.issue' : 'sync.note.label.sending') : '';
 }
 function renderNoteSync() {
   clearTimeout(noteSyncTimer);
   renderNoteSyncLabel();
-  const strip = $('#note-sync-strip'), n = noteSyncItems.length, errors = noteSyncItems.filter(item => item.error).length;
+  const strip = $('#note-sync-strip'), n = noteSyncItems.length, conflictCount = noteSyncConflicts.size, errors = noteSyncItems.filter(item => item.error).length;
   const showAt = n ? Math.min(...noteSyncItems.map(item => item.at)) + 1000 : 0;
-  strip.hidden = !errors && (!n || Date.now() < showAt);
+  strip.hidden = !conflictCount && !errors && (!n || Date.now() < showAt);
   strip.toggleAttribute('data-issue', !!errors);
-  const summary = n ? tt(errors ? 'sync.note.issue' : 'sync.note.sending', { n: errors || n }) : '';
+  const summary = [n ? tt(errors ? 'sync.note.issue' : 'sync.note.sending', { n: errors || n }) : '',
+    conflictCount ? tt('sync.note.conflicts', { n: conflictCount }) : ''].filter(Boolean).join(' · ');
   if ($('#note-sync-summary').textContent !== summary) $('#note-sync-summary').textContent = summary;
   $('#note-sync-local').hidden = !errors;
   if (n && strip.hidden) noteSyncTimer = setTimeout(renderNoteSync, Math.max(0, showAt - Date.now()));
   if (!noteSyncDialog.open) return;
-  if (!n) { noteSyncDialog.close(); return; }
+  if (!n && !conflictCount) { noteSyncDialog.close(); return; }
   const items = $('#note-sync-items'), focused = document.activeElement?.dataset;
-  const html = noteSyncItems.map(item => `<li>
-    <strong>${esc(item.title || tt('note.untitled'))}</strong>
-    <p>${item.error ? NOTE_SYNC_REASON[item.error] : tt('sync.note.label.sending')}</p>
-    <div class="bar">
-      <button class="btn" type="button" data-sync-open="${esc(item.id)}">${tt('sync.note.open')}</button>
-      ${item.error ? `<button class="btn" type="button" data-sync-retry="${esc(item.id)}">${tt('sync.note.retry')}</button>` : ''}
-    </div>
-  </li>`).join('');
+  const openButton = (id, label, titleId) => `<button class="btn" type="button" data-sync-open="${esc(id)}" aria-describedby="${titleId}">${label}</button>`;
+  const html = noteSyncItems.map((item, index) => {
+    const titleId = 'note-sync-title-' + index;
+    return `<li><strong id="${titleId}">${esc(item.title || tt('note.untitled'))}</strong>
+      <p role="status">${item.error && !item.retrying ? NOTE_SYNC_REASON[item.error] : tt('sync.note.label.sending')}</p>
+      <div class="bar">${openButton(item.id, tt('sync.note.open'), titleId)}
+      ${item.error || item.retrying ? `<button class="btn" type="button" data-sync-retry="${esc(item.id)}" aria-describedby="${titleId}" aria-disabled="${!!item.retrying}">${tt('sync.note.retry')}</button>` : ''}</div></li>`;
+  }).concat([...noteSyncConflicts].map(([copy, original], index) => {
+    const titleId = 'note-sync-conflict-' + index;
+    const note = S.notes.get(original) || S.trash.get(original) || S.notes.get(copy) || S.trash.get(copy);
+    return `<li><strong id="${titleId}">${esc(noteTitle(note))}</strong><div class="bar">
+      ${openButton(copy, tt('sync.note.conflict.mine'), titleId)}
+      ${openButton(original, tt('sync.note.conflict.original'), titleId)}
+      <button class="btn" type="button" data-sync-dismiss="${esc(copy)}" aria-describedby="${titleId}">${tt('btn.ok')}</button></div></li>`;
+  })).join('');
   if (items.innerHTML !== html) {
-    const id = focused?.syncRetry || focused?.syncOpen;
+    const action = ['syncRetry', 'syncOpen', 'syncDismiss'].find(name => focused?.[name]);
+    const id = action && CSS.escape(focused[action]);
+    const index = [...items.children].indexOf(document.activeElement?.closest('li'));
     items.innerHTML = html;
-    if (id) (items.querySelector(`[data-sync-${focused.syncRetry ? 'retry' : 'open'}="${CSS.escape(id)}"]`) || $('#note-sync-close')).focus();
+    if (id) {
+      const field = { syncRetry: 'retry', syncOpen: 'open', syncDismiss: 'dismiss' }[action];
+      const sameAction = items.querySelector(`[data-sync-${field}="${id}"]`);
+      const sameNote = items.querySelector(`[data-sync-open="${id}"]`);
+      (sameAction || sameNote || items.children[Math.min(index, items.children.length - 1)]?.querySelector('button') || $('#note-sync-close')).focus();
+    }
   }
 }
 $('#note-sync-details').onclick = () => { noteSyncDialog.showModal(); renderNoteSync(); };
 $('#note-sync-close').onclick = () => noteSyncDialog.close();
+noteSyncDialog.onclose = () => {
+  if (syncNavigating) { syncNavigating = false; return; }
+  if ($('#note-sync-strip').hidden) {
+    if (S.mode === 'lib' && $('#lib').classList.contains('reading')) focusReadingPoint();
+    else $(`[data-mode="${S.mode}"]`)?.focus({ preventScroll: true });
+  } else $('#note-sync-details').focus({ preventScroll: true });
+};
+function openSyncedNote(id) {
+  const note = S.notes.get(id);
+  if (!note) { openLinkedTrash(id); return; }
+  if (S.mode !== 'lib') setMode('lib');
+  selectSection(note.section || 'all');
+  openNote(id);
+  focusReadingPoint($('#reader .note-title'));
+}
 noteSyncDialog.onclick = e => {
   if (e.target === noteSyncDialog) { noteSyncDialog.close(); return; }
   const open = e.target.closest('[data-sync-open]')?.dataset.syncOpen;
-  const retry = e.target.closest('[data-sync-retry]')?.dataset.syncRetry;
+  const retry = e.target.closest('[data-sync-retry]:not([aria-disabled="true"])')?.dataset.syncRetry;
+  const dismiss = e.target.closest('[data-sync-dismiss]')?.dataset.syncDismiss;
   if (retry) { window.NOTES_NOTE_SYNC.retry(retry); imgqSoon(0); }
-  if (open && (S.notes.has(open) || S.trash.has(open))) {
-    noteSyncDialog.close(); if (S.mode !== 'lib') setMode('lib'); openNote(open);
+  if (dismiss) dismissNoteSyncConflict(dismiss);
+  if (open) {
+    syncNavigating = true; noteSyncDialog.close(); openSyncedNote(open);
   }
 };
 window.addEventListener('notes-sync', e => {
@@ -16399,7 +16763,7 @@ window.addEventListener('notes-sync', e => {
   if ('stale' in d) SYNC.stale = !!d.stale;
   renderNotesLoadStatus();
   if ('offline' in d) { SYNC.offline = !!d.offline; SYNC.pending = d.pending || 0; }
-  if (SYNC.offline || SYNC.stale) {
+  if (SYNC.offline || SYNC.stale || noteSyncItems.some(item => item.error === 'network')) {
     syncWasOffline = true; if (SYNC.pending) syncHadPending = true; b.hidden = false;
     const other = Math.max(0, SYNC.pending - noteSyncItems.length);
     b.textContent = tt('sync.offline') + (other ? ' · ' + tt('sync.pending', { n: other }) : '');
@@ -16411,10 +16775,15 @@ window.addEventListener('notes-sync', e => {
       else if (d.refreshed && !$('#toast').classList.contains('has-act')) toast(tt('sync.refreshed'));
     }
   }
+  const newConflicts = (d.conflicts || []).filter(t => t.copy && t.original);
+  for (const { copy, original } of newConflicts) saveNoteSyncConflict(copy, original);
+  if (newConflicts.length) renderNoteSync();
   for (const t of d.conflicts || []) {
-    if (typeof t === 'string') toast(tt('sync.conflict', { title: t }));
+    if (typeof t === 'string' || t.legacy) toast(tt('sync.conflict', { title: t.title || t }));
     else toast(tt(t.dailyInTrash ? 'daily.conflict.trash' : t.kept ? 'sync.conflict.kept' : 'sync.note.conflict', { title: t.title }));
   }
+  const warning = $('#note-signout-warning');
+  if (warning) warning.textContent = tt('acc.signout.pending', { n: window.NOTES_PENDING?.() || 0 });
   for (const r of d.refused || []) keepOwnCopy(r.data || {});   // правка из очереди в общем разделе не принята по правам — копией себе
 });
 document.addEventListener('click', e => { if (e.target.closest?.('#sync-badge')) toast(SYNC.stale ? STALE_MSG : $('#sync-badge').title); });
@@ -17573,14 +17942,22 @@ async function openClip() {
 function openPushTestNote() {
   if (window.NOTES_FLAVOR !== 'public' || guestOn() || S.editing || !S.loaded.notes || !S.loaded.sections) return;
   const id = location.hash.match(/^#push-note=([A-Za-z0-9_-]{1,128})$/)?.[1];
+  if (!id) return;
   const note = S.notes.get(id);
-  if (!note) return;
+  if (!note && window.NOTES_PUSH?.refreshingCache?.()) return;
   history.replaceState(history.state, '', location.pathname + location.search);
+  if (!note) {
+    toast(tt('push.note.unavailable'), { label: tt('nav.lib'), fn: () => { setMode('lib'); goHome(); returnFromNote(S.noteId); } });
+    return;
+  }
   if (S.mode !== 'lib') setMode('lib');
   selectSection(note.section || 'all');
   openNote(id);
 }
 window.addEventListener('hashchange', openPushTestNote);
+window.addEventListener('notes-sync', event => {
+  if (event.detail?.refreshed || event.detail?.stale) openPushTestNote();
+});
 function rerender(delay = 40) {
   clearTimeout(rerenderT);
   rerenderT = setTimeout(() => {
@@ -17847,6 +18224,7 @@ async function boot() {
   }
   S.db = db;
   try { S.uid = user ? await user.id() : null; } catch { S.uid = null; }
+  restoreNoteSyncConflicts();
   if (trainingRestore && trainingRestore.uid !== S.uid) clearTraining();
   try { const cw = user ? await user.can('data.write') : null; if (cw === false) S.canWrite = false; } catch {}
   if (!S.canWrite) $('#new-note').hidden = true;
@@ -17892,6 +18270,7 @@ async function boot() {
       return;
     }
     S.notes = act; S.trash = tr;
+    if (noteSyncConflicts.size) renderNoteSync();
     if (first && window.BOOT_READ && !S.notes.has(S.noteId)) $('#lib').classList.remove('reading');   // открытой заметки уже нет — к списку
     S.loaded.notes = true;
     renderNotesLoadStatus();
@@ -17939,7 +18318,7 @@ function navStart() {
 }
 // «назад» в самой первой записи истории уходит с сайта, даже когда открыто окно: пока что-то открыто, ставим позади него защитную запись
 // (back закрывает окно и возвращает запись); закрыли окно кнопкой — защитную молча убираем
-const layerOpen = () => !!(STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
+const layerOpen = () => !!(noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
 // Chrome умеет закрывать окна жестом «назад» без записей истории — CloseWatcher: нет анимации возврата, окно закрывается сразу;
 // без него (Safari, Firefox, старый Chrome) остаётся защитная запись
 function cwSync(open) {
@@ -17958,7 +18337,7 @@ function guardCheck() {
   const hs = history.state, open = layerOpen();
   // Переход по истории Chromium может обойти CloseWatcher. Пока открыта форма
   // шаблона, на первой странице подстраховываем введённый текст записью истории.
-  if (cwSync(open) && !hs?.guard && !$('#tpl-editor, #plan-ov[data-pending]')) return;
+  if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #plan-ov[data-pending]')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
@@ -17967,6 +18346,8 @@ function guardCheck() {
 new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'), { attributes: true, attributeFilter: ['class'] });
 // something "on top" (menu, help, editor, selection) is closed by back instead of leaving the note
 function closeTopLayer() {
+  if (noteSyncDialog.open) { noteSyncDialog.close(); return true; }
+  if (S.mode === 'prog' && $('#note-signout-no')?.getClientRects().length) { $('#note-signout-no').click(); return true; }
   if (voiceSession) { voiceSession.discard(); return true; }
   if (leaveFeedback) { leaveFeedback(); return true; }
   if (STAGE.on) { closeStage(); return true; }
@@ -18019,8 +18400,11 @@ function restoreHistoryEntry(st) {
         backFromHeading(true);
       } else if (st.fragment && st.n && S.notes.has(st.n)) {
         followNoteLink(st.n, here.n, st.fragment);
-      } else if (st.n && st.n !== S.noteId && S.notes.has(st.n)) {
-        openNote(st.n);
+      } else if (st.n && st.n !== S.noteId && (S.notes.has(st.n) || st.s === 'trash' && S.trash.has(st.n))) {
+        openNote(st.n, null, !!st.visit);
+        if (st.visit && st.owner === S.uid) {
+          S.headingVisit = st.visit; S.linkBack = st.visit.from; renderReader(true);
+        }
         const r = listRow(st.n); if (r) scrollWithin($('#items'), r);
       }
       if (isPhone()) {
