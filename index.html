@@ -13128,8 +13128,10 @@ function applyEditorDraft(editor, draft, note) {
 }
 function saveDraft(E) {
   const d = E.draft;
-  if (E.clipId && !tempSession()) { window.NOTES_CLIPPER.save(E.clipId, S.uid, d); return; }
   const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey);
+  if (E.clipId && !tempSession() && !protectedDrafts?.has(draftKey(key))) {
+    window.NOTES_CLIPPER.save(E.clipId, S.uid, d); return;
+  }
   if (dailyUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
   const protectedWrite = tempSession() || protectedDrafts?.has(draftKey(key));
   return store.set(draftKey(key), {
@@ -13144,8 +13146,8 @@ window.NOTES_CAPTURE_SESSION_DRAFT = () => {
   return saveDraft(editor);
 };
 function dropEditorDraft(E) {
-  if (E.clipId && !tempSession()) { window.NOTES_CLIPPER.clear(); E.clipId = null; }
-  else dropDraft(E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey));
+  if (E.clipId) { window.NOTES_CLIPPER.clear(); E.clipId = null; }
+  dropDraft(E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey));
 }
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
 // недавние, выбранный раздел; вид (тема) и прочее про устройство — остаются
@@ -14681,6 +14683,9 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
   if (clip) {
     Object.assign(S.editing.draft, clip.draft, { section: S.sections.has(clip.draft.section) ? clip.draft.section : '' });
     S.editing.clipId = clip.ticket;
+    S.editing.newDraftKey = 'new~' + clip.ticket;
+    const recovered = getDraft(S.editing.newDraftKey);
+    if (recovered) applyEditorDraft(S.editing, recovered);
   }
   if (template) {
     S.editing.fromTemplate = true;
