@@ -957,6 +957,26 @@ window.STR = {
   'tr.start': 'Начать повторение',
   'tr.done': 'На сегодня всё',
   'tr.anon': 'Прогресс сохраняется только для вошедших пользователей: сейчас оценки не запомнятся',
+  'tr.no.material': 'Пока нет карточек',
+  'tr.empty.help': 'Создай заметку в учебном разделе или включи тренировку в меню любого раздела с заметками',
+  'tr.empty.create': 'Создать карточку',
+  'tr.empty.sections': 'Открыть раздел',
+  'tr.filter.removed': 'Недоступные разделы убраны из подборки. Чтобы вернуть раздел, включи в нём тренировку и выбери его снова',
+  'tr.tags.any': 'Подойдёт любой из выбранных тегов',
+  'tr.pool.count': 'Подходит {n} · в тренировку войдёт {selected}',
+  'tr.free.schedule': 'После оценки дата повторения пересчитывается. Досрочный ответ «Знаю» сохраняет прежнюю дату',
+  'tr.settings.saving': 'Сохраняем настройку…',
+  'tr.settings.range': 'От 0 до 100 карточек. Пустое поле оставляет лимит родителя и общий лимит',
+  'tr.example.room': 'Для примера требуется свободных мест: заметки — {notes}, разделы — {sections}',
+  'tr.example.saving': 'Создаём пример…',
+  'tr.example.no.start': 'Создаём пример в заметках. Тренировка автоматически не откроется',
+  'tr.example.no.start.label': 'Остаться на экране тренировки',
+  'tr.example.failed': 'Создание примера не завершилось. Можно продолжить с того же места',
+  'tr.example.finish': 'Завершить создание',
+  'tr.schedule.changed': 'Новые сроки повторения',
+  'tr.write.failed': 'Не удалось сохранить весь результат. Оценок для повтора: {n}',
+  'tr.write.saving': 'Сохраняем оценки: {n}',
+  'tr.write.offline': 'Ожидают синхронизации: {n} {n|оценка|оценки|оценок}',
   'tr.free': 'Свободная тренировка',
   'tr.free.help': 'Прогнать выбранные темы без оглядки на расписание, например перед собесом. Ошибки и «плаваю» тоже попадут в расписание',
   'tr.order': 'Порядок',
@@ -1037,6 +1057,10 @@ window.STR = {
   'tr.restore.plan': 'Не удалось проверить тариф. Тренировка сохранена, попробуй снова',
   'st.more': 'Подробнее о Pro',
   'st.fc': 'Сколько карточек будет каждый день — ближайшие 30 дней',
+  'st.fc.dates': 'Повторы по датам',
+  'st.cal.dates': 'Ответы по датам',
+  'st.date': 'Дата',
+  'st.due.count': '{n} {n|повтор|повтора|повторов}',
   'st.cal': 'Занятия за 4 месяца',
   'st.hard': 'Трудные карточки',
   'pr.c.all': 'карточек в тренировке',
@@ -1064,7 +1088,7 @@ window.STR = {
   'set.ret.help': 'Выше — чаще повторения и крепче память; ниже — реже, но больше забывается. Обычно хватает 90%',
   'set.max': 'Самый длинный интервал',
   'set.npd.help': 'Сколько ещё не изученных карточек добавлять в тренировку каждый день',
-  'set.npd.sec.help': 'Можно ограничить, сколько новых карточек в день брать из раздела, например чтобы один большой раздел не занимал весь дневной лимит. Пусто — без отдельного лимита. Лимит раздела действует и на подразделы',
+  'set.npd.sec.help': 'Можно ограничить, сколько новых карточек в день брать из раздела, например чтобы один большой раздел не занимал весь дневной лимит. Пусто — без отдельного лимита. Лимит раздела действует на всё его дерево вместе с лимитами подразделов',
   'set.npd': 'Новые карточки в день',
   'set.npd.sec': 'По разделам',
   'set.npd.none': 'без лимита',
@@ -1812,7 +1836,7 @@ window.STR = {
   'example.md': '**Интервальное повторение** — способ запоминать надолго: материал повторяют через растущие промежутки времени — через день, через три, через неделю…\n\nПовторение приходится как раз на момент, когда знание начинает забываться, поэтому оно закрепляется лучше, чем при зубрёжке подряд.\n\n*Это пример карточки: заголовок — вопрос, этот текст — ответ. Удали её, когда добавишь свои.*',
   'onb.mine': 'Мои заметки',
   'onb.first': 'Создать заметку',
-  'onb.train.hint': 'Тренировка помогает запоминать заметки. Попробуй на двух готовых карточках',
+  'onb.train.hint': 'Создадим учебный раздел с двумя готовыми карточками. После ответа карточки появятся в расписании повторений',
   'onb.train.create': 'Создать пример',
   'onb.train.close': 'Закрыть подсказку о тренировке',
   'onb.recall': 'Что сделать перед тем, как открыть ответ?',
@@ -4535,6 +4559,17 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   #note-print img{max-width:100%;max-height:80vh;height:auto;object-fit:contain}
   #note-print a{color:inherit;text-decoration:underline}
 }
+/* Training filters wrap without hiding the label or the count. */
+#o-secs .chip,#o-tags .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;text-align:start}
+#o-secs .filter-label,#o-tags .filter-label{min-width:0;overflow-wrap:anywhere}
+#o-secs .tag,#o-tags .tag{flex:none}
+.train-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.train-date{margin:8px 0 12px}.train-date .field{margin-top:8px}.train-date select{max-width:100%}
+[data-train-settings-status]:empty,#training-example-status:empty{display:none}
+@media (max-width:760px),(pointer:coarse){
+  #train-example,#train-intro-close,#o-secs .chip,#o-tags .chip,#o-order button,#o-limit button,.train-date summary{min-height:44px;min-width:44px}
+  #train-example,#o-limit button{text-align:center}.train-intro .backup-bar{padding-inline-end:60px}.train-date summary{align-content:center}
+}
 </style>
 
 <div class="app">
@@ -4605,6 +4640,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
     <article class="reader" id="reader"><div class="doc"></div></article>
   </main>
 
+  <div id="train-selection-status" class="train-live" role="status"></div>
   <main class="page" id="train" hidden></main>
   <main class="page" id="prog" hidden></main>
 </div>
@@ -4767,7 +4803,7 @@ const S = {
   mode: window.BOOT_MODE || 'lib', section: store.get('section', 'all'), noteId: window.BOOT_READ || store.get('note', null), q: '', tag: null,
   editing: null, // {id|null, draft}
   train: null,   // active session
-  trainOpts: (o => (o.limit === 50 ? Object.assign(o, { limit: 25 }) : o))(store.get('trainOpts', { sections: [], tags: [], order: 'shuffle', limit: 15 })),
+  trainOpts: defaultTrainingFilters(),
 };
 
 /* ---------- dates & SRS ---------- */
@@ -4933,7 +4969,7 @@ const fsrsD0 = g => fsrsClampD(FSRS_W[4] - (g - 3) * FSRS_W[5]);
 const fsrsR = (t, st) => Math.pow(1 + FSRS_FACTOR * t / st, FSRS_DECAY);   // вероятность вспомнить через t дней
 // интервал для желаемой вероятности вспомнить (по умолчанию 90%: интервал = прочности)
 // настройки «насколько хорошо помнить» и «самый длинный интервал» — «тренировка плюс» (без неё — 90% и без ограничения)
-const fsrsIvl = (st, want) => Math.max(1, Math.min((plusOn() && S.settings.maxIvl) || 36500, Math.round(st / FSRS_FACTOR * (Math.pow(want || (plusOn() && S.settings.retention) || 0.9, 1 / FSRS_DECAY) - 1))));
+const fsrsIvl = (st, want) => Math.max(1, Math.min((plusOn() && savedTrainingSetting('maxIvl')) || 36500, Math.round(st / FSRS_FACTOR * (Math.pow(want || (plusOn() && savedTrainingSetting('retention')) || 0.9, 1 / FSRS_DECAY) - 1))));
 function fsrsState(s) {   // s, d карточки; старая (без FSRS) — из ivl / ease
   if (typeof s.s === 'number' && typeof s.d === 'number') return { st: s.s, d: s.d };
   if (!s.reps && !s.ivl) return null;   // ещё не отвечали «знаю» — как новая
@@ -5025,15 +5061,16 @@ function dueAhead() {
   return { tomorrow, week };
 }
 function introducedToday() { let c = 0; const t = today(); for (const s of S.srs.values()) if (s.introduced === t) c++; return c; }
-function newCardLimitSection(id) {
-  return [id, ...ancestors(id)].find(section => typeof S.sections.get(section)?.newLimit === 'number');
+function newCardLimitSections(id) {
+  return [id, ...ancestors(id)].filter(section => typeof savedSectionLimit(section) === 'number');
 }
 function newCardsUsedBySection(date) {
   const used = new Map();
   for (const [card, state] of S.srs) {
     if (state.introduced !== date) continue;
-    const note = noteOfCard(card), section = note && newCardLimitSection(note.section);
-    if (section) used.set(section, (used.get(section) || 0) + 1);
+    const note = noteOfCard(card);
+    if (!note) continue;
+    for (const section of newCardLimitSections(note.section)) used.set(section, (used.get(section) || 0) + 1);
   }
   return used;
 }
@@ -5044,14 +5081,16 @@ function reviewQueue() {
     if (s && s.introduced) { if (s.due && s.due <= t) due.push(c); }
     else fresh.push(c);
   }
-  const room = Math.max(0, (S.settings.newPerDay ?? 10) - introducedToday());
-  // лимит новых у раздела (тренировка плюс): ближайший раздел с newLimit (сам или предок) — не больше стольких новых в день из него
-  let pick = fresh;
-  if (plusOn()) {
-    const used = newCardsUsedBySection(t);
-    pick = fresh.filter(c => { const l = newCardLimitSection(noteOfCard(c)?.section); if (!l) return true; const u = used.get(l) || 0; if (u >= S.sections.get(l).newLimit) return false; used.set(l, u + 1); return true; });
+  const room = Math.max(0, (savedTrainingSetting('newPerDay') ?? 10) - introducedToday());
+  const used = plusOn() ? newCardsUsedBySection(t) : null, pick = [];
+  for (const card of fresh) {
+    if (pick.length >= room) break;
+    const limits = used ? newCardLimitSections(noteOfCard(card)?.section) : [];
+    if (limits.some(id => (used.get(id) || 0) >= savedSectionLimit(id))) continue;
+    for (const id of limits) used.set(id, (used.get(id) || 0) + 1);
+    pick.push(card);
   }
-  return { due, fresh: pick.slice(0, room), freshTotal: fresh.length };
+  return {due, fresh: pick, freshTotal: fresh.length};
 }
 
 /* ---------- folder tree: sections have parent (id or null) and train (bool) ---------- */
@@ -7735,6 +7774,7 @@ const softBreaks = t => esc(t).replace(/[A-Za-z0-9_.]{16,}/g, w => w.replace(/([
 function sessionClass() { document.body.classList.toggle('in-session', S.mode === 'train' && !!S.train && !S.train.done); }
 function setMode(m) {
   const openingSettings = m === 'prog' && S.mode !== 'prog';
+  if (m !== 'train' && S.creatingTrainingExample) S.creatingTrainingExample.start = false;
   if (m !== 'prog') S.noteSignoutAsk = S.voiceSignoutAsk = false;
   delete document.documentElement.dataset.boot;
   S.mode = m; for (const x of ['lib', 'train', 'prog']) document.body.classList.toggle('mode-' + x, x === m);
@@ -12498,6 +12538,7 @@ function focusReadingPoint(target = $('#md mark.cur') || $('#reader .note-title'
   target.focus({ preventScroll: true });
 }
 function returnFromNote(id) {
+  if (S.trainNoteId === id && history.state?.nav?.m === 'lib') { history.back(); return; }
   $('#lib').classList.remove('reading');
   focusListNote(id, readerListPosition?.id === id ? readerListPosition.index : 0);
 }
@@ -17530,7 +17571,7 @@ const PLAN_LIMIT_HEAD = {
   bytes: n => tt('plan.limit.bytes', { size: fmtBytes(n) }),
   history: () => tt('plan.h.free', { what: tt('land.free.versions') }),
 };
-function showPlanDialog(kind, msg, { resume, shortage = 1 } = {}) {
+function showPlanDialog(kind, msg, { resume, shortage = 1, hint } = {}) {
   let ov = $('#plan-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'plan-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   else if (!ov.hidden) return;
@@ -17550,6 +17591,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1 } = {}) {
   ov.innerHTML = `<div class="help-sheet plan-sheet" role="dialog" aria-modal="true" aria-labelledby="plan-title">
     <h2 id="plan-title">${esc(head)}</h2>
     ${msg && !pro ? '' : msg ? `<p>${esc(msg)}</p>` : ''}
+    ${hint ? `<p>${esc(hint)}</p>` : ''}
     ${kind === 'notes' && !pro && !guest ? `<p>${tt(shortage > 1 ? 'plan.notes.trash.many' : 'plan.notes.trash', { n: shortage })}</p>` : ''}
     ${renew ? `<p>${tt(P.source === 'paid' ? 'plan.renew.paid' : 'plan.renew.trial', { date: esc(planDate(P.until)) })}</p>` : pro ? '' : guest ? `<p>${tt('guest.plan')}</p>` : `
     <p>${kind === 'bytes' ? tt('plan.pro.storage', { size: fmtBytes(P.proBytes ?? 2147483648) }) : tt('plan.pro.short')}</p>`}
@@ -18926,8 +18968,18 @@ function weakness(id) {
   const s = S.srs.get(id); if (!s || !s.introduced) return 1.5;
   return (s.lastGrade === 1 ? 3 : s.lastGrade === 2 ? 2 : 0) + (s.lapses || 0) * 0.6 + (2.5 - s.ease) + (s.ivl < 3 ? 0.5 : 0) + (isDue(id) ? 0.8 : 0);
 }
-function trainingNotes(sections) {
-  const list = sortedNotes().filter(trainable);   // дальше — карточки (у заметки с пропусками их несколько)
+function defaultTrainingFilters() { return {sections: [], tags: [], order: 'shuffle', limit: 15}; }
+function trainingFiltersKey() { return 'trainOpts.' + (S.uid || 'anonymous'); }
+function restoreTrainingFilters() {
+  const saved = store.get(trainingFiltersKey(), null);
+  const filters = defaultTrainingFilters();
+  if (Array.isArray(saved?.sections)) filters.sections = saved.sections.filter(id => typeof id === 'string');
+  if (Array.isArray(saved?.tags)) filters.tags = saved.tags.filter(tag => typeof tag === 'string');
+  if (['seq', 'shuffle', 'weak'].includes(saved?.order)) filters.order = saved.order;
+  if ([0, 5, 10, 15, 25, 50].includes(saved?.limit)) filters.limit = saved.limit === 50 ? 25 : saved.limit;
+  S.trainOpts = filters;
+}
+function trainingNotes(sections, list = sortedNotes().filter(trainable)) {
   if (!sections.length) return list;
   const allow = new Set(sections.flatMap(id => [...subtree(id)]));
   return list.filter(n => allow.has(n.section));
@@ -18956,37 +19008,84 @@ function avgAnswerSec() {
 const etaMin = cards => Math.max(1, Math.round(cards * avgAnswerSec() / 60));
 const hasTrainingSection = () => [...S.sections.values()].some(s => s.train);
 const canShowTrainIntro = () => window.NOTES_FLAVOR === 'public' && S.canWrite && S.uid &&
-  S.loaded.settings && S.loaded.sections && !S.guestBusy && !S.settings.trainIntroDone;
+  S.loaded.settings && S.loaded.sections && !S.guestBusy && !savedTrainingSetting('trainIntroDone');
 function syncTrainIntro() {
-  if (canShowTrainIntro() && hasTrainingSection()) saveSettings({ trainIntroDone: true }, '');
+  if (!S.creatingTrainingExample && canShowTrainIntro() && hasTrainingSection()) saveTrainingSetting('trainIntroDone', true, '');
 }
+const TRAINING_EXAMPLE_SECTION = 'training-example';
+const unfinishedTrainingExample = () => {
+  const section = S.sections.get(TRAINING_EXAMPLE_SECTION);
+  return !!section && !section.train;
+};
 async function createTrainingExample() {
-  if (S.creatingTrainingExample || !canShowTrainIntro() || hasTrainingSection()) return;
-  const section = 'training-example';
+  if (S.creatingTrainingExample || !S.canWrite || !S.uid ||
+      (!unfinishedTrainingExample() && (!canShowTrainIntro() || hasTrainingSection()))) return;
+  const uid = S.uid, section = TRAINING_EXAMPLE_SECTION;
   const cards = [
     ['training-example-intervals', tt('onb.example'), tt('example.md')],
     ['training-example-recall', tt('onb.recall'), tt('onb.recall.answer')],
   ];
   const added = cards.filter(([id]) => !S.notes.has(id) && !S.trash.has(id));
   const existing = S.sections.get(section);
-  if ((!existing && planBlocks('sections')) || (added.length && planBlocks('notes', added.length))) return;
-  S.creatingTrainingExample = true; renderTrain();
+  const resume = () => { if (S.uid === uid && S.mode === 'train' && !S.train) createTrainingExample(); };
+  const hint = tt('tr.example.room', {notes: added.length, sections: existing ? 0 : 1});
+  if ((!existing && planBlocks('sections', 1, {resume, hint})) ||
+      (added.length && planBlocks('notes', added.length, {resume, hint}))) return;
+  const operation = {uid, start: true};
+  S.creatingTrainingExample = operation;
+  S.trainingExampleFailed = false;
+  renderTrain();
+  $('#training-example-status')?.focus({preventScroll: true});
+  let complete = false;
   try {
     const folder = S.db.collection('sections').doc(section);
-    const data = existing || { title: tt('onb.demo'), order: homeLevel().length, parent: null, train: false };
+    const data = existing || {title: tt('onb.demo'), order: homeLevel().length, parent: null, train: false};
     if (!existing && !await write(() => folder.set(data), null)) return;
+    if (uid !== S.uid) return;
     const now = new Date().toISOString();
-    const notes = added.map(([id, title, body]) => ({ id, section, title, body, tags: [], ref: false, order: cards.findIndex(c => c[0] === id), created: now, updated: now }));
-    if (!await writeAll(notes.map(({ id, ...note }) => () => S.db.collection('notes').doc(id).set(note)))) return;
-    if (!await write(() => folder.update({ train: true }), null)) return;
-    S.sections.set(section, { ...data, id: section, train: true });
+    const notes = added.map(([id, title, body]) => ({id, section, title, body, tags: [], ref: false,
+      order: cards.findIndex(c => c[0] === id), created: now, updated: now}));
+    for (const {id, ...note} of notes) {
+      if (!await write(() => S.db.collection('notes').doc(id).set(note), null)) {
+        if (S.uid === uid && S.notes.get(id)?.created === now) S.notes.delete(id);
+        return;
+      }
+      if (uid !== S.uid) return;
+    }
+    if (!await write(() => folder.update({train: true}), null)) {
+      if (S.uid === uid && S.sections.has(section)) S.sections.get(section).train = false;
+      return;
+    }
+    if (uid !== S.uid) return;
+    complete = true;
+    S.sections.set(section, {...data, id: section, train: true});
     for (const note of notes) if (!S.notes.has(note.id)) S.notes.set(note.id, note);
-    syncTrainIntro();
-    if (S.mode === 'train') startSession(cards.map(([id]) => id).filter(id => S.notes.get(id)?.section === section), 'free', tt('onb.demo'));
+    if (operation.start && S.mode === 'train' && !S.train) {
+      startSession(cards.map(([id]) => id).filter(id => S.notes.get(id)?.section === section), 'free', tt('onb.demo'));
+    }
   } finally {
-    S.creatingTrainingExample = false;
-    if (S.mode === 'train' && !S.train) renderTrain();
+    if (S.creatingTrainingExample === operation) S.creatingTrainingExample = null;
+    if (uid === S.uid) {
+      S.trainingExampleFailed = !complete;
+      if (complete) syncTrainIntro();
+      if (S.mode === 'train' && !S.train) {
+        const restore = document.activeElement?.id === 'training-example-status';
+        renderTrain();
+        if (restore) ($('#train-example') || $('#train-choice'))?.focus({preventScroll: true});
+      }
+    }
   }
+}
+function dismissTrainingExample() {
+  if (S.creatingTrainingExample) {
+    S.creatingTrainingExample.start = false;
+    renderTrain();
+    $('#training-example-status')?.focus({preventScroll: true});
+    return;
+  }
+  saveTrainingSetting('trainIntroDone', true, '', () => {
+    if (S.mode === 'train' && !S.train && !$('#train-intro-close')) focusTraining();
+  });
 }
 const STUDY_PLAN_DAYS = 180;
 const studyDate = date => date.split('-').reverse().join('.');
@@ -19100,7 +19199,7 @@ function studySummary(result, baseline) {
   else {
     lines.push(tt('study.load', { avg: result.average, peak: result.peak }));
     if (result.risk) lines.push(tt('study.risk', { n: result.risk, names: [...result.riskSections].map(id => secPath(id)).join(', ') }));
-    if (result.peakFresh > (S.settings.newPerDay ?? 10)) lines.push(tt('study.limit', { n: result.peakFresh, limit: S.settings.newPerDay ?? 10 }));
+    if (result.peakFresh > (savedTrainingSetting('newPerDay') ?? 10)) lines.push(tt('study.limit', { n: result.peakFresh, limit: savedTrainingSetting('newPerDay') ?? 10 }));
   }
   return lines.join('\n');
 }
@@ -19198,6 +19297,18 @@ function studyPanel(plan, result) {
     <div class="bar">${result?.todayIds.length ? `<button class="btn primary" type="button" id="study-start">${tt('study.start', { n: result.todayIds.length })}</button>` : ''}
     <button class="btn" type="button" id="study-plan-open">${label}${plusOn() ? '' : ' <span class="pro">Pro</span>'}</button></div></section>`;
 }
+function openTrainingMaterial() {
+  const active = sectionsSorted().find(s => isTrainFolder(s.id) && canEditIn(spaceOfSection(s.id)));
+  setMode('lib');
+  if (active) { selectSection(active.id); newNote(); return; }
+  goHome();
+  const section = sectionsSorted().find(s => canEditIn(spaceOfSection(s.id)));
+  if (!section) { newNote(); return; }
+  selectSection(section.id);
+  const selector = `[data-sec="${CSS.escape(section.id)}"]`;
+  const anchor = [...document.querySelectorAll(selector)].find(el => el.getClientRects().length);
+  if (anchor) openSecMenu(section.id, anchor);
+}
 function renderTrain() {
   const root = $('#train');
   if (trainingRestore && S.loaded.notes && S.loaded.sections && S.loaded.trainPlan && (!S.uid || S.loaded.srs) &&
@@ -19215,7 +19326,7 @@ function renderTrain() {
   }
   if (S.train?.kind === 'study' && !plusOn()) { clearTraining(); sessionClass(); }
   if (S.train) { renderSession(root); return; }
-  if (!S.loaded.notes || trainingRestore) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('list.loading')}</div></div>`; return; }
+  if (!S.loaded.notes || !S.loaded.sections || trainingRestore) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('list.loading')}</div></div>`; return; }
   const studyDialog = $('#study-plan-dialog');
   if (studyDialog?.open) {
     if (plusOn()) studyDialog.dispatchEvent(new Event('study-refresh')); else studyDialog.close();
@@ -19223,53 +19334,90 @@ function renderTrain() {
   const study = plusOn() ? savedStudyPlan() : null;
   const forecast = study && calculateStudyPlan(study);
   const rq = reviewQueue(); const total = rq.due.length + rq.fresh.length;
-  const o = S.trainOpts; const pool = freePool(Object.assign({}, o, { order: 'seq' })).length;
-  const counts = new Map(o.tags.map(tag => [tag, 0]));
-  for (const note of trainingNotes(o.sections)) {
-    const cards = cardsOf(note).length;
-    if (cards) for (const tag of new Set(note.tags || [])) counts.set(tag, (counts.get(tag) || 0) + cards);
+  const o = S.trainOpts, trainNotes = trainingNotes([]);
+  const sectionCounts = new Map(), nameCounts = new Map();
+  for (const note of trainNotes) {
+    const n = cardsOf(note).length;
+    for (const id of [note.section, ...ancestors(note.section)]) sectionCounts.set(id, (sectionCounts.get(id) || 0) + n);
   }
+  for (const [id, n] of sectionCounts) if (n) {
+    const name = S.sections.get(id)?.title;
+    nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
+  }
+  const available = o.sections.filter(id => sectionCounts.get(id));
+  if (available.length !== o.sections.length) {
+    S.trainFilterRemoved = true;
+    o.sections = available;
+    store.set(trainingFiltersKey(), o);
+  }
+  let pool = 0;
+  const counts = new Map(o.tags.map(tag => [tag, 0])), selectedTags = new Set(o.tags);
+  for (const note of trainingNotes(o.sections, trainNotes)) {
+    const cards = cardsOf(note).length, tags = new Set(note.tags || []);
+    if (!selectedTags.size || [...tags].some(tag => selectedTags.has(tag))) pool += cards;
+    for (const tag of tags) counts.set(tag, (counts.get(tag) || 0) + cards);
+  }
+  const selectedCount = o.limit ? Math.min(o.limit, pool) : pool;
   const tags = [...counts].sort(([a], [b]) => a.localeCompare(b, 'ru'));
-  const intro = canShowTrainIntro() && !hasTrainingSection();
-  const focusedButton = root.contains(document.activeElement) && document.activeElement.matches('button[id]')
-    ? document.activeElement.id : null;
+  const intro = !!S.creatingTrainingExample || (S.canWrite && S.uid && (unfinishedTrainingExample() || canShowTrainIntro() && !hasTrainingSection()));
+  const focused = document.activeElement;
+  const filter = ['s', 't', 'o', 'l'].find(key => Object.hasOwn(focused.dataset, key));
+  const focusedControl = root.contains(focused) && (focused.id ? '#' + CSS.escape(focused.id) :
+    filter ? `[data-${filter}="${CSS.escape(focused.dataset[filter])}"]` : null);
+  const openedDates = [...root.querySelectorAll('details.train-date[open]')].map(panel => panel.id);
   root.innerHTML = `<div class="wrap">
     ${intro ? `<div class="ann-bar train-intro"><div class="backup-bar">
       <p>${tt('onb.train.hint')}</p>
-      <button class="btn primary" id="train-example" type="button" ${S.creatingTrainingExample ? 'disabled' : ''}>${tt('onb.train.create')}</button>
-      <button class="ann-x" id="train-intro-close" type="button" aria-label="${tt('onb.train.close')}">×</button>
+      <p id="training-example-status" tabindex="-1" role="status">${S.creatingTrainingExample ? tt(S.creatingTrainingExample.start ? 'tr.example.saving' : 'tr.example.no.start') : S.trainingExampleFailed ? tt('tr.example.failed') : trainingSettingWrite?.key === 'trainIntroDone' ? tt('tr.settings.saving') : ''}</p>
+      <button class="btn primary" id="train-example" type="button" ${S.creatingTrainingExample ? 'disabled' : ''}>${tt(unfinishedTrainingExample() || S.trainingExampleFailed ? 'tr.example.finish' : 'onb.train.create')}</button>
+      <button class="ann-x" id="train-intro-close" type="button" aria-label="${tt(S.creatingTrainingExample ? 'tr.example.no.start.label' : 'onb.train.close')}"${S.creatingTrainingExample && !S.creatingTrainingExample.start || !S.creatingTrainingExample && unfinishedTrainingExample() ? ' hidden' : ''}>×</button>
     </div></div>` : ''}
     <section class="panel">
-      ${(h => `<h3>${tt('tr.today')}${h[0]}</h3>${h[1]}`)(help(tt('tr.today.help')))}
+      ${(h => `<h3 id="train-choice" tabindex="-1">${tt('tr.today')}${h[0]}</h3>${h[1]}`)(help(tt('tr.today.help')))}
       <div class="today">
         ${(a => ringHtml(a + total ? a / (a + total) : 0, `<div class="bignum">${total}</div>`, 'today-ring'))(answeredToday())}
-        <div class="split"><span>${tt('tr.due', { n: rq.due.length })}</span><span>${tt('tr.fresh', { n: rq.fresh.length, of: S.settings.newPerDay ?? 10 })} <span class="hint">${tt('tr.fresh.total', { n: rq.freshTotal })}</span></span>${(f => `<span class="ahead" id="ahead">${tt('tr.ahead', { tomorrow: f.tomorrow, week: f.week })}</span>`)(dueAhead())}${total ? `<span class="eta" id="eta">${tt('tr.eta', { n: etaMin(total) })}</span>` : ''}</div>
-        <button class="btn primary big" id="start-review" ${total ? '' : 'disabled'}>${tt(total ? 'tr.start' : 'tr.done')}</button>
+        <div class="split"><span>${tt('tr.due', { n: rq.due.length })}</span><span>${tt('tr.fresh', { n: rq.fresh.length, of: savedTrainingSetting('newPerDay') ?? 10 })} <span class="hint">${tt('tr.fresh.total', { n: rq.freshTotal })}</span></span>${(f => `<span class="ahead" id="ahead">${tt('tr.ahead', { tomorrow: f.tomorrow, week: f.week })}</span>`)(dueAhead())}${total ? `<span class="eta" id="eta">${tt('tr.eta', { n: etaMin(total) })}</span>` : ''}</div>
+        <button class="btn primary big" id="start-review" ${total ? '' : 'disabled'}>${tt(total ? 'tr.start' : sectionCounts.size ? 'tr.done' : 'tr.no.material')}</button>
       </div>
 
+      ${!sectionCounts.size && !intro && S.canWrite ? `<p class="hint">${tt('tr.empty.help')}</p><button id="train-material" class="btn" type="button">${tt(hasTrainingSection() || !S.sections.size ? 'tr.empty.create' : 'tr.empty.sections')}</button>` : ''}
+      ${trainingWriteStatus()}
       ${!S.uid ? `<p class="notice u-m14-0" >${tt('tr.anon')}</p>` : ''}
     </section>
     ${S.uid && S.loaded.settings && S.loaded.srs && S.loaded.sections && (plusOn() || planOn()) ? studyPanel(study, forecast) : ''}
     <section class="panel">
       ${(h => `<h3>${tt('tr.free')}${h[0]}</h3>${h[1]}`)(help(tt('tr.free.help')))}
       <div class="opts">
-        <div><div class="lbl u-mb8" >${tt('rail.label')}</div><div class="opt-row" id="o-secs">
+        <div><div class="lbl u-mb8" >${tt('rail.label')}</div>
+          ${S.trainFilterRemoved ? `<p class="hint" id="train-filter-removed">${tt('tr.filter.removed')}</p>` : ''}
+          <div class="opt-row" id="o-secs">
           <button class="chip" data-s="" aria-pressed="${!o.sections.length}">${tt('chips.all')}</button>
-          ${sectionsSorted().map(s => { const sub = subtree(s.id); const c = sortedNotes().filter(n => sub.has(n.section)).reduce((a, n) => a + cardsOf(n).length, 0); return c ? `<button class="chip" data-s="${esc(s.id)}" aria-pressed="${o.sections.includes(s.id)}">${esc(s.title)} <span class="tag">${c}</span></button>` : ''; }).join('')}
+          ${sectionsSorted().map(s => {
+            const count = sectionCounts.get(s.id);
+            const name = nameCounts.get(s.title) > 1 ? secPath(s.id) : s.title;
+            return count ? `<button class="chip" data-s="${esc(s.id)}" aria-pressed="${o.sections.includes(s.id)}"><span class="filter-label">${esc(name)}</span> <span class="tag">${count}</span></button>` : '';
+          }).join('')}
         </div></div>
-        ${tags.length ? `<div><div class="lbl u-mb8" >${tt('tags.title')}</div><div class="opt-row" id="o-tags">${tags.map(([t, c]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="${o.tags.includes(t)}">#${esc(t)} <span class="tag">${c}</span></button>`).join('')}</div></div>` : ''}
+        ${tags.length ? `<div><div class="lbl u-mb8" >${tt('tags.title')}</div><p class="hint">${tt('tr.tags.any')}</p><div class="opt-row" id="o-tags">${tags.map(([t, c]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="${o.tags.includes(t)}"><span class="filter-label">#${esc(t)}</span> <span class="tag">${c}</span></button>`).join('')}</div></div>` : ''}
         <div class="opt-row"><span class="lbl u-mr6" >${tt('tr.order')}</span><div class="seg" id="o-order">
           ${[['seq', tt('tr.order.seq')], ['shuffle', tt('tr.order.shuffle')], ['weak', tt('tr.order.weak')]].map(([k, l]) => `<button data-o="${k}" aria-pressed="${o.order === k}">${l}</button>`).join('')}</div></div>
         <div class="opt-row"><span class="lbl u-mr6" >${tt('tr.limit')}</span><div class="seg" id="o-limit">
           ${[[5, '5'], [10, '10'], [15, '15'], [25, '25'], [0, tt('chips.all')]].map(([k, l]) => `<button data-l="${k}" aria-pressed="${o.limit === k}">${l}</button>`).join('')}</div></div>
         ${o.tags.length && !pool ? `<p class="hint">${tt('tr.tags.empty')} <button class="btn" id="o-tags-clear">${tt('tr.tags.clear')}</button></p>` : ''}
-        <div><button class="btn primary big" id="start-free" ${pool ? '' : 'disabled'}>${tt('tr.free.start', { n: o.limit ? Math.min(o.limit, pool) : pool })}</button></div>
+        <p class="hint" id="train-pool-count">${tt('tr.pool.count', {n: pool, selected: selectedCount})}</p>
+        <p class="hint">${tt('tr.free.schedule')}</p>
+        <div><button class="btn primary big" id="start-free" ${pool ? '' : 'disabled'}>${tt('tr.free.start', {n: selectedCount})}</button></div>
       </div>
     </section>
     ${statsHtml()}${progressHtml()}</div>`;
-  wireProgress(root); wireStats(root);
+  wireProgress(root); wireStats(root); refreshTrainingWriteStatus();
+  for (const id of openedDates) { const panel = document.getElementById(id); if (panel) panel.open = true; }
+  const countText = [$('#train-pool-count').textContent, $('#train-filter-removed')?.textContent].filter(Boolean).join('. ');
+  const announcer = $('#train-selection-status');
+  if (announcer.textContent !== countText) announcer.textContent = countText;
+  $('#train-material')?.addEventListener('click', openTrainingMaterial);
   $('#train-example') && ($('#train-example').onclick = createTrainingExample);
-  $('#train-intro-close') && ($('#train-intro-close').onclick = () => { saveSettings({ trainIntroDone: true }, ''); renderTrain(); });
+  $('#train-intro-close')?.addEventListener('click', dismissTrainingExample);
   root.querySelector('#study-plan-open')?.addEventListener('click', openStudyPlan);
   root.querySelector('#study-start')?.addEventListener('click', () => {
     const plan = plusOn() && savedStudyPlan();
@@ -19279,7 +19427,8 @@ function renderTrain() {
   $('#start-review').onclick = () => startSession(shuffle(rq.due).concat(rq.fresh), 'review', tt('tr.review'));
   const save = button => {
     const selector = ['s', 't', 'o', 'l'].find(key => Object.hasOwn(button.dataset, key));
-    store.set('trainOpts', S.trainOpts);
+    S.trainFilterRemoved = false;
+    store.set(trainingFiltersKey(), S.trainOpts);
     renderTrain();
     if (selector) (root.querySelector(`[data-${selector}="${CSS.escape(button.dataset[selector])}"]`) ||
       root.querySelector('#o-secs [data-s=""]'))?.focus({ preventScroll: true });
@@ -19293,7 +19442,7 @@ function renderTrain() {
   root.querySelectorAll('#o-order [data-o]').forEach(b => b.onclick = () => { o.order = b.dataset.o; save(b); });
   root.querySelectorAll('#o-limit [data-l]').forEach(b => b.onclick = () => { o.limit = +b.dataset.l; save(b); });
   $('#start-free').onclick = () => startSession(freePool(o), 'free', tt('tr.free'));
-  if (focusedButton) document.getElementById(focusedButton)?.focus({ preventScroll: true });
+  if (focusedControl) (root.querySelector(focusedControl) || (filter ? $('#o-secs [data-s=""]') : null))?.focus({preventScroll: true});
 }
 const trainingSessionKey = 'aw.trainingSession.v1';
 let trainingRestore;
@@ -19308,7 +19457,7 @@ function saveTraining() {
   if (tempSession()) return;
   const T = S.train;
   try {
-    if (!T || T.done) { sessionStorage.removeItem(trainingSessionKey); return; }
+    if (!T) { sessionStorage.removeItem(trainingSessionKey); return; }
     const { exactAdvance, sig, results, exactMisses, exactResult, ...state } = T;
     sessionStorage.setItem(trainingSessionKey, JSON.stringify({
       uid: S.uid, state, results: [...results], exactMisses: [...exactMisses],
@@ -19323,7 +19472,7 @@ function restoreTraining() {
   if (saved.uid !== S.uid) { saveTraining(); return; }
   try {
     const T = saved.state;
-    if (!Array.isArray(T.queue) || !Number.isInteger(T.i) || T.i < 0 || T.i >= T.queue.length || T.done) {
+    if (!Array.isArray(T.queue) || !Number.isInteger(T.i) || T.i < 0 || (!T.done && T.i >= T.queue.length)) {
       saveTraining(); return;
     }
     T.results = new Map(saved.results);
@@ -19343,7 +19492,7 @@ function restoreTraining() {
   } catch { saveTraining(); }
 }
 function focusTraining() {
-  const target = $('#train .card .q, #train .card .rev-q, #train .summary-grid');
+  const target = $('#train .card .q, #train .card .rev-q, #train-summary-title, #train-choice');
   if (target) { target.tabIndex = -1; target.focus({ preventScroll: true }); }
 }
 function startNoteTraining(note, anchor) {
@@ -19488,7 +19637,7 @@ function renderSession(root) {
     if (sp.dataset.c !== clozeHash(cz)) { sp.classList.add('other'); continue; }
     if (T.shown) sp.classList.add('hit'); else { sp.textContent = '[…]'; sp.classList.add('gap'); sp.title = tt('tr.cloze.title'); }
   }
-  $('#s-end').onclick = () => { T.done = true; renderSession(root); };
+  $('#s-end').onclick = () => { T.done = true; renderSession(root); focusTraining(); };
   wireTrainEdit(root, n);
   const isCurrent = () => S.mode === 'train' && S.train === T && !T.done && T.i === attempt && T.queue[attempt] === id;
   const reveal = (check = false) => {
@@ -19602,16 +19751,103 @@ function pruneLog() {
   const cut = dstr(d).slice(0, 7);
   for (const id of S.srsLogRaw.keys()) if (id.slice(0, 7) < cut) logCol().doc(id).delete().catch(() => {});
 }
-function logAnswer(g, wasNew, sec) {
-  if (!S.db || !S.uid) return;
-  const t = today(), id = logOwnId(t.slice(0, 7)), cur = S.srsLogRaw.get(id) || { days: {} };
-  const day = Object.assign({ n: 0, g1: 0, g2: 0, g3: 0, fresh: 0, rn: 0, r3: 0 }, cur.days[t]);
-  day.n++; day['g' + g]++; if (wasNew) day.fresh++; else { day.rn++; if (g === 3) day.r3++; }
-  if (sec > 0) { day.tsec = Math.round((day.tsec || 0) + Math.min(120, sec)); day.tn = (day.tn || 0) + 1; }   // для оценки «~N минут»
-  const next = { days: Object.assign({}, cur.days, { [t]: day }) };
-  S.srsLogRaw.set(id, next); rebuildLog();
-  logCol().doc(id).set(next).catch(() => {});
+const trainingWritesKey = 'aw.trainingWrites.v1';
+let trainingWrites = [], trainingWriteBusy = false, trainingWriteFailed = false;
+function restoreTrainingWrites() {
+  if (!S.uid || tempSession()) return;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(trainingWritesKey));
+    if (saved?.uid === S.uid && Array.isArray(saved.queue)) trainingWrites = saved.queue;
+    else sessionStorage.removeItem(trainingWritesKey);
+  } catch {}
 }
+function rememberTrainingWrites() {
+  if (!S.uid || tempSession()) return;
+  try {
+    if (trainingWrites.length) sessionStorage.setItem(trainingWritesKey, JSON.stringify({uid: S.uid, queue: trainingWrites}));
+    else sessionStorage.removeItem(trainingWritesKey);
+  } catch {}
+}
+function trainingWriteStatus() {
+  return `<div id="training-write-status" class="hint" role="status"${trainingWrites.length ? '' : ' hidden'}></div>`;
+}
+function refreshTrainingWriteStatus() {
+  const box = $('#training-write-status');
+  if (!box) return;
+  const focused = box.contains(document.activeElement);
+  const retry = !trainingWriteBusy && trainingWrites.length;
+  box.hidden = !trainingWrites.length;
+  box.textContent = trainingWrites.length
+    ? tt(trainingWriteFailed ? 'tr.write.failed' : trainingWriteBusy ? 'tr.write.saving' : 'tr.write.offline', {n: trainingWrites.length}) : '';
+  if (retry) {
+    const button = addRetry(box, flushTrainingWrites);
+    if (focused) button.focus({preventScroll: true});
+  } else if (focused) ($('#train-summary-title') || $('#train-choice'))?.focus({preventScroll: true});
+}
+function gradeLog(entry) {
+  const t = entry.day, id = logOwnId(t.slice(0, 7)), prior = S.srsLogRaw.get(id) || {days: {}};
+  const day = {n: 0, g1: 0, g2: 0, g3: 0, fresh: 0, rn: 0, r3: 0, ...prior.days?.[t]};
+  day.n++;
+  day['g' + entry.grade]++;
+  if (entry.fresh) day.fresh++;
+  else { day.rn++; if (entry.grade === 3) day.r3++; }
+  if (entry.seconds > 0) {
+    day.tsec = Math.round((day.tsec || 0) + Math.min(120, entry.seconds));
+    day.tn = (day.tn || 0) + 1;
+  }
+  return {id, prior, next: {days: {...prior.days, [t]: day}}};
+}
+async function flushTrainingWrites() {
+  if (!trainingWrites.length || trainingWriteBusy || !S.db || !S.uid || navigator.onLine === false && !guestOn()) {
+    refreshTrainingWriteStatus();
+    return;
+  }
+  const uid = S.uid;
+  trainingWriteBusy = true; trainingWriteFailed = false; refreshTrainingWriteStatus();
+  try {
+    while (trainingWrites.length && S.uid === uid) {
+      const current = trainingWrites[0];
+      if (!current.scheduleSaved) {
+        try {
+          await srsCol().doc(current.card).set(current.next);
+        } catch (error) {
+          if (S.uid !== uid) return;
+          if (current.before) S.srs.set(current.card, current.before); else S.srs.delete(current.card);
+          throw error;
+        }
+        if (S.uid !== uid) return;
+        current.scheduleSaved = true;
+        S.srs.set(current.card, current.next);
+        rememberTrainingWrites();
+      }
+      current.log ||= gradeLog(current);
+      rememberTrainingWrites();
+      try {
+        await logCol().doc(current.log.id).set(current.log.next);
+      } catch (error) {
+        if (S.uid !== uid) return;
+        S.srsLogRaw.set(current.log.id, current.log.prior); rebuildLog();
+        throw error;
+      }
+      if (S.uid !== uid) return;
+      S.srsLogRaw.set(current.log.id, current.log.next);
+      trainingWrites.shift();
+      rememberTrainingWrites();
+      rebuildLog();
+    }
+  } catch {
+    trainingWriteFailed = true;
+    toast(tt('tr.save.failed'));
+  } finally {
+    trainingWriteBusy = false;
+    updateBadge();
+    const aside = $('#train .s-aside');
+    if (aside) aside.outerHTML = sessionAside();
+    refreshTrainingWriteStatus();
+    refreshScheduleChanges();
+  }
+}
+window.addEventListener('online', flushTrainingWrites);
 function gradeCurrent(g) {
   const T = S.train;
   if (!T || T.done || !T.shown) return;
@@ -19624,16 +19860,28 @@ function advanceTrainingCard(T) {
   T.i++; T.shown = false;
   renderSession($('#train')); focusTraining();
 }
-async function recordSessionGrade(T, id, g) {
+function recordSessionGrade(T, id, g) {
   T.results.set(id, T.results.has(id) ? Math.min(T.results.get(id), g) : g);
   if (g === 1) T.queue.push(id);
-  logAnswer(g, !S.srs.get(id)?.introduced, T.qId === id && T.qAt ? (Date.now() - T.qAt) / 1000 : 0);
-  const next = schedule(S.srs.get(id), g, T.kind === 'free');
-  S.srs.set(id, next);
-  updateBadge();
-  if (S.db && S.uid) {
-    try { await srsCol().doc(id).set(next); } catch (e) { toast(tt('tr.save.failed')); }
+  const day = today();
+  const before = trainingWrites.findLast(entry => entry.card === id)?.next || S.srs.get(id);
+  const next = schedule(before, g, T.kind === 'free', day);
+  if (T.kind === 'free' && next.due && next.due !== before?.due) {
+    (T.scheduleChanges ||= {})[id] = next.due;
   }
+  if (!S.db || !S.uid) { S.srs.set(id, next); updateBadge(); return; }
+  trainingWrites.push({card: id, before, next, day, grade: g, fresh: !before?.introduced,
+    seconds: T.qId === id && T.qAt ? (Date.now() - T.qAt) / 1000 : 0});
+  rememberTrainingWrites();
+  flushTrainingWrites();
+}
+function refreshScheduleChanges() {
+  const box = $('#train-schedule-changes');
+  if (!box || !S.train?.done) return;
+  const changes = Object.entries(S.train.scheduleChanges || {}).filter(([id, date]) =>
+    noteOfCard(id) && S.srs.get(id)?.due === date && !trainingWrites.some(entry => entry.card === id));
+  box.hidden = !changes.length;
+  box.querySelector('ul').innerHTML = changes.map(([id, date]) => `<li>${esc(cardTitle(id))} · ${studyDate(date)}</li>`).join('');
 }
 function renderSummary(root) {
   const T = S.train; const c = { 1: 0, 2: 0, 3: 0 };
@@ -19641,22 +19889,26 @@ function renderSummary(root) {
   const missed = [...T.results.entries()].filter(([, g]) => g === 1).map(([id]) => id).filter(id => noteOfCard(id));
   const shaky = [...T.results.entries()].filter(([, g]) => g === 2).map(([id]) => id).filter(id => noteOfCard(id));
   root.innerHTML = `<div class="wrap"><section class="panel">
-    <h3>${tt('tr.sum', { label: esc(T.label) })}</h3>
+    <h3 id="train-summary-title" tabindex="-1">${tt('tr.sum', { label: esc(T.label) })}</h3>
     <p class="sub">${T.results.size ? tt('tr.sum.n', { n: T.results.size }) : tt('tr.sum.none')}</p>
+    ${trainingWriteStatus()}
     <div class="summary-grid">
       <div class="stat g1"><b>${c[1]}</b>${tt('tr.s.g1')}</div><div class="stat g2"><b>${c[2]}</b>${tt('tr.s.g2')}</div><div class="stat g3"><b>${c[3]}</b>${tt('tr.s.g3')}</div>
     </div>
-    ${missed.length ? `<div class="lbl">${tt('tr.s.missed')}</div><ul class="missed">${missed.map(id => `<li><button data-open="${esc(baseId(id))}">${esc(cardTitle(id))}</button></li>`).join('')}</ul>` : ''}
+    ${missed.length ? `<div class="lbl">${tt('tr.s.missed')}</div><ul class="missed">${missed.map(id => `<li><button data-open="${esc(baseId(id))}" data-training-card="${esc(id)}">${esc(cardTitle(id))}</button></li>`).join('')}</ul>` : ''}
     ${(T.removed || []).length ? `<div class="lbl">${tt('tr.s.removed')}</div><ul class="excluded">${T.removed.filter(id => S.notes.has(id)).map(id => `<li><span class="nm">${esc(S.notes.get(id).title)}</span>${S.notes.get(id).ref ? `<button class="btn" data-unref="${esc(id)}">${tt('btn.undo')}</button>` : `<span class="hint">${tt('tr.s.back')}</span>`}</li>`).join('')}</ul>` : ''}
-    ${shaky.length ? `<div class="lbl">${tt('tr.s.shaky')}</div><ul class="missed">${shaky.map(id => `<li><button data-open="${esc(baseId(id))}">${esc(cardTitle(id))}</button></li>`).join('')}</ul>` : ''}
+    ${shaky.length ? `<div class="lbl">${tt('tr.s.shaky')}</div><ul class="missed">${shaky.map(id => `<li><button data-open="${esc(baseId(id))}" data-training-card="${esc(id)}">${esc(cardTitle(id))}</button></li>`).join('')}</ul>` : ''}
+    <details class="train-date" id="train-schedule-changes" hidden><summary>${tt('tr.schedule.changed')}</summary><ul></ul></details>
     <div class="bar">
       ${missed.length + shaky.length ? `<button class="btn primary" id="again">${tt('tr.s.again', { n: missed.length + shaky.length })}</button>` : ''}
       <button class="btn" id="done">${tt('btn.done')}</button></div>
   </section></div>`;
+  refreshTrainingWriteStatus();
+  refreshScheduleChanges();
   $('#again') && ($('#again').onclick = () => startSession(shuffle(missed.concat(shaky)), 'free', tt('tr.s.mistakes')));
-  $('#done').onclick = () => { S.train = null; sessionClass(); renderTrain(); };
+  $('#done').onclick = () => { clearTraining(); sessionClass(); renderTrain(); focusTraining(); };
   root.querySelectorAll('[data-unref]').forEach(b => b.onclick = async () => { await setRef(b.dataset.unref, false); renderSummary(root); });
-  root.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { S.train = null; setMode('lib'); openNote(b.dataset.open); });
+  root.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openTrainingNote(b));
 }
 document.addEventListener('keydown', e => {
   if (reminderDialog.open) return;
@@ -19711,6 +19963,16 @@ function trainStats() {
   let rn = 0, r3 = 0, n30 = 0; for (let i = 0; i < 30; i++) { const x = days[addDays(t, -i)]; if (x) { rn += x.rn || 0; r3 += x.r3 || 0; n30 += x.n || 0; } }
   return { ahead, hard: hard.slice(0, 10), days, streak, recall: rn ? Math.round(r3 * 100 / rn) : null, rn, n30 };
 }
+const trainingStatsDates = new Map();
+function trainingDatePicker(kind, entries, todayDate) {
+  const id = 'train-' + kind + '-dates', chosen = trainingStatsDates.get(id) || todayDate;
+  return `<details class="train-date" id="${id}">
+    <summary id="${id}-toggle">${tt(kind === 'forecast' ? 'st.fc.dates' : 'st.cal.dates')}</summary>
+    <label class="field"><span>${tt('st.date')}</span><select id="${id}-choice">
+      ${entries.map(([date, value]) => `<option value="${date}" ${date === chosen ? 'selected' : ''}>${studyDate(date)} · ${value}</option>`).join('')}
+    </select></label>
+  </details>`;
+}
 function statsHtml() {
   if (!plusOn()) return planOn() ? `<section class="panel stats-teaser"><h3>${tt('st.title')} <span class="pro">Pro</span></h3>
     <p class="sub">${tt('st.teaser')}</p>
@@ -19719,10 +19981,10 @@ function statsHtml() {
   const wk = tt('date.weekdays').split(' '), dow = d => (new Date(d + 'T12:00').getDay() + 6) % 7;
   const bars = st.ahead.map((x, i) => `<div class="fc-bar" title="${i === 0 ? tt('st.today') : i === 1 ? tt('st.tomorrow') : x.d.split('-').reverse().slice(0, 2).join('.') + ', ' + wk[dow(x.d)]}: ${x.n}"><i style="--h:${Math.round(x.n / max * 100)}%"></i>${i % 7 === 0 ? `<span>${i === 0 ? tt('ivl.today') : x.d.split('-').reverse().slice(0, 2).join('.')}</span>` : ''}</div>`).join('');
   // календарь: 18 недель, столбик — неделя (пн…вс)
-  const start = addDays(t, -(17 * 7 + dow(t))), cells = [], lv = n => !n ? 0 : n < 10 ? 1 : n < 25 ? 2 : n < 50 ? 3 : 4;
-  for (let d = start; d <= t; d = addDays(d, 1)) { const n = st.days[d]?.n || 0; cells.push(`<i class="l${lv(n)}" title="${d.split('-').reverse().join('.')}: ${n ? tt('st.answers', { n }) : tt('st.idle')}"></i>`); }
+  const start = addDays(t, -(17 * 7 + dow(t))), cells = [], calendarDates = [], lv = n => !n ? 0 : n < 10 ? 1 : n < 25 ? 2 : n < 50 ? 3 : 4;
+  for (let d = start; d <= t; d = addDays(d, 1)) { const n = st.days[d]?.n || 0; calendarDates.unshift([d, tt('st.answers', {n})]); cells.push(`<i class="l${lv(n)}" title="${d.split('-').reverse().join('.')}: ${n ? tt('st.answers', { n }) : tt('st.idle')}"></i>`); }
   return `<section class="panel stats">
-    <h3>${tt('st.title')}</h3>
+    <h3 id="train-stats-title" tabindex="-1">${tt('st.title')}</h3>
     <div class="stat-tiles">
       <div><b>${st.streak}</b>${tt('st.streak', { n: st.streak })}</div>
       <div><b>${st.recall == null ? '—' : st.recall + '%'}</b>${tt('st.recall')}${st.rn ? ` <span class="hint">(${tt('st.answers30', { n: st.rn })})</span>` : ''}</div>
@@ -19730,14 +19992,44 @@ function statsHtml() {
     </div>
     <div class="lbl">${tt('st.fc')}</div>
     <div class="fc" role="img" aria-label="${tt('st.fc.label')}">${bars}</div>
+    ${trainingDatePicker('forecast', st.ahead.map(({d, n}) => [d, tt('st.due.count', {n})]), t)}
     <div class="lbl">${tt('st.cal')}</div>
     <div class="cal" role="img" aria-label="${tt('st.cal.label')}">${cells.join('')}</div>
-    ${st.hard.length ? `<div class="lbl">${tt('st.hard')}</div><ul class="missed hard-list">${st.hard.map(h => `<li><button data-open="${esc(baseId(h.id))}">${esc(cardTitle(h.id))}</button><span class="hint">${h.lapses ? tt('st.lapses', { n: h.lapses }) : ''}${h.lapses && h.d >= 7 ? ' · ' : ''}${h.d >= 7 ? tt('st.hard1') : ''}</span></li>`).join('')}</ul>` : ''}
+    ${trainingDatePicker('calendar', calendarDates, t)}
+    ${st.hard.length ? `<div class="lbl" id="train-hard-title" tabindex="-1">${tt('st.hard')}</div><ul class="missed hard-list">${st.hard.map(h => `<li><button data-open="${esc(baseId(h.id))}" data-training-card="${esc(h.id)}">${esc(cardTitle(h.id))}</button><span class="hint">${h.lapses ? tt('st.lapses', { n: h.lapses }) : ''}${h.lapses && h.d >= 7 ? ' · ' : ''}${h.d >= 7 ? tt('st.hard1') : ''}</span></li>`).join('')}</ul>` : ''}
   </section>`;
 }
+function openTrainingNote(button) {
+  navStart();
+  const buttons = [...$('#train').querySelectorAll('[data-training-card]')];
+  const saved = {uid: S.uid, card: button.dataset.trainingCard, index: buttons.indexOf(button), top: window.scrollY, panelTop: $('#train').scrollTop, summary: !!S.train?.done};
+  history.replaceState({...history.state, trainNote: saved}, '');
+  S.trainNoteId = button.dataset.open;
+  setMode('lib');
+  openNote(button.dataset.open);
+}
+function restoreTrainingNote(saved) {
+  if (!saved || saved.uid !== S.uid) return;
+  S.trainNoteId = null;
+  const buttons = [...$('#train').querySelectorAll('[data-training-card]')];
+  const target = buttons.find(button => button.dataset.trainingCard === saved.card) ||
+    buttons[Math.min(saved.index, buttons.length - 1)] || $(saved.summary ? '#train-summary-title' : '#train-hard-title') || $('#train-choice');
+  window.scrollTo(0, saved.top);
+  $('#train').scrollTop = saved.panelTop || 0;
+  target?.focus({preventScroll: true});
+  if (target) {
+    const rect = target.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > innerHeight) target.scrollIntoView({block: 'nearest'});
+  }
+}
 function wireStats(root) {
-  root.querySelector('#stats-pro') && (root.querySelector('#stats-pro').onclick = () => showPlanDialog('plus'));
-  root.querySelectorAll('.stats [data-open]').forEach(b => b.onclick = () => { setMode('lib'); openNote(b.dataset.open); });
+  root.querySelectorAll('.train-date select').forEach(select => select.onchange = () => trainingStatsDates.set(select.closest('details').id, select.value));
+  root.querySelector('#stats-pro')?.addEventListener('click', () => showPlanDialog('plus', null, {resume: () => {
+    if (S.mode !== 'train' || S.train) return;
+    renderTrain();
+    $('#train-stats-title')?.focus();
+  }}));
+  root.querySelectorAll('.stats [data-open]').forEach(b => b.onclick = () => openTrainingNote(b));
 }
 
 /* ---------- training statistics (shown under «Тренировка») ---------- */
@@ -19789,12 +20081,53 @@ async function saveSettings(patch, msg) {
   updateBadge();
   return ok;
 }
+let trainingSettingWrite = null;
+const sectionLimitWrites = new Map();
+function savedTrainingSetting(key) {
+  return trainingSettingWrite && trainingSettingWrite.uid === S.uid && trainingSettingWrite.key === key ? trainingSettingWrite.before : S.settings[key];
+}
+function savedSectionLimit(id) {
+  const pending = sectionLimitWrites.get(id);
+  return pending && pending.uid === S.uid ? pending.before : S.sections.get(id)?.newLimit;
+}
+async function saveTrainingSetting(key, value, message, done) {
+  if (!S.db || !S.uid || trainingSettingWrite) return false;
+  const uid = S.uid, before = S.settings[key];
+  const pending = trainingSettingWrite = {uid, key, before};
+  for (const status of document.querySelectorAll('[data-train-settings-status]')) status.textContent = tt('tr.settings.saving');
+  const ok = await write(() => S.db.doc(`data/users/${uid}/settings`).set({...S.settings, [key]: value}), message);
+  if (trainingSettingWrite === pending) trainingSettingWrite = null;
+  if (S.uid !== uid) return false;
+  S.settings[key] = ok ? value : before;
+  updateBadge();
+  if (S.mode === 'prog') renderProg();
+  if (S.mode === 'train' && !S.train) renderTrain();
+  if (ok) done?.();
+  return ok;
+}
+async function saveSectionLimit(id, input) {
+  if (sectionLimitWrites.has(id) || !S.sections.has(id)) return;
+  const uid = S.uid, before = S.sections.get(id).newLimit, title = S.sections.get(id).title;
+  const value = input.value.trim() ? Math.max(0, Math.min(100, Math.trunc(Number(input.value)))) : null;
+  input.value = value ?? '';
+  sectionLimitWrites.set(id, {uid, before});
+  const status = $('[data-train-settings-status]', $('#prog'));
+  if (status) status.textContent = tt('tr.settings.saving');
+  const ok = await write(() => S.db.collection('sections').doc(id).update({newLimit: value}),
+    value == null ? tt('set.npd.sec.off', {section: title}) : tt('set.npd.sec.on', {section: title, n: value}));
+  sectionLimitWrites.delete(id);
+  if (S.uid !== uid) return;
+  const current = S.sections.get(id);
+  if (current) current.newLimit = ok ? value : before;
+  updateBadge();
+  if (S.mode === 'prog') renderProg();
+}
 // «тренировка плюс»: насколько хорошо помнить, самый длинный интервал, лимит новых по разделам
 const RETENTION = [[0.8, tt('set.ret.80')], [0.85, '85%'], [0.9, tt('set.ret.90')], [0.95, tt('set.ret.95')]];
 const MAXIVL = [[30, tt('set.max.30')], [90, tt('set.max.90')], [180, tt('set.max.180')], [365, tt('set.max.365')], [0, tt('set.max.0')]];
 function trainPlusHtml() {
   if (!plusOn() && !planOn()) return '';
-  const on = plusOn(), dis = on ? '' : 'disabled', r = S.settings.retention || 0.9, mx = S.settings.maxIvl || 0;
+  const on = plusOn(), dis = on ? '' : 'disabled', r = savedTrainingSetting('retention') || 0.9, mx = savedTrainingSetting('maxIvl') || 0;
   return `<div class="train-plus${on ? '' : ' locked'}">
     <div class="lbl u-m16-8" >${tt('set.schedule')} ${on ? '' : '<span class="pro">Pro</span>'}</div>
     ${(h => `<div class="lbl u-m0-6" >${tt('set.ret')}${h[0]}</div>${h[1]}`)(help(tt('set.ret.help')))}<div class="seg seg-wrap" id="o-ret">
@@ -19807,30 +20140,27 @@ function trainPlusHtml() {
 // новые карточки в день: общий лимит (для всех) и по разделам («тренировка плюс»)
 function newPerDayHtml() {
   const on = plusOn(), dis = on ? '' : 'disabled', show = on || planOn();
-  const roots = show ? sectionsSorted().filter(x => x.train || x.newLimit != null) : [];
+  const roots = show ? sectionsSorted().filter(x => isTrainFolder(x.id) || savedSectionLimit(x.id) != null) : [];
   const h1 = help(tt('set.npd.help'));
   const h2 = help(tt('set.npd.sec.help'));
   return `<div class="lbl u-m18-6" >${tt('set.npd')}${h1[0]}</div>${h1[1]}
     <form class="opt-row" id="set-form">
       <label for="npd">${tt('set.npd.all')}</label>
-      <input id="npd" type="number" min="0" max="100" value="${S.settings.newPerDay ?? 10}" class="ctl ctl-80">
+      <input id="npd" type="number" min="0" max="100" value="${savedTrainingSetting('newPerDay') ?? 10}" class="ctl ctl-80">
       <button class="btn">${tt('btn.save')}</button>
     </form>
     ${roots.length ? `<div class="train-plus${on ? '' : ' locked'}">
       <div class="lbl u-m14-6" >${tt('set.npd.sec')} ${on ? '' : '<span class="pro">Pro</span>'}${h2[0]}</div>${h2[1]}
-      <div class="sec-limits">${roots.map(x => `<label><span>${esc(x.title)}</span><input type="number" min="0" max="100" data-lim="${esc(x.id)}" value="${x.newLimit ?? ''}" placeholder="${tt('set.npd.none')}" ${dis}></label>`).join('')}</div>
+      <p class="hint" id="section-limit-range">${tt('tr.settings.range')}</p>
+      <div class="sec-limits">${roots.map(x => `<label><span>${esc(secPath(x.id))}</span><input type="number" min="0" max="100" data-lim="${esc(x.id)}" value="${savedSectionLimit(x.id) ?? ''}" placeholder="${tt('set.npd.none')}" aria-describedby="section-limit-range" ${dis}></label>`).join('')}</div>
     </div>` : ''}
+    <p class="hint" role="status" data-train-settings-status>${trainingSettingWrite || sectionLimitWrites.size ? tt('tr.settings.saving') : ''}</p>
     ${show && !on ? `<div class="bar"><button class="btn" type="button" id="plus-pro">${tt('st.more')}</button></div>` : ''}`;
 }
 function wireTrainPlus(root) {
-  root.querySelectorAll('[data-ret]').forEach(b => b.onclick = async () => { await saveSettings({ retention: +b.dataset.ret }); renderProg(); });
-  root.querySelectorAll('[data-max]').forEach(b => b.onclick = async () => { await saveSettings({ maxIvl: +b.dataset.max }); renderProg(); });
-  root.querySelectorAll('[data-lim]').forEach(i => i.onchange = async () => {
-    const id = i.dataset.lim, f = S.sections.get(id); if (!f) return;
-    const v = i.value.trim() === '' ? null : Math.max(0, Math.min(100, parseInt(i.value, 10) || 0));
-    f.newLimit = v; updateBadge();
-    await write(() => S.db.collection('sections').doc(id).update({ newLimit: v }), v == null ? tt('set.npd.sec.off', { section: f.title }) : tt('set.npd.sec.on', { section: f.title, n: v }));
-  });
+  root.querySelectorAll('[data-ret]').forEach(b => b.onclick = () => saveTrainingSetting('retention', +b.dataset.ret));
+  root.querySelectorAll('[data-max]').forEach(b => b.onclick = () => saveTrainingSetting('maxIvl', +b.dataset.max));
+  root.querySelectorAll('[data-lim]').forEach(input => input.onchange = () => saveSectionLimit(input.dataset.lim, input));
   root.querySelector('#plus-pro') && (root.querySelector('#plus-pro').onclick = () => showPlanDialog('plus'));
 }
 /* ---------- оформление: светлая / тёмная (бесплатно), цветовые темы и чёрный фон (кроме трёх тем — Pro; MyNotes — всё) ----------
@@ -19938,10 +20268,10 @@ function wireLookPanel(root) {
 }
 
 function settingsControlSelector(control) {
-  const attr = ['data-look-skin', 'data-look-home', 'data-look-mode', 'data-look-theme', 'data-edt']
+  const attr = ['data-look-skin', 'data-look-home', 'data-look-mode', 'data-look-theme', 'data-edt', 'data-ret', 'data-max', 'data-lim']
     .find(key => control?.hasAttribute(key));
   if (attr) return `[${attr}="${CSS.escape(control.getAttribute(attr))}"]`;
-  if (control?.id && control.matches('#look-panel input, #ed-default-section, #ed-original-images')) return '#' + CSS.escape(control.id);
+  if (control?.id && control.matches('#look-panel input, #ed-default-section, #ed-original-images, #npd')) return '#' + CSS.escape(control.id);
   return null;
 }
 let renderedDataPanel = null;
@@ -20027,7 +20357,7 @@ function renderProg() {
   $('#set-form').onsubmit = async e => {
     e.preventDefault();
     const v = Math.max(0, Math.min(100, parseInt($('#npd').value, 10) || 0));
-    await saveSettings({ newPerDay: v });
+    await saveTrainingSetting('newPerDay', v);
   };
   wireTrainPlus(root);
   wireFbMine(); fbJump();
@@ -20383,6 +20713,8 @@ async function boot() {
   }
   S.db = db;
   try { S.uid = user ? await user.id() : null; } catch { S.uid = null; }
+  restoreTrainingFilters();
+  restoreTrainingWrites();
   restoreNoteSyncConflicts();
   renderSessionNotice();
   if (trainingRestore && trainingRestore.uid !== S.uid) clearTraining();
@@ -20469,7 +20801,11 @@ async function boot() {
   if (S.uid) {
     srsCol().onSnapshot(snap => { S.srs = new Map(snap.docs.map(d => [d.id, d.data()])); S.loaded.srs = true; rerender(); },
       () => { S.loaded.srs = true; if (trainingRestore) rerender(); });
-    logCol().onSnapshot(snap => { S.srsLogRaw = new Map(snap.docs.map(d => [d.id, d.data()])); rebuildLog(); pruneLog(); if (S.mode === 'train' && !S.train) renderTrain(); }, () => {});
+    logCol().onSnapshot(snap => {
+      S.srsLogRaw = new Map(snap.docs.map(d => [d.id, d.data()]));
+      if (trainingWrites[0]?.log) S.srsLogRaw.set(trainingWrites[0].log.id, trainingWrites[0].log.prior);
+      if (!S.loaded.trainingLog) { S.loaded.trainingLog = true; flushTrainingWrites(); }
+      rebuildLog(); pruneLog(); if (S.mode === 'train' && !S.train) renderTrain(); }, () => {});
     db.doc(`data/users/${S.uid}/settings`).onSnapshot(d => { S.loaded.settings = true; if (d.exists) S.settings = Object.assign({ newPerDay: 10 }, d.data()); syncTrainIntro(); applyLook(); rerender(); }, () => {});
   }
 }
@@ -20591,6 +20927,7 @@ function restoreHistoryEntry(st) {
   const here = navNow();
   try {
     if (st.m !== S.mode) setMode(st.m);
+    if (st.m === 'train' && here.m === 'lib') restoreTrainingNote(history.state?.trainNote);
     if (st.m === 'lib') {
       const article = st.article && st.owner === S.uid;
       if (S.article && !article) {
