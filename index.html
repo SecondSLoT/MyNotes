@@ -1403,11 +1403,11 @@ window.STR = {
   'acc.resent': 'Письмо отправлено — открой ссылку из него. Не видно — загляни в «Спам»',
 
   // ===== Настройки → Резервное копирование и перенос, импорт
-  'backup.help': 'Резервная копия — один файл (zip-архив) со всеми разделами, заметками, файлами, тегами и прогрессом тренировок.\n      Резервную копию можно хранить у себя и при необходимости восстановить из неё заметки. Загрузить её обратно можно на любом устройстве: добавится то, чего нет, а про отличающиеся заметки спросим',
+  'backup.help': 'Резервная копия — один файл (zip-архив) с личными разделами, заметками, корзиной, файлами, тегами и прогрессом тренировок. Доступные общие разделы можно включить перед скачиванием.\n      Резервную копию можно хранить у себя и при необходимости восстановить из неё заметки. Загрузить её обратно можно на любом устройстве: добавится то, чего нет, а про отличающиеся заметки спросим',
   'backup.help.personal': 'Резервная копия — один файл (zip-архив) со всеми разделами, заметками, изображениями, тегами и прогрессом тренировок.\n      Резервную копию можно хранить у себя и при необходимости восстановить из неё заметки. Загрузить её обратно можно на любом устройстве: добавится то, чего нет, а про отличающиеся заметки спросим',
   'enex.help': 'В Evernote: «Блокноты» → «•••» у блокнота → «Экспортировать блокнот…» → формат ENEX. Каждый блокнот — отдельный файл .enex;\n      выбери их все сразу — каждый станет разделом. Таблицы, списки, чек-листы, код и изображения переносятся, повторный импорт не создаёт дублей.<br><br>Папка пригодится, если блокноты разложены по подпапкам (например, по стопкам Evernote) — подпапки станут разделами.\n      Стопку можно задать и в имени файла: <code>Стопка@@@Блокнот.enex</code>',
   'backup.title': 'Резервное копирование и перенос',
-  'backup.sub': 'файл со всеми заметками',
+  'backup.sub': 'архив ZIP',
   'enex.title': 'Перенос из Evernote',
   'backup.last': 'Последняя резервная копия — {date}',
   'backup.never': 'Резервных копий ещё не было',
@@ -1431,7 +1431,7 @@ window.STR = {
   'imp.file.noimg': '<b>Сейчас не загрузятся</b> — нужна загрузка изображений (⚙ → «Изображения»), без неё в заметках останутся прежние ссылки',
   'imp.plan': '<b>В бесплатной версии — до {limit} заметок.</b>\n    Новых и восстанавливаемых заметок: {fresh}, места осталось: {room}. С Pro импортируется всё',
   'plan.trial.try': 'Попробовать Pro — {n} дней бесплатно',
-  'imp.plan.room': 'Или импортируй только {n} самых свежих (по дате изменения) — кнопкой ниже, остальное подождёт Pro',
+  'imp.plan.selected': 'При замене поместятся {n} самых свежих: {list}',
   'imp.plan.full': 'Места для новых заметок нет: удали ненужные или оформи Pro',
   'imp.new': 'Новых заметок: {n}',
   'imp.same.already': ', уже совпадают с сайтом: {n}',
@@ -1439,6 +1439,25 @@ window.STR = {
   'imp.safe.notes': 'Существующие заметки останутся без изменений',
   'imp.settings.use': 'Применить настройки из копии',
   'imp.settings.diff': 'Настройки в копии отличаются от текущих',
+  'imp.missing': 'В архиве отсутствуют файлы: {list}. Затронутые заметки: {notes}',
+  'imp.without.section': 'Заметок в разделе «Из копии»: {n}',
+  'imp.diff.files': 'изображения или вложения',
+  'imp.diff.pin': 'закрепление',
+  'imp.diff.order': 'порядок',
+  'imp.sec.parent': 'будет в разделе «{title}»',
+  'imp.sec.root': 'Верхний уровень',
+  'imp.plan.keep': 'Возврат из корзины требует места. Если оставить текущие версии, заметки из корзины останутся там, новых заметок добавится: {n}',
+  'imp.r.written': 'записано: {list}',
+  'imp.invalid.names': 'Пропущены: {list}',
+  'imp.plan.keep.list': 'Какие новые заметки поместятся при сохранении текущих версий: {list}',
+  'imp.r.partial': 'не записано: {n} ({list})',
+  'imp.retry': 'Повторить пропущенное',
+  'imp.open.restored': 'Открыть раздел «Из копии»',
+  'imp.check': 'Проверяем актуальные заметки…',
+  'imp.check.failed': 'Не удалось сверить заметки с сервером. Восстановление можно повторить после подключения',
+  'imp.changed': 'Библиотека изменилась после предпросмотра. Проверь обновлённый список и подтверди действие',
+  'imp.trial.failed': 'Не удалось включить пробный Pro. Попробуй ещё раз',
+  'imp.trial.ready': 'Pro включён. Можно продолжить восстановление',
   'imp.diff.title': 'название',
   'imp.diff.body': 'текст',
   'imp.diff.section': 'раздел',
@@ -1448,7 +1467,7 @@ window.STR = {
   'imp.diff.trash': 'здесь в списке заметок, в файле в корзине',
   'imp.diff.rename': '→ в файле «{title}»',
   'imp.diff': 'отличается: {what}',
-  'imp.extra.secs': 'названия разделов: {n} ({list})',
+  'imp.extra.secs': 'разделов: {n} ({list})',
   'imp.extra.srs': 'прогресс тренировки по {n} карточкам',
   'imp.conflict': '⚠ Часть данных из файла уже есть на сайте, и она отличается',
   'imp.new.secs': ', новых разделов: {n}',
@@ -1509,16 +1528,27 @@ window.STR = {
   // ===== Резервная копия: сохранение и напоминание; установка приложения
   'backup.saving.img': 'Сохраняю изображения… {n} из {total}',
   'backup.saving.attachments': 'Сохраняю вложения… {n} из {total}',
-  'backup.saved': 'Копия сохранена в «Загрузки»',
-  'backup.saved.img': ' (изображений: {n})',
-  'backup.saved.attachments': ' (вложений: {n})',
-  'backup.saved.attachments.lost': 'Вложений не удалось скачать: {n}. В копии остались ссылки на них',
-  'backup.saved.lost': 'Не удалось скачать изображений: {n} — в копии остались только ссылки на них',
-  'backup.next.week': 'Следующее напоминание — через неделю',
-  'backup.next.month': 'Следующее напоминание — через месяц',
-  'backup.failed': 'Копия не сохранилась: {why}',
+  'backup.checking': 'Обновляю данные с сервера…',
+  'backup.building': 'Собираю ZIP…',
+  'backup.ready': 'ZIP готов. Проверь скачивание в браузере',
+  'backup.ready.partial': 'Неполный ZIP готов. Проверь скачивание в браузере',
+  'backup.files.count': 'Файлов в копии: {n}',
+  'backup.missing': 'Недоступные файлы ({n})',
+  'backup.cache': 'Данные с этого устройства могут отличаться от версии на сервере',
+  'backup.local.edits': 'В копию попали локальные данные, которые ещё синхронизируются',
+  'backup.download.cache': 'Собрать из данных устройства',
+  'backup.download.again': 'Скачать ZIP ещё раз',
+  'backup.build.again': 'Собрать заново',
+  'backup.confirm': 'Файл сохранён',
+  'backup.confirmed': 'Дата полной копии обновлена',
+  'backup.failed': 'Не удалось собрать ZIP: {why}',
+  'backup.scope': 'В копию входят личные разделы, заметки и корзина',
+  'backup.scope.shared': 'Включить доступные общие разделы. Из ZIP они восстановятся как личные',
+  'backup.interval.saving': 'Сохраняю общий интервал…',
+  'backup.interval.failed': 'Интервал не изменился. Можно повторить попытку',
+  'backup.interval.retry': 'Повторить смену интервала',
   'backup.bar.first.title': 'Сохрани резервную копию заметок у себя',
-  'backup.bar.first.body': 'Один ZIP-файл со всеми заметками, изображениями, разделами и прогрессом тренировок',
+  'backup.bar.first.body': 'Один ZIP-файл с заметками, разделами, корзиной, вложениями и прогрессом тренировок',
   'backup.bar.previous.title': 'Последняя резервная копия заметок — {date}',
   'backup.bar.previous.body': 'Сохрани свежую, чтобы последние изменения были и в твоей копии',
   'backup.date.device': '{date} (сохранено на {device})',
@@ -1699,8 +1729,6 @@ window.STR = {
   'sp.inv.copied': 'Приглашение скопировано',
   'sp.inv.copy.failed': 'Не удалось скопировать приглашение. Скопируй выделенную ссылку вручную',
   'sp.inv.revoked': 'Приглашение отозвано',
-  'sp.role.changed': 'Роль изменена',
-  'sp.kicked': 'Участник убран',
   'sp.reopened': 'Раздел снова общий',
   'sp.left': 'Ты вышел из общего раздела',
   'sp.make': 'Сделать раздел общим',
@@ -1714,6 +1742,23 @@ window.STR = {
   'sp.inv.revoke': 'Отозвать',
   'sp.inv.role': 'Роль приглашённого',
   'sp.inv': 'Приглашение',
+  'sp.scope': 'Приглашение даёт доступ ко всему разделу «{title}» и его подразделам',
+  'sp.scope.sections': 'Подразделы · {n}',
+  'sp.scope.manage': 'Управлять доступом к разделу',
+  'sp.saving': 'Сохраняем изменения…',
+  'sp.role.wait': 'Сохраняем роль участника «{name}»: {role}…',
+  'sp.role.failed': 'Не удалось изменить роль участника «{name}». Текущая роль: {role}',
+  'sp.inv.wait': 'Создаём приглашение. Роль: {role}…',
+  'sp.inv.edit.resume': 'Редактирование станет доступно, когда владелец снова подключит Pro',
+  'sp.kick.name': 'Убрать участника «{name}»',
+  'sp.kick.confirm': 'Убрать участника «{name}»? Доступ к разделу прекратится сразу. Для возвращения понадобится новое приглашение',
+  'sp.kick.done': 'Участник «{name}» больше не имеет доступа к разделу',
+  'sp.stop.links': 'Действующие приглашения перестанут работать',
+  'sp.leave.hint': 'Раздел исчезнет из твоих заметок. Личные копии останутся',
+  'sp.copy.wait': 'Сохраняем личную копию раздела…',
+  'sp.copy.open': 'Открыть копию',
+  'sp.copy.again': 'Создать ещё копию',
+  'sp.copy.open.section': 'Открыть раздел',
 
   // ===== Общие разделы: плашки, перенос, приглашение; ссылка на чтение
   'sp.copy.failed': 'Не получилось сохранить копию: {why}',
@@ -1733,7 +1778,13 @@ window.STR = {
   'join.title': 'Приглашение в общий раздел',
   'join.text.edit': '<b>{owner}</b> приглашает тебя читать и редактировать раздел «{title}»',
   'join.text.read': '<b>{owner}</b> приглашает тебя читать раздел «{title}»',
-  'join.already': 'Ты уже участник этого раздела',
+  'join.sign.in': 'Войди, чтобы открыть приглашение в общий раздел',
+  'join.loading': 'Проверяем приглашение…',
+  'join.wait': 'Принимаем приглашение. Дождись ответа…',
+  'join.accept.failed': 'Не удалось подтвердить вступление. Попробуй ещё раз',
+  'join.current': 'Раздел «{title}» уже у тебя в заметках. {access}',
+  'join.same': 'Приглашение сохраняет твои текущие права',
+  'join.raise': 'После принятия тебе будет доступно редактирование с действующим Pro у владельца',
   'join.already.owner': 'Ты уже участник этого раздела (это твой раздел)',
   'join.hint': 'Раздел появится у тебя в списке разделов со значком 👥. Участники увидят твоё имя',
   'join.update': 'Обновить роль',
@@ -3150,7 +3201,8 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 #session-notice > div:first-child{flex:1 1 260px}
 #session-notice .bar{margin-inline-start:auto}
 #backup-bar:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px}
-#backup-bar p,.backup-actions{grid-column:1/-1}
+#backup-bar p,#backup-bar .backup-scope,#backup-bar .backup-result,.backup-actions{grid-column:1/-1}
+.backup-result{min-width:0;overflow-wrap:anywhere}.backup-result .bar:empty{display:none}
 #backup-more{width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:var(--rad-m);background:none;color:var(--ink);font-size:22px;line-height:1}
 #backup-more:hover,#backup-more[aria-expanded=true]{background:var(--hover)}
 .backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:100%;margin-inline-start:auto}
@@ -9314,8 +9366,10 @@ function dataPanelHtml() {
   return `<details class="panel" id="data-panel">
     <summary>${tt('backup.title')}${H[0]} <span>· ${tt('backup.sub')}</span></summary>
     ${H[1]}
+    <p class="hint">${tt('backup.scope')}</p><div data-backup-output>${backupScopeHtml('data')}${backupJobHtml('data')}</div>
+
     <div class="bar">
-      <button class="btn" id="data-export">${tt('backup.save')}</button>
+      <button class="btn" id="data-export" ${S.backupJob?.busy ? 'disabled' : ''}>${tt('backup.save')}</button>
       <button class="btn" type="button" id="data-load" ${D.busy ? 'disabled' : ''}>${tt('backup.load')}</button>
       <input type="file" id="data-file" accept=".zip,.json,application/zip,application/json" hidden>
     </div>
@@ -9329,16 +9383,19 @@ function dataPanelHtml() {
       <input type="file" id="data-dir" webkitdirectory multiple hidden>
     </div>
     
-    ${(() => { const c = backupConf();
+    <div data-backup-interval>${(() => { const c = backupConf();
       return `<p class="hint u-mt12" >${c.copy ? tt('backup.last', { date: esc(backupDate(c.copy)) }) : tt('backup.never')}</p>
     <div class="opt-row u-mt8" ><label for="backup-every">${tt('backup.every')}</label>
-      <select id="backup-every" class="ctl">${[['week', tt('backup.every.week')], ['month', tt('backup.every.month')], ['off', tt('backup.every.off')]].map(([v, l]) => `<option value="${v}" ${c.every === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-`; })()}
-    ${D.pending ? importConfirmHtml(D.pending, D.diff) : ''}
+      <select id="backup-every" class="ctl" ${S.backupSchedule?.busy ? 'disabled' : ''}>${[['week', tt('backup.every.week')], ['month', tt('backup.every.month')], ['off', tt('backup.every.off')]].map(([v, l]) => `<option value="${v}" ${c.every === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    ${backupScheduleStatus('data')}
+`; })()}</div>
+    <div data-backup-import>${D.pending ? importConfirmHtml(D.pending, D.diff) : ''}
     ${D.status ? `<p class="hint u-mt10" id="data-import-status" role="status" tabindex="-1">${esc(D.status)}</p>` : ''}
+    ${D.retry && !D.pending && D.lastFile ? `<button class="btn" type="button" id="data-import-retry">${tt('imp.retry')}</button>` : ''}
+    ${D.restoredSection ? `<button class="btn link-like" type="button" id="data-import-restored">${tt('imp.open.restored')}</button>` : ''}
     ${D.omissions?.length ? `<details class="u-mt10"><summary>${tt('enex.omitted.notes', { n: D.omissions.length })}</summary><ul class="imp-list">
       ${D.omissions.map(n => `<li><button class="btn link-like" type="button" data-import-note="${esc(n.id)}">${esc(n.title)}</button></li>`).join('')}
-    </ul></details>` : ''}
+    </ul></details>` : ''}</div>
   </details>`;
 }
 function accountPanelHtml() {
@@ -9376,9 +9433,10 @@ function accountPanelHtml() {
     ${window.NOTES_DELETE_ACCOUNT && A.delAsk ? `<div class="del-account">
       <p>${tt('acc.del.text')}${S.plan?.pro ? '. ' + tt('acc.del.pro') : ''}</p>
       <p class="hint">${tt('acc.del.billing')}<br><a href="/privacy.html" target="_blank" rel="noopener">${tt('login.privacy')}</a> · <a href="/offer.html" target="_blank" rel="noopener">${tt('land.foot.offer')}</a></p>
-      ${A.deleting || A.unknown ? '' : `<button class="btn" type="button" id="del-backup">${tt('backup.save')}</button>
+      ${A.deleting || A.unknown ? '' : `<button class="btn" type="button" id="del-backup" ${S.backupJob?.busy ? 'disabled' : ''}>${tt('backup.save')}</button>
       <label class="lbl" for="del-confirm">${tt('acc.del.confirm', { word: tt('acc.del.word') })}</label>
-      <div class="bar"><input id="del-confirm" autocomplete="off" class="u-mw180"><button class="btn danger" id="del-yes" disabled>${tt('trash.purge')}</button><button class="btn" id="del-no">${tt('btn.cancel')}</button></div>`}
+      <div class="bar"><input id="del-confirm" autocomplete="off" class="u-mw180"><button class="btn danger" id="del-yes" disabled>${tt('trash.purge')}</button><button class="btn" id="del-no">${tt('btn.cancel')}</button></div>
+      ${backupJobHtml('account')}`}
       <p role="status" id="del-status" tabindex="-1">${esc(A.status || '')}</p>
       ${A.unknown && !A.deleting ? `<button class="btn" id="del-check">${tt('acc.del.check')}</button>` : ''}
     </div>` : ''}
@@ -9394,34 +9452,61 @@ const ENEX_LEGACY_MISSING = /\*\(изображение[^\n]*?из Evernote не
 const bodyKey = b => (b || '').replace(ENEX_MISSING, '🖼').replace(ENEX_LEGACY_MISSING, '🖼').replace(/!\[[^\]]*\]\([^)]*\)/g, '🖼');
 /* Копия из файла — чужой или повреждённый ввод: приводим к виду, который понимает страница. Битые записи пропускаем (их число — d.dropped), годные грузим;
    заметки без существующего раздела складываем в раздел «Из копии» — иначе они пропали бы из дерева. Идентификаторы без «/» (из них строится путь записи). */
+const personalBackupId = id => 'from-backup-' + md5hex(new TextEncoder().encode(id));
 function sanitizeBackup(d) {
   const okId = x => typeof x === 'string' && x.length > 0 && x.length <= 80 && !/[\/\u0000]/.test(x) && x !== '.' && x !== '..';
   const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
   const str = (x, max) => (typeof x === 'string' ? x : typeof x === 'number' ? String(x) : '').slice(0, max);
   const isoOk = x => typeof x === 'string' && !isNaN(Date.parse(x));
-  let dropped = 0;
+  let dropped = 0, withoutSection = 0;
+  const droppedNames = [];
+  const drop = value => {
+    dropped++;
+    const name = str(value?.title || value?.id, 120);
+    if (name) droppedNames.push(name);
+  };
   const secs = [], ids = new Set();
   for (const sc of d.sections) {
-    if (!isObj(sc) || !okId(sc.id) || ids.has(sc.id)) { dropped++; continue; }
+    if (!isObj(sc) || !okId(sc.id) || ids.has(sc.id)) { drop(sc); continue; }
     ids.add(sc.id); secs.push(Object.assign({}, sc, { title: str(sc.title, 300) || tt('note.untitled') }));
   }
   for (const sc of secs) { if (sc.parent != null && (!ids.has(sc.parent) || sc.parent === sc.id)) sc.parent = null; if (typeof sc.order !== 'number' || !isFinite(sc.order)) sc.order = 0; }
   const RESTORED = 'restored'; let lost = false;
   const notes = [], seen = new Set();
   for (const n of d.notes) {
-    if (!isObj(n) || !okId(n.id) || seen.has(n.id)) { dropped++; continue; }
+    if (!isObj(n) || !okId(n.id) || seen.has(n.id)) { drop(n); continue; }
     seen.add(n.id);
     const c = Object.assign({}, n, { title: str(n.title, 500), body: str(n.body, 500000), tags: [...new Set((Array.isArray(n.tags) ? n.tags : typeof n.tags === 'string' ? n.tags.split(',') : []).map(t => normTagText(str(t, 200))).filter(Boolean))] });
     const exact = exactAnswerConfig(n.exactAnswer);
     if (exact) c.exactAnswer = exact; else delete c.exactAnswer;
     if (typeof c.order !== 'number' || !isFinite(c.order)) c.order = 0;
     for (const k of ['created', 'updated']) if (!isoOk(c[k])) delete c[k];
-    if (c.section !== '' && !(typeof c.section === 'string' && ids.has(c.section))) { c.section = RESTORED; lost = true; }
+    if (c.section !== '' && !(typeof c.section === 'string' && ids.has(c.section))) { c.section = RESTORED; lost = true; withoutSection++; }
     notes.push(c);
   }
   if (lost && !ids.has(RESTORED)) secs.push({ id: RESTORED, title: tt('imp.restored'), order: 9999, parent: null });
-  const srs = {}; for (const [id, v] of Object.entries(isObj(d.srs) ? d.srs : {})) { if (okId(id) && isObj(v)) srs[id] = v; else dropped++; }
-  d.sections = secs; d.notes = notes; d.srs = srs; d.dropped = dropped;
+  const srs = {}; for (const [id, v] of Object.entries(isObj(d.srs) ? d.srs : {})) { if (okId(id) && isObj(v)) srs[id] = v; else drop({id}); }
+  const shared = new Set((Array.isArray(d.sharedSections) ? d.sharedSections : []).filter(id => okId(id) && spaceOfSection(id)));
+  const copied = new Map();
+  for (const sc of secs) {
+    if (shared.has(sc.parent)) sc.parent = personalBackupId(sc.parent);
+    if (shared.has(sc.id)) sc.id = personalBackupId(sc.id);
+  }
+  for (const note of notes) {
+    if (!shared.has(note.section)) continue;
+    note.section = personalBackupId(note.section);
+    const id = personalBackupId(note.id);
+    copied.set(note.id, id);
+    if (d.zip && d.originalBodies.has(note.id)) d.originalBodies.set(id, d.originalBodies.get(note.id));
+    note.id = id;
+    if (note.orderTie) note.orderTie = {...note.orderTie, section: note.section, id: personalBackupId(note.orderTie.id || '')};
+  }
+  for (const [id, value] of Object.entries(srs)) {
+    const target = copied.get(baseId(id));
+    if (!target) continue;
+    delete srs[id]; srs[target + id.slice(baseId(id).length)] = value;
+  }
+  d.sections = secs; d.notes = notes; d.srs = srs; d.dropped = dropped; d.droppedNames = droppedNames; d.withoutSection = withoutSection;
   if (!isObj(d.settings)) delete d.settings;
   if (!isObj(d.log)) delete d.log;
   return d;
@@ -9434,41 +9519,72 @@ function backupSettingsDiffer(settings) {
   return !!S.uid && Object.entries(settings || {}).some(([key, value]) =>
     !(key === 'trainIntroDone' && S.settings?.trainIntroDone) && backupValueKey(value) !== backupValueKey(S.settings?.[key]));
 }
+function backupSectionKey(section) {
+  return backupValueKey([section.title || '', section.parent || '', section.order ?? 0, !!section.train,
+    !!section.both, section.newLimit ?? null, section.sort || 'manual', section.subSort || 'manual', section.color || null]);
+}
+function zipLinkKey(d, body) {
+  const key = d.fileHashes || {};
+  return [...(body || '').matchAll(/(!?)\[([^\]\n]*)\]\(\s*<?([^>)\n\s]+)/g)]
+    .filter(([, mark, , u]) => mark || fileAttachment(u) || /^enex:[0-9a-f]{32}$/.test(u))
+    .map(([, mark, label, u]) => [mark, label, key[u] ? 'enex:' + key[u] : u]);
+}
+function backupBodyKey(d, body) {
+  return bodyKey(d.zip ? rewriteBackupFiles(body, url => d.fileHashes?.[url] ? 'enex:' + d.fileHashes[url] : url) : body);
+}
+function backupNoteKey(d, note) {
+  return backupValueKey([note.title || '', backupBodyKey(d, note.body), d.guest || d.source === 'evernote' ? [] : zipLinkKey(d, note.body), note.section || '',
+    !!note.deleted, !!note.ref, note.tags || [], exactKey(note.exactAnswer), !!note.pinned, note.order ?? 0, note.orderTie || null]);
+}
 function importDiff(d) {
-  const sameNote = (a, b) => a.title === b.title && bodyKey(a.body) === bodyKey(b.body) && a.section === b.section
-    && !!a.deleted === !!b.deleted && !!a.ref === !!b.ref && (a.tags || []).join('\u0001') === (b.tags || []).join('\u0001') && exactKey(a.exactAnswer) === exactKey(b.exactAnswer);
-  const notes = [], same = [];
+  const notes = [], same = [], currentNotes = [], currentSections = [];
   let fresh = 0;
   for (const n of d.notes) {
     const cur = S.notes.get(n.id) || S.trash.get(n.id);
+    currentNotes.push(cur ? backupNoteKey(d, cur) : null);
     if (!cur) fresh++;
-    else if (sameNote(cur, n)) same.push(n.id);
+    else if (currentNotes.at(-1) === backupNoteKey(d, n)) same.push(n.id);
     else notes.push({ id: n.id, file: n, site: cur });
   }
-  const secs = d.sections.filter(sc => { const c = S.sections.get(sc.id); return c && c.title !== sc.title; });
-  const srs = Object.entries(d.srs || {}).filter(([id, v]) => { const c = S.srs.get(id); return c && JSON.stringify(c) !== JSON.stringify(v); }).map(([id]) => id);
-  return { notes, same, fresh, secs, srs, settings: backupSettingsDiffer(d.settings), newSecs: d.sections.filter(sc => !S.sections.has(sc.id)).length };
+  const secs = d.sections.filter(sc => {
+    const cur = S.sections.get(sc.id), key = cur ? backupSectionKey(cur) : null;
+    currentSections.push(key);
+    return cur && key !== backupSectionKey(sc);
+  });
+  const srs = Object.entries(d.srs || {}).filter(([id, v]) => { const c = S.srs.get(id); return c && backupValueKey(c) !== backupValueKey(v); }).map(([id]) => id);
+  const settings = backupSettingsDiffer(d.settings);
+  const stamp = backupValueKey([currentNotes, currentSections, srs.map(id => S.srs.get(id)), settings ? S.settings : null]);
+  return { notes, same, fresh, secs, srs, settings, stamp, newSecs: d.sections.filter(sc => !S.sections.has(sc.id)).length };
 }
 function importConfirmHtml(d, X) {
   if (d.source === 'evernote') return enexConfirmHtml(d);
   const nSrs = Object.keys(d.srs || {}).length;
-  const nImg = Object.keys(d.images || {}).length;
+  const nImg = Object.values(d.images || {}).filter(file => !file.saved).length;
   const head = d.guest ? tt('guest.imp', { sections: d.sections.length, notes: d.notes.length })
     : tt('imp.file', { sections: d.sections.length, notes: d.notes.length }) + (nSrs ? tt('imp.file.srs', { n: nSrs }) : '') + (d.imgTotal ? tt(d.attachmentTotal ? 'imp.file.attachments' : 'imp.file.img', { n: d.imgTotal }) : '')
+      + (d.missing?.length ? '. ' + tt('imp.missing', { list: d.missing.map(file => esc(file)).join(', '), notes: d.missingNotes.map(title => esc(title)).join(', ') }) : '')
+      + (d.dropped ? '. ' + tt('imp.r.bad', { n: d.dropped }) : '')
+      + (d.droppedNames?.length ? '. ' + tt('imp.invalid.names', {list: d.droppedNames.map(esc).join(', ')}) : '')
+      + (d.withoutSection ? '. ' + tt('imp.without.section', { n: d.withoutSection }) : '')
       + (nImg ? '. ' + tt(d.attachmentTotal ? 'imp.file.newattachments' : 'imp.file.newimg', { n: nImg }) + (!uploadReady() ? '. ' + tt('imp.file.noimg') : '') : '');
   const conflicts = X.notes.length + X.secs.length + X.srs.length;
   return planImportHtml(d) + importConfirmBody(d, X, head, conflicts);
 }
 // импорт больше лимита Free: предложить Pro (14 дней бесплатно) — или импортировать только самые свежие, сколько влезает
-const importFresh = d => d.notes.filter(n => !S.notes.has(n.id) && !n.deleted);
+const importFresh = (d, keep = false) => d.notes.filter(n => !S.notes.has(n.id) && !n.deleted && (!keep || !S.trash.has(n.id)));
+const importLatest = (notes, room) => notes.slice().sort((a, b) => (b.updated || b.created || '').localeCompare(a.updated || a.created || '')).slice(0, room);
 const importRoom = () => planOn() && !S.plan.pro ? Math.max(0, planLimit('notes') - planUsed('notes')) : Infinity;
 function planImportHtml(d) {
-  const fresh = importFresh(d).length, room = importRoom();
+  const fresh = importFresh(d).length, keep = importFresh(d, true).length, room = importRoom();
   if (fresh <= room) return '';
   const P = S.plan;
   return `<div class="confirm plan-imp u-mt12 u-blk" ><p class="u-m0-8">${tt(d.guest ? 'guest.imp.plan' : 'imp.plan', { limit: P.limits.notes, fresh, room })}</p>
-    ${!P.trialUsed ? `<div class="bar"><button class="btn primary" type="button" id="imp-trial">${tt('plan.trial.try', { n: P.trialDays })}</button></div>` : ''}
-    <p class="hint u-m8-0" >${room ? tt(d.guest ? 'guest.imp.plan.room' : 'imp.plan.room', { n: room }) : tt('imp.plan.full')}</p></div>`;
+    ${!P.trialUsed ? `<div class="bar"><button class="btn primary" type="button" id="imp-trial" ${S.dataPanel?.trialBusy ? 'disabled' : ''}>${tt('plan.trial.try', { n: P.trialDays })}</button></div>` : ''}
+    ${S.dataPanel?.trialStatus ? `<p role="status" tabindex="-1" id="imp-trial-status">${esc(S.dataPanel.trialStatus)}</p>` : ''}
+    ${!d.guest && fresh !== keep ? `<p>${tt('imp.plan.keep', { n: Math.min(keep, room) })}</p>
+      ${room && keep ? `<p class="hint">${tt('imp.plan.keep.list', {list: importLatest(importFresh(d, true), room).map(note => esc(note.title || tt('note.untitled'))).join(', ')})}</p>` : ''}` : ''}
+    ${room && !d.guest ? `<p class="hint">${tt('imp.plan.selected', { n: room, list: importLatest(importFresh(d), room).map(note => esc(note.title || tt('note.untitled'))).join(', ') })}</p>` :
+      `<p class="hint u-m8-0">${room ? tt('guest.imp.plan.room', { n: room }) : tt('imp.plan.full')}</p>`}</div>`;
 }
 function importConfirmBody(d, X, head, conflicts) {
   const G = !!d.guest;   // перенос заметок, созданных без входа: не «файл» и «сайт», а «без входа» и «аккаунт» (15.11)
@@ -9478,13 +9594,27 @@ function importConfirmBody(d, X, head, conflicts) {
       ${settings}
       <div class="bar"><button class="btn primary" id="data-import-go" data-mode="replace">${tt(G ? 'guest.imp.go' : 'imp.go')}</button><button class="btn" id="data-import-cancel">${tt('btn.cancel')}</button></div></div>`;
   }
-  const secTitle = id => S.sections.get(id)?.title || d.sections.find(s => s.id === id)?.title || id;
+  const archiveSections = new Map(d.sections.map(section => [section.id, section]));
+  const secTitle = id => S.sections.get(id)?.title || archiveSections.get(id)?.title || id;
+  const archivePath = id => {
+    const titles = [], seen = new Set();
+    while (id && !seen.has(id)) {
+      seen.add(id);
+      const section = archiveSections.get(id) || S.sections.get(id);
+      titles.unshift(section?.title || id);
+      id = section?.parent;
+    }
+    return titles.join(' › ');
+  };
   const rows = X.notes.map(c => {
     const what = [];
     if (c.site.title !== c.file.title) what.push(tt('imp.diff.title'));
-    if (bodyKey(c.site.body) !== bodyKey(c.file.body)) what.push(tt('imp.diff.body'));
+    if (backupBodyKey(d, c.site.body) !== backupBodyKey(d, c.file.body)) what.push(tt('imp.diff.body'));
+    if (backupValueKey(zipLinkKey(d, c.site.body)) !== backupValueKey(zipLinkKey(d, c.file.body))) what.push(tt('imp.diff.files'));
+    if (!!c.site.pinned !== !!c.file.pinned) what.push(tt('imp.diff.pin'));
+    if ((c.site.order ?? 0) !== (c.file.order ?? 0) || backupValueKey(c.site.orderTie || null) !== backupValueKey(c.file.orderTie || null)) what.push(tt('imp.diff.order'));
     if (exactKey(c.site.exactAnswer) !== exactKey(c.file.exactAnswer)) what.push(tt('ed.exact'));
-    if (c.site.section !== c.file.section) what.push(tt('imp.diff.section'));
+    if ((c.site.section || '') !== (c.file.section || '')) what.push(tt('imp.diff.section'));
     if ((c.site.tags || []).join() !== (c.file.tags || []).join()) what.push(tt('imp.diff.tags'));
     if (!!c.site.ref !== !!c.file.ref) what.push(tt('imp.diff.train'));
     if (!!c.site.deleted !== !!c.file.deleted) what.push(tt(c.site.deleted ? 'imp.diff.restore' : 'imp.diff.trash'));
@@ -9492,7 +9622,14 @@ function importConfirmBody(d, X, head, conflicts) {
     return `<li><b>${esc(c.site.title)}</b>${rename} <span class="hint">· ${esc(secTitle(c.site.section))} · ${tt('imp.diff', { what: what.join(', ') })}</span></li>`;
   }).join('');
   const extra = [];
-  if (X.secs.length) extra.push(tt('imp.extra.secs', { n: X.secs.length, list: X.secs.map(sc => `«${esc(S.sections.get(sc.id).title)}» → «${esc(sc.title)}»`).join(', ') }));
+  if (X.secs.length) extra.push(tt('imp.extra.secs', { n: X.secs.length, list: X.secs.map(sc => {
+    const cur = S.sections.get(sc.id);
+    const place = (cur.parent || '') !== (sc.parent || '') ? tt('imp.sec.parent', { title: esc(sc.parent ? archivePath(sc.parent) : tt('imp.sec.root')) }) : '';
+    const order = (cur.order ?? 0) !== (sc.order ?? 0) || (cur.sort || 'manual') !== (sc.sort || 'manual') || (cur.subSort || 'manual') !== (sc.subSort || 'manual') ? tt('imp.diff.order') : '';
+    const train = !!cur.train !== !!sc.train || !!cur.both !== !!sc.both || (cur.newLimit ?? null) !== (sc.newLimit ?? null)
+      ? tt('imp.diff.train') + (sc.newLimit != null ? ` (${esc(sc.newLimit)})` : '') : '';
+    return `«${esc(cur.title)}» → «${esc(sc.title)}»${[place, order, train].filter(Boolean).map(label => ` · ${label}`).join('')}`;
+  }).join(', ') }));
   if (X.srs.length) extra.push(tt('imp.extra.srs', { n: X.srs.length }));
   const differs = [X.notes.length ? tt('imp.differ', { n: X.notes.length }) : '',
     extra.length ? tt('imp.differ.extra', { list: extra.join('; ') }) : ''].filter(Boolean).join('. ');
@@ -9518,6 +9655,8 @@ const BACKUP_DEVICES = {
 };
 const backupKey = () => 'backup.' + (S.uid || '');
 const backupDeviceId = () => 'backup-' + logDevice();
+const BACKUP_SCHEDULE_ID = 'backup-interval';
+const backupSchedulePath = () => 'data/users/' + S.uid + '/' + BACKUP_SCHEDULE_ID;
 const backupAccount = () => S.uid && S.db && !guestOn();
 const backupValidDate = date => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date));
 let backupDevices;
@@ -9546,22 +9685,78 @@ function mergeBackup(records) {
   return merged;
 }
 function backupConf() {
-  const { copy, schedule, pause } = mergeBackup([localBackup(), ...(backupDevices?.values() || [])]);
+  const { copy, schedule: legacy, pause } = mergeBackup([localBackup(), ...(backupDevices?.values() || [])]);
+  const schedule = [localBackup().schedule, backupDevices?.get(BACKUP_SCHEDULE_ID)?.schedule]
+    .filter(value => Number.isSafeInteger(value?.revision) && value.revision > 0)
+    .sort((a, b) => b.revision - a.revision)[0] || legacy;
   return {
+    revision: schedule?.revision || 0,
     copy: backupValidDate(copy?.date) ? copy : null,
     every: Object.hasOwn(BACKUP_EVERY, schedule?.every) ? schedule.every : 'month',
-    snooze: backupValidDate(pause?.until) && pause.at >= Math.max(copy?.at ?? 0, schedule?.at ?? 0) ? pause.until : '',
+    snooze: backupValidDate(pause?.until) && pause.at >= (copy?.at ?? 0) &&
+      (schedule?.revision ? pause.revision === schedule.revision : pause.at >= (schedule?.at ?? 0)) ? pause.until : '',
   };
 }
 function publishBackup(data) {
   if (!backupAccount() || !S.canWrite || !Object.keys(data).length) return;
-  S.db.doc(`data/users/${S.uid}/${backupDeviceId()}`).set(data).catch(e => toast(tt('err.failed', { why: e?.message || e })));
+  const { schedule, ...other } = data;
+  S.db.doc(`data/users/${S.uid}/${backupDeviceId()}`)
+    .set(schedule?.revision ? other : data).catch(e => toast(tt('err.failed', { why: e?.message || e })));
 }
 function backupSet(key, value) {
-  const data = mergeBackup([backupDevices?.get(backupDeviceId()) || {}, localBackup()]);
+  const local = localBackup(), data = mergeBackup([backupDevices?.get(backupDeviceId()) || {}, local]);
+  if (local.schedule?.revision) data.schedule = local.schedule;
+  if (key === 'pause') value = {...value, revision: backupConf().revision};
   data[key] = { ...value, at: Math.max(Date.now(), (data[key]?.at || 0) + 1) };
   store.set(backupKey(), data);
   publishBackup(data);
+}
+function paintBackupSettings() {
+  renderList();
+  if (S.mode === 'prog') renderProg();
+}
+async function setBackupSchedule(every, origin = 'data') {
+  if (S.backupSchedule?.busy || !Object.hasOwn(BACKUP_EVERY, every)) return false;
+  const uid = S.uid, state = S.backupSchedule = { every, origin, busy: true };
+  paintBackupSettings();
+  try {
+    let schedule;
+    if (backupAccount()) {
+      if (window.NOTES_BACKUP_SCHEDULE) schedule = await window.NOTES_BACKUP_SCHEDULE(every);
+      else {
+        const ref = S.db.doc(backupSchedulePath());
+        const update = async tx => {
+          const previous = (await tx.get(ref)).data()?.schedule;
+          const schedule = { every, revision: (previous?.revision || 0) + 1, at: 0 };
+          await tx.set(ref, { schedule });
+          return schedule;
+        };
+        schedule = S.db.runTransaction ? await S.db.runTransaction(update) :
+          await update({ get: ref => ref.get(), set: (ref, value) => ref.set(value) });
+      }
+    } else schedule = { every, revision: backupConf().revision + 1, at: 0 };
+    if (S.uid !== uid || S.backupSchedule !== state) return false;
+    const local = localBackup();
+    if (!(local.schedule?.revision > schedule.revision)) store.set(backupKey(), {...local, schedule});
+    S.backupSchedule = null;
+    paintBackupSettings();
+    if (origin === 'data' && S.mode === 'prog') $('#backup-every')?.focus({preventScroll: true});
+    return backupConf().every === every;
+  } catch {
+    if (S.uid === uid && S.backupSchedule === state) {
+      state.busy = false;
+      paintBackupSettings();
+      $(origin === 'bar' ? '#backup-bar-schedule-retry' : '#backup-schedule-retry')?.focus({preventScroll: true});
+    }
+    return false;
+  }
+}
+function backupScheduleStatus(origin) {
+  const B = S.backupSchedule;
+  if (!B || B.origin !== origin) return '';
+  const id = origin === 'bar' ? 'backup-bar-schedule-retry' : 'backup-schedule-retry';
+  return `<p class="hint" role="status">${tt(B.busy ? 'backup.interval.saving' : 'backup.interval.failed')}</p>
+    ${B.busy ? '' : `<button class="btn small" type="button" id="${id}">${tt('backup.interval.retry')}</button>`}`;
 }
 function watchBackup() {
   if (!backupAccount()) return;
@@ -9571,7 +9766,9 @@ function watchBackup() {
     backupDevices = new Map(snap.docs.filter(d => /^backup-[a-z0-9]+$/.test(d.id)).map(d => [d.id, d.data()]));
     if (first) {
       const own = backupDevices.get(backupDeviceId()) || {};
-      const merged = mergeBackup([own, localBackup()]);
+      const local = localBackup();
+      if (local.schedule?.revision) delete local.schedule;
+      const merged = mergeBackup([own, local]);
       if (BACKUP_FIELDS.some(key => merged[key] !== own[key])) publishBackup(merged);
     }
     if (first || previous !== JSON.stringify(backupConf())) rerender();
@@ -9651,65 +9848,192 @@ async function fetchImg(u) {
   for (const t of tries) { try { const r = await fetch(t); if (r.ok) return new Uint8Array(await r.arrayBuffer()); } catch {} }
   return null;
 }
-async function saveBackup() {
-  if (S.backupBusy) return; S.backupBusy = true;
+function backupHasShared() {
+  return spacesList().some(space => space.root && S.sections.has(space.root));
+}
+function backupScopeHtml(origin) {
+  const B = S.backupJob;
+  return backupHasShared() ? `<label class="pay-auto backup-scope"><input type="checkbox" data-backup-scope="${origin}"
+    ${S.backupIncludeShared ? 'checked' : ''} ${B?.busy ? 'disabled' : ''}> <span>${tt('backup.scope.shared')}</span></label>` : '';
+}
+function backupJobHtml(origin) {
+  const B = S.backupJob;
+  if (B?.origin !== origin) return '';
+  const count = B.fileCount && tt('backup.files.count', {n: B.fileCount});
+  return `<div class="backup-result"><p class="hint" role="status" tabindex="-1" data-backup-status>
+      ${esc(B.status)}${B.blob && count ? '. ' + count : ''}${B.cached ? '. ' + tt('backup.cache') : ''}${B.local ? '. ' + tt('backup.local.edits') : ''}
+    </p>
+    ${B.missing?.length ? `<details><summary>${tt('backup.missing', {n: B.missing.length})}</summary><ul>${B.missing.map(file => `<li>${esc(backupFilename(file))}</li>`).join('')}</ul></details>` : ''}
+    <div class="bar">
+      ${B.checking ? `<button class="btn small" type="button" data-backup-cached>${tt('backup.download.cache')}</button>` : ''}
+      ${B.blob ? `<button class="btn small" type="button" data-backup-download>${tt('backup.download.again')}</button>` : ''}
+      ${B.blob && !B.cached && !B.local && !B.missing.length ? `<button class="btn small primary" type="button" data-backup-confirm>${tt('backup.confirm')}</button>` : ''}
+      ${!B.busy && !B.done && (!B.blob || B.missing.length || B.cached || B.local) ? `<button class="btn small" type="button" data-backup-rebuild>${tt('backup.build.again')}</button>` : ''}
+    </div></div>`;
+}
+function backupFilename(url) {
+  const part = url.split('/').pop() || 'image';
+  try { return decodeURIComponent(part); } catch { return part; }
+}
+function wireBackupJob(box, origin) {
+  const scope = box.querySelector('[data-backup-scope]');
+  if (scope) scope.onchange = () => {
+    S.backupIncludeShared = scope.checked;
+    if (S.backupJob?.origin === origin && !S.backupJob.busy) S.backupJob = null;
+    paintBackupSettings();
+    document.querySelector(`[data-backup-scope="${origin}"]`)?.focus({preventScroll: true});
+  };
+  const cached = box.querySelector('[data-backup-cached]'), retry = box.querySelector('[data-backup-rebuild]');
+  const download = box.querySelector('[data-backup-download]'), confirm = box.querySelector('[data-backup-confirm]');
+  if (cached) cached.onclick = () => saveBackup(origin, true);
+  if (retry) retry.onclick = () => saveBackup(origin);
+  if (download) download.onclick = () => downloadBackup(S.backupJob);
+  if (confirm) confirm.onclick = () => {
+    const { date, device, cached, local, missing } = S.backupJob;
+    if (cached || local || missing.length) return;
+    backupSet('copy', {date, device});
+    S.backupJob = {origin, status: tt('backup.confirmed'), done: true};
+    paintBackupSettings();
+    if (origin === 'bar') {
+      $('#m-lib')?.focus({preventScroll: true});
+      toast(tt('backup.confirmed'));
+    } else box.querySelector('[data-backup-status]')?.focus({preventScroll: true});
+  };
+}
+function downloadBackup(job) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(job.blob);
+  a.download = `${window.NOTES_FLAVOR === 'public' ? 'retenote' : 'mynotes'}-${job.date}.zip`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+async function freshBackupLibrary() {
+  if (guestOn()) return true;
+  if (!navigator.onLine) return false;
+  if (window.NOTES_SYNC_BACKUP) return window.NOTES_SYNC_BACKUP();
+  if (!S.db?.collection) return true;
+  const snapshots = await Promise.all(['notes', 'sections'].map(path => S.db.collection(path).get({source: 'server'})));
+  return !snapshots.some(snap => snap.metadata?.fromCache || snap.metadata?.hasPendingWrites);
+}
+async function saveBackup(origin, cached = false) {
+  if ((S.backupJob?.busy && !(cached && S.backupJob.checking)) || !S.loaded.notes || !S.loaded.sections) return;
+  const uid = S.uid, B = S.backupJob = {origin, busy: true, checking: !cached, status: tt(cached ? 'backup.building' : 'backup.checking')};
+  const paint = (focus = false) => {
+    if (S.uid !== uid || S.backupJob !== B) return false;
+    const selector = origin === 'bar' ? '#backup-bar' : origin === 'account' ? '.del-account' : '#data-panel';
+    const keepFocus = $(selector)?.querySelector('[data-backup-status]') === document.activeElement;
+    paintBackupSettings();
+    if (focus || keepFocus) {
+      const area = $(selector);
+      (area?.querySelector('[data-backup-confirm]') || area?.querySelector('[data-backup-status]'))?.focus({preventScroll: true});
+    }
+    return true;
+  };
+  paint(true);
   try {
-    const srs = {}; for (const [id, v] of S.srs) srs[id] = v;
-    const notes = [...S.notes.values(), ...S.trash.values()];
-    const links = [...new Set(notes.flatMap(n => fileLinks(n.body)))], own = links.filter(ownImg);
-    const hasAttachments = own.some(fileAttachment);
-    const images = {}, files = [], used = new Set(); let k = 0, lost = 0;
-    for (const u of own) {
-      if (own.length > 3) toast(tt(hasAttachments ? 'backup.saving.attachments' : 'backup.saving.img', { n: ++k, total: own.length }));
-      const bytes = await fetchImg(u); if (!bytes) { lost++; continue; }
-      let nm = decodeURIComponent(u.split('/').pop() || 'image').replace(/[\\/:*?"<>|]/g, '_'), i = 1;
+    B.cached = !guestOn() && (cached || !await freshBackupLibrary().catch(() => false));
+    if (S.uid !== uid || S.backupJob !== B) return;
+    B.checking = false;
+    B.local = !guestOn() && !!window.NOTES_PENDING?.();
+    B.status = tt('backup.building');
+    paint();
+    const shared = S.backupIncludeShared;
+    const sections = [...S.sections.values()].filter(sc => shared || !spaceOfSection(sc.id));
+    const notes = [...S.notes.values(), ...S.trash.values()].filter(n => shared || !spaceOfNote(n));
+    const ids = new Set(notes.map(note => note.id));
+    const srs = Object.fromEntries([...S.srs].filter(([id]) => ids.has(baseId(id))));
+    const links = [...new Set(notes.flatMap(n => fileLinks(n.body)))];
+    if (!guestOn() && links.some(url => /^uploading-/.test(url))) B.local = true;
+    const owned = links.filter(url => ownImg(url) || /^uploading-/.test(url));
+    const images = {}, files = [], used = new Set(), missing = [];
+    const hasAttachments = owned.some(fileAttachment);
+    const data = { format: 'android-notes', version: 2, exportedAt: new Date().toISOString(), sections, notes,
+      srs, settings: S.settings, log: Object.fromEntries(S.srsLog), images,
+      sharedSections: shared ? sections.filter(sc => spaceOfSection(sc.id)).map(sc => sc.id) : [] };
+    // Снимок библиотеки сохраняем до загрузки файлов, чтобы он соответствовал выбранной версии.
+    const snapshot = JSON.parse(JSON.stringify(data));
+    for (const [index, u] of owned.entries()) {
+      B.status = tt(hasAttachments ? 'backup.saving.attachments' : 'backup.saving.img', { n: index + 1, total: owned.length });
+      if (!paint()) return;
+      const bytes = await fetchImg(u); if (!bytes) { missing.push(u); continue; }
+      let nm = backupFilename(u).replace(/[\\/:*?"<>|]/g, '_'), i = 1;
       while (used.has(nm)) nm = nm.replace(/(-\d+)?(\.\w+)?$/, (m, a, ext) => `-${++i}${ext || ''}`);
-      // сразу в Blob (crc — пока байты в памяти): на 500 МБ изображений страница иначе держит их все разом — телефон закрывает вкладку
       used.add(nm); images[u] = (fileAttachment(u) ? 'attachments/' : 'images/') + nm;
       files.push({ name: images[u], data: new Blob([bytes]), crc: crc32(bytes) });
     }
-    const data = { format: 'android-notes', version: 2, exportedAt: new Date().toISOString(),
-      sections: [...S.sections.values()], notes, srs, settings: S.settings, log: Object.fromEntries(S.srsLog), images };
-    files.unshift({ name: 'notes.json', data: new TextEncoder().encode(JSON.stringify(data, null, 1)), deflate: true });
+    snapshot.images = images;
+    if (missing.length) snapshot.missingFiles = missing;
+    files.unshift({ name: 'notes.json', data: new TextEncoder().encode(JSON.stringify(snapshot, null, 1)), deflate: true });
     const blob = await zipBlob(files);
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `${window.NOTES_FLAVOR === 'public' ? 'retenote' : 'mynotes'}-${today()}.zip`;
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    backupSet('copy', { date: today(), device: backupDevice() });
-    const ev = backupConf().every;
-    toast(tt('backup.saved') + (files.length > 1 ? tt(hasAttachments ? 'backup.saved.attachments' : 'backup.saved.img', { n: files.length - 1 }) : '')
-      + (lost ? '. ' + tt(hasAttachments ? 'backup.saved.attachments.lost' : 'backup.saved.lost', { n: lost }) : '')
-      + (ev !== 'off' ? '. ' + tt(ev === 'week' ? 'backup.next.week' : 'backup.next.month') : ''));
-    renderList(); if ($('#data-panel')) renderProg();
-  } catch (err) { toast(tt('backup.failed', { why: err?.message || err })); }
-  finally { S.backupBusy = false; }
+    if (S.uid !== uid || S.backupJob !== B) return;
+    Object.assign(B, {busy: false, blob, missing, fileCount: files.length - 1, date: today(), device: backupDevice(),
+      status: tt(missing.length ? 'backup.ready.partial' : 'backup.ready')});
+    paint(true);
+    downloadBackup(B);
+  } catch (err) {
+    Object.assign(B, {busy: false, checking: false, status: tt('backup.failed', {why: err?.message || err})});
+    paint(true);
+  }
 }
 // архив копии → данные для импорта: изображения, которых в этом аккаунте нет, — в d.images (загрузятся при импорте, как из Evernote)
+function zipFileHash(bytes, url) {
+  const ext = voiceLink(url)?.[2] || (attachmentLink(url) ? attachmentExt(url) : null);
+  const hash = md5hex(bytes);
+  return ext ? md5hex(new TextEncoder().encode(ext + ':' + hash)) : hash;
+}
+function rewriteBackupFiles(body, replace) {
+  return (body || '').replace(/(!\[[^\]]*\]\(\s*<?)([^)\s>]+)/g, (all, pre, url) => pre + replace(url))
+    .replace(ATTACHMENT_LINKS, (all, pre, url) => pre + replace(url));
+}
 async function zipToBackup(file) {
   const z = await unzip(file);
   const jn = [...z.keys()].filter(n => /(^|\/)notes\.json$/.test(n)).sort((a, b) => a.length - b.length)[0];
   if (!jn) throw new Error('format');
   const dir = jn.slice(0, -'notes.json'.length), d = JSON.parse(new TextDecoder().decode(z.get(jn)));
   if (d.format !== 'android-notes' || !Array.isArray(d.notes) || !Array.isArray(d.sections)) throw new Error('format');
-  const map = d.images || {}; d.images = {}; d.imgTotal = 0;
-  const linked = new Set(d.notes.flatMap(n => fileLinks(n.body)));
-  const urls = Object.keys(map).filter(u => linked.has(u) && z.get(dir + map[u])); d.imgTotal = urls.length;
-  d.attachmentTotal = urls.filter(fileAttachment).length;
-  // своё и на месте — не трогаем: тот же аккаунт ReteNote или изображение уже лежит в репозитории MyNotes
-  const mine = window.NOTES_OWN_FILES ? await window.NOTES_OWN_FILES().catch(() => new Set()) : null;
-  const here = async u => mine ? mine.has(u) : /^img\//.test(u) && !!(await fetchImg(u));
-  const key = {};
+  const map = d.images || {}, images = Object.create(null), key = Object.create(null), archive = Object.create(null);
+  const linked = new Set(d.notes.flatMap(n => fileLinks(n?.body && typeof n.body === 'string' ? n.body : '')));
+  const urls = Object.keys(map).filter(u => linked.has(u));
+  const missing = new Set((Array.isArray(d.missingFiles) ? d.missingFiles : []).filter(u => typeof u === 'string' && linked.has(u)));
+  d.imgTotal = urls.length; d.attachmentTotal = urls.filter(fileAttachment).length;
   for (const u of urls) {
-    if (await here(u)) continue;
-    const bytes = z.get(dir + map[u]), ext = (map[u].split('.').pop() || '').toLowerCase();
-    const documentExt = voiceLink(u)?.[2] || (attachmentLink(u) ? attachmentExt(u) : null), hash = md5hex(bytes);
-    const h = documentExt ? md5hex(new TextEncoder().encode(documentExt + ':' + hash)) : hash;
-    d.images[h] = { bytes, mime: documentExt ? VOICE_MIME[documentExt] || ATTACHMENT_MIME[documentExt] : IMG_MIME[ext] || 'image/png', name: map[u].split('/').pop(), orig: u }; key[u] = h;
+    const path = map[u];
+    const bytes = typeof path === 'string' ? z.get(dir + path) : null;
+    if (!bytes) { missing.add(u); continue; }
+    const ext = (path.split('.').pop() || '').toLowerCase(), hash = zipFileHash(bytes, u);
+    const type = voiceLink(u)?.[2] || (attachmentLink(u) ? attachmentExt(u) : null);
+    images[hash] = {bytes, mime: type ? VOICE_MIME[type] || ATTACHMENT_MIME[type] || 'application/octet-stream'
+      : IMG_MIME[ext] || 'image/png', name: path.split('/').pop(), orig: u};
+    archive[u] = key[u] = hash;
   }
-  if (Object.keys(key).length) for (const n of d.notes) {
-    const replace = (all, pre, u) => key[u] ? pre + 'enex:' + key[u] : all;
-    n.body = (n.body || '').replace(/(!\[[^\]]*\]\(\s*<?)([^)\s>]+)/g, replace)
-      .replace(ATTACHMENT_LINKS, (all, pre, u) => fileAttachment(u) ? replace(all, pre, u) : all);
+  // Ищем уже перенесённые файлы по байтам только среди вложений затронутых заметок и исходных адресов архива.
+  const candidates = new Set(urls);
+  for (const n of d.notes) {
+    const copyId = typeof n?.id === 'string' && Array.isArray(d.sharedSections) && d.sharedSections.includes(n.section) && spaceOfSection(n.section)
+      ? personalBackupId(n.id) : null;
+    const id = copyId || n?.id;
+    const current = S.notes.get(id) || S.trash.get(id);
+    if (current) for (const u of fileLinks(current.body)) candidates.add(u);
+  }
+  const mine = window.NOTES_OWN_FILES && candidates.size ? await window.NOTES_OWN_FILES(candidates).catch(() => new Set()) : null;
+  d.availableFiles = new Set();
+  for (const u of candidates) {
+    if (!ownImg(u) || (mine && !mine.has(u))) continue;
+    const bytes = await fetchImg(u);
+    if (!bytes) continue;
+    const hash = zipFileHash(bytes, u);
+    key[u] = hash; d.availableFiles.add(u);
+    if (!images[hash]) continue; images[hash].saved ||= u;
+  }
+  d.images = images; d.fileHashes = key; d.archiveHashes = archive; d.zip = true;
+  d.missing = [...missing].map(u => (typeof map[u] === 'string' ? map[u].split('/').pop() : u.split('/').pop()) || u);
+  d.missingNotes = d.notes.filter(n => typeof n?.body === 'string' && fileLinks(n.body).some(u => missing.has(u)))
+    .map(n => typeof n.title === 'string' && n.title || tt('note.untitled'));
+  d.originalBodies = new Map();
+  for (const n of d.notes) {
+    if (typeof n?.id !== 'string' || typeof n.body !== 'string' || d.originalBodies.has(n.id)) continue;
+    d.originalBodies.set(n.id, n.body);
+    n.body = rewriteBackupFiles(n.body, u => archive[u] ? 'enex:' + archive[u] : u);
   }
   return d;
 }
@@ -9918,20 +10242,29 @@ window.addEventListener('notes-session', renderSessionNotice);
 function renderBackupBar() {
   const bar = $('#backup-bar'); if (!bar) return;
   const due = backupDue();
-  const reminder = JSON.stringify(due);
+  const jobHtml = S.backupJob?.done ? '' : backupJobHtml('bar');
+  const scope = backupScopeHtml('bar'), schedule = backupScheduleStatus('bar');
+  const reminder = JSON.stringify([due, jobHtml, scope, schedule, !!S.backupJob?.busy]);
   if (!bar.hidden && bar.dataset.reminder === reminder) return;
   if (S.menu?.kind === 'backup') closeMenu();
-  if (!due) { bar.hidden = true; bar.innerHTML = ''; return; }
+  if (!due && !jobHtml && !schedule) { bar.hidden = true; bar.innerHTML = ''; return; }
   bar.dataset.reminder = reminder;
-  const title = due.copy ? tt('backup.bar.previous.title', { date: esc(backupDate(due.copy)) }) : tt('backup.bar.first.title');
+  const title = due?.copy ? tt('backup.bar.previous.title', { date: esc(backupDate(due.copy)) }) : tt('backup.bar.first.title');
   bar.innerHTML = `<b>${title}</b><button type="button" id="backup-more" aria-label="${tt('backup.more')}" aria-haspopup="menu" aria-controls="card-menu" aria-expanded="false">⋯</button>
-    <p>${tt(due.copy ? 'backup.bar.previous.body' : 'backup.bar.first.body')}</p>
-    <div class="backup-actions"><button class="btn primary" type="button" id="backup-save">${tt('btn.save')}</button><button class="btn" type="button" id="backup-later">${tt('backup.defer')}</button></div>`;
+    <p>${tt(due?.copy ? 'backup.bar.previous.body' : 'backup.bar.first.body')}</p>
+    ${scope}${jobHtml}${schedule}
+    <div class="backup-actions"><button class="btn primary" type="button" id="backup-save" ${S.backupJob?.busy ? 'disabled' : ''}>${tt('btn.save')}</button><button class="btn" type="button" id="backup-later" ${!due || S.backupJob?.busy ? 'disabled' : ''}>${tt('backup.defer')}</button></div>`;
   bar.hidden = false;
-  $('#backup-save').onclick = saveBackup;
+  wireBackupJob(bar, 'bar');
+  $('#backup-bar-schedule-retry')?.addEventListener('click', () => S.backupSchedule.every === 'off'
+    ? disableBackupReminder(true) : setBackupSchedule(S.backupSchedule.every, 'bar'));
+  $('#backup-save').onclick = () => saveBackup('bar');
   $('#backup-later').onclick = () => {
+    if (S.backupJob?.origin === 'bar') S.backupJob = null;
+    const focused = bar.contains(document.activeElement);
     backupSet('pause', { until: addDays(today(), BACKUP_EVERY[due.every]) });
     renderList();
+    if (focused && bar.hidden) $('#m-lib').focus({preventScroll: true});
     toast(tt(due.every === 'week' ? 'backup.deferred.week' : 'backup.deferred.month'));
   };
   const more = $('#backup-more');
@@ -9941,20 +10274,17 @@ function renderBackupBar() {
     renderMenu();
   };
 }
-function disableBackupReminder(keyboard) {
-  const { every } = backupConf(), uid = S.uid;
+async function disableBackupReminder(keyboard, previous) {
+  const every = previous || backupConf().every, uid = S.uid;
   closeMenu();
-  if (every === 'off') return;
-  backupSet('schedule', { every: 'off' });
-  renderList();
+  if (every === 'off' || !await setBackupSchedule('off', 'bar')) return;
   toast(tt('backup.disabled'), {
     label: tt('btn.undo2'),
     focus: keyboard,
     returnFocus: $('#m-lib'),
-    fn: () => {
+    fn: async () => {
       if (S.uid !== uid || !S.canWrite || backupConf().every !== 'off') return;
-      backupSet('schedule', { every });
-      renderList();
+      if (!await setBackupSchedule(every, 'bar')) return;
       if (keyboard) $('#backup-more')?.focus({ preventScroll: true });
     },
   });
@@ -10276,23 +10606,27 @@ function enexConfirmHtml(d) {
 // Возвращает { ok, skipped — сколько заметок не влезло в лимит Free, added, text }
 async function importRun(d, X, mode, say, opts = {}) {
   const keep = mode === 'keep';
+  const safe = !d.guest && d.source !== 'evernote' && !!S.uid;
+  const retry = opts.retry, accepted = new Map(), written = new Set(), failures = new Map();
+  const allow = (path, id) => !retry || retry.has(path + '/' + id);
+  const own = space => !space || space.role === 'owner';
   const same = new Set(X.same);
   // keep: anything that already exists on the site stays untouched; replace: rewrite whatever differs
-  let secs = d.sections.filter(sc => !S.sections.has(sc.id) || (!keep && S.sections.get(sc.id).title !== sc.title));
-  let notes = d.notes.filter(n => !(S.notes.has(n.id) || S.trash.has(n.id)) || (!keep && !same.has(n.id))).map(n => ({ ...n }));
+  let secs = d.sections.filter(sc => allow('sections', sc.id) && (!safe || own(spaceOfSection(sc.id))) && (!S.sections.has(sc.id) || (!keep && backupSectionKey(S.sections.get(sc.id)) !== backupSectionKey(sc))));
+  let notes = d.notes.filter(n => allow('notes', n.id) && (!safe || own(spaceOfNote(S.notes.get(n.id) || S.trash.get(n.id))) && own(spaceOfSection(n.section))) && (!(S.notes.has(n.id) || S.trash.has(n.id)) || (!keep && !same.has(n.id)))).map(n => ({ ...n }));
   // Free и новых больше, чем влезает: только самые свежие по дате изменения; разделы — те, где они лежат (с родителями), сколько бы ни было
   let skipped = 0; const room = importRoom();
   { const fresh = importFresh({ notes });
     if (fresh.length > room) {
-      const keepIds = new Set(fresh.slice().sort((a, b) => (b.updated || b.created || '').localeCompare(a.updated || a.created || '')).slice(0, room).map(n => n.id));
+      const keepIds = new Set(importLatest(fresh, room).map(n => n.id));
       skipped = fresh.length - room;
       notes = notes.filter(n => !fresh.includes(n) || keepIds.has(n.id));
       const need = new Set();
       for (const n of notes) { let id = n.section; while (id && !need.has(id)) { need.add(id); id = (d.sections.find(x => x.id === id) || S.sections.get(id))?.parent; } }
       secs = secs.filter(sc => S.sections.has(sc.id) || need.has(sc.id));
     } }
-  const srs = Object.entries(d.srs || {}).filter(([id, v]) => (S.notes.has(baseId(id)) || S.trash.has(baseId(id)) || notes.some(n => n.id === baseId(id))) && (!S.srs.has(id) || (!keep && JSON.stringify(S.srs.get(id)) !== JSON.stringify(v))));
-  const settings = S.uid && (opts.useSettings || opts.fresh) && backupSettingsDiffer(d.settings) ? d.settings : null;
+  const srs = Object.entries(d.srs || {}).filter(([id, v]) => allow('srs', id) && (S.notes.has(baseId(id)) || S.trash.has(baseId(id)) || notes.some(n => n.id === baseId(id))) && (!S.srs.has(id) || (!keep && JSON.stringify(S.srs.get(id)) !== JSON.stringify(v))));
+  const settings = !retry && S.uid && (opts.useSettings || opts.fresh) && backupSettingsDiffer(d.settings) ? d.settings : null;
   const conflicts = new Map(X.notes.map(note => [note.id, note]));
   const restored = notes.filter(n => !n.deleted && conflicts.get(n.id)?.site.deleted).length;
   say(tt(d.guest ? 'guest.imp.running' : 'imp.running'));
@@ -10310,7 +10644,24 @@ async function importRun(d, X, mode, say, opts = {}) {
     }
   }
   const fromEn = d.source === 'evernote', repairs = uploadReady() ? d.repairs || [] : [];
+  const writing = new Set(notes.map(note => note.id));
+  const zipRepairs = new Map();
+  if (d.zip) for (const note of d.notes) {
+    const current = S.notes.get(note.id) || S.trash.get(note.id);
+    if (!current || writing.has(note.id) || !own(spaceOfNote(current))) continue;
+    const missing = new Set(fileLinks(current.body).filter(u => d.archiveHashes?.[u] && !d.availableFiles?.has(u)));
+    if (missing.size) zipRepairs.set(note.id, missing);
+  }
+  if (safe) {
+    const paths = [...secs.map(sc => 'sections/' + sc.id), ...notes.map(n => 'notes/' + n.id), ...[...zipRepairs.keys()].map(id => 'notes/' + id)];
+    for (let i = 0; i < paths.length; i += 50) await Promise.all(paths.slice(i, i + 50).map(async path => {
+      const snap = await S.db.doc(path).get();
+      accepted.set(path, snap.data() ?? null);
+    }));
+    if (X.stamp !== importDiff(d).stamp) return {changed: true};
+  }
   const referenced = new Set(repairs.flatMap(repair => [...repair.hashes]));
+  for (const missing of zipRepairs.values()) for (const url of missing) referenced.add(d.archiveHashes[url]);
   for (const n of notes) for (const [, hash] of n.body.matchAll(/enex:([0-9a-f]{32})/g)) referenced.add(hash);
   const need = Object.keys(imgs).filter(h => referenced.has(h) ||
     (/^img\/[^/]+$/.test(imgs[h].orig || '') && retainedImages.has(imgs[h].orig)));
@@ -10320,6 +10671,7 @@ async function importRun(d, X, mode, say, opts = {}) {
     let k = 0;
     for (const h of need) {
       const m = imgs[h];
+      if (m.saved) { url[h] = m.saved; continue; }
       const audio = voiceLink(m.orig)?.[2], ext = attachmentLink(m.orig) ? attachmentExt(m.orig) : null;
       if (audio ? voicePickerOn() && S.plan?.pro : ext ? attachmentPickerOn() && S.plan?.pro : uploadReady()) {
         say(tt(d.attachmentTotal ? 'imp.attachments' : 'imp.img', { n: ++k, total: need.length }));
@@ -10337,6 +10689,9 @@ async function importRun(d, X, mode, say, opts = {}) {
           });
           else { url[h] = /^img\/[^/]+$/.test(m.orig || '') ? m.orig : newImgPath(b); await ghPut(url[h], b, `Add ${url[h]} (MyNotes, ${fromEn ? 'import from Evernote' : 'from backup'})`); }
           if (!ext && !audio) localImages[url[h]] = URL.createObjectURL(b);
+          if (d.zip) {
+            m.saved = url[h]; d.fileHashes[url[h]] = h; d.availableFiles.add(url[h]);
+          }
           upOk++;
         } catch (err) {
           // без входа загружать некуда: изображение ждёт на устройстве (как вставленное без связи) и загрузится после входа — пока хватает места
@@ -10346,7 +10701,12 @@ async function importRun(d, X, mode, say, opts = {}) {
         }
       } else { url[h] = null; upFail++; }
     }
-    for (const n of notes) n.body = n.body.replace(ENEX_IMAGE, (all, alt, h) => {
+    if (d.zip) {
+      for (const note of notes) {
+        const original = d.originalBodies.get(note.id);
+        if (typeof original === 'string') note.body = rewriteBackupFiles(original.slice(0, 500000), path => url[d.archiveHashes[path]] || path);
+      }
+    } else for (const n of notes) n.body = n.body.replace(ENEX_IMAGE, (all, alt, h) => {
       if (url[h]) return `![${alt}](${url[h]})`;
       if (!fromEn) return `![${alt}](${imgs[h]?.orig || ''})`;
       omittedNotes.set(n.id, n);
@@ -10359,10 +10719,48 @@ async function importRun(d, X, mode, say, opts = {}) {
   const tick = () => { done++; if (done % 20 === 0) say(tt(d.guest ? 'guest.imp.progress' : 'imp.progress', { n: done, total })); };
   try {
     // по 50 записей за раз: хранилище может отправить их одной пачкой
-    const inChunks = async (items, fn) => { for (let i = 0; i < items.length; i += 50) await Promise.all(items.slice(i, i + 50).map(x => fn(x).then(tick))); };
+    const inChunks = async (items, fn, key) => {
+      for (let i = 0; i < items.length; i += 50) await Promise.all(items.slice(i, i + 50).map(async item => {
+        const path = key?.(item);
+        try { await fn(item); if (path) written.add(path); tick(); }
+        catch (err) {
+          if (!safe || !path) throw err;
+          failures.set(path, err);
+        }
+      }));
+    };
+    async function writeImport(path, value) {
+      if (S.uid !== uid) throw new Error('conflict');
+      const expected = accepted.get(path), ref = S.db.doc(path);
+      if (window.NOTES_IMPORT_WRITE) return window.NOTES_IMPORT_WRITE(path, expected, value);
+      if (S.db.runTransaction) return S.db.runTransaction(async tx => {
+        if (backupValueKey((await tx.get(ref)).data() ?? null) !== backupValueKey(expected)) throw new Error('conflict');
+        tx.set(ref, value);
+      });
+      if (backupValueKey((await ref.get()).data() ?? null) !== backupValueKey(expected)) throw new Error('conflict');
+      return ref.set(value);
+    }
     // imported: true — лимит разделов Free при импорте не действует (решение 23.10: «разделов не жалко»)
-    await inChunks(secs, sc => { const ref = S.db.collection('sections').doc(sc.id); return S.sections.has(sc.id) ? ref.update(strip(sc)) : ref.set(Object.assign(strip(sc), { imported: true })); });
-    await inChunks(notes, n => S.db.collection('notes').doc(n.id).set(strip(n)));
+    await inChunks(secs, sc => {
+      const path = 'sections/' + sc.id, ref = S.db.doc(path), value = strip(sc);
+      if (!safe) return S.sections.has(sc.id) ? ref.update(value) : ref.set({...value, imported: true});
+      const prev = accepted.get(path);
+      if (!prev) return writeImport(path, {...value, imported: true});
+      const next = {...prev, ...value};
+      for (const key of ['parent', 'train', 'both', 'newLimit', 'sort', 'subSort', 'color']) if (sc[key] === undefined) delete next[key];
+      return writeImport(path, next);
+    }, sc => 'sections/' + sc.id);
+    await inChunks(notes, n => {
+      if (safe && failures.has('sections/' + n.section)) throw new Error('section');
+      const path = 'notes/' + n.id;
+      return safe ? writeImport(path, strip(n)) : S.db.doc(path).set(strip(n));
+    }, n => 'notes/' + n.id);
+    await inChunks([...zipRepairs], async ([id, missing]) => {
+      const path = 'notes/' + id, expected = accepted.get(path);
+      if (!expected) return;
+      const body = rewriteBackupFiles(expected.body, original => missing.has(original) && url[d.archiveHashes[original]] || original);
+      if (body !== expected.body) await writeImport(path, {...expected, body, updated: new Date().toISOString()});
+    }, ([id]) => 'notes/' + id);
     let repaired = 0;
     await inChunks(repairs, async repair => {
       if (S.uid !== uid) return;
@@ -10382,7 +10780,7 @@ async function importRun(d, X, mode, say, opts = {}) {
       }
     });
     if (S.uid) {
-      await inChunks(srs, ([id, v]) => srsCol().doc(id).set(v));
+      await inChunks(srs, ([id, v]) => { if (safe && failures.has('notes/' + baseId(id))) throw new Error('note'); return srsCol().doc(id).set(v); }, ([id]) => 'srs/' + id);
       if (settings) {
         const next = { ...S.settings, ...settings };
         if (S.settings.trainIntroDone) next.trainIntroDone = true;
@@ -10398,15 +10796,29 @@ async function importRun(d, X, mode, say, opts = {}) {
         S.srsLogRaw.set(id, next); rebuildLog(); await logCol().doc(id).set(next);
       }
     }
-    const added = notes.filter(n => !conflicts.has(n.id)).length;
-    const replaced = notes.length - added - restored;
+    const savedNotes = notes.filter(n => written.has('notes/' + n.id));
+    const added = savedNotes.filter(n => !conflicts.has(n.id)).length;
+    const restoredCount = safe ? savedNotes.filter(n => !n.deleted && conflicts.get(n.id)?.site.deleted).length : restored;
+    const replaced = savedNotes.length - added - restoredCount;
     const parts = [tt('imp.r.added', { n: added })];
     if (replaced) parts.push(tt('imp.r.replaced', { n: replaced }));
-    if (restored) parts.push(tt('imp.r.restored', { n: restored }));
+    if (restoredCount) parts.push(tt('imp.r.restored', { n: restoredCount }));
     if (settings) parts.push(tt('imp.r.settings'));
     if (keep && X.notes.length) parts.push(tt(d.guest ? 'guest.imp.r.kept' : 'imp.r.kept', { n: X.notes.length }));
-    if (secs.length) parts.push(tt('imp.r.secs', { n: secs.length }));
-    if (srs.length) parts.push(tt('imp.r.srs', { n: srs.length }));
+    const savedSections = secs.filter(sc => written.has('sections/' + sc.id));
+    const savedProgress = srs.filter(([id]) => written.has('srs/' + id));
+    if (savedSections.length) parts.push(tt('imp.r.secs', { n: savedSections.length }));
+    if (savedProgress.length) parts.push(tt('imp.r.srs', { n: savedProgress.length }));
+    if (failures.size) {
+      const itemName = path => {
+        const [kind, id] = path.split('/');
+        const items = kind === 'sections' ? d.sections : d.notes;
+        return items.find(item => item.id === (kind === 'srs' ? baseId(id) : id))?.title || id;
+      };
+      if (written.size) parts.push(tt('imp.r.written', {list: [...written].map(itemName).join(', ')}));
+      parts.push(tt('imp.r.partial', {n: failures.size, list: [...failures.keys()].map(itemName).join(', ')}));
+    }
+    if (d.missing?.length) parts.push(tt('imp.missing', {list: d.missing.join(', '), notes: d.missingNotes.join(', ')}));
     if (upOk) parts.push(tt(d.attachmentTotal ? 'imp.r.attachments' : 'imp.r.img', { n: upOk }));
     if (upLater) parts.push(tt('imp.r.imglater', { n: upLater }));
     if (upFail) parts.push(tt(d.attachmentTotal ? 'imp.r.attachments.fail' : 'imp.r.imgfail', { n: upFail }) + (fromEn ? '' : ' ' + tt('imp.r.imgfail.links')));
@@ -10424,7 +10836,9 @@ async function importRun(d, X, mode, say, opts = {}) {
     if (d.dropped) parts.push(tt('imp.r.bad', { n: d.dropped }));
     if (skipped) parts.push(tt('imp.r.skipped', { n: skipped, limit: planLimit('notes') }));
     const text = tt('imp.r.done', { list: parts.join(', ') }); say(text);
-    return { ok: true, skipped, added, text, omissions: [...omittedNotes.values()] };
+    const needsReview = [...failures.values()].some(error => error?.status === 409 || error?.message === 'conflict');
+    return { ok: true, skipped, added, text, needsReview, omissions: [...omittedNotes.values()],
+      retry: safe && (failures.size || upFail) ? new Set(failures.keys()) : null, restoredSection: d.withoutSection && (savedSections.some(sc => sc.id === 'restored') || S.sections.has('restored')) ? 'restored' : '' };
   } catch (err) { const text = tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }); say(text); return { ok: false, text }; }
 }
 function pickMarkdown(section) {
@@ -10459,8 +10873,10 @@ function wireDataPanel() {
   const p = $('#data-panel'); if (!p) return;
   $('#md-import').onclick = () => pickMarkdown('');
   p.ontoggle = () => { S.dataOpen = p.open; };
-  $('#data-export').onclick = saveBackup;
-  $('#backup-every') && ($('#backup-every').onchange = e => { backupSet('schedule', { every: e.target.value }); renderList(); });
+  $('#data-export').onclick = () => saveBackup('data');
+  wireBackupJob(p, 'data');
+  $('#backup-every').onchange = e => setBackupSchedule(e.target.value);
+  if ($('#backup-schedule-retry')) $('#backup-schedule-retry').onclick = () => setBackupSchedule(S.backupSchedule.every);
   const enexImport = async (list, input, trigger) => {
     if (S.dataPanel?.busy) { input.value = ''; return; }
     const fs = [...list].filter(f => /\.enex$/i.test(f.name) && !f.name.startsWith('._') && !/(^|\/)__MACOSX\//.test(f.webkitRelativePath || ''));
@@ -10506,6 +10922,11 @@ function wireDataPanel() {
     try {
       const d = zipped ? await zipToBackup(file) : JSON.parse(await file.text());
       if (!d || d.format !== 'android-notes' || !Array.isArray(d.notes) || !Array.isArray(d.sections)) throw new Error('format');
+      delete d.source; delete d.guest; delete d.repairs;
+      if (!zipped) {
+        for (const key of ['zip', 'images', 'imgTotal', 'attachmentTotal', 'missing', 'missingNotes', 'fileHashes', 'archiveHashes', 'availableFiles'])
+          delete d[key];
+      }
       sanitizeBackup(d);
       showDataState({ pending: d, diff: importDiff(d) }, 'data-import-preview');
     } catch (err) {
@@ -10516,9 +10937,9 @@ function wireDataPanel() {
   const importSettings = $('#data-import-settings');
   if (importSettings) importSettings.onchange = () => { S.dataPanel.useSettings = importSettings.checked; };
   $('#data-import-cancel') && ($('#data-import-cancel').onclick = () => showDataState(null, S.dataPanel?.trigger || 'data-load'));
-  $('#enex-copies')?.addEventListener('change', e => {
+  if ($('#enex-copies')) $('#enex-copies').onchange = e => {
     showDataState({ ...S.dataPanel, enexCopies: e.target.checked }, 'enex-copies');
-  });
+  };
   p.querySelectorAll('[data-import-note]').forEach(button => button.onclick = () => {
     const note = S.notes.get(button.dataset.importNote);
     if (!note) return;
@@ -10526,22 +10947,57 @@ function wireDataPanel() {
     openNote(note.id);
   });
   const runImport = async mode => {
-    const { pending, useSettings, trigger = 'data-load', enexCopies } = S.dataPanel;
-    const d = pending.source === 'evernote' ? enexSelection(pending, enexCopies) : pending;
+    const state = S.dataPanel;
+    if (!state || state.busy || state.trialBusy) return;
+    const { pending, lastFile, useSettings, trigger = 'data-load', enexCopies, retry } = state;
+    const file = pending || lastFile;
+    if (!file) return;
+    const d = file.source === 'evernote' ? enexSelection(file, enexCopies) : file;
     if (d.source === 'evernote') mode = enexCopies ? 'replace' : 'keep';
+    const verify = !d.guest && d.source !== 'evernote';
+    const uid = S.uid;
+    const preview = (status, diff = importDiff(d)) => showDataState({ ...state, pending: d, diff, status }, 'data-import-preview');
+    showDataState({status: tt(verify ? 'imp.check' : 'imp.running'), busy: true}, 'data-import-status');
     let r;
     try {
-      r = await importRun(d, importDiff(d), mode, status => showDataState({ status, busy: true }), { useSettings });
+      if (verify && !await freshBackupLibrary().catch(() => false)) { preview(tt('imp.check.failed')); return; }
+      if (S.uid !== uid) return;
+      const current = importDiff(d);
+      if (verify && mode !== 'keep' && (!retry || retry.size) && state.diff?.stamp !== current.stamp) { preview(tt('imp.changed'), current); return; }
+      r = await importRun(d, current, mode, status => showDataState({ status, busy: true }), { useSettings, retry });
     } catch (err) {
-      showDataState({ status: tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }) }, trigger);
+      if (S.uid === uid) preview(tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }));
+      return;
+    }
+    if (S.uid !== uid) return;
+    if (r.changed) { preview(tt('imp.changed')); return; }
+    if (r.needsReview) {
+      await freshBackupLibrary().catch(() => false);
+      if (S.uid !== uid) return;
+      showDataState({ ...state, pending: d, diff: importDiff(d), retry: r.retry,
+        status: r.text + '. ' + tt('imp.changed'), restoredSection: r.restoredSection }, 'data-import-preview');
       return;
     }
     if (d.guest) guestAfterImport(r);   // это были заметки, созданные без входа: перенеслись все — убрать их с устройства
-    showDataState({ status: r.text, omissions: r.omissions }, r.ok ? 'data-import-status' : trigger);
+    showDataState({ status: r.text, omissions: r.omissions, lastFile: r.retry ? d : null, retry: r.retry,
+      diff: r.retry ? importDiff(d) : null, mode, restoredSection: r.restoredSection }, r.ok ? 'data-import-status' : trigger);
   };
-  $('#imp-trial') && ($('#imp-trial').onclick = () => startTrial($('#imp-trial'), () => renderProg()));
+  $('#imp-trial') && ($('#imp-trial').onclick = async () => {
+    const state = S.dataPanel;
+    if (!state || state.trialBusy || state.busy) return;
+    const uid = S.uid;
+    state.trialBusy = true; state.trialStatus = tt('plan.trial.pending');
+    showDataState(state, 'imp-trial-status');
+    const activated = await startTrial($('#imp-trial'));
+    if (S.uid !== uid || S.dataPanel !== state) return;
+    state.trialBusy = false; state.trialStatus = activated ? '' : tt('imp.trial.failed');
+    if (activated) state.status = tt('imp.trial.ready');
+    showDataState(state, activated ? 'data-import-preview' : 'imp-trial');
+  });
   $('#data-import-go') && ($('#data-import-go').onclick = () => runImport('replace'));
   $('#data-import-keep') && ($('#data-import-keep').onclick = () => runImport('keep'));
+  if ($('#data-import-retry')) $('#data-import-retry').onclick = () => runImport(S.dataPanel.mode);
+  if ($('#data-import-restored')) $('#data-import-restored').onclick = () => openSpaceSection(S.dataPanel.restoredSection);
 }
 /* способы входа (публичная версия): Яндекс ID, VK ID, почта и пароль — в один аккаунт */
 function accMethodsHtml() {
@@ -10797,11 +11253,12 @@ function wireAccountPanel() {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel.click(); }
     };
   }
+  if (backup) wireBackupJob(backup.closest('.del-account'), 'account');
   if (backup) backup.onclick = async () => {
     confirm.value = ''; confirm.oninput(); backup.disabled = true;
-    await saveBackup();
+    await saveBackup('account');
     if (backup.isConnected) backup.disabled = false;
-    if (S.mode === 'prog' && S.accOpen) $('#del-backup')?.focus({ preventScroll: true });
+    if (S.mode === 'prog' && S.accOpen && !S.backupJob) $('#del-backup')?.focus({ preventScroll: true });
   };
   const submitDeletion = async checkOnly => {
     const panel = S.accPanel;
@@ -18596,89 +19053,179 @@ function personName(uid) {
 }
 const ROLE = { read: tt('sp.role.read'), edit: tt('sp.role.edit') };
 const joinUrl = t => `${location.origin}${location.pathname}?join=${t}`;   // ReteNote — /app/
-function collabHtml(sp) {
-  if (!window.NOTES_SPACES) return '';
-  if (!sp && !planOn()) return '';   // общие разделы — в Pro: пока тарифы выключены, их не видно
+function collabHtml(sp, state) {
+  if (!window.NOTES_SPACES || (!sp && !planOn())) return '';
   const head = (h = ['', '']) => `<h3>${tt('sp.title')} <span class="pro">Pro</span>${h[0]}</h3>${h[1]}`;
-  if (!sp) return `<div class="collab">${head(help(tt('sp.help.make')))}
-    <div class="row"><button class="btn primary" type="button" id="sp-make">${tt('sp.make')}</button></div></div>`;
-  if (sp.role !== 'owner') return `<div class="collab">${head(help(tt('sp.help.copy')))}<p class="u-m0">${tt('sp.owner', { name: esc(sp.owner.name) })}. ${tt(sp.closing ? 'sp.you.read' : sp.role === 'edit' ? (sp.active ? 'sp.you.edit' : 'sp.you.read.expired') : 'sp.you.read')}</p>
-    ${sp.closing ? `<p class="hint u-m0" >${tt('sp.closing.member', { date: esc(planDate(sp.closing)) })}</p>` : ''}
-    ${sp.members.length ? `<p class="hint u-m0" >${tt('sp.members', { list: sp.members.map(m => esc(m.name)).join(', ') })}</p>` : ''}
-    <div class="row"><button class="btn${sp.closing ? ' primary' : ''}" type="button" id="sp-copy">${tt('sp.copy')}</button><button class="btn" type="button" id="sp-leave">${tt('sp.leave')}</button></div></div>`;
-  if (sp.closing) return `<div class="collab">${head()}<p class="u-m0">${tt('sp.closing.owner', { date: esc(planDate(sp.closing)) })}</p>
-    <div class="row"><button class="btn primary" type="button" id="sp-reopen">${tt('sp.reopen')}</button></div></div>`;
-  const full = sp.members.length >= 10;
-  return `<div class="collab">${head(help(tt('sp.help.invite')))}
-    ${!sp.active ? `<p class="hint u-m0" >${tt('sp.expired')}</p>` : ''}
-    <div class="who">${sp.members.length ? sp.members.map(m => `<div><span class="nm">${esc(m.name)}</span>
-        <select data-sp-role="${esc(m.id)}" aria-label="${tt('sp.role.of', { name: esc(m.name) })}"><option value="read" ${m.role === 'read' ? 'selected' : ''}>${tt('sp.role.read')}</option><option value="edit" ${m.role === 'edit' ? 'selected' : ''}>${tt('sp.role.edit')}</option></select>
-        <button class="btn" type="button" data-sp-kick="${esc(m.id)}">${tt('sp.kick')}</button></div>`).join('') : `<p class="hint u-m0" >${tt('sp.nobody')}</p>`}</div>
-    ${sp.active && !full ? `<div class="row"><select id="sp-inv-role" aria-label="${tt('sp.inv.role')}"><option value="edit">${tt('note.edit')}</option><option value="read">${tt('sp.read.only')}</option></select>
-      <button class="btn primary" type="button" id="sp-invite">${tt('sp.invite')}</button></div>` : full ? `<p class="hint u-m0" >${tt('sp.full')}</p>` : ''}
-    ${(sp.invites || []).map(i => `<div class="inv"><input readonly value="${esc(joinUrl(i.token))}" aria-label="${tt('sp.inv')}"><span>${tt('sp.inv.until', { role: ROLE[i.role], date: esc(planDate(i.expires)) })}</span>
-        <button class="btn" type="button" data-sp-copy="${esc(i.token)}">${tt('sp.inv.copy')}</button><button class="btn" type="button" data-sp-revoke="${esc(i.id)}">${tt('sp.inv.revoke')}</button></div>`).join('')}
-    <div class="row"><button class="btn" type="button" id="sp-stop">${tt(S.spStop ? 'sp.stop.sure' : 'sp.stop')}</button></div>
-    ${S.spStop && sp.members.length ? `<p class="hint u-m0" >${tt('sp.stop.hint')}</p>` : ''}</div>`;
+  const actions = (body, note = '') => `<div class="row">${body}</div>${note ? `<p class="hint u-m0">${note}</p>` : ''}`;
+  const button = (id, label, attrs = '') => `<button class="btn" type="button" id="${id}" ${attrs}>${label}</button>`;
+  const disabled = state.pending || spaceCopying.has(sp?.id) ? 'disabled' : '';
+  const status = `<p class="hint u-m0" id="sp-status" role="status" tabindex="-1">${esc(state.status || spaceCopyMessage.get(sp?.id) || '')}</p>`;
+  const wrap = html => `<div class="collab">${html}${status}</div>`;
+  const cancel = button('sp-cancel', tt('btn.cancel'), disabled);
+  if (!sp) return wrap(head(help(tt('sp.help.make'))) + actions(button('sp-make', tt('sp.make'), disabled)));
+  const members = sp.members || [];
+  if (state.section !== sp.root) {
+    const sub = [...subtree(sp.root)].filter(id => id !== sp.root && S.sections.has(id));
+    return wrap(head() + `<p class="u-m0">${tt('sp.scope', {title: esc(sp.title)})}</p>
+      ${sub.length ? `<details ${state.scopeOpen ? 'open' : ''} id="sp-scope"><summary>${tt('sp.scope.sections', {n: sub.length})}</summary><ul>${sub.map(id => `<li>${esc(secPath(id))}</li>`).join('')}</ul></details>` : ''}
+      ${actions(button('sp-root', tt('sp.scope.manage')))}`);
+  }
+  if (sp.role !== 'owner') {
+    const copy = personalSpaceCopy(sp);
+    return wrap(`${head(help(tt('sp.help.copy')))}<p class="u-m0">${tt('sp.owner', {name: esc(sp.owner.name)})}. ${tt(sp.closing ? 'sp.you.read' : sp.role === 'edit' ? (sp.active ? 'sp.you.edit' : 'sp.you.read.expired') : 'sp.you.read')}</p>
+      ${sp.closing ? `<p class="hint u-m0">${tt('sp.closing.member', {date: esc(planDate(sp.closing))})}</p>` : ''}
+      ${members.length ? `<p class="hint u-m0">${tt('sp.members', {list: members.map(m => esc(m.name)).join(', ')})}</p>` : ''}
+      ${state.confirm === 'leave' ? actions(button('sp-leave', tt('sp.leave.sure'), disabled) + cancel, tt('sp.leave.hint'))
+      : actions(button('sp-copy', tt(copy ? 'sp.copy.open' : 'sp.copy'), disabled) +
+        (copy ? button('sp-copy-again', tt('sp.copy.again'), disabled) : '') + button('sp-leave', tt('sp.leave'), disabled))}`);
+  }
+  const full = members.length >= 10;
+  return wrap(`${head(help(tt('sp.help.invite')))}
+    ${sp.closing ? `<p class="u-m0">${tt('sp.closing.owner', {date: esc(planDate(sp.closing))})}</p>` : !sp.active ? `<p class="hint u-m0">${tt('sp.expired')}</p>` : ''}
+    <div class="who">${members.length ? members.map(m => {
+      const id = esc(m.id), name = esc(m.name), change = state.roles.get(m.id), role = change?.pending ? change.next : m.role;
+      return `<div><span class="nm">${name}</span>${sp.closing ? `<span>${tt('sp.role.read')}</span>` :
+        `<select data-sp-role="${id}" aria-label="${tt('sp.role.of', {name})}" ${disabled}><option value="read" ${role === 'read' ? 'selected' : ''}>${tt('sp.role.read')}</option><option value="edit" ${role === 'edit' ? 'selected' : ''}>${tt('sp.role.edit')}</option></select>`}
+        <button class="btn" type="button" data-sp-kick="${id}" aria-label="${tt('sp.kick.name', {name})}" ${disabled}>${tt('sp.kick')}</button></div>
+        ${change?.pending ? `<p class="hint u-m0" role="status">${tt('sp.role.wait', {name, role: ROLE[role]})}</p>` : change?.error ? `<p class="hint u-m0" role="status">${tt('sp.role.failed', {name, role: ROLE[m.role]})} <button type="button" class="btn small" data-sp-role-retry="${id}" ${disabled}>${tt('btn.retry')}</button></p>` : ''}
+        ${state.confirm === m.id ? `<p class="hint u-m0">${tt('sp.kick.confirm', {name})}</p>${actions(button('sp-kick-yes', tt('sp.kick.name', {name}), disabled) + cancel)}` : ''}`;
+    }).join('') : `<p class="hint u-m0">${tt('sp.nobody')}</p>`}</div>
+    ${sp.active && !full ? `<div class="row"><select id="sp-inv-role" aria-label="${tt('sp.inv.role')}" ${disabled}><option value="edit" ${state.inviteRole === 'edit' ? 'selected' : ''}>${tt('note.edit')}</option><option value="read" ${state.inviteRole === 'read' ? 'selected' : ''}>${tt('sp.read.only')}</option></select>
+      <button class="btn primary" type="button" id="sp-invite" ${disabled}>${tt('sp.invite')}</button></div>` : full && !sp.closing ? `<p class="hint u-m0">${tt('sp.full')}</p>` : ''}
+    ${(sp.invites || []).map(i => `<div class="inv"><input readonly value="${esc(joinUrl(i.token))}" aria-label="${tt('sp.inv')}"><span>${tt('sp.inv.until', {role: ROLE[i.role === 'edit' && !sp.active ? 'read' : i.role], date: esc(planDate(i.expires))})}</span>
+        ${i.role === 'edit' && !sp.active ? `<span>${tt('sp.inv.edit.resume')}</span>` : ''}
+        <button class="btn" type="button" data-sp-copy="${esc(i.token)}">${tt('sp.inv.copy')}</button><button class="btn" type="button" data-sp-revoke="${esc(i.id)}" ${disabled}>${tt('sp.inv.revoke')}</button></div>`).join('')}
+    ${sp.closing ? actions(button('sp-reopen', tt('sp.reopen'), disabled)) : actions(button('sp-stop', tt(state.confirm === 'stop' ? 'sp.stop.sure' : 'sp.stop'), disabled) + (state.confirm === 'stop' ? cancel : ''),
+      state.confirm === 'stop' ? [tt('sp.stop.links'), members.length ? tt('sp.stop.hint') : ''].filter(Boolean).join(' ') : '')}`);
 }
-function wireCollab(sp, redraw) {
-  const S2 = window.NOTES_SPACES; if (!S2) return;
-  const run = async (fn, msg) => {
-    const st = $('#share-status'); if (st) st.textContent = '…';
-    try { await fn(); S.spStop = false; redraw(msg || ''); if (msg) toast(msg); } catch (e) { redraw(tt('err.failed', { why: e?.message || e })); }
+function wireCollab(sp, state, root, redraw, current, close, anchor) {
+  const api = window.NOTES_SPACES;
+  if (!api || !root.querySelector('.collab')) return;
+  const focus = selector => (root.querySelector(selector)?.getClientRects().length ? root.querySelector(selector) : root.querySelector('#sp-status'))?.focus({preventScroll: true});
+  const click = (id, action) => { const button = root.querySelector(id); if (button) button.onclick = action; };
+  const run = async (fn, msg, selector, done, waiting = tt('sp.saving')) => {
+    if (state.pending) return;
+    state.pending = true; state.status = waiting; redraw(); focus('#sp-status');
+    let result;
+    try { result = await fn(); }
+    catch (error) {
+      state.pending = false; state.status = tt('err.failed', {why: error?.message || error});
+      if (current()) { redraw(); focus(selector); }
+      return;
+    }
+    state.pending = false; state.confirm = null; state.status = msg;
+    if (!current()) return;
+    redraw(); focus(selector);
+    done?.(result);
+    if (msg) toast(msg);
   };
-  $('#sp-make') && ($('#sp-make').onclick = () => {
+  const scope = root.querySelector('#sp-scope');
+  if (scope) scope.ontoggle = () => { if (scope.isConnected) state.scopeOpen = scope.open; };
+  click('#sp-root', () => openShare('section', sp.root, anchor));
+  click('#sp-make', () => {
     if (!S.plan?.pro) { showPlanDialog('spaces'); return; }
-    const id = S.shareSection; run(() => S2.create(id), tt('sp.made'));
+    run(() => api.create(state.section), tt('sp.made'), '#sp-invite');
   });
   async function copyInvite(token) {
-    const button = [...document.querySelectorAll('[data-sp-copy]')].find(b => b.dataset.spCopy === token);
-    const input = button?.closest('.inv').querySelector('input');
-    const status = $('#share-status');
+    const selector = `[data-sp-copy="${CSS.escape(token)}"]`;
     try {
       await navigator.clipboard.writeText(joinUrl(token));
-      if (status?.isConnected) status.textContent = '';
-      toast(tt('sp.inv.copied'));
+      if (current()) { state.status = tt('sp.inv.copied'); redraw(); focus(selector); toast(state.status); }
     } catch {
-      if (!input?.isConnected) return;
-      input.focus();
-      input.select();
-      input.setSelectionRange(0, input.value.length);
-      status.textContent = tt('sp.inv.copy.failed');
-      toast(tt('sp.inv.copy.failed'));
+      if (!current()) return;
+      state.status = tt('sp.inv.copy.failed'); redraw();
+      const input = root.querySelector(selector)?.closest('.inv').querySelector('input');
+      input?.focus(); input?.select(); toast(state.status);
     }
   }
-  $('#sp-invite') && ($('#sp-invite').onclick = async e => {
-    const button = e.currentTarget;
-    button.disabled = true;
-    try {
-      const r = await S2.invite(sp.id, $('#sp-inv-role').value);
-      if (!button.isConnected) return;
-      redraw('');
-      await copyInvite(r.token);
-    } catch (err) {
-      if (button.isConnected) redraw(tt('err.failed', { why: err?.message || err }));
+  const role = root.querySelector('#sp-inv-role');
+  if (role) role.onchange = () => { state.inviteRole = role.value; };
+  click('#sp-invite', () => run(() => api.invite(sp.id, state.inviteRole), '', '#sp-invite', r => copyInvite(r.token),
+    tt('sp.inv.wait', {role: ROLE[state.inviteRole]})));
+  root.querySelectorAll('[data-sp-copy]').forEach(b => b.onclick = () => copyInvite(b.dataset.spCopy));
+  root.querySelectorAll('[data-sp-revoke]').forEach(b => b.onclick = () => run(() => api.revoke(sp.id, b.dataset.spRevoke), tt('sp.inv.revoked'), '#sp-invite'));
+  async function changeRole(id, next) {
+    const uid = S.uid;
+    const change = state.roles.get(id) || {};
+    change.next = next;
+    state.roles.set(id, change);
+    const selector = `[data-sp-role="${CSS.escape(id)}"]`;
+    if (change.pending) { redraw(); return; }
+    change.error = false; change.pending = true; redraw(); focus(selector);
+    for (;;) {
+      const sent = change.next;
+      try { await api.setRole(sp.id, id, sent); change.error = false; }
+      catch { change.error = true; }
+      if (sent === change.next || S.uid !== uid) break;
     }
+    change.pending = false;
+    if (!change.error) state.roles.delete(id);
+    if (!current()) return;
+    const wasHere = root.querySelector(selector) === document.activeElement;
+    redraw();
+    if (wasHere && change.error) focus(`[data-sp-role-retry="${CSS.escape(id)}"]`);
+  }
+  root.querySelectorAll('[data-sp-role]').forEach(c => c.onchange = () => changeRole(c.dataset.spRole, c.value));
+  root.querySelectorAll('[data-sp-role-retry]').forEach(b => b.onclick = () => changeRole(b.dataset.spRoleRetry, state.roles.get(b.dataset.spRoleRetry).next));
+  function confirm(action) { state.confirm = action; state.status = ''; redraw(); focus('#sp-cancel'); }
+  root.querySelectorAll('[data-sp-kick]').forEach(b => b.onclick = () => confirm(b.dataset.spKick));
+  click('#sp-kick-yes', () => {
+    const id = state.confirm, member = sp.members.find(m => m.id === id);
+    if (member) run(() => api.leave(sp.id, id), tt('sp.kick.done', {name: member.name}), '#sp-kick-yes');
   });
-  document.querySelectorAll('[data-sp-copy]').forEach(b => b.onclick = () => copyInvite(b.dataset.spCopy));
-  document.querySelectorAll('[data-sp-revoke]').forEach(b => b.onclick = () => run(() => S2.revoke(sp.id, b.dataset.spRevoke), tt('sp.inv.revoked')));
-  document.querySelectorAll('[data-sp-role]').forEach(c => c.onchange = () => run(() => S2.setRole(sp.id, c.dataset.spRole, c.value), tt('sp.role.changed')));
-  document.querySelectorAll('[data-sp-kick]').forEach(b => b.onclick = () => run(() => S2.leave(sp.id, b.dataset.spKick), tt('sp.kicked')));
-  $('#sp-stop') && ($('#sp-stop').onclick = () => { if (!S.spStop) { S.spStop = true; redraw(); return; } run(() => S2.remove(sp.id), tt(sp.members.length ? 'sp.stopped.members' : 'sp.stopped')); });
-  $('#sp-reopen') && ($('#sp-reopen').onclick = () => run(() => S2.reopen(sp.id), tt('sp.reopened')));
-  $('#sp-copy') && ($('#sp-copy').onclick = e => spaceCopy(sp, e.target, () => $('#share-done')?.click()));
-  $('#sp-leave') && ($('#sp-leave').onclick = () => { if (!S.spStop) { S.spStop = true; $('#sp-leave').textContent = tt('sp.leave.sure'); return; } run(() => S2.leave(sp.id), tt('sp.left')); });
+  click('#sp-cancel', () => {
+    const action = state.confirm; state.confirm = null; state.status = ''; redraw();
+    focus(action === 'stop' ? '#sp-stop' : action === 'leave' ? '#sp-leave' : `[data-sp-kick="${CSS.escape(action)}"]`);
+  });
+  click('#sp-stop', () => state.confirm === 'stop'
+    ? run(() => api.remove(sp.id), tt(sp.members.length ? 'sp.stopped.members' : 'sp.stopped'), '#sp-stop', () => focus(sp.members.length ? '#sp-reopen' : '#sp-make'))
+    : confirm('stop'));
+  click('#sp-reopen', () => run(() => api.reopen(sp.id), tt('sp.reopened'), '#sp-reopen', () => focus('#sp-invite')));
+  click('#sp-leave', () => state.confirm === 'leave'
+    ? run(async () => { spaceLeaving.add(sp.id); try { return await api.leave(sp.id); } finally { spaceLeaving.delete(sp.id); } },
+      '', '#sp-leave', () => { close(); openSpaceSection(kids(null).find(sec => !spaceOfSection(sec.id))?.id || 'all'); toast(tt('sp.left')); })
+    : confirm('leave'));
+  const copy = root.querySelector('#sp-copy');
+  if (copy) copy.onclick = () => personalSpaceCopy(sp) ? (close(), openSpaceSection(personalSpaceCopy(sp)))
+    : spaceCopy(sp, {status: () => current() ? root.querySelector('#sp-status') : null, active: current, done: close, render: redraw, focus: () => focus('#sp-copy')});
+  click('#sp-copy-again', () => spaceCopy(sp, {status: () => current() ? root.querySelector('#sp-status') : null, active: current, done: close, render: redraw, focus: () => focus('#sp-copy-again')}));
 }
-// копия общего раздела себе (участник): новый личный раздел с заметками и изображениями
-async function spaceCopy(sp, btn, done) {
-  if (btn) btn.disabled = true;
-  try {
-    const r = await window.NOTES_SPACES.copy(sp.id);
-    done?.();
-    toast(tt('sp.copied', { title: r.title, n: r.notes }));
-    for (let i = 0; i < 40 && !S.sections.has(r.root); i++) await new Promise(res => setTimeout(res, 250));
-    if (S.sections.has(r.root)) { if (S.mode !== 'lib') setMode('lib'); selectSection(r.root); }
-  } catch (e) { if (btn) btn.disabled = false; toast(tt('sp.copy.failed', { why: e?.message || e })); }
+const spaceCopying = new Set();
+const spaceCopyMessage = new Map(), spaceLeaving = new Set();
+const personalSpaceCopy = sp => {
+  const id = store.get('spCopy.' + S.uid + '.' + sp.id, '');
+  return S.sections.has(id) && !spaceOfSection(id) ? id : '';
+};
+function openSpaceSection(id) {
+  if (S.mode !== 'lib') setMode('lib');
+  selectSection(id); $('#lib').classList.remove('reading');
+  ([...document.querySelectorAll(`[data-sec="${CSS.escape(id)}"]`)].find(el => el.matches('button') && el.getClientRects().length) || $('#list-title button') || $('#m-lib'))?.focus({preventScroll: true});
+}
+async function spaceCopy(sp, {status, active, done, render, focus}) {
+  if (spaceCopying.has(sp.id)) return;
+  const nav = navKey(navNow()), editor = S.editing, uid = S.uid;
+  const foreground = () => [...document.querySelectorAll('.help-overlay:not([hidden]), dialog[open]')].at(-1);
+  const layer = foreground();
+  spaceCopying.add(sp.id);
+  spaceCopyMessage.set(sp.id, tt('sp.copy.wait'));
+  render();
+  status()?.focus({preventScroll: true});
+  let result;
+  try { result = await window.NOTES_SPACES.copy(sp.id); }
+  catch (error) {
+    const message = tt('sp.copy.failed', {why: error?.message || error});
+    spaceCopying.delete(sp.id); spaceCopyMessage.set(sp.id, message); render();
+    if (status()) focus(); else toast(message);
+    return;
+  }
+  if (S.uid !== uid) { spaceCopying.delete(sp.id); return; }
+  store.set('spCopy.' + uid + '.' + sp.id, result.root);
+  for (let i = 0; i < 40 && !S.sections.has(result.root); i++) await new Promise(resolve => setTimeout(resolve, 250));
+  const message = tt('sp.copied', {title: result.title, n: result.notes});
+  spaceCopying.delete(sp.id); spaceCopyMessage.set(sp.id, message); render(); renderSpaceBar();
+  if (active() && foreground() === layer && nav === navKey(navNow()) && editor === S.editing && S.sections.has(result.root)) {
+    done?.(); openSpaceSection(result.root); toast(message);
+  } else toast(message, {label: tt('sp.copy.open'), fn: () => { if (!S.editing && S.sections.has(result.root)) openSpaceSection(result.root); }});
 }
 // общие разделы: участнику — «владелец перестал делиться» (можно сохранить копию), владельцу — «Иван удалил 3 заметки»
 function renderSpaceBar() {
@@ -18688,11 +19235,19 @@ function renderSpaceBar() {
   const cl = sps.find(sp => sp.role !== 'owner' && sp.closing && store.get('spClose.' + sp.id, '') !== sp.closing);
   if (cl) {
     const ok = () => { store.set('spClose.' + cl.id, cl.closing); renderSpaceBar(); };
+    const copy = personalSpaceCopy(cl), focused = bar.contains(document.activeElement) && document.activeElement.id;
     bar.innerHTML = `<p>${tt('sp.bar.closing', { name: esc(cl.owner.name), title: esc(cl.title), date: esc(planDate(cl.closing)) })}</p>
-      <div class="bar"><button class="btn primary" type="button" id="space-bar-copy">${tt('sp.copy')}</button><button class="btn" type="button" id="space-bar-ok">${tt('btn.ok')}</button></div>`;
+      <p class="hint" id="space-bar-status" role="status" tabindex="-1">${esc(spaceCopyMessage.get(cl.id) || '')}</p>
+      <div class="bar"><button class="btn primary" type="button" id="space-bar-copy" ${spaceCopying.has(cl.id) ? 'disabled' : ''}>${tt(copy ? 'sp.copy.open' : 'sp.copy')}</button><button class="btn" type="button" id="space-bar-ok">${tt('btn.ok')}</button></div>`;
     bar.hidden = false;
+    bar.dataset.copySpace = cl.id;
     $('#space-bar-ok').onclick = ok;
-    $('#space-bar-copy').onclick = e => spaceCopy(cl, e.target, ok);
+    const active = () => !bar.hidden && bar.dataset.copySpace === cl.id && !!$('#space-bar-copy');
+    $('#space-bar-copy').onclick = () => copy ? openSpaceSection(copy) : spaceCopy(cl, {
+      status: () => active() ? $('#space-bar-status') : null, active, render: renderSpaceBar,
+      focus: () => $('#space-bar-copy')?.focus({preventScroll: true}),
+    });
+    if (focused) document.getElementById(focused)?.focus({preventScroll: true});
     return;
   }
   const key = 'spDelSeen.' + uid, seen = store.get(key, ''), own = new Set(sps.filter(sp => sp.role === 'owner').map(sp => sp.id));
@@ -18751,52 +19306,85 @@ function moveToSpace(id, sec, folder) {
   };
   return true;
 }
-// пришёл по ссылке-приглашению (?join=…): спросить, принять ли
+// Приглашение хранится между экраном входа и ответом сервера.
 async function joinCheck() {
-  const t = window.NOTES_PENDING_JOIN?.(); if (!t || !window.NOTES_SPACES || !S.uid) return;
-  let ov = $('#join-ov'); if (!ov) { ov = document.createElement('div'); ov.id = 'join-ov'; ov.className = 'help-overlay'; ov.hidden = true; document.body.appendChild(ov); }
+  const token = window.NOTES_PENDING_JOIN?.(), api = window.NOTES_SPACES, uid = S.uid;
+  if (!token || !api || !uid || $('#join-ov:not([hidden])')) return;
+  let ov = $('#join-ov');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'join-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
+  let submitting = false, attempted = false, info;
+  const current = () => !ov.hidden && S.uid === uid && ov.onclick === onBackground;
   const close = () => {
+    if (!current() || submitting) return;
     ov.hidden = true; ov.innerHTML = '';
-    if (window.NOTES_PENDING_JOIN() === t) window.NOTES_PENDING_JOIN(true);
+    if (window.NOTES_PENDING_JOIN() === token) window.NOTES_PENDING_JOIN(true);
+    $('#m-lib')?.focus({preventScroll: true});
   };
-  const failed = err => {
-    const unavailable = err.status === 403 || err.status === 404;
-    if (unavailable && window.NOTES_PENDING_JOIN() === t) window.NOTES_PENDING_JOIN(true);
-    ov.hidden = false;
+  const onBackground = event => { if (event.target === ov) close(); };
+  ov.hidden = false; ov.onclick = onBackground;
+  ov.onkeydown = event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); } };
+  const render = ({text = '', hint = '', status = '', action, focus = '#join-yes', open = false, retry = false}) => {
+    if (!current()) return;
     ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="join-title">
       <h2 id="join-title">${tt('join.title')}</h2>
-      <p class="u-m0" role="status">${unavailable ? (err.status === 403 ? esc(err.message) : tt('join.unavailable')) : tt('join.retry.hint')}</p>
-      <div class="bar">${unavailable ? '' : `<button class="btn primary" type="button" id="join-retry">${tt('sync.note.retry')}</button>`}<button class="btn" type="button" id="join-no">${tt(unavailable ? 'help.close' : 'join.decline')}</button></div></div>`;
+      ${text ? `<p class="u-m0">${text}</p>` : ''}${hint ? `<p class="hint u-m0">${hint}</p>` : ''}
+      <p class="hint u-m0" id="join-status" role="status" tabindex="-1">${esc(status)}</p>
+      <div class="bar">${action ? `<button class="btn primary" type="button" id="${retry ? 'join-retry' : 'join-yes'}" ${submitting ? 'disabled' : ''}>${action}</button>` : ''}
+      <button class="btn" type="button" id="join-no" ${submitting ? 'disabled' : ''}>${tt(open || attempted || !action || retry ? 'help.close' : 'join.decline')}</button></div></div>`;
     $('#join-no').onclick = close;
-    const retry = $('#join-retry');
-    if (retry) retry.onclick = () => { retry.disabled = true; joinCheck(); };
-    (retry || $('#join-no')).focus();
+    (ov.querySelector(focus) || $('#join-no')).focus({preventScroll: true});
   };
-  let info;
-  try { info = await window.NOTES_SPACES.joinInfo(t); }
-  catch (err) { if (window.NOTES_PENDING_JOIN() === t) failed(err); return; }
-  if (window.NOTES_PENDING_JOIN() !== t) return;
-  ov.hidden = false;
-  ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="join-title">
-    <h2 id="join-title">${tt('join.title')}</h2>
-    <p class="u-m0">${tt(info.role === 'edit' ? 'join.text.edit' : 'join.text.read', { owner: esc(info.owner), title: esc(info.title) })}</p>
-    ${info.already ? `<p class="hint u-m0" >${tt(info.already === 'owner' ? 'join.already.owner' : 'join.already')}</p>` : `<p class="hint u-m0" >${tt('join.hint')}</p>`}
-    <p class="hint u-m0" id="join-status" ></p>
-    <div class="bar">${info.already === 'owner' ? '' : `<button class="btn primary" type="button" id="join-yes">${tt(info.already ? 'join.update' : 'join.accept')}</button>`}<button class="btn" type="button" id="join-no">${tt(info.already ? 'help.close' : 'join.decline')}</button></div></div>`;
-  $('#join-no').onclick = close;
-  ($('#join-yes') || $('#join-no')).focus();
-  $('#join-yes') && ($('#join-yes').onclick = async e => {
-    e.target.disabled = true;
-    try {
-      const sp = await window.NOTES_SPACES.join(t); close();
-      toast(tt('join.done', { title: info.title }));
-      for (let i = 0; i < 40 && !S.sections.has(sp.root); i++) await new Promise(r => setTimeout(r, 250));
-      if (S.sections.has(sp.root)) { if (S.mode !== 'lib') setMode('lib'); selectSection(sp.root); $('#lib').classList.remove('reading'); }   // на телефоне — сразу список раздела
-    } catch (err) {
-      if (err.status === 403 || err.status === 404) failed(err);
-      else if (e.target.isConnected) { e.target.disabled = false; $('#join-status').textContent = tt('err.failed', { why: err?.message || err }); }
+  const unavailable = err => err.status === 403 || err.status === 404;
+  function failed(err) {
+    const gone = unavailable(err);
+    if (gone && window.NOTES_PENDING_JOIN() === token) window.NOTES_PENDING_JOIN(true);
+    render({status: gone ? (err.status === 403 ? err.message : tt('join.unavailable')) : tt('join.retry.hint'),
+      action: gone ? '' : tt('btn.retry'), retry: !gone, focus: gone ? '#join-no' : '#join-retry'});
+    if (!gone) $('#join-retry').onclick = load;
+  }
+  async function showSection(root) {
+    for (let i = 0; i < 40 && current() && !S.sections.has(root); i++) await new Promise(resolve => setTimeout(resolve, 250));
+    if (!current()) return;
+    submitting = false; close();
+    if (S.sections.has(root)) openSpaceSection(root);
+    toast(tt('join.done', {title: info.title}));
+  }
+  function drawInfo(status = '') {
+    const next = info.next || info.role, same = info.already && info.already === next;
+    const owner = info.already === 'owner', editable = next === 'edit' && info.active !== false;
+    const text = owner ? esc(tt('join.already.owner')) : same
+      ? tt('join.current', {title: esc(info.title), access: tt(editable ? 'sp.you.edit' : 'sp.you.read')})
+      : tt(editable ? 'join.text.edit' : 'join.text.read', {owner: esc(info.owner), title: esc(info.title)});
+    const hint = owner ? '' : [editable || next !== 'edit' ? '' : tt('sp.inv.edit.resume'),
+      info.already ? tt(same ? 'join.same' : 'join.raise') : tt('join.hint')].filter(Boolean).join(' ');
+    const open = !!(info.root && (same || owner));
+    const action = owner && !open ? '' : tt(open ? 'sp.copy.open.section' : status ? 'btn.retry' : info.already ? 'join.update' : 'join.accept');
+    render({text, hint, status, action, open, focus: submitting ? '#join-status' : '#join-yes'});
+    if ($('#join-yes')) $('#join-yes').onclick = open ? () => showSection(info.root) : accept;
+  }
+  async function accept() {
+    if (submitting) return;
+    submitting = true; attempted = true; drawInfo(tt('join.wait'));
+    try { const space = await api.join(token); if (current()) await showSection(space.root); }
+    catch (error) {
+      if (!current()) return;
+      if (!unavailable(error)) {
+        try {
+          const checked = await api.joinInfo(token);
+          if (current() && checked.root && checked.already && checked.already === checked.next) { await api.refresh(); await showSection(checked.root); return; }
+        } catch { /* Результат пока неизвестен. Исходная ссылка остаётся для повтора. */ }
+      }
+      if (!current()) return;
+      submitting = false;
+      if (unavailable(error)) failed(error); else drawInfo(tt('join.accept.failed'));
     }
-  });
+  }
+  async function load() {
+    render({status: tt('join.loading'), focus: '#join-status'});
+    try { info = await api.joinInfo(token); if (current()) drawInfo(); }
+    catch (error) { if (current()) failed(error); }
+  }
+  await load();
 }
 
 const revokedSections = new Map();
@@ -18847,10 +19435,14 @@ window.addEventListener('notes-spaces', ({ detail: { items, previous = [] } }) =
         store.set('note', null);
         $('#lib').classList.remove('reading');
       }
-      if (lostView || revokedSpaceForSection(S.shareSection)) $('#share-done')?.click();
       selectSection(kids(null).find(sec => !spaceOfSection(sec.id))?.id || 'all');
     }
-    toast(tt('sp.access.lost', { title: revocation.title }), { label: tt('btn.ok'), fn() {} });
+    const lostDialog = !!revokedSpaceForSection(S.shareSection);
+    if (lostView || lostDialog) $('#share-done')?.click();
+    if (spaceLeaving.has(revocation.id)) {
+      if (lostDialog || lostSelection) openSpaceSection(kids(null).find(sec => !spaceOfSection(sec.id))?.id || 'all');
+      toast(tt('sp.left'));
+    } else toast(tt('sp.access.lost', { title: revocation.title }), { label: tt('btn.ok'), fn() {} });
     if (recovery) keepOwnCopy(recovery).then(ok => {
       if (ok) {
         if (S.editing?.newDraftKey !== recoveryKey && S.editing?.offerDraftKey !== recoveryKey) dropDraft(recoveryKey);
@@ -18920,16 +19512,23 @@ function openSharePreview({token, key, trigger, readPreview, onUnavailable}) {
   });
 }
 async function openShare(kind, id, anchor) {
-  S.shareSection = kind === 'section' ? id : null; S.spStop = false;
+  S.shareSection = kind === 'section' ? id : null;
   const item = kind === 'note' ? (S.notes.get(id)) : S.sections.get(id); if (!item || !window.NOTES_SHARE) return;
   let ov = $('#share-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'share-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   const uid = S.uid;
   const current = () => !ov.hidden && ov.onclick === onBackground && S.uid === uid;
   const onBackground = e => { if (e.target === ov) close(); };
+  const spacePoll = kind === 'section' ? setInterval(() => {
+    if (!current()) { clearInterval(spacePoll); return; }
+    if (!document.hidden && navigator.onLine && sp0()) window.NOTES_SPACES?.refresh();
+  }, 5000) : 0;
   const close = () => {
     if (!current()) return;
+    clearInterval(spacePoll);
     ov.hidden = true; ov.innerHTML = '';
+    ov.updateCollab = null;
+    S.shareSection = null;
     const noteId = anchor?.dataset.more;
     const target = anchor?.isConnected ? anchor : noteId
       ? $(`#items [data-more="${CSS.escape(noteId)}"]`)
@@ -18942,6 +19541,31 @@ async function openShare(kind, id, anchor) {
   const url = () => share ? `${location.origin}/s.html#${share.token}` : '';
   const sp0 = () => kind === 'note' ? spaceOfNote(item) : spaceOfSection(id);
   const foreign = () => { const x = sp0(); return !!x && x.role !== 'owner'; };
+  const collab = {section: id, roles: new Map(), inviteRole: 'edit', confirm: null, pending: false, status: ''};
+  function drawCollab() {
+    if (!current()) return;
+    const root = ov.querySelector('#share-collab');
+    if (!root) return;
+    const sp = sp0(), html = collabHtml(sp, collab);
+    if (root.collabMarkup === html) return;
+    const active = document.activeElement;
+    const focused = root.contains(active);
+    const copy = focused && active.closest('.inv')?.querySelector('[data-sp-copy]');
+    const data = focused && Object.entries(active.dataset).find(([key]) => key.startsWith('sp'));
+    const selector = !focused ? '' : active.id ? '#' + CSS.escape(active.id)
+      : data ? `[data-${data[0].replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${CSS.escape(data[1])}"]`
+      : copy && active.matches('input') ? `.inv:has([data-sp-copy="${CSS.escape(copy.dataset.spCopy)}"]) input`
+      : '';
+    const selection = copy && active.matches('input') ? [active.selectionStart, active.selectionEnd] : null;
+    const scroll = ov.scrollTop;
+    root.collabMarkup = html; root.innerHTML = html; ov.scrollTop = scroll;
+    wireCollab(sp, collab, root, drawCollab, current, close, anchor);
+    if (focused) {
+      const target = (selector && root.querySelector(selector + ':not(:disabled)')) || root.querySelector('#sp-status') || $('#share-done');
+      target?.focus({preventScroll: true});
+      if (selection && target?.matches('input')) target.setSelectionRange(...selection);
+    }
+  }
   const draw = (status) => {
     if (!current()) return;
     const isForeign = foreign();
@@ -18951,14 +19575,14 @@ async function openShare(kind, id, anchor) {
     const focused = document.activeElement?.id;
     let content = '';
     if (isForeign) content = `<p class="hint u-m0">${tt('share.foreign', { owner: esc(sp0().owner.name) })}</p>
-        ${kind === 'section' && sp0().root === id ? collabHtml(sp0()) : ''}`;
+        ${kind === 'section' ? '<div id="share-collab"></div>' : ''}`;
     else if (loaded) content = `<label class="share-tog"><input type="checkbox" id="share-on" ${share ? 'checked' : ''} ${busy ? 'disabled' : ''}>${tt('share.toggle')}</label>
         <p class="hint u-m0">${tt(kind === 'section' ? 'share.hint.sec' : 'share.hint.note')}</p>
         ${share ? `<div class="share-link"><input id="share-url" readonly tabindex="-1" value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>` : ''}
         <p class="hint u-m0"><button id="share-preview-open" type="button" class="btn link-like" ${busy ? 'disabled' : ''}>${tt('share.preview')}</button></p>
         ${sections.length ? `<div><p class="hint">${tt('share.through.sections')}</p><ul>${sections.map(section =>
           `<li><button class="btn" type="button" data-share-section="${esc(section.id)}">${esc(section.title)}</button></li>`).join('')}</ul></div>` : ''}
-        ${kind === 'section' ? collabHtml(sp0()) : ''}`;
+        ${kind === 'section' ? '<div id="share-collab"></div>' : ''}`;
     if (!isForeign && !loaded && !busy) content = `<button type="button" class="btn" id="share-retry-state">${tt('btn.retry')}</button>`;
     ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
       <header class="flow-head"><h2 id="share-title">${title}</h2>${flowButton('close', 'id="share-done"')}</header>
@@ -18970,9 +19594,9 @@ async function openShare(kind, id, anchor) {
     if (focused === 'share-done' || focused === 'share-on') {
       (ov.querySelector(`#${focused}:enabled`) || done).focus({ preventScroll: true });
     }
-    if (isForeign) { wireCollab(sp0(), draw); return; }
+    if (kind === 'section') drawCollab();
+    if (isForeign) return;
     if (!loaded) { $('#share-retry-state')?.addEventListener('click', refreshShare); return; }
-    if (kind === 'section') wireCollab(sp0(), draw);
     $('#share-on').onchange = async e => {
       busy = true; const on = e.target.checked; draw(tt(on ? 'share.turning.on' : 'share.turning.off'));
       try { share = (on ? await window.NOTES_SHARE.on(kind, id) : await window.NOTES_SHARE.off(kind, id)).share; if (!current()) return; busy = false; draw(on ? '' : tt('share.off')); $('#share-on')?.focus({ preventScroll: true }); if (on) copy(false); }
@@ -19011,9 +19635,15 @@ async function openShare(kind, id, anchor) {
     ov.querySelectorAll('[data-share-section]').forEach(button => button.onclick = () => openShare('section', button.dataset.shareSection, anchor));
   };
   ov.onclick = onBackground;
+  ov.updateCollab = drawCollab;
   ov.hidden = false; busy = true; draw(tt('loading'));
   $('#share-done').focus();
-  ov.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  ov.onkeydown = e => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault(); e.stopPropagation();
+    const cancel = ov.querySelector('#sp-cancel');
+    if (cancel) cancel.click(); else close();
+  };
   if (foreign()) { loaded = true; busy = false; draw(); return; }
   await refreshShare();
   async function refreshShare() {
@@ -19030,6 +19660,7 @@ async function openShare(kind, id, anchor) {
     }
   }
 }
+window.addEventListener('notes-spaces', () => $('#share-ov')?.updateCollab?.());
 /* ---------- история версий заметки (ReteNote): сервер хранит прежний текст перед правкой ---------- */
 // сравнение по строкам (LCS), внутри изменённой строки — по словам; без библиотек
 function lcsOps(a, b) {
@@ -21174,7 +21805,8 @@ function renderProg() {
     : ['more', 'retry', 'confirm', 'cancel'].map(name => `[data-session-${name}]`).find(selector => focused.matches(selector)));
   if (!S.loaded.notes) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('loading')}</div></div>`; return; }
   const dataHtml = window.NOTES_STANDALONE ? dataPanelHtml() : '';
-  const dataPanel = renderedDataPanel === dataHtml ? $('#data-panel', root) : null;
+  const dataPanel = dataHtml ? $('#data-panel', root) : null;
+  const dataChanged = renderedDataPanel !== dataHtml;
   const html = `<div class="wrap">
     <h2 class="page-title">${tt('nav.prog')}</h2>
     <section class="panel">
@@ -21210,6 +21842,16 @@ function renderProg() {
     next.innerHTML = html;
     const panels = [...next.content.firstElementChild.children];
     const index = panels.findIndex(panel => panel.id === 'data-panel');
+    if (dataChanged) {
+      const updated = panels[index];
+      for (const selector of ['[data-backup-output]', '[data-backup-interval]', '[data-backup-import]']) {
+        const before = $(selector, dataPanel), after = $(selector, updated);
+        if (before.innerHTML !== after.innerHTML) before.replaceWith(after);
+      }
+      for (const id of ['data-load', 'data-export', 'data-enex-pick', 'data-dir-pick']) {
+        $('#' + id, dataPanel).disabled = $('#' + id, updated).disabled;
+      }
+    }
     for (const panel of [...dataPanel.parentElement.children]) {
       if (panel !== dataPanel) panel.remove();
     }
@@ -21228,7 +21870,7 @@ function renderProg() {
   root.querySelectorAll('[data-edt]').forEach(b => b.onclick = () => { store.set('edTab', b.dataset.edt); renderProg(); });
   if (window.NOTES_STANDALONE) {
     wirePlanPanel(); wireDebugPanel(); wireAccountPanel(); wireGhPanel();
-    if (!dataPanel) wireDataPanel();
+    if (!dataPanel || dataChanged) wireDataPanel();
     $('#install-go2') && ($('#install-go2').onclick = doInstall);
   }
   if (settingSelector && !focused.isConnected) {
@@ -21240,7 +21882,7 @@ function renderProg() {
   if (ghFormFocus) $(ghFormFocus)?.focus({preventScroll: true});
   if (invoiceFocus) restoreInvoiceFocus(invoiceFocus, invoiceTop);
   if (sessionFocus) root.querySelector('#acc-sessions ' + sessionFocus)?.focus({ preventScroll: true });
-  if (backupFocus) document.getElementById(backupFocus)?.focus({ preventScroll: true });
+  if (backupFocus && !focused.isConnected) document.getElementById(backupFocus)?.focus({ preventScroll: true });
   $('#set-form').onsubmit = async e => {
     e.preventDefault();
     const v = Math.max(0, Math.min(100, parseInt($('#npd').value, 10) || 0));
@@ -21848,6 +22490,8 @@ function closeTopLayer() {
   // окна «Тариф», «Поделиться», «Перенести…», приглашение, история, обратная связь — по своей кнопке закрытия
   const dlgs = document.querySelectorAll('.help-overlay:not([hidden])'), dlg = dlgs[dlgs.length - 1];
   if (dlg?.id === 'ver-ov') { historyBackOrClose(); return true; }
+  const spaceCancel = dlg?.id === 'share-ov' && dlg.querySelector('#sp-cancel');
+  if (spaceCancel) { spaceCancel.click(); return true; }
   if (dlg) { const c = dlg.querySelector('[data-tpl-back]:not([hidden]), [data-tpl-close]:not([hidden]), #tpl-cancel, #help-close, #plan-terms-back, #plan-no, #guest-no, #share-done, #move-no, #join-no, #ver-close, [data-ps="no"], #img-gh-close'); if (c) c.click(); else dlg.hidden = true; return true; }
   if (S.editing) { const f = $('#edit-overlay #ed') || $('#ed'); if (f) { f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); return true; } }
   if (S.select) { setSelectMode(false); return true; }
