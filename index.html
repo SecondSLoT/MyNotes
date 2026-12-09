@@ -690,7 +690,7 @@ window.STR = {
   'stage.slower': 'Медленнее',
   'stage.faster': 'Быстрее',
   'stage.speed': 'Скорость {n}',
-  'stage.hint': 'Касание вверху или внизу — листать, посередине — кнопки, смахнуть вбок — соседняя заметка',
+  'stage.hint': 'Слева и справа — соседние заметки, вверху и внизу — прокрутка, в центре — кнопки',
   'stage.prev': 'Предыдущая заметка',
   'stage.next': 'Следующая заметка',
 
@@ -894,7 +894,8 @@ window.STR = {
   'link.note': 'Заметка: {title}',
   'link.note.deleted': 'Заметка недоступна',
   'img.loading': 'Загружаю изображение…',
-  'img.nospace': 'не хватает места',
+  'img.quota.title': 'Место на Free закончилось',
+  'img.quota.help': 'Освободи место в аккаунте или подключи Pro, где доступно {size} на заметки и файлы',
   'img.notimg': 'это не изображение (подходят PNG, JPEG, WebP и GIF)',
   'img.empty': 'файл пустой',
   'img.heic': 'формат HEIC не поддерживается — сохрани как JPEG или PNG',
@@ -6017,25 +6018,12 @@ function visPlacePara(vis, rg, para) {
     if (!block.children.length) block.remove();
   } else if (block && block !== vis) block.after(para); else vis.appendChild(para);
 }
-// put an image into the open editor right away (as a local preview) and upload it in the background
-// at — позиция курсора, запомненная при нажатии кнопки «изображение» (пока выбирают файл, поле теряет фокус и выделение — на телефоне вставка уходила в конец)
-function insertUpload(file, at, selected = false) {
-  if ((!S.editing && !$('#te-body')) || !file) return;
-  const type = imgType(file), why = imgReject(file, type);
-  if (why) { toast(tt('img.failed', { why })); return; }
-  if (file.type !== type) file = new File([file], file.name, { type });
-  let original = IMAGE_ORIGINALS_ENABLED && selected && imageOriginalsPro() && !!S.settings.imageOriginals && originalImageType(type);
-  if (original && file.size > ORIGINAL_IMG_MAX_BYTES) {
-    if (!confirm(tt('img.original.big', { name: file.name, mb: ORIGINAL_IMG_MAX_BYTES / 1048576 }))) return;
-    original = false;
-  }
-  const key = 'uploading-' + Math.random().toString(36).slice(2, 8);
-  localImages[key] = URL.createObjectURL(file);
-  const ta = $('#ed-body') || $('#te-body'), vis = $('#ed-prev');
+function insertEditorImage(path, at, ta, vis) {
   if (S.editing?.pane === 'vis' && vis) {
     // a separate paragraph right after the block with the caret (execCommand('insertHTML') tends to merge blocks around images)
-    { const rr = at?.pos ? visRangeAt(vis, at.pos) : at?.range;
-      if (rr && at?.pos?.ge != null && at.pos.ge > at.pos.g) { const re = visRangeAt(vis, { g: at.pos.ge }); if (re) rr.setEnd(re.startContainer, re.startOffset); }
+    { const live = at?.range && vis.contains(at.range.commonAncestorContainer) ? at.range : null;
+      const rr = live || (at?.pos && visRangeAt(vis, at.pos));
+      if (!live && rr && at?.pos?.ge != null && at.pos.ge > at.pos.g) { const re = visRangeAt(vis, { g: at.pos.ge }); if (re) rr.setEnd(re.startContainer, re.startOffset); }
       if (rr) savedRange = rr; }   // положение курсора — номером блока и смещением: пока выбирают файл, «Визуально» может перерисоваться
     vis.focus({ preventScroll: true }); restoreSel();
     const sel = getSelection();
@@ -6049,7 +6037,7 @@ function insertUpload(file, at, selected = false) {
       else { sr.collapse(false); sel.removeAllRanges(); sel.addRange(sr); }
     }
     const para = document.createElement('p'); const img = document.createElement('img');
-    img.src = localImages[key]; img.dataset.src = key; img.alt = ''; para.appendChild(img);
+    img.src = localImages[path]; img.dataset.src = path; img.alt = ''; para.appendChild(img);
     visPlacePara(vis, sel.rangeCount ? sel.getRangeAt(0) : null, para);
     if (!para.nextSibling) { const tail = document.createElement('p'); tail.appendChild(document.createElement('br')); para.after(tail); }
     const r = document.createRange(); r.setStart(para.nextSibling, 0); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); saveSel();
@@ -6057,35 +6045,87 @@ function insertUpload(file, at, selected = false) {
   } else if (ta) {
     const s0 = at?.s ?? ta.selectionStart, e0 = at?.e ?? ta.selectionEnd, v = ta.value;
     const pre = !s0 || v[s0 - 1] === '\n' ? '' : '\n\n', post = v[e0] === '\n' ? '\n' : '\n\n';
-    const text = `${pre}![](${key})${post}`;
+    const text = `${pre}![](${path})${post}`;
     replaceRange(ta, s0, e0, text, s0 + text.length);
   }
-  toast(tt('img.loading'));
+}
+function imageInsertTarget(at) {
+  const visual = S.editing?.pane === 'vis' && $('#ed-prev');
+  const field = visual || $('#ed-body') || $('#te-body');
+  if (!field) return null;
+  if (!visual) return {field, content: field.value, at: at || {s: field.selectionStart, e: field.selectionEnd}};
+  const current = getSelection().rangeCount && getSelection().getRangeAt(0);
+  const selection = current && visual.contains(current.commonAncestorContainer) ? current : savedRange;
+  const range = selection && visual.contains(selection.commonAncestorContainer) ? selection.cloneRange() : null;
+  const pos = range && visPosOf(visual, range);
+  if (pos && !range.collapsed) {
+    const end = range.cloneRange(); end.collapse(false);
+    pos.ge = visPosOf(visual, end)?.g;
+  }
+  return {field, content: htmlToMd(field), at: at || {range, pos}};
+}
+function insertUploads(files, at, selected = false) {
+  if (!files.length) return;
+  const editor = S.editing, training = S.train?.edit, initial = imageInsertTarget(at);
+  if (!initial || showImageQuotaWarning()) return;
   const job = (async () => {
-    let blob = null;
-    try {
-      blob = original ? file : await compressImage(file, true);
-      if (original) {
-        try { const image = await createImageBitmap(file); image.close(); }
-        catch { throw new Error(tt('img.broken')); }
+    let target = initial;
+    for (const file of files) {
+      if (S.editing !== editor || S.train?.edit !== training) break;
+      const image = await prepareImageUpload(file, selected);
+      if (!image) continue;
+      const current = imageInsertTarget();
+      if (S.editing !== editor || S.train?.edit !== training || !current ||
+          (!editor && !training && current.field !== initial.field)) {
+        if (image.queued) await imgqDel(image.path);
+        break;
       }
-      if (window.NOTES_UPLOAD && !original && blob.size > IMG_MAX_BYTES) throw new Error(tt('img.big', { mb: IMG_MAX_BYTES / 1048576 }));   // сервер всё равно откажет — не гоним по сети десятки мегабайт
-      if (planBlocks('bytes', blob.size)) throw new Error(tt('img.nospace'));
-      const path = await uploadBlob(blob, original);
-      localImages[path] = localImages[key];
-      replaceInEditor(key, path);
-      toast(tt('img.loaded'));
-    } catch (err) {
-      if (blob && netLike(err) && await imgqPut(key, { blob, original, uid: S.uid || '', at: Date.now() })) {   // нет связи (или без входа) — файл ждёт на устройстве
-        if (err?.guest && S.plan?.usage) S.plan.usage.bytes += blob.size;
-        toast(tt(err?.guest ? 'guest.img' : 'img.queued')); imgqSoon(); return; }
-      replaceInEditor(`![](${key})`, ''); replaceInEditor(key, '');
-      if (err?.limit === 'limit_original') { loadPlan(); toast(tt('img.original.pro')); }
-      else if (err?.code === 'limit') showPlanDialog('bytes', err.message); else
-      toast(tt('img.failed', { why: err?.message || err }));
+      const sameText = current.field.id === target.field.id && current.content === target.content;
+      const visual = current.field.id === 'ed-prev';
+      // Если текст менялся во время загрузки, вставляем в конец: прежнее выделение уже нельзя надёжно заменить.
+      const end = visual ? {pos: {afterImage: true}} : {s: current.content.length, e: current.content.length};
+      localImages[image.path] = URL.createObjectURL(image.blob);
+      insertEditorImage(image.path, sameText ? target.at : end, visual ? null : current.field, visual ? current.field : null);
+      target = imageInsertTarget();
+      toast(tt(image.guest ? 'guest.img' : image.queued ? 'img.queued' : 'img.loaded'));
+      if (image.queued) imgqSoon();
     }
   })();
   uploads.add(job); job.finally(() => uploads.delete(job));
+}
+async function prepareImageUpload(file, selected) {
+  const type = imgType(file), why = imgReject(file, type);
+  if (why) { toast(tt('img.failed', { why })); return null; }
+  if (file.type !== type) file = new File([file], file.name, {type});
+  let original = IMAGE_ORIGINALS_ENABLED && selected && imageOriginalsPro() && !!S.settings.imageOriginals && originalImageType(type);
+  if (original && file.size > ORIGINAL_IMG_MAX_BYTES) {
+    if (!confirm(tt('img.original.big', {name: file.name, mb: ORIGINAL_IMG_MAX_BYTES / 1048576}))) return null;
+    original = false;
+  }
+  toast(tt('img.loading'));
+  let blob;
+  try {
+    blob = original ? file : await compressImage(file, true);
+    if (original) {
+      try { const image = await createImageBitmap(file); image.close(); }
+      catch { throw new Error(tt('img.broken')); }
+    }
+    if (window.NOTES_UPLOAD && !original && blob.size > IMG_MAX_BYTES) throw new Error(tt('img.big', {mb: IMG_MAX_BYTES / 1048576}));
+    if (planBlocks('bytes', blob.size)) return null;
+    return {path: await uploadBlob(blob, original), blob};
+  } catch (err) {
+    if (blob && netLike(err)) {
+      const path = 'uploading-' + Math.random().toString(36).slice(2, 10);
+      if (await imgqPut(path, {blob, original, uid: S.uid || '', at: Date.now()})) {
+        if (err?.guest && S.plan?.usage) S.plan.usage.bytes += blob.size;
+        return {path, blob, queued: true, guest: err?.guest};
+      }
+    }
+    if (err?.limit === 'limit_original') { loadPlan(); toast(tt('img.original.pro')); }
+    else if (err?.code === 'limit') showPlanDialog('bytes', err.message);
+    else toast(tt('img.failed', {why: err?.message || err}));
+    return null;
+  }
 }
 async function uploadBlob(blob, original = false) {
   if (window.NOTES_UPLOAD) { const p = await window.NOTES_UPLOAD(blob, newImgPath(blob).slice(4), { original }); if (S.plan?.usage) S.plan.usage.bytes += blob.size; return p; }
@@ -6786,15 +6826,55 @@ function hintDocumentDrop(e, transfer) {
   }
 }
 
+function imageQuotaFull() {
+  const plan = S.plan;
+  return window.NOTES_FLAVOR === 'public' && plan?.enabled && !plan.pro && !guestOn() &&
+    Number.isFinite(plan.usage?.bytes) && Number.isFinite(plan.limits?.bytes) && plan.usage.bytes >= plan.limits.bytes;
+}
+function showImageQuotaWarning(anchor = document.activeElement) {
+  if (!imageQuotaFull()) return false;
+  if ($('#image-quota-dialog')) return true;
+  const plan = S.plan;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'help-sheet action-confirm-sheet';
+  dialog.id = 'image-quota-dialog';
+  dialog.setAttribute('aria-labelledby', 'image-quota-title');
+  dialog.setAttribute('aria-describedby', 'image-quota-description');
+  dialog.innerHTML = `<form method="dialog">
+    <h2 id="image-quota-title">${tt('img.quota.title')}</h2>
+    <p id="image-quota-description">${tt('img.quota.help', {size: fmtBytes(plan.proBytes ?? 2147483648)})}</p>
+    <div class="bar">
+      <button class="btn primary" value="ok" autofocus>${tt('btn.ok')}</button>
+      <button class="btn" value="pro">${tt('st.more')}</button>
+    </div>
+  </form>`;
+  dialog.addEventListener('keydown', e => e.stopPropagation());
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (anchor?.isConnected) anchor.focus({preventScroll: true});
+    if (dialog.returnValue === 'pro') showPlanDialog('bytes');
+    guardCheck();
+  }, {once: true});
+  document.body.append(dialog);
+  dialog.showModal();
+  guardCheck();
+  if (window.NOTES_PLAN && Date.now() - (S.planAt || 0) > 15000) loadPlan().then(() => {
+    if (dialog.open && S.plan !== plan && !imageQuotaFull()) dialog.close();
+  });
+  return true;
+}
+
 // изображение: на телефоне — выбор «Сфотографировать» (камера сразу) или «Выбрать изображения» (галерея и файлы, можно несколько);
 // Android с выбором нескольких файлов камеру не предлагает, поэтому отдельный пункт. На компьютере — сразу выбор файлов
 function pickImages(trigger = document.querySelector('.md-toolbar [data-md="img"]')) {
+  if (showImageQuotaWarning(trigger)) return;
   const E = S.editing, vis = $('#ed-prev'), ta = $('#ed-body') || $('#te-body');
   const keep = E?.pane === 'vis' ? { pos: lastVisPos || (savedRange && vis?.contains(savedRange.startContainer) && visPosOf(vis, savedRange)) } : ta ? { s: ta.selectionStart, e: ta.selectionEnd } : null;
   const go = cam => {
+    if (showImageQuotaWarning(trigger)) return;
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
     if (cam) inp.setAttribute('capture', 'environment'); else inp.multiple = true;
-    inp.onchange = () => { if (S.editing !== E) return; let at = keep; for (const f of inp.files) { insertUpload(f, at, !cam); at = null; } };
+    inp.onchange = () => { if (S.editing !== E) return; insertUploads([...inp.files], keep, !cam); };
     inp.click();
   };
   if (!matchMedia('(pointer:coarse)').matches) return go(false);
@@ -7664,9 +7744,26 @@ function openStage(soft) {   // soft — переход к соседней за
     if (k === 'play') play(!STAGE.playing);
     if (k === 'slow' || k === 'fast') { lvl = Math.max(1, Math.min(15, lvl + (k === 'fast' ? 1 : -1))); store.set('stage.speed', lvl); showSpeed(); }
   });
+  let stagePointer = '';
+  sc.addEventListener('pointerdown', e => {
+    stagePointer = e.pointerType;
+    clearTimeout(STAGE.edgeClick);
+  });
+  const selectingText = () => {
+    const selection = getSelection();
+    return selection && !selection.isCollapsed && sc.contains(selection.anchorNode);
+  };
   sc.addEventListener('click', e => {
-    if (e.target.closest('a, button, input, summary')) return;
-    const y = e.clientY / window.innerHeight;
+    if (e.target.closest('a, button, input, summary') || selectingText()) return;
+    const x = e.clientX / innerWidth;
+    if (nav && (x < 0.25 || x > 0.75)) {
+      const direction = x < 0.25 ? -1 : 1;
+      if (stagePointer === 'touch' || !e.target.closest('.stage-text')) stageGo(direction);
+      // Первый щелчок по тексту может начать двойной щелчок для выделения слова.
+      else if (e.detail <= 1) STAGE.edgeClick = setTimeout(() => { if (!selectingText()) stageGo(direction); }, 500);
+      return;
+    }
+    const y = e.clientY / innerHeight;
     if (y < 0.3) page(-1); else if (y > 0.7) page(1); else bar.hidden = !bar.hidden;
   });
   let t0 = null;   // смахнуть вбок — соседняя заметка
@@ -7721,7 +7818,7 @@ function animateStageTurn(outgoing, top, direction) {
   outgoing.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
   STAGE.ov.insertBefore(outgoing, STAGE.bar);
   outgoing.scrollTop = top;
-  const options = { duration: 240, easing: 'ease-in-out' };
+  const options = { duration: 160, easing: 'ease-in-out' };
   STAGE.sc.animate({ translate: [direction * 100 + '%', '0%'] }, options);
   const leavingMotion = outgoing.animate({ translate: ['0%', -direction * 100 + '%'] }, options);
   leavingMotion.finished.then(() => outgoing.remove(), () => outgoing.remove());
@@ -7739,6 +7836,7 @@ async function stageWake() {
 }
 function closeStage(soft) {
   if (!STAGE.on) return;
+  clearTimeout(STAGE.edgeClick);
   cancelAnimationFrame(STAGE.raf); STAGE.on = false; STAGE.playing = false;
   const sc = STAGE.sc;
   const point = soft || sc.scrollTop === STAGE.initialScroll ? null
@@ -14974,9 +15072,9 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       const md = `${lead}[${sel.trim().replace(/([\[\]])/g, '\\$1')}](${url})${trail}`;
       if (!document.execCommand('insertText', false, md)) { ta.setRangeText(md, a0, a1, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
     });
-    ta.addEventListener('paste', e => { hintDocumentDrop(e, e.clipboardData); const f = imageFiles(e.clipboardData); if (!f.length) return; if (!uploadReady()) { noGhHint(); return; } e.preventDefault(); f.forEach(file => insertUpload(file)); });
+    ta.addEventListener('paste', e => { hintDocumentDrop(e, e.clipboardData); const f = imageFiles(e.clipboardData); if (!f.length) return; if (!uploadReady()) { noGhHint(); return; } e.preventDefault(); insertUploads(f); });
     ta.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
-    ta.addEventListener('drop', e => { hintDocumentDrop(e, e.dataTransfer); const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } ta.focus(); f.forEach(file => insertUpload(file, null, true)); });
+    ta.addEventListener('drop', e => { hintDocumentDrop(e, e.dataTransfer); const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } ta.focus(); insertUploads(f, null, true); });
     ta.addEventListener('focus', () => { E.pane = 'md'; });
     requestAnimationFrame(grow);
   }
@@ -15119,7 +15217,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     };
     vis.addEventListener('copy', e => editorClip(e, false));
     vis.addEventListener('cut', e => editorClip(e, true));
-    vis.addEventListener('drop', e => { hintDocumentDrop(e, e.dataTransfer); const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } E.pane = 'vis'; vis.focus(); saveSel(); f.forEach(file => insertUpload(file, null, true)); });
+    vis.addEventListener('drop', e => { hintDocumentDrop(e, e.dataTransfer); const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } E.pane = 'vis'; vis.focus(); saveSel(); insertUploads(f, null, true); });
     vis.addEventListener('paste', e => {
       histRecord(vis);
       const rn = e.clipboardData?.getData('application/x-rn-img') || (S.imgBuf && (e.clipboardData?.getData('text/plain') || '').trim() === S.imgBuf.text ? JSON.stringify(S.imgBuf.d) : '');   // на телефоне системное «Вставить» отдаёт только текст — узнаём по нему
@@ -15136,7 +15234,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       }
       hintDocumentDrop(e, e.clipboardData);
       const f = imageFiles(e.clipboardData);
-      if (f.length) { e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } saveSel(); f.forEach(file => insertUpload(file)); return; }
+      if (f.length) { e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } saveSel(); insertUploads(f); return; }
       if (e.clipboardData?.files.length) return;
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
@@ -21146,7 +21244,7 @@ function navStart() {
 }
 // «назад» в самой первой записи истории уходит с сайта, даже когда открыто окно: пока что-то открыто, ставим позади него защитную запись
 // (back закрывает окно и возвращает запись); закрыли окно кнопкой — защитную молча убираем
-const layerOpen = () => !!($('#trash-purge-dialog[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
+const layerOpen = () => !!($('#trash-purge-dialog[open], #image-quota-dialog[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
 // Chrome умеет закрывать окна жестом «назад» без записей истории — CloseWatcher: нет анимации возврата, окно закрывается сразу;
 // без него (Safari, Firefox, старый Chrome) остаётся защитная запись
 function cwSync(open) {
@@ -21165,7 +21263,7 @@ function guardCheck() {
   const hs = history.state, open = layerOpen();
   // Переход по истории Chromium может обойти CloseWatcher. Пока открыта форма
   // шаблона, на первой странице подстраховываем введённый текст записью истории.
-  if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
+  if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #image-quota-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
@@ -21176,8 +21274,8 @@ new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'
 function closeTopLayer() {
   const preview = $('#share-preview[open]');
   if (preview) { $('#share-preview-back').click(); return true; }
-  const trashDialog = $('#trash-purge-dialog[open]');
-  if (trashDialog) { trashDialog.close('cancel'); return true; }
+  const confirmDialog = $('#trash-purge-dialog[open], #image-quota-dialog[open]');
+  if (confirmDialog) { confirmDialog.close('cancel'); return true; }
   if (noteSyncDialog.open) { noteSyncDialog.close(); return true; }
   if (S.mode === 'prog' && $('#note-signout-no')?.getClientRects().length) { $('#note-signout-no').click(); return true; }
   if (voiceSession) { voiceSession.discard(); return true; }
