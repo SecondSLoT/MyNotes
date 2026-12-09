@@ -1610,7 +1610,27 @@ window.STR = {
   'enex.image.missing': 'изображение из Evernote не перенесено',
   'enex.image.missing.named': 'изображение «{name}» из Evernote не перенесено',
   'enex.attachment.other': 'другие вложения',
-  'enex.omitted.preview': 'Останутся в Evernote: {types}',
+  'enex.omitted.preview': 'Пропуски в {notes} {notes|заметке|заметках|заметках}. {types}',
+  'enex.omitted.audio': 'аудио',
+  'enex.omitted.missing': 'файл отсутствует или повреждён',
+  'enex.omitted.protected': 'защищённый текст',
+  'enex.revised': 'В файле есть новые версии заметок',
+  'enex.version.current': 'Текущая версия',
+  'enex.version.file': 'Версия из файла',
+  'enex.version.keep': 'Оставить текущую',
+  'enex.version.replace': 'Заменить версией из файла',
+  'enex.version.copy': 'Добавить как копию',
+  'enex.trash': 'В корзине: {n}',
+  'enex.destination': 'Куда попадут заметки',
+  'enex.destination.new': 'Создать раздел из файла',
+  'enex.destination.same': 'Использовать раздел предыдущего импорта',
+  'enex.destination.duplicate': 'Уже есть одноимённый раздел. Можно выбрать его или создать отдельный',
+  'enex.partial': 'Остались в файле: {list}. Освободи место или включи Pro и повтори импорт того же ENEX',
+  'enex.continue': 'Продолжить импорт',
+  'enex.limit.continue': 'Чтобы продолжить, освободи место или включи Pro',
+  'enex.noop': 'Всё уже перенесено',
+  'enex.guest.queued': 'Изображения сохранены в этом браузере. Они загрузятся после входа и переноса заметок в аккаунт',
+  'enex.result.open': 'Результат импорта',
   'enex.omitted.result': 'остались в Evernote {types}',
   'enex.omitted.notes': 'Заметки с пропусками ({n})',
   'enex.empty': 'в файлах нет заметок',
@@ -3207,6 +3227,7 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 #session-notice .bar{margin-inline-start:auto}
 #backup-bar:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px}
 #backup-bar p,#backup-bar .backup-scope,#backup-bar .backup-result,.backup-actions{grid-column:1/-1}
+.enex-preview{overflow-wrap:anywhere;color:var(--ink)}
 .backup-result{min-width:0;overflow-wrap:anywhere}.backup-result .bar:empty{display:none}
 #backup-more{width:44px;height:44px;margin:-8px -8px -8px 0;border:0;border-radius:var(--rad-m);background:none;color:var(--ink);font-size:22px;line-height:1}
 #backup-more:hover,#backup-more[aria-expanded=true]{background:var(--hover)}
@@ -9397,6 +9418,7 @@ function dataPanelHtml() {
     <div data-backup-import>${D.pending ? importConfirmHtml(D.pending, D.diff) : ''}
     ${D.status ? `<p class="hint u-mt10" id="data-import-status" role="status" tabindex="-1">${esc(D.status)}</p>` : ''}
     ${D.retry && !D.pending && D.lastFile ? `<button class="btn" type="button" id="data-import-retry">${tt('imp.retry')}</button>` : ''}
+    ${enexProgressHtml(D)}
     ${D.restoredSection ? `<button class="btn link-like" type="button" id="data-import-restored">${tt('imp.open.restored')}</button>` : ''}
     ${D.omissions?.length ? `<details class="u-mt10"><summary>${tt('enex.omitted.notes', { n: D.omissions.length })}</summary><ul class="imp-list">
       ${D.omissions.map(n => `<li><button class="btn link-like" type="button" data-import-note="${esc(n.id)}">${esc(n.title)}</button></li>`).join('')}
@@ -10440,12 +10462,15 @@ function enmlToMd(enml, media, omitted = []) {
     const r = media[(m.getAttribute('hash') || '').toLowerCase()];
     if (r && /^image\//.test(r.mime)) { const img = doc.createElement('img'); img.setAttribute('src', 'enex:' + r.hash); img.setAttribute('alt', ''); m.replaceWith(img); }
     else {
-      omitted.push(r?.mime || m.getAttribute('type') || 'other');
+      omitted.push(r ? r.mime || 'other' : 'missing');
       m.replaceWith(doc.createTextNode(`📎 ${r?.name || 'вложение'} (вложение из Evernote не перенесено)`));   // не текст интерфейса
     }
   });
   // зашифрованные фрагменты расшифровать нельзя — вместо base64-шифротекста пометка
-  root.querySelectorAll('en-crypt').forEach(c => c.replaceWith(doc.createTextNode('🔒 (зашифрованный фрагмент Evernote не перенесён)')));   // не текст интерфейса
+  root.querySelectorAll('en-crypt').forEach(c => {
+    omitted.push('protected');
+    c.replaceWith(doc.createTextNode('🔒 (зашифрованный фрагмент Evernote не перенесён)'));   // не текст интерфейса
+  });   // не текст интерфейса
   // строки Evernote — это div: подряд идущие строки — один абзац с переносами, пустая строка — граница абзаца
   const blank = el => el.tagName === 'DIV' && !el.querySelector('img') && !el.textContent.replace(/[\s ​⁠]/g, '');
   const group = (box, inlineOnly) => {
@@ -10483,7 +10508,10 @@ function enexToBackup(files) {
   const idSeen = new Map();
   const sections = new Map(), notes = [], images = {}, warn = [], omissions = new Map();
   const rootOrder = Math.max(0, ...[...S.sections.values()].filter(x => !x.parent).map(x => x.order ?? 0)) + 1;
-  const secId = path => 'ev' + md5hex('sec:' + path.join('/')).slice(0, 14);
+  const secId = path => {
+    const key = path.join('/'), id = 'ev' + md5hex('sec:' + key).slice(0, 14);
+    return spaceOfSection(id) ? 'ev' + md5hex('personal-sec:' + key).slice(0, 14) : id;
+  };
   const ensure = path => {
     let parent = null;
     path.forEach((title, i) => {
@@ -10527,10 +10555,14 @@ function enexToBackup(files) {
       // первая заметка сохраняет прежний id, следующие — с номером по порядку в файле, иначе остальные пропали бы молча
       const idBase = `note:${f.path.join('/')}|${title}|${created}`, idN = idSeen.get(idBase) || 0; idSeen.set(idBase, idN + 1);
       const id = 'ev' + md5hex(idN ? `${idBase}|${idN}` : idBase).slice(0, 14);
+      const tags = [...n.querySelectorAll('tag')].map(t => t.textContent.trim().replace(/\s+/g, '_')).filter(Boolean);
+      const sourceId = n.querySelector('guid')?.textContent?.trim() || '';
+      const originalCreated = n.querySelector('created')?.textContent?.trim() || '';
+      const signature = sourceId ? 'guid:' + sourceId : originalCreated ? 'created:' + originalCreated + ':' + norm(title) : '';
+      const revision = md5hex(JSON.stringify([title, body, tags.slice().sort(), omitted]));
       if (omitted.length) omissions.set(id, omitted);
-      notes.push({ id, evernoteKey: fileKey + ':' + i, section: sec, title, body,
-        tags: [...n.querySelectorAll('tag')].map(t => t.textContent.trim().replace(/\s+/g, '_')).filter(Boolean),
-        order: i, created, updated, pinned: false });
+      notes.push({id, evernoteKey: fileKey + ':' + i, evernoteSource: {signature, revision, path: f.path.join('/'), updated},
+        section: sec, title, body, tags, order: i, created, updated, pinned: false});
     });
   }
   return { format: 'android-notes', version: 1, sections: [...sections.values()], notes, srs: {}, images, source: 'evernote', warn, omissions };
@@ -10551,80 +10583,151 @@ function replaceEnexMissing(body, source, images, replace) {
   return body.replace(ENEX_MISSING, (all, hash) => hashes.has(hash) ? replace(all, hash) : all)
     .replace(ENEX_LEGACY_MISSING, all => legacy.get(all) ? replace(all, legacy.get(all)) : all);
 }
-function enexSelection(d, copies) {
-  const byKey = new Map(), legacy = new Map();
+function enexSelection(d, settings = {}) {
+  const {enexCopies: copies, enexChoices: choices = {}, enexDestinations: destinations = {}} = settings;
+  const byKey = new Map(), legacy = new Map(), bySignature = new Map(), incoming = new Map(), used = new Set();
   const legacyKey = n => JSON.stringify([n.created, n.title, bodyKey(n.body), [...(n.tags || [])].sort()]);
+  const signature = n => n.evernoteSource?.signature || (n.created && n.title ? 'created:' +
+    n.created.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z') + ':' + n.title.normalize('NFC').trim().toLowerCase() : '');
+  const index = (map, key, note) => {
+    if (!key) return;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(note);
+  };
+  for (const n of d.notes) index(incoming, signature(n), n);
   for (const n of [...S.notes.values(), ...S.trash.values()]) {
-    if (n.evernoteKey) byKey.set(n.evernoteKey, n);
-    else if (/^ev[a-f0-9]{14}$/.test(n.id)) {
-      const key = legacyKey(n);
-      legacy.set(key, legacy.has(key) ? null : n);
+    if (spaceOfNote(n)) continue;
+    if (n.evernoteKey) index(byKey, n.evernoteKey, n);
+    if (n.evernoteKey || /^ev[a-f0-9]{14}$/.test(n.id)) {
+      index(bySignature, signature(n), n);
+      index(legacy, legacyKey(n), n);
     }
   }
-  const notes = [], duplicates = [], repairs = [], neededSections = new Set(), omissions = new Map(), selected = new Map();
+  const notes = [], duplicates = [], revisions = [], trash = [], repairs = [], neededSections = new Set(), omissions = new Map(), replacing = new Set();
   const sections = new Map(d.sections.map(sc => [sc.id, sc]));
+  const unique = entries => {
+    const matches = (entries || []).filter(note => !used.has(note.id));
+    return matches.length === 1 ? matches[0] : null;
+  };
   for (const source of d.notes) {
-    const current = S.notes.get(source.id) || S.trash.get(source.id) || byKey.get(source.evernoteKey) || legacy.get(legacyKey(source)) || selected.get(source.evernoteKey);
-    if (current) duplicates.push(current);
-    if (current && !copies) {
-      if (S.notes.has(current.id) && canEditIn(spaceOfNote(current))) {
+    const samePath = S.notes.get(source.id) || S.trash.get(source.id);
+    const candidates = bySignature.get(signature(source));
+    const exact = (byKey.get(source.evernoteKey) || []).find(n => n.id === source.id) || unique(byKey.get(source.evernoteKey));
+    const sameContent = unique(legacy.get(legacyKey(source)));
+    const similar = incoming.get(signature(source))?.length === 1 ? unique(candidates) : null;
+    const current = [samePath, exact, sameContent, similar].find(n => n && !used.has(n.id) && !spaceOfNote(n) &&
+      (n.evernoteKey || /^ev[a-f0-9]{14}$/.test(n.id)));
+    const deleted = !!current?.deleted;
+    const revised = current && !deleted && (current.evernoteSource
+      ? current.evernoteSource.revision !== source.evernoteSource.revision
+      : current.evernoteKey !== source.evernoteKey && legacyKey(current) !== legacyKey(source));
+    if (current) { used.add(current.id); duplicates.push(current); }
+    if (deleted) trash.push(current);
+    if (revised) revisions.push({source, current});
+    const choice = copies ? 'copy' : choices[source.id];
+    const replace = revised && choice === 'replace';
+    if (current && !replace && choice !== 'copy') {
+      if (!deleted && canEditIn(spaceOfNote(current))) {
         const hashes = new Set();
         replaceEnexMissing(current.body || '', source, d.images, (all, hash) => { hashes.add(hash); return all; });
         if (hashes.size) repairs.push({ id: current.id, source, hashes });
       }
       continue;
     }
-    const note = { ...source, id: current ? 'ev' + crypto.randomUUID().replace(/-/g, '').slice(0, 14) : source.id };
+    const destination = destinations[source.section];
+    const section = destination && personalSection(destination) ? destination : source.section;
+    const note = replace ? {...current, title: source.title, body: source.body, tags: source.tags,
+        updated: new Date().toISOString(), evernoteKey: source.evernoteKey, evernoteSource: source.evernoteSource}
+      : {...source, section, id: current ? 'ev' + md5hex(source.id + ':' + (settings.enexSeed ||= crypto.randomUUID())).slice(0, 14) : samePath && spaceOfNote(samePath) ? 'ev' + md5hex('personal-note:' + source.id).slice(0, 14) : source.id};
+    if (S.notes.get(note.id)?.evernoteKey === source.evernoteKey || S.trash.get(note.id)?.evernoteKey === source.evernoteKey) continue;
+    if (replace) replacing.add(note.id);
     notes.push(note);
-    selected.set(note.evernoteKey, note);
     if (d.omissions.has(source.id)) omissions.set(note.id, d.omissions.get(source.id));
-    for (let id = note.section; id && !neededSections.has(id); id = sections.get(id)?.parent) neededSections.add(id);
+    for (let id = note.section; sections.has(id) && !S.sections.has(id) && !neededSections.has(id); id = sections.get(id).parent) neededSections.add(id);
   }
-  return { ...d, notes, sections: d.sections.filter(sc => neededSections.has(sc.id)), duplicates, repairs, omissions };
+  return {...d, notes, sections: d.sections.filter(sc => neededSections.has(sc.id)), duplicates, revisions, trash, repairs, omissions, replacing};
 }
 function enexTypes(omissions) {
   const counts = new Map();
   for (const type of [...omissions.values()].flat()) {
-    const name = type === 'application/pdf' ? 'PDF' : /^[a-z0-9.+-]+\/[a-z0-9.+-]+$/i.test(type) ? type : tt('enex.attachment.other');
+    const name = type === 'application/pdf' ? 'PDF' : type.startsWith('audio/') ? tt('enex.omitted.audio')
+      : type === 'missing' ? tt('enex.omitted.missing') : type === 'protected' ? tt('enex.omitted.protected')
+      : /^[a-z0-9.+-]+\/[a-z0-9.+-]+$/i.test(type) ? type : tt('enex.attachment.other');
     counts.set(name, (counts.get(name) || 0) + 1);
   }
   return [...counts].map(([name, count]) => `${name} — ${count}`).join(', ');
 }
 function enexConfirmHtml(d) {
-  const X = enexSelection(d, false), nImg = Object.keys(d.images).length, repair = uploadReady() && X.repairs.length;
-  const omissions = enexTypes(d.omissions);
-  const head = tt('imp.enex', { notes: d.notes.length, sections: d.sections.length }) + (nImg ? tt('imp.enex.img', { n: nImg }) : '');
-  const copy = !!S.dataPanel?.enexCopies;
-  const selected = copy ? enexSelection(d, true) : X;
-  return `${planImportHtml(selected)}<div class="confirm imp-box">
-    <p id="data-import-preview" class="u-m0-8" tabindex="-1">${head}. ${tt('imp.new', { n: selected.notes.length })}</p>
-    ${X.duplicates.length ? `<p class="hint">${tt(copy ? 'enex.duplicates.detected' : 'enex.duplicates', { n: X.duplicates.length })}</p>
+  const state = S.dataPanel || {}, selected = enexSelection(d, state);
+  const copy = !!state.enexCopies, skipped = enexOverLimit(selected.notes);
+  const included = selected.notes.filter(n => !skipped.has(n.id)), repair = uploadReady() && selected.repairs.length;
+  const nImg = new Set(included.flatMap(n => [...n.body.matchAll(ENEX_IMAGE)].map(m => m[2]))).size;
+  const omissions = new Map([...selected.omissions].filter(([id]) => !skipped.has(id)));
+  const types = enexTypes(omissions);
+  const sections = new Map(d.sections.map(sc => [sc.id, sc]));
+  const existing = new Set([...S.sections.keys()].filter(personalSection));
+  const sources = [...new Set(d.notes.filter(n => included.some(i => i.evernoteSource === n.evernoteSource)).map(n => n.section))];
+  const options = sources.map(id => {
+    const path = [];
+    for (let current = sections.get(id); current; current = sections.get(current.parent)) path.unshift(current.title);
+    const name = path.join(' › ');
+    const duplicate = [...S.sections.values()].some(sc => existing.has(sc.id) && sc.id !== id && sc.title === sections.get(id)?.title);
+    return `<label class="field"><span>${esc(name)}</span>
+      <select data-enex-dest="${id}"><option value="">${tt(S.sections.has(id) ? 'enex.destination.same' : 'enex.destination.new')}</option>
+      ${folderOptions(state.enexDestinations?.[id], null, existing)}</select></label>${duplicate ? `<p>${tt('enex.destination.duplicate')}</p>` : ''}`;
+  }).join('');
+  const head = tt('imp.enex', {notes: d.notes.length, sections: d.sections.length}) + (nImg ? tt('imp.enex.img', {n: nImg}) : '');
+  return `${planImportHtml(selected)}<div class="confirm imp-box enex-preview">
+    <p id="data-import-preview" class="u-m0-8" tabindex="-1">${head}. ${tt('imp.new', {n: included.filter(n => !S.notes.has(n.id)).length})}</p>
+    ${selected.duplicates.length ? `<p>${tt(copy || selected.revisions.length ? 'enex.duplicates.detected' : 'enex.duplicates', {n: selected.duplicates.length})}</p>
       <label class="pay-auto"><input type="checkbox" id="enex-copies" ${copy ? 'checked' : ''}><span>${tt('enex.copies')}</span></label>` : ''}
-    ${repair && !copy ? `<p>${tt('enex.repair.preview', { n: X.repairs.length })}</p>` : ''}
-    ${nImg && !uploadReady() ? `<p class="hint">${tt('imp.enex.noimg')}</p>` : ''}
-    ${omissions ? `<p class="hint">${tt('enex.omitted.preview', { types: esc(omissions) })}</p>` : ''}
-    ${d.warn.length ? `<p class="hint">${tt('imp.enex.warn', { files: esc(d.warn.join(', ')) })}</p>` : ''}
-    <div class="bar"><button class="btn primary" type="button" id="data-import-go">${tt(repair && !copy && !X.notes.length ? 'enex.repair.go' : 'imp.go')}</button>
+    ${!copy && selected.revisions.length ? `<p>${tt('enex.revised')}</p>${selected.revisions.map(({source, current}) =>
+      `<details class="u-mt8"><summary>${esc(source.title)}</summary><p>${tt('enex.version.current')}<br>${esc(current.body.slice(0, 260))}</p>
+        <p>${tt('enex.version.file')}<br>${esc(source.body.slice(0, 260))}</p>
+        <select data-enex-version="${source.id}" aria-label="${esc(source.title)}">${['keep', 'replace', 'copy'].map(choice =>
+          `<option value="${choice}" ${state.enexChoices?.[source.id] === choice ? 'selected' : ''}>${tt(({keep:'enex.version.keep', replace:'enex.version.replace', copy:'enex.version.copy'})[choice])}</option>`).join('')}</select></details>`).join('')}` : ''}
+    ${selected.trash.length ? `<p>${tt('enex.trash', {n: selected.trash.length})}</p><ul class="imp-list">${selected.trash.map(n =>
+      `<li><button class="btn link-like" type="button" data-import-note="${esc(n.id)}">${esc(n.title || tt('note.untitled'))}</button>
+      <button class="btn small" type="button" data-enex-restore="${esc(n.id)}">${tt('trash.restore')}</button></li>`).join('')}</ul>` : ''}
+    ${options ? `<details class="u-mt8"><summary>${tt('enex.destination')}</summary>${options}</details>` : ''}
+    ${repair ? `<p>${tt('enex.repair.preview', {n: selected.repairs.length})}</p>` : ''}
+    ${nImg && !uploadReady() ? `<p>${tt('imp.enex.noimg')}</p>` : ''}
+    ${types ? `<p>${tt('enex.omitted.preview', {types: esc(types), notes: omissions.size})}</p>` : ''}
+    ${d.warn.length ? `<p>${tt('imp.enex.warn', {files: esc(d.warn.join(', '))})}</p>` : ''}
+    ${!included.length && !repair ? `<p>${tt(skipped.size ? 'enex.limit.continue' : 'enex.noop')}</p>` : ''}
+    <div class="bar"><button class="btn primary" type="button" id="data-import-go">${tt(repair && !included.length ? 'enex.repair.go' : 'imp.go')}</button>
     <button class="btn" type="button" id="data-import-cancel">${tt('btn.cancel')}</button></div></div>`;
+}
+function enexOverLimit(notes) {
+  const fresh = importFresh({notes}), accepted = new Set(importLatest(fresh, importRoom()).map(n => n.id));
+  return new Set(fresh.filter(n => !accepted.has(n.id)).map(n => n.id));
+}
+const enexProgressKey = () => 'enex.partial.' + (S.uid || '');
+function enexProgressHtml(D) {
+  const partial = D.enexPartial ?? (!D.pending && !D.busy ? store.get(enexProgressKey(), null) : null);
+  return `${partial?.length ? `<p>${tt('enex.partial', {list: partial.map(esc).join(', ')})}</p>
+    <button class="btn" type="button" id="enex-continue">${tt('enex.continue')}</button>` : ''}
+    ${D.enexGuest ? `<p>${tt('enex.guest.queued')}</p><button class="btn primary" type="button" id="enex-guest-login">${tt('guest.in.short')}</button>` : ''}`;
 }
 // загрузка данных в аккаунт — копия, Evernote, заметки, созданные без входа (guestMove): mode keep — что уже есть, не трогаем; say(текст) — ход работы.
 // Возвращает { ok, skipped — сколько заметок не влезло в лимит Free, added, text }
 async function importRun(d, X, mode, say, opts = {}) {
   const keep = mode === 'keep';
-  const safe = !d.guest && d.source !== 'evernote' && !!S.uid;
+  const safe = !d.guest && !!S.uid && !guestOn();
   const retry = opts.retry, accepted = new Map(), written = new Set(), failures = new Map();
   const allow = (path, id) => !retry || retry.has(path + '/' + id);
   const own = space => !space || space.role === 'owner';
   const same = new Set(X.same);
   // keep: anything that already exists on the site stays untouched; replace: rewrite whatever differs
   let secs = d.sections.filter(sc => allow('sections', sc.id) && (!safe || own(spaceOfSection(sc.id))) && (!S.sections.has(sc.id) || (!keep && backupSectionKey(S.sections.get(sc.id)) !== backupSectionKey(sc))));
-  let notes = d.notes.filter(n => allow('notes', n.id) && (!safe || own(spaceOfNote(S.notes.get(n.id) || S.trash.get(n.id))) && own(spaceOfSection(n.section))) && (!(S.notes.has(n.id) || S.trash.has(n.id)) || (!keep && !same.has(n.id)))).map(n => ({ ...n }));
+  let notes = d.notes.filter(n => allow('notes', n.id) && (!safe || own(spaceOfNote(S.notes.get(n.id) || S.trash.get(n.id))) && own(spaceOfSection(n.section))) && (!(S.notes.has(n.id) || S.trash.has(n.id)) || (!keep && (!same.has(n.id) || d.replacing?.has(n.id))))).map(n => ({ ...n }));
   // Free и новых больше, чем влезает: только самые свежие по дате изменения; разделы — те, где они лежат (с родителями), сколько бы ни было
-  let skipped = 0; const room = importRoom();
+  let skipped = 0, skippedTitles = []; const room = importRoom();
   { const fresh = importFresh({ notes });
     if (fresh.length > room) {
       const keepIds = new Set(importLatest(fresh, room).map(n => n.id));
       skipped = fresh.length - room;
+      skippedTitles = fresh.filter(n => !keepIds.has(n.id)).map(n => n.title);
       notes = notes.filter(n => !fresh.includes(n) || keepIds.has(n.id));
       const need = new Set();
       for (const n of notes) { let id = n.section; while (id && !need.has(id)) { need.add(id); id = (d.sections.find(x => x.id === id) || S.sections.get(id))?.parent; } }
@@ -10658,7 +10761,7 @@ async function importRun(d, X, mode, say, opts = {}) {
     if (missing.size) zipRepairs.set(note.id, missing);
   }
   if (safe) {
-    const paths = [...secs.map(sc => 'sections/' + sc.id), ...notes.map(n => 'notes/' + n.id), ...[...zipRepairs.keys()].map(id => 'notes/' + id)];
+    const paths = [...secs.map(sc => 'sections/' + sc.id), ...notes.map(n => 'notes/' + n.id), ...(d.repairs || []).map(n => 'notes/' + n.id), ...[...zipRepairs.keys()].map(id => 'notes/' + id)];
     for (let i = 0; i < paths.length; i += 50) await Promise.all(paths.slice(i, i + 50).map(async path => {
       const snap = await S.db.doc(path).get();
       accepted.set(path, snap.data() ?? null);
@@ -10780,10 +10883,11 @@ async function importRun(d, X, mode, say, opts = {}) {
         return all;
       });
       if (body !== latest.body) {
-        await ref.update({ body, updated: new Date().toISOString() });
+        if (safe) await writeImport('notes/' + repair.id, {...latest, body, updated: new Date().toISOString()});
+        else await ref.update({ body, updated: new Date().toISOString() });
         repaired++;
       }
-    });
+    }, repair => 'notes/' + repair.id);
     if (S.uid) {
       await inChunks(srs, ([id, v]) => { if (safe && failures.has('notes/' + baseId(id))) throw new Error('note'); return srsCol().doc(id).set(v); }, ([id]) => 'srs/' + id);
       if (settings) {
@@ -10832,7 +10936,7 @@ async function importRun(d, X, mode, say, opts = {}) {
     if (fromEn && d.duplicates?.length && keep) parts.push(tt('enex.duplicates.skipped', { n: d.duplicates.length }));
     if (fromEn && d.omissions?.size) {
       const importedOmissions = new Map();
-      for (const n of notes) if (d.omissions.has(n.id)) {
+      for (const n of savedNotes) if (d.omissions.has(n.id)) {
         omittedNotes.set(n.id, n);
         importedOmissions.set(n.id, d.omissions.get(n.id));
       }
@@ -10842,7 +10946,7 @@ async function importRun(d, X, mode, say, opts = {}) {
     if (skipped) parts.push(tt('imp.r.skipped', { n: skipped, limit: planLimit('notes') }));
     const text = tt('imp.r.done', { list: parts.join(', ') }); say(text);
     const needsReview = [...failures.values()].some(error => error?.status === 409 || error?.message === 'conflict');
-    return { ok: true, skipped, added, text, needsReview, omissions: [...omittedNotes.values()],
+    return { ok: true, skipped, skippedTitles, upLater, added, text, needsReview, omissions: [...omittedNotes.values()],
       retry: safe && (failures.size || upFail) ? new Set(failures.keys()) : null, restoredSection: d.withoutSection && (savedSections.some(sc => sc.id === 'restored') || S.sections.has('restored')) ? 'restored' : '' };
   } catch (err) { const text = tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }); say(text); return { ok: false, text }; }
 }
@@ -10906,10 +11010,11 @@ function wireDataPanel() {
     input.onchange = () => enexImport(input.files, input, trigger);
   }
   const showDataState = (state, focus) => {
+    const progressFocused = document.activeElement?.id === 'data-import-status';
     S.dataPanel = state; S.dataOpen = true;
     if (S.mode !== 'prog') return;
     renderProg();
-    const target = focus && document.getElementById(focus);
+    const target = document.getElementById(focus || (state?.busy && progressFocused ? 'data-import-status' : ''));
     if (target) {
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: focus === 'data-load' ? 'nearest' : 'center' });
@@ -10945,30 +11050,71 @@ function wireDataPanel() {
   if ($('#enex-copies')) $('#enex-copies').onchange = e => {
     showDataState({ ...S.dataPanel, enexCopies: e.target.checked }, 'enex-copies');
   };
+  for (const [attribute, key] of [['data-enex-version', 'enexChoices'], ['data-enex-dest', 'enexDestinations']]) {
+    p.querySelectorAll('[' + attribute + ']').forEach(control => control.onchange = () => {
+      const state = S.dataPanel;
+      (state[key] ||= {})[control.getAttribute(attribute)] = control.value;
+      const id = control.getAttribute(attribute);
+      if (key === 'enexChoices' && control.value === 'replace') {
+        const revision = enexSelection(state.pending, state).revisions.find(row => row.source.id === id);
+        if (revision) (state.enexReview ||= {})[id] = backupValueKey(revision.current);
+      }
+      showDataState(state);
+      const selector = `[${attribute}="${CSS.escape(id)}"]`;
+      const next = $(selector);
+      if (next?.closest('details') && next.closest('details') !== p) next.closest('details').open = true;
+      next?.focus({preventScroll: true});
+    });
+  }
+  if ($('#enex-guest-login')) $('#enex-guest-login').onclick = () => guestLogin();
+  if ($('#enex-continue')) $('#enex-continue').onclick = () => {
+    const file = S.dataPanel?.enexFile;
+    if (file) showDataState({...S.dataPanel, pending: file, status: '', retry: null}, 'data-import-preview');
+    else $('#data-enex').click();
+  };
+  p.querySelectorAll('[data-enex-restore]').forEach(button => button.onclick = async () => {
+    const id = button.dataset.enexRestore;
+    await restoreNotes([id]);
+    if (S.mode === 'prog') showDataState(S.dataPanel, 'data-import-preview');
+  });
   p.querySelectorAll('[data-import-note]').forEach(button => button.onclick = () => {
-    const note = S.notes.get(button.dataset.importNote);
+    const id = button.dataset.importNote, note = S.notes.get(id) || S.trash.get(id);
     if (!note) return;
-    setMode('lib'); if (S.sections.has(note.section)) selectSection(note.section);
+    setMode('lib');
+    if (note.deleted) selectSection('trash');
+    else if (S.sections.has(note.section)) selectSection(note.section);
     openNote(note.id);
   });
   const runImport = async mode => {
     const state = S.dataPanel;
     if (!state || state.busy || state.trialBusy) return;
-    const { pending, lastFile, useSettings, trigger = 'data-load', enexCopies, retry } = state;
+    const { pending, lastFile, useSettings, trigger = 'data-load', retry } = state;
     const file = pending || lastFile;
     if (!file) return;
-    const d = file.source === 'evernote' ? enexSelection(file, enexCopies) : file;
-    if (d.source === 'evernote') mode = enexCopies ? 'replace' : 'keep';
-    const verify = !d.guest && d.source !== 'evernote';
+    const evernote = file.source === 'evernote';
+    const select = () => evernote ? enexSelection(file, state) : file;
+    let d = select();
+    if (evernote) mode = d.notes.some(n => S.notes.has(n.id)) ? 'replace' : 'keep';
+    const verify = !d.guest && (!evernote || mode === 'replace');
+    const before = evernote ? importDiff(d).stamp : state.diff?.stamp;
     const uid = S.uid;
-    const preview = (status, diff = importDiff(d)) => showDataState({ ...state, pending: d, diff, status }, 'data-import-preview');
+    const preview = (status, diff = importDiff(d)) => showDataState({...state, pending: file, diff, status}, 'data-import-preview');
     showDataState({status: tt(verify ? 'imp.check' : 'imp.running'), busy: true}, 'data-import-status');
     let r;
     try {
       if (verify && !await freshBackupLibrary().catch(() => false)) { preview(tt('imp.check.failed')); return; }
       if (S.uid !== uid) return;
+      d = select();
+      if (evernote && mode === 'replace') {
+        const changed = d.revisions.filter(({source, current}) =>
+          state.enexChoices?.[source.id] === 'replace' && state.enexReview?.[source.id] !== backupValueKey(current));
+        if (changed.length) {
+          for (const {source} of changed) state.enexChoices[source.id] = 'keep';
+          preview(tt('imp.changed')); return;
+        }
+      }
       const current = importDiff(d);
-      if (verify && mode !== 'keep' && (!retry || retry.size) && state.diff?.stamp !== current.stamp) { preview(tt('imp.changed'), current); return; }
+      if (verify && mode !== 'keep' && (!retry || retry.size) && before !== current.stamp) { preview(tt('imp.changed'), current); return; }
       r = await importRun(d, current, mode, status => showDataState({ status, busy: true }), { useSettings, retry });
     } catch (err) {
       if (S.uid === uid) preview(tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }));
@@ -10979,13 +11125,21 @@ function wireDataPanel() {
     if (r.needsReview) {
       await freshBackupLibrary().catch(() => false);
       if (S.uid !== uid) return;
-      showDataState({ ...state, pending: d, diff: importDiff(d), retry: r.retry,
+      showDataState({ ...state, pending: file, diff: importDiff(d), retry: evernote ? null : r.retry,
         status: r.text + '. ' + tt('imp.changed'), restoredSection: r.restoredSection }, 'data-import-preview');
       return;
     }
     if (d.guest) guestAfterImport(r);   // это были заметки, созданные без входа: перенеслись все — убрать их с устройства
-    showDataState({ status: r.text, omissions: r.omissions, lastFile: r.retry ? d : null, retry: r.retry,
+    if (evernote && r.ok) {
+      store.set(enexProgressKey(), r.skippedTitles.length ? r.skippedTitles : null);
+      showDataState({...state, pending: null, status: r.text, omissions: r.omissions, enexPartial: r.skippedTitles,
+        enexFile: file, enexGuest: guestOn() && r.upLater > 0, lastFile: r.retry ? file : null,
+        retry: r.retry, trigger, mode}, 'data-import-status');
+    } else showDataState({ status: r.text, omissions: r.omissions, lastFile: r.retry ? d : null, retry: r.retry,
       diff: r.retry ? importDiff(d) : null, mode, restoredSection: r.restoredSection }, r.ok ? 'data-import-status' : trigger);
+    if (evernote && S.mode !== 'prog') toast(r.text, {
+      label: tt('enex.result.open'), fn: () => { S.dataOpen = true; setMode('prog'); $('#data-import-status')?.focus(); },
+    });
   };
   $('#imp-trial') && ($('#imp-trial').onclick = async () => {
     const state = S.dataPanel;
