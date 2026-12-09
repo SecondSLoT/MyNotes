@@ -11188,7 +11188,7 @@ function exportMarkdown(note) {
 function wireDataPanel() {
   const p = $('#data-panel'); if (!p) return;
   $('#md-import').onclick = () => pickMarkdown('');
-  p.ontoggle = () => { S.dataOpen = p.open; };
+  p.ontoggle = () => { p._dataOpenAtRender = S.dataOpen = p.open; };
   $('#data-export').onclick = () => saveBackup('data');
   wireBackupJob(p, 'data');
   $('#backup-every').onchange = e => setBackupSchedule(e.target.value);
@@ -22587,6 +22587,7 @@ function renderProg() {
   if (!S.loaded.notes) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('loading')}</div></div>`; return; }
   const dataHtml = window.NOTES_STANDALONE ? dataPanelHtml() : '';
   const dataPanel = dataHtml ? $('#data-panel', root) : null;
+  if (dataPanel && dataPanel._dataOpenAtRender === !!S.dataOpen) S.dataOpen = dataPanel.open;
   const dataChanged = renderedDataPanel !== dataHtml;
   const html = `<div class="wrap">
     <h2 class="page-title">${tt('nav.prog')}</h2>
@@ -22640,9 +22641,9 @@ function renderProg() {
     dataPanel.after(...panels.slice(index + 1));
   } else {
     root.innerHTML = html;
-    const nextDataPanel = $('#data-panel', root);
-    if (nextDataPanel) nextDataPanel.open = !!S.dataOpen;
   }
+  const nextDataPanel = dataPanel || $('#data-panel', root);
+  if (nextDataPanel) nextDataPanel.open = nextDataPanel._dataOpenAtRender = !!S.dataOpen;
   renderedDataPanel = dataHtml;
   wireTagsPanel(tagsFocus); wireLookPanel(root); wirePushPanel(root);
   const originalImages = root.querySelector('#ed-original-images');
