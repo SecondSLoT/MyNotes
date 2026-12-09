@@ -532,6 +532,11 @@ window.STR = {
   'tpl.material.example': '## Источник\nЛекция о памяти\n\n## Главная мысль своими словами\nПопробовать вспомнить полезнее, чем перечитать\n\n## Где я это применю\nПроверю себя после главы\n\n## Что хочу запомнить\nКак работает интервальное повторение',
   'tpl.remember': 'Что хочу запомнить',
   'tpl.card': 'Создать карточку для тренировки',
+  'tpl.card.section.pending': 'Создаём учебный раздел. Если закрыть окно, раздел сохранится, а редактор карточки не откроется',
+  'tpl.card.section.none': 'Учебных разделов больше нет. Можно оставить черновик и включить тренировку в разделе',
+  'tpl.card.section.changed': 'Этот раздел больше не тренируется. Выбери учебный раздел, чтобы сохранить карточку',
+  'tpl.card.saved': 'Карточка добавлена в тренировку',
+  'tpl.card.back.source': 'Вернуться к заметке',
   'tpl.card.section.ask': 'Создать учебный раздел?',
   'tpl.card.section.name': 'Учебные карточки',
   'tpl.card.section.info': 'Создадим личный раздел «{name}» и откроем карточку. Исходная заметка останется в своём разделе',
@@ -567,8 +572,8 @@ window.STR = {
   'note.move': 'Перенести в раздел…',
 
   // ===== Теги, выбор нескольких заметок
-  'relearn.n': 'Снова в повторении: {n}',
-  'relearn.one': 'Карточка снова в повторении, сегодня',
+  'relearn.result': 'Сброшено: {n} · не получилось: {failed}',
+  'relearn.undo.result': 'Восстановлено: {n} · не получилось: {failed}',
   'btn.undo2': 'Отменить',
   'tag.filter': 'Отобрать заметки по тегу',
   'tag.remove.label': 'Убрать тег {tag}',
@@ -593,6 +598,7 @@ window.STR = {
   'bulk.tags': 'Теги для {n} {n|заметки|заметок|заметок}',
   'bulk.move': 'Перенести {n} {n|заметку|заметки|заметок} в раздел',
   'bulk.relearn': 'Снова учить (сбросить прогресс)',
+  'bulk.train.scope': 'Учебных заметок: {n} · пропущено: {skipped}',
   'bulk.ref.on': 'Убрать из тренировки',
   'bulk.ref.off': 'Вернуть в тренировку',
   'bulk.del.ask': 'Переместить {n} {n|заметку|заметки|заметок} в корзину?',
@@ -604,8 +610,6 @@ window.STR = {
   'bulk.saving.delete': 'Перемещаем заметки в корзину…',
   'bulk.saving.move': 'Переносим заметки…',
   'bulk.saving.train': 'Сохраняем изменения тренировки…',
-  'err.nostore': 'Не сохранилось: нет связи с хранилищем',
-  'undone': 'Отменено',
   'tag.add': '+ тег',
   'tag.add.btn': 'Добавить',
   'bulk.tags.btn': '# Теги',
@@ -647,6 +651,8 @@ window.STR = {
   'sec.del.hasnotes': 'В разделе {n} {n|заметка|заметки|заметок}. Сначала перенеси их в другой раздел через «⋮ → Перенести в раздел» или удали',
   'sec.del.empty': 'Удалить пустой раздел «{section}»?',
   'sec.train.in': 'Тренируется в составе «{section}»',
+  'sec.both.saved.free': 'Для «{section}» режим сохранён и снова будет действовать с Pro',
+  'sec.both.saved': 'сохранено',
   'sec.both.in': 'В обе стороны — в составе «{section}»',
   'sec.both.title': 'Каждая заметка — две карточки: по вопросу вспомнить ответ и по ответу — вопрос',
   'sec.both': 'Спрашивать в обе стороны',
@@ -843,6 +849,7 @@ window.STR = {
   'tb.block': 'Блок кода Kotlin ({mod}+Shift+C)',
   'tb.links': 'Ссылки',
   'tb.link': 'Внешняя ссылка ({mod}+K)',
+  'tb.cloze.line': 'Выдели текст в пределах одной строки, чтобы сделать пропуск',
   'tb.cloze': 'Пропуск для тренировки {{…}}: в тренировке этот кусок будет скрыт',
   'tb.undo': 'Отменить ({mod}+Z)',
   'tb.redo': 'Повторить ({mod}+Shift+Z)',
@@ -1181,6 +1188,21 @@ window.STR = {
   'study.risk': 'Под риском — {n} {n|карточка|карточки|карточек} ({names}). Поможет ещё один день занятий или более поздняя дата',
   'study.limit': 'Понадобится до {n} новых карточек за занятие при обычном лимите {limit}. Этот темп действует только в плане',
   'study.expired': 'Дата подготовки прошла. Можно выбрать новую дату или завершить план',
+  'study.saving': 'Сохраняем план…',
+  'study.save.failed': 'Не получилось сохранить план. Повтори попытку',
+  'study.conflict': 'План изменили в другом сеансе. Твои правки сохранены в этой форме',
+  'study.conflict.keep': 'Сохранить мои правки',
+  'study.conflict.reload': 'Открыть актуальный план',
+  'study.stop.confirm': 'Завершить план? Расписание будет удалено, оценки карточек сохранятся',
+  'study.stopped': 'План завершён. Оценки карточек сохранены',
+  'study.stop.sure': 'Да, завершить',
+  'study.next.done': 'На сегодня всё. Следующее занятие — {date}',
+  'study.next.rest': 'Сегодня день отдыха. Следующее занятие — {date}',
+  'study.next.ready': 'Все карточки готовы к выбранной дате',
+  'study.next.none': 'До выбранной даты занятий больше нет',
+  'study.session.stopped': 'План завершили в другом сеансе. Записанные ответы сохранены. Можно начать обычную тренировку',
+  'study.session.pro': 'Доступ к плану закончился вместе с Pro. Записанные ответы сохранены',
+  'study.session.ended': 'Занятие по плану больше недоступно. Записанные ответы сохранены',
   'study.stop': 'Завершить план',
   'study.edit': 'Настроить план',
   'study.heading': 'Подготовка к {date}',
@@ -1735,6 +1757,10 @@ window.STR = {
   'share.reader.load.failed': 'Не удалось загрузить',
   'share.reader.unavailable': 'Ссылка не работает',
   'share.reader.about': 'Что такое ReteNote',
+  'share.status.failed': 'Не удалось проверить, работает ли ссылка',
+  'share.status.changed': 'Ссылка изменилась в другом сеансе. Проверь текущее состояние',
+  'share.copy.failed': 'Не получилось скопировать ссылку. Адрес выделен — его можно скопировать вручную',
+  'share.reader.empty': 'В этом разделе пока нет заметок',
   'share.reader.choose': 'Выбери заметку слева',
   'share.reader.bad.code': 'В ссылке нет подходящего кода. Попроси прислать её ещё раз',
   'share.reader.bad.link': 'Её отключили или она неверная',
@@ -4947,27 +4973,39 @@ function exactAnswerHtml(value) {
   return exact?.answers.length ? `<div class="exact-result"><p>${tt('tr.exact.expected', { answer: esc(exact.answers.join('\n')) })}</p></div>` : '';
 }
 const hasTrainingAnswer = n => !!((n.body || '').trim() || exactAnswerConfig(n.exactAnswer)?.answers.length);
-const trainable = n => n && !n.ref && hasTrainingAnswer(n) && isTrainFolder(n.section);
+const pendingTrainingRef = new Map();
+const trainingEligible = n => n && hasTrainingAnswer(n) && isTrainFolder(n.section);
+const trainable = n => trainingEligible(n) && !(pendingTrainingRef.get(n.id) ?? !!n.ref);
+const canManageTraining = n => canManageSectionTraining(spaceOfNote(n));
+const canManageSectionTraining = space => !space || space.role === 'owner';
 const isDue = id => { const s = S.srs.get(id); return s && s.due && s.due <= today(); };
 /* Карточки. Обычно заметка = одна карточка (id заметки): вопрос — заголовок, ответ — текст.
    Пропуски (Pro, «тренировка плюс»; в MyNotes — всегда): метки {{…}} в тексте; у такой заметки карточки — сами пропуски,
    id «<заметка>~c<md5 текста пропуска, 8 знаков>» (правка текста пропуска — новая карточка). Без Pro та же заметка — одна обычная карточка. */
 const plusOn = () => window.NOTES_FLAVOR !== 'public' || (planOn() && !!S.plan?.pro);
 const clozeHash = t => md5hex(String(t).trim()).slice(0, 8);
-function clozeTexts(body) {   // пропуски вне кода, без повторов, по порядку
-  let fence = false; const out = [];
-  for (const line of String(body || '').split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) { fence = !fence; continue; }
-    if (fence) continue;
-    const l = line.replace(/`[^`]*`/g, ''), re = /\{\{([^{}\n]+?)\}\}/g; let m;
-    while ((m = re.exec(l))) { const t = m[1].trim(); if (t && !out.includes(t)) out.push(t); }
+const clozeTextCache = new Map();
+function clozeTexts(body) {
+  if (!body?.includes('{{') || !window.marked) return [];
+  if (clozeTextCache.has(body)) return clozeTextCache.get(body);
+  ensureNoteFormatting(clozeHash);
+  const out = new Set();
+  marked.walkTokens(marked.lexer(body, {...marked.defaults, gfm: true, breaks: true}), token => {
+    if (token.type === 'cloze') out.add(token.text.trim());
+  });
+  const texts = [...out];
+  if (body.length <= 32000) {
+    if (clozeTextCache.size >= 128) clozeTextCache.delete(clozeTextCache.keys().next().value);
+    clozeTextCache.set(body, texts);
   }
-  return out;
+  return texts;
 }
 const baseId = cid => String(cid).split('~')[0];
 const noteOfCard = cid => S.notes.get(baseId(cid));
 // обратные карточки («в обе стороны», флаг раздела both — тоже «тренировка плюс»): «<заметка>~r» — по ответу вспомнить вопрос
-function isBothFolder(id) { if (!id || !S.sections.has(id)) return false; if (S.sections.get(id).both) return true; return ancestors(id).some(a => S.sections.get(a)?.both); }
+const sectionBothPending = new Map();
+const sectionBoth = id => sectionBothPending.get(id) ?? !!S.sections.get(id)?.both;
+function isBothFolder(id) { if (!id || !S.sections.has(id)) return false; if (sectionBoth(id)) return true; return ancestors(id).some(sectionBoth); }
 function cardsOf(n) {
   if (!trainable(n)) return [];
   if (!plusOn()) return [n.id];
@@ -7138,7 +7176,7 @@ function sharedReaderFooter() {
 }
 
 // Same reader for a public link and the preview opened from the sharing dialog.
-function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () => {}, signal } = {}) {
+function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () => {}, signal, readPreview, onUnavailable = () => {} } = {}) {
   let shared = null, token = '', path = '';
   function enhanceSharedNote(root, ids) {
     root.querySelectorAll('a[href]').forEach(a => {
@@ -7176,11 +7214,18 @@ function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () =
   }
   function fail(msg, retry = false) {
     const title = retry ? tt('share.reader.load.failed') : tt('share.reader.unavailable');
-    app.innerHTML = '<div class="err"><h1>' + title + '</h1><p>' + esc(msg) + '</p>' +
+    app.innerHTML = '<div class="err"><h1>' + title + '</h1><p role="status">' + esc(msg) + '</p>' +
       (retry ? '<p><button type="button" id="share-retry">' + tt('btn.retry') + '</button></p>' : '') +
       '<p><a href="/">' + tt('share.reader.about') + '</a></p></div>';
     onTitle(title + ' — ReteNote', '');
-    if (retry) app.querySelector('#share-retry').onclick = load;
+    if (retry) {
+      const button = app.querySelector('#share-retry');
+      button.onclick = load;
+      focusTarget(button);
+    } else {
+      focusTarget(app.querySelector('h1'));
+      onUnavailable();
+    }
   }
   let previousNote = '';
   function focusTarget(target) {
@@ -7210,14 +7255,14 @@ function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () =
         return out;
       };
       var root = shared.sections.filter(function (s) { return s.id === shared.root; })[0];
-      nav = '<nav aria-label="' + tt('nav.lib') + '">' + walk(shared.root, root ? root.title : '') + (shared.notes.length ? '' : '<p class="empty">' + tt('empty.section') + '</p>') + '</nav>';
+      nav = '<nav aria-label="' + tt('nav.lib') + '">' + walk(shared.root, root ? root.title : '') + '</nav>';
     }
     const tags = cur?.tags?.map(tag => tagChipHtml(tag)).join('');
     var body = cur
       ? (single ? '' : '<a class="back" href="#' + token + '">← ' + tt('list.all') + '</a>') + noteHeadingHtml(cur) +
         (tags ? '<div class="tagrow">' + tags + '</div>' : '') + '<p class="meta">' + esc(when(cur.updated)) +
         '</p><p class="clipboard-status" role="status"></p><div class="md">' + renderNoteMarkdown(cur.body) + '</div>'
-      : '<p class="meta">' + tt('share.reader.choose') + '</p>';
+      : '<p class="meta">' + tt(shared.notes.length ? 'share.reader.choose' : 'share.reader.empty') + '</p>';
     app.innerHTML = '<div class="shared-reader-layout' + (single ? ' single' : '') + (cur ? ' reading' : '') + '">' + nav + '<main><article class="doc">' + body + '</article></main></div>';
     onTitle((cur ? noteTitle(cur) + ' — ' : '') + (single ? '' : (shared.title || '') + ' — ') + 'ReteNote', shared.title || '');
     if (cur) {
@@ -7235,7 +7280,7 @@ function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () =
       focusTarget(link);
       link?.scrollIntoView({block: 'nearest'});
       previousNote = '';
-    }
+    } else focusTarget(app.querySelector('nav a, main .meta'));
   }
   let request = 0;
   async function load() {
@@ -7243,24 +7288,28 @@ function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () =
     shared = null;
     previousNote = '';
     if (!/^[a-zA-Z0-9]+$/.test(token)) { fail(tt('share.reader.bad.code')); return; }
-    app.innerHTML = '<p class="err" role="status">' + tt('loading') + '</p>';
+    const retrying = document.activeElement === app.querySelector('#share-retry');
+    app.innerHTML = '<p class="err" role="status" tabindex="-1">' + tt('loading') + '</p>';
+    if (retrying) focusTarget(app.firstElementChild);
     try {
       // Токен передаётся в теле запроса.
-      const response = await fetch('/api/retenote/shared', {
+      const response = readPreview ? null : await fetch('/api/retenote/shared', {
         method: 'POST', credentials: 'omit', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token })
       });
       if (id !== request || signal?.aborted) return;
-      if (!response.ok) {
+      if (response && !response.ok) {
         if (response.status === 404 || response.status === 410) fail(tt('share.reader.bad.link'));
         else fail(tt('share.reader.server.failed'), true);
         return;
       }
-      const data = await response.json();
+      const data = readPreview ? await readPreview(signal) : await response.json();
       if (id !== request || signal?.aborted) return;
       shared = data;
       render();
-    } catch {
-      if (id === request && !signal?.aborted) fail(tt('share.reader.network.failed'), true);
+    } catch (error) {
+      if (id !== request || signal?.aborted) return;
+      if (error?.status === 404 || error?.status === 410) fail(tt('share.reader.bad.link'));
+      else fail(tt('share.reader.network.failed'), true);
     }
   }
   function show(hash) {
@@ -7378,17 +7427,20 @@ function tagChipHtml(tag, { filter = false, remove = false } = {}) {
 }
 
 let mdReady = false;
-function renderNoteMarkdown(src, hashCloze) {
-  const purifier = window.DOMPurify;
-  if (!window.marked || typeof purifier?.sanitize !== 'function' || purifier.isSupported === false) {
-    return '<pre>' + esc(src) + '</pre>';
-  }
+function ensureNoteFormatting(hashCloze) {
   if (!mdReady) {
     mdReady = true;
     registerCallouts();
     registerHeadingLinks();
     registerNoteFormatting(hashCloze);
   }
+}
+function renderNoteMarkdown(src, hashCloze) {
+  const purifier = window.DOMPurify;
+  if (!window.marked || typeof purifier?.sanitize !== 'function' || purifier.isSupported === false) {
+    return '<pre>' + esc(src) + '</pre>';
+  }
+  ensureNoteFormatting(hashCloze);
   src = withEmptyTasks(src || '');
   const html = marked.parse(src, { gfm: true, breaks: true });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
   return purifier.sanitize(html, { ADD_ATTR: ['target'] });
@@ -7963,12 +8015,20 @@ function toast(msg, action) {
   clearTimeout(toastT); toastT = setTimeout(hide, action ? 6000 : 2200);
 }
 async function setRef(id, val, undoable) {
-  const n = S.notes.get(id); if (!n || !!n.ref === val) return;
-  n.ref = val; rerender();
-  const ok = await write(() => S.db.collection('notes').doc(id).update({ ref: val, updated: new Date().toISOString() }), null);
-  if (!ok) return;
-  if (undoable) toast(tt(val ? 'ref.off' : 'ref.on'), { label: tt(val ? 'btn.undo' : 'ref.again'), fn: () => setRef(id, !val, false) });
+  const n = S.notes.get(id);
+  if (!trainingEligible(n) || !canManageTraining(n) || pendingTrainingRef.has(id)) return false;
+  const before = !!n.ref;
+  if (before === val) return true;
+  pendingTrainingRef.set(id, before);
+  const ok = await write(() => S.db.collection('notes').doc(id).update({ref: val, updated: new Date().toISOString()}), null);
+  pendingTrainingRef.delete(id);
+  const current = S.notes.get(id);
+  if (current) current.ref = ok ? val : before;
+  if (!ok) return false;
+  rerender();
+  if (undoable) toast(tt(val ? 'ref.off' : 'ref.on'), {label: tt(val ? 'btn.undo' : 'ref.again'), focus: true, fn: () => setRef(id, !val, false)});
   else toast(tt(val ? 'ref.off' : 'ref.on'));
+  return true;
 }
 
 /* ---------- library ---------- */
@@ -9656,9 +9716,10 @@ const annKind = k => k === 'maint' ? tt('ann.maint') : k === 'important' ? tt('a
 const annNow = () => Date.now() + (S.ann?.offset || 0);
 const annCollection = () => S.db.collection('data/users/' + S.uid);
 function annVisible() {
+  const waitingForSync = window.NOTES_CACHED_SYNC_PENDING?.();
   const legacy = Array.isArray(S.settings.annClosed) ? S.settings.annClosed : [];
   return (S.ann?.items || []).filter(i => i.until > annNow() &&
-    (guestOn() ? i.kind === 'maint' : !i.closable || ((annPending.has(i.id) || !annMarks.has(i.id)) && !legacy.includes(i.id))))
+    (guestOn() ? i.kind === 'maint' : !i.closable || (!waitingForSync && (annPending.has(i.id) || !annMarks.has(i.id)) && !legacy.includes(i.id))))
     .sort((a, b) => (ANN_ORDER[a.kind] ?? 9) - (ANN_ORDER[b.kind] ?? 9));
 }
 function renderAnnBar() {
@@ -9715,7 +9776,7 @@ window.addEventListener('notes-sync', event => {
   for (const id of event.detail?.refusedAnnouncements || []) {
     annMarks.delete(id); annFailed.add(id);
   }
-  if (event.detail?.refusedAnnouncements?.length) renderAnnBar();
+  if (event.detail?.refusedAnnouncements?.length || event.detail?.refreshed || event.detail?.stale === false) renderAnnBar();
 });
 function annSchedule() {
   clearTimeout(annPoll);
@@ -10747,30 +10808,58 @@ function wireAccountPanel() {
 
 /* ---------- reset progress: «снова учить» ---------- */
 function hasProgress(id) { return cardsOf(S.notes.get(id)).some(c => S.srs.get(c)?.introduced); }   // заметка: начата хоть одна её карточка
+const progressWrites = new Map();
 async function relearn(ids) {
+  const uid = S.uid;
   ids = cardsOfIds(ids.filter(id => trainable(S.notes.get(id))));   // заметки → их карточки (у заметки с пропусками — все пропуски)
+  ids = ids.filter(id => !progressWrites.has(id));
   if (!ids.length) return;
-  const t = today(); const before = new Map();
+  const t = today(); const before = new Map(), changed = new Map();
   for (const id of ids) {
     const prev = S.srs.get(id); before.set(id, prev ? { ...prev } : null);
     const p = Object.assign({ reps: 0, ivl: 0, ease: 2.3, lapses: 0 }, prev || {});
     const f = fsrsNext(prev && prev.introduced ? p : null, 1, t);   // «снова учить» — как ответ «не знаю»
     const next = Object.assign({}, p, { reps: 0, ivl: 0, due: t, goodDays: 0, answeredOn: t, lastGrade: 1, failedOn: t, last: t, s: f.st, d: f.d,
       lapses: (p.lapses || 0) + (prev && prev.introduced ? 1 : 0), ease: +(1.3 + (10 - f.d) * 1.7 / 9).toFixed(2), introduced: p.introduced || t });
-    S.srs.set(id, next);
+    changed.set(id, next);
   }
-  rerender(); updateBadge();
-  if (S.db && S.uid) { try { await Promise.all(ids.map(id => srsCol().doc(id).set(S.srs.get(id)))); } catch { toast(tt('err.nostore')); return; } }
-  const msg = ids.length > 1 ? tt('relearn.n', { n: ids.length }) : tt('relearn.one');
-  toast(msg, { label: tt('btn.undo2'), fn: async () => {
-    const jobs = [];
-    for (const [id, prev] of before) {
-      if (prev) S.srs.set(id, prev); else S.srs.delete(id);
-      if (S.db && S.uid) jobs.push(Promise.resolve().then(() => prev ? srsCol().doc(id).set(prev) : srsCol().doc(id).delete()));
+  const apply = async (changes, undo = false, successes = new Map()) => {
+    if (uid !== S.uid) return;
+    const failures = new Map();
+    for (const [id, next] of changes) {
+      if (progressWrites.has(id)) { failures.set(id, next); continue; }
+      const current = S.srs.get(id);
+      progressWrites.set(id, current);
+      try {
+        if (S.db && uid) await (next ? srsCol().doc(id).set(next) : srsCol().doc(id).delete());
+        if (next) S.srs.set(id, next); else S.srs.delete(id);
+        successes.set(id, before.get(id));
+      } catch {
+        if (current) S.srs.set(id, current); else S.srs.delete(id);
+        failures.set(id, next);
+      } finally { progressWrites.delete(id); }
     }
-    await Promise.allSettled(jobs);
-    rerender(); updateBadge(); toast(tt('undone'));
-  } });
+    rerender(); updateBadge();
+    const message = tt(undo ? 'relearn.undo.result' : 'relearn.result', {n: successes.size, failed: failures.size});
+    if (failures.size) {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'note-sync-dialog';
+      dialog.innerHTML = `<p role="status">${esc(message)}</p><div class="bar">
+        <button class="btn primary" type="button" data-progress-retry>${tt('btn.retry')}</button>
+        ${!undo && successes.size ? `<button class="btn" type="button" data-progress-undo>${tt('btn.undo2')}</button>` : ''}
+        <button class="btn" type="button" data-progress-close>${tt('btn.done')}</button></div>`;
+      dialog.querySelector('[data-progress-retry]').onclick = () => { dialog.close(); apply(failures, undo, successes); };
+      dialog.querySelector('[data-progress-close]').onclick = () => dialog.close();
+      dialog.querySelector('[data-progress-undo]')?.addEventListener('click', () => { dialog.close(); apply(successes, true); });
+      dialog.addEventListener('close', () => { dialog.remove(); focusProgressAction(); });
+      document.body.append(dialog); dialog.showModal();
+    } else if (undo) { toast(message); focusProgressAction(); }
+    else toast(message, {label: tt('btn.undo2'), focus: true, fn: () => apply(successes, true)});
+  };
+  await apply(changed);
+}
+function focusProgressAction() {
+  ($('#bulkbar [data-bulk="train"]:enabled') || $('#reader #relearn') || $('#reader #drill') || $('#select-btn'))?.focus({preventScroll: true});
 }
 
 /* ---------- tags: inline editing, bulk, management ---------- */
@@ -11027,8 +11116,12 @@ function renderBulkMenu() {
   const focusedTag = menuEl.contains(document.activeElement) && document.activeElement.dataset.mtag;
   if (M.mode === 'tags') renderTagChecklist(ids, tt('bulk.tags', { n }), false);
   else if (M.mode === 'move') menuEl.innerHTML = `<div class="ask u-muted">${tt('bulk.move', { n })}</div><div class="menu-scroll">${menuFolderButtons('bulk-move', null, new Set([...S.sections.keys()].filter(sec => !canEditIn(spaceOfSection(sec)) || ids.some(id => spaceMoveTarget(S.notes.get(id), sec)))))}</div>`;
-  else if (M.mode === 'train') menuEl.innerHTML = `${S.uid ? `<button data-act="bulk-relearn" role="menuitem"><span class="ico">⟲</span>${tt('bulk.relearn')}</button>` : ''}<button data-act="bulk-ref-on" role="menuitem"><span class="ico">⊘</span>${tt('bulk.ref.on')}</button><button data-act="bulk-ref-off" role="menuitem"><span class="ico">↺</span>${tt('bulk.ref.off')}</button>`;
-  else if (M.mode === 'del') menuEl.innerHTML = `<div class="ask">${tt('bulk.del.ask', { n })}</div><div class="ask-row"><button class="yes" data-act="bulk-del-yes" ${n ? '' : 'disabled'}>${tt('bulk.del')}</button><button data-act="bulk-cancel">${tt('btn.cancel')}</button></div>`;
+  else if (M.mode === 'train') {
+    const eligible = ids.filter(id => trainingEligible(S.notes.get(id)) && canManageTraining(S.notes.get(id)));
+    const enable = eligible.filter(id => S.notes.get(id).ref).length;
+    const disable = eligible.length - enable;
+    menuEl.innerHTML = `<p class="ask u-muted">${tt('bulk.train.scope', {n: eligible.length, skipped: M.ids.length - eligible.length})}</p>${S.uid && disable ? `<button data-act="bulk-relearn" role="menuitem"><span class="ico">⟲</span>${tt('bulk.relearn')}</button>` : ''}<button data-act="bulk-ref-on" role="menuitem" ${disable ? '' : 'disabled'}><span class="ico">⊘</span>${tt('bulk.ref.on')}</button><button data-act="bulk-ref-off" role="menuitem" ${enable ? '' : 'disabled'}><span class="ico">↺</span>${tt('bulk.ref.off')}</button>`;
+  } else if (M.mode === 'del') menuEl.innerHTML = `<div class="ask">${tt('bulk.del.ask', { n })}</div><div class="ask-row"><button class="yes" data-act="bulk-del-yes" ${n ? '' : 'disabled'}>${tt('bulk.del')}</button><button data-act="bulk-cancel">${tt('btn.cancel')}</button></div>`;
   if (skipped) {
     const hint = Object.assign(document.createElement('p'), { className: 'ask u-muted', textContent: tt('bulk.readonly', { n: skipped }) });
     if (M.mode === 'train') menuEl.append(hint); else menuEl.firstElementChild.after(hint);
@@ -11070,7 +11163,7 @@ async function bulkMenuAct(act, b) {
   const updated = new Date().toISOString();
   for (const id of ids) {
     const n = S.notes.get(id);
-    if (moving ? n.section === sec : !!n.ref === ref) { unchanged.push(id); continue; }
+    if (moving ? n.section === sec : !trainingEligible(n) || !canManageTraining(n) || !!n.ref === ref) { unchanged.push(id); continue; }
     changes.set(id, moving ? { section: sec, order: ++order, updated } : { ref, updated });
   }
   const uid = S.uid, selection = S.select;
@@ -11078,9 +11171,15 @@ async function bulkMenuAct(act, b) {
   closeMenu(true); renderList();
   const status = $('#bulkbar [role=status]');
   status?.focus({ preventScroll: true });
+  const previousRefs = moving ? new Map() : new Map([...changes.keys()].map(id => [id, !!S.notes.get(id).ref]));
+  for (const [id, before] of previousRefs) pendingTrainingRef.set(id, before);
   try {
     const saved = changes.size ? await saveNoteChanges(changes) : new Set();
     if (uid !== S.uid) return;
+    for (const [id, before] of previousRefs) {
+      const current = S.notes.get(id);
+      if (current && !saved.has(id)) current.ref = before;
+    }
     for (const id of saved) {
       const current = S.notes.get(id);
       if (current) Object.assign(current, changes.get(id));
@@ -11090,13 +11189,16 @@ async function bulkMenuAct(act, b) {
     const msg = moving ? tt('bulk.moved', { section: S.sections.get(sec)?.title || '', n: saved.size })
       : tt(ref ? 'ref.off.n' : 'ref.on.n', { n: saved.size });
     toast(batchResult(msg, changes.size - saved.size, unchanged.length + readonly));
-  } finally { endBulkSave(M.mode, status); }
+  } finally {
+    for (const id of previousRefs.keys()) pendingTrainingRef.delete(id);
+    endBulkSave(M.mode, status);
+  }
 }
 function endBulkSave(mode, status) {
   bulkSaving = null;
   const focused = document.activeElement === status;
   rerender();
-  if (focused && S.select) ($(`#bulkbar [data-bulk="${mode}"]:enabled`) || $('#bulkbar [data-bulk="done"]'))?.focus({ preventScroll: true });
+  if (focused) ($(`#bulkbar [data-bulk="${mode}"]:enabled`) || $('#bulkbar [data-bulk="done"]') || $('#select-btn'))?.focus({ preventScroll: true });
 }
 
 /* строка тегов можно свернуть кнопкой в шапке списка (экономит место); выбор запоминается на устройстве, по умолчанию: на телефоне свёрнута, на компьютере открыта */
@@ -11335,14 +11437,15 @@ function renderSecMenu() {
       : `<div class="ask">${tt('sec.del.empty', { section: esc(sec.title) })} ${tt(space ? 'sec.del.shared.branch' : 'sec.del.branch.trash', { n: TRASH_DAYS })}</div><div class="ask-row"><button class="yes" data-act="sec-del-yes">${tt('btn.delete')}</button><button data-act="sec-back">${tt('btn.cancel')}</button></div>`;
   } else {
     const owner = trainOwner(sec.id);
-    const trainBtn = owner && owner !== sec.id
+    const trainBtn = !canManageSectionTraining(space) ? '' : owner && owner !== sec.id
       ? `<button role="menuitem" disabled>${menuIcon(VICO.training)}${tt('sec.train.in', { section: esc(S.sections.get(owner).title) })}</button>`
       : `<button data-act="sec-train" role="menuitem" aria-checked="${!!sec.train}">${menuIcon(sec.train ? VICO.checkboxOn : VICO.checkbox)}${tt('sec.train')}</button>`;
     // «в обе стороны» (тренировка плюс): для раздела, который тренируется (сам или в составе); у предка уже включено — показываем это
-    const bothOwner = [sec.id, ...ancestors(sec.id)].find(a => S.sections.get(a)?.both);
-    const bothBtn = !isTrainFolder(sec.id) || !(plusOn() || planOn()) ? ''
-      : bothOwner && bothOwner !== sec.id ? `<button role="menuitem" disabled>${menuIcon(VICO.reverse)}${tt('sec.both.in', { section: esc(S.sections.get(bothOwner).title) })}</button>`
-      : `<button data-act="sec-both" role="menuitem" aria-checked="${!!sec.both}" title="${tt('sec.both.title')}">${menuIcon(sec.both ? VICO.checkboxOn : VICO.checkbox)}${tt('sec.both')}${plusOn() ? '' : ' · Pro'}</button>`;
+    const bothOwner = [sec.id, ...ancestors(sec.id)].find(sectionBoth);
+    const lockedBoth = bothOwner && !plusOn() ? tt('sec.both.saved.free', {section: esc(S.sections.get(bothOwner).title)}) : tt('sec.both.title');
+    const bothBtn = !canManageSectionTraining(space) || !isTrainFolder(sec.id) || !(plusOn() || planOn()) ? ''
+      : plusOn() && bothOwner && bothOwner !== sec.id ? `<button role="menuitem" disabled>${menuIcon(VICO.reverse)}${tt('sec.both.in', { section: esc(S.sections.get(bothOwner).title) })}</button>`
+      : `<button data-act="sec-both" role="menuitem" ${sectionBothPending.has(sec.id) ? 'disabled' : ''} aria-checked="${plusOn() && sectionBoth(sec.id)}" title="${lockedBoth}">${menuIcon(plusOn() && sectionBoth(sec.id) ? VICO.checkboxOn : VICO.checkbox)}${tt('sec.both')}${bothOwner && !plusOn() ? ' · ' + tt('sec.both.saved') : ''}${sectionBothPending.has(sec.id) ? ' · ' + tt('loading') : plusOn() ? '' : ' · Pro'}</button>`;
     menuEl.innerHTML = `<div class="ask u-muted" >${esc(sec.title)} · ${count}</div>
       <button data-act="sec-rename" role="menuitem">${menuIcon(VICO.text)}${tt('tags.rename')}</button>
       ${showColor ? `<button data-act="sec-color" role="menuitem">${menuIcon(VICO.palette)}${tt('sec.color')}</button>` : ''}
@@ -11444,10 +11547,20 @@ async function moveFolder(id, to, undoable = false) {
   } });
 }
 async function setFolderBoth(id, val) {
-  const f = S.sections.get(id); if (!f) return;
-  f.both = val; rerender(); updateBadge();
-  const ok = await write(() => S.db.collection('sections').doc(id).update({ both: val }), tt(val ? 'sec.both.on' : 'sec.both.off', { section: f.title }));
-  if (!ok) { f.both = !val; rerender(); updateBadge(); }
+  const f = S.sections.get(id);
+  if (!f || sectionBothPending.has(id)) return;
+  const before = !!f.both;
+  sectionBothPending.set(id, before);
+  if (S.menu?.id === id) renderMenu();
+  const ok = await write(() => S.db.collection('sections').doc(id).update({both: val}), tt(val ? 'sec.both.on' : 'sec.both.off', {section: f.title}));
+  sectionBothPending.delete(id);
+  const current = S.sections.get(id);
+  if (current) current.both = ok ? val : before;
+  rerender(); updateBadge();
+  if (S.menu?.id === id) {
+    if (ok) closeMenu(true);
+    else { renderMenu(); menuEl.querySelector('[data-act="sec-both"]')?.focus(); }
+  }
 }
 async function setFolderTrain(id, val) {
   const f = S.sections.get(id); if (!f) return;
@@ -11522,7 +11635,7 @@ function renderMenu() {
        <button data-act="tags" role="menuitem">${menuIcon(VICO.tag)}${tt('note.tags.menu')}${(n.tags || []).length ? ` <span class="mcount">${n.tags.length}</span>` : ''}</button>
        <button data-act="move" role="menuitem">${menuIcon(FOLDER_ICO)}${tt('note.move')}</button>
        ${trainable(n) && hasProgress(n.id) && S.uid ? `<button data-act="relearn" role="menuitem">${menuIcon(VICO.relearn)}${tt('bulk.relearn')}</button>` : ''}
-       ${hasTrainingAnswer(n) && isTrainFolder(n.section) ? `<button data-act="ref" role="menuitem">${menuIcon(n.ref ? VICO.relearn : VICO.exclude)}${tt(n.ref ? 'bulk.ref.off' : 'bulk.ref.on')}</button>` : ''}
+       ${trainingEligible(n) && canManageTraining(n) ? `<button data-act="ref" role="menuitem">${menuIcon(n.ref ? VICO.relearn : VICO.exclude)}${tt(n.ref ? 'bulk.ref.off' : 'bulk.ref.on')}</button>` : ''}
        ${window.NOTES_SHARE ? `<button data-act="share" role="menuitem">${menuIcon(VICO.link)}${tt('share.menu')}</button>` : ''}
        ${window.NOTES_VERSIONS && planOn() ? `<button data-act="history" role="menuitem">${menuIcon(VICO.recent)}${tt('note.history')}</button>` : ''}
        <button data-act="export" role="menuitem" aria-haspopup="menu">${menuIcon(VICO.export)}${tt('note.export')}</button>
@@ -11672,7 +11785,17 @@ menuEl.addEventListener('click', async e => {
     else if (act === 'sec-move-to') { closeMenu(); moveFolder(id, b.dataset.to || null); }
     else if (act === 'sec-share') { const anchor = S.menu.anchor; closeMenu(); openShare('section', id, anchor); }
     else if (act === 'sec-train') { closeMenu(); setFolderTrain(id, !S.sections.get(id)?.train); }
-    else if (act === 'sec-both') { closeMenu(); if (!plusOn()) showPlanDialog('plus'); else setFolderBoth(id, !S.sections.get(id)?.both); }
+    else if (act === 'sec-both') {
+      if (plusOn()) setFolderBoth(id, !sectionBoth(id));
+      else {
+        const anchor = S.menu.anchor;
+        closeMenu();
+        showPlanDialog('plus', null, {resume: () => {
+          const target = sectionMenuAnchor({id, anchor});
+          if (target && isTrainFolder(id)) openSecMenu(id, target);
+        }});
+      }
+    }
     else if (act === 'sec-subsort') { closeMenu(); setSubSort(id, S.sections.get(id)?.subSort === 'title' ? 'manual' : 'title'); }
     else if (act === 'sec-del-all') { S.menu.mode = 'confirmDelAll'; renderMenu(); }
     else if (act === 'sec-del-all-yes' || act === 'sec-del-yes') { closeMenu(); deleteFolderWithNotes(id); }
@@ -11696,7 +11819,7 @@ menuEl.addEventListener('click', async e => {
     if (document.activeElement === document.body) focusListNote(id, 0);
     return;
   }
-  if (act === 'ref') { closeMenu(); const n = S.notes.get(id); setRef(id, !n.ref, true); return; }
+  if (act === 'ref') { closeMenu(true); const n = S.notes.get(id); if (n) setRef(id, !n.ref, true); return; }
   if (act === 'move') { S.menu.move = true; renderMenu(); return; }
   if (act === 'move-back') { S.menu.move = false; renderMenu(); menuEl.querySelector('[data-act=move]')?.focus(); return; }
   if (act === 'move-to') { closeMenu(); moveToSection(id, b.dataset.sec); return; }
@@ -12659,17 +12782,21 @@ function confirmTrainingSection(button, {openCard, active, info, cancel}) {
   const title = tt('tpl.card.section.ask'), uid = S.uid, sectionId = 's' + crypto.randomUUID();
   const D = templateSheet(title, button);
   D.screen(title, () => { cancel?.(); D.close(); }, {confirm: true});
+  const stop = D.root.querySelector('#tpl-cancel');
+  let cancelled = false;
   D.list.textContent = info;
   const create = D.footerAction(`<button class="btn primary" type="button">${tt('tpl.card.section.create')}</button>`);
   create.onclick = async () => {
     create.disabled = true;
-    D.status.textContent = '';
+    D.status.textContent = tt('tpl.card.section.pending');
+    D.status.tabIndex = -1; D.status.focus({preventScroll: true});
+    stop.onclick = () => { cancelled = true; cancel?.(); D.close(); };
     let confirmed = true;
     if (!materialCardSections().length) {
       creatingMaterialSection ??= createMaterialSection(sectionId).finally(() => { creatingMaterialSection = null; });
       confirmed = await creatingMaterialSection;
     }
-    if (!D.root.isConnected) return;
+    if (cancelled || !D.root.isConnected) return;
     if (S.uid !== uid || !active()) { D.close(false); return; }
     const available = confirmed ? materialCardSections() : [];
     if (available.length) { D.close(false); openCard(available); return; }
@@ -12678,10 +12805,10 @@ function confirmTrainingSection(button, {openCard, active, info, cancel}) {
     if (write.err?.code !== 'limit') create.focus({preventScroll: true});
   };
 }
-function openMaterialCard(note, body, button, restoreSelection) {
+function openMaterialCard(note, body, button, restoreSelection, selectionOffsets) {
   const openCard = sections => newNote(false, null, null, {
     body, sections, section: sections.includes(note.section) ? note.section : sections[0],
-    source: {id: note.id, scrollTop: $('#reader').scrollTop},
+    source: {id: note.id, scrollTop: $('#reader').scrollTop, selectionOffsets},
   });
   if (unfinishedTemplateDraft()) return;
   const sections = materialCardSections();
@@ -12746,8 +12873,16 @@ function offerMaterialCard(note) {
       selection.removeAllRanges();
       selection.addRange(selected);
       refresh();
-    });
+    }, visRangeOffsets(md, selected));
   };
+}
+function restoreMaterial(source) {
+  $('#reader').scrollTop = source.scrollTop;
+  const md = $('#md');
+  if (md && source.selectionOffsets) visSetOffsets(md, source.selectionOffsets);
+  refreshSelectionCard?.();
+  const button = $('#selection-card:not([hidden])') || $('#reader .doc > .btn');
+  if (button) button.focus({preventScroll: true}); else focusReadingPoint();
 }
 function noteTileElement(id) {
   return $('#items').querySelector(`.ntile[data-note="${CSS.escape(id)}"]`);
@@ -12867,7 +13002,7 @@ function renderReader(scrollTop) {
     <span class="note-sync-label" id="note-sync-label" hidden></span>
     ${canEdit || (n.tags || []).length ? tagRowHtml(n.id, 'reader') : ''}
     <div class="row">${srsPill(n.id)}${srsLine}${readOnly ? `<span class="hint" id="sp-read-only">${tt('sp.reader.read.only')}</span>` : ''}
-      <span class="actions">${reminderAvailable(n) ? `<button class="btn icon-btn" id="push-reminder-open" type="button" aria-label="${tt('push.reminder')}" title="${tt('push.reminder')}">${VICO.alarm}</button>` : ''}${window.NOTES_VERSIONS && planOn() && S.canWrite ? `<button class="btn icon-btn" id="note-history-open" type="button" aria-label="${tt('note.history')}" title="${tt('note.history')}">${VICO.recent}</button>` : ''}${(n.body || '').trim() ? `<button class="btn icon-btn" id="find-in" title="${tt('find.title.key', { mod: MOD })}" aria-label="${tt('find.title')}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg></button><button class="btn icon-btn" id="stage-in" title="${tt('stage.open')}" aria-label="${tt('stage.open')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>` : ''}${n.ref && canEdit && isTrainFolder(n.section) ? `<button class="btn" id="unref">${tt('bulk.ref.off')}</button>` : ''}${trainable(n) && hasProgress(n.id) && S.uid ? `<button class="btn" id="relearn" title="${tt('reader.relearn.title')}">${tt('reader.relearn')}</button>` : ''}</span></div>
+      <span class="actions">${reminderAvailable(n) ? `<button class="btn icon-btn" id="push-reminder-open" type="button" aria-label="${tt('push.reminder')}" title="${tt('push.reminder')}">${VICO.alarm}</button>` : ''}${window.NOTES_VERSIONS && planOn() && S.canWrite ? `<button class="btn icon-btn" id="note-history-open" type="button" aria-label="${tt('note.history')}" title="${tt('note.history')}">${VICO.recent}</button>` : ''}${(n.body || '').trim() ? `<button class="btn icon-btn" id="find-in" title="${tt('find.title.key', { mod: MOD })}" aria-label="${tt('find.title')}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg></button><button class="btn icon-btn" id="stage-in" title="${tt('stage.open')}" aria-label="${tt('stage.open')}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>` : ''}${n.ref && canEdit && canManageTraining(n) && isTrainFolder(n.section) ? `<button class="btn" id="unref">${tt('bulk.ref.off')}</button>` : ''}${trainable(n) && hasProgress(n.id) && S.uid ? `<button class="btn" id="relearn" title="${tt('reader.relearn.title')}">${tt('reader.relearn')}</button>` : ''}</span></div>
     </div>
     ${trainable(n) || canEdit ? `<div class="r-cta">${trainable(n) ? `<button class="btn primary" id="drill">${tt('reader.drill')}</button>` : ''}${canEdit ? `<button class="btn" id="edit" title="${tt('note.edit')}" aria-label="${tt('note.edit')}"><span class="edit-t">${tt('note.edit')}</span><span class="edit-i" aria-hidden="true">${VICO.pencil}</span></button>` : ''}</div>` : ''}
     ${canEdit && getDraft(n.id) && draftDiffers(n.id, getDraft(n.id)) ? `<div class="draft-note"><span>${tt('draft.has', { time: hhmm(getDraft(n.id).ts) })}</span><button class="btn primary" id="dr-cont">${tt('draft.continue')}</button></div>` : ''}
@@ -13401,6 +13536,12 @@ const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exac
 function applyEditorDraft(editor, draft, note) {
   Object.assign(editor.draft, { title: draft.title, section: S.sections.has(draft.section) ? draft.section : editor.draft.section,
     tags: draft.tags || [], ref: !!draft.ref, body: draft.body, exactAnswer: draftExact(draft, note) });
+  if (!editor.id && draft.trainingCard) {
+    editor.cardSections = new Set(materialCardSections());
+    editor.cardSource = draft.cardSource;
+    editor.returnToTraining = draft.returnToTraining;
+    editor.metaOpen = true;
+  }
   if (editor.id && draft.recoveryBase) editor.base = draft.recoveryBase;
 }
 function saveDraft(E) {
@@ -13413,6 +13554,7 @@ function saveDraft(E) {
   const protectedWrite = tempSession() || protectedDrafts?.has(draftKey(key));
   return store.set(draftKey(key), {
     dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body,
+    trainingCard: E.cardSections ? true : undefined, cardSource: E.cardSource, returnToTraining: E.returnToTraining,
     exactAnswer: d.exactAnswer, templateId: E.templateId, templateSource: E.templateSource, ts: Date.now(), uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
   });
 }
@@ -15005,7 +15147,7 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
       E.fromTemplate = !!dr.templateId;
       E.templateId = dr.templateId;
       E.templateSource = dr.templateSource;
-      Object.assign(E.draft, { ...dr, section: S.sections.has(dr.section) ? dr.section : sec, exactAnswer: exactAnswerConfig(dr.exactAnswer) });
+      applyEditorDraft(E, dr);
     } else {
       E.draftOffer = entry.draft;
       E.offerDraftKey = entry.key;
@@ -15655,7 +15797,7 @@ function renderEditor(box) {
     if (!E.id) editorLabel.textContent = tt(training ? 'ed.new.card' : 'ed.new');
     $('label[for="ed-title"]').textContent = tt(training ? 'ed.question' : 'ed.title');
     $('#ed-content-label').textContent = tt(training ? 'ed.answer' : 'ed.text');
-    $('#ed-ref-wrap').hidden = !training || !!E.live;
+    $('#ed-ref-wrap').hidden = !training || !!E.live || !canManageSectionTraining(spaceOfSection(sectionField.value));
     const hint = tt(training ? 'ed.answer.ph' : 'ed.text.ph');
     if (ta) ta.placeholder = hint;
     if (vis) vis.dataset.empty = hint;
@@ -15690,14 +15832,14 @@ function renderEditor(box) {
   });
   const closeEditor = () => {
     const A = E.id ? E.matchAnchor || editorAnchor(E) : null;
-    const source = !E.id && E.cardSource?.id === S.noteId ? E.cardSource : null;
+    const source = !E.id && S.notes.has(E.cardSource?.id) ? E.cardSource : null;
     S.editing = null;
     if (!E.id && !S.article && isPhone() && !source) $('#lib').classList.remove('reading');
     if (S.article) { S.artJumpToCurrent = true; S.artFocusEdit = E.id; renderReader(true); }
     else {
       if (A) S.readAnchor = { ...A, id: E.id, matchAnchor: E.matchAnchor, focus: !!E.matchAnchor };
-      renderReader();
-      if (source) $('#reader').scrollTop = source.scrollTop;
+      if (source && S.noteId !== source.id) openNote(source.id); else renderReader();
+      if (source) restoreMaterial(source);
     }
     if (E.returnToTraining) returnToTraining();
     if (E.fromTemplate) {
@@ -15714,13 +15856,13 @@ function renderEditor(box) {
   const form = $('#ed');
   const finishEditor = () => {
     sync();
-    if (E.clipId || (E.dailyId && !E.id)) { saveDraft(E); closeEditor(); }
+    if (E.clipId || (!E.id && (E.dailyId || E.cardSections))) { saveDraft(E); closeEditor(); }
     else if (E.live || draftDiffers(E.id, d)) form.requestSubmit();
     else closeEditor();
   };
   $('#back').onclick = () => {
     if (E.saving) return;
-    if (E.fromDaily || E.returnToTraining || ((E.fromTemplate || E.fromFile) && !E.id)) { finishEditor(); return; }
+    if (E.fromDaily || E.returnToTraining || ((!E.id) && (E.fromTemplate || E.fromFile || E.cardSections))) { finishEditor(); return; }
     if ($('#lib').classList.contains('wide-edit')) { sync(); E.tab = 'edit'; renderReader(); }
     else { document.activeElement?.blur?.(); $('#lib').classList.remove('reading'); syncEditingClass(); }
   };
@@ -15824,6 +15966,11 @@ function renderEditor(box) {
       if (E.leaving) openNote(E.leaving.id, E.leaving.dir);
       return;
     }
+    if (!E.id && E.cardSections && !isTrainFolder(d.section)) {
+      E.cardSections = new Set(materialCardSections()); E.metaOpen = true;
+      saveDraft(E); setSaving(false); renderReader(); toast(tt(E.cardSections.size ? 'tpl.card.section.changed' : 'tpl.card.section.none'));
+      $('#ed-sec')?.focus(); return;
+    }
     if (dailyUntouched(E)) { dropEditorDraft(E); closeEditor(); return; }
     if (!d.title.trim()) {
       const training = isTrainFolder(d.section);
@@ -15864,7 +16011,7 @@ function renderEditor(box) {
     let spaceTarget = null;
     if (prev && d.section !== prev.section && spaceMoveTarget(prev, d.section)) { spaceTarget = d.section; d.section = prev.section; }
     const space = spaceOfNote(prev) || spaceOfSection(d.section);
-    const background = spaceTarget || (space && space.role !== 'owner') ? null : window.NOTES_NOTE_SYNC;
+    const background = spaceTarget || E.cardSections || (space && space.role !== 'owner') ? null : window.NOTES_NOTE_SYNC;
     const save = (id, value, message, createOnly = false) => write(() => background
       ? background.save(id, value, {createOnly}) : S.db.collection('notes').doc(id).set(value), background ? null : message);
     // пока правил, заметку изменили на другом устройстве: правки в разных местах сливаем, в одних и тех же — наша версия копией рядом (02.11)
@@ -15906,9 +16053,16 @@ function renderEditor(box) {
     const wasNew = !E.id;
     const templateSource = wasNew ? E.templateSource : was?._templateSource;   // may still be waiting for its first sync
     if (templateSource && window.NOTES_FLAVOR === 'public') doc._templateSource = templateSource;
-    const ok = await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!E.dailyId);
+    const card = wasNew && E.cardSections && window.NOTES_CREATE_TRAINING_CARD;
+    const ok = card ? await write(() => card(id, doc), null) : await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!E.dailyId);
     if (E.revoked) return;
     if (!ok) {
+      if (card && write.err?.response?.data?.section?.code === 'study_section_changed') {
+        if (window.NOTES_REFRESH_TRAINING_SECTIONS) await window.NOTES_REFRESH_TRAINING_SECTIONS();
+        E.cardSections = new Set(materialCardSections().filter(section => section !== d.section)); E.metaOpen = true;
+        saveDraft(E); setSaving(false); renderReader(); toast(tt(E.cardSections.size ? 'tpl.card.section.changed' : 'tpl.card.section.none'));
+        $('#ed-sec')?.focus(); return;
+      }
       saveDraft(E);
       E.leaving = null;   // не сохранилось — остаёмся в редакторе (переход на другую заметку отменён)
       // общий раздел: пока правил, стал читателем / у владельца кончился Pro / раздел перестал быть общим — текст не пропадает, копией себе
@@ -15933,6 +16087,10 @@ function renderEditor(box) {
     }
     if (stay) { E.id = id; delete E.dailyId; delete E.dailySeed; if (!titleField.value.trim()) titleField.value = doc.title; titleField.setAttribute('aria-required', 'true'); S.notes.set(id, Object.assign({ id }, doc)); const eb = box.querySelector('.eyebrow'); if (eb) eb.textContent = tt('ed.editing'); renderList(); return; }
     S.editing = null; S.artJumpToCurrent = true; renderList();
+    if (wasNew && E.cardSource && !E.leaving && S.section !== doc.section) {
+      selectSection(doc.section);
+      openNote(id);
+    }
     if (wasNew && E.fromTemplate && E.templatePrivate && !E.leaving && !currentList().list.some(note => note.id === id)) selectSection(doc.section || 'all');
     if ((background || E.fromTemplate || E.dailyId || E.fromFile) && wasNew && isPhone() && !E.leaving) {
       if (!currentList().list.some(note => note.id === id)) selectSection(doc.section || 'all');
@@ -15941,6 +16099,14 @@ function renderEditor(box) {
     if (background && mergedMsg && !revived) toast(mergedMsg);
     if (A && !S.article) { S.readAnchor = { ...A, id, matchAnchor: E.matchAnchor, focus: !E.leaving }; renderReader(); } else { if (S.article && !E.leaving) { S.artJumpToCurrent = true; S.artFocusEdit = id; } renderReader(true); }
     if (E.returnToTraining && !E.leaving) returnToTraining();
+    if (wasNew && E.cardSource && !E.leaving) {
+      focusReadingPoint();
+      toast(tt('tpl.card.saved'), {label: tt('tpl.card.back.source'), focus: true, fn: () => {
+        if (!S.notes.has(E.cardSource.id)) return;
+        openNote(E.cardSource.id);
+        restoreMaterial(E.cardSource);
+      }});
+    }
     if (spaceTarget) moveToSpace(id, spaceTarget);
     else if (E.leaving) openNote(E.leaving.id, E.leaving.dir);   // сохранили по переходу на другую заметку — открыть её
   }
@@ -16199,6 +16365,7 @@ function mdAction(act, ta) {
     case 'cloze': {   // {{выделенное}}; снова на пропуске — снять
       if (v.slice(s - 2, s) === '{{' && v.slice(e, e + 2) === '}}') return replaceRange(ta, s - 2, e + 2, sel, s - 2, e - 2);
       if (!sel.trim()) return replaceRange(ta, s, e, '{{}}', s + 2, s + 2);
+      if (/\r|\n/.test(sel.trim())) { toast(tt('tb.cloze.line')); return; }
       const t = sel.replace(/^\s+|\s+$/g, ''), lead = sel.match(/^\s*/)[0];
       return replaceRange(ta, s, e, sel.replace(t, '{{' + t + '}}'), s + lead.length + 2, s + lead.length + 2 + t.length);
     }
@@ -16837,6 +17004,7 @@ function visAction(act, vis) {
       return ok;
     }
     case 'cloze': {   // пропуск: выделенное → <span class="cloze">; внутри пропуска — снять
+      if (/\r|\n/.test(text.trim())) { toast(tt('tb.cloze.line')); return; }
       const cz = closestIn(vis, 'span.cloze');
       if (cz) { const f = document.createDocumentFragment(); while (cz.firstChild) f.appendChild(cz.firstChild); cz.replaceWith(f); vis.dispatchEvent(new Event('input', { bubbles: true })); return; }
       if (!text.trim()) return;
@@ -18687,7 +18855,7 @@ window.addEventListener('notes-spaces', ({ detail: { items, previous = [] } }) =
   renderSpaceBar();
 });
 /* ---------- ссылка на чтение (ReteNote, бесплатно): заметка или раздел с подразделами, без входа ---------- */
-function openSharePreview(token, trigger) {
+function openSharePreview({token, key, trigger, readPreview, onUnavailable}) {
   if ($('#share-preview')) return;
   const dialog = document.createElement('dialog');
   dialog.id = 'share-preview';
@@ -18696,6 +18864,7 @@ function openSharePreview(token, trigger) {
     '</header><div class="shared-reader"></div>' + sharedReaderFooter();
   const bar = dialog.querySelector('header'), brand = $('.top .brand').cloneNode(true);
   brand.querySelector('.brand-pro')?.remove();
+  dialog.querySelectorAll('footer a').forEach(link => { link.target = '_blank'; link.rel = 'noopener noreferrer'; });
   bar.append(brand);
   const controller = new AbortController();
   const back = bar.querySelector('button');
@@ -18714,16 +18883,16 @@ function openSharePreview(token, trigger) {
   dialog.addEventListener('close', () => {
     controller.abort();
     dialog.remove();
-    ($('#share-preview-open') || trigger).focus({preventScroll: true});
+    ($('#share-preview-open') || $('#share-retry-state') || $('#share-done') || trigger).focus({preventScroll: true});
   }, {once: true});
   document.body.append(dialog);
-  if (!history.state?.sharePreview) history.pushState({ nav: navNow(), sharePreview: true }, '');
+  if (history.state?.sharePreview !== key) history.pushState({ nav: navNow(), sharePreview: key }, '');
   dialog.showModal();
   back.focus({preventScroll: true});
   const root = dialog.querySelector('.shared-reader');
   const show = mountSharedReader(root, '#' + token, {
     scroll: () => { dialog.scrollTop = 0; },
-    signal: controller.signal,
+    signal: controller.signal, readPreview, onUnavailable,
   });
   root.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
@@ -18751,6 +18920,8 @@ async function openShare(kind, id, anchor) {
     target?.focus({ preventScroll: true });
   };
   let share = null, sections = [], busy = false, loaded = false;
+  const previewKey = crypto.randomUUID();
+  const previewEntry = () => previewKey + ':' + (share?.token || 'private');
   const url = () => share ? `${location.origin}/s.html#${share.token}` : '';
   const sp0 = () => kind === 'note' ? spaceOfNote(item) : spaceOfSection(id);
   const foreign = () => { const x = sp0(); return !!x && x.role !== 'owner'; };
@@ -18766,11 +18937,12 @@ async function openShare(kind, id, anchor) {
         ${kind === 'section' && sp0().root === id ? collabHtml(sp0()) : ''}`;
     else if (loaded) content = `<label class="share-tog"><input type="checkbox" id="share-on" ${share ? 'checked' : ''} ${busy ? 'disabled' : ''}>${tt('share.toggle')}</label>
         <p class="hint u-m0">${tt(kind === 'section' ? 'share.hint.sec' : 'share.hint.note')}</p>
-        ${share ? `<div class="share-link"><input id="share-url" readonly tabindex="-1" value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>
-          <p class="hint u-m0"><button id="share-preview-open" type="button" class="btn link-like">${tt('share.preview')}</button></p>` : ''}
+        ${share ? `<div class="share-link"><input id="share-url" readonly tabindex="-1" value="${esc(url())}" aria-label="${tt('share.link')}"><button class="btn primary" type="button" id="share-copy">${tt('sp.inv.copy')}</button></div>` : ''}
+        <p class="hint u-m0"><button id="share-preview-open" type="button" class="btn link-like" ${busy ? 'disabled' : ''}>${tt('share.preview')}</button></p>
         ${sections.length ? `<div><p class="hint">${tt('share.through.sections')}</p><ul>${sections.map(section =>
           `<li><button class="btn" type="button" data-share-section="${esc(section.id)}">${esc(section.title)}</button></li>`).join('')}</ul></div>` : ''}
         ${kind === 'section' ? collabHtml(sp0()) : ''}`;
+    if (!isForeign && !loaded && !busy) content = `<button type="button" class="btn" id="share-retry-state">${tt('btn.retry')}</button>`;
     ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
       <header class="flow-head"><h2 id="share-title">${title}</h2>${flowButton('close', 'id="share-done"')}</header>
       ${content}
@@ -18782,7 +18954,7 @@ async function openShare(kind, id, anchor) {
       (ov.querySelector(`#${focused}:enabled`) || done).focus({ preventScroll: true });
     }
     if (isForeign) { wireCollab(sp0(), draw); return; }
-    if (!loaded) return;
+    if (!loaded) { $('#share-retry-state')?.addEventListener('click', refreshShare); return; }
     if (kind === 'section') wireCollab(sp0(), draw);
     $('#share-on').onchange = async e => {
       busy = true; const on = e.target.checked; draw(tt(on ? 'share.turning.on' : 'share.turning.off'));
@@ -18790,12 +18962,35 @@ async function openShare(kind, id, anchor) {
       catch (err) { if (!current()) return; busy = false; draw(tt('err.failed', { why: err?.message || err })); $('#share-on')?.focus({ preventScroll: true }); }
     };
     const copy = async (selectOnFailure) => {
-      try { await navigator.clipboard.writeText(url()); if (current()) toast(tt('share.copied')); }
-      catch { if (current() && selectOnFailure) $('#share-url')?.select(); }
+      try {
+        if (selectOnFailure) {
+          const original = share?.token;
+          let latest;
+          try { latest = (await window.NOTES_SHARE.get(kind, id)).share; }
+          catch { if (current()) { loaded = false; draw(tt('share.status.failed')); $('#share-retry-state')?.focus(); } return; }
+          if (!current()) return;
+          if (latest?.token !== original) { share = latest; draw(tt('share.status.changed')); $('#share-on')?.focus(); return; }
+        }
+        await navigator.clipboard.writeText(url());
+        if (current()) toast(tt('share.copied'));
+      }
+      catch {
+        if (current() && selectOnFailure) {
+          $('#share-status').textContent = tt('share.copy.failed');
+          $('#share-url')?.select();
+        }
+      }
     };
     $('#share-copy') && ($('#share-copy').onclick = () => copy(true));
     const preview = $('#share-preview-open');
-    if (preview) preview.onclick = () => openSharePreview(share.token, preview);
+    if (preview) {
+      preview.dataset.previewKey = previewEntry();
+      preview.onclick = () => openSharePreview({
+        token: share?.token || 'preview', key: previewEntry(), trigger: preview,
+        readPreview: !share && window.NOTES_SHARE.preview ? signal => window.NOTES_SHARE.preview(kind, id, signal) : undefined,
+        onUnavailable: () => { if (share && current()) refreshShare(); },
+      });
+    }
     ov.querySelectorAll('[data-share-section]').forEach(button => button.onclick = () => openShare('section', button.dataset.shareSection, anchor));
   };
   ov.onclick = onBackground;
@@ -18803,8 +18998,20 @@ async function openShare(kind, id, anchor) {
   $('#share-done').focus();
   ov.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   if (foreign()) { loaded = true; busy = false; draw(); return; }
-  try { const response = await window.NOTES_SHARE.get(kind, id); share = response.share; sections = response.sections || []; busy = false; loaded = true; draw(); } catch (err) { busy = false; draw(tt('err.failed', { why: err?.message || err })); }
-  if (current()) $('#share-on')?.focus({ preventScroll: true });
+  await refreshShare();
+  async function refreshShare() {
+    if (!current()) return;
+    busy = true; loaded = false; draw(tt('loading'));
+    try {
+      const response = await window.NOTES_SHARE.get(kind, id);
+      if (!current()) return;
+      share = response.share; sections = response.sections || []; busy = false; loaded = true; draw();
+      if (!$('#share-preview[open]')) $('#share-on')?.focus({preventScroll: true});
+    } catch (error) {
+      busy = false; draw(tt('err.failed', {why: error?.message || error}));
+      if (current() && !$('#share-preview[open]')) $('#share-retry-state')?.focus({preventScroll: true});
+    }
+  }
 }
 /* ---------- история версий заметки (ReteNote): сервер хранит прежний текст перед правкой ---------- */
 // сравнение по строкам (LCS), внутри изменённой строки — по словам; без библиотек
@@ -19734,11 +19941,14 @@ function studySummary(result, baseline) {
   return lines.join('\n');
 }
 
+let closeStudyHistory = false;
 function openStudyPlan() {
-  if (!plusOn()) { showPlanDialog('plus'); return; }
+  if ($('#study-plan-dialog')) return;
+  if (!plusOn()) { showPlanDialog('plus', null, {resume: openStudyPlan}); return; }
   const start = today(), uid = S.uid, saved = savedStudyPlan(), dialog = document.createElement('dialog');
   const sections = tree().list.filter(({ s }) => isTrainFolder(s.id));
   dialog.id = 'study-plan-dialog';
+  const historyKey = crypto.randomUUID();
   dialog.className = 'note-sync-dialog';
   dialog.setAttribute('aria-labelledby', 'study-plan-title');
   dialog.innerHTML = `<header class="flow-head"><h2 id="study-plan-title">${tt('study.open')}</h2>${flowButton('close', 'data-study-close')}</header>
@@ -19754,7 +19964,7 @@ function openStudyPlan() {
       <fieldset><legend>${tt('study.days')}</legend><div class="study-plan-weekdays">
         ${[1, 2, 3, 4, 5, 6, 0].map(day => `<label class="study-weekday"><input type="checkbox" name="weekday" value="${day}" ${!saved || saved.weekdays.includes(day) ? 'checked' : ''}> ${tt('date.weekdays').split(' ')[(day + 6) % 7]}</label>`).join('')}
       </div></fieldset>
-      <p class="hint" role="status" data-study-status></p>
+      <p class="hint" role="status" data-study-status tabindex="-1"></p>
       <details data-study-calendar><summary>${tt('study.table')}</summary><p class="hint">${tt('study.method')}</p><div data-study-results></div></details>
       <div class="bar"><button class="btn primary" type="submit">${tt('btn.save')}</button>
       </div>
@@ -19764,9 +19974,10 @@ function openStudyPlan() {
   const results = form.querySelector('[data-study-results]'), calendar = form.querySelector('details');
   const all = form.elements['all-sections'], submit = form.querySelector('[type=submit]');
   const dateInput = form.querySelector('[type=date]'), close = dialog.querySelector('[data-study-close]');
-  let draft, result, busy = false;
+  let draft, result, busy = false, conflict, notice = false;
+  const stop = form.querySelector('[data-study-stop]');
   function preview() {
-    if (busy) return;
+    if (busy || notice) return;
     const data = new FormData(form), selected = data.getAll('section');
     draft = { created: saved && saved.end === dateInput.value ? saved.created : today(), end: dateInput.value,
       sections: selected, weekdays: data.getAll('weekday').map(Number) };
@@ -19783,23 +19994,73 @@ function openStudyPlan() {
       ${[tt('study.date'), tt('study.fresh'), tt('study.review'), tt('study.reserve')].map(label => `<th scope="col">${label}</th>`).join('')}
       </tr></thead><tbody>${result.rows.map(row => `<tr><th scope="row">${studyDate(row.date)}</th><td>${row.fresh}</td><td>${row.reviews}</td><td>${row.reserve}</td></tr>`).join('')}</tbody></table>`;
   }
-  async function persist(plan) {
+  async function persist(plan, replace = false) {
     if (busy || !plusOn() || !uid || S.uid !== uid || !S.loaded.settings) return;
     busy = true;
     const controls = [close, ...form.querySelectorAll('input, button:not(:disabled)')];
     controls.forEach(control => { control.disabled = true; });
-    const doc = S.db.doc(`data/users/${S.uid}/settings`);
-    const ok = await write(async () => {
-      try { await doc.update({ studyPlan: plan }); }
-      catch (error) {
-        if (error.code !== 'not-found') throw error;
-        await doc.set({ ...S.settings, studyPlan: plan });
+    status.textContent = tt('study.saving'); status.focus();
+    let response, failure = false;
+    try {
+      if (window.NOTES_SAVE_STUDY_PLAN) response = await window.NOTES_SAVE_STUDY_PLAN(saved, plan, replace ? conflict : undefined);
+      else {
+        const doc = S.db.doc(`data/users/${uid}/settings`);
+        if (S.db.runTransaction) response = await S.db.runTransaction(async tx => {
+          const snap = await tx.get(doc), current = snap.data()?.studyPlan || null;
+          const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+          const confirmed = replace && same(conflict, current);
+          let next = plan;
+          if (saved && plan && current) {
+            next = {...current, count: plan.count};
+            for (const key of ['end', 'sections', 'weekdays']) {
+              if (same(saved[key], plan[key])) continue;
+              if (!confirmed && !same(current[key], saved[key]) && !same(current[key], plan[key])) return {conflict: true, current};
+              next[key] = plan[key];
+            }
+            if (next.end !== current.end) next.created = plan.created;
+          } else if (!confirmed && !same(current, saved) && !same(current, plan)) return {conflict: true, current};
+          tx.set(doc, {studyPlan: next}, {merge: true});
+          return {plan: next};
+        });
+        else {
+          try { await doc.update({studyPlan: plan}); }
+          catch (error) {
+            if (error.code !== 'not-found') throw error;
+            await doc.set({...S.settings, studyPlan: plan});
+          }
+          response = {plan};
+        }
       }
-    });
-    if (ok && dialog.open && S.uid === uid) { S.settings.studyPlan = plan; dialog.close(); renderTrain(); }
-    else { busy = false; controls.forEach(control => { control.disabled = false; }); preview(); }
+    } catch { failure = true; }
+    if (!dialog.open || S.uid !== uid) return;
+    if (!failure && !response?.conflict) {
+      S.settings.studyPlan = response.plan; dialog.close(); renderTrain();
+      if (!plan) toast(tt('study.stopped'));
+      return;
+    }
+    busy = false; controls.forEach(control => { control.disabled = false; });
+    if (response?.conflict) {
+      conflict = response.current; notice = true;
+      status.textContent = tt('study.conflict');
+      const actions = document.createElement('span');
+      actions.innerHTML = ` <button type="button" class="btn small">${tt('study.conflict.keep')}</button> <button type="button" class="btn small">${tt('study.conflict.reload')}</button>`;
+      status.append(actions);
+      const [keep, reload] = actions.querySelectorAll('button');
+      keep.onclick = () => persist(plan, true);
+      reload.onclick = () => {
+        S.settings.studyPlan = conflict;
+        if (history.state?.studyPlan === historyKey) window.addEventListener('popstate', openStudyPlan, {once: true});
+        else dialog.addEventListener('close', openStudyPlan, {once: true});
+        dialog.close();
+      };
+      keep.focus();
+    } else {
+      notice = true; status.textContent = tt('study.save.failed');
+      (plan ? submit : stop)?.focus();
+    }
   }
   form.onchange = event => {
+    notice = false;
     if (event.target === all && all.checked) form.querySelectorAll('[name="section"]:checked').forEach(input => { input.checked = false; });
     if (event.target.name === 'section' && event.target.checked) all.checked = false;
     preview();
@@ -19807,25 +20068,47 @@ function openStudyPlan() {
   calendar.ontoggle = preview;
   form.onsubmit = event => {
     event.preventDefault();
-    preview();
+    notice = false; preview();
     if (!submit.disabled) persist({ ...draft, count: result.total });
   };
   close.onclick = () => { if (!busy) dialog.close(); };
-  form.querySelector('[data-study-stop]')?.addEventListener('click', () => persist(null));
+  stop?.addEventListener('click', () => {
+    if (busy) return;
+    if (stop.dataset.confirm) { persist(null); return; }
+    notice = true; status.textContent = tt('study.stop.confirm');
+    stop.dataset.confirm = 'true';
+    stop.textContent = tt('study.stop.sure');
+    const cancel = document.createElement('button');
+    cancel.type = 'button'; cancel.className = 'btn small'; cancel.textContent = tt('btn.cancel');
+    cancel.onclick = () => { delete stop.dataset.confirm; stop.textContent = tt('study.stop'); notice = false; preview(); stop.focus(); };
+    status.append(' ', cancel); cancel.focus();
+  });
   dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
   dialog.addEventListener('study-refresh', preview);
-  dialog.addEventListener('close', () => { dialog.remove(); $('#study-plan-open')?.focus({ preventScroll: true }); });
+  dialog.dataset.studyHistory = historyKey;
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (history.state?.studyPlan === historyKey) { closeStudyHistory = true; history.back(); }
+    $('#study-plan-open')?.focus({preventScroll: true});
+  });
   document.body.append(dialog);
   preview();
+  history.pushState({nav: navNow(), studyPlan: historyKey}, '');
   dialog.showModal();
+  dateInput.focus({preventScroll: true});
 }
 function studyPanel(plan, result) {
   if (!plan && !hasTrainingSection()) return '';
   const label = tt(plan ? 'study.edit' : 'study.open');
+  const next = result?.rows.find(row => row.date > today() && row.fresh + row.reviews > 0);
+  const nextStep = !plan ? '' : !result ? tt('study.expired') : result.todayIds.length ? ''
+    : next ? tt(result.rows.some(row => row.date === today()) ? 'study.next.done' : 'study.next.rest', {date: studyDate(next.date)})
+    : tt(result.total > 0 && result.ready === result.total ? 'study.next.ready' : 'study.next.none');
   return `<section class="panel">${plan ? `<h3>${tt('study.heading', { date: studyDate(plan.end) })}</h3>
+    ${result?.todayIds.length ? `<div class="bar"><button class="btn primary" type="button" id="study-start">${tt('study.start', {n: result.todayIds.length})}</button></div>`
+      : nextStep ? `<p class="sub">${nextStep}</p>` : ''}
     <p class="sub" id="study-summary">${esc(studySummary(result, plan.count))}</p>` : ''}
-    <div class="bar">${result?.todayIds.length ? `<button class="btn primary" type="button" id="study-start">${tt('study.start', { n: result.todayIds.length })}</button>` : ''}
-    <button class="btn" type="button" id="study-plan-open">${label}${plusOn() ? '' : ' <span class="pro">Pro</span>'}</button></div></section>`;
+    <div class="bar"><button class="btn" type="button" id="study-plan-open">${label}${plusOn() ? '' : ' <span class="pro">Pro</span>'}</button></div></section>`;
 }
 function returnToTraining() {
   setMode('train');
@@ -19871,7 +20154,6 @@ function renderTrain() {
     }
     restoreTraining();
   }
-  if (S.train?.kind === 'study' && !plusOn()) { clearTraining(); sessionClass(); }
   if (S.train) { renderSession(root); return; }
   if (!S.loaded.notes || !S.loaded.sections || trainingRestore) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('list.loading')}</div></div>`; return; }
   const studyDialog = $('#study-plan-dialog');
@@ -19922,6 +20204,7 @@ function renderTrain() {
     </div></div>` : ''}
     <section class="panel">
       ${(h => `<h3 id="train-choice" tabindex="-1">${tt('tr.today')}${h[0]}</h3>${h[1]}`)(help(tt('tr.today.help')))}
+      ${S.studyNotice ? `<p id="study-session-notice" class="sub" role="status" tabindex="-1">${esc(S.studyNotice)}</p>` : ''}
       <div class="today">
         ${(a => ringHtml(a + total ? a / (a + total) : 0, `<div class="bignum">${total}</div>`, 'today-ring'))(answeredToday())}
         <div class="split"><span>${tt('tr.due', { n: rq.due.length })}</span><span>${tt('tr.fresh', { n: rq.fresh.length, of: savedTrainingSetting('newPerDay') ?? 10 })} <span class="hint">${tt('tr.fresh.total', { n: rq.freshTotal })}</span></span>${(f => `<span class="ahead" id="ahead">${tt('tr.ahead', { tomorrow: f.tomorrow, week: f.week })}</span>`)(dueAhead())}${total ? `<span class="eta" id="eta">${tt('tr.eta', { n: etaMin(total) })}</span>` : ''}</div>
@@ -20066,7 +20349,7 @@ function startNoteTraining(note, anchor) {
 }
 function startSession(ids, kind, label) {
   if (!ids.length) return;
-  trainingRestore = null;
+  trainingRestore = null; S.studyNotice = '';
   S.train = { ...(kind === 'study' ? { studyDate: today() } : {}), queue: ids.slice(), i: 0, kind, label, shown: false, results: new Map(), exactMisses: new Set(), done: false, total: ids.length };
   setMode('train'); focusTraining();
 }
@@ -20117,7 +20400,13 @@ function renderSession(root) {
   clearTimeout(T.exactAdvance);
   if (T.kind === 'study') {
     const plan = activeStudySession(T);
-    if (!plan) { clearTraining(); sessionClass(); renderTrain(); return; }
+    if (!plan) {
+      const saved = savedStudyPlan();
+      S.studyNotice = tt(!saved ? 'study.session.stopped' : !plusOn() ? 'study.session.pro' : 'study.session.ended');
+      clearTraining(); sessionClass(); renderTrain();
+      $('#study-session-notice')?.focus();
+      return;
+    }
     while (T.i < T.queue.length) {
       const cid = T.queue[T.i];
       if (studySessionCard(T, cid, plan)) break;
@@ -20149,7 +20438,7 @@ function renderSession(root) {
     <div class="sbar"><button class="btn" id="s-end">${tt('tr.end')}</button><div class="track"><i style="--w:${Math.round(100 * answered / T.total)}%"></i></div><span class="count">${Math.min(answered + 1, T.total)} / ${T.total}</span><span class="streak" id="session-streak" title="${tt('streak.title', { n: stk })}"${stk ? '' : ' hidden'}>${FLAME_ICO}<b>${stk}</b></span></div>
     ${sessionAside()}
     <div class="card"${scAttr(n.section)}>
-      <div class="eyebrow" >${esc(S.sections.get(n.section)?.title || '')} ${missedExact ? '' : cz || rev ? cardPill(id) : srsPill(id)}${T.results.get(id) === 1 && !missedExact ? `<span class="pill u-again" >${tt('tr.again')}</span>` : ''}${S.canWrite ? `<button class="drop-card" id="drop-card" title="${tt('tr.drop.title')}">${tt('bulk.ref.on')}</button>` : ''}</div>
+      <div class="eyebrow" >${esc(S.sections.get(n.section)?.title || '')} ${missedExact ? '' : cz || rev ? cardPill(id) : srsPill(id)}${T.results.get(id) === 1 && !missedExact ? `<span class="pill u-again" >${tt('tr.again')}</span>` : ''}${S.canWrite && canManageTraining(n) ? `<button class="drop-card" id="drop-card" title="${tt('tr.drop.title')}">${tt('bulk.ref.on')}</button>` : ''}</div>
       ${rev ? `<p class="hint rev-hint">${tt('tr.rev.hint')}</p><div class="ans md rev-q" id="ans">${renderMd(n.body)}</div>${T.shown ? `<div class="q rev-a">${softBreaks(n.title)}</div>` : ''}`
         : `<div class="q">${softBreaks(n.title)}${S.canWrite ? ` <button class="t-edit-btn" id="t-edit-btn" title="${tt('tr.edit.title')}">${tt('tr.edit')}</button>` : ''}</div>`}
       ${S.canWrite ? tagRowHtml(n.id, 'train') : ''}
@@ -20187,7 +20476,7 @@ function renderSession(root) {
   }
   $('#s-end').onclick = () => { T.done = true; renderSession(root); focusTraining(); };
   wireTrainEdit(root, n);
-  const isCurrent = () => S.mode === 'train' && S.train === T && !T.done && T.i === attempt && T.queue[attempt] === id;
+  const isCurrent = () => S.mode === 'train' && S.train === T && !T.dropPending && !T.done && T.i === attempt && T.queue[attempt] === id;
   const reveal = (check = false) => {
     if (!isCurrent() || T.shown) return;
     if (T.kind === 'study' && !activeStudySession(T)) { renderSession(root); return; }
@@ -20252,15 +20541,26 @@ function wireTrainEdit(root, n) {
   $('#t-edit-btn') && ($('#t-edit-btn').onclick = startTrainEdit);
   $('#ans') && S.canWrite && ($('#ans').ondblclick = e => { if (!e.target.closest('a, input, button')) { getSelection().removeAllRanges(); startTrainEdit(); } });
 }
-function dropCurrent() {   // вся заметка — вне тренировки (и все её пропуски)
-  const T = S.train; const id = T.queue[T.i]; if (!id) return;
-  const nid = baseId(id), rest = [...new Set(T.queue.filter((x, k) => k >= T.i && baseId(x) === nid))];
-  T.total = Math.max(0, T.total - rest.filter(x => !T.results.has(x)).length);
-  T.queue = T.queue.filter((x, k) => k < T.i || baseId(x) !== nid);
-  T.removed = (T.removed || []).concat(nid);
+async function dropCurrent() {
+  const T = S.train, id = T?.queue[T.i], button = $('#drop-card');
+  if (!id || T.dropPending) return;
+  const nid = baseId(id), cursor = T.i;
+  T.dropPending = true;
+  if (button) button.disabled = true;
+  const ok = await setRef(nid, true);
+  T.dropPending = false;
+  if (S.train !== T || T.i !== cursor) return;
+  if (!ok) {
+    if (button?.isConnected) { button.disabled = false; button.focus(); }
+    return;
+  }
+  const rest = [...new Set(T.queue.filter((x, k) => k >= cursor && baseId(x) === nid))];
+  T.total = Math.max(T.results.size, T.total - rest.filter(x => !T.results.has(x)).length);
+  T.queue = T.queue.filter((x, k) => k < cursor || baseId(x) !== nid);
+  T.removed = [...new Set([...(T.removed || []), nid])];
   T.shown = false;
   renderSession($('#train'));
-  setRef(nid, true, true);
+  focusTraining();
 }
 // стадия одной карточки (для карточки-пропуска в тренировке)
 function cardPill(cid) {
@@ -20398,7 +20698,7 @@ async function flushTrainingWrites() {
 window.addEventListener('online', flushTrainingWrites);
 function gradeCurrent(g) {
   const T = S.train;
-  if (!T || T.done || !T.shown) return;
+  if (!T || T.dropPending || T.done || !T.shown) return;
   if (T.kind === 'study' && !activeStudySession(T)) { renderSession($('#train')); return; }
   const id = T.queue[T.i]; if (!id) return;
   if (!T.exactMisses.has(id)) recordSessionGrade(T, id, g);
@@ -20455,7 +20755,13 @@ function renderSummary(root) {
   refreshScheduleChanges();
   $('#again') && ($('#again').onclick = () => startSession(shuffle(missed.concat(shaky)), 'free', tt('tr.s.mistakes')));
   $('#done').onclick = () => { clearTraining(); sessionClass(); renderTrain(); focusTraining(); };
-  root.querySelectorAll('[data-unref]').forEach(b => b.onclick = async () => { await setRef(b.dataset.unref, false); renderSummary(root); });
+  root.querySelectorAll('[data-unref]').forEach(b => b.onclick = async () => { const id = b.dataset.unref;
+    if (b.disabled) return;
+    b.disabled = true;
+    const ok = await setRef(id, false);
+    if (S.train !== T) return;
+    if (ok) { renderSummary(root); $('#train-summary-title')?.focus(); }
+    else { b.disabled = false; b.focus(); } });
   root.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openTrainingNote(b));
 }
 document.addEventListener('keydown', e => {
@@ -20612,7 +20918,7 @@ function progressHtml() {
     ${(() => { const ex = sortedNotes().filter(n => n.ref && hasTrainingAnswer(n)), H = help(tt('pr.ex.help')); return `<details class="panel" id="ex-panel" ${S.exOpen ? 'open' : ''}>
       <summary>${tt('pr.ex')}${H[0]} <span>· ${tt('cards.n', { n: ex.length })}</span></summary>
       ${H[1]}
-      ${ex.length ? `<ul class="excluded">${ex.map(n => `<li><span class="nm">${esc(n.title)}<small>${esc(secPath(n.section))}</small></span>${S.canWrite ? `<button class="btn" data-unref="${esc(n.id)}">${tt('btn.undo')}</button>` : ''}</li>`).join('')}</ul>` : `<div class="empty-state">${tt('pr.ex.none')}</div>`}
+      ${ex.length ? `<ul class="excluded">${ex.map(n => `<li><span class="nm">${esc(n.title)}<small>${esc(secPath(n.section))}</small></span>${S.canWrite && canManageTraining(n) ? `<button class="btn" data-unref="${esc(n.id)}">${tt('btn.undo')}</button>` : ''}</li>`).join('')}</ul>` : `<div class="empty-state">${tt('pr.ex.none')}</div>`}
     </details>`; })()}
   `;
 }
@@ -20961,7 +21267,7 @@ const srsCol = () => S.db.doc(`data/users/${S.uid}/srs`).collection('cards');
 // Заметку правят или удаляют на другом устройстве, пока идёт сессия: карточка на экране обновляется (показанный ответ остаётся показанным),
 // удалённая — пропускается с подсказкой. Пока человек сам правит карточку или вводит тег — экран не трогаем.
 function refreshSession() {
-  const T = S.train; if (!T || T.done || S.editing || S.tagEdit) return;
+  const T = S.train; if (!T || T.done || T.dropPending || S.editing || S.tagEdit) return;
   const id = T.queue[T.i]; if (id == null) return;
   const n = noteOfCard(id);
   if (!n) { toast(tt('tr.gone')); renderSession($('#train')); return; }
@@ -21427,7 +21733,13 @@ async function boot() {
   watchTrashBranches(db, S.uid);
   watchBackup();
   if (S.uid) {
-    srsCol().onSnapshot(snap => { S.srs = new Map(snap.docs.map(d => [d.id, d.data()])); S.loaded.srs = true; rerender(); },
+    srsCol().onSnapshot(snap => {
+      S.srs = new Map(snap.docs.map(d => [d.id, d.data()]));
+      for (const [id, before] of progressWrites) {
+        if (before) S.srs.set(id, before); else S.srs.delete(id);
+      }
+      S.loaded.srs = true; rerender();
+    },
       () => { S.loaded.srs = true; if (trainingRestore) rerender(); });
     logCol().onSnapshot(snap => {
       S.srsLogRaw = new Map(snap.docs.map(d => [d.id, d.data()]));
@@ -21470,7 +21782,7 @@ function navStart() {
 }
 // «назад» в самой первой записи истории уходит с сайта, даже когда открыто окно: пока что-то открыто, ставим позади него защитную запись
 // (back закрывает окно и возвращает запись); закрыли окно кнопкой — защитную молча убираем
-const layerOpen = () => !!($('#trash-purge-dialog[open], #image-quota-dialog[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
+const layerOpen = () => !!($('#trash-purge-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
 // Chrome умеет закрывать окна жестом «назад» без записей истории — CloseWatcher: нет анимации возврата, окно закрывается сразу;
 // без него (Safari, Firefox, старый Chrome) остаётся защитная запись
 function cwSync(open) {
@@ -21487,9 +21799,10 @@ function cwSync(open) {
 function guardCheck() {
   if (!NAV.ready || NAV.popping) return;
   const hs = history.state, open = layerOpen();
+  if (hs?.studyPlan || closeStudyHistory) return;
   // Переход по истории Chromium может обойти CloseWatcher. Пока открыта форма
   // шаблона, на первой странице подстраховываем введённый текст записью истории.
-  if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #image-quota-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
+  if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
@@ -21498,6 +21811,8 @@ function guardCheck() {
 new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'), { attributes: true, attributeFilter: ['class'] });
 // something "on top" (menu, help, editor, selection) is closed by back instead of leaving the note
 function closeTopLayer() {
+  const study = $('#study-plan-dialog[open]');
+  if (study) { study.querySelector('[data-study-close]').click(); return true; }
   const preview = $('#share-preview[open]');
   if (preview) { $('#share-preview-back').click(); return true; }
   const confirmDialog = $('#trash-purge-dialog[open], #image-quota-dialog[open]');
@@ -21519,9 +21834,22 @@ function closeTopLayer() {
   return false;
 }
 window.addEventListener('popstate', e => {
+  if (closeStudyHistory) { closeStudyHistory = false; return; }
+  const study = $('#study-plan-dialog[open]');
+  if (study) {
+    const close = study.querySelector('[data-study-close]');
+    if (close.disabled) history.pushState({nav: navNow(), studyPlan: study.dataset.studyHistory}, '');
+    else study.close();
+    return;
+  }
+  if (e.state?.studyPlan) return;
   const preview = $('#share-preview[open]');
   if (preview) { preview.close(); return; }
-  if (e.state?.sharePreview && $('#share-preview-open')) { $('#share-preview-open').click(); return; }
+  if (e.state?.sharePreview) {
+    const trigger = $('#share-preview-open');
+    if (trigger?.dataset.previewKey === e.state.sharePreview) trigger.click();
+    return;
+  }
   const terms = $('#plan-terms');
   const sources = '#plan-ov:not([hidden]) #plan-terms-link, #plan-panel[open] #plan-settings-terms-link';
   const link = document.getElementById(terms?.dataset.source || e.state?.planTerms || '');
