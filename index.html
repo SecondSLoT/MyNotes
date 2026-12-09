@@ -3448,6 +3448,7 @@ dialog.action-confirm-sheet{box-sizing:border-box;margin:auto;width:min(440px,ca
 .action-confirm-sheet::backdrop{background:rgba(0,0,0,.45)}
 .action-confirm-sheet h2{margin:0 0 14px;overflow-wrap:anywhere}
 .action-confirm-sheet .bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#image-quota-dialog button[value="ok"]{background:transparent}
 .bulk-sections{margin:0;padding:2px 10px 6px 26px;max-height:min(24vh,140px);overflow:auto;overflow-wrap:anywhere;color:var(--muted);font-size:13px}
 .bulkbar .btn{padding:4px 10px;font-size:13px}
 .bulkbar .bcount{font-size:13px;margin-right:auto;color:var(--ink)}
@@ -6844,8 +6845,8 @@ function showImageQuotaWarning(anchor = document.activeElement) {
     <h2 id="image-quota-title">${tt('img.quota.title')}</h2>
     <p id="image-quota-description">${tt('img.quota.help', {size: fmtBytes(plan.proBytes ?? 2147483648)})}</p>
     <div class="bar">
-      <button class="btn primary" value="ok" autofocus>${tt('btn.ok')}</button>
-      <button class="btn" value="pro">${tt('st.more')}</button>
+      <button class="btn" value="ok" autofocus>${tt('btn.ok')}</button>
+      <button class="btn primary" value="pro">${tt('st.more')}</button>
     </div>
   </form>`;
   dialog.addEventListener('keydown', e => e.stopPropagation());
@@ -17725,21 +17726,26 @@ function invoiceHtml() {
   if (!invoice) return '';
   const checked = invoice.checkedAt ? new Date(invoice.checkedAt).toLocaleString('ru-RU', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
   const retry = invoice.error || !['paid', 'refunded', 'failed', 'expired'].includes(invoice.status);
-  return `<div class="field" id="invoice-status"><p role="status">${tt('pay.invoice', {inv: Number(invoice.inv)})} · ${invoiceLabel(invoice)}</p>
+  return `<div class="field" id="invoice-status"><p id="invoice-result" role="status" tabindex="-1">${tt('pay.invoice', {inv: Number(invoice.inv)})} · ${invoiceLabel(invoice)}</p>
     ${checked ? `<small class="hint">${tt('pay.checked', {time: esc(checked)})}</small>` : ''}
-    ${retry ? `<button type="button" class="btn" data-check-pay>${tt('pay.retry')}</button>` : ''}
-    ${invoice.origin?.kind === 'notes' && invoice.status === 'paid' ? `<button class="btn" type="button" data-pay-note>${tt('pay.continue.note')}</button>` : ''}</div>`;
+    ${retry ? `<button type="button" class="btn" id="check-pay">${tt('pay.retry')}</button>` : ''}
+    ${invoice.origin?.kind === 'notes' && invoice.status === 'paid' ? `<button class="btn" type="button" id="pay-note">${tt('pay.continue.note')}</button>` : ''}</div>`;
 }
 function wireInvoice() {
-  const retry = $('[data-check-pay]');
+  const retry = $('#check-pay');
   if (retry) retry.onclick = () => checkInvoice(true);
-  const note = $('[data-pay-note]');
+  const note = $('#pay-note');
   if (note) note.onclick = () => { setMode('lib'); newNote(); };
 }
 function refreshInvoice() {
   const old = $('#invoice-status');
-  if (old) { const focused = old.contains(document.activeElement); old.outerHTML = invoiceHtml(); wireInvoice();
-    if (focused) ($('[data-check-pay]') || $('#plan-panel summary'))?.focus({preventScroll:true}); }
+  if (!old) return;
+  const focused = old.contains(document.activeElement) && document.activeElement.id;
+  old.outerHTML = invoiceHtml(); wireInvoice();
+  if (focused) restoreInvoiceFocus(focused);
+}
+function restoreInvoiceFocus(id) {
+  (document.getElementById(id) || $('#invoice-result'))?.focus({preventScroll: true});
 }
 function offerPaidFile(item) {
   const E = S.editing, origin = item.origin;
@@ -17787,7 +17793,9 @@ function restorePaymentOrigin() {
     else if (!origin.id) { newNote(); if (S.editing) origin.key = S.editing.newDraftKey; }
     if (invoice.status === 'paid') offerPaidFile(invoice);
   } else if (origin.kind === 'settings') {
-    S.planOpen = true; setMode('prog'); $('#plan-panel summary')?.focus();
+    S.planOpen = true; setMode('prog');
+    const target = invoice.cancelled ? $('#invoice-result') : $('#plan-panel summary');
+    target?.focus();
   } else if (origin.kind === 'notes') {
     setMode('lib');
     if (S.sections.has(origin.section)) selectSection(origin.section);
@@ -20680,6 +20688,7 @@ let renderedDataPanel = null;
 function renderProg() {
   const root = $('#prog');
   const focused = document.activeElement;
+  const invoiceFocus = focused?.closest('#invoice-status') && focused.id;
   const tagsFocus = focused?.closest('#tags-panel') && (focused.id
     ? { selector: '#' + CSS.escape(focused.id), range: focused.matches('input') ? [focused.selectionStart, focused.selectionEnd] : null }
     : ['cancel', 'del-yes', 'rename', 'del', 'filter'].map(key => {
@@ -20754,6 +20763,7 @@ function renderProg() {
     const target = root.querySelector(settingSelector) || root.querySelector('#look-panel [data-look-theme][aria-pressed="true"]');
     target?.focus({preventScroll: true});
   }
+  if (invoiceFocus) restoreInvoiceFocus(invoiceFocus);
   if (sessionFocus) root.querySelector('#acc-sessions ' + sessionFocus)?.focus({ preventScroll: true });
   if (backupFocus) document.getElementById(backupFocus)?.focus({ preventScroll: true });
   $('#set-form').onsubmit = async e => {
