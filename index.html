@@ -244,7 +244,7 @@ window.STR = {
 
   // ===== Плашки: тариф, синхронизация
   'auto.on': 'Автопродление включено',
-  'auto.off': 'Автопродление отключено. Pro действует до {date}, больше ничего не спишем',
+  'auto.off': 'Автопродление отключено. Новых запросов на списание не будет',
   'planbar.auto.month': '<b>Pro продлится автоматически {date} около 10:00 по Москве:</b> спишем {sum} за следующий месяц\n    с карты, которой ты оплачивал Pro. Если продлевать не нужно — отключи автопродление до этого дня, оплаченный срок останется',
   'planbar.auto.year': '<b>Pro продлится автоматически {date} около 10:00 по Москве:</b> спишем {sum} за следующий год\n    с карты, которой ты оплачивал Pro. Если продлевать не нужно — отключи автопродление до этого дня, оплаченный срок останется',
   'planbar.end.paid': '<b>Pro закончится {date}.</b> Потом вернутся ограничения бесплатной версии: до {notes} заметок,\n    {sections} разделов и {size} на заметки и файлы. Всё, что уже есть, останется, просто создать новое сверх лимита не получится',
@@ -1272,12 +1272,30 @@ window.STR = {
   'pay.via.once': 'Разовая оплата через Robokassa, без автоматических списаний',
   'pay.going': 'Открываем оплату…',
   'pay.offer': 'Оплачивая, принимаешь условия <a href="/offer.html" target="_blank" rel="noopener">оферты</a>',
-  'pay.failed': 'Оплата не прошла — деньги не списаны. Попробовать ещё раз можно в «Настройки → Тариф»',
+  'pay.draft.error': 'Не удалось сохранить черновик на устройстве. Текст остался в редакторе. Освободи место и повтори',
+  'pay.invoice': 'Счёт №{inv}',
+  'pay.checked': 'Последняя проверка — {time}',
+  'pay.wait': 'Касса ещё не подтвердила оплату',
+  'pay.cancel': 'Оплата отменена в кассе',
+  'pay.unavailable': 'Пока не удалось проверить оплату',
+  'pay.refund': 'Деньги по этому счёту возвращены',
+  'pay.confirmed': 'Оплата подтверждена',
+  'pay.retry': 'Проверить оплату',
+  'pay.continue.note': 'Продолжить создание заметки',
+  'renew.wait.on': 'Включаем автопродление…',
+  'renew.wait.off': 'Отключаем автопродление…',
+  'renew.pending': 'Счёт №{inv} отправлен в кассу. Списание ещё обрабатывается',
+  'renew.failed': 'Списание по счёту №{inv} не прошло',
+  'renew.retry': 'Следующая попытка — {date} около 10:00 по Москве',
+  'renew.last': 'Новых попыток по этому продлению не запланировано',
+  'renew.until': 'Оплаченный срок — до {date}',
+  'renew.paid': 'Списание по счёту №{inv} подтверждено',
+  'renew.manage': 'Управлять автопродлением',
+  'pay.failed': 'Оплата не прошла. Попробовать ещё раз можно в «Настройки → Тариф»',
   'pay.checking': 'Спасибо! Проверяю оплату…',
 
   // ===== Тарифы: окно «в Pro», панель «Тариф»
   'pay.ok': 'Оплата прошла — Pro до {date}. Спасибо!',
-  'pay.pending': 'Оплата ещё обрабатывается — Pro включится в течение нескольких минут. Если не включится, напиши на {email}',
   'size.gb': '{n} ГБ',
   'plan.notes.left': 'В бесплатной версии осталось заметок: {n} из {limit}',
   'plan.limit.notes': 'Достигнут лимит в {n} {n|заметку|заметки|заметок}',
@@ -1312,8 +1330,8 @@ window.STR = {
   'plan.sub.until': 'Pro до {date}',
   'plan.sub.free': 'бесплатный',
   'plan.title': 'Тариф',
-  'plan.auto.on.month': '<b>Автопродление включено:</b> {date} около 10:00 по Москве спишем {sum} за следующий месяц с карты, которой ты оплачивал Pro. За 3 дня напомним здесь же',
-  'plan.auto.on.year': '<b>Автопродление включено:</b> {date} около 10:00 по Москве спишем {sum} за следующий год с карты, которой ты оплачивал Pro. За 3 дня напомним здесь же',
+  'plan.auto.on.month': '<b>Автопродление включено:</b> {date} около 10:00 по Москве спишем {sum} за следующий месяц с карты, которой ты оплачивал Pro. За сутки напомним здесь же',
+  'plan.auto.on.year': '<b>Автопродление включено:</b> {date} около 10:00 по Москве спишем {sum} за следующий год с карты, которой ты оплачивал Pro. За сутки напомним здесь же',
   'plan.auto.off': 'Отключить автопродление',
   'plan.price.notice': '<b>Цена Pro изменилась:</b> теперь {now}. Без твоего согласия новую сумму не спишем, поэтому автопродление по прежней цене ({old}) отключится перед ближайшим списанием начиная с {date}; оплаченный срок сохранится. Продлевать по новой цене — включи автопродление снова, отметив согласие',
   'planbar.price': '<b>Автопродление отключится {date}:</b> цена Pro изменилась, по прежней цене ({old}) больше не списываем. Pro действует до {until}; продлить по новой цене ({now}) можно в «Настройки → Тариф»',
@@ -4790,7 +4808,7 @@ const store = {
   set(k, v) {
     if (k.startsWith('draft.') && (tempSession() || protectedDrafts?.has(k))) return protectedDrafts.put(k, v);
     if (tempSession()) { temporaryPrefs.set(k, v); return; }
-    try { localStorage.setItem('aw.' + k, JSON.stringify(v)); } catch {}
+    try { localStorage.setItem('aw.' + k, JSON.stringify(v)); return true; } catch { return false; }
   },
 };
 
@@ -7775,6 +7793,7 @@ const softBreaks = t => esc(t).replace(/[A-Za-z0-9_.]{16,}/g, w => w.replace(/([
 function sessionClass() { document.body.classList.toggle('in-session', S.mode === 'train' && !!S.train && !S.train.done); }
 function setMode(m) {
   const openingSettings = m === 'prog' && S.mode !== 'prog';
+  if (m !== 'prog' && S.mode === 'prog' && checkout?.kind === 'settings') checkout = null;
   if (m !== 'train' && S.creatingTrainingExample) S.creatingTrainingExample.start = false;
   if (m !== 'prog') S.noteSignoutAsk = S.voiceSignoutAsk = false;
   delete document.documentElement.dataset.boot;
@@ -13186,7 +13205,7 @@ function saveDraft(E) {
   const d = E.draft;
   const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey);
   if (E.clipId && !tempSession() && !protectedDrafts?.has(draftKey(key))) {
-    window.NOTES_CLIPPER.save(E.clipId, S.uid, d); return;
+    return window.NOTES_CLIPPER.save(E.clipId, S.uid, d);
   }
   if (dailyUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
   const protectedWrite = tempSession() || protectedDrafts?.has(draftKey(key));
@@ -13215,6 +13234,7 @@ window.NOTES_LOCAL_CLEAR = function (keepNoteWrites) {
   voicePlaying?.();
   window.NOTES_CLIPPER?.clear();
   $('#tpl-overlay')?.remove();
+  if (S.uid) { try { sessionStorage.removeItem('invoice.' + S.uid); localStorage.removeItem('aw.invoice.' + S.uid); } catch {} }
   const conflictPrefix = S.uid ? noteSyncConflictPrefix() : '';
   try {
     for (const key of Object.keys(localStorage)) {
@@ -17499,6 +17519,7 @@ function payHtml(primary, { noAuto = false, compact = false, inSettings = false 
     <button class="btn${primary ? ' primary' : ''}" type="button" data-pay="year">${tt(P.pro ? 'pay.extend.year' : compact ? 'pay.compact.year' : 'pay.year', { price: rub(p.year) })} <span class="save">−${yearSave(p)}%</span></button></div>
     ${P.recurringReady && !P.autorenew && !noAuto ? `<label class="pay-auto"><input type="checkbox" id="pay-auto"><span>${tt('pay.auto.agree')}</span></label>
       <p class="pay-auto-info">${compact ? tt(inSettings ? 'pay.auto.short.settings' : 'pay.auto.short') : tt('pay.auto.info', { month: rub(p.month), year: rub(p.year) })}</p>` : ''}
+    <p class="hint" data-pay-feedback role="status" tabindex="-1" hidden></p>
     <p class="hint pay-offer">${inSettings || (compact && P.recurringReady) ? '' : tt(P.recurringReady ? 'pay.via' : 'pay.via.once') + '. '}${tt('pay.offer')}</p>`;
 }
 function proOfferHtml({ termsId, primary, showPayment = true, trial = '', inSettings = false }) {
@@ -17506,37 +17527,202 @@ function proOfferHtml({ termsId, primary, showPayment = true, trial = '', inSett
     ${trial}${showPayment ? payHtml(primary, { compact: true, inSettings }) : ''}`;
 }
 // ушли со страницы (оплата, вход) и вернулись «назад»: браузер достаёт страницу из кэша (bfcache) как была — с нажатой кнопкой; вернуть её
-function onBackRestore(fn) { addEventListener('pageshow', function h(e) { if (!e.persisted) return; removeEventListener('pageshow', h); fn(); }); }
-function wirePay(root) {
-  root.querySelectorAll('[data-pay]').forEach(b => b.onclick = async () => {
-    // нажатая кнопка — «Открываем оплату…» и не бледнеет, вторая — неактивна: видно, какой срок выбран
-    const label = b.innerHTML; b.classList.add('busy'); b.textContent = tt('pay.going');
-    root.querySelectorAll('[data-pay]').forEach(x => x.disabled = true);
-    const undo = () => { b.classList.remove('busy'); b.innerHTML = label; root.querySelectorAll('[data-pay]').forEach(x => x.disabled = false); };
-    onBackRestore(undo);
+function onBackRestore(fn) {
+  function restored(e) {
+    if (!e.persisted) return;
+    removeEventListener('pageshow', restored); fn();
+  }
+  addEventListener('pageshow', restored);
+  return () => removeEventListener('pageshow', restored);
+}
+// Храним номер счёта отдельно для каждого аккаунта. Во временной сессии — только в этой вкладке.
+function invoiceStore(value) {
+  const key = 'invoice.' + S.uid;
+  const temporary = tempSession();
+  try {
+    if (value === undefined) {
+      const current = JSON.parse(sessionStorage.getItem(key));
+      return current || (temporary ? null : store.get(key, null));
+    }
+    sessionStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    if (temporary) return value === undefined ? null : false;
+    return value === undefined ? store.get(key, null) : store.set(key, value);
+  }
+  if (!temporary) store.set(key, value);
+  return true;
+}
+let checkout = null, invoice = null, invoiceTimer, checkingInvoice = false;
+function wirePay(root, kind = 'settings') {
+  const settings = kind === 'settings';
+  const active = request => checkout === request && (settings ? S.mode === 'prog' && $('#plan-panel')?.open : request.button.isConnected && !root.hidden);
+  function paint(request, message = '') {
+    const panel = settings ? $('#plan-panel') : root;
+    if (!panel) return;
+    for (const button of panel.querySelectorAll('[data-pay]')) {
+      button.disabled = !!request;
+      if (request && button.dataset.pay === request.period) {
+        button.dataset.label ??= button.innerHTML;
+        button.textContent = tt('pay.going'); button.classList.add('busy');
+      } else if (button.dataset.label) {
+        button.innerHTML = button.dataset.label; delete button.dataset.label; button.classList.remove('busy');
+      }
+    }
+    const agree = panel.querySelector('#pay-auto');
+    if (agree && request) agree.checked = request.agree;
+    if (agree) agree.disabled = !!request;
+    const status = panel.querySelector('[data-pay-feedback]');
+    if (status) { status.textContent = message; status.hidden = !message; }
+    return status;
+  }
+  if (checkout && settings && checkout.kind === kind) paint(checkout, tt('pay.going'));
+  root.querySelectorAll('[data-pay]').forEach(button => button.onclick = async () => {
+    if (checkout && checkout.kind === kind && active(checkout)) return;
+    const request = checkout = { button, kind, period: button.dataset.pay, agree: !!root.querySelector('#pay-auto')?.checked };
+    paint(request, tt('pay.going'))?.focus({preventScroll: true});
+    const removeRestore = onBackRestore(() => {
+      paint(null);
+      if (request.inv && request.inv === invoice?.inv) checkInvoice();
+    });
     try {
-      const r = await window.NOTES_PAY(b.dataset.pay, !!root.querySelector('#pay-auto')?.checked);
-      store.set('payStart', { until: S.plan?.until || '', at: Date.now() });   // вернёмся с оплаты — ждём, пока срок сдвинется
-      location.href = r.url;
-    } catch (e) { undo(); toast(tt('err.failed', { why: e?.message || e })); }
+      const r = await window.NOTES_PAY(request.period, request.agree);
+      if (!active(request)) return;
+      const E = S.editing;
+      const origin = { kind, section: S.section };
+      if (E) {
+        Object.assign(origin, {edit: S.mode === 'lib', id: E.id, clip: !!E.clipId, dailyId: E.dailyId,
+          key: E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey)});
+        E.sync?.();
+        const saved = E.live ? await liveFlush(E) : await saveDraft(E);
+        if (saved === false) throw new Error(tt('pay.draft.error'));
+        if (S.editing !== E) return;
+      }
+      if (!active(request)) return;
+      invoice = { inv: r.inv, status: 'new', origin };
+      if (!invoiceStore(invoice)) throw new Error(E ? tt('pay.draft.error') : tt('pay.unavailable'));
+      history.replaceState({ ...history.state, checkoutInv: r.inv }, '');
+      location.assign(r.url);
+      request.inv = r.inv;
+    } catch (e) {
+      if (!active(request)) return;
+      const panel = settings ? $('#plan-panel') : root;
+      paint(null, e?.message || tt('pay.unavailable'));
+      const agree = panel.querySelector('#pay-auto');
+      if (agree) agree.checked = request.agree;
+      panel.querySelector('[data-pay="' + request.period + '"]')?.focus({preventScroll: true});
+    } finally {
+      if (!request.inv) removeRestore();
+      if (checkout === request) checkout = null;
+    }
   });
 }
-// вернулись со страницы оплаты (?pay=ok / ?pay=fail): Pro включает уведомление Robokassa — подождать его
-async function payReturn() {
-  const q = new URLSearchParams(location.search), r = q.get('pay'); if (!r) return;
-  q.delete('pay'); history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
-  if (r !== 'ok') { toast(tt('pay.failed')); return; }
-  const start = store.get('payStart', null); store.set('payStart', null);
-  toast(tt('pay.checking'));
-  for (let i = 0; i < 20; i++) {
-    try { S.plan = await window.NOTES_PLAN(); } catch {}
-    if (S.plan?.pro && S.plan.source === 'paid' && (!start || S.plan.until !== start.until)) {
-      renderPlanBar(); if (S.mode === 'prog') renderProg();
-      toast(tt('pay.ok', { date: planDate(S.plan.until) })); return;
+function invoiceLabel(item) {
+  if (item.error) return tt('pay.unavailable');
+  if (item.status === 'paid') return tt('pay.confirmed');
+  if (item.status === 'refunded') return tt('pay.refund');
+  if (item.status === 'failed' || item.status === 'expired') return tt('pay.failed');
+  return item.cancelled ? tt('pay.cancel') : tt('pay.wait');
+}
+function invoiceHtml() {
+  if (!invoice) return '';
+  const checked = invoice.checkedAt ? new Date(invoice.checkedAt).toLocaleString('ru-RU', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+  const retry = invoice.error || !['paid', 'refunded', 'failed', 'expired'].includes(invoice.status);
+  return `<div class="field" id="invoice-status"><p role="status">${tt('pay.invoice', {inv: Number(invoice.inv)})} · ${invoiceLabel(invoice)}</p>
+    ${checked ? `<small class="hint">${tt('pay.checked', {time: esc(checked)})}</small>` : ''}
+    ${retry ? `<button type="button" class="btn" data-check-pay>${tt('pay.retry')}</button>` : ''}
+    ${invoice.origin?.kind === 'notes' && invoice.status === 'paid' ? `<button class="btn" type="button" data-pay-note>${tt('pay.continue.note')}</button>` : ''}</div>`;
+}
+function wireInvoice() {
+  const retry = $('[data-check-pay]');
+  if (retry) retry.onclick = () => checkInvoice(true);
+  const note = $('[data-pay-note]');
+  if (note) note.onclick = () => { setMode('lib'); newNote(); };
+}
+function refreshInvoice() {
+  const old = $('#invoice-status');
+  if (old) { const focused = old.contains(document.activeElement); old.outerHTML = invoiceHtml(); wireInvoice();
+    if (focused) ($('[data-check-pay]') || $('#plan-panel summary'))?.focus({preventScroll:true}); }
+}
+function offerPaidFile(item) {
+  const E = S.editing, origin = item.origin;
+  if (origin?.kind !== 'pdf' || !E || !S.plan?.pro || (E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey)) !== origin.key || E.attachment) return;
+  E.attachment = {choose: true, position: attachmentPosition(E)}; renderAttachmentStatus(E);
+}
+async function checkInvoice(manual = false, tries = 0) {
+  const item = invoice;
+  if (!item || checkingInvoice || !window.NOTES_PAY_STATUS) return;
+  checkingInvoice = true; clearTimeout(invoiceTimer);
+  const wasPaid = item.status === 'paid';
+  try {
+    const result = await window.NOTES_PAY_STATUS(item.inv);
+    if (invoice !== item) return;
+    if (result.status === 'paid') {
+      if (!await loadPlan()) throw new Error();
+      offerPaidFile(item);
+      if (manual || !wasPaid) {
+        const action = item.origin?.kind === 'notes' && S.mode === 'lib' && !S.editing ?
+          {label: tt('pay.continue.note'), fn: () => newNote(), returnFocus: $('#new-note')} : null;
+        toast(S.plan?.pro ? tt('pay.ok', {date: planDate(S.plan.until)}) : tt('pay.confirmed'), action);
+      }
     }
-    await new Promise(res => setTimeout(res, 1500));
+    item.status = result.status; item.error = false;
+  } catch { item.error = true; }
+  finally { checkingInvoice = false; }
+  if (invoice !== item) return;
+  item.checkedAt = Date.now(); invoiceStore(item); refreshInvoice();
+  if ((item.error || item.status === 'new') && !item.cancelled && tries < 40)
+    invoiceTimer = setTimeout(() => checkInvoice(false, tries + 1), tries < 20 ? 1500 : 60000);
+}
+function restorePaymentOrigin() {
+  const origin = invoice?.origin;
+  if (!origin || !S.restorePay || !S.loaded.notes || !S.loaded.sections || !S.loaded.trainPlan) return;
+  S.restorePay = false;
+  if (S.editing) return;
+  if (origin.edit) {
+    setMode('lib');
+    const d = getDraft(origin.key);
+    if (origin.clip && window.NOTES_CLIPPER?.pending()) { openClip().then(() => { if (invoice?.status === 'paid') offerPaidFile(invoice); }); return; }
+    if (origin.id && S.notes.has(origin.id)) {
+      selectSection(S.notes.get(origin.id).section || 'all'); openNote(origin.id); startEdit(origin.id, null, true);
+    } else if (origin.dailyId && d) newNote(false, null, null, null, {id: origin.dailyId, section: d.section, draft: d});
+    else if (d) resumeNewDraft({key: origin.key, draft: d});
+    else if (!origin.id) { newNote(); if (S.editing) origin.key = S.editing.newDraftKey; }
+    if (invoice.status === 'paid') offerPaidFile(invoice);
+  } else if (origin.kind === 'settings') {
+    S.planOpen = true; setMode('prog'); $('#plan-panel summary')?.focus();
+  } else if (origin.kind === 'notes') {
+    setMode('lib');
+    if (S.sections.has(origin.section)) selectSection(origin.section);
+    [$('#home-new'), $('#new-note')].find(el => el?.getClientRects().length)?.focus({preventScroll:true});
   }
-  toast(tt('pay.pending', { email: window.NOTES_CONTACT || 'support@retenote.ru' }));
+}
+function payReturn() {
+  if (!window.NOTES_PAY_STATUS || !S.uid) return;
+  const q = new URLSearchParams(location.search);
+  let pending;
+  try {
+    pending = JSON.parse(sessionStorage.getItem('retenote.returnInvoice'));
+    sessionStorage.removeItem('retenote.returnInvoice');
+  } catch {}
+  const outcome = q.get('pay') || pending?.outcome;
+  invoice = invoiceStore() || null;
+  if (outcome) {
+    const inv = Number(q.get('invoice') || pending?.inv);
+    if (Number.isSafeInteger(inv) && inv > 0) {
+      if (invoice?.inv !== inv) invoice = {inv, status: 'new'};
+      invoice.cancelled = outcome === 'fail';
+      invoiceStore(invoice);
+    } else invoice = null;
+    q.delete('pay'); q.delete('invoice');
+    history.replaceState(history.state, '', location.pathname + (q.size ? '?' + q : '') + location.hash);
+    if (!invoice) { toast(tt('pay.unavailable')); return; }
+    toast(invoice.cancelled ? tt('pay.cancel') : tt('pay.checking'));
+  }
+  if (!invoice) return;
+  S.restorePay = !!(outcome || history.state?.checkoutInv === invoice.inv);
+  if (history.state?.checkoutInv) { const state = {...history.state}; delete state.checkoutInv; history.replaceState(state, ''); }
+  if (S.mode === 'prog') renderProg();
+  if (outcome || invoice.error || invoice.status === 'new') checkInvoice();
 }
 const planOn = () => !!(S.plan && S.plan.enabled);
 const fmtBytes = b => b >= 1073741824 ? tt('size.gb', { n: String(+(b / 1073741824).toFixed(1)).replace('.', ',') }) : b >= 1048576 ? tt('size.mb', { n: String(+(b / 1048576).toFixed(1)).replace('.', ',') })
@@ -17565,8 +17751,8 @@ async function loadPlan() {
   renderPlanBar(); applyLook(); if (S.mode === 'prog') renderProg();
   if (S.imgqNeedsPro && imageOriginalsPro()) imgqSoon(1500);
   if (S.imgqFull && planUsed('bytes') < planLimit('bytes')) imgqSoon(1500);   // место появилось (Pro, удалили лишнее) — догрузить ждущие изображения
-  if (!S.payChecked) { S.payChecked = true; payReturn(); }
   if (trainingRestore || (wasPro !== plusOn() && S.mode === 'train')) rerender();
+  return true;
 }
 // тариф мог поменяться, пока вкладка была в фоне: оплатил в другой вкладке / на другом устройстве, кончился Pro (02.11: после оплаты
 // в другой вкладке открытое приложение продолжало предлагать Pro) — обновляем при возвращении во вкладку, не чаще раза в 15 с
@@ -17666,7 +17852,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint } = {}) {
   $('#plan-guest-in') && ($('#plan-guest-in').onclick = () => { close(); guestLogin(); });
   const terms = ov.querySelector('#plan-terms-link');
   if (terms) wirePlanTerms(terms);
-  wirePay(ov);
+  wirePay(ov, kind);
   (ov.querySelector('#plan-trial, [data-pay], #plan-guest-in') || $('#plan-no')).focus();
 }
 function wirePlanTerms(link) {
@@ -17745,9 +17931,30 @@ async function startTrial(btn, done) {
 }
 // включить автопродление снова — новое согласие по текущей цене (сервер берёт её же, оферта п. 4.6.6)
 const renewPrice = P => (P.prices || {})[P.renewPeriod === 'year' ? 'year' : 'month'] ?? P.renewAmount;
-const planDate = s => { const d = new Date(String(s).replace(' ', 'T')); return isNaN(d) ? '' : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); };
+const planDate = s => {
+  const d = new Date(String(s).replace(' ', 'T'));
+  // Дата списания уже календарная по Москве, в браузере другого часового пояса она та же.
+  const timeZone = /^\d{4}-\d{2}-\d{2}$/.test(s) ? 'Europe/Moscow' : undefined;
+  return isNaN(d) ? '' : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone });
+};
+function renewalText(P) {
+  const attempt = P.renewAttempt;
+  if (!attempt) return '';
+  const params = {inv: attempt.inv};
+  const messages = [];
+  if (attempt.status === 'new' || attempt.pending) messages.push(tt('renew.pending', {inv: attempt.pending || attempt.inv}));
+  if (attempt.status === 'paid' && !P.autorenew) messages.push(tt('renew.paid', params));
+  if (attempt.status === 'failed' && (attempt.count || !P.autorenew)) {
+    messages.push(tt('renew.failed', params));
+    messages.push(attempt.retry ? tt('renew.retry', {date: planDate(attempt.retry)}) : tt('renew.last'));
+  } else if (!P.autorenew && attempt.count) messages.push(tt('renew.last'));
+  return messages.join('. ');
+}
+function priceStopText(P) {
+  return tt('planbar.price', { date: planDate(P.renewDate), old: rub(P.priceNotice.old), now: rub(P.priceNotice.now), until: planDate(P.until) });
+}
 function planPanelHtml() {
-  if (!planOn()) return '';
+  if (!planOn()) return invoice ? `<details class="panel" id="plan-panel" open><summary>${tt('plan.title')}</summary>${invoiceHtml()}</details>` : '';
   const P = S.plan, pro = P.pro;
   const meter = (label, used, lim, fmt = x => x, hint = '') => {
     const H = hint ? help(hint) : ['', ''];
@@ -17755,12 +17962,19 @@ function planPanelHtml() {
     return `<div class="meter ${pct >= 90 ? 'warn' : ''}"><span class="ml">${label}${H[0]}</span><span class="mv">${fmt(used)}${isFinite(lim) ? ' ' + tt('plan.meter.of', { n: fmt(lim) }) : ' · ' + tt('plan.meter.unlimited')}</span>
       ${isFinite(lim) ? `<span class="mb"><i style="--w:${pct}%"></i></span>` : ''}${H[1]}</div>`;
   };
+  const attempt = renewalText(P);
+  const nextCharge = P.autorenew && !P.priceNotice?.willStop && !attempt ? tt(P.renewPeriod === 'year' ? 'plan.auto.on.year' : 'plan.auto.on.month',
+    { date: planDate(P.renewDate || P.until), sum: rub(P.renewAmount) }) : '';
   const sub = pro ? (P.forever ? tt('plan.sub.forever') : tt('plan.sub.until', { date: planDate(P.until) })) : tt('plan.sub.free');
   return `<details class="panel" id="plan-panel" ${S.planOpen ? 'open' : ''}>
     <summary>${tt('plan.title')} <span>· ${esc(sub)}</span></summary>
+    ${invoiceHtml()}
     <div class="meters">${meter(tt('nav.lib'), planUsed('notes'), planLimit('notes'))}${meter(tt('rail.label'), planUsed('sections'), planLimit('sections'))}${meter(tt('plan.meter.space'), planUsed('bytes'), planLimit('bytes'), fmtBytes, tt('plan.meter.space.help'))}</div>
-    ${pro && P.autorenew && !P.forever ? `${P.priceNotice ? `<p class="sub plan-price">${tt('plan.price.notice', { now: rub(P.priceNotice.now), old: rub(P.priceNotice.old), date: esc(planDate(P.priceNotice.offDate)) })}</p>` : ''}
-      <p class="sub">${tt(P.renewPeriod === 'year' ? 'plan.auto.on.year' : 'plan.auto.on.month', { date: esc(planDate(P.renewDate || P.until)), sum: rub(P.renewAmount) })}</p>
+    <p class="hint" id="renew-status" role="status" tabindex="-1" hidden></p>
+    ${attempt ? `<p class="sub">${attempt}</p>` : ''}
+    ${P.autorenew && !P.forever ? `${P.priceNotice ? `<p class="sub plan-price">${P.priceNotice.willStop ? priceStopText(P) :
+        tt('plan.price.notice', { now: rub(P.priceNotice.now), old: rub(P.priceNotice.old), date: planDate(P.priceNotice.offDate) })}</p>` : ''}
+      ${nextCharge ? `<p class="sub">${nextCharge}</p>` : ''}
       <div class="bar"><button class="btn" type="button" id="renew-off">${tt('plan.auto.off')}</button></div>`
     : pro ? (P.forever ? '' : `<p class="sub">${tt('plan.until', { date: esc(planDate(P.until)) })}${P.source === 'trial' ? tt('plan.until.trial') : ''}${P.payReady ? tt('plan.until.add') : ''}. ${tt('plan.until.after')}</p>${payHtml(false, { noAuto: P.recurringReady && P.canAutorenew })}
       ${P.recurringReady && P.canAutorenew ? `<label class="pay-auto"><input type="checkbox" id="renew-agree"><span>${tt('pay.auto.agree')}</span></label>
@@ -18716,7 +18930,11 @@ function wireDebugPanel() {
 }
 function wirePlanPanel() {
   const p = $('#plan-panel'); if (!p) return;
-  p.ontoggle = () => { S.planOpen = p.open; };
+  p.ontoggle = () => {
+    if (!p.isConnected) return;
+    S.planOpen = p.open;
+    if (!p.open && checkout?.kind === 'settings') { checkout = null; renderProg(); }
+  };
   const trial = $('#plan-trial2');
   if (trial) trial.onclick = async () => {
     const status = $('#plan-settings-status');
@@ -18729,15 +18947,51 @@ function wirePlanPanel() {
   $('#plan-guest-in2') && ($('#plan-guest-in2').onclick = guestLogin);
   const terms = p.querySelector('#plan-settings-terms-link');
   if (terms) wirePlanTerms(terms);
-  wirePay(p);
-  const flip = on => async ev => {
-    ev.target.disabled = true;
-    try { S.plan = await window.NOTES_AUTORENEW(on, on && !!$('#renew-agree')?.checked); toast(on ? tt('auto.on') : tt('auto.off', { date: planDate(S.plan.until) })); renderPlanBar(); renderProg(); }
-    catch (e) { ev.target.disabled = false; toast(tt('err.failed', { why: e?.message || e })); }
-  };
-  $('#renew-off') && ($('#renew-off').onclick = flip(false));
-  $('#renew-on') && ($('#renew-on').onclick = flip(true));
-  $('#renew-agree') && ($('#renew-agree').onchange = () => { $('#renew-on').disabled = !$('#renew-agree').checked; });   // включить снова — только с согласием
+  wireInvoice(); wirePay(p);
+  const agree = $('#renew-agree');
+  if (agree) {
+    if (renewChange?.on) agree.checked = true;
+    agree.onchange = () => { $('#renew-on').disabled = !agree.checked; };
+  }
+  $('#renew-off')?.addEventListener('click', e => changeRenew(false, e.currentTarget));
+  $('#renew-on')?.addEventListener('click', e => changeRenew(true, e.currentTarget));
+  if (renewChange) paintRenew();
+}
+let renewChange = null;
+function paintRenew() {
+  const request = renewChange;
+  for (const id of ['renew-off','renew-agree','renew-on','plan-bar-off']) {
+    const control = document.getElementById(id);
+    if (control) control.disabled = !!request || (id === 'renew-on' && !$('#renew-agree')?.checked);
+  }
+  const status = document.getElementById(request?.statusId);
+  if (status) { status.hidden = false; status.textContent = tt(request.on ? 'renew.wait.on' : 'renew.wait.off'); }
+  return status;
+}
+async function changeRenew(on, button) {
+  if (renewChange) return;
+  const fromBar = button.id === 'plan-bar-off', statusId = fromBar ? 'renew-bar-status' : 'renew-status';
+  renewChange = {on, statusId};
+  paintRenew()?.focus({preventScroll:true});
+  try {
+    const plan = await window.NOTES_AUTORENEW(on, on && !!$('#renew-agree')?.checked);
+    ++planLoadId; S.plan = plan; S.planAt = Date.now();
+    if (fromBar) store.set('planRemind.' + S.uid, plan.until);
+    renderPlanBar(); if (S.mode === 'prog') renderProg();
+    const message = (on ? tt('auto.on') : tt('auto.off')) + (!on && plan.pro ? '. ' + tt('renew.until', {date: planDate(plan.until)}) : '') +
+      (!on && (plan.renewAttempt?.status === 'new' || plan.renewAttempt?.pending) ? '. ' + renewalText(plan) : '');
+    toast(message);
+    if (fromBar && S.mode === 'lib') {
+      const target = [$('#home-new'), $('#new-note'), $('#m-lib')].find(el => el?.getClientRects().length);
+      target?.focus({preventScroll:true});
+    } else if (S.mode === 'prog') {
+      const status = $('#renew-status'); status.hidden = false; status.textContent = message; status.focus({preventScroll:true});
+    }
+  } catch (e) {
+    const status = document.getElementById(statusId);
+    if (status) { status.hidden = false; status.textContent = tt('err.failed', {why: e?.message || e}); }
+    renewChange = null; paintRenew(); document.getElementById(button.id)?.focus({preventScroll:true});
+  } finally { renewChange = null; paintRenew(); }
 }
 // «Pro» у названия; у Free — ничего. Пока тариф не получен (нет связи, сервер не ответил) — остаётся то, что было известно на этом устройстве:
 // значок не пропадает от обновления страницы без интернета, а появляется сразу, до ответа сервера
@@ -18748,7 +19002,9 @@ function brandPro() {
   else bp.hidden = !store.get(key, false);
 }
 // пробный Pro заканчивается через 2 дня — одно напоминание (черновик текста, согласовать с Александром)
+let planBarTimer;
 function renderPlanBar() {
+  clearTimeout(planBarTimer);
   brandPro();
   refreshProIcons();
   const bar = $('#plan-bar'); if (!bar) return;
@@ -18756,9 +19012,15 @@ function renderPlanBar() {
   const paid = P?.source === 'paid', key = 'planRemind.' + (S.uid || '');
   // без автопродления — за 2 дня до конца; с автопродлением — ровно за сутки до списания (10:00 по Москве в день списания, P.renewDate)
   const from = P?.autorenew && P.renewDate ? Date.parse(P.renewDate + 'T10:00:00+03:00') - 864e5 : end - 2 * 864e5;
-  if (!end || Date.now() < from || end < Date.now() || store.get(key, '') === P.until) { bar.hidden = true; bar.innerHTML = ''; return; }
-  bar.innerHTML = P.autorenew && P.priceNotice?.willStop ? `<p>${tt('planbar.price', { date: esc(planDate(P.renewDate)), old: rub(P.priceNotice.old), now: rub(P.priceNotice.now), until: esc(planDate(P.until)) })}</p>
-    <div class="bar"><button class="btn" type="button" id="plan-bar-ok">${tt('btn.ok')}</button></div>`
+  const now = Date.now();
+  if (!end || now < from || end < now || store.get(key, '') === P.until) {
+    bar.hidden = true; bar.innerHTML = '';
+    if (end && now < from && store.get(key, '') !== P.until)
+      planBarTimer = setTimeout(renderPlanBar, Math.min(from - now, 2147483647));
+    return;
+  }
+  bar.innerHTML = P.autorenew && (P.priceNotice?.willStop || renewalText(P)) ? `<p>${P.priceNotice?.willStop ? priceStopText(P) : renewalText(P)}</p>
+    <div class="bar"><button class="btn" type="button" id="plan-bar-manage">${tt('renew.manage')}</button><button class="btn" type="button" id="plan-bar-ok">${tt('btn.ok')}</button></div>`
   : P.autorenew ? `<p>${tt(P.renewPeriod === 'year' ? 'planbar.auto.year' : 'planbar.auto.month', { date: esc(planDate(P.renewDate || P.until)), sum: rub(P.renewAmount) })}</p>
     <div class="bar"><button class="btn" type="button" id="plan-bar-off">${tt('plan.auto.off')}</button><button class="btn" type="button" id="plan-bar-ok">${tt('btn.ok')}</button></div>`
   : `<p>${tt(paid ? 'planbar.end.paid' : 'planbar.end.trial', { date: esc(planDate(P.until)), notes: P.free.notes, sections: P.free.sections, size: fmtBytes(P.free.bytes) })}</p>
@@ -18766,10 +19028,15 @@ function renderPlanBar() {
   bar.hidden = false;
   $('#plan-bar-ok').onclick = () => { store.set(key, P.until); renderPlanBar(); };
   $('#plan-bar-pay') && ($('#plan-bar-pay').onclick = () => showPlanDialog('renew'));
-  $('#plan-bar-off') && ($('#plan-bar-off').onclick = async () => {
-    try { S.plan = await window.NOTES_AUTORENEW(false); store.set(key, P.until); renderPlanBar(); if (S.mode === 'prog') renderProg(); toast(tt('auto.off', { date: planDate(S.plan.until) })); }
-    catch (e) { toast(tt('err.failed', { why: e?.message || e })); }
+  $('#plan-bar-manage')?.addEventListener('click', () => {
+    S.planOpen = true; setMode('prog'); $('#plan-panel summary')?.focus();
   });
+  const off = $('#plan-bar-off');
+  if (off) {
+    bar.insertAdjacentHTML('beforeend', '<p id="renew-bar-status" class="hint" role="status" tabindex="-1" hidden></p>');
+    off.onclick = () => changeRenew(false, off);
+    if (renewChange) paintRenew();
+  }
 }
 window.addEventListener('notes-sync', e => {
   const d = e.detail || {};
@@ -20761,7 +21028,7 @@ async function boot() {
   S.guestBusy = !guestOn() && !!window.NOTES_GUEST_DATA; guestCheck();   // на устройстве есть заметки, созданные без входа, — перенести в аккаунт
   fbCheck(true);   // ответы разработчика на свои сообщения (ReteNote)
   annLoad();
-  brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; if (trainingRestore || S.mode === 'train') rerender(); });
+  brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; payReturn(); restorePaymentOrigin(); if (trainingRestore || S.mode === 'train') rerender(); });
   setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
   db.collection('sections').onSnapshot(snap => {
     for (const root of window.NOTES_SPACES?.revokedRoots?.() || []) revokedSections.set(root, root);
@@ -20777,7 +21044,7 @@ async function boot() {
       if (section) Object.assign(section, visible);
     }
     S.sections = sections;
-    S.loaded.sections = true; renderSessionNotice(); syncTrainIntro(); rerender(); updateBadge(); migrateTree(); pinAutoColorsSoon();
+    S.loaded.sections = true; restorePaymentOrigin(); renderSessionNotice(); syncTrainIntro(); rerender(); updateBadge(); migrateTree(); pinAutoColorsSoon();
   }, () => {});
   const notesCollection = db.collection('notes');
   let notesRetryDelay = 5000, notesRetryTimer = 0;
@@ -20827,7 +21094,7 @@ async function boot() {
     if (noteSyncConflicts.size) renderNoteSync();
     if (first && window.BOOT_READ && !S.notes.has(S.noteId)) $('#lib').classList.remove('reading');   // открытой заметки уже нет — к списку
     S.loaded.notes = true;
-    renderSessionNotice();
+    restorePaymentOrigin(); renderSessionNotice();
     renderNotesLoadStatus();
     rerender(first ? 0 : 40); autoPurge(); renderSpaceBar(); imgqSoon(300);
   }
