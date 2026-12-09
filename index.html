@@ -1165,6 +1165,16 @@ window.STR = {
   'home.with.subsections': 'С подразделами',
   'home.newsec': 'Раздел',
   'home.folders': 'Папками',
+  'look.oled.pro': 'Чёрный фон в тёмной теме Pro',
+  'plan.status.unknown': 'Статус уточняется',
+  'plan.status.checking': 'Проверяем тариф…',
+  'plan.status.unconfirmed': 'Прежний срок Pro закончился. Не удалось подтвердить актуальный тариф',
+  'plan.manage.sections': 'Чтобы создать раздел, освободи место в дереве личных разделов',
+  'plan.manage.bytes': 'Место занимают тексты и файлы, в том числе в корзине. Можно удалить ненужные файлы или заметки из корзины',
+  'plan.sections.open': 'К разделам',
+  'plan.space.open': 'Открыть корзину',
+  'print.continue.ready': 'Печать этой заметки доступна',
+  'print.continue': 'Продолжить к печати',
   'look.oled': 'Чёрный фон в тёмной теме',
   'look.oled.help': 'Фон становится совсем чёрным — на телефонах с OLED-экраном это экономит батарею. Действует только в тёмной теме',
   'look.mode.saved': 'Тема сохранена',
@@ -1303,6 +1313,15 @@ window.STR = {
   'pay.unavailable': 'Пока не удалось проверить оплату',
   'pay.refund': 'Деньги по этому счёту возвращены',
   'pay.confirmed': 'Оплата подтверждена',
+  'pay.others': 'Другие счета ({n})',
+  'pay.existing': 'Счёт №{inv} ещё ожидает оплаты',
+  'pay.new.invoice': 'Создать новый счёт',
+  'pay.manual.checking': 'Проверяем оплату…',
+  'pay.plan.checking': 'Обновляем тариф…',
+  'pay.plan.pending': 'Тариф пока не удалось обновить',
+  'pay.plan.retry': 'Обновить тариф',
+  'pay.open.invoice': 'Открыть счёт',
+  'pay.continue.draft': 'Вернуться к черновику',
   'pay.retry': 'Проверить оплату',
   'pay.continue.note': 'Продолжить создание заметки',
   'renew.wait.on': 'Включаем автопродление…',
@@ -5060,7 +5079,7 @@ const isDue = id => { const s = S.srs.get(id); return s && s.due && s.due <= tod
 /* Карточки. Обычно заметка = одна карточка (id заметки): вопрос — заголовок, ответ — текст.
    Пропуски (Pro, «тренировка плюс»; в MyNotes — всегда): метки {{…}} в тексте; у такой заметки карточки — сами пропуски,
    id «<заметка>~c<md5 текста пропуска, 8 знаков>» (правка текста пропуска — новая карточка). Без Pro та же заметка — одна обычная карточка. */
-const plusOn = () => window.NOTES_FLAVOR !== 'public' || (planOn() && !!S.plan?.pro);
+const plusOn = () => window.NOTES_FLAVOR !== 'public' || (planOn() && !!S.plan?.pro && !planExpired());
 const clozeHash = t => md5hex(String(t).trim()).slice(0, 8);
 const clozeTextCache = new Map();
 function clozeTexts(body) {
@@ -6365,7 +6384,7 @@ function renderAttachmentStatus(E) {
 }
 function attachFile(E, file, position) {
   if (!file || S.editing !== E || E.attachment?.busy) return;
-  if (!S.plan?.pro) { showPlanDialog('pdf'); return; }
+  if (!plusOn()) { showPlanDialog('pdf'); return; }
   const ext = attachmentExt(file.name);
   if (!ext || !file.size) { toast(tt('attachment.type')); return; }
   if (file.size > ATTACHMENT_MAX_BYTES) { toast(tt('attachment.size', { mb: ATTACHMENT_MAX_BYTES / 1048576 })); return; }
@@ -6979,6 +6998,7 @@ function showImageQuotaWarning(anchor = document.activeElement) {
     <h2 id="image-quota-title">${tt('img.quota.title')}</h2>
     <p id="image-quota-description">${tt('img.quota.help', {size: fmtBytes(plan.proBytes ?? 2147483648)})}</p>
     <div class="bar">
+      <button class="btn" value="space">${tt('plan.space.open')}</button>
       <button class="btn" value="ok" autofocus>${tt('btn.ok')}</button>
       <button class="btn primary" value="pro">${tt('st.more')}</button>
     </div>
@@ -6988,6 +7008,7 @@ function showImageQuotaWarning(anchor = document.activeElement) {
     dialog.remove();
     if (anchor?.isConnected) anchor.focus({preventScroll: true});
     if (dialog.returnValue === 'pro') showPlanDialog('bytes');
+    if (dialog.returnValue === 'space') void openQuotaManagement('bytes');
     guardCheck();
   }, {once: true});
   document.body.append(dialog);
@@ -7627,9 +7648,17 @@ wireCodeCopy(message => {
   else toast(message);
 });
 const renderMd = src => renderNoteMarkdown(src, clozeHash);
-async function printNote(note) {
-  if (!plusOn()) { showPlanDialog('note-print'); return; }
-  if (!note || document.getElementById('note-print')) return;
+async function printNote(note, origin) {
+  if (!note) return;
+  if (!plusOn()) {
+    const uid = S.uid, id = note.id;
+    showPlanDialog('note-print', null, {origin, resume: () => toast(tt('print.continue.ready'), {
+      label: tt('print.continue'), focus: true, returnFocus: origin,
+      fn: () => { if (S.uid === uid) printNote(S.notes.get(id), origin); },
+    })});
+    return;
+  }
+  if (document.getElementById('note-print')) return;
   const uid = S.uid, root = document.createElement('article');
   root.id = 'note-print';
   root.classList.toggle('public-print', window.NOTES_FLAVOR === 'public');
@@ -12544,7 +12573,12 @@ menuEl.addEventListener('click', async e => {
   if (act === 'export') { S.menu.export = true; renderMenu(); return; }
   if (act === 'export-back') { backFromExport(); return; }
   if (act === 'reminder') { const anchor = S.menu.anchor; closeMenu(); openReminder(S.notes.get(id), anchor); return; }
-  if (act === 'note-print') { closeMenu(); printNote(S.notes.get(id)); return; }
+  if (act === 'note-print') {
+    const origin = S.menu.anchor;
+    closeMenu(true);
+    printNote(S.notes.get(id), origin);
+    return;
+  }
   if (act === 'md-export') { closeMenu(); const note = S.notes.get(id); if (note) exportMarkdown(note); return; }
   if (act === 'history') { const anchor = S.menu.anchor; closeMenu(); openHistory(id, anchor); return; }
   if (act === 'template') { const anchor = S.menu.anchor; closeMenu(); saveNoteTemplate(id, anchor); return; }
@@ -14317,7 +14351,16 @@ window.NOTES_LOCAL_CLEAR = function (keepNoteWrites) {
   voicePlaying?.();
   window.NOTES_CLIPPER?.clear();
   $('#tpl-overlay')?.remove();
-  if (S.uid) { try { sessionStorage.removeItem('invoice.' + S.uid); localStorage.removeItem('aw.invoice.' + S.uid); } catch {} }
+  if (S.uid) {
+    const prefix = 'aw.invoice.' + S.uid;
+    try {
+      sessionStorage.removeItem('invoice.' + S.uid);
+      for (const storage of [sessionStorage, localStorage]) {
+        for (const key of Object.keys(storage))
+          if (key === prefix || key.startsWith(prefix + '.')) storage.removeItem(key);
+      }
+    } catch {}
+  }
   const conflictPrefix = S.uid ? noteSyncConflictPrefix() : '';
   try {
     for (const key of Object.keys(localStorage)) {
@@ -18644,32 +18687,55 @@ function onBackRestore(fn) {
   addEventListener('pageshow', restored);
   return () => removeEventListener('pageshow', restored);
 }
-// Храним номер счёта отдельно для каждого аккаунта. Во временной сессии — только в этой вкладке.
+// Номер и исходное действие каждого счёта хранятся отдельно. Временная сессия использует хранилище вкладки.
+const invoiceStoragePrefix = () => 'invoice.' + S.uid;
+function validInvoice(item) { return Number.isSafeInteger(item?.inv) && item.inv > 0; }
 function invoiceStore(value) {
-  const key = 'invoice.' + S.uid;
-  const temporary = tempSession();
+  const key = invoiceStoragePrefix(), temporary = tempSession();
   try {
     if (value === undefined) {
-      const current = JSON.parse(sessionStorage.getItem(key));
+      const current = JSON.parse(sessionStorage.getItem('aw.' + key) || sessionStorage.getItem(key));
       return current || (temporary ? null : store.get(key, null));
     }
-    sessionStorage.setItem(key, JSON.stringify(value));
+    sessionStorage.setItem('aw.' + key, JSON.stringify(value));
+    sessionStorage.setItem('aw.' + key + '.' + value.inv, JSON.stringify(value));
   } catch {
     if (temporary) return value === undefined ? null : false;
-    return value === undefined ? store.get(key, null) : store.set(key, value);
+    if (value === undefined) return store.get(key, null);
   }
-  if (!temporary) store.set(key, value);
+  if (!temporary) { store.set(key + '.' + value.inv, value); store.set(key, value); }
   return true;
 }
-let checkout = null, invoice = null, invoiceTimer, checkingInvoice = false;
+function invoiceHistory() {
+  const prefix = 'aw.' + invoiceStoragePrefix(), found = new Map();
+  for (const storage of (tempSession() ? [sessionStorage] : [sessionStorage, localStorage])) {
+    try {
+      for (const key of Object.keys(storage)) {
+        if (key !== prefix && !key.startsWith(prefix + '.')) continue;
+        const item = JSON.parse(storage.getItem(key));
+        if (validInvoice(item)) {
+          const previous = found.get(item.inv);
+          if (!previous || Math.max(item.checkedAt || 0, item.created || 0) >= Math.max(previous.checkedAt || 0, previous.created || 0))
+            found.set(item.inv, item);
+        }
+      }
+    } catch {}
+  }
+  if (validInvoice(invoice)) found.set(invoice.inv, invoice);
+  return [...found.values()].sort((a, b) => b.inv - a.inv);
+}
+let checkout = null, invoice = null, invoiceTimer;
+const checkingInvoices = new Set();
 function wirePay(root, kind = 'settings') {
   const settings = kind === 'settings';
   const active = request => checkout === request && (settings ? S.mode === 'prog' && $('#plan-panel')?.open : request.button.isConnected && !root.hidden);
   function paint(request, message = '') {
     const panel = settings ? $('#plan-panel') : root;
     if (!panel) return;
+    const waitingForPlan = invoiceHistory().some(item => item.planPending);
     for (const button of panel.querySelectorAll('[data-pay]')) {
-      button.disabled = !!request;
+      button.disabled = !!request || waitingForPlan;
+      button.toggleAttribute('data-awaiting-plan', waitingForPlan);
       if (request && button.dataset.pay === request.period) {
         button.dataset.label ??= button.innerHTML;
         button.textContent = tt('pay.going'); button.classList.add('busy');
@@ -18684,9 +18750,33 @@ function wirePay(root, kind = 'settings') {
     if (status) { status.textContent = message; status.hidden = !message; }
     return status;
   }
+  const pendingPlan = invoiceHistory().find(item => item.planPending);
   if (checkout && settings && checkout.kind === kind) paint(checkout, tt('pay.going'));
+  else if (pendingPlan) paint(null, tt('pay.confirmed') + '. ' +
+    tt(checkingInvoices.has(pendingPlan.inv) ? 'pay.plan.checking' : 'pay.plan.pending'));
+  else if (root.querySelector('[data-awaiting-plan]')) paint(null);
   root.querySelectorAll('[data-pay]').forEach(button => button.onclick = async () => {
-    if (checkout && checkout.kind === kind && active(checkout)) return;
+    if ((checkout && checkout.kind === kind && active(checkout)) || invoiceHistory().some(item => item.planPending)) return;
+    const status = root.querySelector('[data-pay-feedback]');
+    const unpaid = invoiceHistory().find(item => item.status === 'new' && item.period !== button.dataset.pay);
+    if (unpaid && button.dataset.confirmInvoice !== String(unpaid.inv)) {
+      button.dataset.confirmInvoice = String(unpaid.inv);
+      if (status) {
+        status.hidden = false;
+        status.innerHTML = `${tt('pay.existing', {inv: unpaid.inv})} <button type="button" class="btn small" data-review-invoice>${tt('pay.retry')}</button>
+          <button type="button" class="btn small" data-new-invoice>${tt('pay.new.invoice')}</button>`;
+        status.querySelector('[data-new-invoice]').onclick = () => button.click();
+        status.querySelector('[data-review-invoice]').onclick = () => {
+          invoice = unpaid; invoiceStore(invoice);
+          if (!settings) { root.hidden = true; root.innerHTML = ''; }
+          openInvoiceSettings();
+          void checkInvoice(true);
+        };
+        status.focus({preventScroll: true});
+      }
+      return;
+    }
+    delete button.dataset.confirmInvoice;
     const request = checkout = { button, kind, period: button.dataset.pay, agree: !!root.querySelector('#pay-auto')?.checked };
     paint(request, tt('pay.going'))?.focus({preventScroll: true});
     const removeRestore = onBackRestore(() => {
@@ -18707,7 +18797,7 @@ function wirePay(root, kind = 'settings') {
         if (S.editing !== E) return;
       }
       if (!active(request)) return;
-      invoice = { inv: r.inv, status: 'new', origin };
+      invoice = {inv: r.inv, status: 'new', origin, period: request.period, created: Date.now()};
       if (!invoiceStore(invoice)) throw new Error(E ? tt('pay.draft.error') : tt('pay.unavailable'));
       history.replaceState({ ...history.state, checkoutInv: r.inv }, '');
       location.assign(r.url);
@@ -18726,41 +18816,68 @@ function wirePay(root, kind = 'settings') {
   });
 }
 function invoiceLabel(item) {
-  if (item.error) return tt('pay.unavailable');
   if (item.status === 'paid') return tt('pay.confirmed');
+  if (item.error) return tt('pay.unavailable');
   if (item.status === 'refunded') return tt('pay.refund');
   if (item.status === 'failed' || item.status === 'expired') return tt('pay.failed');
   return item.cancelled ? tt('pay.cancel') : tt('pay.wait');
 }
 function invoiceHtml() {
   if (!invoice) return '';
-  const checked = invoice.checkedAt ? new Date(invoice.checkedAt).toLocaleString('ru-RU', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
-  const retry = invoice.error || !['paid', 'refunded', 'failed', 'expired'].includes(invoice.status);
-  return `<div class="field" id="invoice-status"><p id="invoice-result" role="status" tabindex="-1">${tt('pay.invoice', {inv: Number(invoice.inv)})} · ${invoiceLabel(invoice)}</p>
+  const checked = invoice.checkedAt ? new Date(invoice.checkedAt).toLocaleString('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+  const checking = checkingInvoices.has(invoice.inv);
+  const retry = invoice.planPending || invoice.error || !['paid','refunded','failed','expired'].includes(invoice.status);
+  const others = invoiceHistory().filter(item => item.inv !== invoice.inv);
+  return `<div id="invoice-block"><div class="field" id="invoice-status">
+    <p id="invoice-result" role="status" tabindex="-1">${tt('pay.invoice', {inv: invoice.inv})} · ${invoiceLabel(invoice)}${checking ? ' · ' + tt(invoice.status === 'paid' ? 'pay.plan.checking' : 'pay.manual.checking') : invoice.planPending ? ' · ' + tt('pay.plan.pending') : ''}</p>
     ${checked ? `<small class="hint">${tt('pay.checked', {time: esc(checked)})}</small>` : ''}
-    ${retry ? `<button type="button" class="btn" id="check-pay">${tt('pay.retry')}</button>` : ''}
-    ${invoice.origin?.kind === 'notes' && invoice.status === 'paid' ? `<button class="btn" type="button" id="pay-note">${tt('pay.continue.note')}</button>` : ''}</div>`;
+    ${retry || checking ? `<button type="button" class="btn" id="check-pay" ${checking ? 'disabled' : ''}>${tt(invoice.planPending ? 'pay.plan.retry' : 'pay.retry')}</button>` : ''}
+    ${invoice.origin?.kind === 'notes' && invoice.status === 'paid' && !invoice.planPending ? `<button class="btn" type="button" id="pay-note">${tt('pay.continue.note')}</button>` : ''}
+    ${invoice.origin?.edit && invoice.status === 'paid' && !invoice.planPending ? `<button class="btn" type="button" id="pay-original">${tt('pay.continue.draft')}</button>` : ''}
+  </div>${others.length ? `<details id="invoice-others"><summary>${tt('pay.others', {n: others.length})}</summary><ul class="methods">${others.map(item =>
+    `<li><button class="btn link-like" type="button" data-invoice="${item.inv}">${tt('pay.invoice', {inv: item.inv})}</button><span>${invoiceLabel(item)}</span></li>`).join('')}</ul></details>` : ''}</div>`;
 }
 function wireInvoice() {
   const retry = $('#check-pay');
   if (retry) retry.onclick = () => checkInvoice(true);
   const note = $('#pay-note');
   if (note) note.onclick = () => { setMode('lib'); newNote(); };
+  const draft = $('#pay-original');
+  if (draft) draft.onclick = () => {
+    if (!S.editing) { S.restorePay = true; restorePaymentOrigin(); }
+    else { setMode('lib'); offerPaidFile(invoice); }
+  };
+  $('#invoice-others')?.querySelectorAll('[data-invoice]').forEach(button => button.onclick = () => {
+    const next = invoiceHistory().find(item => item.inv === Number(button.dataset.invoice));
+    if (!next) return;
+    invoice = next; invoiceStore(invoice);
+    refreshInvoice(); restoreInvoiceFocus('invoice-result');
+    if (invoice.status === 'new' || invoice.planPending) checkInvoice();
+  });
 }
-function refreshInvoice() {
-  const old = $('#invoice-status');
+function refreshInvoice(follow = '') {
+  const old = $('#invoice-block');
   if (!old) return;
-  const focused = old.contains(document.activeElement) && document.activeElement.id;
+  const focused = (old.contains(document.activeElement) && document.activeElement.id) || follow;
   const top = focused && document.activeElement.getBoundingClientRect().top;
+  const expanded = $('#invoice-others')?.open;
   old.outerHTML = invoiceHtml(); wireInvoice();
-  if (focused) restoreInvoiceFocus(focused, top);
+  if (expanded && $('#invoice-others')) $('#invoice-others').open = true;
+  if (focused) restoreInvoiceFocus(follow || focused, top);
+  if ($('#plan-panel')) wirePay($('#plan-panel'));
 }
 function restoreInvoiceFocus(id, top) {
-  const target = document.getElementById(id) || $('#invoice-result');
+  const button = document.getElementById(id);
+  const target = button && !button.disabled ? button : $('#invoice-result');
   if (!target) return;
   if (Number.isFinite(top)) $('#prog').scrollTop += target.getBoundingClientRect().top - top;
-  target.scrollIntoView({block: 'nearest'});
-  target.focus({preventScroll: true});
+  target.scrollIntoView({block:'nearest'});
+  target.focus({preventScroll:true});
+}
+function openInvoiceSettings() {
+  S.planOpen = true;
+  setMode('prog');
+  restoreInvoiceFocus('invoice-result');
 }
 function offerPaidFile(item) {
   const E = S.editing, origin = item.origin;
@@ -18769,28 +18886,47 @@ function offerPaidFile(item) {
 }
 async function checkInvoice(manual = false, tries = 0) {
   const item = invoice;
-  if (!item || checkingInvoice || !window.NOTES_PAY_STATUS) return;
-  checkingInvoice = true; clearTimeout(invoiceTimer);
+  if (!item || checkingInvoices.has(item.inv) || !window.NOTES_PAY_STATUS) return;
+  checkingInvoices.add(item.inv); clearTimeout(invoiceTimer);
   const wasPaid = item.status === 'paid';
+  refreshInvoice(manual ? 'invoice-result' : '');
   try {
-    const result = await window.NOTES_PAY_STATUS(item.inv);
-    if (invoice !== item) return;
-    if (result.status === 'paid') {
-      if (!await loadPlan()) throw new Error();
-      offerPaidFile(item);
-      if (manual || !wasPaid) {
-        const action = item.origin?.kind === 'notes' && S.mode === 'lib' && !S.editing ?
-          {label: tt('pay.continue.note'), fn: () => newNote(), returnFocus: $('#new-note')} : null;
+    if (!wasPaid || !item.planPending) {
+      const result = await window.NOTES_PAY_STATUS(item.inv);
+      item.status = result.status;
+      item.error = false;
+    }
+    if (item.status === 'paid' && (!wasPaid || item.planPending)) {
+      item.planPending = true;
+      saveInvoiceState(item);
+      if (invoice === item) refreshInvoice();
+      item.planPending = !await loadPlan() || !plusOn();
+      if (!item.planPending) {
+        if (invoice === item) offerPaidFile(item);
+        const action = S.mode !== 'prog' || !$('#plan-panel')?.open
+          ? {label: tt('pay.open.invoice'), fn: () => {invoice = item; openInvoiceSettings();}}
+          : null;
         toast(S.plan?.pro ? tt('pay.ok', {date: planDate(S.plan.until)}) : tt('pay.confirmed'), action);
       }
     }
-    item.status = result.status; item.error = false;
-  } catch { item.error = true; }
-  finally { checkingInvoice = false; }
+  } catch { if (item.status === 'paid') item.planPending = true; else item.error = true; }
+  finally { checkingInvoices.delete(item.inv); }
+  const following = manual && document.activeElement?.id === 'invoice-result';
+  item.checkedAt = Date.now();
+  saveInvoiceState(item);
   if (invoice !== item) return;
-  item.checkedAt = Date.now(); invoiceStore(item); refreshInvoice();
-  if ((item.error || item.status === 'new') && !item.cancelled && tries < 40)
+  refreshInvoice(following ? 'check-pay' : '');
+  if ((item.error || item.planPending || item.status === 'new') && !item.cancelled && tries < 40)
     invoiceTimer = setTimeout(() => checkInvoice(false, tries + 1), tries < 20 ? 1500 : 60000);
+}
+function saveInvoiceState(item) {
+  if (invoice === item) invoiceStore(item);
+  else {
+    const key = invoiceStoragePrefix() + '.' + item.inv;
+    if (tempSession()) {
+      try { sessionStorage.setItem('aw.' + key, JSON.stringify(item)); } catch {}
+    } else store.set(key, item);
+  }
 }
 function restorePaymentOrigin() {
   const origin = invoice?.origin;
@@ -18806,12 +18942,9 @@ function restorePaymentOrigin() {
     } else if (origin.dailyId && d) newNote(false, null, null, null, {id: origin.dailyId, section: d.section, draft: d});
     else if (d) resumeNewDraft({key: origin.key, draft: d});
     else if (!origin.id) { newNote(); if (S.editing) origin.key = S.editing.newDraftKey; }
-    if (invoice.status === 'paid') offerPaidFile(invoice);
+    if (invoice.status === 'paid' && !invoice.planPending) offerPaidFile(invoice);
   } else if (origin.kind === 'settings') {
-    S.planOpen = true; setMode('prog');
-    const target = invoice.cancelled ? $('#invoice-result') : $('#plan-panel summary');
-    if (invoice.cancelled) target?.scrollIntoView({block: 'center'});
-    target?.focus({preventScroll: !invoice.cancelled});
+    openInvoiceSettings();
   } else if (origin.kind === 'notes') {
     setMode('lib');
     if (S.sections.has(origin.section)) selectSection(origin.section);
@@ -18831,36 +18964,57 @@ function payReturn() {
   if (outcome) {
     const inv = Number(q.get('invoice') || pending?.inv);
     if (Number.isSafeInteger(inv) && inv > 0) {
-      if (invoice?.inv !== inv) invoice = {inv, status: 'new'};
+      if (invoice?.inv !== inv) invoice = invoiceHistory().find(item => item.inv === inv) || {inv, status: 'new'};
       invoice.cancelled = outcome === 'fail';
       invoiceStore(invoice);
     } else invoice = null;
     q.delete('pay'); q.delete('invoice');
     history.replaceState(history.state, '', location.pathname + (q.size ? '?' + q : '') + location.hash);
     if (!invoice) { toast(tt('pay.unavailable')); return; }
-    toast(invoice.cancelled ? tt('pay.cancel') : tt('pay.checking'));
+    toast(invoice.cancelled ? tt('pay.cancel') : tt('pay.checking'),
+      invoice.origin?.kind === 'settings' ? null : {label: tt('pay.open.invoice'), fn: openInvoiceSettings});
   }
   if (!invoice) return;
   S.restorePay = !!(outcome || history.state?.checkoutInv === invoice.inv);
   if (history.state?.checkoutInv) { const state = {...history.state}; delete state.checkoutInv; history.replaceState(state, ''); }
   if (S.mode === 'prog') renderProg();
-  if (outcome || invoice.error || invoice.status === 'new') checkInvoice();
+  if (outcome || invoice.error || invoice.planPending || invoice.status === 'new') checkInvoice();
 }
 const planOn = () => !!(S.plan && S.plan.enabled);
 const fmtBytes = b => b >= 1073741824 ? tt('size.gb', { n: String(+(b / 1073741824).toFixed(1)).replace('.', ',') }) : b >= 1048576 ? tt('size.mb', { n: String(+(b / 1048576).toFixed(1)).replace('.', ',') })
   : b >= 1024 ? tt('size.kb', { n: Math.round(b / 1024) }) : tt('size.byte', { n: b });
-const planLimit = kind => !planOn() ? Infinity : (S.plan.limits[kind] ?? Infinity);
+function planExpired(plan = S.plan) {
+  return !!(plan?.pro && !plan.forever && plan.until && Date.parse(String(plan.until).replace(' ', 'T')) <= Date.now());
+}
+const planLimit = kind => {
+  if (!planOn()) return Infinity;
+  if (planExpired()) return (kind === 'bytes' ? S.plan.free?.bytes ?? S.plan.freeBytes : S.plan.free?.[kind]) ?? Infinity;
+  return S.plan.limits[kind] ?? Infinity;
+};
 // в лимиты идут только свои заметки и разделы (общие разделы чужих — в лимитах их владельцев)
 const ownCount = m => { let k = 0; for (const x of m.values()) { const sp = m === S.notes ? spaceOfNote(x) : spaceOfSection(x.id); if (!sp || sp.role === 'owner') k++; } return k; };
 const planUsed = kind => kind === 'notes' ? ownCount(S.notes) : kind === 'sections' ? ownCount(S.sections) : (S.plan?.usage?.bytes || 0);
-let planLoadId = 0;
+let planLoadId = 0, planExpiryTimer;
 async function loadPlan() {
   if (!window.NOTES_PLAN) return;
   const loadId = ++planLoadId;
   S.planAt = Date.now();
   let plan;
-  try { plan = await window.NOTES_PLAN(); } catch { return; }
+  if (planExpired()) {
+    S.planSync = 'pending';
+    renderPlanBar();
+    if (S.mode === 'prog') renderProg();
+  }
+  try { plan = await window.NOTES_PLAN(); }
+  catch {
+    if (loadId === planLoadId && planExpired()) {
+      S.planSync = 'failed'; renderPlanBar();
+      if (S.mode === 'prog') renderProg();
+    }
+    return;
+  }
   if (loadId !== planLoadId) return;
+  S.planSync = '';
   applyPlan(plan);
   return true;
 }
@@ -18884,6 +19038,7 @@ function applyPlan(plan) {
 function planFresh() { if (window.NOTES_PLAN && S.uid && Date.now() - (S.planAt || 0) > 15000) loadPlan(); }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') planFresh(); });
 window.addEventListener('focus', planFresh);
+window.addEventListener('online', planFresh);
 // уткнулись в лимит Free: true — действие делать не надо (показано окно про Pro)
 function planBlocks(kind, add = 1, action) {
   if (!planOn() || planUsed(kind) + add <= planLimit(kind)) {
@@ -18900,15 +19055,15 @@ const PLAN_LIMIT_HEAD = {
   bytes: n => tt('plan.limit.bytes', { size: fmtBytes(n) }),
   history: () => tt('plan.h.free', { what: tt('land.free.versions') }),
 };
-function showPlanDialog(kind, msg, { resume, shortage = 1, hint } = {}) {
+function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin } = {}) {
   let ov = $('#plan-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'plan-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   else if (!ov.hidden) return;
-  const trigger = document.activeElement;
+  const trigger = origin || document.activeElement;
   const settingsTrigger = settingsControlSelector(trigger);
   document.body.append(ov);
   let pending = false;
-  const P = S.plan || {}, pro = !!P.pro, guest = !!P.guest, canTrial = planOn() && !pro && !guest && !P.trialUsed, renew = kind === 'renew';
+  const P = S.plan || {}, pro = !!P.pro && !planExpired(), guest = !!P.guest, canTrial = planOn() && !pro && !guest && !P.trialUsed && !planExpired(), renew = kind === 'renew';
   // окно «нужен Pro», а Pro, может, уже оплачен (на другом устройстве) — сверяемся с сервером; оказался Pro — окно закрываем
   if (!pro && !renew && window.NOTES_PLAN && Date.now() - (S.planAt || 0) > 3000) loadPlan().then(() => {
     if (S.plan?.pro && sheet.isConnected && !pending && !ov.inert) {
@@ -18921,6 +19076,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint } = {}) {
     <h2 id="plan-title">${esc(head)}</h2>
     ${msg && !pro ? '' : msg ? `<p>${esc(msg)}</p>` : ''}
     ${hint ? `<p>${esc(hint)}</p>` : ''}
+    ${kind === 'sections' || kind === 'bytes' ? `<p>${tt(kind === 'sections' ? 'plan.manage.sections' : 'plan.manage.bytes')}</p>` : ''}
     ${kind === 'notes' && !pro && !guest ? `<p>${tt(shortage > 1 ? 'plan.notes.trash.many' : 'plan.notes.trash', { n: shortage })}</p>` : ''}
     ${renew ? `<p>${tt(P.source === 'paid' ? 'plan.renew.paid' : 'plan.renew.trial', { date: esc(planDate(P.until)) })}</p>` : pro ? '' : guest ? `<p>${tt('guest.plan')}</p>` : `
     <p>${kind === 'bytes' ? tt('plan.pro.storage', { size: fmtBytes(P.proBytes ?? 2147483648) }) : tt('plan.pro.short')}</p>`}
@@ -18931,6 +19087,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint } = {}) {
     })}
     <div class="bar">${guest ? `<button class="btn primary" type="button" id="plan-guest-in">${tt('guest.in.short')}</button><button class="btn" type="button" id="plan-no">${tt('offer.skip')}</button>` : canTrial ? `<button class="btn primary" type="button" id="plan-trial">${tt('plan.trial.try', { n: P.trialDays || 14 })}</button><button class="btn" type="button" id="plan-no">${tt('offer.skip')}</button>`
       : `<button class="btn" type="button" id="plan-no">${tt(renew || P.payReady ? 'offer.skip' : 'btn.ok')}</button>`}
+      ${(kind === 'sections' || kind === 'bytes') && !guest ? `<button class="btn" type="button" id="plan-manage">${tt(kind === 'sections' ? 'plan.sections.open' : 'plan.space.open')}</button>` : ''}
       ${kind === 'notes' && !pro && !guest ? `<button class="btn" type="button" id="plan-to-list">${tt('plan.notes.list')}</button>` : ''}</div>
     <p class="hint" id="plan-status" role="status" tabindex="-1"></p>
   </div>`;
@@ -18939,9 +19096,12 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint } = {}) {
     if (pending) return;
     ov.hidden = true; ov.innerHTML = '';
     const target = trigger?.getClientRects().length && trigger !== document.body ? trigger : settingsTrigger ? $(settingsTrigger, $('#prog')) : kind === 'notes' ? $('#new-note') : null;
-    target?.focus({ preventScroll: true });
+    const noteMenu = trigger?.dataset.more;
+    const fallback = trigger?.id && document.getElementById(trigger.id) || (noteMenu ? [...document.querySelectorAll(`[data-more="${CSS.escape(noteMenu)}"]`)].find(b => b.getClientRects().length) : null);
+    (target || fallback)?.focus({ preventScroll: true });
   };
   $('#plan-no').onclick = close;
+  if ($('#plan-manage')) $('#plan-manage').onclick = () => { close(); void openQuotaManagement(kind); };
   ov.onclick = e => { if (e.target === ov) close(); };
   ov.onkeydown = e => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
@@ -18979,6 +19139,24 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint } = {}) {
   if (terms) wirePlanTerms(terms);
   wirePay(ov, kind);
   (ov.querySelector('#plan-trial, [data-pay], #plan-guest-in') || $('#plan-no')).focus();
+}
+async function openQuotaManagement(kind) {
+  const editor = S.editing;
+  if (editor) {
+    editor.sync?.();
+    const saved = editor.live ? await liveFlush(editor) : await saveDraft(editor);
+    if (saved === false || S.editing !== editor) return;
+    S.editing = null; guardCheck();
+  }
+  setMode('lib');
+  if (kind === 'bytes') {
+    selectSection('trash');
+    ($('#list-title button') || $('#m-lib'))?.focus({preventScroll: true});
+  } else if (matchMedia('(max-width:1100px)').matches) openSecSheet();
+  else {
+    goHome();
+    ($('#rail [data-sec] button, #rail #add-sec') || $('#m-lib'))?.focus({preventScroll: true});
+  }
 }
 function wirePlanTerms(link) {
   link.onclick = e => {
@@ -19080,7 +19258,7 @@ function priceStopText(P) {
 }
 function planPanelHtml() {
   if (!planOn()) return invoice ? `<details class="panel" id="plan-panel" open><summary>${tt('plan.title')}</summary>${invoiceHtml()}</details>` : '';
-  const P = S.plan, pro = P.pro;
+  const P = S.plan, expired = planExpired(), pro = P.pro && !expired;
   const meter = (label, used, lim, fmt = x => x, hint = '') => {
     const H = hint ? help(hint) : ['', ''];
     const pct = isFinite(lim) && lim ? Math.min(100, Math.round(used * 100 / lim)) : 0;
@@ -19090,10 +19268,13 @@ function planPanelHtml() {
   const attempt = renewalText(P);
   const nextCharge = P.autorenew && !P.priceNotice?.willStop && !attempt ? tt(P.renewPeriod === 'year' ? 'plan.auto.on.year' : 'plan.auto.on.month',
     { date: planDate(P.renewDate || P.until), sum: rub(P.renewAmount) }) : '';
-  const sub = pro ? (P.forever ? tt('plan.sub.forever') : tt('plan.sub.until', { date: planDate(P.until) })) : tt('plan.sub.free');
+  const sub = expired ? tt('plan.status.unknown') : pro ? (P.forever ? tt('plan.sub.forever') : tt('plan.sub.until', { date: planDate(P.until) })) : tt('plan.sub.free');
   return `<details class="panel" id="plan-panel" ${S.planOpen ? 'open' : ''}>
     <summary>${tt('plan.title')} <span>· ${esc(sub)}</span></summary>
     ${invoiceHtml()}
+    ${expired ? `<div class="field"><p class="hint" id="plan-verify-status" role="status" tabindex="-1">${tt(S.planSync === 'pending' ? 'plan.status.checking' : 'plan.status.unconfirmed')}</p>
+      <button class="btn" type="button" id="plan-verify-retry" ${S.planSync === 'pending' ? 'disabled' : ''}>${tt('acc.sessions.retry')}</button></div>` : ''}
+    <p class="hint" role="status" tabindex="-1" id="plan-settings-status">${esc(S.settingsTrialStatus || '')}</p>
     <div class="meters">${meter(tt('nav.lib'), planUsed('notes'), planLimit('notes'))}${meter(tt('rail.label'), planUsed('sections'), planLimit('sections'))}${meter(tt('plan.meter.space'), planUsed('bytes'), planLimit('bytes'), fmtBytes, tt('plan.meter.space.help'))}</div>
     <p class="hint" id="renew-status" role="status" tabindex="-1" hidden></p>
     ${attempt ? `<p class="sub">${attempt}</p>` : ''}
@@ -19111,7 +19292,7 @@ function planPanelHtml() {
         ${proOfferHtml({
           termsId: 'plan-settings-terms-link',
           primary: !!P.trialUsed,
-          trial: !P.trialUsed ? `<div class="bar"><button class="btn primary" type="button" id="plan-trial2" ${S.trialPending ? 'disabled' : ''}>${tt('plan.trial.try', { n: P.trialDays })}</button></div><p class="hint" role="status" id="plan-settings-status">${S.trialPending ? tt('plan.trial.pending') : ''}</p>` : '',
+          trial: !P.trialUsed && !expired ? `<div class="bar"><button class="btn primary" type="button" id="plan-trial2" ${S.trialPending ? 'disabled' : ''}>${tt('plan.trial.try', { n: P.trialDays })}</button></div>` : '',
           inSettings: true,
         })}
       </div>`}
@@ -20294,6 +20475,7 @@ function wireDebugPanel() {
 }
 function wirePlanPanel() {
   const p = $('#plan-panel'); if (!p) return;
+  p._planOpenAtRender = !!S.planOpen;
   p.ontoggle = () => {
     if (!p.isConnected) return;
     S.planOpen = p.open;
@@ -20302,11 +20484,23 @@ function wirePlanPanel() {
   const trial = $('#plan-trial2');
   if (trial) trial.onclick = async () => {
     const status = $('#plan-settings-status');
-    status.textContent = tt('plan.trial.pending');
+    S.settingsTrialStatus = status.textContent = tt('plan.trial.pending');
+    status.focus({preventScroll: true});
     const activated = await startTrial(trial);
+    if (activated) S.settingsTrialStatus = tt('plan.trial.on', {n: S.plan.trialDays || 14});
+    else S.settingsTrialStatus = $('#plan-settings-status')?.textContent || tt('imp.trial.failed');
     if (S.mode !== 'prog') return;
-    if (activated) $('#plan-panel summary')?.focus({ preventScroll: true });
-    else $('#plan-trial2')?.focus({ preventScroll: true });
+    const following = document.activeElement?.id === 'plan-settings-status';
+    $('#plan-settings-status').textContent = S.settingsTrialStatus;
+    if (following) (activated ? $('#plan-settings-status') : $('#plan-trial2'))?.focus({preventScroll: true});
+  };
+  const retryPlan = $('#plan-verify-retry');
+  if (retryPlan) retryPlan.onclick = async () => {
+    $('#plan-verify-status')?.focus({preventScroll: true});
+    const ok = await loadPlan();
+    if (document.activeElement?.id === 'plan-verify-status' || (ok && document.activeElement === document.body && S.mode === 'prog' && S.planOpen)) {
+      (ok ? $('#plan-panel summary') : $('#plan-verify-retry'))?.focus({preventScroll: true});
+    }
   };
   $('#plan-guest-in2') && ($('#plan-guest-in2').onclick = guestLogin);
   const terms = p.querySelector('#plan-settings-terms-link');
@@ -20362,7 +20556,7 @@ async function changeRenew(on, button) {
 function brandPro() {
   const bp = $('#brand-pro'); if (!bp || window.NOTES_FLAVOR !== 'public' || !S.uid) return;
   const key = 'pro.' + S.uid;
-  if (S.plan) { const on = planOn() && !!S.plan.pro; store.set(key, on); bp.hidden = !on; }
+  if (S.plan) { const on = planOn() && !!S.plan.pro && !planExpired(); store.set(key, on); bp.hidden = !on; }
   else bp.hidden = !store.get(key, false);
 }
 // пробный Pro заканчивается через 2 дня — одно напоминание (черновик текста, согласовать с Александром)
@@ -20377,6 +20571,9 @@ function renderPlanBar() {
   // без автопродления — за 2 дня до конца; с автопродлением — ровно за сутки до списания (10:00 по Москве в день списания, P.renewDate)
   const from = P?.autorenew && P.renewDate ? Date.parse(P.renewDate + 'T10:00:00+03:00') - 864e5 : end - 2 * 864e5;
   const now = Date.now();
+  clearTimeout(planExpiryTimer);
+  if (end > now) planExpiryTimer = setTimeout(() => planExpired() ? loadPlan() : renderPlanBar(),
+    Math.min(2147483647, end - now + 100));
   if (!end || now < from || end < now || store.get(key, '') === P.until) {
     bar.hidden = true; bar.innerHTML = '';
     if (end && now < from && store.get(key, '') !== P.until)
@@ -21986,7 +22183,7 @@ function lookPanelHtml() {
     ${p.skin === 'play' ? (h => `<div class="look-oled"><label><input type="checkbox" id="look-colorsecs" ${S.settings?.colorSecs !== false ? 'checked' : ''}> ${tt('look.colorsecs')}</label>${h[0]}</div>${h[1]}`)(help(tt('look.colorsecs.help'))) : ''}
     ${(h => `<div class="look-oled"><label><input type="checkbox" id="look-stagefs" ${S.settings?.stagePerNote ? 'checked' : ''}> ${tt('look.stagefs')}</label>${h[0]}</div>${h[1]}`)(help(tt('look.stagefs.help')))}
     ${(h => `<div class="look-oled"><label><input type="checkbox" id="look-trainbar" ${trainBarOn() ? 'checked' : ''}> ${tt('look.trainbar')}</label>${h[0]}</div>${h[1]}`)(help(tt('look.trainbar.help')))}
-    ${showPro ? (h => `<div class="look-oled"><label><input type="checkbox" id="look-oled" ${p.oled ? 'checked' : ''}> ${tt('look.oled')}</label>${pro || p.oled ? '' : ' <span class="pro">Pro</span>'}${h[0]}</div>${h[1]}`)(help(tt('look.oled.help'))) : ''}
+    ${showPro ? (h => `<div class="look-oled"><label><input type="checkbox" id="look-oled" aria-label="${tt('look.oled.pro')}" ${p.oled ? 'checked' : ''}> ${tt('look.oled')}</label>${pro || p.oled ? '' : ' <span class="pro" aria-hidden="true">Pro</span>'}${h[0]}</div>${h[1]}`)(help(tt('look.oled.help'))) : ''}
   </section>`;
 }
 async function saveAppearance(patch, message) {
@@ -22047,6 +22244,9 @@ function settingsControlSelector(control) {
 let renderedDataPanel = null;
 function renderProg() {
   const root = $('#prog');
+  const planPanel = $('#plan-panel', root);
+  // Нативный toggle приходит позже клика. Сохраняем раскрытие при сетевой перерисовке, если не было явной навигации.
+  if (planPanel && planPanel._planOpenAtRender === !!S.planOpen) S.planOpen = planPanel.open;
   const focused = document.activeElement;
   const feedbackFocus = fbFocus();
   const methodFocus = accountMethodFocus(focused);
@@ -22058,7 +22258,10 @@ function renderProg() {
   const orphanFocus = focused?.closest('#orph-status') && (focused.id ? '#' + CSS.escape(focused.id) :
     focused.dataset.orph ? '[data-orph="' + CSS.escape(focused.dataset.orph) + '"]' : '');
   const ghFormFocus = focused?.closest('#gh-form') && (focused.id ? '#' + CSS.escape(focused.id) : focused.matches('button[type=submit]') ? '#gh-form [type=submit]' : null);
+  const planCheckFocus = ['plan-settings-status','plan-verify-status','plan-verify-retry'].includes(focused?.id) && focused.id;
   const invoiceFocus = focused?.closest('#invoice-status') && focused.id;
+  const invoiceOther = focused?.closest('#invoice-others') ? (focused.dataset.invoice || 'summary') : '';
+  const invoiceListOpen = $('#invoice-others', root)?.open;
   const invoiceTop = invoiceFocus && focused.getBoundingClientRect().top;
   const tagsFocus = focused?.closest('#tags-panel') && (focused.id
     ? { selector: '#' + CSS.escape(focused.id), range: focused.matches('input') ? [focused.selectionStart, focused.selectionEnd] : null }
@@ -22149,6 +22352,12 @@ function renderProg() {
   if (debugFocus) ($(debugFocus) || $('#dbg-status'))?.focus({preventScroll: true});
   if (orphanFocus) ($(orphanFocus) || $('#orph-status'))?.focus({preventScroll: true});
   if (ghFormFocus) $(ghFormFocus)?.focus({preventScroll: true});
+  if (planCheckFocus && !focused.isConnected) document.getElementById(planCheckFocus)?.focus({preventScroll: true});
+  if (invoiceListOpen && $('#invoice-others', root)) $('#invoice-others', root).open = true;
+  if (invoiceOther && !focused.isConnected) {
+    const selector = invoiceOther === 'summary' ? '#invoice-others summary' : `#invoice-others [data-invoice="${CSS.escape(invoiceOther)}"]`;
+    $(selector, root)?.focus({preventScroll: true});
+  }
   if (invoiceFocus) restoreInvoiceFocus(invoiceFocus, invoiceTop);
   if (methodFocus && !focused.isConnected) paintAccountMethods(methodFocus);
   if (signoutFocus && !focused.isConnected) document.getElementById(signoutFocus)?.focus({preventScroll: true});
