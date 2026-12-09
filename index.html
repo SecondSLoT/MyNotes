@@ -1366,6 +1366,12 @@ window.STR = {
   'plan.auto.year': 'Включить автопродление — {sum} раз в год',
 
   // ===== Аккаунт → Способы входа, выход, удаление
+  'acc.action.pending': 'Сохраняю изменения…',
+  'acc.link.name': 'Привязать {name}',
+  'acc.unlink.name': 'Отвязать {name}',
+  'acc.link.cancelled': 'Привязка отменена ({name})',
+  'acc.pass.reenter': 'Введи пароль снова',
+  'acc.sessions.loaded': 'Сеансов в списке: {n}',
   'acc.m.failed': 'Не получилось загрузить способы входа: {why}',
   'acc.m.loading': 'Загружаю способы входа…',
   'acc.unlink.why.password': 'Входить по почте и паролю будет нельзя, на других устройствах придётся войти заново. Почта останется — через «Забыл пароль?» пароль можно задать снова',
@@ -1398,7 +1404,6 @@ window.STR = {
   'acc.del.billing': 'Сведения об оплатах и согласиях на списания хранятся ещё 5 лет',
   'acc.del.word': 'удалить',
   'acc.del.failed': 'Не получилось удалить аккаунт: {why}',
-  'acc.linked.ok': 'Готово: способ входа привязан',
   'acc.pass.ok': 'Пароль задан — теперь можно входить и по почте',
   'acc.resent': 'Письмо отправлено — открой ссылку из него. Не видно — загляни в «Спам»',
 
@@ -8028,7 +8033,7 @@ function setMode(m) {
   if (m === 'prog') {
     if (openingSettings && pushSettings.uid === S.uid && !pushSettings.failure) pushSettings.loaded = false;
     renderProg();
-    if (openingSettings) refreshOpenAccountSessions();
+    if (openingSettings) { refreshOpenAccountSessions(); refreshOpenAccountMethods(); }
     loadPlan();
   }
   if (m === 'lib') renderLib();
@@ -9417,11 +9422,11 @@ function accountPanelHtml() {
       <button class="btn" id="data-signout" ${A.deleting ? 'disabled' : ''}>${tt('acc.signout')}</button>
       ${window.NOTES_DELETE_ACCOUNT && !A.delAsk ? `<button class="btn danger" id="del-ask">${tt('acc.del')}</button>` : ''}
     </div>
-    ${S.noteSignoutAsk ? `<div class="del-account">
+    ${S.noteSignoutAsk ? `<div class="del-account" role="group" aria-labelledby="note-signout-warning">
       <p id="note-signout-warning" role="status">${tt('acc.signout.pending', { n: window.NOTES_PENDING?.() || 0 })}</p>
       <div class="bar"><button class="btn danger" id="note-signout-yes" type="button" aria-describedby="note-signout-warning">${tt('voice.signout.confirm')}</button><button class="btn" id="note-signout-no" type="button">${tt('btn.cancel')}</button></div>
     </div>` : ''}
-    ${S.voiceSignoutAsk ? `<div class="del-account">
+    ${S.voiceSignoutAsk ? `<div class="del-account" role="group" aria-labelledby="voice-signout-message">
       <p id="voice-signout-message">${tt('voice.signout.warning')}</p>
       <div class="bar"><button class="btn danger" id="voice-signout-yes" type="button" aria-describedby="voice-signout-message">${tt('voice.signout.confirm')}</button><button class="btn" id="voice-signout-no" type="button" aria-describedby="voice-signout-message">${tt('btn.cancel')}</button></div>
     </div>` : ''}
@@ -11002,64 +11007,170 @@ function wireDataPanel() {
 /* способы входа (публичная версия): Яндекс ID, VK ID, почта и пароль — в один аккаунт */
 function accMethodsHtml() {
   const I = S.accInfo, M = S.accMethods || {};
-  if (!I) return `<p class="hint">${S.accInfoErr ? tt('acc.m.failed', { why: esc(S.accInfoErr) }) : tt('acc.m.loading')}</p>`;
-  const nLinked = I.methods.filter(m => m.linked).length;
-  const UNLINK_WHY = { password: tt('acc.unlink.why.password'), yandex: tt('acc.unlink.why', { name: tt('kind.yandex') }), vkid: tt('acc.unlink.why', { name: 'VK ID' }) };
+  const status = M.wait ? tt('acc.action.pending') : S.accInfoBusy ? tt('acc.m.loading')
+    : S.accInfoErr ? tt('acc.m.failed', {why: S.accInfoErr}) : M.msg || '';
+  const message = `<p class="hint acc-msg ${M.err || S.accInfoErr ? 'err' : ''}" id="acc-method-status" role="status" tabindex="-1">${esc(status)}</p>`;
+  const retry = S.accInfoErr && !S.accInfoBusy ? `<button class="btn small" type="button" id="acc-method-retry">${tt('acc.sessions.retry')}</button>` : '';
+  if (!I) return message + retry;
+  const nLinked = I.methods.filter(m => m.linked).length, busy = !!M.wait;
+  const off = busy || S.accInfoBusy || !!S.accInfoErr;
+  const UNLINK_WHY = {password: tt('acc.unlink.why.password'), yandex: tt('acc.unlink.why', {name: tt('kind.yandex')}), vkid: tt('acc.unlink.why', {name: 'VK ID'})};
   const rows = I.methods.filter(m => m.available || m.linked).map(m => {
-    if (M.unlink === m.kind) return `<li class="unlink-ask"><span class="nm">${m.kind === 'password' ? tt('acc.unlink.ask.password') : tt('acc.unlink.ask', { name: esc(m.name) })}</span><span class="hint">${UNLINK_WHY[m.kind] || ''}</span>
-      <span class="bar"><button class="btn small danger" type="button" id="unlink-yes">${tt(m.kind === 'password' ? 'acc.unlink.off' : 'acc.unlink')}</button><button class="btn small" type="button" id="unlink-no">${tt('btn.cancel')}</button></span></li>`;
+    const name = esc(m.name);
+    if (M.unlink === m.kind) return `<li class="unlink-ask" role="group" aria-labelledby="acc-unlink-title"><span class="nm" id="acc-unlink-title">${m.kind === 'password' ? tt('acc.unlink.ask.password') : tt('acc.unlink.ask', {name})}</span><span class="hint">${UNLINK_WHY[m.kind] || ''}</span>
+      <span class="bar"><button class="btn small danger" type="button" id="unlink-yes" ${off ? 'disabled' : ''}>${tt(M.err ? 'acc.sessions.retry' : m.kind === 'password' ? 'acc.unlink.off' : 'acc.unlink')}</button><button class="btn small" type="button" id="unlink-no" ${busy ? 'disabled' : ''}>${tt('btn.cancel')}</button></span>${message}</li>`;
     let right;
     if (m.kind === 'password') {
-      if (m.linked) right = `<span class="ok">✓ ${esc(I.email)}</span>` + (!I.verified && I.email ? ` <span class="warn">· ${tt('acc.unverified')}</span>${I.mail ? ` <button class="btn small" type="button" id="acc-resend">${tt('acc.resend')}</button>` : ''}` : '');
-      else right = M.pass ? '' : `<button class="btn small" type="button" id="acc-setpass">${tt(I.email ? 'acc.setpass' : 'acc.setmail')}</button>`;
-    } else right = m.linked ? `<span class="ok">${tt('acc.linked')}</span>` : `<button class="btn small" type="button" data-link="${m.kind}">${tt('acc.link')}</button>`;
-    if (m.linked && nLinked > 1 && !M.pass) right += ` <button class="btn small link-like" type="button" data-unlink="${m.kind}">${tt('acc.unlink')}</button>`;
-    return `<li><span class="nm">${esc(m.name)}</span>${right}</li>`;
+      if (m.linked) right = `<span class="ok">✓ ${esc(I.email)}</span>` + (!I.verified && I.email ? ` <span class="warn">· ${tt('acc.unverified')}</span>${I.mail ? ` <button class="btn small" type="button" id="acc-resend" ${off ? 'disabled' : ''}>${tt('acc.resend')}</button>` : ''}` : '');
+      else right = M.pass ? '' : `<button class="btn small" type="button" id="acc-setpass" ${off ? 'disabled' : ''}>${tt(I.email ? 'acc.setpass' : 'acc.setmail')}</button>`;
+    } else right = m.linked ? `<span class="ok">${tt('acc.linked')}</span>` : `<button class="btn small" type="button" data-link="${m.kind}" aria-label="${tt('acc.link.name', {name})}" ${off ? 'disabled' : ''}>${tt('acc.link')}</button>`;
+    if (m.linked && nLinked > 1 && !M.pass) right += ` <button class="btn small link-like" type="button" data-unlink="${m.kind}" aria-label="${tt('acc.unlink.name', {name})}" ${off ? 'disabled' : ''}>${tt('acc.unlink')}</button>`;
+    return `<li data-account-method="${m.kind}" tabindex="-1"><span class="nm">${name}</span>${right}${M.resultKind === m.kind ? message : ''}</li>`;
   }).join('');
   const passForm = M.pass ? `<form class="acc-pass" id="acc-pass-form">
-      ${I.email ? `<p class="hint">${tt('acc.email', { email: esc(I.email) })}</p>` : `<input id="acc-email" type="email" autocomplete="email" placeholder="${tt('login.email')}" required>`}
-      <input id="acc-pass" type="password" autocomplete="new-password" placeholder="${tt('acc.pass')}" minlength="8" required>
-      <div class="bar"><button class="btn primary" type="submit">${tt('btn.save')}</button><button class="btn" type="button" id="acc-pass-no">${tt('btn.cancel')}</button></div></form>` : '';
+      ${I.email ? `<p class="hint">${tt('acc.email', {email: esc(I.email)})}</p>` : `<input id="acc-email" type="email" autocomplete="email" placeholder="${tt('login.email')}" value="${esc(M.email || '')}" required ${busy ? 'readonly' : ''}>`}
+      <input id="acc-pass" type="password" autocomplete="new-password" placeholder="${tt('acc.pass')}" minlength="8" required ${busy ? 'readonly' : ''} aria-describedby="acc-method-status">
+      <div class="bar"><button class="btn primary" type="submit" ${off ? 'disabled' : ''}>${tt('btn.save')}</button><button class="btn" type="button" id="acc-pass-no" ${busy ? 'disabled' : ''}>${tt('btn.cancel')}</button></div>${message}</form>` : '';
   const H = help(tt('acc.m.help'));
-  return `<h4>${tt('acc.m.title')}${H[0]}</h4><ul class="methods">${rows}</ul>${passForm}
+  return `<h4 id="acc-method-title" tabindex="-1">${tt('acc.m.title')}${H[0]}</h4><ul class="methods">${rows}</ul>${passForm}
     ${H[1]}${nLinked === 1 && window.NOTES_UNLINK ? `<p class="hint">${tt('acc.m.last')}</p>` : ''}
-    ${M.msg ? `<p class="hint acc-msg ${M.err ? 'err' : ''}">${esc(M.msg)}</p>` : ''}`;
+    ${M.pass || M.unlink || rows.includes('id="acc-method-status"') ? '' : message}${retry}`;
 }
-function loadAccInfo(force) {
-  if (!window.NOTES_ACCOUNT || (S.accInfo && !force)) return;
-  window.NOTES_ACCOUNT().then(i => { S.accInfo = i; S.accInfoErr = null; }, e => { S.accInfoErr = e?.message || String(e); })
-    .then(() => { const box = $('#acc-methods'); if (box) { box.innerHTML = accMethodsHtml(); wireAccMethods(); } });
+function accountMethodFocus(active) {
+  if (!active?.closest('#acc-methods')) return '';
+  if (active.id) return '#' + CSS.escape(active.id);
+  for (const attr of ['data-link', 'data-unlink', 'data-account-method'])
+    if (active.hasAttribute(attr)) return `[${attr}="${CSS.escape(active.getAttribute(attr))}"]`;
+  return '';
+}
+function paintAccountMethods(focus) {
+  const box = $('#acc-methods');
+  if (!box || !S.accOpen || S.mode !== 'prog') return;
+  const old = document.activeElement, anchor = focus || accountMethodFocus(old);
+  const html = accMethodsHtml();
+  if (box._methodsHtml !== html) {
+    const password = $('#acc-pass', box)?.value;
+    box.innerHTML = html;
+    if (password && $('#acc-pass', box)) $('#acc-pass', box).value = password;
+    wireAccMethods();
+  }
+  if (anchor) {
+    const kind = old.dataset.link || old.dataset.unlink || old.dataset.accountMethod;
+    const target = box.querySelector(anchor);
+    const fallback = kind && box.querySelector(`[data-account-method="${CSS.escape(kind)}"]`);
+    (target && !target.disabled ? target : fallback || $('#acc-method-status', box))?.focus();
+  }
+}
+async function loadAccInfo(force, retry = false) {
+  if (!window.NOTES_ACCOUNT || S.accInfoBusy || S.accMethods?.wait || (S.accInfo && !force)) return;
+  S.accInfoBusy = true; S.accInfoErr = null;
+  paintAccountMethods(retry ? '#acc-method-status' : '');
+  try {
+    S.accInfo = await window.NOTES_ACCOUNT();
+    if (S.accMethods?.unlink && !S.accInfo.methods.some(row => row.kind === S.accMethods.unlink && row.linked)) S.accMethods.unlink = null;
+  } catch (e) { S.accInfoErr = e?.message || String(e); }
+  finally {
+    S.accInfoBusy = false;
+    const follow = document.activeElement?.id === 'acc-method-status';
+    paintAccountMethods(follow ? S.accInfoErr ? '#acc-method-retry' : S.accMethods?.resultKind ? `[data-account-method="${S.accMethods.resultKind}"]` : '#acc-method-title' : '');
+  }
 }
 function wireAccMethods() {
   const box = $('#acc-methods'); if (!box) return;
-  const M = S.accMethods = S.accMethods || {};
-  const redraw = () => { box.innerHTML = accMethodsHtml(); wireAccMethods(); };
-  const say = (msg, err) => { M.msg = msg; M.err = !!err; redraw(); };
-  box.querySelectorAll('[data-link]').forEach(b => b.onclick = () => {
-    b.disabled = true; onBackRestore(() => { b.disabled = false; });   // привязка переходом к Яндексу / VK — вернулись «назад»
-    window.NOTES_LINK(b.dataset.link).then(() => { M.msg = ''; S.accInfo = null; loadAccInfo(true); say(tt('acc.linked.ok')); }, e => say(e.message, true));
+  box._methodsHtml = accMethodsHtml();
+  const M = S.accMethods ||= {};
+  const action = (kind, selector) => `[${selector}="${kind}"]`;
+  const row = kind => action(kind, 'data-account-method');
+  function say(msg, err, focus) {
+    M.msg = msg; M.err = !!err;
+    paintAccountMethods(focus);
+  }
+  function cancel() {
+    if (M.wait) return;
+    const focus = M.unlink ? action(M.unlink, 'data-unlink') : '#acc-setpass';
+    M.unlink = null; M.pass = false; M.email = ''; M.msg = ''; M.err = false;
+    paintAccountMethods(focus);
+  }
+  box.onkeydown = e => {
+    if (e.key === 'Escape' && (M.unlink || M.pass) && !M.wait) { e.preventDefault(); e.stopPropagation(); cancel(); }
+  };
+  if ($('#acc-method-retry')) $('#acc-method-retry').onclick = () => loadAccInfo(true, true);
+  box.querySelectorAll('[data-link]').forEach(b => b.onclick = async () => {
+    const kind = b.dataset.link;
+    b.disabled = true;
+    const dispose = onBackRestore(() => {
+      const current = box.querySelector(action(kind, 'data-link')) || $(action(kind, 'data-link'));
+      if (current) { current.disabled = false; current.focus({preventScroll: true}); }
+    });
+    try { await window.NOTES_LINK(kind, true); }
+    catch (e) { dispose(); b.disabled = false; M.resultKind = kind; say(e.message, true, action(kind, 'data-link')); }
   });
-  box.querySelectorAll('[data-unlink]').forEach(b => b.onclick = () => { M.unlink = b.dataset.unlink; M.msg = ''; redraw(); });
-  $('#unlink-no') && ($('#unlink-no').onclick = () => { M.unlink = null; redraw(); });
-  $('#unlink-yes') && ($('#unlink-yes').onclick = () => {
+  box.querySelectorAll('[data-unlink]').forEach(b => b.onclick = () => {
+    M.unlink = b.dataset.unlink; M.msg = ''; M.err = false; M.resultKind = '';
+    paintAccountMethods('#unlink-no');
+  });
+  if ($('#unlink-no')) $('#unlink-no').onclick = cancel;
+  if ($('#unlink-yes')) $('#unlink-yes').onclick = async () => {
     const kind = M.unlink, name = S.accInfo.methods.find(m => m.kind === kind)?.name || '';
-    $('#unlink-yes').disabled = true;
-    window.NOTES_UNLINK(kind).then(() => {
-      M.unlink = null; S.accInfo = null; loadAccInfo(true);
-      say(kind === 'password' ? tt('acc.unlinked.password') : tt('acc.unlinked', { name }));
-      if (kind !== 'password') loadPlan();   // отвязка Яндекс ID или VK ID может изменить доступность пробного Pro
-    }, e => { M.unlink = null; say(e.message, true); });
-  });
-  $('#acc-setpass') && ($('#acc-setpass').onclick = () => { M.pass = true; M.msg = ''; redraw(); ($('#acc-email') || $('#acc-pass')).focus(); });
-  $('#acc-pass-no') && ($('#acc-pass-no').onclick = () => { M.pass = false; redraw(); });
-  $('#acc-pass-form') && ($('#acc-pass-form').onsubmit = ev => {
+    if (!kind || M.wait) return;
+    M.wait = true;
+    paintAccountMethods('#acc-method-status');
+    try {
+      await window.NOTES_UNLINK(kind);
+      S.accInfo = {...S.accInfo, methods: S.accInfo.methods.map(row => row.kind === kind ? {...row, linked: false} : row)};
+      M.unlink = null; M.wait = false; M.resultKind = kind;
+      say(kind === 'password' ? tt('acc.unlinked.password') : tt('acc.unlinked', {name}), false,
+        document.activeElement?.id === 'acc-method-status' ? row(kind) : '');
+      loadAccInfo(true);
+      if (kind !== 'password') loadPlan();
+    } catch (e) {
+      M.wait = false;
+      say(e.message, true, document.activeElement?.id === 'acc-method-status' ? '#unlink-yes' : '');
+    }
+  };
+  if ($('#acc-setpass')) $('#acc-setpass').onclick = () => {
+    M.pass = true; M.msg = ''; M.err = false; M.resultKind = '';
+    paintAccountMethods(S.accInfo.email ? '#acc-pass' : '#acc-email');
+  };
+  if ($('#acc-pass-no')) $('#acc-pass-no').onclick = cancel;
+  if ($('#acc-email')) $('#acc-email').oninput = e => { M.email = e.target.value; };
+  if ($('#acc-pass-form')) $('#acc-pass-form').onsubmit = async ev => {
     ev.preventDefault();
-    window.NOTES_SET_PASSWORD($('#acc-email')?.value.trim() || '', $('#acc-pass').value)
-      .then(() => { M.pass = false; S.accInfo = null; loadAccInfo(true); say(tt('acc.pass.ok')); }, e => say(e.message, true));
-  });
-  $('#acc-resend') && ($('#acc-resend').onclick = () => {
+    if (M.wait) return;
+    M.wait = true;
+    const password = $('#acc-pass').value;
+    paintAccountMethods('#acc-method-status');
+    try {
+      await window.NOTES_SET_PASSWORD(M.email?.trim() || '', password);
+      S.accInfo = {...S.accInfo, email: window.NOTES_USER_EMAIL || S.accInfo.email, methods: S.accInfo.methods.map(row => row.kind === 'password' ? {...row, linked: true} : row)};
+      Object.assign(M, {wait: false, pass: false, email: '', resultKind: 'password'});
+      say(tt('acc.pass.ok'), false, document.activeElement?.id === 'acc-method-status' ? row('password') : '');
+      loadAccInfo(true);
+    } catch (e) {
+      M.wait = false;
+      if ($('#acc-pass')) $('#acc-pass').value = '';
+      say(e.message + '. ' + tt('acc.pass.reenter'), true, document.activeElement?.id === 'acc-method-status' ? '#acc-pass' : '');
+    }
+  };
+  if ($('#acc-resend')) $('#acc-resend').onclick = () => {
     window.NOTES_RESEND_VERIFY().then(() => say(tt('acc.resent')), e => say(e.message, true));
-  });
+  };
+}
+function refreshOpenAccountMethods() {
+  if (S.mode === 'prog' && S.accOpen) loadAccInfo(true);
+}
+window.addEventListener('focus', refreshOpenAccountMethods);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOpenAccountMethods(); });
+function restoreAccountLink() {
+  const result = window.NOTES_LINK_RESULT;
+  if (!result || !S.loaded.notes || result.uid !== S.uid) return;
+  delete window.NOTES_LINK_RESULT;
+  S.accOpen = true;
+  Object.assign(S.accMethods ||= {}, {resultKind: result.kind, msg: result.message, err: !result.ok});
+  setMode('prog');
+  const status = $('#acc-method-status');
+  status?.focus();
+  if (S.accInfo) paintAccountMethods(`[data-account-method="${result.kind}"]`);
 }
 function refreshOpenAccountSessions() {
   const panel = $('#acc-sessions');
@@ -11092,18 +11203,18 @@ function wireAccountSessions() {
         : state.rows ? `<button class="btn small" type="button" data-session="others" ${state.busy ? 'disabled' : ''}>${tt('acc.sessions.others')}</button>` : ''}
       ${state.next && !state.ask ? `<button class="btn small" type="button" data-session-more ${state.busy ? 'aria-disabled="true"' : ''}>${tt('acc.sessions.more')}</button>` : ''}
       ${state.error && !state.busy && !state.ask ? `<button class="btn small" type="button" data-session-retry>${tt('acc.sessions.retry')}</button>` : ''}
-      <p class="hint" role="status" id="acc-session-status" tabindex="-1">${state.revoking ? tt('acc.sessions.ending') : state.error
-        ? tt(state.ask ? 'acc.sessions.revoke.failed' : 'acc.sessions.error') : state.result || ''}</p>
+      <p class="hint" role="status" id="acc-session-status" tabindex="-1">${state.revoking ? tt('acc.sessions.ending') : state.busy && state.retrying ? tt('acc.sessions.loading') : state.error
+        ? tt(state.ask ? 'acc.sessions.revoke.failed' : 'acc.sessions.error') : state.result || (state.rows ? tt('acc.sessions.loaded', {n: state.rows.length}) : '')}</p>
     `;
     if (focus) root.querySelector(focus)?.focus();
   }
-  async function load(more = false) {
+  async function load(more = false, retry = false) {
     if (state.busy) { if (!more) state.refreshQueued = true; return; }
     const moreButton = '[data-session-more]';
     state.error = false;
-    state.busy = true;
+    state.busy = true; state.retrying = retry;
     if (!more) state.ask = null;
-    render(more && root.contains(document.activeElement) ? moreButton : null);
+    render(retry ? '#acc-session-status' : more && root.contains(document.activeElement) ? moreButton : null);
     let firstAdded;
     try {
       const result = await window.NOTES_SESSIONS.list(more ? state.next : '');
@@ -11114,13 +11225,14 @@ function wireAccountSessions() {
       state.next = result.next;
     } catch { state.error = true; }
     finally {
-      state.busy = false;
+      state.busy = false; state.retrying = false;
       const active = $('#acc-sessions');
       const keepFocus = more && active?.open && S.mode === 'prog' && S.accOpen &&
         document.activeElement === active.querySelector(moreButton);
       const focus = firstAdded ? `[data-session="${CSS.escape(firstAdded)}"]`
         : state.next ? moreButton : '[data-session="others"]';
-      if (S.accSessions === state) active?._renderSessions(keepFocus ? focus : null);
+      const followingRetry = retry && active?.open && document.activeElement?.id === 'acc-session-status';
+      if (S.accSessions === state) active?._renderSessions(followingRetry ? state.error ? '[data-session-retry]' : '#acc-session-status' : keepFocus ? focus : null);
       refreshQueuedAccountSessions(state);
     }
   }
@@ -11136,7 +11248,7 @@ function wireAccountSessions() {
     const button = e.target.closest('button');
     if (!button || state.busy) return;
     if (button.hasAttribute('data-session-more')) { load(true); return; }
-    if (button.hasAttribute('data-session-retry')) { load(); return; }
+    if (button.hasAttribute('data-session-retry')) { load(false, true); return; }
     if (button.dataset.session) {
       state.ask = button.dataset.session;
       state.error = false;
@@ -11184,10 +11296,9 @@ function wireAccountPanel() {
   p.ontoggle = () => {
     const opening = p.open && !S.accOpen;
     S.accOpen = p.open;
-    if (p.open) loadAccInfo();
-    if (opening) refreshOpenAccountSessions();
+    if (opening) { refreshOpenAccountMethods(); refreshOpenAccountSessions(); }
   };
-  if (p.open) loadAccInfo();
+  if (p.open && !S.accInfoErr) loadAccInfo();
   wireAccMethods();
   wireAccountSessions();
   $('#guest-acc-in') && ($('#guest-acc-in').onclick = guestLogin);
@@ -21784,6 +21895,9 @@ function renderProg() {
   const root = $('#prog');
   const focused = document.activeElement;
   const feedbackFocus = fbFocus();
+  const methodFocus = accountMethodFocus(focused);
+  const methodPassword = $('#acc-pass', root)?.value;
+  const signoutFocus = focused?.id === 'note-signout-no' || focused?.id === 'voice-signout-no' ? focused.id : '';
   const debugFocus = focused?.closest('#debug-panel') && (focused.id ? '#' + CSS.escape(focused.id) :
     focused.dataset.dbg ? '[data-dbg="' + CSS.escape(focused.dataset.dbg) + '"]' :
     focused.dataset.dbgAct ? '[data-dbg-act="' + CSS.escape(focused.dataset.dbgAct) + '"]' : null);
@@ -21870,6 +21984,7 @@ function renderProg() {
   root.querySelectorAll('[data-edt]').forEach(b => b.onclick = () => { store.set('edTab', b.dataset.edt); renderProg(); });
   if (window.NOTES_STANDALONE) {
     wirePlanPanel(); wireDebugPanel(); wireAccountPanel(); wireGhPanel();
+    if (methodPassword && $('#acc-pass', root)) $('#acc-pass', root).value = methodPassword;
     if (!dataPanel || dataChanged) wireDataPanel();
     $('#install-go2') && ($('#install-go2').onclick = doInstall);
   }
@@ -21881,6 +21996,8 @@ function renderProg() {
   if (orphanFocus) ($(orphanFocus) || $('#orph-status'))?.focus({preventScroll: true});
   if (ghFormFocus) $(ghFormFocus)?.focus({preventScroll: true});
   if (invoiceFocus) restoreInvoiceFocus(invoiceFocus, invoiceTop);
+  if (methodFocus && !focused.isConnected) paintAccountMethods(methodFocus);
+  if (signoutFocus && !focused.isConnected) document.getElementById(signoutFocus)?.focus({preventScroll: true});
   if (sessionFocus) root.querySelector('#acc-sessions ' + sessionFocus)?.focus({ preventScroll: true });
   if (backupFocus && !focused.isConnected) document.getElementById(backupFocus)?.focus({ preventScroll: true });
   $('#set-form').onsubmit = async e => {
@@ -22386,6 +22503,7 @@ async function boot() {
     if (noteSyncConflicts.size) renderNoteSync();
     if (first && window.BOOT_READ && !S.notes.has(S.noteId)) $('#lib').classList.remove('reading');   // открытой заметки уже нет — к списку
     S.loaded.notes = true;
+    restoreAccountLink();
     restorePaymentOrigin(); renderSessionNotice();
     renderNotesLoadStatus();
     rerender(first ? 0 : 40); autoPurge(); renderSpaceBar(); imgqSoon(300);
