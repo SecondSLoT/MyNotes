@@ -70,10 +70,12 @@ window.STR = {
   'notepad.title': 'Онлайн-блокнот без регистрации — ReteNote',
   'notepad.description': 'Бесплатный онлайн-блокнот без регистрации и рекламы. Создавай заметки и списки дел прямо в браузере. После входа синхронизируй записи между устройствами',
   'notepad.storage': 'Без входа заметки хранятся только в этом браузере',
-  'guest.in.short': 'Войти',
   'guest.stay': 'Продолжить без входа',
-  'guest.bar.direct': 'Без входа заметки хранятся в этом браузере. Войди, чтобы синхронизировать их между устройствами и не потерять при очистке данных сайта',
-  'guest.bar': 'Заметки хранятся только на этом устройстве. Войди — они сохранятся в аккаунте и будут на всех устройствах',
+  'guest.in.short': 'Войти',
+  'guest.bar.first': 'Твоя первая заметка готова!',
+  'guest.bar.again': 'Твои заметки сохранены в этом браузере',
+  'guest.bar': 'Создай бесплатный аккаунт, чтобы не потерять свои записи при очистке браузера и пользоваться ими на других устройствах',
+  'guest.bar.register': 'Создать аккаунт',
   'guest.acc.sub': 'без входа',
   'guest.acc.text': 'Ты работаешь без входа: заметки хранятся только в этом браузере и не синхронизируются. После входа они перенесутся в аккаунт',
   'guest.wipe': 'Удалить заметки с этого устройства',
@@ -484,7 +486,7 @@ window.STR = {
   'daily.empty': 'Здесь появятся записи, сохранённые через «Сегодня»',
   'daily.section.changed': 'Раздел изменился. Проверь раздел перед сохранением',
   'md.file.import': 'Импортировать Markdown…',
-  'md.file.export': 'Скачать как .md',
+  'md.file.export': 'Экспортировать в .md',
   'md.file.invalid': 'Выбери текстовый файл .md или .markdown в UTF-8 длиной до 500 000 символов',
   'md.file.section': 'Раздел удалён. Выбери другой раздел',
   'tpl.resume.draft': 'Продолжить черновик «{title}»',
@@ -1258,7 +1260,12 @@ window.STR = {
   'push.reminder': 'Напоминание',
   'push.date': 'Дата',
   'push.time': 'Местное время',
-  'push.date.placeholder': 'ДД.ММ.ГГГГ',
+  'push.day': 'День',
+  'push.day.placeholder': 'ДД',
+  'push.month': 'Месяц',
+  'push.month.placeholder': 'ММ',
+  'push.year': 'Год',
+  'push.year.placeholder': 'ГГГГ',
   'push.hour': 'Часы',
   'push.hour.placeholder': 'ЧЧ',
   'push.minute': 'Минуты',
@@ -1280,9 +1287,10 @@ window.STR = {
   'push.test.failedDisplay': 'Последний push в этом браузере: {time}. Браузер получил его, но не смог показать уведомление',
   'set.ed.hint': 'Режим запоминается и при переключении прямо в редакторе',
   'fb.title': 'Обратная связь',
-  'fb.sub': 'Нашёл ошибку или есть идея? Напиши — ты поможешь нам стать лучше и удобнее для тебя',
+  'fb.sub': 'Расскажи, как тебе ReteNote, предложи идею или сообщи о проблеме',
   'fb.bug': 'Сообщить о проблеме',
   'fb.idea': 'Предложить идею',
+  'fb.review': 'Написать отзыв',
   'set.npd.all': 'Всего',
 
   // ===== Тарифы: цены и оплата
@@ -1603,6 +1611,9 @@ window.STR = {
   'btn.ok': 'Понятно',
   'install.share': '«Поделиться»',
   'install.done': 'Установка началась. Скоро {app} появится среди приложений',
+  'install.public.title': 'ReteNote всегда под рукой',
+  'install.public.body': 'Установи ReteNote как приложение и открывай свои заметки одним нажатием, без поиска сайта в браузере',
+  'install.ios.guest': 'После установки локальные заметки могут остаться только в Safari. Сохрани ZIP сейчас и загрузи его в настройках установленного приложения',
   'install.bar.ios': '<b>{app} можно добавить на экран «Домой»</b> — откроется как приложение, без адресной строки. Нажми «Поделиться» {icon} в Safari и выбери «На экран „Домой“»',
   'install.bar': '<b>Установи {app} как приложение</b> — откроется в своём окне, без адресной строки, и будет под рукой',
   'install.go': 'Установить',
@@ -1844,6 +1855,8 @@ window.STR = {
   'share.toggle': 'Ссылка для чтения',
   'share.hint.note': 'Кто угодно со ссылкой может читать — без входа и без аккаунта. Отключишь — ссылка перестанет работать',
   'share.through.sections': 'Эта заметка также доступна по ссылкам разделов. Выбери раздел, чтобы управлять его ссылкой',
+  'share.badge.note': 'Доступна по ссылке на заметку',
+  'share.badge.section': 'Доступна по ссылке на раздел',
   'share.hint.sec': 'Кто угодно со ссылкой может читать — без входа и без аккаунта. Видны все заметки раздела и подразделов, кроме корзины. Если отключить эту ссылку, доступ через неё пропадёт ко всему разделу и подразделам',
   'share.link': 'Ссылка',
   'share.preview': 'Открыть, как увидят другие',
@@ -1901,6 +1914,7 @@ window.STR = {
   // ===== Обратная связь: мои сообщения, окно отзыва
   'fb.k.bug': 'Проблема',
   'fb.k.idea': 'Идея',
+  'fb.k.review': 'Отзыв',
   'fb.reply.one': 'Разработчик ответил на твоё сообщение',
   'fb.reply.n': 'Новых ответов разработчика: {n}',
   'fb.read': 'Прочитать',
@@ -1920,8 +1934,8 @@ window.STR = {
   'fb.mine.empty': 'Обращений пока нет',
   'fb.mine.failed': 'Не удалось обновить историю обращений',
   'fb.restore.failed': 'Не удалось вернуть обращение',
-  'fb.dlg': 'Отзыв',
-  'fb.dlg.kind': 'Тип отзыва',
+  'fb.dlg': 'Обратная связь',
+  'fb.dlg.kind': 'Тип сообщения',
   'fb.dlg.hint': 'Вместе с текстом уйдут: экран приложения, размер экрана и браузер. Содержимое заметок не отправляется',
   'fb.send': 'Отправить',
   'fb.shot.add': 'Приложить скриншот',
@@ -1932,6 +1946,11 @@ window.STR = {
   'fb.shot.paste': 'Скриншот можно вставить сюда же (Ctrl+V) или перетащить',
   'fb.ph.bug': 'Что случилось и что ты делал перед этим? Чем подробнее, тем быстрее сможем поправить',
   'fb.ph.idea': 'Чего не хватает или что сделать удобнее?',
+  'fb.ph.review': 'Что нравится и что можно улучшить?',
+  'fb.rating': 'Оценка',
+  'fb.rating.clear': 'Убрать оценку',
+  'fb.rating.result': '{n} из 5',
+  'fb.review.empty': 'Выбери оценку или напиши отзыв',
   'fb.sending': 'Отправляю…',
   'fb.sent': 'Спасибо! Отзыв отправлен — ответ придёт в «Настройки → Обратная связь» и на почту',
   'fb.failed': 'Не отправилось: {why}',
@@ -2043,7 +2062,7 @@ window.STR = {
   'help.prog.4': '<b>Синхронизация.</b> В аккаунте заметки и прогресс доступны на других устройствах. Уже загруженные заметки можно читать и править без связи. Правки отправятся, когда сеть вернётся',
   'help.notes.daily': '<b>Ежедневные записи.</b> Стрелка у «+ Заметка» → «Сегодня». Прошлые записи ищи в этом же меню по датам',
   'help.notes.templates': '<b>Шаблоны (Pro).</b> Стрелка у «+ Заметка» открывает готовые и личные шаблоны с примерами. Свой можно создать в каталоге или сохранить из меню личной заметки, а часто используемый — закрепить в разделе',
-  'help.notes.export': '<b>Экспорт и перенос.</b> В меню заметки ⋮ можно переместить её или скачать как .md, а в ReteNote Pro — открыть печать / PDF. Markdown импортируется через меню раздела или настройки данных',
+  'help.notes.export': '<b>Экспорт и перенос.</b> В меню заметки ⋮ можно переместить её или экспортировать в .md, а в ReteNote Pro — открыть печать / PDF. Markdown импортируется через меню раздела или настройки данных',
   'help.train.exact': '<b>Точный ответ.</b> Короткий ответ может подставиться из текста карточки. Свои варианты можно задать в редакторе, а во время занятия — ввести ответ и сразу проверить его',
   'help.train.plan': '<b>План подготовки.</b> Выбери разделы, дату и дни занятий. Приложение предложит нагрузку с запасом на ошибки и пересчитает её после пропусков или изменения карточек. В ReteNote доступно в Pro',
   'help.prog.account': '<b>После входа</b> в «Аккаунт → Активные сеансы» можно проверить входы и выйти с другого устройства. Тариф и автопродление доступны в разделе «Тариф»',
@@ -2449,6 +2468,10 @@ window.STR = {
   'adm.guest.sub': 'Зарегистрировались после этого: {n} · открывали без входа в среднем {a} в день',
   'adm.guest.chart': 'Пробовали без входа',
   'adm.guest.chart.sub': 'Новые устройства в режиме без входа — обезличенный счёт',
+  'adm.guest.first.title': 'Впервые сохранили заметку без входа',
+  'adm.guest.first.sub': 'Первое сохранение в браузерном профиле, по дням приёма сигнала (МСК)',
+  'adm.guest.first.profiles': 'Профилей браузера',
+  'adm.guest.first.empty': 'Нет данных',
   'adm.guest.name': 'Устройств',
   'adm.zametki_i_izobrazheniya': 'Заметки и файлы',
   'adm.zametki': 'Заметки',
@@ -3241,6 +3264,9 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .backup-bar{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border-radius:var(--rad-l);padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.45}
 @media (min-width:761px){#guest-reader-bar{display:none}}
 .backup-bar p{margin:0;flex:1 1 260px}
+.backup-bar .notice-title{display:block;margin-bottom:2px}
+:is(#guest-bar,#guest-reader-bar) .notice-title{color:var(--accent);font-size:16px;line-height:1.3;margin-bottom:4px}
+.backup-bar .notice-caption{flex-basis:100%;color:var(--muted);font-size:.92em}
 #session-notice{margin:8px 12px;justify-content:space-between}
 #session-notice > div:first-child{flex:1 1 260px}
 #session-notice .bar{margin-inline-start:auto}
@@ -3482,8 +3508,20 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .push-reminder-fields{display:grid;grid-template-columns:3fr 2fr;gap:8px}
 .push-reminder-fields > *{min-width:0}
 .push-reminder-fields .ctl{min-width:0;width:100%;box-sizing:border-box}
-.push-reminder-time{display:flex;align-items:center;gap:3px}
-.push-reminder-time input{min-width:0;width:2ch;padding:0;border:0;border-radius:var(--rad-xs);background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
+.push-reminder-parts{display:flex;align-items:center;gap:3px}
+.push-reminder-parts input{min-width:0;width:2ch;padding:0;border:0;background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
+.push-reminder-parts input:focus{outline:none;box-shadow:none}
+#push-reminder-year{width:4ch}
+.note-share-badge{display:inline-grid;place-items:center;vertical-align:middle;width:32px;height:32px;padding:0;border:0;border-radius:var(--rad-m);background:var(--accent-soft);color:var(--accent);cursor:pointer;font:inherit}
+.note-share-badge svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.note-share-badge:hover{background:var(--line)}
+.note-head .note-share-badge{margin-inline-start:.35em}
+.row-item > .note-share-badge,.note-tile-wrap > .note-share-badge{position:absolute;inset-block-start:8px;inset-inline-end:42px}
+.row-item.has-share .item .t{padding-inline-end:34px}
+:root[data-skin="play"] .row-item > .note-share-badge{inset-block-start:12px;inset-inline-end:54px}
+:root[data-skin="play"] .row-item.has-share .item .t{padding-inline-end:44px}
+.note-tile-wrap{position:relative;display:grid;min-width:0}
+.note-tile-wrap .ntile .tl-name.nt{padding-inline-end:56px}
 #push-reminder-form .bar{justify-content:flex-end}
 #push-reminder-status:focus{outline:none}
 #push-os{margin-bottom:4px}
@@ -4151,6 +4189,16 @@ body.sheet-open{overflow:hidden}
 .fb-shot button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;padding:0;background:var(--ink);color:var(--bg);font-size:14px;line-height:22px;cursor:pointer}
 .fb-item .fb-shots{margin-top:6px}
 .fb-sheet .seg{align-self:flex-start}
+.fb-rating{padding:0;margin:0;border:0;min-width:0}
+.fb-rating-options{display:flex;flex-wrap:wrap}
+.fb-rating-option{position:relative}
+.fb-rating-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.fb-rating-option span{display:grid;place-items:center;width:44px;height:44px;color:var(--muted);border-radius:var(--rad-m)}
+.fb-rating-option svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;fill:none}
+.fb-rating-option:has(input:checked) span,.fb-rating-option:has(~ .fb-rating-option input:checked) span{color:var(--accent)}
+.fb-rating-option:has(input:checked) svg,.fb-rating-option:has(~ .fb-rating-option input:checked) svg{fill:currentColor}
+.fb-rating-option input:focus-visible+span{outline:2px solid var(--accent);outline-offset:-2px}
+.fb-rating-score{color:var(--accent);font-weight:600}
 .help-toc{display:flex;gap:6px;flex-wrap:wrap;padding:0 22px 12px;border-bottom:1px solid var(--line)}
 .help-toc a{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:var(--rad-pill);padding:3px 10px}
 .help-toc a:hover{color:var(--ink);border-color:var(--muted)}
@@ -4388,7 +4436,21 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .ntile .tl-name.nt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;font-size:15px}
 .trash-tile{cursor:default}.trash-tile [data-trash-open]{display:flex;flex-direction:column;gap:6px;flex:1;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;min-height:44px}.trash-tile .tl-name.nt{padding-right:0}
 .ntile .pin{color:var(--star)}
-.tl-text{font-size:13px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tl-text{font-size:13px;color:var(--muted);line-height:1.35;max-height:4.05em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tl-preview-block,.tl-preview-quote,.tl-preview-heading,.tl-preview-list,.tl-preview-code{display:block}
+.tl-preview-heading{font-weight:700;color:var(--ink)}
+.tl-preview-quote{padding-inline-start:.5em;border-inline-start:2px solid var(--line-strong)}
+.tl-preview-list{padding-inline-start:1.2em}
+.tl-preview-list.ordered{list-style-type:decimal}
+.tl-preview-list:not(.ordered){list-style-type:disc}
+.tl-preview-item{display:list-item}
+.tl-preview-item.task{list-style:none}
+.tl-text code{font-family:var(--f-mono);background:var(--code-bg)}
+.tl-preview-code{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.tl-preview-link{text-decoration:underline}
+.tl-preview-table{display:table;border-collapse:collapse;width:100%;table-layout:fixed}
+.tl-preview-row{display:table-row}
+.tl-preview-cell{display:table-cell;border:1px solid var(--line);padding:0 .25em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .tl-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto}
 .tl-meta .lbar{flex:1;min-width:30px}
 .home-h.sec-h{justify-content:flex-start;gap:8px;align-items:center}
@@ -4468,7 +4530,7 @@ body.desk-tiles .tiles{grid-template-columns:minmax(0,1fr)}
 body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 @container (min-width:300px){
   body.desk-tiles .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.desk-tiles .tiles>.tile{aspect-ratio:1}
+  body.desk-tiles .tiles>.tile,body.desk-tiles .note-tile-wrap>.tile{aspect-ratio:1}
   body.desk-tiles .home-links{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container (min-width:560px){   /* совсем широко — по три в ряд (08.11) */
@@ -4816,11 +4878,19 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   <h2 id="push-reminder-heading">Напоминание</h2>
   <form id="push-reminder-form">
     <div class="push-reminder-fields">
-      <label><span class="lbl">Дата</span>
-        <input class="ctl" type="text" id="push-reminder-date" placeholder="ДД.ММ.ГГГГ" autocomplete="off" aria-describedby="push-reminder-status"></label>
+      <div>
+        <span class="lbl" id="push-reminder-date-label">Дата</span>
+        <div class="ctl push-reminder-parts" id="push-reminder-date" role="group" aria-labelledby="push-reminder-date-label" aria-describedby="push-reminder-status">
+          <input type="text" id="push-reminder-day" maxlength="2" inputmode="numeric" placeholder="ДД" autocomplete="off" aria-label="День">
+          <span aria-hidden="true">.</span>
+          <input type="text" id="push-reminder-month" maxlength="2" inputmode="numeric" placeholder="ММ" autocomplete="off" aria-label="Месяц">
+          <span aria-hidden="true">.</span>
+          <input type="text" id="push-reminder-year" maxlength="4" inputmode="numeric" placeholder="ГГГГ" autocomplete="off" aria-label="Год">
+        </div>
+      </div>
       <div>
         <span class="lbl" id="push-reminder-time-label">Местное время</span>
-        <div class="ctl push-reminder-time" id="push-reminder-time" role="group" aria-labelledby="push-reminder-time-label" aria-describedby="push-reminder-status">
+        <div class="ctl push-reminder-parts" id="push-reminder-time" role="group" aria-labelledby="push-reminder-time-label" aria-describedby="push-reminder-status">
           <input type="text" id="push-reminder-hour" maxlength="2" inputmode="numeric" placeholder="ЧЧ" autocomplete="off" aria-label="Часы">
           <span aria-hidden="true">:</span>
           <input type="text" id="push-reminder-minute" maxlength="2" inputmode="numeric" placeholder="ММ" autocomplete="off" aria-label="Минуты">
@@ -4853,7 +4923,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
           <li><b>Порядок.</b> Под ⇅ — ручная сортировка, по дате и по алфавиту. При ручной сортировке перетаскивай заметки. Мышью можно менять порядок разделов, вкладывать их друг в друга и переносить выше. В плитках значки списка и папки переключают вид</li>
           <li><b>Ежедневные записи.</b> Стрелка у «+ Заметка» → «Сегодня». Прошлые записи ищи в этом же меню по датам</li>
           <li class="only-public"><b>Шаблоны (Pro).</b> Стрелка у «+ Заметка» открывает готовые и личные шаблоны с примерами. Свой можно создать в каталоге или сохранить из меню личной заметки, а часто используемый — закрепить в разделе</li>
-          <li><b>Экспорт и перенос.</b> В меню заметки ⋮ можно переместить её или скачать как .md, а в ReteNote Pro — открыть печать / PDF. Markdown импортируется через меню раздела или настройки данных</li>
+          <li><b>Экспорт и перенос.</b> В меню заметки ⋮ можно переместить её или экспортировать в .md, а в ReteNote Pro — открыть печать / PDF. Markdown импортируется через меню раздела или настройки данных</li>
           <li><b>«Читать подряд»</b> собирает заметки раздела в одну статью. Стрелка у заголовка сворачивает текст и подзаголовки. В открытой заметке нажатие на текст пункта переключает отметку чек-листа</li>
           <li><b>«Сцена»</b> открывает заметку на весь экран крупным текстом и старается не дать экрану погаснуть. В ReteNote автопрокрутка доступна в Pro</li>
           <li class="only-guest"><b>Без входа</b> заметки хранятся только на этом устройстве. После входа они переносятся в аккаунт и появляются на других устройствах</li>
@@ -5543,7 +5613,7 @@ function trashNoteActions(n, css) {
 function trashNoteTile(n) {
   return `<div class="tile ntile trash-tile" data-note="${esc(n.id)}"${scAttr(n.section)}>
     <button type="button" data-trash-open="${esc(n.id)}" aria-current="${S.noteId === n.id}">
-      <span class="tl-name nt">${esc(noteTitle(n))}</span><span class="tl-text">${esc(plainText(n.body || '').slice(0, 120))}</span>
+      <span class="tl-name nt">${esc(noteTitle(n))}</span><span class="tl-text">${tilePreview(n.body)}</span>
       <span class="tl-meta"><span class="pill">${esc(trashSectionLabel(n))}</span><span class="hint">${tt('trash.left', { n: daysLeft(n) })}</span></span>
     </button>${trashNoteActions(n, 'tl-acts')}</div>`;
 }
@@ -7648,6 +7718,35 @@ wireCodeCopy(message => {
   else toast(message);
 });
 const renderMd = src => renderNoteMarkdown(src, clozeHash);
+const tilePreviews = new Map();
+const tilePreviewBlocks = { P: 'block', BLOCKQUOTE: 'quote', ASIDE: 'quote', PRE: 'code', TABLE: 'table', TR: 'row', TH: 'cell', TD: 'cell', UL: 'list', OL: 'list ordered', LI: 'item', A: 'link' };
+function tilePreview(body = '') {
+  if (!body) return '';
+  const source = body.slice(0, 2400);
+  if (!/[\n\\`*~_&#>\[<|]|^\s*(?:[-+]|\d+[.)])\s/.test(source)) return esc(body.slice(0, 160));
+  if (!window.marked || !window.DOMPurify?.isSupported) return esc(plainText(source).slice(0, 160));
+  if (tilePreviews.has(source)) return tilePreviews.get(source);
+  const template = document.createElement('template');
+  template.innerHTML = renderMd(source);
+  // Плитка — кнопка: оставляем оформление, ссылки и галочки в ней только для чтения.
+  const inline = node => {
+    if (node.nodeType === Node.TEXT_NODE) return esc(node.data);
+    const tag = node.tagName;
+    if (tag === 'BR') return '<br>';
+    if (tag === 'IMG') return esc(node.alt);
+    if (tag === 'INPUT') return node.checked ? '☑ ' : '☐ ';
+    const content = [...node.childNodes].map(inline).join('');
+    if (/^(STRONG|EM|DEL|S|U|CODE)$/.test(tag)) return `<${tag.toLowerCase()}>${content}</${tag.toLowerCase()}>`;
+    const block = /^H[1-6]$/.test(tag) || node.classList?.contains('callout-title') ? 'heading' : tilePreviewBlocks[tag];
+    if (block) return `<span class="tl-preview-${block}${tag === 'LI' && node.querySelector(':scope > input, :scope > p > input') ? ' task' : ''}">${tag === 'TH' ? `<strong>${content}</strong>` : content}</span>`;
+    const color = /^tc-(red|orange|green|blue|purple|gray)$/.exec(node.className);
+    return color ? `<span class="${color[0]}">${content}</span>` : content;
+  };
+  const preview = [...template.content.childNodes].map(inline).join('');
+  if (tilePreviews.size >= 400) tilePreviews.delete(tilePreviews.keys().next().value);
+  tilePreviews.set(source, preview);
+  return preview;
+}
 async function printNote(note, origin) {
   if (!note) return;
   if (!plusOn()) {
@@ -8198,6 +8297,7 @@ const VICO = {
   relearn: '<svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6m-2-6V6m0 5h5"/></svg>',
   exclude: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m6.4 17.6 11.2-11.2"/></svg>',
   link: '<svg viewBox="0 0 24 24"><path d="m10 14 4-4m-5 1-3 3a3.5 3.5 0 0 0 5 5l3-3m1-3 3-3a3.5 3.5 0 0 0-5-5l-3 3"/></svg>',
+  people: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m5 8v-2a4 4 0 0 0-3-3.9"/></svg>',
   palette: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1 1 0 0 1 .8-1.7H18a3 3 0 0 0 3-3 9 9 0 0 0-9-10z"/><path d="M7.5 11h.01M10 7h.01M14.5 7.5h.01M17 11h.01"/></svg>',
   folderAdd: '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 10v7m-3.5-3.5h7"/></svg>',
   sort: '<svg viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"/></svg>',
@@ -8387,9 +8487,9 @@ function tileUpZone(ctx) {
 }
 // Resolve grid gaps against the actual row and column, including incomplete last rows.
 function gridHit(e) {
-  const tile = e.target.closest('.tile');
+  const tile = e.target.closest('.tile') || e.target.closest('.note-tile-wrap')?.querySelector('.ntile');
   if (tile || !e.target.matches('.tiles')) return tile;
-  const cells = [...e.target.children].filter(el => el.matches('.tile[data-sec],.ntile[data-note]'));
+  const cells = e.target.querySelectorAll(':scope > .tile[data-sec], :scope > .ntile[data-note], :scope > .note-tile-wrap > .ntile');
   let best = null, distance = Infinity;
   for (const cell of cells) {
     const r = cell.getBoundingClientRect();
@@ -8407,12 +8507,15 @@ document.addEventListener('dragstart', e => {
   if (f) { dragFolder = f.dataset.sec; if (f.matches('.tile')) requestAnimationFrame(() => { if (dragFolder === f.dataset.sec) document.body.classList.add('drag-section-tile'); }); e.dataTransfer.setData('text/x-folder', dragFolder); e.dataTransfer.effectAllowed = 'move'; }
 });
 document.addEventListener('dragend', endNativeDrag);
+function tileInSingleColumn(tile) {
+  const grid = tile.closest('.tiles') || tile.parentElement;
+  return getComputedStyle(grid).gridTemplateColumns.split(' ').length === 1;
+}
 function tileFraction(cell, e) {
   const r = cell.getBoundingClientRect();
   if (e.clientY < r.top) return 0;
   if (e.clientY > r.bottom) return 1;
-  const columns = getComputedStyle(cell.parentElement).gridTemplateColumns.split(' ').length;
-  return columns === 1 ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+  return tileInSingleColumn(cell) ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
 }
 function dropTarget(e) {
   const types = [...(e.dataTransfer?.types || [])];
@@ -8461,7 +8564,7 @@ const dropOver = e => { const t = dropTarget(e); clearDrop();
     if (!tileHover.hasAttribute('data-nest-hint')) return;
   } else resetTileHover();
   if (!t) return;
-  if (t.el.matches('.tile')) t.el.classList.toggle('drop-single', getComputedStyle(t.el.parentElement).gridTemplateColumns.split(' ').length === 1);
+  if (t.el.matches('.tile')) t.el.classList.toggle('drop-single', tileInSingleColumn(t.el));
   e.preventDefault(); e.dataTransfer.dropEffect = 'move'; t.el.classList.add(t.where === 'before' ? 'drop-before' : t.where === 'after' ? 'drop-after' : 'drop-target'); };
 const dropDone = e => {
   const t = dropTarget(e);
@@ -8775,6 +8878,7 @@ function setListContent(html) {
   const list = $('#items'), top = list.scrollTop;
   const voice = $('#voice-quick'), focused = document.activeElement;
   const focusedMenu = focused?.matches('#items [data-more]') ? focused.dataset.more : null;
+  const focusedShare = focused?.matches('#items [data-share-note]') ? focused.dataset.shareNote : null;
   const focusedResult = S.q && focused?.matches('#items .item[data-id]') ? focused : null;
   const resultIndex = focusedResult ? [...list.querySelectorAll('.item[data-id]')].indexOf(focusedResult) : -1;
   const backup = $('#backup-bar'), backupInList = backup.parentElement === list;
@@ -8787,6 +8891,7 @@ function setListContent(html) {
   if (focused === voice || (backupInList && backup.contains(focused))) focused.focus({ preventScroll: true });
   if (top) list.scrollTop = top;
   if (focusedMenu) list.querySelector(`[data-more="${CSS.escape(focusedMenu)}"]`)?.focus({ preventScroll: true });
+  if (focusedShare) shareBadgeAnchor(focusedShare, list)?.focus({ preventScroll: true });
   if (focusedResult) focusListNote(focusedResult.dataset.id, resultIndex);
 }
 function renameForm(id, tile = false) {
@@ -8814,8 +8919,14 @@ function renderHome(cl) {
   const trash = S.section === 'trash';
   const branches = trash && !S.tag ? visibleTrashBranches() : [];
   const noteTile = n => trash ? trashNoteTile(n) : S.renaming?.id === n.id ? renameForm(n.id, true) : `<button class="tile ntile${sel && S.select.has(n.id) ? ' picked' : ''}" data-note="${esc(n.id)}"${S.canWrite && !sel && !trash && FINE ? ' draggable="true"' : ''}${S.noteId === n.id ? ' aria-current="true"' : ''}${scAttr(n.section)}${sel ? ` aria-pressed="${S.select.has(n.id)}"` : ''}>${S.canWrite && !sel && !trash ? `<span class="tl-more" role="button" tabindex="0" data-more="${esc(n.id)}" aria-label="${tt('list.more')}" aria-haspopup="menu" aria-expanded="${!S.menu?.kind && S.menu?.id === n.id}">⋮</span>` : ''}${sel ? '<span class="tl-check" aria-hidden="true"></span>' : ''}<span class="tl-name nt">${isPinned(n) ? '<span class="pin">★</span> ' : ''}${esc(noteTitle(n))}</span>`
-    + `<span class="tl-text">${esc(plainText(n.body || '').slice(0, 120))}</span>`
+    + `<span class="tl-text">${tilePreview(n.body)}</span>`
     + `<span class="tl-meta">${srsPill(n.id)}${learnBar(n)}</span></button>`;
+  const visibleNoteTile = n => {
+    const tile = noteTile(n);
+    if (trash || sel || S.renaming?.id === n.id) return tile;
+    const badge = noteShareBadge(n);
+    return badge ? `<div class="note-tile-wrap">${tile}${badge}</div>` : tile;
+  };
   const all = (cl || currentList()).list;
   const first = firstNoteAction();
   const subs = flat || desk ? [] : sid ? kids(sid) : homeLevel();   // на компьютере подразделы уже видны в левой колонке
@@ -8831,7 +8942,7 @@ function renderHome(cl) {
     const grouped = !virt && sortMode(S.section) === 'manual';
     const groups = []; for (const n of shownN) { const g = groups[groups.length - 1]; if (g && (!grouped || g.sec === n.section)) g.notes.push(n); else groups.push({ sec: grouped ? n.section : null, notes: [n] }); }
     const one = !grouped || groups.length === 1 && groups[0].sec === own;   // в разделе без подразделов разделитель не нужен
-    flatHtml = groups.map(g => `${one ? '' : `<div class="tl-grp"${scAttr(g.sec)}><span class="tl-gico">${FOLDER_ICO}</span><span class="tl-gname">${esc(rel(g.sec))}</span></div>`}<div class="tiles">${g.notes.map(noteTile).join('')}</div>`).join('')
+    flatHtml = groups.map(g => `${one ? '' : `<div class="tl-grp"${scAttr(g.sec)}><span class="tl-gico">${FOLDER_ICO}</span><span class="tl-gname">${esc(rel(g.sec))}</span></div>`}<div class="tiles">${g.notes.map(visibleNoteTile).join('')}</div>`).join('')
       + (all.length > shownN.length ? '<div class="tl-sentinel" id="tl-sentinel" aria-hidden="true"></div>' : '')   // дальше — подгрузка при прокрутке
       + (all.length || branches.length || first ? '' : `<p class="hint home-empty">${tt(trash ? 'trash.none' : 'home.empty')}</p>`);
   }
@@ -8859,7 +8970,7 @@ function renderHome(cl) {
     ${topHtml ? `<div class="home-top in-items">${topHtml}</div>` : ''}
     ${trashHead}
     ${!desk && subs.length ? tileUpZone(sid) : ''}
-    ${notes.length ? `${subs.length ? `<div class="home-h sub"><h3>${tt(atHome ? 'nav.lib' : 'home.notes')}</h3></div>` : ''}<div class="tiles">${notes.map(noteTile).join('')}</div>${moreNotes}` : ''}
+    ${notes.length ? `${subs.length ? `<div class="home-h sub"><h3>${tt(atHome ? 'nav.lib' : 'home.notes')}</h3></div>` : ''}<div class="tiles">${notes.map(visibleNoteTile).join('')}</div>${moreNotes}` : ''}
     ${subs.length ? `${notes.length ? `<div class="home-h sub"><h3>${tt(atHome ? 'rail.label' : 'home.subs')}</h3></div>` : ''}<div class="tiles">${subs.map(secTile).join('')}</div>` : ''}
     ${addSub ? `<div class="tiles tiles-add">${addSub}</div>` : ''}
     ${flatHtml}
@@ -8969,8 +9080,10 @@ function renderList() {
   const want = [terms ? null : S.noteId, S.flash, S.renaming?.id].map(id => id ? list.findIndex(n => n.id === id) : -1).reduce((a, b) => Math.max(a, b), -1);
   if (want >= S.listLimit) S.listLimit = want + LIST_STEP;
   const shown = list.length > S.listLimit + LIST_STEP / 4 ? list.slice(0, S.listLimit) : list;
-  setListContent(shown.map(n => (grouped && n.section !== prevSec ? (prevSec = n.section, `<button type="button" class="grp-h" data-grp="${esc(n.section)}" title="${tt('list.group.open', { section: esc(secPath(n.section)) })}"><span>${n.section === S.section ? '' : FOLDER_ICO}${esc(relPath(n.section))}</span><span class="n">${gcount.get(n.section)}</span></button>`) : '') + (S.renaming?.id === n.id ? renameForm(n.id) : `
-    <div class="row-item${reorder ? ' can-drag' : ''}${S.select ? ' selecting' : ''}${S.select?.has(n.id) ? ' selected' : ''}" data-id="${esc(n.id)}" data-sec="${esc(n.section)}">
+  setListContent(shown.map(n => {
+    const badge = S.select ? '' : noteShareBadge(n);
+    return (grouped && n.section !== prevSec ? (prevSec = n.section, `<button type="button" class="grp-h" data-grp="${esc(n.section)}" title="${tt('list.group.open', { section: esc(secPath(n.section)) })}"><span>${n.section === S.section ? '' : FOLDER_ICO}${esc(relPath(n.section))}</span><span class="n">${gcount.get(n.section)}</span></button>`) : '') + (S.renaming?.id === n.id ? renameForm(n.id) : `
+    <div class="row-item${reorder ? ' can-drag' : ''}${S.select ? ' selecting' : ''}${S.select?.has(n.id) ? ' selected' : ''}${badge ? ' has-share' : ''}" data-id="${esc(n.id)}" data-sec="${esc(n.section)}">
       ${S.select ? `<span class="selbox" aria-hidden="true">${S.select.has(n.id) ? '✓' : ''}</span>` : ''}
       ${reorder ? `<span class="grip" data-grip="${esc(n.id)}" title="${tt('list.grip')}" aria-hidden="true"><svg viewBox="0 0 10 16"><circle cx="3" cy="3" r="1.3"/><circle cx="7" cy="3" r="1.3"/><circle cx="3" cy="8" r="1.3"/><circle cx="7" cy="8" r="1.3"/><circle cx="3" cy="13" r="1.3"/><circle cx="7" cy="13" r="1.3"/></svg></span>` : ''}
       <button class="item"${scAttr(n.section)} data-id="${esc(n.id)}" aria-current="${!S.select && n.id === S.noteId}" ${S.select ? `aria-pressed="${S.select.has(n.id)}"` : ''} ${S.canWrite && !S.select && FINE ? 'draggable="true"' : ''}>
@@ -8978,9 +9091,11 @@ function renderList() {
         ${terms ? `<span class="snip">${snippet(n, terms)}</span>` : ''}
         <span class="meta">${srsPill(n.id)}${learnBar(n)}${showSec && n.section !== S.section ? `<span class="pill" title="${esc(secPath(n.section))}">${esc(S.sections.get(n.section)?.title || '—')}</span>` : ''}${tagsMeta(n.tags)}${whenHtml(n)}</span>
       </button>
+      ${badge}
       ${S.canWrite && !S.select ? `<button class="more" data-more="${esc(n.id)}" aria-label="${tt('list.more')}" aria-haspopup="menu" aria-expanded="${S.menu?.id === n.id}">⋮</button>` : ''}
       ${(terms || S.tag) && !S.select ? `<button class="goto" data-goto="${esc(n.id)}" title="${tt('list.goto.title')}">${tt('list.goto')}</button>` : ''}
-    </div>`)).join('') + (shown.length < list.length ? `<button type="button" class="list-more" id="list-more">${tt('list.show.more', { n: list.length - shown.length })}</button>` : ''));
+    </div>`);
+  }).join('') + (shown.length < list.length ? `<button type="button" class="list-more" id="list-more">${tt('list.show.more', { n: list.length - shown.length })}</button>` : ''));
   listMoreWatch();
   renderBulkBar(list);
   if (S.flash) { const el = document.querySelector(`.row-item[data-id="${CSS.escape(S.flash)}"]`); if (el) { scrollWithin($('#items'), el); el.classList.add('flash'); } S.flash = null; }
@@ -10349,9 +10464,29 @@ async function disableBackupReminder(keyboard, previous) {
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const SHARE_ICO = '<svg class="share-ico" viewBox="0 0 24 24" aria-label="' + tt('install.share') + '"><path d="M12 15V4M8 7.5L12 3.5l4 4M7 10.5H5.5v10h13v-10H17"/></svg>';
-let installEvt = null, installBusy = false, installResult = '';
+let installEvt = null, installBusy = false, installResult = '', installIOSGuide = false, installMarkup = '';
+const publicInstall = () => window.NOTES_FLAVOR === 'public';
+function hasSavedNotes(except = null) {
+  for (const notes of [S.notes, S.trash]) {
+    for (const note of notes.values()) {
+      if (note.id !== except && (note.updated !== note.created || !SAMPLE_NOTES.includes(note.id))) return true;
+    }
+  }
+  return false;
+}
+const installPriorityBars = ['#guest-bar', '#backup-bar', '#session-notice', '#imgq-bar', '#plan-bar', '#space-bar', '#debug-notice'];
+const installBlockedSelector = installPriorityBars.map(id => id + ':not([hidden])')
+  .concat('#ann-bar:not([hidden]) :is(.maint,.important)').join(', ');
+const installPriority = new MutationObserver(() => { if (publicInstall()) renderInstallBar(); });
+for (const bar of document.querySelectorAll(installPriorityBars.join(', '))) installPriority.observe(bar, { attributes: true, attributeFilter: ['hidden'] });
+installPriority.observe($('#ann-bar'), { attributes: true, attributeFilter: ['hidden'], childList: true });
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault(); installEvt = e; installResult = ''; refreshInstall();
+});
+window.addEventListener('storage', event => {
+  if (event.key !== 'aw.installHint' || tempSession() || event.storageArea !== localStorage) return;
+  installIOSGuide = false;
+  renderInstallBar();
 });
 window.addEventListener('appinstalled', () => {
   installEvt = null; installResult = 'installed';
@@ -10367,17 +10502,38 @@ function installMode() {
 function installHintDue() {
   const m = installMode(); if (!m) return null;
   const h = store.get('installHint', {});
-  if (h.done || (h.snooze && h.snooze > today()) || store.get('visitDays', []).length < 3) return null;
+  const until = publicInstall() && !h.deferred
+    ? (backupValidDate(h.snooze) ? addDays(h.snooze, -30) : null)
+    : h.snooze;
+  if (h.done || (until && until > today())) return null;
+  if (publicInstall() ? !S.loaded.notes || !hasSavedNotes() : store.get('visitDays', []).length < 3) return null;
   return m;
 }
+function deferInstall() {
+  installIOSGuide = false;
+  store.set('installHint', publicInstall() ? { snooze: addDays(today(), 30), deferred: true } : { snooze: addDays(today(), 60) });
+}
+function wireInstallPanel() {
+  const button = $('#install-go2');
+  if (button) button.onclick = doInstall;
+  const backup = $('#install-backup2');
+  if (backup) backup.onclick = installBackup;
+  return button;
+}
+function installBackup() {
+  S.dataOpen = true;
+  setMode('prog');
+  saveBackup('data');
+}
+const installIOSBackup = id => publicInstall() && guestOn() && hasSavedNotes()
+  ? `<p class="notice-caption">${tt('install.ios.guest')}</p><button class="btn" type="button" id="${id}">${tt('backup.save')}</button>` : '';
 function refreshInstall(focusId) {
   renderInstallBar();
   const panel = $('#app-panel');
   if (panel && S.mode === 'prog') {
     const focused = panel.contains(document.activeElement);
     panel.outerHTML = appPanelHtml();
-    const button = $('#install-go2');
-    if (button) button.onclick = doInstall;
+    const button = wireInstallPanel();
     if (focused || focusId === 'install-go2') (button || $('#install-status'))?.focus({ preventScroll: true });
   }
   if (focusId === 'install-go' && S.mode === 'lib') {
@@ -10395,6 +10551,8 @@ async function doInstall(event) {
     if (installResult !== 'installed' && result?.outcome === 'accepted') {
       installResult = 'accepted';
       store.set('installHint', { done: true });
+    } else if (installResult !== 'installed' && publicInstall() && result?.outcome === 'dismissed') {
+      deferInstall();
     } else if (installResult !== 'installed' && !installEvt) installResult = 'retry';
   } catch {
     if (installResult !== 'installed' && !installEvt) installResult = 'retry';
@@ -10406,15 +10564,35 @@ function renderInstallBar() {
   const bar = $('#install-bar'); if (!bar) return;
   const m = installHintDue();
   const recent = (installBusy || installResult === 'retry') && !store.get('installHint', {}).snooze;
-  if ((!m && !recent) || !$('#backup-bar').hidden) { bar.hidden = true; bar.innerHTML = ''; return; }   // одна подсказка за раз, резервная копия важнее
-  bar.innerHTML = installBusy || (!m && recent)
+  if ((!m && !recent) || (publicInstall() ? S.mode !== 'lib' || S.editing || document.querySelector(installBlockedSelector) : !$('#backup-bar').hidden)) {
+    if (!bar.hidden) { bar.hidden = true; bar.innerHTML = ''; installMarkup = ''; }
+    return;
+  }
+  const markup = installBusy || (!m && recent)
     ? `<p id="install-result" tabindex="-1" role="status">${tt(installBusy ? 'install.wait' : 'install.retry')}</p><div class="bar"><button class="btn" type="button" id="install-later" ${installBusy ? 'disabled' : ''}>${tt('btn.ok')}</button></div>`
+    : publicInstall()
+    ? `<p><strong class="notice-title">${tt('install.public.title')}</strong>${tt('install.public.body')}</p>
+      ${m === 'ios' && installIOSGuide
+        ? `<p class="notice-caption" id="install-guide" tabindex="-1">${tt('install.ios', { icon: SHARE_ICO })}</p>${installIOSBackup('install-backup')}`
+        : ''}
+      <div class="bar">${m === 'ios' && installIOSGuide ? '' : `<button class="btn primary" type="button" id="install-go">${tt('install.go2')}</button>`}
+      <button class="btn" type="button" id="install-later">${tt('btn.later')}</button></div>`
     : m === 'ios'
     ? `<p>${tt('install.bar.ios', { icon: SHARE_ICO })}</p><div class="bar"><button class="btn" type="button" id="install-later">${tt('btn.ok')}</button></div>`
     : `<p>${tt('install.bar')}</p><div class="bar"><button class="btn primary" type="button" id="install-go">${tt('install.go')}</button><button class="btn" type="button" id="install-later">${tt('offer.skip')}</button></div>`;
+  if (installMarkup === markup) return;
+  installMarkup = markup;
+  bar.innerHTML = markup;
   bar.hidden = false;
-  $('#install-go') && ($('#install-go').onclick = doInstall);
-  $('#install-later').onclick = () => { store.set('installHint', { snooze: addDays(today(), 60) }); renderInstallBar(); };
+  const go = $('#install-go');
+  if (go) go.onclick = event => {
+    if (installHintDue() !== m) { renderInstallBar(); return; }
+    if (m === 'prompt') return doInstall(event);
+    installIOSGuide = true; renderInstallBar(); $('#install-guide')?.focus();
+  };
+  const backup = $('#install-backup');
+  if (backup) backup.onclick = installBackup;
+  $('#install-later').onclick = () => { deferInstall(); renderInstallBar(); };
 }
 function appPanelHtml() {
   const m = isStandalone() ? 'standalone' : installMode();
@@ -10427,7 +10605,7 @@ function appPanelHtml() {
     : tt(installResult === 'retry' ? 'install.retry' : 'install.none');
   const action = m === 'prompt' || installBusy
     ? `<div class="bar u-mt10"><button class="btn primary" type="button" id="install-go2" ${installBusy ? 'disabled' : ''}>${tt('install.go2')}</button></div>` : '';
-  return `<section class="panel" id="app-panel"><h3>${tt('install.title')}</h3><p class="sub" id="install-status" role="status" tabindex="-1">${message}</p>${action}</section>`;
+  return `<section class="panel" id="app-panel"><h3>${tt('install.title')}</h3><p class="sub" id="install-status" role="status" tabindex="-1">${message}</p>${m === 'ios' ? installIOSBackup('install-backup2') : ''}${action}</section>`;
 }
 /* ---------- импорт из Evernote (.enex): файл = блокнот, папки = разделы, заметка = заметка ---------- */
 // MD5 — Evernote связывает изображение в тексте с вложением по MD5 его байтов (в WebCrypto MD5 нет)
@@ -12174,7 +12352,7 @@ function renderSecMenu() {
   const space = sec && spaceOfSection(sec.id);
   if (sec && !canEditIn(space)) {
     menuEl.innerHTML = `<div class="ask u-muted">${esc(sec.title)} · ${tt('sp.read.only')}</div>
-      ${window.NOTES_SHARE ? `<button data-act="sec-share" role="menuitem">${menuIcon(VICO.link)}${tt('share.menu')}</button>` : ''}`;
+      ${window.NOTES_SHARE ? `<button data-act="sec-share" role="menuitem">${menuIcon(VICO.people)}${tt('share.menu')}</button>` : ''}`;
   } else if (M.mode === 'color') {
     menuEl.innerHTML = `<div class="ask u-muted">${tt('sec.color')}</div><div class="color-grid">${SEC_COLORS.map(([k, l]) => `<button type="button" data-act="sec-color-set" data-pick="${k}" data-sc="${k}" aria-label="${l}" title="${l}" aria-pressed="${sec.color === k}"></button>`).join('')}</div>
       <button data-act="sec-color-set" data-pick="" role="menuitem" aria-pressed="${!sec.color}">${menuIcon(sec.color ? '' : VICO.check)}${tt('sec.color.none')}</button>
@@ -12217,13 +12395,13 @@ function renderSecMenu() {
     menuEl.innerHTML = `<div class="ask u-muted" >${esc(sec.title)} · ${count}</div>
       <button data-act="sec-rename" role="menuitem">${menuIcon(VICO.text)}${tt('tags.rename')}</button>
       ${showColor ? `<button data-act="sec-color" role="menuitem">${menuIcon(VICO.palette)}${tt('sec.color')}</button>` : ''}
-      <button data-act="sec-md-import" role="menuitem">${menuIcon(VICO.text)}${tt('md.file.import')}</button>
+      <button data-act="sec-md-import" role="menuitem">${menuIcon(VICO.markdown)}${tt('md.file.import')}</button>
       <button data-act="sec-sub" role="menuitem">${menuIcon(VICO.folderAdd)}${tt('sec.sub.new')}</button>
       <button data-act="sec-up" role="menuitem" ${idx <= 0 || alphaKids(parentOf(sec.id)) ? 'disabled' : ''} ${alphaKids(parentOf(sec.id)) ? `title="${tt('sec.alpha.title')}"` : ''}>${menuIcon(VICO.up)}${tt('tree.up')}</button>
       <button data-act="sec-down" role="menuitem" ${idx >= list.length - 1 || alphaKids(parentOf(sec.id)) ? 'disabled' : ''} ${alphaKids(parentOf(sec.id)) ? `title="${tt('sec.alpha.title')}"` : ''}>${menuIcon(VICO.down)}${tt('tree.down')}</button>
       ${hasKids(sec.id) ? `<button data-act="sec-subsort" role="menuitem" title="${tt('sec.subsort.title')}">${menuIcon(VICO.sort)}${tt(sec.subSort === 'title' ? 'sec.subsort.alpha' : 'sec.subsort.manual')}</button>` : ''}
       ${space && space.role !== 'owner' && space.root === sec.id ? '' : `<button data-act="sec-move" role="menuitem">${menuIcon(FOLDER_ICO)}${tt('sec.move')}</button>`}
-      ${window.NOTES_SHARE ? `<button data-act="sec-share" role="menuitem">${menuIcon(VICO.link)}${tt('share.menu')}</button>` : ''}
+      ${window.NOTES_SHARE ? `<button data-act="sec-share" role="menuitem">${menuIcon(VICO.people)}${tt('share.menu')}</button>` : ''}
       <div class="sep" role="separator"></div>
       ${trainBtn}${bothBtn}
       <div class="sep" role="separator"></div>
@@ -12404,7 +12582,7 @@ function renderMenu() {
        <button data-act="move" role="menuitem">${menuIcon(FOLDER_ICO)}${tt('note.move')}</button>
        ${trainable(n) && hasProgress(n.id) && S.uid ? `<button data-act="relearn" role="menuitem">${menuIcon(VICO.relearn)}${tt('bulk.relearn')}</button>` : ''}
        ${trainingEligible(n) && canManageTraining(n) ? `<button data-act="ref" role="menuitem">${menuIcon(n.ref ? VICO.relearn : VICO.exclude)}${tt(n.ref ? 'bulk.ref.off' : 'bulk.ref.on')}</button>` : ''}
-       ${window.NOTES_SHARE ? `<button data-act="share" role="menuitem">${menuIcon(VICO.link)}${tt('share.menu')}</button>` : ''}
+       ${window.NOTES_SHARE ? `<button data-act="share" role="menuitem">${menuIcon(VICO.people)}${tt('share.menu')}</button>` : ''}
        ${window.NOTES_VERSIONS && planOn() ? `<button data-act="history" role="menuitem">${menuIcon(VICO.recent)}${tt('note.history')}</button>` : ''}
        <button data-act="export" role="menuitem" aria-haspopup="menu">${menuIcon(VICO.export)}${tt('note.export')}</button>
        ${templatesShown() && !spaceOfNote(n) ? `<button data-act="template" role="menuitem">${menuIcon(COPY_ICO)}${tt('tpl.menu')}${proMark('Pro', !!S.plan?.pro)}</button>` : ''}
@@ -12688,6 +12866,8 @@ async function saveRename() {
   if (S.noteId === R.id && !S.editing) renderReader();
 }
 $('#items').addEventListener('click', e => {
+  const badge = e.target.closest('[data-share-note]');
+  if (badge) { openShare('note', badge.dataset.shareNote, badge); return; }
   const m = e.target.closest('[data-more]');
   if (m) { e.stopPropagation(); if (S.menu?.id === m.dataset.more) closeMenu(); else openMenu(m.dataset.more, m); return; }
   const g = e.target.closest('[data-goto]'); if (g) { gotoInSection(g.dataset.goto); return; }
@@ -13255,9 +13435,10 @@ function reminderAvailable(note) {
 }
 async function openReminder(note, anchor) {
   if (!reminderAvailable(note) || reminderDialog.open) return;
-  const form = $('#push-reminder-form'), dateField = $('#push-reminder-date');
+  const form = $('#push-reminder-form');
+  const dayField = $('#push-reminder-day'), monthField = $('#push-reminder-month'), yearField = $('#push-reminder-year');
   const hourField = $('#push-reminder-hour'), minuteField = $('#push-reminder-minute');
-  const fields = [dateField, hourField, minuteField];
+  const dateFields = [dayField, monthField, yearField], fields = [...dateFields, hourField, minuteField];
   const status = $('#push-reminder-status'), save = $('#push-reminder-save'), cancel = $('#push-reminder-cancel');
   const retry = $('#push-reminder-retry'), connect = $('#push-reminder-connect');
   const uid = S.uid;
@@ -13265,10 +13446,13 @@ async function openReminder(note, anchor) {
   const current = () => reminderDialog.open && form.onsubmit === submit && S.uid === uid;
   const hint = () => tt(hasDevices ? 'push.devices' : 'push.device.first');
   const two = n => String(n).padStart(2, '0');
+  const dateValue = () => dateFields.map(field => field.value).join('.');
   const timeValue = () => hourField.value && minuteField.value ? two(hourField.value) + ':' + two(minuteField.value) : '';
   const setFields = value => {
     const date = new Date(value);
-    dateField.value = `${two(date.getDate())}.${two(date.getMonth() + 1)}.${date.getFullYear()}`;
+    dayField.value = two(date.getDate());
+    monthField.value = two(date.getMonth() + 1);
+    yearField.value = date.getFullYear();
     hourField.value = two(date.getHours());
     minuteField.value = two(date.getMinutes());
   };
@@ -13283,24 +13467,58 @@ async function openReminder(note, anchor) {
     status.textContent = hint();
   };
   form.oninput = event => {
-    if (event.target === hourField || event.target === minuteField)
-      event.target.value = event.target.value.replace(/[^0-9]/g, '').slice(0, 2);
+    const field = event.target;
+    if (fields.includes(field)) {
+      const digits = field.value.replace(/[^0-9]/g, '').slice(0, field.maxLength);
+      if (digits !== field.value) {
+        const caret = field.value.slice(0, field.selectionStart).replace(/[^0-9]/g, '').length;
+        field.value = digits;
+        field.setSelectionRange(caret, caret);
+      }
+    }
     clearValidation();
   };
-  hourField.onkeydown = event => {
-    if (event.key !== ':') return;
-    event.preventDefault();
-    minuteField.focus(); minuteField.select();
-  };
-  $('#push-reminder-time').onpaste = event => {
-    const pasted = event.clipboardData?.getData('text').trim() || '';
-    const match = /^(\d{1,2}):(\d{2})$/.exec(pasted);
-    if (!match) return;
-    event.preventDefault();
-    hourField.value = two(match[1]);
-    minuteField.value = match[2];
-    clearValidation();
-  };
+  for (const field of fields) {
+    let pressed = false;
+    const selectAll = () => {
+      field.focus();
+      field.select();
+      pressed = true;
+    };
+    const shouldSelectAll = () => !pressed || !dateFields.includes(field);
+    field.onbeforeinput = event => {
+      if (event.inputType === 'insertText' && /[^0-9]/.test(event.data || '')) event.preventDefault();
+    };
+    field.onfocus = () => field.select();
+    field.onblur = () => { pressed = false; };
+    field.onmousedown = event => {
+      if (event.button !== 0 || !shouldSelectAll()) return;
+      event.preventDefault();
+      selectAll();
+    };
+    field.onclick = () => {
+      if (shouldSelectAll()) selectAll();
+    };
+  }
+  function wireParts(group, parts, separator, format) {
+    parts.slice(0, -1).forEach((field, index) => {
+      field.onkeydown = event => {
+        if (event.key !== separator) return;
+        event.preventDefault();
+        parts[index + 1].focus();
+      };
+    });
+    group.onpaste = event => {
+      const match = format.exec(event.clipboardData?.getData('text').trim() || '');
+      if (!match) return;
+      event.preventDefault();
+      parts.forEach((field, index) => { field.value = field.maxLength === 2 ? two(match[index + 1]) : match[index + 1]; });
+      clearValidation();
+    };
+  }
+  const dateFormat = /^(\d{2})\.(\d{2})\.(\d{4})$/;
+  wireParts($('#push-reminder-date'), dateFields, '.', dateFormat);
+  wireParts($('#push-reminder-time'), [hourField, minuteField], ':', /^(\d{1,2}):(\d{2})$/);
   cancel.hidden = retry.hidden = connect.hidden = true;
   status.textContent = tt('loading');
   reminderDialog.onclose = () => (anchor?.isConnected ? anchor : $('#push-reminder-open'))?.focus({ preventScroll: true });
@@ -13338,7 +13556,7 @@ async function openReminder(note, anchor) {
   const submit = event => {
     event.preventDefault();
     if (save.disabled) return;
-    const dateText = dateField.value.trim();
+    const dateText = dateValue();
     const timeText = timeValue();
     // В повторяющийся час одна пара полей может означать два разных момента.
     if (savedFields?.date === dateText && savedFields.time === timeText) {
@@ -13350,12 +13568,12 @@ async function openReminder(note, anchor) {
       status.textContent = message;
       field.focus();
     };
-    const date = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(dateText);
-    if (!date) return invalid(dateField, tt('push.date.format'));
+    const date = dateFormat.exec(dateText);
+    if (!date) return invalid(dateFields.find(field => field.value.length !== field.maxLength) || dayField, tt('push.date.format'));
     const [, day, month, year] = date.map(Number);
     const calendar = new Date(Date.UTC(year, month - 1, day));
     if (calendar.getUTCFullYear() !== year || calendar.getUTCMonth() !== month - 1 || calendar.getUTCDate() !== day)
-      return invalid(dateField, tt('push.date.invalid'));
+      return invalid(month < 1 || month > 12 ? monthField : dayField, tt('push.date.invalid'));
 
     const hours = Number(hourField.value), minutes = Number(minuteField.value);
     if (!hourField.value || hours > 23) return invalid(hourField, tt('push.time.format'));
@@ -13378,12 +13596,12 @@ async function openReminder(note, anchor) {
       savedDue = result.due;
       hasDevices = result.hasDevices !== false;
       if (savedDue || message) setFields(savedDue || Date.now() + 3600000);
-      savedFields = savedDue ? { date: dateField.value, time: timeValue() } : null;
+      savedFields = savedDue ? { date: dateValue(), time: timeValue() } : null;
       cancel.hidden = !savedDue;
       connect.hidden = hasDevices;
       pending(false);
       status.textContent = message || hint();
-      if (focus || document.activeElement === close) (message && savedDue ? cancel : dateField).focus();
+      if (focus || document.activeElement === close) (message && savedDue ? cancel : dayField).focus();
     } catch (error) {
       if (!current()) return;
       close.disabled = false;
@@ -13482,6 +13700,7 @@ if (window.visualViewport) {
 function syncEditingClass() {
   const on = !!S.editing && !(isPhone() && !$('#lib').classList.contains('reading'));
   document.body.classList.toggle('editing', on);
+  if (publicInstall()) renderInstallBar();
   if (on) searchOpening?.cancel();
   const focus = on && S.mode === 'lib' && !S.editing?.overlay && !!S.editing?.focusMode;
   document.body.classList.toggle('focus-edit', focus);
@@ -13771,7 +13990,7 @@ function renderReader(scrollTop) {
     ${window.NOTES_GUEST_DIRECT_NOTE ? '<div class="backup-bar" id="guest-reader-bar" role="status" hidden></div>' : ''}
     <div class="note-head"${scAttr(n.section)}>
     <div class="eyebrow"><button class="sec-link" id="sec-link" title="${tt('list.goto.title')}">${esc(secPath(n.section))}</button>${S.linkBack && S.notes.has(S.linkBack) ? `<button class="link-back" id="link-back" title="${tt('reader.linkback')}">← ${esc(S.notes.get(S.linkBack).title.slice(0, 40))}</button>` : ''}</div>
-    ${noteHeadingHtml(n, (S.canWrite || readOnly && S.uid) ? ` <button class="pin-btn" id="pin" aria-pressed="${isPinned(n)}" aria-label="${tt(isPinned(n) ? 'note.unpin' : 'note.pin')}" title="${tt(isPinned(n) ? 'note.unpin' : 'note.pin')}">${isPinned(n) ? '★' : '☆'}</button>` : '')}
+    ${noteHeadingHtml(n, noteShareBadge(n) + ((S.canWrite || readOnly && S.uid) ? ` <button class="pin-btn" id="pin" aria-pressed="${isPinned(n)}" aria-label="${tt(isPinned(n) ? 'note.unpin' : 'note.pin')}" title="${tt(isPinned(n) ? 'note.unpin' : 'note.pin')}">${isPinned(n) ? '★' : '☆'}</button>` : ''))}
     <span class="note-sync-label" id="note-sync-label" hidden></span>
     ${canEdit || (n.tags || []).length ? tagRowHtml(n.id, 'reader') : ''}
     <div class="row">${srsPill(n.id)}${srsLine}${readOnly ? `<span class="hint" id="sp-read-only">${tt('sp.reader.read.only')}</span>` : ''}
@@ -16481,7 +16700,7 @@ function renderEditor(box) {
   const writableSections = E.fromTemplate ? new Set([...S.sections.keys()].filter(id => canEditIn(spaceOfSection(id)))) : E.cardSections;
   E.exactOpen ??= !!d.exactAnswer;
   box.dataset.artSig = '';
-  box.innerHTML = `
+  const markup = `
     <div class="editor-head">
       ${flowButton('back', 'id="back"', 'editor-back')}
       <div class="eyebrow">${tt(E.live ? 'ed.live' : E.id ? 'ed.editing' : 'ed.new')}</div>
@@ -16526,10 +16745,21 @@ function renderEditor(box) {
         ${E.id ? (E.confirmDel ? `<span class="confirm ed-del-confirm" role="group" aria-labelledby="ed-del-message"><span id="ed-del-message">${tt(E.warnDeleteLinks ? 'link.trash.warn' : 'ed.del.ask')}</span><button class="btn danger" type="button" id="ed-del-yes">${tt('bulk.del')}</button><button class="btn" type="button" id="ed-del-no">${tt('btn.no')}</button></span>` : `<button class="btn danger" type="button" id="ed-del" title="${tt('bulk.del')}" aria-label="${tt('bulk.del')}"><span class="ed-del-t">${tt('bulk.del')}</span><span class="ed-del-i" aria-hidden="true">${VICO.trash}</span></button>`) : ''}
       </div>
     </form>`;
+  const publicNotepad = notepadHeading && location.pathname.startsWith('/online-notepad/') && window.NOTES_GUEST_DIRECT_NOTE && !E.id;
+  if (publicNotepad && notepadIntro.parentElement === box) {
+    // Оставляем блок входа в DOM: обновление редактора между нажатием и отпусканием мыши иначе отменяет клик.
+    const next = document.createElement('template'); next.innerHTML = markup;
+    const form = next.content.querySelector('#ed');
+    for (const child of [...box.childNodes]) if (child !== notepadIntro) child.remove();
+    while (next.content.firstChild !== form) notepadIntro.before(next.content.firstChild);
+    notepadIntro.after(next.content);
+  } else {
+    box.innerHTML = markup;
+    if (publicNotepad) box.querySelector('#ed').before(notepadIntro);
+  }
   const editorLabel = box.querySelector('.editor-head .eyebrow');
-  if (notepadHeading && location.pathname.startsWith('/online-notepad/') && window.NOTES_GUEST_DIRECT_NOTE && !E.id) {
+  if (publicNotepad) {
     editorLabel.replaceWith(notepadHeading);
-    box.querySelector('#ed').before(notepadIntro);
     notepadIntro.querySelector('button').onclick = guestLogin;
   }
   const ta = $('#ed-body'), vis = $('#ed-prev');
@@ -16794,8 +17024,11 @@ function renderEditor(box) {
     if (prev && d.section !== prev.section && spaceMoveTarget(prev, d.section)) { spaceTarget = d.section; d.section = prev.section; }
     const space = spaceOfNote(prev) || spaceOfSection(d.section);
     const background = spaceTarget || E.cardSections || (space && space.role !== 'owner') ? null : window.NOTES_NOTE_SYNC;
-    const save = (id, value, message, createOnly = false) => write(() => background
-      ? background.save(id, value, {createOnly}) : S.db.collection('notes').doc(id).set(value), background ? null : message);
+    const save = (id, value, message, createOnly = false, guestFirstSave = false) => write(() => {
+      if (background) return background.save(id, value, {createOnly});
+      const note = S.db.collection('notes').doc(id);
+      return guestFirstSave ? note.set(value, {guestFirstSave: true}) : note.set(value);
+    }, background ? null : message);
     // пока правил, заметку изменили на другом устройстве: правки в разных местах сливаем, в одних и тех же — наша версия копией рядом (02.11)
     let mergedMsg = null, copyOf = null;
     if (competingDaily) copyOf = {title: tt('sync.edit.copy', {title: d.title}), body: d.body, tags: d.tags};
@@ -16836,7 +17069,7 @@ function renderEditor(box) {
     const templateSource = wasNew ? E.templateSource : was?._templateSource;   // may still be waiting for its first sync
     if (templateSource && window.NOTES_FLAVOR === 'public') doc._templateSource = templateSource;
     const card = wasNew && E.cardSections && window.NOTES_CREATE_TRAINING_CARD;
-    const ok = card ? await write(() => card(id, doc), null) : await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!E.dailyId);
+    const ok = card ? await write(() => card(id, doc), null) : await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!E.dailyId, guestOn() && wasNew && !was);
     if (E.revoked) return;
     if (!ok) {
       if (card && write.err?.response?.data?.section?.code === 'study_section_changed') {
@@ -16855,7 +17088,7 @@ function renderEditor(box) {
       const key = 'recentTemplates.' + S.uid;
       store.set(key, [E.templateId, ...store.get(key, []).filter(id => id !== E.templateId)].slice(0, 4));
     }
-    guestSaved();
+    guestSaved(wasNew ? id : null);
     E.base = editBase(doc);   // «Сохранить и остаться» (Ctrl+S): дальше сравниваем с только что сохранённым
     if (revived) { S.trash.delete(id); toast(tt('ed.revived', { title: doc.title }), { label: tt('btn.ok'), fn() {} }); updateBadge(); renderRail(); }
     S.notes.set(id, Object.assign({ id }, was || {}, doc));
@@ -19334,10 +19567,13 @@ function guestPersist() {
   store.set('guestPersist', { at: today() });
   st.persisted().then(p => p || st.persist()).then(ok => { if (ok) store.set('guestPersist', { ok: 1, at: today() }); }).catch(() => {});
 }
-function guestSaved() {
+let guestFirstBanner = false;
+function guestSaved(firstId) {
   if (!guestOn()) return;
   guestPersist();
-  if (store.get('guestWarned', 0)) return;
+  const warned = store.get('guestWarned', 0);
+  guestFirstBanner = !!firstId && !warned && !hasSavedNotes(firstId);
+  if (warned) return;
   store.set('guestWarned', 1);
   if (!window.NOTES_GUEST_DIRECT_NOTE) setTimeout(() => { showGuestDialog(); renderGuestBar(); }, 300);
 }
@@ -19347,7 +19583,8 @@ function renderGuestBar() {
   if (guestOn()) {
     const sn = store.get('guestBar', {});
     if (S.loaded.notes && store.get('guestWarned', 0) && !(sn.snooze && sn.snooze > today()))
-      html = `<p>${tt(window.NOTES_GUEST_DIRECT_NOTE ? 'guest.bar.direct' : 'guest.bar')}</p><div class="bar"><button class="btn primary" type="button" id="guest-bar-in">${tt('guest.in.short')}</button><button class="btn" type="button" id="guest-bar-later">${tt('btn.later')}</button></div>`;
+      html = `<p><strong class="notice-title">${tt(guestFirstBanner ? 'guest.bar.first' : 'guest.bar.again')}</strong>${tt('guest.bar')}</p>
+        <div class="bar"><button class="btn primary" type="button" id="guest-bar-in">${tt('guest.bar.register')}</button><button class="btn" type="button" id="guest-bar-later">${tt('btn.later')}</button></div>`;
   } else if (S.guestLeft) {
     html = `<p>${tt('guest.left', { n: S.guestLeft.d.notes.filter(n => !n.deleted).length })}</p><div class="bar"><button class="btn primary" type="button" id="guest-move">${tt('guest.left.move')}</button><button class="btn" type="button" id="guest-drop">${tt(S.guestLeft.ask ? 'guest.left.drop.sure' : 'guest.left.drop')}</button></div>`;
   }
@@ -19358,7 +19595,7 @@ function renderGuestBar() {
     const signIn = bar.querySelector(reader ? '#guest-reader-bar-in' : '#guest-bar-in');
     const later = bar.querySelector(reader ? '#guest-reader-bar-later' : '#guest-bar-later');
     if (signIn) signIn.onclick = guestLogin;
-    if (later) later.onclick = () => { store.set('guestBar', { snooze: addDays(today(), 3) }); renderGuestBar(); };
+    if (later) later.onclick = () => { guestFirstBanner = false; store.set('guestBar', { snooze: addDays(today(), 3) }); renderGuestBar(); };
   }
   $('#guest-move') && ($('#guest-move').onclick = () => {   // обычное окно загрузки копии: видно, что добавится, и что не влезает в лимит
     const d = S.guestLeft.d; S.dataPanel = { pending: d, diff: importDiff(d) }; S.dataOpen = true; setMode('prog');
@@ -19384,6 +19621,7 @@ function guestBackup(docs) {
   return d;
 }
 const ONB_NOTES = ['welcome', 'example-card'], ONB_SECS = ['start', 'train-demo'];
+const SAMPLE_NOTES = [...ONB_NOTES, 'training-example-intervals', 'training-example-recall'];
 function guestDropOnboarding(d) {
   const drop = new Set(d.notes.filter(n => ONB_NOTES.includes(n.id) && n.updated === n.created).map(n => n.id));
   d.notes = d.notes.filter(n => !drop.has(n.id));
@@ -19957,12 +20195,75 @@ function openSharePreview({token, key, trigger, readPreview, onUnavailable}) {
     if (hash === section || hash.startsWith(section + '/')) show(hash);
   });
 }
+let shareTargets = {note: new Set(), section: new Set()};
+let shareTargetsVersion = 0, shareTargetsPending = false;
+function noteShareLabel(note) {
+  if (!window.NOTES_SHARE?.targets || !shareTargets.note.size && !shareTargets.section.size) return '';
+  const label = shareTargets.note.has(note.id) ? tt('share.badge.note')
+    : shareTargets.section.size && (shareTargets.section.has(note.section) || ancestors(note.section).some(id => shareTargets.section.has(id)))
+      ? tt('share.badge.section') : '';
+  if (!label) return '';
+  const space = spaceOfNote(note);
+  if (space && space.role !== 'owner') return '';
+  return label;
+}
+function noteShareBadge(note, label = noteShareLabel(note)) {
+  return label ? `<button type="button" class="note-share-badge" data-share-note="${esc(note.id)}" aria-haspopup="dialog" aria-label="${esc(label)}" title="${esc(label)}">${VICO.people}</button>` : '';
+}
+function shareBadgeAnchor(id, root) {
+  const key = CSS.escape(id);
+  return root.querySelector(`[data-share-note="${key}"]`) || (root.id === 'items'
+    ? root.querySelector(`[data-more="${key}"], .item[data-id="${key}"], .ntile[data-note="${key}"]`)
+    : root.querySelector('#pin, #edit'));
+}
+function renderShareBadges() {
+  renderList();
+  const title = $('#reader .note-head .note-title'), note = S.notes.get(S.noteId);
+  if (!title || !note || S.editing || $('#title-input')) return;
+  const badge = title.querySelector('[data-share-note]');
+  const focused = badge && document.activeElement === badge;
+  const label = noteShareLabel(note);
+  if ((badge?.title || '') === label) return;
+  const html = noteShareBadge(note, label);
+  if (badge && html) badge.outerHTML = html;
+  else if (badge) badge.remove();
+  else title.insertAdjacentHTML('beforeend', html);
+  if (focused) shareBadgeAnchor(note.id, $('#reader'))?.focus({preventScroll: true});
+}
+function setShareTarget(kind, id, active) {
+  const targets = shareTargets[kind];
+  shareTargetsVersion++;
+  if (targets.has(id) === active) return;
+  if (active) targets.add(id); else targets.delete(id);
+  renderShareBadges();
+}
+async function refreshShareTargets() {
+  if (!S.uid || !window.NOTES_SHARE?.targets || shareTargetsPending || document.hidden || !navigator.onLine) return;
+  const uid = S.uid, version = shareTargetsVersion;
+  shareTargetsPending = true;
+  try {
+    const [note, section] = await Promise.all(['note', 'section'].map(kind => window.NOTES_SHARE.targets(kind)));
+    if (S.uid !== uid || version !== shareTargetsVersion) return;
+    const changed = Object.entries({note, section}).some(([kind, ids]) => ids.size !== shareTargets[kind].size ||
+      [...ids].some(id => !shareTargets[kind].has(id)));
+    if (changed) { shareTargets = {note, section}; renderShareBadges(); }
+  } catch { /* Keep the last confirmed state while the connection recovers. */ }
+  finally {
+    shareTargetsPending = false;
+    if (S.uid === uid && version !== shareTargetsVersion) refreshShareTargets();
+  }
+}
+$('#reader').addEventListener('click', event => {
+  const badge = event.target.closest('[data-share-note]');
+  if (badge) openShare('note', badge.dataset.shareNote, badge);
+});
 async function openShare(kind, id, anchor) {
   S.shareSection = kind === 'section' ? id : null;
   const item = kind === 'note' ? (S.notes.get(id)) : S.sections.get(id); if (!item || !window.NOTES_SHARE) return;
   let ov = $('#share-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'share-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   const uid = S.uid;
+  const badgeRoot = anchor?.dataset.shareNote ? (anchor.closest('#items') || $('#reader')) : null;
   const current = () => !ov.hidden && ov.onclick === onBackground && S.uid === uid;
   const onBackground = e => { if (e.target === ov) close(); };
   const spacePoll = kind === 'section' ? setInterval(() => {
@@ -19976,7 +20277,7 @@ async function openShare(kind, id, anchor) {
     ov.updateCollab = null;
     S.shareSection = null;
     const noteId = anchor?.dataset.more;
-    const target = anchor?.isConnected ? anchor : noteId
+    const target = anchor?.isConnected ? anchor : badgeRoot ? shareBadgeAnchor(anchor.dataset.shareNote, badgeRoot) : noteId
       ? $(`#items [data-more="${CSS.escape(noteId)}"]`)
       : kind === 'section' ? sectionMenuAnchor({ id, anchor }) : null;
     target?.focus({ preventScroll: true });
@@ -20045,7 +20346,13 @@ async function openShare(kind, id, anchor) {
     if (!loaded) { $('#share-retry-state')?.addEventListener('click', refreshShare); return; }
     $('#share-on').onchange = async e => {
       busy = true; const on = e.target.checked; draw(tt(on ? 'share.turning.on' : 'share.turning.off'));
-      try { share = (on ? await window.NOTES_SHARE.on(kind, id) : await window.NOTES_SHARE.off(kind, id)).share; if (!current()) return; busy = false; draw(on ? '' : tt('share.off')); $('#share-on')?.focus({ preventScroll: true }); if (on) copy(false); }
+      try {
+        share = (on ? await window.NOTES_SHARE.on(kind, id) : await window.NOTES_SHARE.off(kind, id)).share;
+        if (S.uid === uid) setShareTarget(kind, id, !!share);
+        if (!current()) return;
+        busy = false; draw(on ? '' : tt('share.off')); $('#share-on')?.focus({ preventScroll: true });
+        if (on) copy(false);
+      }
       catch (err) { if (!current()) return; busy = false; draw(tt('err.failed', { why: err?.message || err })); $('#share-on')?.focus({ preventScroll: true }); }
     };
     const copy = async (selectOnFailure) => {
@@ -20056,7 +20363,9 @@ async function openShare(kind, id, anchor) {
           try { latest = (await window.NOTES_SHARE.get(kind, id)).share; }
           catch { if (current()) { loaded = false; draw(tt('share.status.failed')); $('#share-retry-state')?.focus(); } return; }
           if (!current()) return;
-          if (latest?.token !== original) { share = latest; draw(tt('share.status.changed')); $('#share-on')?.focus(); return; }
+          if (latest?.token !== original) {
+            share = latest; setShareTarget(kind, id, !!share); draw(tt('share.status.changed')); $('#share-on')?.focus(); return;
+          }
         }
         await navigator.clipboard.writeText(url());
         if (current()) toast(tt('share.copied'));
@@ -20098,6 +20407,7 @@ async function openShare(kind, id, anchor) {
     try {
       const response = await window.NOTES_SHARE.get(kind, id);
       if (!current()) return;
+      setShareTarget(kind, id, !!response.share);
       share = response.share; sections = response.sections || []; busy = false; loaded = true; draw();
       if (!$('#share-preview[open]')) $('#share-on')?.focus({preventScroll: true});
     } catch (error) {
@@ -22304,7 +22614,7 @@ function renderProg() {
     ${pushPanelHtml()}
     ${lookPanelHtml()}
     ${tagsPanelHtml()}
-    ${window.NOTES_FEEDBACK ? `<section class="panel" id="fb-panel"><h3>${tt('fb.title')}</h3><p class="sub u-mt6" >${tt('fb.sub')}</p><div class="bar u-mt10" ><button class="btn" data-feedback="bug">${tt('fb.bug')}</button><button class="btn" data-feedback="idea">${tt('fb.idea')}</button></div>${fbMineHtml()}</section>` : ''}
+    ${window.NOTES_FEEDBACK ? `<section class="panel" id="fb-panel"><h3>${tt('fb.title')}</h3><p class="sub u-mt6" >${tt('fb.sub')}</p><div class="bar u-mt10" >${Object.entries(FB_KIND).map(([kind, {action}]) => `<button class="btn" data-feedback="${kind}">${action}</button>`).join('')}</div>${fbMineHtml()}</section>` : ''}
     ${window.NOTES_STANDALONE ? (window.NOTES_FLAVOR === 'public' ? planPanelHtml() + debugPanelHtml() : ghPanelHtml()) + dataHtml + accountPanelHtml() + appPanelHtml() : ''}
     </div>`;
   if (dataPanel) {
@@ -22343,7 +22653,7 @@ function renderProg() {
     wirePlanPanel(); wireDebugPanel(); wireAccountPanel(); wireGhPanel();
     if (methodPassword && $('#acc-pass', root)) $('#acc-pass', root).value = methodPassword;
     if (!dataPanel || dataChanged) wireDataPanel();
-    $('#install-go2') && ($('#install-go2').onclick = doInstall);
+    wireInstallPanel();
   }
   if (settingSelector && !focused.isConnected) {
     const target = root.querySelector(settingSelector) || root.querySelector('#look-panel [data-look-theme][aria-pressed="true"]');
@@ -22510,7 +22820,12 @@ async function maybeOnboard() {
 /* ---------- ответы на обратную связь (ReteNote: window.NOTES_FEEDBACK_MINE) ----------
    Свои сообщения с ответами разработчика — в «Настройки → Обратная связь». Новый ответ: точка на «Настройках» и подсказка «Прочитать»;
    прочитанным считается, когда ответ показан на экране. Проверка — при открытии, раз в 30 минут при возвращении на вкладку, после своего сообщения. */
-const FB_KIND = { bug: tt('fb.k.bug'), idea: tt('fb.k.idea') };
+const FB_KIND = {
+  bug: {label: tt('fb.k.bug'), action: tt('fb.bug'), placeholder: tt('fb.ph.bug')},
+  idea: {label: tt('fb.k.idea'), action: tt('fb.idea'), placeholder: tt('fb.ph.idea')},
+  review: {label: tt('fb.k.review'), action: tt('fb.review'), placeholder: tt('fb.ph.review')},
+};
+const fbScores = [1, 2, 3, 4, 5];
 let fbLoading = false, fbLoadError = false, fbRestoreFailed = null, fbRevision = 0;
 const fbChanges = new Set();
 async function fbCheck(force) {
@@ -22539,7 +22854,7 @@ function fbMineHtml() {
   return `<div id="fb-mine-wrap"><details class="fb-mine" id="fb-mine"${(S.fbOpen ?? !!f.unseen) ? ' open' : ''}><summary>${tt('fb.mine', { n: f.items.length })}${f.unseen ? ` <span class="fb-new">${tt('fb.new.reply')}</span>` : ''}</summary>
     ${fbHistoryStatus()}
     ${f.unseen ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}
-    ${f.items.map(x => `<div class="fb-item" data-fb="${esc(x.id)}">${window.NOTES_FEEDBACK_HIDE ? `<button type="button" class="fb-del" data-fb-del ${fbChanges.has(x.id) ? 'aria-disabled="true"' : ''} aria-label="${tt('fb.del')}" title="${tt('fb.del')}">✕</button>` : ''}<div class="fb-meta">${FB_KIND[x.kind] || ''} · ${esc(when(x.created))}</div><div class="fb-text${x.text.length > 300 || x.text.split('\n').length > 6 ? ' clamp' : ''}">${esc(x.text)}</div>${x.text.length > 300 || x.text.split('\n').length > 6 ? `<button type="button" class="fb-more">${tt('fb.more')}</button>` : ''}${x.shots?.length ? `<div class="fb-shots">${x.shots.map(u => `<a class="fb-shot" href="${esc(u)}" target="_blank" rel="noopener" title="${tt('fb.shot.open')}"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
+    ${f.items.map(x => `<div class="fb-item" data-fb="${esc(x.id)}">${window.NOTES_FEEDBACK_HIDE ? `<button type="button" class="fb-del" data-fb-del ${fbChanges.has(x.id) ? 'aria-disabled="true"' : ''} aria-label="${tt('fb.del')}" title="${tt('fb.del')}">✕</button>` : ''}<div class="fb-meta">${FB_KIND[x.kind]?.label || ''} · ${esc(when(x.created))}${x.rating ? ` · <span class="fb-rating-score">${tt('fb.rating.result', {n: esc(x.rating)})}</span>` : ''}</div>${x.text ? `<div class="fb-text${x.text.length > 300 || x.text.split('\n').length > 6 ? ' clamp' : ''}">${esc(x.text)}</div>` : ''}${x.text.length > 300 || x.text.split('\n').length > 6 ? `<button type="button" class="fb-more">${tt('fb.more')}</button>` : ''}${x.shots?.length ? `<div class="fb-shots">${x.shots.map(u => `<a class="fb-shot" href="${esc(u)}" target="_blank" rel="noopener" title="${tt('fb.shot.open')}"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
       ${x.reply ? `<div class="fb-reply${x.seen ? '' : ' unseen'}" tabindex="-1"><div class="fb-meta">${tt('fb.reply')} · ${esc(when(x.replied))}${x.seen ? '' : ` <span class="fb-new">${tt('fb.new')}</span>`}</div><div class="fb-text">${esc(x.reply)}</div><span class="fb-reply-end" aria-hidden="true"></span>
         ${f.unseen > (x.seen ? 0 : 1) ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}</div>`
         : `<div class="fb-meta fb-wait">${tt('fb.wait')}</div>`}</div>`).join('')}
@@ -22667,7 +22982,7 @@ window.addEventListener('focus', () => fbCheck());
 
 /* ---------- отзывы (если сборка их поддерживает: window.NOTES_FEEDBACK) ---------- */
 const FB_SHOTS = 3;   // скриншотов к обращению — не больше (сервер: feedback_lib.SHOTS_MAX)
-let feedbackDraft;
+const feedbackDrafts = new Map();
 let leaveFeedback;
 function openFeedback(kind = 'bug', trigger) {
   if (!window.NOTES_FEEDBACK || leaveFeedback) return;
@@ -22679,7 +22994,11 @@ function openFeedback(kind = 'bug', trigger) {
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet fb-sheet" role="dialog" aria-modal="true" aria-labelledby="fb-title">
     <h2 id="fb-title" class="u-h20">${tt('fb.dlg')}</h2>
-    <div class="seg" role="group" aria-label="${tt('fb.dlg.kind')}"><button type="button" data-k="bug">${tt('fb.k.bug')}</button><button type="button" data-k="idea">${tt('fb.k.idea')}</button></div>
+    <div class="seg seg-wrap" role="group" aria-label="${tt('fb.dlg.kind')}">${Object.entries(FB_KIND).map(([k, {label}]) => `<button type="button" data-k="${k}">${label}</button>`).join('')}</div>
+    <fieldset id="fb-rating" class="fb-rating" aria-describedby="fb-status" hidden><legend>${tt('fb.rating')}</legend>
+      <div class="fb-rating-options">${fbScores.map(n => `<label class="fb-rating-option"><input type="radio" name="fb-rating" value="${n}" aria-label="${tt('fb.rating.result', {n})}"><span aria-hidden="true">${VICO.fav}</span></label>`).join('')}</div>
+      <button class="btn small" type="button" id="fb-rating-clear" hidden>${tt('fb.rating.clear')}</button>
+    </fieldset>
     <label for="fb-text">${tt('fb.message')}</label>
     <textarea id="fb-text" maxlength="5000" aria-describedby="fb-status${window.NOTES_UPLOAD ? ' fb-shot-hint' : ''}"></textarea>
     ${window.NOTES_UPLOAD ? `<p class="hint" id="fb-shot-hint">${tt('fb.shot.paste')}</p>` : ''}
@@ -22688,12 +23007,22 @@ function openFeedback(kind = 'bug', trigger) {
     <div class="bar"><button class="btn primary" type="button" id="fb-send">${tt('fb.send')}</button><button class="btn" type="button" id="fb-cancel">${tt('btn.cancel')}</button></div>
     <p class="hint" id="fb-status" role="status" tabindex="-1"></p>
   </div>`;
-  const ta = $('#fb-text'), send = $('#fb-send'), cancel = $('#fb-cancel');
+  const ta = $('#fb-text'), send = $('#fb-send'), cancel = $('#fb-cancel'), ratingField = $('#fb-rating');
+  const clearRating = $('#fb-rating-clear');
+  const ratingValue = () => Number(ratingField.querySelector('input:checked')?.value || 0);
+  ratingField.onchange = () => { clearRating.hidden = !ratingValue(); };
+  clearRating.onclick = () => {
+    const checked = ratingField.querySelector('input:checked');
+    if (checked) { checked.checked = false; checked.focus(); }
+    clearRating.hidden = true;
+  };
   // скриншоты (12.11): кнопка, вставка из буфера в поле, перетаскивание; до FB_SHOTS штук; загружаются при отправке
-  const shots = feedbackDraft?.shots || [];
-  ta.value = feedbackDraft?.text || '';
-  kind = feedbackDraft?.kind || kind;
-  feedbackDraft = null;
+  let shots = [];
+  const keepDraft = () => {
+    const rating = ratingValue();
+    if (ta.value || shots.length || rating) feedbackDrafts.set(kind, {text: ta.value, shots, rating});
+    else feedbackDrafts.delete(kind);
+  };
   const drawShots = () => {
     const box = $('#fb-shots'); if (!box) return;
     box.innerHTML = shots.map((s, i) => `<span class="fb-shot"><img src="${s.url}" alt=""><button type="button" data-shot-del="${i}" aria-label="${tt('fb.shot.del')}" title="${tt('fb.shot.del')}">×</button></span>`).join('');
@@ -22713,13 +23042,32 @@ function openFeedback(kind = 'bug', trigger) {
     sheet.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
     sheet.addEventListener('drop', e => { const f = e.dataTransfer?.files; if (f?.length) { e.preventDefault(); addShots(f); } });
   }
-  const setKind = k => { kind = k; ov.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); ta.placeholder = tt(k === 'bug' ? 'fb.ph.bug' : 'fb.ph.idea'); };
+  const setKind = k => {
+    kind = k;
+    const draft = feedbackDrafts.get(k);
+    ta.value = draft?.text || '';
+    shots = draft?.shots || [];
+    ratingField.querySelectorAll('input').forEach(input => { input.checked = Number(input.value) === draft?.rating; });
+    clearRating.hidden = !ratingValue();
+    ov.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+    ratingField.hidden = k !== 'review';
+    ta.placeholder = FB_KIND[k].placeholder;
+    ta.removeAttribute('aria-invalid');
+    $('#fb-status').textContent = '';
+    drawShots();
+  };
   setKind(kind);
-  drawShots();
-  ov.querySelectorAll('[data-k]').forEach(b => b.onclick = () => setKind(b.dataset.k));
-  const close = keepDraft => {
-    if (keepDraft && (ta.value || shots.length)) feedbackDraft = { kind, text: ta.value, shots };
-    else shots.forEach(s => URL.revokeObjectURL(s.url));
+  ov.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    if (b.dataset.k === kind) return;
+    keepDraft();
+    setKind(b.dataset.k);
+  });
+  const close = preserveDraft => {
+    if (preserveDraft) keepDraft();
+    else {
+      feedbackDrafts.delete(kind);
+      shots.forEach(s => URL.revokeObjectURL(s.url));
+    }
     leaveFeedback = null;
     ov.hidden = true;
     ov.innerHTML = '';
@@ -22730,20 +23078,26 @@ function openFeedback(kind = 'bug', trigger) {
   };
   const setSending = busy => {
     send.disabled = cancel.disabled = ta.readOnly = busy;
+    ratingField.disabled = busy;
     ov.querySelectorAll('[data-k], [data-shot-del], #fb-shot-add').forEach(button => { button.disabled = busy; });
     if (!busy) drawShots();
   };
   leaveFeedback = () => { if (!send.disabled) close(true); };
   cancel.onclick = () => close(false);
   ov.onclick = e => {
-    if (e.target === ov && !ta.value && !shots.length) leaveFeedback();
+    if (e.target === ov && !ta.value && !shots.length && !ratingValue()) leaveFeedback();
   };
   ov.onkeydown = e => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); leaveFeedback(); }
   };
   send.onclick = async () => {
-    const text = ta.value.trim(), status = $('#fb-status');
-    if (!text) { status.textContent = tt('fb.message.empty'); ta.setAttribute('aria-invalid', 'true'); ta.focus(); return; }
+    const text = ta.value.trim(), status = $('#fb-status'), rating = kind === 'review' ? ratingValue() : 0;
+    if (!text && !rating) {
+      status.textContent = tt(kind === 'review' ? 'fb.review.empty' : 'fb.message.empty');
+      if (kind === 'review') ratingField.querySelector('input').focus();
+      else { ta.setAttribute('aria-invalid', 'true'); ta.focus(); }
+      return;
+    }
     ta.removeAttribute('aria-invalid');
     setSending(true); status.textContent = tt(shots.length ? 'fb.shot.up' : 'fb.sending');
     status.focus({preventScroll: true});
@@ -22758,7 +23112,7 @@ function openFeedback(kind = 'bug', trigger) {
         if (s.id) ids.push(s.id);
       }
       $('#fb-status').textContent = tt('fb.sending');
-      await window.NOTES_FEEDBACK(kind, text, { mode: S.mode, editing: !!S.editing, phone: window.matchMedia('(max-width:760px)').matches, theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }, ids);
+      await window.NOTES_FEEDBACK(kind, text, { mode: S.mode, editing: !!S.editing, phone: window.matchMedia('(max-width:760px)').matches, theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }, ids, rating);
       close(false); toast(tt('fb.sent')); fbCheck(true);
     } catch (err) {
       setSending(false);
@@ -22768,7 +23122,7 @@ function openFeedback(kind = 'bug', trigger) {
   ta.focus();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-feedback]'); if (b) openFeedback(b.dataset.feedback, b); });
-if (window.NOTES_FEEDBACK) { const hb = $('#help-feedback'); if (hb) { hb.hidden = false; hb.onclick = () => openFeedback('bug', hb); } }
+if (window.NOTES_FEEDBACK) { const hb = $('#help-feedback'); if (hb) { hb.hidden = false; hb.onclick = () => openFeedback('review', hb); } }
 async function boot() {
   if (guestBrandHome()) {
     const brand = $('.top .brand'), link = document.createElement('a');
@@ -22800,6 +23154,13 @@ async function boot() {
   S.guestBusy = !guestOn() && !!window.NOTES_GUEST_DATA; guestCheck();   // на устройстве есть заметки, созданные без входа, — перенести в аккаунт
   fbCheck(true);   // ответы разработчика на свои сообщения (ReteNote)
   annWatch(); annLoad();
+  if (window.NOTES_SHARE?.targets) {
+    refreshShareTargets();
+    window.addEventListener('focus', refreshShareTargets);
+    window.addEventListener('online', refreshShareTargets);
+    document.addEventListener('visibilitychange', refreshShareTargets);
+    setInterval(refreshShareTargets, 60000);
+  }
   brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; payReturn(); restorePaymentOrigin(); if (trainingRestore || S.mode === 'train') rerender(); });
   setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
   db.collection('sections').onSnapshot(snap => {
