@@ -960,6 +960,7 @@ window.STR = {
   'tr.no.material': 'Пока нет карточек',
   'tr.empty.help': 'Создай заметку в учебном разделе или включи тренировку в меню любого раздела с заметками',
   'tr.empty.create': 'Создать карточку',
+  'tr.card.section.info': 'Создадим раздел «{name}» и откроем редактор карточки',
   'tr.empty.sections': 'Открыть раздел',
   'tr.filter.removed': 'Недоступные разделы убраны из подборки. Чтобы вернуть раздел, включи в нём тренировку и выбери его снова',
   'tr.tags.any': 'Подойдёт любой из выбранных тегов',
@@ -11229,9 +11230,15 @@ async function setFolderBoth(id, val) {
 }
 async function setFolderTrain(id, val) {
   const f = S.sections.get(id); if (!f) return;
-  f.train = val; rerender(); updateBadge();
-  const ok = await write(() => S.db.collection('sections').doc(id).update({ train: val }), tt(val ? 'sec.train.on' : 'sec.train.off', { section: f.title }));
-  if (!ok) { f.train = !val; rerender(); updateBadge(); }
+  const data = id === TRAINING_EXAMPLE_SECTION ? {train: val, examplePending: false} : {train: val};
+  const before = {train: f.train};
+  if (Object.hasOwn(data, 'examplePending')) before.examplePending = f.examplePending;
+  Object.assign(f, data); rerender(); updateBadge();
+  const ok = await write(() => S.db.collection('sections').doc(id).update(data), tt(val ? 'sec.train.on' : 'sec.train.off', {section: f.title}));
+  if (!ok) {
+    Object.assign(S.sections.get(id) || f, before);
+    rerender(); updateBadge();
+  }
 }
 function renderMenu() {
   const M = S.menu; if (!M) return;
@@ -12420,23 +12427,18 @@ function materialCardBody(source, heading) {
 const materialCardSections = () => tree().list.map(e => e.s.id).filter(id => isTrainFolder(id) && !spaceOfSection(id));
 let creatingMaterialSection;
 async function createMaterialSection(id) {
+  const uid = S.uid;
   const data = { title: tt('tpl.card.section.name'), parent: null, train: true, order: Math.max(0, ...kids(null).map(s => s.order ?? 0)) + 1 };
-  return write(() => window.NOTES_CREATE_STUDY_SECTION(id, data), null);
+  const ok = await write(() => window.NOTES_CREATE_STUDY_SECTION
+    ? window.NOTES_CREATE_STUDY_SECTION(id, data) : S.db.collection('sections').doc(id).set(data), null);
+  if (ok && S.uid === uid && !S.sections.has(id)) S.sections.set(id, {id, ...data});
+  return ok;
 }
-function openMaterialCard(note, body, button, restoreSelection) {
-  const openCard = sections => newNote(false, null, null, {
-    body, sections, section: sections.includes(note.section) ? note.section : sections[0],
-    source: { id: note.id, scrollTop: $('#reader').scrollTop },
-  });
-  if (unfinishedTemplateDraft()) return;
-  const sections = materialCardSections();
-  if (sections.length) { openCard(sections); return; }
-  if (planBlocks('notes') || planBlocks('sections')) return;
+function confirmTrainingSection(button, {openCard, active, info, cancel}) {
   const title = tt('tpl.card.section.ask'), uid = S.uid, sectionId = 's' + crypto.randomUUID();
-  if (restoreSelection) getSelection().removeAllRanges();
   const D = templateSheet(title, button);
-  D.screen(title, () => { restoreSelection?.(); D.close(); }, { confirm: true });
-  D.list.textContent = tt('tpl.card.section.info', { name: tt('tpl.card.section.name') });
+  D.screen(title, () => { cancel?.(); D.close(); }, {confirm: true});
+  D.list.textContent = info;
   const create = D.footerAction(`<button class="btn primary" type="button">${tt('tpl.card.section.create')}</button>`);
   create.onclick = async () => {
     create.disabled = true;
@@ -12447,13 +12449,26 @@ function openMaterialCard(note, body, button, restoreSelection) {
       confirmed = await creatingMaterialSection;
     }
     if (!D.root.isConnected) return;
-    if (S.uid !== uid || S.noteId !== note.id || S.editing || S.mode !== 'lib') { D.close(false); return; }
+    if (S.uid !== uid || !active()) { D.close(false); return; }
     const available = confirmed ? materialCardSections() : [];
     if (available.length) { D.close(false); openCard(available); return; }
     create.disabled = false;
     D.status.textContent = tt('tpl.card.section.retry');
-    if (write.err?.code !== 'limit') create.focus({ preventScroll: true });
+    if (write.err?.code !== 'limit') create.focus({preventScroll: true});
   };
+}
+function openMaterialCard(note, body, button, restoreSelection) {
+  const openCard = sections => newNote(false, null, null, {
+    body, sections, section: sections.includes(note.section) ? note.section : sections[0],
+    source: {id: note.id, scrollTop: $('#reader').scrollTop},
+  });
+  if (unfinishedTemplateDraft()) return;
+  const sections = materialCardSections();
+  if (sections.length) { openCard(sections); return; }
+  if (planBlocks('notes') || planBlocks('sections')) return;
+  if (restoreSelection) getSelection().removeAllRanges();
+  confirmTrainingSection(button, {openCard, active: () => S.noteId === note.id && !S.editing && S.mode === 'lib',
+    info: tt('tpl.card.section.info', {name: tt('tpl.card.section.name')}), cancel: restoreSelection});
 }
 
 let refreshSelectionCard;
@@ -14743,6 +14758,7 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
     S.editing.draft.body = card.body;
     S.editing.cardSections = new Set(card.sections);
     S.editing.cardSource = card.source;
+    S.editing.returnToTraining = card.returnToTraining;
     S.editing.metaOpen = card.sections.length > 1;
   }
   if (daily) {
@@ -15461,6 +15477,7 @@ function renderEditor(box) {
       renderReader();
       if (source) $('#reader').scrollTop = source.scrollTop;
     }
+    if (E.returnToTraining) returnToTraining();
     if (E.fromTemplate) {
       const trigger = E.templateFocusReturn;
       (trigger?.getClientRects().length ? trigger : (isPhone() ? $('#home-template') : $('#template-new')))?.focus({preventScroll: true});
@@ -15481,7 +15498,7 @@ function renderEditor(box) {
   };
   $('#back').onclick = () => {
     if (E.saving) return;
-    if (E.fromDaily || ((E.fromTemplate || E.fromFile) && !E.id)) { finishEditor(); return; }
+    if (E.fromDaily || E.returnToTraining || ((E.fromTemplate || E.fromFile) && !E.id)) { finishEditor(); return; }
     if ($('#lib').classList.contains('wide-edit')) { sync(); E.tab = 'edit'; renderReader(); }
     else { document.activeElement?.blur?.(); $('#lib').classList.remove('reading'); syncEditingClass(); }
   };
@@ -15701,6 +15718,7 @@ function renderEditor(box) {
     }
     if (background && mergedMsg && !revived) toast(mergedMsg);
     if (A && !S.article) { S.readAnchor = { ...A, id, matchAnchor: E.matchAnchor, focus: !E.leaving }; renderReader(); } else { if (S.article && !E.leaving) { S.artJumpToCurrent = true; S.artFocusEdit = id; } renderReader(true); }
+    if (E.returnToTraining && !E.leaving) returnToTraining();
     if (spaceTarget) moveToSpace(id, spaceTarget);
     else if (E.leaving) openNote(E.leaving.id, E.leaving.dir);   // сохранили по переходу на другую заметку — открыть её
   }
@@ -19015,7 +19033,7 @@ function syncTrainIntro() {
 const TRAINING_EXAMPLE_SECTION = 'training-example';
 const unfinishedTrainingExample = () => {
   const section = S.sections.get(TRAINING_EXAMPLE_SECTION);
-  return !!section && !section.train;
+  return !!section && !section.train && (section.examplePending ?? (S.loaded.settings && !savedTrainingSetting('trainIntroDone')));
 };
 async function createTrainingExample() {
   if (S.creatingTrainingExample || !S.canWrite || !S.uid ||
@@ -19039,7 +19057,7 @@ async function createTrainingExample() {
   let complete = false;
   try {
     const folder = S.db.collection('sections').doc(section);
-    const data = existing || {title: tt('onb.demo'), order: homeLevel().length, parent: null, train: false};
+    const data = existing || {title: tt('onb.demo'), order: homeLevel().length, parent: null, train: false, examplePending: true};
     if (!existing && !await write(() => folder.set(data), null)) return;
     if (uid !== S.uid) return;
     const now = new Date().toISOString();
@@ -19052,13 +19070,14 @@ async function createTrainingExample() {
       }
       if (uid !== S.uid) return;
     }
-    if (!await write(() => folder.update({train: true}), null)) {
-      if (S.uid === uid && S.sections.has(section)) S.sections.get(section).train = false;
+    const ready = {train: true, examplePending: false};
+    if (!await write(() => folder.update(ready), null)) {
+      if (S.uid === uid && S.sections.has(section)) Object.assign(S.sections.get(section), {train: false, examplePending: true});
       return;
     }
     if (uid !== S.uid) return;
     complete = true;
-    S.sections.set(section, {...data, id: section, train: true});
+    S.sections.set(section, {...data, id: section, ...ready});
     for (const note of notes) if (!S.notes.has(note.id)) S.notes.set(note.id, note);
     if (operation.start && S.mode === 'train' && !S.train) {
       startSession(cards.map(([id]) => id).filter(id => S.notes.get(id)?.section === section), 'free', tt('onb.demo'));
@@ -19297,13 +19316,30 @@ function studyPanel(plan, result) {
     <div class="bar">${result?.todayIds.length ? `<button class="btn primary" type="button" id="study-start">${tt('study.start', { n: result.todayIds.length })}</button>` : ''}
     <button class="btn" type="button" id="study-plan-open">${label}${plusOn() ? '' : ' <span class="pro">Pro</span>'}</button></div></section>`;
 }
-function openTrainingMaterial() {
-  const active = sectionsSorted().find(s => isTrainFolder(s.id) && canEditIn(spaceOfSection(s.id)));
+function returnToTraining() {
+  setMode('train');
+  ($('#train-material') || $('#start-review:enabled') || $('#train-choice'))?.focus();
+}
+function openTrainingMaterial(event) {
+  const available = sectionsSorted().filter(s => canEditIn(spaceOfSection(s.id)));
+  const training = available.filter(s => isTrainFolder(s.id)).map(s => s.id);
+  if (training.length || !available.length) {
+    const openCard = sections => {
+      setMode('lib');
+      selectSection(sections[0]);
+      newNote(false, null, null, {body: '', sections, section: sections[0], returnToTraining: true});
+    };
+    if (planBlocks('notes')) return;
+    if (training.length) { openCard(training); return; }
+    if (!planBlocks('sections')) confirmTrainingSection(event.currentTarget, {
+      openCard, active: () => S.mode === 'train' && !S.train,
+      info: tt('tr.card.section.info', {name: tt('tpl.card.section.name')}),
+    });
+    return;
+  }
   setMode('lib');
-  if (active) { selectSection(active.id); newNote(); return; }
   goHome();
-  const section = sectionsSorted().find(s => canEditIn(spaceOfSection(s.id)));
-  if (!section) { newNote(); return; }
+  const section = available[0];
   selectSection(section.id);
   const selector = `[data-sec="${CSS.escape(section.id)}"]`;
   const anchor = [...document.querySelectorAll(selector)].find(el => el.getClientRects().length);
@@ -19359,7 +19395,8 @@ function renderTrain() {
   }
   const selectedCount = o.limit ? Math.min(o.limit, pool) : pool;
   const tags = [...counts].sort(([a], [b]) => a.localeCompare(b, 'ru'));
-  const intro = !!S.creatingTrainingExample || (S.canWrite && S.uid && (unfinishedTrainingExample() || canShowTrainIntro() && !hasTrainingSection()));
+  const showNewExample = canShowTrainIntro() && !hasTrainingSection() && !S.sections.has(TRAINING_EXAMPLE_SECTION);
+  const intro = !!S.creatingTrainingExample || (S.canWrite && S.uid && (unfinishedTrainingExample() || showNewExample));
   const focused = document.activeElement;
   const filter = ['s', 't', 'o', 'l'].find(key => Object.hasOwn(focused.dataset, key));
   const focusedControl = root.contains(focused) && (focused.id ? '#' + CSS.escape(focused.id) :
