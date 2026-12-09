@@ -3662,7 +3662,7 @@ button.tag{border:0;background:none;padding:0}
 .hljs-attr,.hljs-attribute,.hljs-meta,.hljs-name,.hljs-tag{color:var(--hl-attr)}
 
 .shared-reader-layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1200px;margin:0 auto;min-height:calc(100vh - 110px)}
-.shared-reader-layout.single{grid-template-columns:minmax(0,1fr)}
+.shared-reader-layout:is(.single,.is-empty){grid-template-columns:minmax(0,1fr)}
 .shared-reader nav{border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
 .shared-reader nav .sec{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 8px 4px;overflow-wrap:anywhere}
 .shared-reader nav .sec:first-child{margin-top:0}
@@ -3675,7 +3675,7 @@ button.tag{border:0;background:none;padding:0}
 .shared-reader .clipboard-status{color:var(--again);margin:.5em 0}
 .shared-reader .back{display:none;margin-bottom:12px}
 .shared-reader .err{max-width:520px;margin:15vh auto;text-align:center;padding:0 16px}.shared-reader .err h1{font:600 22px/1.3 Unbounded,'Golos Text',sans-serif}
-@media (max-width:760px){.shared-reader-layout{grid-template-columns:minmax(0,1fr)}.shared-reader nav{border-right:0}.shared-reader-layout.reading nav{display:none}.shared-reader-layout:not(.reading):not(.single) main{display:none}.shared-reader-layout.reading .back{display:inline-block}}
+@media (max-width:760px){.shared-reader-layout{grid-template-columns:minmax(0,1fr)}.shared-reader nav{border-right:0}.shared-reader-layout.reading nav{display:none}.shared-reader-layout:not(.reading,.single,.is-empty) main{display:none}.shared-reader-layout.reading .back{display:inline-block}}
 .shared-reader .share-focus-target:focus{outline:none}
 .shared-reader-footer{text-align:center;color:var(--muted);font-size:13px;padding:18px 16px;border-top:1px solid var(--line)}
 
@@ -7243,8 +7243,9 @@ function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () =
     var ids = Object.create(null); shared.notes.forEach(function (n) { ids[n.id] = n; });
     var cur = ids[want] || null, single = shared.kind === 'note';
     if (single) cur = shared.notes[0];
+    const empty = !shared.notes.length;
     var nav = '';
-    if (!single) {
+    if (!single && !empty) {
       var kids = function (p) { return shared.sections.filter(function (s) { return (s.parent || '') === p; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0) || a.title.localeCompare(b.title, 'ru'); }); };
       var notesOf = function (sid) { return shared.notes.filter(function (n) { return n.section === sid; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0) || a.title.localeCompare(b.title, 'ru'); }); };
       var walk = function (sid, path) {
@@ -7262,8 +7263,8 @@ function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () =
       ? (single ? '' : '<a class="back" href="#' + token + '">← ' + tt('list.all') + '</a>') + noteHeadingHtml(cur) +
         (tags ? '<div class="tagrow">' + tags + '</div>' : '') + '<p class="meta">' + esc(when(cur.updated)) +
         '</p><p class="clipboard-status" role="status"></p><div class="md">' + renderNoteMarkdown(cur.body) + '</div>'
-      : '<p class="meta">' + tt(shared.notes.length ? 'share.reader.choose' : 'share.reader.empty') + '</p>';
-    app.innerHTML = '<div class="shared-reader-layout' + (single ? ' single' : '') + (cur ? ' reading' : '') + '">' + nav + '<main><article class="doc">' + body + '</article></main></div>';
+      : '<p class="meta">' + (empty ? tt('share.reader.empty') : tt('share.reader.choose')) + '</p>';
+    app.innerHTML = '<div class="shared-reader-layout' + (single ? ' single' : '') + (empty ? ' is-empty' : '') + (cur ? ' reading' : '') + '">' + nav + '<main><article class="doc">' + body + '</article></main></div>';
     onTitle((cur ? noteTitle(cur) + ' — ' : '') + (single ? '' : (shared.title || '') + ' — ') + 'ReteNote', shared.title || '');
     if (cur) {
       const root = app.querySelector('.md');
@@ -8006,7 +8007,10 @@ function toast(msg, action) {
     const wasFocused = button && document.activeElement === button;
     t.classList.remove('on', 'has-act');
     button?.remove();
-    if (wasFocused) action.returnFocus?.focus({ preventScroll: true });
+    if (wasFocused) {
+      const target = typeof action.returnFocus === 'function' ? action.returnFocus() : action.returnFocus;
+      target?.focus({ preventScroll: true });
+    }
   };
   if (button) {
     button.onclick = () => { hide(); action.fn(); };
@@ -8026,7 +8030,17 @@ async function setRef(id, val, undoable) {
   if (current) current.ref = ok ? val : before;
   if (!ok) return false;
   rerender();
-  if (undoable) toast(tt(val ? 'ref.off' : 'ref.on'), {label: tt(val ? 'btn.undo' : 'ref.again'), focus: true, fn: () => setRef(id, !val, false)});
+  if (undoable) toast(tt(val ? 'ref.off' : 'ref.on'), {
+    label: tt(val ? 'btn.undo' : 'ref.again'), focus: true, fn: () => setRef(id, !val, false),
+    returnFocus: () => {
+      if (S.mode !== 'lib') return $('#m-' + S.mode);
+      const key = CSS.escape(id);
+      const menu = $(`#items [data-more="${key}"]`);
+      if (menu?.getClientRects().length) return menu;
+      const pin = $('#reader #pin');
+      return S.noteId === id && pin?.getClientRects().length ? pin : $('#m-lib');
+    },
+  });
   else toast(tt(val ? 'ref.off' : 'ref.on'));
   return true;
 }
@@ -11197,8 +11211,11 @@ async function bulkMenuAct(act, b) {
 function endBulkSave(mode, status) {
   bulkSaving = null;
   const focused = document.activeElement === status;
+  if (focused && S.mode === 'lib') {
+    renderList();
+    ($(`#bulkbar [data-bulk="${mode}"]:enabled`) || $('#bulkbar [data-bulk="done"]') || $('#select-btn'))?.focus({ preventScroll: true });
+  }
   rerender();
-  if (focused) ($(`#bulkbar [data-bulk="${mode}"]:enabled`) || $('#bulkbar [data-bulk="done"]') || $('#select-btn'))?.focus({ preventScroll: true });
 }
 
 /* строка тегов можно свернуть кнопкой в шапке списка (экономит место); выбор запоминается на устройстве, по умолчанию: на телефоне свёрнута, на компьютере открыта */
@@ -19944,7 +19961,10 @@ function studySummary(result, baseline) {
 let closeStudyHistory = false;
 function openStudyPlan() {
   if ($('#study-plan-dialog')) return;
-  if (!plusOn()) { showPlanDialog('plus', null, {resume: openStudyPlan}); return; }
+  if (!plusOn()) {
+    showPlanDialog('plus', null, {resume: () => { renderTrain(); openStudyPlan(); }});
+    return;
+  }
   const start = today(), uid = S.uid, saved = savedStudyPlan(), dialog = document.createElement('dialog');
   const sections = tree().list.filter(({ s }) => isTrainFolder(s.id));
   dialog.id = 'study-plan-dialog';
