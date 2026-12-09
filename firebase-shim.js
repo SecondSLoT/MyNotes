@@ -5,12 +5,12 @@
   'use strict';
   window.NOTES_STANDALONE = true;
   var cfg = window.NOTES_CONFIG || {};
-  var overlay = null;
+  var overlay = null, loginPending = false, loginResult = "", rejectedEmail = "";
 
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
   function showGate(title, text, withButton) {
     if (!overlay) {
-      overlay = el('<div class="gate"><div class="gate-card"><div class="gate-mark">‹/›</div><h1></h1><p></p><button class="btn primary big" type="button">' + tt('login.via', { name: 'Google' }) + '</button><small></small></div></div>');
+      overlay = el('<div class="gate"><div class="gate-card"><div class="gate-mark">‹/›</div><h1></h1><p></p><button class="btn primary big" type="button">' + tt('login.via', { name: 'Google' }) + '</button><small role="status" tabindex="-1"></small></div></div>');
       var st = document.createElement('style');
       st.textContent = '.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:var(--bg,#f3f4ef);color:var(--ink,#1c201d)}' +
         '.gate-card{max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}' +
@@ -25,6 +25,7 @@
     overlay.querySelector('h1').textContent = title;
     overlay.querySelector('p').textContent = text;
     overlay.querySelector('button').hidden = !withButton;
+    renderLoginState();
   }
   function gateError(msg) { if (overlay) overlay.querySelector('small').textContent = window.withoutFinalPeriod(msg || ''); }
   function hideGate() { if (overlay) overlay.hidden = true; }
@@ -44,28 +45,45 @@
   // офлайн-кэш: заметки открываются и без сети, изменения досылаются при появлении связи
   try { fs.enablePersistence({ synchronizeTabs: true }).catch(function () {}); } catch (e) {}
 
-  function signIn() {
-    gateError('');
+  function renderLoginState(focus) {
+    if (!overlay || overlay.hidden) return;
+    var button = overlay.querySelector('button'), status = overlay.querySelector('small');
+    button.disabled = loginPending;
+    button.textContent = rejectedEmail ? tt('my.login.another') : tt('login.via', { name: 'Google' });
+    gateError(loginPending ? tt('my.login.pending') : loginResult);
+    if (focus) (loginPending ? status : button).focus();
+  }
+  async function signIn() {
+    if (loginPending) return;
+    loginPending = true; loginResult = ''; rejectedEmail = ''; renderLoginState(true);
     var provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
-    auth.signInWithPopup(provider).catch(function (err) {
-      if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-        auth.signInWithRedirect(provider);
-      } else if (err && err.code !== 'auth/popup-closed-by-user' && err.code !== 'auth/cancelled-popup-request') {
-        gateError(tt('login.failed', { why: err.message || err.code }));
+    try { await auth.signInWithPopup(provider); }
+    catch (err) {
+      if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
+        try { await auth.signInWithRedirect(provider); return; }
+        catch (redirectError) { err = redirectError; }
       }
-    });
+      loginResult = err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request'
+        ? tt('my.login.cancelled') : tt('login.failed', {why: err?.message || err?.code});
+    }
+    loginPending = false; renderLoginState(true);
   }
   window.NOTES_SIGN_OUT = function () { if (window.NOTES_LOCAL_CLEAR) window.NOTES_LOCAL_CLEAR(); auth.signOut().then(function () { location.reload(); }); };
 
   var resolveUser;
   var userReady = new Promise(function (r) { resolveUser = r; });
-  auth.getRedirectResult().catch(function (err) { if (err) gateError(tt('login.failed', { why: err.message || err.code })); });
+  auth.getRedirectResult().catch(function (err) { if (err) { loginResult = tt('login.failed', {why: err.message || err.code}); renderLoginState(); } });
   auth.onAuthStateChanged(function (u) {
-    if (!u) { showGate('MyNotes', tt('my.login.text'), true); return; }
+    if (!u) {
+      showGate(rejectedEmail ? tt('my.wrong') : 'MyNotes', rejectedEmail ? tt('my.wrong.text', {email: rejectedEmail}) : tt('my.login.text'), true);
+      if (rejectedEmail) renderLoginState(true);
+      return;
+    }
     var allowed = (cfg.allowedEmails || []).map(function (x) { return String(x).toLowerCase(); });
     if (allowed.length && allowed.indexOf(String(u.email || '').toLowerCase()) < 0) {
-      showGate(tt('my.wrong'), tt('my.wrong.text', { email: u.email }), true);
+      rejectedEmail = u.email || ''; loginPending = false;
+      showGate(tt('my.wrong'), tt('my.wrong.text', { email: rejectedEmail }), true); renderLoginState(true);
       auth.signOut();
       return;
     }

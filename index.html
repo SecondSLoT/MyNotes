@@ -1518,6 +1518,11 @@ window.STR = {
   'ann.news': 'Новое',
   'ann.important': 'Важно',
   'ann.close': 'Закрыть',
+  'ann.close.item': 'Скрыть объявление «{text}»',
+  'ann.link': 'Подробнее об объявлении',
+  'ann.more': 'Ещё {n} {n|объявление|объявления|объявлений}',
+  'ann.less': 'Свернуть объявления',
+  'ann.close.failed': 'Не удалось скрыть объявление. Попробуй ещё раз',
   'btn.later': 'Позже',
   'btn.ok': 'Понятно',
   'install.share': '«Поделиться»',
@@ -1591,6 +1596,12 @@ window.STR = {
   'size.mb': '{n} МБ',
   'size.byte': '{n} Б',
   'size.kb': '{n} КБ',
+  'gh.err.branch': 'Ветка не найдена или недоступна. Проверь имя и права доступа',
+  'orph.stale': 'Нужны актуальные заметки и корзина. Проверь соединение и повтори проверку',
+  'orph.changed': 'Некоторые изображения теперь используются. Список обновлён',
+  'my.login.pending': 'Ждём входа через Google…',
+  'my.login.cancelled': 'Вход отменён. Можно выбрать аккаунт снова',
+  'my.login.another': 'Выбрать другой аккаунт Google',
   'orph.loading': 'Смотрю, что лежит в папке img…',
   'orph.clean': 'Всё чисто: все {n} {n|изображение|изображения|изображений} в img используются в заметках',
   'orph.empty': 'Всё чисто: в папке img пока нет изображений',
@@ -1782,6 +1793,12 @@ window.STR = {
   'fb.reply': 'Ответ разработчика',
   'fb.new': 'новый',
   'fb.wait': 'Ответа пока нет',
+  'fb.message': 'Сообщение',
+  'fb.message.empty': 'Введи сообщение',
+  'fb.mine.loading': 'Загружаем обращения…',
+  'fb.mine.empty': 'Обращений пока нет',
+  'fb.mine.failed': 'Не удалось обновить историю обращений',
+  'fb.restore.failed': 'Не удалось вернуть обращение',
   'fb.dlg': 'Отзыв',
   'fb.dlg.kind': 'Тип отзыва',
   'fb.dlg.hint': 'Вместе с текстом уйдут: экран приложения, размер экрана и браузер. Содержимое заметок не отправляется',
@@ -1822,6 +1839,7 @@ window.STR = {
   'dbg.pay.unavailable': 'Тестовая оплата недоступна. Проверь настройки тестового магазина',
   'dbg.trial.library': 'Посмотреть напоминание в библиотеке',
   'dbg.limit.integer': 'Введи целое число от нуля или оставь поле пустым',
+  'dbg.scenarios': 'Пробный, оплаченный, истёкший и бессрочный Pro выключают автопродление. Для проверки списания выбери Pro с автопродлением',
   'dbg.save.pending': 'Сохраняем изменение…',
   'dbg.paytest': 'Тестовая оплата Robokassa',
   'dbg.paytest.on': 'платежи — в тестовом режиме, деньги не списываются',
@@ -3112,11 +3130,11 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:100%;margin-inline-start:auto}
 .backup-actions .btn{min-height:44px}
 .ann-bar{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}.ann-bar[hidden]{display:none}
-.ann-bar .backup-bar{margin:0;position:relative;padding-right:40px}
+.ann-bar .backup-bar{margin:0;position:relative;padding-right:56px}.ann-bar .backup-bar p{min-width:0;overflow-wrap:anywhere}.ann-bar .ann-more{align-self:flex-end}
 .ann-bar .backup-bar.maint{background:color-mix(in oklab,var(--tc-orange) 14%,var(--bg,transparent));box-shadow:inset 4px 0 0 var(--tc-orange)}
 .ann-bar .backup-bar.important{box-shadow:inset 4px 0 0 var(--accent)}
 .ann-bar .ann-kind{display:block;font-weight:600;margin-bottom:2px}.ann-bar .backup-bar.maint .ann-kind{color:var(--tc-orange)}
-.ann-bar .ann-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;border-radius:var(--rad-m,8px);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}.ann-bar .ann-x:hover{background:var(--hover)}
+.ann-bar .ann-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;border-radius:var(--rad-m,8px);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}.ann-bar .ann-x:hover{background:var(--hover)}
 .train-intro .backup-bar{padding-right:48px}
 .ann-bar a{color:var(--accent);font-weight:600}
 @media (max-width:600px){.backup-bar p{flex-basis:100%}.backup-bar .bar{margin-left:auto}}
@@ -4783,7 +4801,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="firebase-shim.js?v=86a675d67e"></script>
+<script src="firebase-shim.js?v=d51e8c6464"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -9007,7 +9025,7 @@ function ghFormHtml(prefix = 'gh') {
       <label class="field"><span class="lbl">${tt('gh.branch')}</span><input id="${prefix}-branch" class="ctl-gh" value="${esc(c.branch)}" placeholder="main" autocomplete="off"></label>
       <label class="field"><span class="lbl">${tt('gh.token')}</span><input id="${prefix}-token" type="password" class="ctl-gh" value="${esc(c.token)}" placeholder="github_pat_…" autocomplete="off"></label>
       <div class="bar"><button class="btn primary" type="submit">${tt('gh.save')}</button>${c.token && prefix === 'gh' ? `<button class="btn" type="button" id="${prefix}-off">${tt('gh.disconnect')}</button>` : ''}</div>
-      <p class="hint u-m0" role="status">${esc(S.ghStatus || '')}</p>
+      <p class="hint u-m0" role="status" tabindex="-1">${esc(S.ghStatus || '')}</p>
     </form>`;
 }
 function ghPanelHtml() {
@@ -9029,9 +9047,9 @@ function ghPanelHtml() {
   </details>`;
 }
 /* unused images: files in img/ that no note (including the trash) links to */
-function usedImagePaths() {
+function usedImagePaths(notes) {
   const used = new Set();
-  for (const n of [...S.notes.values(), ...S.trash.values()]) {
+  for (const n of notes) {
     for (const m of (n.body || '').matchAll(/img\/[^\s)"'<>\]]+/g)) { used.add(m[0]); try { used.add(decodeURIComponent(m[0])); } catch {} }
   }
   return used;
@@ -9047,51 +9065,109 @@ function orphansHtml() {
     else {
       const gh = ghConf(); const selN = O.sel.size; const selSize = O.list.filter(f => O.sel.has(f.path)).reduce((a, f) => a + f.size, 0);
       body = `<p class="hint">${tt('orph.found', { n: O.list.length, total: O.total, size: kb(O.list.reduce((a, f) => a + f.size, 0)) })}</p>
-        <div class="orph-grid">${O.list.map(f => `<label class="orph"><input type="checkbox" data-orph="${esc(f.path)}" ${O.sel.has(f.path) ? 'checked' : ''}><img loading="lazy" src="https://raw.githubusercontent.com/${esc(gh.repo)}/${esc(gh.branch)}/${esc(f.path)}" alt=""><span>${esc(f.name)}<small>${kb(f.size)}</small></span></label>`).join('')}</div>
+        <div class="orph-grid">${O.list.map(f => `<label class="orph"><input type="checkbox" data-orph="${esc(f.path)}" ${O.busy ? 'disabled' : ''} ${O.sel.has(f.path) ? 'checked' : ''}><img loading="lazy" src="https://raw.githubusercontent.com/${esc(gh.repo)}/${esc(gh.branch)}/${esc(f.path)}" alt=""><span>${esc(f.name)}<small>${kb(f.size)}</small></span></label>`).join('')}</div>
         <div class="bar u-mt10 u-wrap" >
-          <button class="btn" type="button" id="orph-all">${tt(selN === O.list.length ? 'orph.none' : 'orph.all')}</button>
+          <button class="btn" type="button" id="orph-all" ${O.busy ? 'disabled' : ''}>${tt(selN === O.list.length ? 'orph.none' : 'orph.all')}</button>
           ${O.confirm
             ? `<span>${tt('orph.del.ask', { n: selN })}</span><button class="btn danger" type="button" id="orph-del-yes">${tt('btn.delete')}</button><button class="btn" type="button" id="orph-del-no">${tt('btn.cancel')}</button>`
-            : `<button class="btn danger" type="button" id="orph-del" ${selN ? '' : 'disabled'}>${tt('orph.del')}${selN ? ` · ${selN} (${kb(selSize)})` : ''}</button>`}
+            : `<button class="btn danger" type="button" id="orph-del" ${selN && !O.busy ? '' : 'disabled'}>${tt('orph.del')}${selN ? ` · ${selN} (${kb(selSize)})` : ''}</button>`}
         </div>
-        ${O.progress ? `<p class="hint">${esc(O.progress)}</p>` : ''}`;
+        ${O.progress ? `<p class="hint" role="status">${esc(O.progress)}</p>` : ''}`;
     }
   }
-  return `<div class="orphans u-orph" >
+  return `<div class="orphans u-orph" id="orph-status" tabindex="-1" aria-busy="${!!(O.loading || O.busy)}">
     <div class="bar"><b class="u-fw6">${tt('orph.title')}</b><span class="spacer"></span><button class="btn" type="button" id="orph-scan" ${O.loading || O.busy ? 'disabled' : ''}>${tt(O.list ? 'orph.rescan' : 'orph.scan')}</button></div>
     ${body}</div>`;
 }
-async function scanOrphans() {
-  const gh = ghConf();
-  S.orphans = { loading: true }; renderProg();
-  try {
-    const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/img?ref=${encodeURIComponent(gh.branch)}`, { headers: { Authorization: `Bearer ${gh.token}`, Accept: 'application/vnd.github+json' } });
-    if (r.status === 404) { S.orphans = { list: [], total: 0, sel: new Set() }; renderProg(); return; }
-    if (!r.ok) throw new Error(r.status === 401 ? tt('gh.err.401') : tt('gh.err.http', { status: r.status }));
-    const files = (await r.json()).filter(f => f.type === 'file');
-    const used = usedImagePaths();
-    const list = files.filter(f => !used.has(f.path)).map(f => ({ name: f.name, path: f.path, sha: f.sha, size: f.size }));
-    S.orphans = { list, total: files.length, sel: new Set() };
-  } catch (err) { S.orphans = { error: tt('orph.failed', { why: err.message || err }) }; }
+function ghRepoPath(gh) {
+  return 'https://api.github.com/repos/' + gh.repo.split('/').map(encodeURIComponent).join('/');
+}
+function ghRequest(gh, suffix = '', options = {}) {
+  return fetch(ghRepoPath(gh) + suffix, {...options, headers: {Authorization: 'Bearer ' + gh.token, Accept: 'application/vnd.github+json'}});
+}
+async function checkGhRepository(gh) {
+  const response = await ghRequest(gh);
+  if (response.status === 401) throw new Error(tt('gh.err.401.long'));
+  if (response.status === 404) throw new Error(tt('gh.err.404'));
+  if (!response.ok) throw new Error(tt('gh.err.http', {status: response.status}));
+  const info = await response.json();
+  if (info.permissions && !info.permissions.push) throw new Error(tt('gh.err.push'));
+  return info;
+}
+async function checkGhBranch(gh) {
+  const branch = await ghRequest(gh, '/branches/' + encodeURIComponent(gh.branch));
+  if (branch.status === 404) throw new Error(tt('gh.err.branch'));
+  if (!branch.ok) throw new Error(tt('gh.err.http', {status: branch.status}));
+}
+async function freshImageReferences() {
+  let snapshot;
+  try { snapshot = await S.db.collection('notes').get({source: 'server'}); }
+  catch { throw new Error(tt('orph.stale')); }
+  if (snapshot.metadata?.fromCache || !navigator.onLine) throw new Error(tt('orph.stale'));
+  return usedImagePaths([...snapshot.docs.map(d => d.data()), ...S.notes.values(), ...S.trash.values()]);
+}
+function paintOrphans(focus) {
+  if (S.mode !== 'prog') return;
   renderProg();
+  if (focus) ($(focus) || $('#orph-status'))?.focus({preventScroll: true});
+}
+async function scanOrphans() {
+  if (S.orphans?.busy || S.orphans?.loading) return;
+  const gh = ghConf(), state = S.orphans = {loading: true, gh};
+  paintOrphans('#orph-status');
+  try {
+    const response = await ghRequest(gh, '/contents/img?ref=' + encodeURIComponent(gh.branch));
+    let files;
+    if (response.status === 404) { await checkGhRepository(gh); await checkGhBranch(gh); files = []; }
+    else if (!response.ok) throw new Error(response.status === 401 ? tt('gh.err.401') : tt('gh.err.http', {status: response.status}));
+    else {
+      const entries = await response.json();
+      if (!Array.isArray(entries)) throw new Error(tt('gh.err.branch'));
+      files = entries.filter(f => f.type === 'file');
+    }
+    const used = await freshImageReferences();
+    state.list = files.filter(f => !used.has(f.path)); state.total = files.length; state.sel = new Set();
+  } catch (err) { state.error = tt('orph.failed', {why: err.message || err}); }
+  finally {
+    state.loading = false;
+    if (S.orphans === state) paintOrphans('#orph-scan');
+  }
 }
 async function deleteOrphans() {
-  const O = S.orphans; const gh = ghConf();
-  const todo = O.list.filter(f => O.sel.has(f.path));
-  O.confirm = false; O.busy = true; let done = 0, failed = 0;
-  for (const f of todo) {
-    O.progress = tt('orph.deleting', { n: done + failed + 1, total: todo.length }); renderProg();
-    try {
-      const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/${f.path}`, {
-        method: 'DELETE', headers: { Authorization: `Bearer ${gh.token}`, Accept: 'application/vnd.github+json' },
-        body: JSON.stringify({ message: `Remove unused ${f.path} (MyNotes)`, sha: f.sha, branch: gh.branch }),
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      done++; O.list = O.list.filter(x => x.path !== f.path); O.sel.delete(f.path);
-    } catch { failed++; }
+  const state = S.orphans;
+  if (!state?.confirm || state.busy || state.loading) return;
+  const {gh} = state, current = ghConf();
+  if (gh.repo !== current.repo || gh.branch !== current.branch || gh.token !== current.token) return;
+  const selected = state.list.filter(f => state.sel.has(f.path));
+  state.confirm = false; state.busy = true; state.progress = tt('orph.loading');
+  paintOrphans('#orph-status');
+  let done = 0, failed = 0;
+  try {
+    const used = await freshImageReferences();
+    if (state !== S.orphans) return;
+    if (selected.some(f => used.has(f.path))) {
+      state.list = state.list.filter(f => !used.has(f.path));
+      for (const id of used) state.sel.delete(id);
+      state.progress = tt('orph.changed');
+      return;
+    }
+    for (const file of selected) {
+      state.progress = tt('orph.deleting', {n: done + failed + 1, total: selected.length}); paintOrphans();
+      try {
+        const response = await ghRequest(gh, '/contents/' + file.path.split('/').map(encodeURIComponent).join('/'), {
+          method: 'DELETE', body: JSON.stringify({message: 'Remove unused ' + file.path + ' (MyNotes)', sha: file.sha, branch: gh.branch}),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        done++; state.list = state.list.filter(f => f.path !== file.path); state.sel.delete(file.path);
+      } catch { failed++; }
+    }
+    state.total -= done;
+    state.progress = failed ? tt('orph.deleted.some', {n: done, failed}) : tt('orph.deleted', {n: done});
+  } catch (err) { state.progress = err.message; }
+  finally {
+    state.busy = false;
+    if (S.orphans === state) { paintOrphans(state.sel.size ? '#orph-del' : '#orph-scan'); toast(state.progress); }
   }
-  O.busy = false; O.total -= done; O.progress = failed ? tt('orph.deleted.some', { n: done, failed }) : tt('orph.deleted', { n: done });
-  renderProg(); toast(O.progress);
 }
 function wireGhForm(form, prefix, done) {
   const field = name => form.querySelector('#' + prefix + '-' + name);
@@ -9100,25 +9176,24 @@ function wireGhForm(form, prefix, done) {
     e.preventDefault();
     const repo = field('repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
     const selectedBranch = field('branch').value.trim(), token = field('token').value.trim();
-    if (!repo || !token) { status.textContent = tt('gh.need'); return; }
+    if (S.orphans?.busy) return;
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { status.textContent = tt('gh.need'); return; }
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
-    status.textContent = tt('gh.checking');
+    status.textContent = tt('gh.checking'); status.focus({preventScroll: true});
     try {
-      const r = await fetch(`https://api.github.com/repos/${repo}`, {headers: {Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json'}});
-      if (r.status === 401) throw new Error(tt('gh.err.401.long'));
-      if (r.status === 404) throw new Error(tt('gh.err.404'));
-      if (!r.ok) throw new Error(tt('gh.err.http', {status: r.status}));
-      const info = await r.json();
-      if (info.permissions && !info.permissions.push) throw new Error(tt('gh.err.push'));
-      if (!form.isConnected) return;
+      const info = await checkGhRepository({repo, token});
       const branch = selectedBranch || info.default_branch || 'main';
+      await checkGhBranch({repo, branch, token});
+      if (!form.isConnected || S.orphans?.busy) return;
+      const saved = ghConf();
+      if (saved.repo !== repo || saved.branch !== branch || saved.token !== token) S.orphans = null;
       store.set('gh', {repo, branch, token});
       S.ghStatus = tt('gh.ok', {repo, branch});
       done();
     } catch (err) {
       status.textContent = err.message || String(err);
-    } finally { button.disabled = false; }
+    } finally { button.disabled = false; if (form.isConnected) button.focus({preventScroll: true}); }
   };
 }
 function configureImageStorage(trigger) {
@@ -9147,15 +9222,16 @@ function configureImageStorage(trigger) {
 }
 function wireGhPanel() {
   const p = $('#gh-panel'); if (!p) return;
-  p.ontoggle = () => { S.ghOpen = p.open; };
-  wireGhForm($('#gh-form'), 'gh', renderProg);
+  p.ontoggle = () => { if (p.isConnected) S.ghOpen = p.open; };
+  wireGhForm($('#gh-form'), 'gh', () => { renderProg(); $('#gh-form [type=submit]')?.focus(); });
+  if (S.orphans?.busy) $('#gh-form').querySelectorAll('input,button').forEach(el => { el.disabled = true; });
   $('#orph-scan') && ($('#orph-scan').onclick = scanOrphans);
   p.querySelectorAll('[data-orph]').forEach(cb => cb.onchange = () => { const O = S.orphans; cb.checked ? O.sel.add(cb.dataset.orph) : O.sel.delete(cb.dataset.orph); O.confirm = false; renderProg(); });
   $('#orph-all') && ($('#orph-all').onclick = () => { const O = S.orphans; O.sel = O.sel.size === O.list.length ? new Set() : new Set(O.list.map(f => f.path)); O.confirm = false; renderProg(); });
-  $('#orph-del') && ($('#orph-del').onclick = () => { S.orphans.confirm = true; renderProg(); });
-  $('#orph-del-no') && ($('#orph-del-no').onclick = () => { S.orphans.confirm = false; renderProg(); });
+  $('#orph-del') && ($('#orph-del').onclick = () => { S.orphans.confirm = true; paintOrphans('#orph-del-no'); });
+  $('#orph-del-no') && ($('#orph-del-no').onclick = () => { S.orphans.confirm = false; paintOrphans('#orph-del'); });
   $('#orph-del-yes') && ($('#orph-del-yes').onclick = deleteOrphans);
-  $('#gh-off') && ($('#gh-off').onclick = () => { const c = store.get('gh', {}); store.set('gh', { repo: c.repo, branch: c.branch, token: '' }); S.ghStatus = tt('gh.removed'); renderProg(); });
+  $('#gh-off') && ($('#gh-off').onclick = () => { S.orphans = null; const c = store.get('gh', {}); store.set('gh', { repo: c.repo, branch: c.branch, token: '' }); S.ghStatus = tt('gh.removed'); renderProg(); });
 }
 function dataPanelHtml() {
   const D = S.dataPanel || {};
@@ -9572,45 +9648,75 @@ function backupDue() {
   if (first && daysBetween(dstr(new Date(first)), t) < 7) return null;
   return !c.copy || daysBetween(c.copy.date, t) >= period ? c : null;
 }
-/* ---------- объявления всем (13.11): администратор пишет в админке, плашка как у напоминаний; закрытое лежит в настройках человека (едет на другие устройства) ---------- */
+/* ---------- объявления всем: скрытие каждой плашки синхронизируется отдельной записью ---------- */
 const ANN_EVERY = 5 * 60e3, ANN_SHOW = 3, ANN_ORDER = { maint: 0, important: 1, news: 2 };
-let annPoll, annExpiry, annLoading = false;
+let annPoll, annExpiry, annLoading = false, annExpanded = false;
+const annMarks = new Map(), annPending = new Set(), annFailed = new Set();
 const annKind = k => k === 'maint' ? tt('ann.maint') : k === 'important' ? tt('ann.important') : tt('ann.news');
-const annClosed = () => Array.isArray(S.settings.annClosed) ? S.settings.annClosed : [];
 const annNow = () => Date.now() + (S.ann?.offset || 0);
+const annCollection = () => S.db.collection('data/users/' + S.uid);
 function annVisible() {
-  const done = new Set(annClosed());
-  const now = annNow();
-  return (S.ann?.items || []).filter(i => i.until > now && (!i.closable || !done.has(i.id)))
-    .sort((a, b) => (ANN_ORDER[a.kind] ?? 9) - (ANN_ORDER[b.kind] ?? 9)).slice(0, ANN_SHOW);
+  const legacy = Array.isArray(S.settings.annClosed) ? S.settings.annClosed : [];
+  return (S.ann?.items || []).filter(i => i.until > annNow() &&
+    (guestOn() ? i.kind === 'maint' : !i.closable || ((annPending.has(i.id) || !annMarks.has(i.id)) && !legacy.includes(i.id))))
+    .sort((a, b) => (ANN_ORDER[a.kind] ?? 9) - (ANN_ORDER[b.kind] ?? 9));
 }
 function renderAnnBar() {
-  const bar = $('#ann-bar'); if (!bar) return;
-  const list = S.uid && S.loaded.settings ? annVisible() : [];
+  const bar = $('#ann-bar');
+  const list = S.uid && (S.loaded.settings || guestOn()) ? annVisible() : [];
   clearTimeout(annExpiry);
   if (list.length) {
     const delay = Math.min(...list.map(i => i.until)) - annNow();
     annExpiry = setTimeout(renderAnnBar, Math.max(1, Math.min(delay, 2 ** 31 - 1)));
   }
-  const html = list.map(i => `<div class="backup-bar ${esc(i.kind)}" data-ann="${esc(i.id)}"><p><span class="ann-kind">${annKind(i.kind)}</span>${esc(i.text)}${i.link ? ` <a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.linkLabel || i.link)}</a>` : ''}</p>${i.closable ? `<button class="ann-x" type="button" data-ann-x="${esc(i.id)}" aria-label="${tt('ann.close')}" title="${tt('ann.close')}">×</button>` : ''}</div>`).join('');
+  const visible = annExpanded ? list : list.slice(0, ANN_SHOW);
+  const html = visible.map(i => {
+    const label = esc(tt('ann.close.item', {text: i.text.slice(0, 100)}));
+    return `<div class="backup-bar ${esc(i.kind)}" data-ann="${esc(i.id)}"><p><span class="ann-kind">${annKind(i.kind)}</span>${esc(i.text)}
+      ${i.link ? ` <a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.linkLabel || tt('ann.link'))}</a>` : ''}
+      ${annFailed.has(i.id) ? `<span class="ann-kind" role="status">${tt('ann.close.failed')}</span>` : ''}</p>
+      ${i.closable ? `<button class="ann-x" type="button" data-ann-x="${esc(i.id)}" aria-disabled="${annPending.has(i.id)}" aria-label="${label}" title="${label}">×</button>` : ''}</div>`;
+  }).join('') + (list.length > ANN_SHOW ? `<button type="button" class="btn ann-more" aria-expanded="${annExpanded}">${annExpanded ? tt('ann.less') : tt('ann.more', {n: list.length - ANN_SHOW})}</button>` : '');
   if (bar._annHtml === html) return;
   const active = document.activeElement;
-  const focused = bar.contains(active) && active.closest('[data-ann]');
-  bar._annHtml = html;
-  bar.innerHTML = html;
-  bar.hidden = !list.length;
-  bar.querySelectorAll('[data-ann-x]').forEach(b => b.onclick = () => annClose(b.dataset.annX));
-  if (focused) {
-    const item = bar.querySelector('[data-ann="' + CSS.escape(focused.dataset.ann) + '"]');
-    (item?.querySelector(active.matches('a') ? 'a' : 'button') || $('#m-lib')).focus({ preventScroll: true });
+  const cards = [...bar.querySelectorAll('[data-ann]')], index = cards.indexOf(active?.closest('[data-ann]'));
+  const contained = bar.contains(active);
+  bar._annHtml = html; bar.innerHTML = html; bar.hidden = !list.length;
+  bar.querySelectorAll('[data-ann-x]').forEach(button => button.onclick = () => annClose(button.dataset.annX));
+  const more = bar.querySelector('.ann-more');
+  if (more) more.onclick = () => { annExpanded = !annExpanded; renderAnnBar(); };
+  if (contained) {
+    const id = cards[index]?.dataset.ann;
+    const kept = id && bar.querySelector('[data-ann="' + CSS.escape(id) + '"]');
+    const next = bar.querySelectorAll('[data-ann]');
+    const candidate = kept || next[Math.min(index, next.length - 1)];
+    (candidate?.querySelector(active.matches('a') ? 'a, button' : 'button, a') || more || bar.querySelector('button, a') || $('#m-lib')).focus({preventScroll: true});
   }
 }
-async function annClose(id) {
-  const keep = annClosed().filter(x => x !== id); keep.push(id);
-  window.NOTES_ANNOUNCE_CLOSE?.(id);   // только счётчик «закрыли» для администратора
-  await saveSettings({ annClosed: keep.slice(-30) }, '');   // '' — без «Сохранено»: закрыл плашку, а не менял настройки
-  renderAnnBar();
+function annWatch() {
+  if (!window.NOTES_ANNOUNCE_CLOSE || guestOn()) return;
+  annCollection().onSnapshot(snap => {
+    annMarks.clear();
+    for (const doc of snap.docs) if (doc.id.startsWith('ann-')) annMarks.set(doc.id.slice(4), doc.data().until);
+    renderAnnBar();
+  });
 }
+async function annClose(id) {
+  const item = annVisible().find(i => i.id === id && i.closable);
+  if (!item || annPending.has(id)) return;
+  annPending.add(id); annFailed.delete(id); renderAnnBar();
+  try {
+    await annCollection().doc('ann-' + id).set({until: item.until});
+    window.NOTES_ANNOUNCE_CLOSE?.(id);
+  } catch { annMarks.delete(id); annFailed.add(id); }
+  finally { annPending.delete(id); renderAnnBar(); }
+}
+window.addEventListener('notes-sync', event => {
+  for (const id of event.detail?.refusedAnnouncements || []) {
+    annMarks.delete(id); annFailed.add(id);
+  }
+  if (event.detail?.refusedAnnouncements?.length) renderAnnBar();
+});
 function annSchedule() {
   clearTimeout(annPoll);
   if (document.visibilityState === 'visible' && navigator.onLine && S.uid && window.NOTES_ANNOUNCE)
@@ -9619,15 +9725,12 @@ function annSchedule() {
 async function annLoad(force = false) {
   if (!window.NOTES_ANNOUNCE || !S.uid || annLoading || !navigator.onLine || document.hidden) return;
   if (!force && Date.now() < S.annNext) { annSchedule(); return; }
-  clearTimeout(annPoll);
-  annLoading = true;
+  clearTimeout(annPoll); annLoading = true;
   try {
     const d = await window.NOTES_ANNOUNCE();
-    S.ann = { items: Array.isArray(d?.items) ? d.items : [], offset: Number.isFinite(d?.now) ? d.now - Date.now() : 0 };
+    S.ann = {items: Array.isArray(d?.items) ? d.items : [], offset: Number.isFinite(d?.now) ? d.now - Date.now() : 0};
     S.annNext = Date.now() + ANN_EVERY;
-    // список закрытых не растёт: оставляем только то, что ещё висит
-    const ids = new Set(S.ann.items.map(i => i.id)), cur = annClosed(), keep = cur.filter(x => ids.has(x));
-    if (S.loaded.settings && keep.length !== cur.length) saveSettings({ annClosed: keep }, '');
+    for (const [id, until] of annMarks) if (until <= annNow()) annCollection().doc('ann-' + id).delete().catch(() => {});
   } catch { S.annNext = Date.now() + 30000; }
   finally { annLoading = false; renderAnnBar(); annSchedule(); }
 }
@@ -17741,11 +17844,16 @@ function refreshInvoice() {
   const old = $('#invoice-status');
   if (!old) return;
   const focused = old.contains(document.activeElement) && document.activeElement.id;
+  const top = focused && document.activeElement.getBoundingClientRect().top;
   old.outerHTML = invoiceHtml(); wireInvoice();
-  if (focused) restoreInvoiceFocus(focused);
+  if (focused) restoreInvoiceFocus(focused, top);
 }
-function restoreInvoiceFocus(id) {
-  (document.getElementById(id) || $('#invoice-result'))?.focus({preventScroll: true});
+function restoreInvoiceFocus(id, top) {
+  const target = document.getElementById(id) || $('#invoice-result');
+  if (!target) return;
+  if (Number.isFinite(top)) $('#prog').scrollTop += target.getBoundingClientRect().top - top;
+  target.scrollIntoView({block: 'nearest'});
+  target.focus({preventScroll: true});
 }
 function offerPaidFile(item) {
   const E = S.editing, origin = item.origin;
@@ -17795,7 +17903,8 @@ function restorePaymentOrigin() {
   } else if (origin.kind === 'settings') {
     S.planOpen = true; setMode('prog');
     const target = invoice.cancelled ? $('#invoice-result') : $('#plan-panel summary');
-    target?.focus();
+    if (invoice.cancelled) target?.scrollIntoView({block: 'center'});
+    target?.focus({preventScroll: !invoice.cancelled});
   } else if (origin.kind === 'notes') {
     setMode('lib');
     if (S.sections.has(origin.section)) selectSection(origin.section);
@@ -17845,6 +17954,10 @@ async function loadPlan() {
   let plan;
   try { plan = await window.NOTES_PLAN(); } catch { return; }
   if (loadId !== planLoadId) return;
+  applyPlan(plan);
+  return true;
+}
+function applyPlan(plan) {
   const wasPro = plusOn(), hadPush = !!S.plan?.pushTestKey;
   S.plan = plan;
   $('#help-push-pilot').hidden = !plan?.pushTestKey;
@@ -17858,7 +17971,6 @@ async function loadPlan() {
   if (S.imgqNeedsPro && imageOriginalsPro()) imgqSoon(1500);
   if (S.imgqFull && planUsed('bytes') < planLimit('bytes')) imgqSoon(1500);   // место появилось (Pro, удалили лишнее) — догрузить ждущие изображения
   if (trainingRestore || (wasPro !== plusOn() && S.mode === 'train')) rerender();
-  return true;
 }
 // тариф мог поменяться, пока вкладка была в фоне: оплатил в другой вкладке / на другом устройстве, кончился Pro (02.11: после оплаты
 // в другой вкладке открытое приложение продолжало предлагать Pro) — обновляем при возвращении во вкладку, не чаще раза в 15 с
@@ -18964,6 +19076,9 @@ function renderVersion() {
   };
 }
 /* «Отладка» — только для тестировщика (users.tester в админке): свои переключатели тарифов и смена своего Pro */
+const debugLimits = {'dbg-notes': 'free_notes', 'dbg-secs': 'free_sections', 'dbg-mb': 'free_mb'};
+const debugDraft = new Map();
+let debugRequest = null, debugMessage = '', debugRetry = null;
 function debugPanelHtml() {
   const P = S.plan; if (!P?.tester) return '';
   const d = P.debug || {}, tog = (k, label, hint) => `<label class="dbg-tog"><input type="checkbox" data-dbg="${k}" ${d[k] ? 'checked' : ''}><span>${label}${hint ? `<small>${hint}</small>` : ''}</span></label>`;
@@ -18979,18 +19094,20 @@ function debugPanelHtml() {
     ${tog('recurring', tt('dbg.recurring'), tt(P.recurringReady && !d.recurring ? 'dbg.recurring.on' : 'dbg.recurring.off'))}
     ${tog('pay_test', tt('dbg.paytest'), tt(P.payTest ? (P.payReady ? 'dbg.paytest.on' : 'dbg.paytest.broken') : 'dbg.paytest.off'))}
     <div class="dbg-lim">${tt('dbg.lim')}
-      <input type="number" min="0" id="dbg-notes" placeholder="${P.free.notes}" value="${d.free_notes ?? ''}" aria-label="${tt('dbg.lim.notes.label')}"> ${tt('dbg.lim.notes')}
-      <input type="number" min="0" id="dbg-secs" placeholder="${P.free.sections}" value="${d.free_sections ?? ''}" aria-label="${tt('dbg.lim.secs.label')}"> ${tt('dbg.lim.secs')}
-      <input type="number" min="0" step="0.1" id="dbg-mb" placeholder="${Math.round(P.free.bytes / 1048576)}" value="${d.free_mb ?? ''}" aria-label="${tt('dbg.lim.mb')}"> ${tt('dbg.lim.mb')}
+      <input type="number" min="0" id="dbg-notes" placeholder="${P.free.notes}" value="${esc(debugDraft.get('dbg-notes') ?? d.free_notes ?? '')}" aria-label="${tt('dbg.lim.notes.label')}"> ${tt('dbg.lim.notes')}
+      <input type="number" min="0" id="dbg-secs" placeholder="${P.free.sections}" value="${esc(debugDraft.get('dbg-secs') ?? d.free_sections ?? '')}" aria-label="${tt('dbg.lim.secs.label')}"> ${tt('dbg.lim.secs')}
+      <input type="number" min="0" step="0.1" id="dbg-mb" placeholder="${Math.round(P.free.bytes / 1048576)}" value="${esc(debugDraft.get('dbg-mb') ?? d.free_mb ?? '')}" aria-label="${tt('dbg.lim.mb')}"> ${tt('dbg.lim.mb')}
       <button class="btn" type="button" id="dbg-lim-go">${tt('dbg.lim.go')}</button><button class="btn" type="button" id="dbg-lim-reset">${tt('dbg.lim.reset')}</button></div>
     <div class="dbg-row">${btn('free', tt('dbg.a.free'))}${btn('trial', tt('dbg.a.trial'))}${btn('paid', tt('dbg.a.paid'))}${btn('ending', tt('dbg.a.ending'))}${btn('expired', tt('dbg.a.expired'))}
       ${btn('forever', tt(P.forever ? 'dbg.a.unforever' : 'plan.sub.forever'))}${btn('trial_reset', tt('dbg.a.trialreset'))}${P.recurringReady && !P.autorenew ? btn('autorenew', tt('dbg.a.autorenew')) : ''}${P.autorenew ? btn('renew_sim', tt('dbg.a.renew')) : ''}${P.pro && P.source === 'paid' && !P.forever && !P.autorenew ? btn('remind', tt('dbg.a.remind')) : P.source === 'trial' || P.autorenew ? '<button class="btn" type="button" id="dbg-library">' + tt('dbg.trial.library') + '</button>' : ''}</div>
-    <p class="hint" id="dbg-status" aria-live="polite"></p>
+    <p class="hint">${tt('dbg.scenarios')}</p>
+    <p class="hint" id="dbg-status" role="status" tabindex="-1">${esc(debugRequest ? tt('dbg.save.pending') : debugMessage)}</p>
+    ${!debugRequest && debugRetry ? `<button class="btn" type="button" id="dbg-retry">${tt('btn.retry')}</button>` : ''}
   </details>`;
 }
 function wireDebugPanel() {
   const p = $('#debug-panel'); if (!p) return;
-  p.ontoggle = () => { S.debugOpen = p.open; };
+  p.ontoggle = () => { if (p.isConnected) S.debugOpen = p.open; };
   p.querySelector('#dbg-test-notice').onclick = () => {
     if (!S.plan?.tester || !S.uid) return;
     setDebugNotice(S.uid);
@@ -19000,39 +19117,60 @@ function wireDebugPanel() {
   };
   const library = p.querySelector('#dbg-library');
   if (library) library.onclick = () => { setMode('lib'); renderPlanBar(); };
-  const go = async (body, msg, control) => {
-    p.querySelector('#dbg-status').textContent = tt('dbg.save.pending');
-    p.querySelectorAll('button, input').forEach(x => x.disabled = true);
-    try {
-      S.plan = await window.NOTES_DEBUG(body);
-      store.set('planRemind.' + (S.uid || ''), '');   // напоминание показать снова
-      S.planWarned = false; renderPlanBar(); renderProg(); toast(msg || tt('btn.done'));
-      if (control) document.querySelector(control)?.focus({ preventScroll: true });
-    } catch (e) { p.querySelectorAll('button, input').forEach(x => x.disabled = false); const st = $('#dbg-status'); if (st) {
-      st.textContent = tt('err.failed', { why: e?.message || e }) + ' ';
-      const retry = document.createElement('button');
-      retry.type = 'button'; retry.className = 'btn'; retry.textContent = tt('acc.sessions.retry');
-      retry.onclick = () => go(body, msg, control); st.append(retry); retry.focus();
-    } }
-  };
-  p.querySelectorAll('[data-dbg]').forEach(c => c.onchange = () => {
-    const key = c.dataset.dbg, desired = c.checked;
-    c.checked = !!S.plan.debug?.[key];
-    go({ set: { [key]: desired } }, null, '[data-dbg="' + key + '"]');
-  });
-  p.querySelectorAll('[data-dbg-act]').forEach(b => b.onclick = () => go({ action: b.dataset.dbgAct }, b.dataset.dbgAct === 'remind' ? tt('dbg.mail.sent') : tt('dbg.done', { what: b.textContent })));
-  const val = id => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
-  $('#dbg-lim-go').onclick = () => {
-    for (const id of ['#dbg-notes', '#dbg-secs', '#dbg-mb']) {
-      const field = $(id);
-      if (field.validity.badInput || val(id) < 0 || (id !== '#dbg-mb' && val(id) !== null && !Number.isSafeInteger(val(id)))) {
-        field.setCustomValidity(tt(id === '#dbg-mb' ? 'dbg.lim.mb' : 'dbg.limit.integer'));
-        field.reportValidity(); field.oninput = () => field.setCustomValidity(''); return;
+  if (debugRequest) p.querySelectorAll('button, input').forEach(el => { el.disabled = true; });
+  const putLimits = () => {
+    const values = {};
+    for (const [id, key] of Object.entries(debugLimits)) {
+      const field = document.getElementById(id);
+      const n = field.value === '' ? null : Number(field.value);
+      if (field.validity.badInput || n < 0 || (key !== 'free_mb' && n !== null && !Number.isSafeInteger(n))) {
+        field.setCustomValidity(tt(key === 'free_mb' ? 'dbg.lim.mb' : 'dbg.limit.integer'));
+        field.reportValidity(); return;
       }
+      values[key] = n;
     }
-    go({ set: { free_notes: val('#dbg-notes'), free_sections: val('#dbg-secs'), free_mb: val('#dbg-mb') } }, tt('dbg.lim.set'));
+    return {set: values};
   };
-  $('#dbg-lim-reset').onclick = () => go({ set: { free_notes: null, free_sections: null, free_mb: null } }, tt('dbg.lim.unset'));
+  const go = async (body, msg, control, editLimits = false, clearDraft = false) => {
+    if (debugRequest) return;
+    debugRequest = {control}; debugRetry = null;
+    renderProg(); $('#dbg-status')?.focus({preventScroll: true});
+    try {
+      const plan = await window.NOTES_DEBUG(body);
+      ++planLoadId; S.planAt = Date.now();
+      if (clearDraft) debugDraft.clear();
+      debugMessage = msg || tt('btn.done');
+      store.set('planRemind.' + (S.uid || ''), ''); S.planWarned = false;
+      debugRequest = null; applyPlan(plan); toast(debugMessage);
+    } catch (e) {
+      debugMessage = tt('err.failed', {why: e?.message || e});
+      debugRetry = {body, msg, control, editLimits, clearDraft};
+      debugRequest = null;
+      if (S.mode === 'prog') renderProg();
+    }
+    if (S.mode === 'prog' && (document.activeElement === document.body || document.activeElement?.closest('#debug-panel'))) {
+      (debugRetry ? $('#dbg-retry') : $(control) || $('#dbg-status'))?.focus({preventScroll: true});
+    }
+  };
+  p.querySelector('#dbg-retry')?.addEventListener('click', () => {
+    const d = debugRetry, body = d.editLimits ? putLimits() : d.body;
+    if (body) go(body, d.msg, d.control, d.editLimits, d.clearDraft);
+  });
+  p.querySelectorAll('[data-dbg]').forEach(c => c.onchange = () => {
+    const key = c.dataset.dbg;
+    go({set: {[key]: c.checked}}, null, '[data-dbg="' + key + '"]');
+  });
+  p.querySelectorAll('[data-dbg-act]').forEach(b => b.onclick = () => go({action: b.dataset.dbgAct},
+    b.dataset.dbgAct === 'remind' ? tt('dbg.mail.sent') : tt('dbg.done', {what: b.textContent}), '[data-dbg-act="' + b.dataset.dbgAct + '"]'));
+  p.querySelector('.dbg-lim').oninput = e => {
+    const field = e.target;
+    if (Object.hasOwn(debugLimits, field.id)) { field.setCustomValidity(''); debugDraft.set(field.id, field.value); }
+  };
+  $('#dbg-lim-go').onclick = () => {
+    const body = putLimits();
+    if (body) go(body, tt('dbg.lim.set'), '#dbg-lim-go', true, true);
+  };
+  $('#dbg-lim-reset').onclick = () => go({set: {free_notes: null, free_sections: null, free_mb: null}}, tt('dbg.lim.unset'), '#dbg-lim-reset', false, true);
 }
 function wirePlanPanel() {
   const p = $('#plan-panel'); if (!p) return;
@@ -20688,7 +20826,15 @@ let renderedDataPanel = null;
 function renderProg() {
   const root = $('#prog');
   const focused = document.activeElement;
+  const feedbackFocus = fbFocus();
+  const debugFocus = focused?.closest('#debug-panel') && (focused.id ? '#' + CSS.escape(focused.id) :
+    focused.dataset.dbg ? '[data-dbg="' + CSS.escape(focused.dataset.dbg) + '"]' :
+    focused.dataset.dbgAct ? '[data-dbg-act="' + CSS.escape(focused.dataset.dbgAct) + '"]' : null);
+  const orphanFocus = focused?.closest('#orph-status') && (focused.id ? '#' + CSS.escape(focused.id) :
+    focused.dataset.orph ? '[data-orph="' + CSS.escape(focused.dataset.orph) + '"]' : '');
+  const ghFormFocus = focused?.closest('#gh-form') && (focused.id ? '#' + CSS.escape(focused.id) : focused.matches('button[type=submit]') ? '#gh-form [type=submit]' : null);
   const invoiceFocus = focused?.closest('#invoice-status') && focused.id;
+  const invoiceTop = invoiceFocus && focused.getBoundingClientRect().top;
   const tagsFocus = focused?.closest('#tags-panel') && (focused.id
     ? { selector: '#' + CSS.escape(focused.id), range: focused.matches('input') ? [focused.selectionStart, focused.selectionEnd] : null }
     : ['cancel', 'del-yes', 'rename', 'del', 'filter'].map(key => {
@@ -20763,7 +20909,10 @@ function renderProg() {
     const target = root.querySelector(settingSelector) || root.querySelector('#look-panel [data-look-theme][aria-pressed="true"]');
     target?.focus({preventScroll: true});
   }
-  if (invoiceFocus) restoreInvoiceFocus(invoiceFocus);
+  if (debugFocus) ($(debugFocus) || $('#dbg-status'))?.focus({preventScroll: true});
+  if (orphanFocus) ($(orphanFocus) || $('#orph-status'))?.focus({preventScroll: true});
+  if (ghFormFocus) $(ghFormFocus)?.focus({preventScroll: true});
+  if (invoiceFocus) restoreInvoiceFocus(invoiceFocus, invoiceTop);
   if (sessionFocus) root.querySelector('#acc-sessions ' + sessionFocus)?.focus({ preventScroll: true });
   if (backupFocus) document.getElementById(backupFocus)?.focus({ preventScroll: true });
   $('#set-form').onsubmit = async e => {
@@ -20772,7 +20921,7 @@ function renderProg() {
     await saveTrainingSetting('newPerDay', v);
   };
   wireTrainPlus(root);
-  wireFbMine(); fbJump();
+  wireFbMine(); restoreFbFocus(feedbackFocus);
 }
 
 // the due count depends on the date: refresh it when the tab comes back (e.g. left open overnight) and every minute
@@ -20914,38 +21063,97 @@ async function maybeOnboard() {
    Свои сообщения с ответами разработчика — в «Настройки → Обратная связь». Новый ответ: точка на «Настройках» и подсказка «Прочитать»;
    прочитанным считается, когда ответ показан на экране. Проверка — при открытии, раз в 30 минут при возвращении на вкладку, после своего сообщения. */
 const FB_KIND = { bug: tt('fb.k.bug'), idea: tt('fb.k.idea') };
+let fbLoading = false, fbLoadError = false, fbRestoreFailed = null, fbRevision = 0;
+const fbChanges = new Set();
 async function fbCheck(force) {
-  if (!window.NOTES_FEEDBACK_MINE || !S.uid) return;
-  if (!force && S.fbAt && Date.now() - S.fbAt < 30 * 60e3) return;
-  S.fbAt = Date.now();
-  let r; try { r = await window.NOTES_FEEDBACK_MINE(); } catch { return; }
-  const was = S.fb?.unseen || 0; S.fb = r; fbDot();
-  if (S.mode === 'prog') { const pan = $('#fb-mine-wrap'); if (pan) { pan.outerHTML = fbMineHtml(); wireFbMine(); fbJump(); } }
-  if (r.unseen > was) toast(r.unseen === 1 ? tt('fb.reply.one') : tt('fb.reply.n', { n: r.unseen }), { label: tt('fb.read'), fn: openFbMine });
+  if (!window.NOTES_FEEDBACK_MINE || !S.uid || fbLoading) return;
+  if (!force && S.fbAt && Date.now() - S.fbAt < (fbLoadError ? 30000 : 30 * 60e3)) return;
+  fbLoading = true; fbLoadError = false; S.fbAt = Date.now(); fbRedraw();
+  const was = S.fb?.unseen || 0, revision = fbRevision;
+  try {
+    const history = await window.NOTES_FEEDBACK_MINE();
+    if (revision !== fbRevision) return;
+    S.fb = history; fbDot();
+    if (S.fb.unseen > was) toast(S.fb.unseen === 1 ? tt('fb.reply.one') : tt('fb.reply.n', {n: S.fb.unseen}), {label: tt('fb.read'), fn: openFbMine});
+  } catch { fbLoadError = true; }
+  finally { fbLoading = false; fbRedraw(); }
 }
 function fbDot() { $('#m-prog')?.classList.toggle('has-dot', !!S.fb?.unseen); }
+function fbHistoryStatus() {
+  const hint = fbLoading ? tt('fb.mine.loading') : fbLoadError ? tt('fb.mine.failed') : !S.fb?.items?.length ? tt('fb.mine.empty') : '';
+  return `<p class="hint" id="fb-history-status" role="status" tabindex="-1">${hint}</p>
+    ${fbLoadError ? `<button type="button" class="btn" id="fb-history-retry">${tt('btn.retry')}</button>` : ''}
+    ${fbRestoreFailed ? `<div class="field"><p role="status">${tt('fb.restore.failed')}</p><button class="btn" type="button" id="fb-restore-retry">${tt('btn.retry')}</button></div>` : ''}`;
+}
 function fbMineHtml() {
-  const f = S.fb;
-  if (!f || !f.items?.length) return '<div id="fb-mine-wrap"></div>';
+  const f = S.fb || {items: [], unseen: 0};
   const when = x => shortDate(String(x).replace(' ', 'T'));
-  return `<div id="fb-mine-wrap"><details class="fb-mine" id="fb-mine"${f.unseen ? ' open' : ''}><summary>${tt('fb.mine', { n: f.items.length })}${f.unseen ? ` <span class="fb-new">${tt('fb.new.reply')}</span>` : ''}</summary>
+  return `<div id="fb-mine-wrap"><details class="fb-mine" id="fb-mine"${(S.fbOpen ?? !!f.unseen) ? ' open' : ''}><summary>${tt('fb.mine', { n: f.items.length })}${f.unseen ? ` <span class="fb-new">${tt('fb.new.reply')}</span>` : ''}</summary>
+    ${fbHistoryStatus()}
     ${f.unseen ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}
-    ${f.items.map(x => `<div class="fb-item" data-fb="${esc(x.id)}">${window.NOTES_FEEDBACK_HIDE ? `<button type="button" class="fb-del" data-fb-del aria-label="${tt('fb.del')}" title="${tt('fb.del')}">✕</button>` : ''}<div class="fb-meta">${FB_KIND[x.kind] || ''} · ${esc(when(x.created))}</div><div class="fb-text${x.text.length > 300 || x.text.split('\n').length > 6 ? ' clamp' : ''}">${esc(x.text)}</div>${x.text.length > 300 || x.text.split('\n').length > 6 ? `<button type="button" class="fb-more">${tt('fb.more')}</button>` : ''}${x.shots?.length ? `<div class="fb-shots">${x.shots.map(u => `<a class="fb-shot" href="${esc(u)}" target="_blank" rel="noopener" title="${tt('fb.shot.open')}"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
+    ${f.items.map(x => `<div class="fb-item" data-fb="${esc(x.id)}">${window.NOTES_FEEDBACK_HIDE ? `<button type="button" class="fb-del" data-fb-del ${fbChanges.has(x.id) ? 'aria-disabled="true"' : ''} aria-label="${tt('fb.del')}" title="${tt('fb.del')}">✕</button>` : ''}<div class="fb-meta">${FB_KIND[x.kind] || ''} · ${esc(when(x.created))}</div><div class="fb-text${x.text.length > 300 || x.text.split('\n').length > 6 ? ' clamp' : ''}">${esc(x.text)}</div>${x.text.length > 300 || x.text.split('\n').length > 6 ? `<button type="button" class="fb-more">${tt('fb.more')}</button>` : ''}${x.shots?.length ? `<div class="fb-shots">${x.shots.map(u => `<a class="fb-shot" href="${esc(u)}" target="_blank" rel="noopener" title="${tt('fb.shot.open')}"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
       ${x.reply ? `<div class="fb-reply${x.seen ? '' : ' unseen'}" tabindex="-1"><div class="fb-meta">${tt('fb.reply')} · ${esc(when(x.replied))}${x.seen ? '' : ` <span class="fb-new">${tt('fb.new')}</span>`}</div><div class="fb-text">${esc(x.reply)}</div><span class="fb-reply-end" aria-hidden="true"></span>
         ${f.unseen > (x.seen ? 0 : 1) ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}</div>`
         : `<div class="fb-meta fb-wait">${tt('fb.wait')}</div>`}</div>`).join('')}
   </details></div>`;
 }
-// убрать своё сообщение из списка (28.10) — только у себя; «Вернуть» в подсказке
-function fbRedraw() { const pan = $('#fb-mine-wrap'); if (!pan) return; const open = $('#fb-mine')?.open; pan.outerHTML = fbMineHtml(); if (open && $('#fb-mine')) $('#fb-mine').open = true; wireFbMine(); }
+
+function fbFocus() {
+  const active = document.activeElement;
+  if (!active?.closest('#fb-mine')) return null;
+  const item = active.closest('[data-fb]');
+  const control = ['.fb-reply', '[data-fb-next]', '[data-fb-del]', 'summary', '#fb-history-retry', '#fb-history-status', '#fb-restore-retry'].find(selector => active.matches(selector));
+  return control ? {id: item?.dataset.fb, control, top: active.getBoundingClientRect().top} : null;
+}
+function restoreFbFocus(focus) {
+  if (!focus) return;
+  const history = $('#fb-mine');
+  const scope = focus.id ? history?.querySelector('[data-fb="' + CSS.escape(focus.id) + '"]') : history;
+  const target = scope?.querySelector(focus.control) || history?.querySelector('summary');
+  if (!target) return;
+  $('#prog').scrollTop += target.getBoundingClientRect().top - focus.top;
+  target.scrollIntoView({block: 'nearest'});
+  target.focus({preventScroll: true});
+}
+function fbRedraw() {
+  const panel = $('#fb-mine-wrap'); if (!panel) return;
+  const focus = fbFocus();
+  panel.outerHTML = fbMineHtml(); wireFbMine(); restoreFbFocus(focus);
+}
+async function fbRestore(entry) {
+  const {item, index} = entry;
+  if (fbChanges.has(item.id)) return;
+  fbChanges.add(item.id);
+  $('#fb-restore-retry')?.setAttribute('aria-disabled', 'true');
+  try {
+    await window.NOTES_FEEDBACK_HIDE(item.id, false);
+    fbRevision++; fbRestoreFailed = null; S.fbOpen = true;
+    if (!S.fb.items.some(x => x.id === item.id)) {
+      S.fb.items.splice(index, 0, item);
+      if (item.reply && !item.seen) { S.fb.unseen++; fbDot(); }
+    }
+    fbRedraw();
+  } catch {
+    fbRestoreFailed = entry; S.fbOpen = true; fbRedraw();
+    $('#fb-restore-retry')?.focus(); toast(tt('fb.restore.failed'));
+  } finally { fbChanges.delete(item.id); $('#fb-restore-retry')?.removeAttribute('aria-disabled'); }
+}
 async function fbHide(id) {
-  const i = S.fb?.items.findIndex(x => x.id === id); if (i == null || i < 0) return;
-  const [x] = S.fb.items.splice(i, 1);
-  if (x.reply && !x.seen) { S.fb.unseen = Math.max(0, (S.fb.unseen || 0) - 1); fbDot(); }
-  fbRedraw();
-  const back = async () => { await window.NOTES_FEEDBACK_HIDE(id, false).catch(() => {}); await fbCheck(true); const d = $('#fb-mine'); if (d) d.open = true; };
-  try { await window.NOTES_FEEDBACK_HIDE(id, true); toast(tt('fb.deleted'), { label: tt('btn.undo'), fn: back }); }
-  catch { S.fb.items.splice(i, 0, x); fbRedraw(); toast(tt('fb.del.fail')); }
+  if (fbChanges.has(id)) return;
+  const index = S.fb?.items.findIndex(x => x.id === id);
+  const item = index >= 0 && S.fb.items[index]; if (!item) return;
+  fbChanges.add(id);
+  const selector = '[data-fb="' + CSS.escape(id) + '"] [data-fb-del]';
+  $(selector)?.setAttribute('aria-disabled', 'true');
+  try {
+    await window.NOTES_FEEDBACK_HIDE(id, true);
+    fbRevision++;
+    S.fb.items = S.fb.items.filter(x => x.id !== id);
+    if (item.reply && !item.seen) { S.fb.unseen = Math.max(0, S.fb.unseen - 1); fbDot(); }
+    fbRedraw(); toast(tt('fb.deleted'), {label: tt('btn.undo'), fn: () => fbRestore({item, index})});
+  } catch {
+    $(selector)?.focus({preventScroll: true}); toast(tt('fb.del.fail'));
+  } finally { fbChanges.delete(id); $(selector)?.removeAttribute('aria-disabled'); }
 }
 const fbReading = new Set();
 async function fbSeen(id) {
@@ -20978,6 +21186,11 @@ let fbObserver;
 function wireFbMine() {
   fbObserver?.disconnect();
   const d = $('#fb-mine'); if (!d) return;
+  d.ontoggle = () => { if (d.isConnected) S.fbOpen = d.open; };
+  $('#fb-history-retry')?.addEventListener('click', () => {
+    $('#fb-history-status').focus({preventScroll: true}); fbCheck(true);
+  });
+  $('#fb-restore-retry')?.addEventListener('click', () => fbRestore(fbRestoreFailed));
   d.querySelectorAll('.fb-more').forEach(b => b.onclick = () => { b.previousElementSibling.classList.remove('clamp'); b.remove(); });
   d.querySelectorAll('[data-fb-del]').forEach(b => b.onclick = () => fbHide(b.closest('.fb-item').dataset.fb));
   if (!S.fb?.unseen) return;
@@ -20993,18 +21206,14 @@ function wireFbMine() {
   }, { threshold: 1 });
   d.querySelectorAll('.fb-reply.unseen .fb-reply-end').forEach(end => fbObserver.observe(end));
 }
-// «Прочитать»: настройки перерисовываются ещё раз, когда придёт тариф, — прокручиваем к ответам при каждой перерисовке в ближайшие 2 с
 function openFbMine() {
-  S.fbJumpId = S.fb?.items.find(x => x.reply && !x.seen)?.id;
-  S.fbJumpUntil = Date.now() + 2000;
-  setMode('prog'); fbJump();
-}
-function fbJump() {
-  if (!(Date.now() < S.fbJumpUntil)) return;
+  const id = S.fb?.items.find(x => x.reply && !x.seen)?.id;
+  S.fbOpen = true;
+  setMode('prog');
   const d = $('#fb-mine'); if (!d) return;
-  d.open = true;
-  const r = S.fbJumpId && d.querySelector('[data-fb="' + CSS.escape(S.fbJumpId) + '"] .fb-reply');
-  (r || d).scrollIntoView({ block: 'start' });
+  const reply = id && d.querySelector('[data-fb="' + CSS.escape(id) + '"] .fb-reply');
+  const target = reply || d.querySelector('summary');
+  target.scrollIntoView({block: 'start'}); target.focus({preventScroll: true});
 }
 window.addEventListener('focus', () => fbCheck());
 
@@ -21023,11 +21232,13 @@ function openFeedback(kind = 'bug', trigger) {
   ov.innerHTML = `<div class="help-sheet fb-sheet" role="dialog" aria-modal="true" aria-labelledby="fb-title">
     <h2 id="fb-title" class="u-h20">${tt('fb.dlg')}</h2>
     <div class="seg" role="group" aria-label="${tt('fb.dlg.kind')}"><button type="button" data-k="bug">${tt('fb.k.bug')}</button><button type="button" data-k="idea">${tt('fb.k.idea')}</button></div>
-    <textarea id="fb-text" maxlength="5000"></textarea>
+    <label for="fb-text">${tt('fb.message')}</label>
+    <textarea id="fb-text" maxlength="5000" aria-describedby="fb-status${window.NOTES_UPLOAD ? ' fb-shot-hint' : ''}"></textarea>
+    ${window.NOTES_UPLOAD ? `<p class="hint" id="fb-shot-hint">${tt('fb.shot.paste')}</p>` : ''}
     ${window.NOTES_UPLOAD ? `<div class="fb-shots" id="fb-shots"></div><div><button class="btn" type="button" id="fb-shot-add">${tt('fb.shot.add')}</button></div>` : ''}
     <p class="hint">${tt('fb.dlg.hint')}</p>
     <div class="bar"><button class="btn primary" type="button" id="fb-send">${tt('fb.send')}</button><button class="btn" type="button" id="fb-cancel">${tt('btn.cancel')}</button></div>
-    <p class="hint" id="fb-status" aria-live="polite"></p>
+    <p class="hint" id="fb-status" role="status" tabindex="-1"></p>
   </div>`;
   const ta = $('#fb-text'), send = $('#fb-send'), cancel = $('#fb-cancel');
   // скриншоты (12.11): кнопка, вставка из буфера в поле, перетаскивание; до FB_SHOTS штук; загружаются при отправке
@@ -21053,7 +21264,6 @@ function openFeedback(kind = 'bug', trigger) {
     const sheet = ov.querySelector('.fb-sheet');
     sheet.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
     sheet.addEventListener('drop', e => { const f = e.dataTransfer?.files; if (f?.length) { e.preventDefault(); addShots(f); } });
-    ta.title = tt('fb.shot.paste');
   }
   const setKind = k => { kind = k; ov.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); ta.placeholder = tt(k === 'bug' ? 'fb.ph.bug' : 'fb.ph.idea'); };
   setKind(kind);
@@ -21084,21 +21294,27 @@ function openFeedback(kind = 'bug', trigger) {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); leaveFeedback(); }
   };
   send.onclick = async () => {
-    const text = ta.value.trim(); if (!text) { ta.focus(); return; }
-    setSending(true); $('#fb-status').textContent = tt(shots.length ? 'fb.shot.up' : 'fb.sending');
+    const text = ta.value.trim(), status = $('#fb-status');
+    if (!text) { status.textContent = tt('fb.message.empty'); ta.setAttribute('aria-invalid', 'true'); ta.focus(); return; }
+    ta.removeAttribute('aria-invalid');
+    setSending(true); status.textContent = tt(shots.length ? 'fb.shot.up' : 'fb.sending');
+    status.focus({preventScroll: true});
     try {
       const ids = [];
       for (const s of shots) {   // по одному: сжатие как у изображений заметок, загрузка — в свои изображения (шифруются на сервере)
-        const blob = await compressImage(s.file, true);
-        const url = await window.NOTES_UPLOAD(blob, s.file.name || 'screenshot.png', { shot: true });
-        const id = (url.match(/\/api\/files\/files\/([a-z0-9]+)\//) || [])[1]; if (id) ids.push(id);
+        if (!s.id) {
+          const blob = await compressImage(s.file, true);
+          const url = await window.NOTES_UPLOAD(blob, s.file.name || 'screenshot.png', { shot: true });
+          s.id = (url.match(/\/api\/files\/files\/([a-z0-9]+)\//) || [])[1];
+        }
+        if (s.id) ids.push(s.id);
       }
       $('#fb-status').textContent = tt('fb.sending');
       await window.NOTES_FEEDBACK(kind, text, { mode: S.mode, editing: !!S.editing, phone: window.matchMedia('(max-width:760px)').matches, theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }, ids);
       close(false); toast(tt('fb.sent')); fbCheck(true);
     } catch (err) {
       setSending(false);
-      $('#fb-status').textContent = tt('fb.failed', { why: err?.message || err });
+      status.textContent = tt('fb.failed', {why: err?.message || err}); send.focus({preventScroll: true});
     }
   };
   ta.focus();
@@ -21135,7 +21351,7 @@ async function boot() {
   document.body.classList.toggle('is-guest', guestOn());
   S.guestBusy = !guestOn() && !!window.NOTES_GUEST_DATA; guestCheck();   // на устройстве есть заметки, созданные без входа, — перенести в аккаунт
   fbCheck(true);   // ответы разработчика на свои сообщения (ReteNote)
-  annLoad();
+  annWatch(); annLoad();
   brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; payReturn(); restorePaymentOrigin(); if (trainingRestore || S.mode === 'train') rerender(); });
   setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
   db.collection('sections').onSnapshot(snap => {
@@ -21417,9 +21633,21 @@ document.addEventListener('keydown', e => {
   const close = () => { ov.hidden = true; (lastFocus || btn).focus?.(); };
   btn.onclick = open; $('#help-close').onclick = close;
   ov.addEventListener('click', e => { if (e.target === ov) close(); });
-  ov.querySelectorAll('.help-toc a[href^="#"]').forEach(a => a.onclick = e => { e.preventDefault(); const t = ov.querySelector(a.getAttribute('href')); const body = ov.querySelector('.help-body'); body.scrollTop += t.getBoundingClientRect().top - body.getBoundingClientRect().top - 4; });
+  ov.querySelectorAll('.help-toc a[href^="#"]').forEach(a => a.onclick = e => {
+    e.preventDefault();
+    const heading = ov.querySelector(a.getAttribute('href') + ' h3');
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.scrollIntoView({block: 'start'});
+    heading.focus({preventScroll: true});
+  });
   document.addEventListener('keydown', e => {
-    if (!ov.hidden && e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (ov.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
+    if (!ov.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); $('#help-close').focus(); }
+  }, true);
+  ov.addEventListener('keydown', e => e.stopPropagation());
+  document.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
     if (e.key === '?' && !typing && ov.hidden) { e.preventDefault(); open(); }
   });
