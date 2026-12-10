@@ -1651,12 +1651,9 @@ window.STR = {
   'btn.ok': 'Понятно',
   'install.share': '«Поделиться»',
   'install.accepted': 'Ждём подтверждения установки от браузера…',
-  'install.public.title': 'ReteNote всегда под рукой',
-  'install.public.body': 'Установи ReteNote как приложение и открывай свои заметки одним нажатием, без поиска сайта в браузере',
+  'install.bar.title': '{app} всегда под рукой',
+  'install.bar.body': 'Установи {app} как приложение и открывай свои заметки одним нажатием, без поиска сайта в браузере',
   'install.ios.guest': 'После установки локальные заметки могут остаться только в Safari. Сохрани ZIP сейчас и загрузи его в настройках установленного приложения',
-  'install.bar.ios': '<b>{app} можно добавить на экран «Домой»</b> — откроется как приложение, без адресной строки. Нажми «Поделиться» {icon} в Safari и выбери «На экран „Домой“»',
-  'install.bar': '<b>Установи {app} как приложение</b> — откроется в своём окне, без адресной строки, и будет под рукой',
-  'install.go': 'Установить',
   'install.standalone': '✓ {app} открыт как приложение',
   'install.prompt': 'Установи {app} как приложение: своё окно без адресной строки, значок на рабочем столе или в списке приложений',
   'install.go2': 'Установить приложение',
@@ -3260,9 +3257,6 @@ a{color:var(--accent)}
 }
 .brand-pro{font:700 10px/1 var(--f-body);letter-spacing:.04em;background:var(--accent);color:var(--bg);border-radius:var(--rad-pill);padding:3px 6px;margin-left:-3px}
 .brand-pro[hidden]{display:none}
-.modes{display:flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad-pill);padding:3px}
-.modes button{border:0;background:none;padding:6px 14px;border-radius:var(--rad-pill);color:var(--muted);font-weight:500;display:flex;gap:6px;align-items:center}
-.modes button[aria-pressed="true"]{background:var(--raised);color:var(--ink);box-shadow:var(--sh-key)}
 .badge{font:500 11px/1 var(--f-mono);background:var(--kt);color:var(--kt-ink);border-radius:var(--rad-pill);padding:3px 6px}
 .badge[hidden]{display:none}
 .search{flex:1;min-width:200px;max-width:520px;margin-left:auto;position:relative}
@@ -3383,8 +3377,7 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .pick{width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;gap:6px;padding:4px}
 .pick input{border:1px solid var(--line);background:var(--surface);border-radius:var(--rad-m);padding:8px 10px;font:inherit;width:100%}
 .pick-list{display:flex;flex-direction:column;max-height:min(50vh,360px);overflow:auto}
-.pick-list button{flex-direction:column;align-items:flex-start !important;gap:2px !important}
-.pick-list button.on{background:var(--accent-soft)}
+.action-list .pick-list button{flex-direction:column;align-items:flex-start;gap:2px}
 .pick-list span,.pick-list small{overflow-wrap:anywhere;max-width:100%}
 .pick-list small{color:var(--faint);font-size:11.5px}
 .t-edit-btn{border:1px solid var(--line);background:var(--raised);color:var(--muted);border-radius:var(--rad-pill);padding:2px 10px;font:500 12px/1.6 var(--f-body);vertical-align:middle;margin-left:6px;cursor:pointer}
@@ -3445,7 +3438,6 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .tpl-sheet form,.tpl-list{display:grid;gap:8px;min-height:0}
 .tpl-list{overflow:auto}
 .tpl-list h3{margin:6px 0 0;font-size:19px;line-height:1.25}
-.tpl-sheet .tpl-footer{flex-wrap:nowrap;justify-content:flex-end;align-items:stretch}
 .tpl-sheet .tpl-footer:empty{display:none}
 .tpl-list + .daily-commands{border-top:1px solid var(--line);padding-top:10px;justify-content:flex-end}
 .tpl-sheet .tpl-footer button,.tpl-example-actions button{flex:1}
@@ -3465,7 +3457,7 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 body:has(#tpl-editor) .menu{z-index:45}
 .tpl-card{display:grid;gap:4px;padding-block:6px;border-bottom:1px solid var(--line)}
 .tpl-row{display:flex;gap:8px;align-items:center}
-.tpl-row :is([data-tpl-open],[data-tpl-ready]){flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;white-space:normal}
+.tpl-row .action-row{flex:1}
 .tpl-row [data-tpl-pin][aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
 .tpl-row [data-tpl-delete]{flex:none}
 .tpl-sheet textarea{min-height:8em;resize:vertical}
@@ -3500,7 +3492,6 @@ body:has(#tpl-editor) .menu{z-index:45}
 .tagbar[hidden]{display:none}
 .scopebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-block:8px;padding-inline:16px;border-bottom:1px solid var(--line)}
 .scopebar[hidden]{display:none}
-.scopebar .seg button{font-size:13px;padding:4px 10px}
 .hitbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--ink);border-radius:var(--rad-l);padding:6px 10px;margin:0 0 12px;font-size:13px;width:max-content;max-width:100%}
 .chev{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
@@ -3547,16 +3538,14 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .ver-head{padding:14px 16px;border-bottom:1px solid var(--line)}.ver-head .sub{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 .ver-body{display:grid;grid-template-columns:240px 1fr;min-height:0;flex:1}
 .ver-list{border-right:1px solid var(--line);overflow:auto;padding:8px}.ver-list .day{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 8px 4px}
-.ver-list button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 10px;border-radius:var(--rad-m);cursor:pointer}
-.ver-list button:hover{background:var(--hover,var(--accent-soft))}.ver-list button[aria-current="true"]{background:var(--accent-soft)}.ver-list button .t{font-variant-numeric:tabular-nums;font-weight:500}.ver-list button .r{color:var(--muted);font-size:13px}
+.ver-list button{align-items:baseline;flex-wrap:wrap}.ver-list button .t{font-variant-numeric:tabular-nums;font-weight:500}.ver-list button .r{color:var(--muted);font-size:13px}
 .ver-list button.locked{color:var(--muted)}.ver-list .empty,.ver-list .ver-more{color:var(--muted);font-size:13px;padding:8px 10px;line-height:1.45}
 .ver-view{overflow:auto;padding:14px 18px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.ver-tabs{display:inline-flex;border:1px solid var(--line);border-radius:var(--rad-pill);padding:2px}.ver-tabs button{border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:5px 12px;border-radius:var(--rad-pill);cursor:pointer}.ver-tabs button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .ver-diff{font:14px/1.6 var(--f-mono);white-space:pre-wrap;word-break:break-word;border:1px solid var(--line);border-radius:var(--rad-l);padding:10px 12px;background:var(--raised)}
 .ver-diff .l{display:block;padding:0 6px;border-radius:var(--rad-xs)}.ver-diff .l.add{background:color-mix(in srgb,var(--diff-add) 16%,transparent)}.ver-diff .l.del{background:color-mix(in srgb,var(--diff-del) 14%,transparent);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--diff-del) 60%,transparent)}
 .ver-diff ins{background:color-mix(in srgb,var(--diff-add) 30%,transparent);text-decoration:none;border-radius:3px}.ver-diff del{background:color-mix(in srgb,var(--diff-del) 28%,transparent);border-radius:3px}.ver-diff .skip{display:block;color:var(--muted);font-family:var(--f-body);font-size:13px;padding:2px 6px}
 .ver-title{font-size:14px}.ver-title del{color:var(--muted)}.ver-head #ver-back{display:none}
-@media (max-width:700px){.ver-sheet{height:calc(100vh - 32px)}.ver-body{grid-template-columns:1fr}.ver-list{border-right:0}.ver-view{display:none}.ver-sheet.show-view .ver-list{display:none}.ver-sheet.show-view .ver-view{display:flex}.ver-sheet.show-view #ver-back{display:grid}.ver-head button,.ver-list button,.ver-view button{min-height:44px}}
+@media (max-width:700px){.ver-sheet{height:calc(100vh - 32px)}.ver-body{grid-template-columns:1fr}.ver-list{border-right:0}.ver-view{display:none}.ver-sheet.show-view .ver-list{display:none}.ver-sheet.show-view .ver-view{display:flex}.ver-sheet.show-view #ver-back{display:grid}.ver-head button,.ver-view button{min-height:44px}}
 .help-sheet.share-sheet{max-width:480px;padding:20px 20px 16px;gap:12px;margin-top:min(12vh,120px)}.share-sheet h2{margin:0;font:600 19px/1.3 var(--f-display)}
 .share-tog{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}.share-tog input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
 .share-link{display:flex;gap:8px}.share-link input{flex:1;min-width:0;font:14px var(--f-mono);padding:8px 10px;border-radius:var(--rad-m);border:1px solid var(--line-strong);background:var(--raised);color:inherit}
@@ -3712,8 +3701,6 @@ button.tchip-t:hover{text-decoration:underline}
   .rename-form .hint{display:none}
 }
 .menu{position:fixed;z-index:30;max-height:calc(100vh - 16px);overflow:auto;min-width:210px;max-width:calc(100vw - 32px);background:var(--raised);border:1px solid var(--line-strong);border-radius:var(--rad-l);box-shadow:var(--sh-pop);padding:4px;display:flex;flex-direction:column}
-.menu button:where(:not(.home-up)){display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:var(--rad-s);color:var(--ink);font-size:14px}
-.menu button:hover,.menu button:focus-visible{background:var(--surface)}
 .menu .ico{width:16px;text-align:center;color:var(--faint);font-family:var(--f-mono)}
 .menu .action-menu-icon{display:grid;place-items:center;flex:none;width:22px;height:22px;color:var(--muted)}
 .action-menu-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -3722,11 +3709,10 @@ button.tchip-t:hover{text-decoration:underline}
 .menu .sep{height:1px;background:var(--line);margin:4px 2px}
 .menu .ask{padding:8px 10px 4px;font-size:13px;color:var(--again);line-height:1.4}
 .menu .ask-row{display:flex;gap:6px;padding:4px 6px 6px}
-.menu .ask-row button{justify-content:center;border:1px solid var(--line-strong)}
+.menu .ask-row button{justify-content:center;text-align:center;border-color:var(--line-strong)}
 .menu-form{display:flex;flex-direction:column;gap:4px;min-width:240px}
 .menu-form input{margin:2px 8px 4px;border:1px solid var(--accent);background:var(--bg);border-radius:var(--rad-m);padding:7px 9px;font:inherit;color:var(--ink)}
 .menu .ask-row .yes-ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.menu button:disabled{opacity:.4;cursor:default}
 .chip-add{font-weight:600;min-width:34px}
 #chips .chip{-webkit-touch-callout:none;user-select:none}
 .menu .ask-row .yes{background:var(--again);border-color:var(--again);color:var(--raised)}
@@ -3861,15 +3847,48 @@ button.tag{border:0;background:none;padding:0}
   letter-spacing: .07em;
   color: var(--faint);
 }
-.field input, .field select, .field textarea, .field .exact-typed {
+.field input, .field select, .field textarea, .field .exact-typed, .field-control {
   border: 1px solid var(--line);
-  background: var(--raised);
+  background: var(--field-background, var(--raised));
   border-radius: var(--rad-m);
   padding: 8px 10px;
   width: 100%;
   box-sizing: border-box;
 }
+.field-control { font: inherit; color: var(--ink); min-inline-size: 0; }
+.field-control:is(textarea) { resize: vertical; }
 .field textarea { font: 13.5px/1.55 var(--f-mono); min-height: 360px; resize: vertical; }
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+.form-feedback {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.confirm-panel {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--rad-m);
+  overflow-wrap: anywhere;
+}
+.confirm-panel.danger {
+  border-color: color-mix(in srgb, var(--again) 40%, transparent);
+  background: var(--again-soft);
+}
+.confirm-panel > :is(h2, p) { margin: 0; }
+
+@media (max-width: 760px), (pointer: coarse) {
+  .form-actions > .btn { min-block-size: 44px; }
+}
 
 dialog.action-confirm-sheet {
   box-sizing: border-box;
@@ -3881,11 +3900,133 @@ dialog.action-confirm-sheet {
 .action-confirm-sheet:not([open]) { display: none; }
 .action-confirm-sheet::backdrop { background: rgba(0,0,0,.45); }
 .action-confirm-sheet h2 { margin: 0 0 14px; overflow-wrap: anywhere; }
-.action-confirm-sheet .bar { justify-content: flex-end; }
 
+/* Строки меню и списков выбора. Семантику и фокус при переходах задаёт экран. */
+.action-row, .action-list :where(button:not(.btn, .home-up)) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 32px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--rad-m);
+  background: transparent;
+  color: var(--ink);
+  font: 500 14px/1.35 var(--f-body);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.action-row.framed { border-color: var(--line-strong); background: var(--raised); }
+.action-row:focus-visible, .action-list :where(button:not(.btn, .home-up)):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.action-row:where(:enabled:hover), .action-list :where(button:not(.btn, .home-up):enabled:hover) {
+  background: var(--surface);
+}
+.action-list :where(button:not(.btn)[aria-current="true"], button[aria-checked="true"], button[aria-selected="true"]) {
+  background: var(--accent-soft);
+}
+.action-list :where(button.danger) { color: var(--again); }
+.action-row:disabled, .action-list :where(button:disabled) { opacity: .5; cursor: default; }
+.action-list :where(svg, .action-menu-icon) { flex-shrink: 0; }
 
-.del-account{margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--again) 40%,transparent);border-radius:var(--rad-l);background:var(--again-soft)}
-.del-account p{margin:0 0 10px;line-height:1.5}
+@media (max-width: 760px), (pointer: coarse) {
+  .action-row, .action-list :where(button:not(.btn, .home-up)) { min-block-size: 44px; }
+}
+
+.switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--rad-m);
+  background: var(--surface);
+}
+.switcher > button, .filter-choice {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 32px;
+  font: inherit;
+  font-size: 14px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  cursor: pointer;
+}
+.switcher > button {
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: var(--rad-s, 6px);
+  background: transparent;
+  padding: 4px 10px;
+}
+.switcher > button:disabled, .filter-choice:disabled {
+  opacity: .6;
+  cursor: default;
+}
+.switcher > button[aria-pressed="true"], .filter-choice[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.switcher > button:focus-visible, .filter-choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.switcher > button[aria-pressed="true"]:focus-visible,
+.filter-choice[aria-pressed="true"]:focus-visible {
+  outline-color: var(--accent-ink);
+  outline-offset: -4px;
+}
+.switcher.scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.switcher.scroll > button {
+  flex: none;
+  white-space: nowrap;
+}
+.filter-choice {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--rad-pill, 999px);
+  background: var(--raised);
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.filter-choice:not([aria-pressed="true"]):hover { border-color: var(--muted); }
+.switcher .tag, .filter-choice .tag { white-space: nowrap; }
+.switcher [aria-pressed="true"] .tag, .filter-choice[aria-pressed="true"] .tag { color: inherit; }
+
+.filter-choice.tag-choice {
+  border-radius: var(--rad-s, 6px);
+  padding-inline: 9px;
+}
+.tag-choice:not([aria-pressed="true"]) {
+  border-style: dashed;
+  background: transparent;
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .switcher > button, .filter-choice {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+.modes{flex-wrap:nowrap;max-inline-size:none;border-radius:var(--rad-pill);padding:3px}
+.modes button{flex:none;padding:6px 14px;border-radius:var(--rad-pill);font-size:inherit;font-weight:500;display:flex;gap:6px;align-items:center;justify-content:center}
+
+.del-account{margin-top:14px}
 
 .tb .tb-h{font:700 13px/1 var(--f-body);letter-spacing:-.02em}.tb .tb-h small{font-size:9px;font-weight:700;margin-left:1px}
 .heading-copy{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-inline-start:.35em;padding:4px;width:28px;height:28px;border:0;border-radius:var(--rad-s);background:transparent;color:var(--muted);cursor:pointer}
@@ -3897,9 +4038,8 @@ dialog.action-confirm-sheet {
 .img-grip[hidden]{display:none}
 .img-acts{position:absolute;left:var(--ax);top:var(--ay);z-index:5;display:flex;gap:6px;padding:4px;border-radius:var(--rad-xl);background:var(--raised);border:1px solid var(--line-strong);box-shadow:var(--sh-pop)}
 .img-acts[hidden]{display:none}
-.img-acts button{border:0;background:none;color:var(--ink);font:700 14px var(--f-body);padding:8px 12px;border-radius:var(--rad-l);min-height:36px}
-.img-acts button:active{background:var(--accent-soft)}
-.img-acts .danger{color:var(--again)}
+.img-acts{box-sizing:border-box;inline-size:max-content;max-inline-size:calc(100% - 8px);flex-wrap:wrap}
+.img-acts .btn{min-block-size:44px}
 .grip-host{position:relative}
 .doc{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-inline:clamp(16px,4vw,40px)}
 .doc h1{font:600 clamp(20px,2.4vw,26px)/1.25 var(--f-display);letter-spacing:-.005em;margin:10px 0 12px;text-wrap:balance;overflow-wrap:anywhere}
@@ -4017,9 +4157,6 @@ blockquote[data-callout]>:last-child{margin-bottom:0}
 .ed-meta-toggle .ed-meta-summary{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .check{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}
 .check input{margin-top:4px}
-.tabs{display:flex;gap:4px}
-.tabs button{border:0;background:none;padding:4px 10px;border-radius:var(--rad-s);color:var(--muted);font-size:13px}
-.tabs button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
 .preview{border:1px solid var(--line);border-radius:var(--rad-m);padding:14px 16px;background:var(--raised);min-height:200px;min-width:0;overflow-wrap:anywhere}
 .ed-tools{position:sticky;top:0;z-index:3;min-width:0}
 .ed-tools:has(> #ed-focus){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px}
@@ -4046,13 +4183,14 @@ body.focus-edit > .app{box-sizing:border-box;padding-top:env(safe-area-inset-top
   #ed .field label,#ed .lbl{font:600 13px/1.3 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   #ed .field input,#ed .field select,#ed-prev{font:400 16px/1.5 var(--f-body)}
   #ed .ed-meta-toggle,.ed-mode-menu .ed-mode-toggle{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--rad-l);font:600 14px/1.3 var(--f-body);white-space:nowrap}
+  .ed-mode-menu .ed-mode-toggle{min-block-size:44px}
   .ed-meta-toggle .chev,.ed-mode-toggle .chev{flex:none;transform:rotate(90deg)}
   .ed-meta-toggle{max-width:100%;text-align:left}
   .ed-meta-toggle[aria-expanded="false"]+.ed-meta-fields{display:none}
   .ed-meta-fields{padding-top:10px}
   .ed-mode-menu{position:relative}
-  .ed-mode-menu .tabs{position:absolute;top:calc(100% + 4px);right:0;z-index:8;flex-direction:column;min-width:max-content;padding:4px;background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-m)}
-  .ed-mode-menu .tabs button{text-align:left;padding:8px 10px}
+  .ed-mode-menu .tabs{position:absolute;top:calc(100% + 4px);inset-inline-end:0;z-index:8;flex-direction:column;flex-wrap:nowrap;width:max-content;max-inline-size:min(240px, calc(100vw - 32px));padding:4px;background:var(--raised)}
+  .ed-mode-menu .tabs button{text-align:start;padding:8px 10px}
   .ed-mode-menu:has(.ed-mode-toggle[aria-expanded="false"]) .tabs{display:none}
   .md-toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .md-toolbar::-webkit-scrollbar{display:none}
@@ -4097,13 +4235,14 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .color-pop.tbl-pop .tbl-grid button.tbl-selected{background:var(--accent-soft);border-color:var(--accent)}
 .tbl-size{margin:6px;text-align:center;font-size:14px;color:var(--muted)}
 .tbl-sheet{overflow:auto;max-height:var(--tbl-height);width:min(calc(100vw - 16px),380px)}
-.color-pop.tbl-sheet.table-actions button{text-align:center;white-space:normal}
+.color-pop.tbl-sheet.table-actions .btn{min-block-size:44px}
 .tbl-confirm{padding:8px 14px;color:var(--muted)}
-.color-pop.tbl-pop button:disabled{opacity:.4;cursor:default}
-.color-pop.tbl-pop button{width:auto;height:auto;border:0;box-shadow:none;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;white-space:nowrap;padding:9px 14px;border-radius:var(--rad-m);cursor:pointer}
-.color-pop.tbl-pop button[aria-checked="true"],.color-pop.tbl-pop button:hover{background:var(--accent-soft)}
-.color-pop.tbl-pop button.danger{color:var(--again)}
-.color-pop button{width:30px;height:30px;border-radius:50%;border:2px solid var(--raised);box-shadow:0 0 0 1px var(--line);padding:0;cursor:pointer}
+.color-pop.tbl-pop:not(.action-list) button:disabled{opacity:.4;cursor:default}
+.color-pop.tbl-pop:not(.action-list) button{width:auto;height:auto;border:0;box-shadow:none;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;white-space:nowrap;padding:9px 14px;border-radius:var(--rad-m);cursor:pointer}
+.color-pop.tbl-pop:not(.action-list) button:hover{background:var(--accent-soft)}
+.color-pop.action-list{box-sizing:border-box;max-inline-size:calc(100vw - 16px);max-block-size:var(--tbl-height,calc(100dvh - 16px));overflow:auto}
+.color-pop.action-list button{block-size:auto;border-radius:var(--rad-m);box-shadow:none}
+.color-pop:not(.action-list) button{width:30px;height:30px;border-radius:50%;border:2px solid var(--raised);box-shadow:0 0 0 1px var(--line);padding:0;cursor:pointer}
 .color-pop button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
 .color-pop .clear{background:none;color:var(--muted);font-size:15px;display:grid;place-items:center}
 .tb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -4154,7 +4293,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .hint{font-size:12.5px;color:var(--faint)}
 .help-overlay.pick-sheet{z-index:70;padding:0;align-items:flex-end;background:rgba(0,0,0,.38);animation:fade-in .15s ease-out}
 .ps-card{width:min(480px,100%);background:var(--bg);border-radius:18px 18px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;animation:sheet-up .2s ease-out}
-.ps-card button{font:500 16px var(--f-body);padding:14px;border-radius:var(--rad-xl);border:1px solid var(--line);background:var(--raised);color:var(--ink);cursor:pointer}
+.ps-card .btn{font-size:16px;min-block-size:44px}
 .ps-card .ps-no{background:none;border-color:transparent;color:var(--muted)}
 /* «?» — пояснение раскрывается под строкой (вместо постоянного серого текста) */
 .help-q{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;padding:0;border:1px solid var(--line);border-radius:50%;
@@ -4163,7 +4302,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .help-q[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .help-t{margin:4px 0 10px;padding:8px 11px;border-radius:var(--rad-m);background:var(--raised);border-left:3px solid var(--accent);color:var(--muted);font-size:13px;line-height:1.45}
 .help-t[hidden]{display:none}
-.confirm{display:flex;gap:8px;align-items:center;background:var(--again-soft);color:var(--again);padding:8px 10px;border-radius:var(--rad-m);flex-wrap:wrap}
+.confirm:not(.confirm-panel){display:flex;gap:8px;align-items:center;background:var(--again-soft);color:var(--again);padding:8px 10px;border-radius:var(--rad-m);flex-wrap:wrap}
 
 /* training + progress */
 .page{flex:1;min-height:0;overflow:auto}
@@ -4226,13 +4365,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .stats-teaser .pro,.stats .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px;vertical-align:middle}
 .opts{display:flex;flex-direction:column;gap:14px}
 .opt-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--rad-m);overflow:hidden}
-.seg button{border:0;background:none;padding:6px 12px;color:var(--muted);font-size:14px}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.seg-wrap{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);max-width:100%;width:max-content}
-.seg-wrap button{flex:1 1 auto;background:var(--raised);white-space:nowrap}
-.seg-wrap button+button{border-left:0}
 
 .session{max-width:760px;margin:0 auto;padding-block:20px 80px;padding-inline:16px;display:flex;flex-direction:column;gap:14px}
 .sbar{display:flex;align-items:center;gap:12px}
@@ -4483,7 +4615,7 @@ details.panel summary span{font:400 14px var(--f-body);color:var(--muted)}
 .modes.modes-ico .ml{display:none}.modes.modes-ico button{padding-inline:10px}
 /* «Настройки» и «Справка» подписаны, когда хватает ширины; иначе — только иконки */
 @media (max-width:1180px){.modes .ml-opt{display:none}.modes #m-prog,.modes #help-btn{padding-inline:10px}}
-@media (max-width:400px){.modes button{padding-inline:7px;gap:4px;font-size:14px}.modes svg{width:16px;height:16px}.modes #m-prog,.modes #help-btn{padding-inline:7px}.top .brand{gap:6px}}
+@media (max-width:400px){.modes button{padding-inline:3px;gap:4px;font-size:14px}.modes svg{width:16px;height:16px}.modes #m-prog,.modes #help-btn{padding-inline:7px}.top .brand{gap:6px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 /* Служебные классы вместо style="" (!important — как у встроенного стиля: перебивают любые селекторы) */
@@ -4503,8 +4635,8 @@ html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 .u-orph{margin-top:14px!important;border-top:1px solid var(--line)!important;padding-top:12px!important}
 .u-pl{padding-left:var(--pl)!important}.u-ml{margin-left:var(--ml)!important}
 .ctl-gh{border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-m);padding:7px 9px;width:100%;font:inherit}
-.imp-box{margin-top:12px;background:var(--accent-soft);color:var(--ink);display:block}.imp-box.imp-conflict{border:1px solid var(--again)}
-.color-pop button{background:var(--c)}
+.imp-box{margin-top:12px;background:var(--accent-soft);color:var(--ink)}.imp-box.imp-conflict{border:1px solid var(--again)}
+.color-pop:not(.action-list) button{background:var(--c)}
 .meter .mb i,.track i,.stack i{width:var(--w)}.fc-bar i{height:var(--h)}
 .sw-c i,.sw-c b{background:var(--a)}
 
@@ -4521,9 +4653,9 @@ html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 :root[data-skin="play"] .btn.link-like,:root[data-skin="play"] .btn.danger-link{border:0;box-shadow:none}
 :root[data-skin="play"] .chip{border-width:2px;font-weight:700}
 :root[data-skin="play"] .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-:root[data-skin="play"] .modes{border-width:2px}
-:root[data-skin="play"] .modes button{font-weight:700}
-:root[data-skin="play"] .modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+:root[data-skin="play"] :is(.switcher,.filter-choice){border-width:2px}
+:root[data-skin="play"] .switcher:not(.modes){border-radius:var(--rad-l)}
+:root[data-skin="play"] :is(.switcher > button,.filter-choice){font-weight:700}
 :root[data-skin="play"] .badge{font:800 12px/1 var(--f-body);padding:4px 8px}
 :root[data-skin="play"] .sec{font-weight:600;border-radius:var(--rad-l)}
 :root[data-skin="play"] .sec[aria-current="true"]{background:var(--accent-soft);font-weight:800;box-shadow:inset 0 0 0 2px var(--accent)}
@@ -4533,9 +4665,6 @@ html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 :root[data-skin="play"] .item .t{font-weight:700}
 :root[data-skin="play"] .panel,:root[data-skin="play"] .card{border-width:2px;border-radius:var(--rad-2xl);box-shadow:0 4px 0 var(--line)}
 :root[data-skin="play"] .panel h3,:root[data-skin="play"] .card .q{font-weight:700}
-:root[data-skin="play"] .seg{border-width:2px;border-radius:var(--rad-l)}
-:root[data-skin="play"] .seg button{font-weight:700}
-:root[data-skin="play"] .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 :root[data-skin="play"] .track{height:14px;border-radius:7px}
 :root[data-skin="play"] .track i{border-radius:7px;box-shadow:inset 0 -4px 0 var(--edge)}
 :root[data-skin="play"] .grade{border-width:2px;border-radius:var(--rad-2xl);font-weight:800}
@@ -4832,15 +4961,12 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 .grp-h .fico{width:15px;height:15px;flex:none;vertical-align:-3px;margin-right:6px;fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
 :root[data-skin="play"] .row-item:has(.grip) .item{padding-left:34px}
 :root[data-skin="play"] .row-item .grip{left:16px}
-/* два ряда чипов на телефоне читаются по-разному: разделы — «папки» на подложке, теги — пунктирные метки с # */
+
 .chips-row,.tagbar{overflow-y:hidden;overscroll-behavior-x:contain}   /* без этого полоска дёргалась по вертикали на телефоне (тени кнопок выше строки) */
 .chips-row .fico{width:14px;height:14px;flex:none;vertical-align:-2px;margin-right:5px;fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
 .chips-row .chip[aria-pressed="true"] .fico{fill:none;stroke:currentColor}
 .chips-row{background:var(--surface)}
-.tagbar .chip{border:1px dashed var(--line-strong);background:transparent;border-radius:var(--rad-s);font-family:var(--f-mono);font-size:12px;padding:3px 9px}
-.tagbar .chip[aria-pressed="true"]{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-:root[data-skin="play"] .tagbar .chip{border-width:2px;font-weight:600}
-:root[data-skin="play"] .tagbar .chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.tagbar .tag-choice{font:12px var(--f-mono)}
 :root[data-skin="play"] .chips-row .chip[aria-pressed="true"] .fico{stroke:var(--on-accent)}
 /* телефон: компактнее шапка и списки, «+ Заметка» внизу, без дубля названия раздела (оно уже в чипах), кнопки списка — рядом */
 @media (max-width:760px){
@@ -4927,16 +5053,12 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
   #note-print img{max-width:100%;max-height:80vh;height:auto;object-fit:contain}
   #note-print a{color:inherit;text-decoration:underline}
 }
-/* Training filters wrap without hiding the label or the count. */
-#o-secs .chip,#o-tags .chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;text-align:start}
-#o-secs .filter-label,#o-tags .filter-label{min-width:0;overflow-wrap:anywhere}
-#o-secs .tag,#o-tags .tag{flex:none}
 .train-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .train-date{margin:8px 0 12px}.train-date .field{margin-top:8px}.train-date select{max-width:100%}
 [data-train-settings-status]:empty,#training-example-status:empty{display:none}
 @media (max-width:760px),(pointer:coarse){
-  #train-example,#train-intro-close,#o-secs .chip,#o-tags .chip,#o-order button,#o-limit button,.train-date summary{min-height:44px;min-width:44px}
-  #train-example,#o-limit button{text-align:center}.train-intro .backup-bar{padding-inline-end:60px}.train-date summary{align-content:center}
+  #train-example,#train-intro-close,.train-date summary{min-height:44px;min-width:44px}
+  #train-example{text-align:center}.train-intro .backup-bar{padding-inline-end:60px}.train-date summary{align-content:center}
 }
 </style>
 
@@ -4946,7 +5068,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
     <span class="streak" id="streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.8 5.2 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.6.2 1.6 1 2.6 2 3 0-3.2-.6-5.6.8-8.4z"/></svg><b id="streak-n">0</b><span class="st-days" id="streak-d"></span></span>
     <button class="sync-badge" id="sync-badge" type="button" aria-live="polite" hidden></button>
     <button id="search-btn" class="top-btn" type="button" aria-expanded="false" aria-controls="search-box" title="Поиск по заметкам" aria-label="Поиск по заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="search-open-icon"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g><path class="search-close-icon" d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <nav class="modes" aria-label="Режим">
+    <nav class="modes switcher" aria-label="Режим">
       <button id="m-lib" data-mode="lib" aria-pressed="true" title="Заметки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6"/></svg><span class="ml">Заметки</span></button>
       <button id="m-train" data-mode="train" aria-pressed="false" title="Тренировка"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="13" height="12" rx="2"/><path d="M7.5 4.5h11a2 2 0 0 1 2 2v10"/><path d="M8 13.5l1.8 1.8L13 12"/></svg><span class="ml">Тренировка</span><span class="badge" id="due-badge" hidden>0</span></button>
       <button id="m-prog" data-mode="prog" aria-pressed="false" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span class="ml ml-opt">Настройки</span></button>
@@ -7318,8 +7440,8 @@ function pickImages(trigger = document.querySelector('.md-toolbar [data-md="img"
   if (!matchMedia('(pointer:coarse)').matches) return go(false);
   if ($('.pick-sheet')) return;
   const ov = document.createElement('div'); ov.className = 'help-overlay pick-sheet';
-  ov.innerHTML = `<div class="ps-card" role="dialog" aria-modal="true" aria-label="${tt('img.picker')}"><button type="button" data-ps="cam">${tt('img.camera')}</button>
-    <button type="button" data-ps="file">${tt('img.choose')}</button><button type="button" data-ps="no" class="ps-no">${tt('btn.cancel')}</button></div>`;
+  ov.innerHTML = `<div class="ps-card" role="dialog" aria-modal="true" aria-label="${tt('img.picker')}"><button class="btn" type="button" data-ps="cam">${tt('img.camera')}</button>
+    <button class="btn" type="button" data-ps="file">${tt('img.choose')}</button><button class="btn ps-no" type="button" data-ps="no">${tt('btn.cancel')}</button></div>`;
   const close = () => { ov.remove(); trigger?.focus({preventScroll: true}); guardCheck(); };
   ov.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
   ov.onclick = e => {
@@ -7357,7 +7479,7 @@ function imgActs(host, show) {
   if (!show || !matchMedia('(pointer:coarse)').matches) { if (a) a.hidden = true; return; }
   if (!a) {
     a = document.createElement('div'); a.id = 'img-acts'; a.className = 'img-acts';
-    a.innerHTML = `<button type="button" data-ia="copy">${tt('img.act.copy')}</button><button type="button" data-ia="cut">${tt('img.act.cut')}</button><button type="button" data-ia="del" class="danger">${tt('img.act.del')}</button>`;
+    a.innerHTML = `<button class="btn" type="button" data-ia="copy">${tt('img.act.copy')}</button><button class="btn" type="button" data-ia="cut">${tt('img.act.cut')}</button><button class="btn danger" type="button" data-ia="del">${tt('img.act.del')}</button>`;
     a.addEventListener('pointerdown', e => e.preventDefault());
     a.addEventListener('click', e => {
       const b = e.target.closest('[data-ia]'), g = document.getElementById('img-grip'), im = g?._img, vis = g?._vis; if (!b || !im || !vis) return;
@@ -7394,7 +7516,12 @@ function placeGrip() {
   const g = document.getElementById('img-grip'); if (!g || g.hidden || !g._img) return;
   if (!g._img.isConnected || !g._img.classList.contains('vsel')) { g.hidden = true; imgActs(null, false); return; }
   const r = g._img.getBoundingClientRect(), h = g.parentElement.getBoundingClientRect();
-  const a = document.getElementById('img-acts'); if (a && !a.hidden) { a.style.setProperty('--ax', `${Math.max(4, r.left - h.left + g.parentElement.scrollLeft)}px`); a.style.setProperty('--ay', `${r.bottom - h.top + g.parentElement.scrollTop + 10}px`); }
+  const a = document.getElementById('img-acts'); if (a && !a.hidden) {
+    const host = g.parentElement;
+    const inset = Math.min(r.left - h.left, host.clientWidth - a.offsetWidth - 4);
+    a.style.setProperty('--ax', `${Math.max(4, inset) + host.scrollLeft}px`);
+    a.style.setProperty('--ay', `${r.bottom - h.top + host.scrollTop + 10}px`);
+  }
   g.style.setProperty('--x', `${r.right - h.left + g.parentElement.scrollLeft}px`); g.style.setProperty('--y', `${r.bottom - h.top + g.parentElement.scrollTop}px`);
 }
 const VIS_BLOCK = /^(P|LI|H[1-6]|BLOCKQUOTE|PRE|DIV|UL|OL|TABLE|HR)$/;
@@ -8495,7 +8622,7 @@ function actionDialog({id, titleId, title, description = '', actions}) {
   dialog.innerHTML = `<form method="dialog">
     <h2 id="${titleId}">${title}</h2>
     ${description}
-    <div class="bar">${actions}</div>
+    <div class="bar form-actions">${actions}</div>
   </form>`;
   return dialog;
 }
@@ -9001,7 +9128,7 @@ function renderScopeBar(cl) {
   const name = cl.scope === 'fav' ? tt('search.in.fav') : tt('search.in.sec', { section: esc(S.sections.get(cl.scope)?.title || '') });
   const focused = bar.contains(document.activeElement) && document.activeElement.dataset.scope;
   bar.hidden = false;
-  bar.innerHTML = `<span class="lbl">${tt('search.scope')}</span><div class="seg"><button data-scope="all" aria-pressed="${!S.searchHere}">${tt('search.everywhere')} <span class="tag">${cl.allN}</span></button><button data-scope="here" aria-pressed="${!!S.searchHere}">${name} <span class="tag">${cl.hereN}</span></button></div>`;
+  bar.innerHTML = `<span class="lbl" id="search-scope-label">${tt('search.scope')}</span><div class="seg switcher" role="group" aria-labelledby="search-scope-label"><button data-scope="all" aria-pressed="${!S.searchHere}">${tt('search.everywhere')} <span class="tag">${cl.allN}</span></button><button data-scope="here" aria-pressed="${!!S.searchHere}">${name} <span class="tag">${cl.hereN}</span></button></div>`;
   if (focused) bar.querySelector(`[data-scope="${focused}"]`)?.focus({ preventScroll: true });
 }
 /* плашка раздела над списком (компьютер, раздел с тренировкой): кольцо «выучено %», заметок, ждут сегодня */
@@ -9274,7 +9401,7 @@ function renderList() {
   const tb = $('#tagbar'), focusedTag = tb.contains(document.activeElement) ? document.activeElement.dataset.tag : null;
   tb.hidden = !tags.length || (!terms && !tagsShown());
   syncTagsBtn(tags.length && !terms);
-  tb.innerHTML = tags.map(([t, c]) => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${S.tag === t}">#${esc(t)} <span class="tag">${c}</span></button>`).join('')
+  tb.innerHTML = tags.map(([t, c]) => `<button class="filter-choice tag-choice" data-tag="${esc(t)}" aria-pressed="${S.tag === t}">#${esc(t)} <span class="tag">${c}</span></button>`).join('')
     + (S.canWrite && !terms ? `<button class="chip chip-manage" id="tags-manage" title="${tt('tags.manage.title')}">${tt('tags.manage')}</button>` : '');
   fitTags();
   if (focusedTag && !tb.hidden) {
@@ -9886,8 +10013,8 @@ function accountPanelHtml() {
     <summary>${tt('acc.title')} <span>· ${tt('guest.acc.sub')}</span></summary>
     <p class="sub u-mt8">${tt('guest.acc.text')}</p>
     <div class="bar u-mt12"><button class="btn primary" type="button" id="guest-acc-in">${tt('guest.in.short')}</button>${A.wipeAsk ? '' : `<button class="btn danger" type="button" id="guest-wipe-ask">${tt('guest.wipe')}</button>`}</div>
-    ${A.wipeAsk ? `<div class="del-account"><p>${tt('guest.wipe.text')}</p>
-      <div class="bar"><button class="btn danger" type="button" id="guest-wipe-yes">${tt('guest.wipe.yes')}</button><button class="btn" type="button" id="guest-wipe-no">${tt('btn.cancel')}</button></div></div>` : ''}
+    ${A.wipeAsk ? `<div class="del-account confirm-panel danger"><p>${tt('guest.wipe.text')}</p>
+      <div class="form-actions"><button class="btn" type="button" id="guest-wipe-no">${tt('btn.cancel')}</button><button class="btn danger" type="button" id="guest-wipe-yes">${tt('guest.wipe.yes')}</button></div></div>` : ''}
     ${window.NOTES_LEGAL ? `<p class="hint legal-links u-mt12">${tt('acc.docs')} <a href="${window.NOTES_LEGAL.privacy}" target="_blank" rel="noopener">${tt('login.privacy')}</a> · <a href="${window.NOTES_LEGAL.terms}" target="_blank" rel="noopener">${tt('land.foot.terms')}</a></p>` : ''}
   </details>`; }
   if (!window.NOTES_SIGN_OUT) return '';
@@ -9899,27 +10026,28 @@ function accountPanelHtml() {
       <button class="btn" id="data-signout" ${A.deleting ? 'disabled' : ''}>${tt('acc.signout')}</button>
       ${window.NOTES_DELETE_ACCOUNT && !A.delAsk ? `<button class="btn danger" id="del-ask">${tt('acc.del')}</button>` : ''}
     </div>
-    ${S.noteSignoutAsk ? `<div class="del-account" role="group" aria-labelledby="note-signout-warning">
+    ${S.noteSignoutAsk ? `<div class="del-account confirm-panel danger" role="group" aria-labelledby="note-signout-warning">
       <p id="note-signout-warning" role="status">${tt('acc.signout.pending', { n: window.NOTES_PENDING?.() || 0 })}</p>
-      <div class="bar"><button class="btn danger" id="note-signout-yes" type="button" aria-describedby="note-signout-warning">${tt('voice.signout.confirm')}</button><button class="btn" id="note-signout-no" type="button">${tt('btn.cancel')}</button></div>
+      <div class="form-actions"><button class="btn" id="note-signout-no" type="button">${tt('btn.cancel')}</button><button class="btn danger" id="note-signout-yes" type="button" aria-describedby="note-signout-warning">${tt('voice.signout.confirm')}</button></div>
     </div>` : ''}
-    ${S.voiceSignoutAsk ? `<div class="del-account" role="group" aria-labelledby="voice-signout-message">
+    ${S.voiceSignoutAsk ? `<div class="del-account confirm-panel danger" role="group" aria-labelledby="voice-signout-message">
       <p id="voice-signout-message">${tt('voice.signout.warning')}</p>
-      <div class="bar"><button class="btn danger" id="voice-signout-yes" type="button" aria-describedby="voice-signout-message">${tt('voice.signout.confirm')}</button><button class="btn" id="voice-signout-no" type="button" aria-describedby="voice-signout-message">${tt('btn.cancel')}</button></div>
+      <div class="form-actions"><button class="btn" id="voice-signout-no" type="button" aria-describedby="voice-signout-message">${tt('btn.cancel')}</button><button class="btn danger" id="voice-signout-yes" type="button" aria-describedby="voice-signout-message">${tt('voice.signout.confirm')}</button></div>
     </div>` : ''}
     ${window.NOTES_ACCOUNT ? `<div class="acc-methods" id="acc-methods">${accMethodsHtml()}</div>` : ''}
     ${window.NOTES_SESSIONS ? `<details class="acc-methods acc-sessions" id="acc-sessions" ${S.accSessions?.open ? 'open' : ''}>
       <summary>${tt('acc.sessions')}</summary>
       <div id="acc-session-content"></div>
     </details>` : ''}
-    ${window.NOTES_DELETE_ACCOUNT && A.delAsk ? `<div class="del-account">
+    ${window.NOTES_DELETE_ACCOUNT && A.delAsk ? `<div class="del-account confirm-panel danger">
       <p>${tt('acc.del.text')}${S.plan?.pro ? '. ' + tt('acc.del.pro') : ''}</p>
       <p class="hint">${tt('acc.del.billing')}<br><a href="/privacy.html" target="_blank" rel="noopener">${tt('login.privacy')}</a> · <a href="/offer.html" target="_blank" rel="noopener">${tt('land.foot.offer')}</a></p>
       ${A.deleting || A.unknown ? '' : `<button class="btn" type="button" id="del-backup" ${S.backupJob?.busy ? 'disabled' : ''}>${tt('backup.save')}</button>
-      <label class="lbl" for="del-confirm">${tt('acc.del.confirm', { word: tt('acc.del.word') })}</label>
-      <div class="bar"><input id="del-confirm" autocomplete="off" class="u-mw180"><button class="btn danger" id="del-yes" disabled>${tt('trash.purge')}</button><button class="btn" id="del-no">${tt('btn.cancel')}</button></div>
+      <div class="field"><label for="del-confirm">${tt('acc.del.confirm', { word: tt('acc.del.word') })}</label>
+      <input id="del-confirm" autocomplete="off" aria-describedby="del-status"></div>
       ${backupJobHtml('account')}`}
-      <p role="status" id="del-status" tabindex="-1">${esc(A.status || '')}</p>
+      <p class="form-feedback" role="status" id="del-status" tabindex="-1">${esc(A.status || '')}</p>
+      ${A.deleting || A.unknown ? '' : `<div class="form-actions"><button class="btn" type="button" id="del-no">${tt('btn.cancel')}</button><button class="btn danger" type="button" id="del-yes" disabled>${tt('trash.purge')}</button></div>`}
       ${A.unknown && !A.deleting ? `<button class="btn" id="del-check">${tt('acc.del.check')}</button>` : ''}
     </div>` : ''}
     ${A.status && !A.delAsk ? `<p class="hint u-mt10" >${esc(A.status)}</p>` : ''}
@@ -10072,9 +10200,9 @@ function importConfirmBody(d, X, head, conflicts) {
   const G = !!d.guest;   // перенос заметок, созданных без входа: не «файл» и «сайт», а «без входа» и «аккаунт» (15.11)
   const settings = X.settings ? `<label class="pay-auto u-m0-10"><input type="checkbox" id="data-import-settings" ${S.dataPanel?.useSettings ? 'checked' : ''} aria-describedby="data-import-settings-hint"><span>${tt('imp.settings.use')} <small id="data-import-settings-hint" class="u-blk">${tt('imp.settings.diff')}</small></span></label>` : '';
   if (!conflicts) {
-    return `<div class="confirm imp-box"><p class="u-m0-10" id="data-import-preview" tabindex="-1">${head}. ${tt('imp.new', { n: X.fresh })}${X.same.length ? tt(G ? 'guest.imp.same.already' : 'imp.same.already', { n: X.same.length }) : ''}. ${tt(G ? 'guest.imp.safe' : X.settings ? 'imp.safe.notes' : 'imp.safe')}</p>
+    return `<div class="confirm confirm-panel imp-box" role="group" aria-labelledby="data-import-preview"><p class="u-m0-10" id="data-import-preview" tabindex="-1">${head}. ${tt('imp.new', { n: X.fresh })}${X.same.length ? tt(G ? 'guest.imp.same.already' : 'imp.same.already', { n: X.same.length }) : ''}. ${tt(G ? 'guest.imp.safe' : X.settings ? 'imp.safe.notes' : 'imp.safe')}</p>
       ${settings}
-      <div class="bar"><button class="btn primary" id="data-import-go" data-mode="replace">${tt(G ? 'guest.imp.go' : 'imp.go')}</button><button class="btn" id="data-import-cancel">${tt('btn.cancel')}</button></div></div>`;
+      <div class="form-actions"><button class="btn" id="data-import-cancel">${tt('btn.cancel')}</button><button class="btn primary" id="data-import-go" data-mode="replace">${tt(G ? 'guest.imp.go' : 'imp.go')}</button></div></div>`;
   }
   const archiveSections = new Map(d.sections.map(section => [section.id, section]));
   const secTitle = id => S.sections.get(id)?.title || archiveSections.get(id)?.title || id;
@@ -10115,16 +10243,16 @@ function importConfirmBody(d, X, head, conflicts) {
   if (X.srs.length) extra.push(tt('imp.extra.srs', { n: X.srs.length }));
   const differs = [X.notes.length ? tt('imp.differ', { n: X.notes.length }) : '',
     extra.length ? tt('imp.differ.extra', { list: extra.join('; ') }) : ''].filter(Boolean).join('. ');
-  return `<div class="confirm imp-box imp-conflict">
+  return `<div class="confirm confirm-panel imp-box imp-conflict" role="group" aria-labelledby="data-import-preview">
     <p class="u-m0-6" id="data-import-preview" tabindex="-1"><b>${tt(G ? 'guest.imp.conflict' : 'imp.conflict')}</b></p>
     <p class="u-m0-8">${head}. ${tt('imp.new', { n: X.fresh })}${X.newSecs ? tt('imp.new.secs', { n: X.newSecs }) : ''}${X.same.length ? tt(G ? 'guest.imp.same' : 'imp.same', { n: X.same.length }) : ''}${differs ? '. ' + differs : ''}</p>
     ${X.notes.length ? `<details class="u-m0-10"><summary class="u-sum u-fw5">${tt('imp.show', { n: X.notes.length })}</summary><ul class="imp-list">${rows}</ul></details>` : ''}
     <p class="hint u-m0-10">${tt(G ? 'guest.imp.note' : 'imp.note')}</p>
     ${settings}
-    <div class="bar u-wrap" >
-      <button class="btn primary" id="data-import-go" data-mode="replace">${tt(G ? 'guest.imp.replace' : 'imp.replace')}</button>
-      <button class="btn" id="data-import-keep" data-mode="keep">${tt(G ? 'guest.imp.keep' : 'imp.keep')}</button>
+    <div class="form-actions">
       <button class="btn" id="data-import-cancel">${tt('btn.cancel')}</button>
+      <button class="btn" id="data-import-keep" data-mode="keep">${tt(G ? 'guest.imp.keep' : 'imp.keep')}</button>
+      <button class="btn primary" id="data-import-go" data-mode="replace">${tt(G ? 'guest.imp.replace' : 'imp.replace')}</button>
     </div></div>`;
 }
 /* ---------- резервная копия: ZIP скачивается локально, даты и выбор напоминания синхронизируются ---------- */
@@ -10805,7 +10933,6 @@ const isStandalone = () => window.matchMedia('(display-mode: standalone)').match
 const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const SHARE_ICO = '<svg class="share-ico" viewBox="0 0 24 24" aria-label="' + tt('install.share') + '"><path d="M12 15V4M8 7.5L12 3.5l4 4M7 10.5H5.5v10h13v-10H17"/></svg>';
 let installEvt = null, installBusy = false, installResult = '', installIOSGuide = false, installMarkup = '';
-const publicInstall = () => window.NOTES_FLAVOR === 'public';
 function hasSavedNotes(except = null) {
   for (const notes of [S.notes, S.trash]) {
     for (const note of notes.values()) {
@@ -10817,7 +10944,7 @@ function hasSavedNotes(except = null) {
 const installPriorityBars = ['#guest-bar', '#backup-bar', '#session-notice', '#imgq-bar', '#plan-bar', '#space-bar', '#debug-notice'];
 const installBlockedSelector = installPriorityBars.map(id => id + ':not([hidden])')
   .concat('#ann-bar:not([hidden]) :is(.maint,.important)').join(', ');
-const installPriority = new MutationObserver(() => { if (publicInstall()) renderInstallBar(); });
+const installPriority = new MutationObserver(renderInstallBar);
 for (const bar of document.querySelectorAll(installPriorityBars.join(', '))) installPriority.observe(bar, { attributes: true, attributeFilter: ['hidden'] });
 installPriority.observe($('#ann-bar'), { attributes: true, attributeFilter: ['hidden'], childList: true });
 window.addEventListener('beforeinstallprompt', e => {
@@ -10838,8 +10965,6 @@ window.addEventListener('appinstalled', () => {
   store.set('installHint', { done: true, installed: true });
   refreshInstall(); toast(tt('install.installed'));
 });
-// дни, когда сайт открывали: подсказку показываем не в первый же день, а с третьего
-(() => { const d = store.get('visitDays', []), t = today(); if (!d.includes(t)) store.set('visitDays', [...d, t].slice(-5)); })();
 function installMode() {
   if (!window.NOTES_STANDALONE || isStandalone()) return null;
   if (installEvt) return 'prompt';
@@ -10848,16 +10973,16 @@ function installMode() {
 function installHintDue() {
   const m = installMode(); if (!m) return null;
   const h = store.get('installHint', {});
-  const until = publicInstall() && !h.deferred
+  const until = !h.deferred
     ? (backupValidDate(h.snooze) ? addDays(h.snooze, -30) : null)
     : h.snooze;
   if (h.done || (until && until > today())) return null;
-  if (publicInstall() ? !S.loaded.notes || !hasSavedNotes() : store.get('visitDays', []).length < 3) return null;
+  if (!S.loaded.notes || !hasSavedNotes()) return null;
   return m;
 }
 function deferInstall() {
   installIOSGuide = false;
-  store.set('installHint', publicInstall() ? { snooze: addDays(today(), 30), deferred: true } : { snooze: addDays(today(), 60) });
+  store.set('installHint', { snooze: addDays(today(), 30), deferred: true });
 }
 function wireInstallPanel() {
   const button = $('#install-go2');
@@ -10871,7 +10996,7 @@ function installBackup() {
   setMode('prog');
   saveBackup('data');
 }
-const installIOSBackup = id => publicInstall() && guestOn() && hasSavedNotes()
+const installIOSBackup = id => guestOn() && hasSavedNotes()
   ? `<p class="notice-caption">${tt('install.ios.guest')}</p><button class="btn" type="button" id="${id}">${tt('backup.save')}</button>` : '';
 function refreshInstall() {
   const active = document.activeElement;
@@ -10904,7 +11029,7 @@ async function doInstall() {
     if (installResult !== 'installed' && result?.outcome === 'accepted') {
       installResult = 'accepted';
       store.set('installHint', { done: true });
-    } else if (installResult !== 'installed' && publicInstall() && result?.outcome === 'dismissed') {
+    } else if (installResult !== 'installed' && result?.outcome === 'dismissed') {
       deferInstall();
       installResult = 'retry';
     } else if (installResult !== 'installed' && !installEvt) installResult = 'retry';
@@ -10921,22 +11046,18 @@ function renderInstallBar() {
   const bar = $('#install-bar'); if (!bar) return;
   const m = installHintDue();
   const recent = installResult !== 'installed' && (installBusy || (installResult === 'retry' && !store.get('installHint', {}).snooze));
-  if (isStandalone() || (!m && !recent) || (publicInstall() ? S.mode !== 'lib' || S.editing || document.querySelector(installBlockedSelector) : !$('#backup-bar').hidden)) {
+  if (isStandalone() || (!m && !recent) || S.mode !== 'lib' || S.editing || document.querySelector(installBlockedSelector)) {
     if (!bar.hidden) { bar.hidden = true; bar.innerHTML = ''; installMarkup = ''; }
     return;
   }
   const markup = installBusy || (!m && recent)
     ? `<p id="install-result" tabindex="-1" role="status">${tt(installBusy ? 'install.wait' : 'install.retry')}</p><div class="bar"><button class="btn" type="button" id="install-later" ${installBusy ? 'disabled' : ''}>${tt('btn.ok')}</button></div>`
-    : publicInstall()
-    ? `<p><strong class="notice-title">${tt('install.public.title')}</strong>${tt('install.public.body')}</p>
+    : `<p><strong class="notice-title">${tt('install.bar.title')}</strong>${tt('install.bar.body')}</p>
       ${m === 'ios' && installIOSGuide
         ? `<p class="notice-caption" id="install-guide" tabindex="-1">${tt('install.ios', { icon: SHARE_ICO })}</p>${installIOSBackup('install-backup')}`
         : ''}
       <div class="bar">${m === 'ios' && installIOSGuide ? '' : `<button class="btn primary" type="button" id="install-go">${tt('install.go2')}</button>`}
-      <button class="btn" type="button" id="install-later">${tt('btn.later')}</button></div>`
-    : m === 'ios'
-    ? `<p>${tt('install.bar.ios', { icon: SHARE_ICO })}</p><div class="bar"><button class="btn" type="button" id="install-later">${tt('btn.ok')}</button></div>`
-    : `<p>${tt('install.bar')}</p><div class="bar"><button class="btn primary" type="button" id="install-go">${tt('install.go')}</button><button class="btn" type="button" id="install-later">${tt('offer.skip')}</button></div>`;
+      <button class="btn" type="button" id="install-later">${tt('btn.later')}</button></div>`;
   if (installMarkup === markup) return;
   installMarkup = markup;
   bar.innerHTML = markup;
@@ -11241,7 +11362,7 @@ function enexConfirmHtml(d) {
       ${folderOptions(state.enexDestinations?.[id], null, existing)}</select></label>${duplicate ? `<p>${tt('enex.destination.duplicate')}</p>` : ''}`;
   }).join('');
   const head = tt('imp.enex', {notes: d.notes.length, sections: d.sections.length}) + (nImg ? tt('imp.enex.img', {n: nImg}) : '');
-  return `${planImportHtml(selected)}<div class="confirm imp-box enex-preview">
+  return `${planImportHtml(selected)}<div class="confirm confirm-panel imp-box enex-preview" role="group" aria-labelledby="data-import-preview">
     <p id="data-import-preview" class="u-m0-8" tabindex="-1">${head}. ${tt('imp.new', {n: included.filter(n => !S.notes.has(n.id)).length})}</p>
     ${selected.duplicates.length ? `<p>${tt(copy || selected.revisions.length ? 'enex.duplicates.detected' : 'enex.duplicates', {n: selected.duplicates.length})}</p>
       <label class="pay-auto"><input type="checkbox" id="enex-copies" ${copy ? 'checked' : ''}><span>${tt('enex.copies')}</span></label>` : ''}
@@ -11259,8 +11380,8 @@ function enexConfirmHtml(d) {
     ${types ? `<p>${tt('enex.omitted.preview', {types: esc(types), notes: omissions.size})}</p>` : ''}
     ${d.warn.length ? `<p>${tt('imp.enex.warn', {files: esc(d.warn.join(', '))})}</p>` : ''}
     ${!included.length && !repair ? `<p>${tt(skipped.size ? 'enex.limit.continue' : 'enex.noop')}</p>` : ''}
-    <div class="bar"><button class="btn primary" type="button" id="data-import-go">${tt(repair && !included.length ? 'enex.repair.go' : 'imp.go')}</button>
-    <button class="btn" type="button" id="data-import-cancel">${tt('btn.cancel')}</button></div></div>`;
+    <div class="form-actions"><button class="btn" type="button" id="data-import-cancel">${tt('btn.cancel')}</button>
+    <button class="btn primary" type="button" id="data-import-go">${tt(repair && !included.length ? 'enex.repair.go' : 'imp.go')}</button></div></div>`;
 }
 function enexOverLimit(notes) {
   const fresh = importFresh({notes}), accepted = new Set(importLatest(fresh, importRoom()).map(n => n.id));
@@ -12639,7 +12760,7 @@ async function saveTagDictionary(M, to) {
 
 /* ---------- card context menu ---------- */
 const menuEl = document.createElement('div');
-menuEl.className = 'menu'; menuEl.id = 'card-menu'; menuEl.setAttribute('role', 'menu'); menuEl.hidden = true;
+menuEl.className = 'menu action-list'; menuEl.id = 'card-menu'; menuEl.setAttribute('role', 'menu'); menuEl.hidden = true;
 document.body.appendChild(menuEl);
 function openMenu(id, anchor) {
   S.menu = { id, confirm: false, anchor, listScroll: $('#items').scrollTop };
@@ -14158,7 +14279,7 @@ if (window.visualViewport) {
 function syncEditingClass() {
   const on = !!S.editing && !(isPhone() && !$('#lib').classList.contains('reading'));
   document.body.classList.toggle('editing', on);
-  if (publicInstall()) renderInstallBar();
+  renderInstallBar();
   if (on) searchOpening?.cancel();
   const focus = on && S.mode === 'lib' && !S.editing?.overlay && !!S.editing?.focusMode;
   document.body.classList.toggle('focus-edit', focus);
@@ -15779,8 +15900,8 @@ function templateSheet(title, anchor) {
   root.id = 'tpl-overlay'; root.className = 'help-overlay tpl-picker';
   root.innerHTML = `<div class="help-sheet tpl-sheet" role="dialog" aria-modal="true">
     <header class="tpl-heading flow-head">${flowButton('back', 'data-tpl-back')}<h2 class="flow-title" id="tpl-heading"></h2>${flowButton('close', 'data-tpl-close')}<div class="flow-head-actions"><button class="btn primary" type="button" data-tpl-all hidden>${tt('tpl.all')}</button></div></header>
-    <div class="tpl-list"></div><p class="hint" role="status"></p>
-    <div class="bar tpl-footer"></div>
+    <div class="tpl-list"></div><p class="hint form-feedback" role="status"></p>
+    <div class="form-actions tpl-footer"></div>
   </div>`;
   const close = (focus = true) => { if (root.dataset.pending) return; root.remove(); if (focus && anchor?.isConnected) anchor.focus({ preventScroll: true }); };
   const sheet = root.firstElementChild, back = root.querySelector('[data-tpl-back]');
@@ -15806,7 +15927,10 @@ function templateSheet(title, anchor) {
     }
     list.scrollTop = 0; status.textContent = '';
   }
-  function footerAction(html) { footer.insertAdjacentHTML('afterbegin', html); return footer.firstElementChild; }
+  function footerAction(html, {afterCancel = false} = {}) {
+    footer.insertAdjacentHTML(afterCancel ? 'beforeend' : 'afterbegin', html);
+    return afterCancel ? footer.lastElementChild : footer.firstElementChild;
+  }
   const goBack = () => (footer.querySelector('#tpl-cancel') || (back.hidden ? dismiss : back)).click();
   root.onclick = e => { if (e.target === root) goBack(); };
   root.onkeydown = e => {
@@ -16017,8 +16141,7 @@ function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate,
     box.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => {
       E.tab = button.dataset.tab; store.set('edTab', E.tab);
       showBody();
-      const toggle = form.querySelector('#ed-mode-toggle');
-      (toggle.offsetWidth ? toggle : form.querySelector('[data-tab][aria-pressed=true]')).focus({preventScroll:true});
+      focusEditorModeControl(form);
     });
   }
   showBody();
@@ -16292,7 +16415,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
   }
   function launchButton(id, label) {
     const attr = Object.hasOwn(builtinTemplates, id) ? 'data-tpl-ready' : 'data-tpl-open';
-    return `<button class="btn" type="button" ${attr}="${esc(id)}">${esc(label)}</button>`;
+    return `<button class="action-row framed" type="button" ${attr}="${esc(id)}">${esc(label)}</button>`;
   }
   function pinButton(id, label) {
     if (!section || !S.plan?.pro) return '';
@@ -16441,7 +16564,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
         D.list.querySelector(`[data-tpl-delete="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
       }, {confirm: true});
       D.list.innerHTML = `<p>${tt('tpl.delete.ask', { name: esc(templates.find(t => t.id === id).name) })}</p>`;
-      D.footerAction(`<button class="btn danger" type="button" data-tpl-confirm="${esc(id)}">${tt('btn.delete')}</button>`);
+      D.footerAction(`<button class="btn danger" type="button" data-tpl-confirm="${esc(id)}">${tt('btn.delete')}</button>`, {afterCancel: true});
     } else if (e.target.closest('[data-tpl-confirm]')) {
       const b = e.target.closest('[data-tpl-confirm]'), id = b.dataset.tplConfirm;
       if (b.disabled) return; b.disabled = true; D.status.textContent = '';
@@ -16712,7 +16835,7 @@ function editorBodyHtml(E) {
   const tabs = editorTabs(), d = E.draft;
   return `<div class="bar"><span class="lbl" id="ed-content-label">${tt('ed.text')}</span><span class="spacer"></span>
           <div class="ed-mode-menu">
-            <div class="tabs" id="ed-mode-tabs">${tabs.map(([k, label]) => `<button type="button" data-tab="${k}" aria-pressed="${E.tab === k}">${label}</button>`).join('')}</div>
+            <div class="tabs switcher" id="ed-mode-tabs" role="group" aria-labelledby="ed-content-label">${tabs.map(([k, label]) => `<button type="button" data-tab="${k}" aria-pressed="${E.tab === k}">${label}</button>`).join('')}</div>
             <button class="btn ed-mode-toggle" id="ed-mode-toggle" type="button" aria-expanded="false" aria-controls="ed-mode-tabs">${tabs.find(([k]) => k === E.tab)?.[1] || tt('ed.tab.vis')} ${CH_R}</button>
           </div></div>
         <div class="ed-tools">
@@ -16731,6 +16854,11 @@ function editorBodyHtml(E) {
 ${esc(d.body)}</textarea>` : ''}
           ${E.tab !== 'edit' ? `<div class="preview md visual" id="ed-prev" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-labelledby="ed-content-label">${renderMd(d.body)}</div>` : ''}
         </div>`;
+}
+function focusEditorModeControl(box) {
+  const toggle = box.querySelector('#ed-mode-toggle');
+  const control = toggle?.getClientRects().length ? toggle : box.querySelector('#ed-mode-tabs [aria-pressed="true"]');
+  control?.focus({preventScroll: true});
 }
 function wireEditorBody(box, E, refreshExactPreview = () => {}) {
   const d = E.draft, ta = box.querySelector('#ed-body'), vis = box.querySelector('#ed-prev');
@@ -17296,8 +17424,14 @@ function renderEditor(box) {
     d.ref = $('#ed-ref').checked; if (ta) d.body = ta.value;
     syncExact();
   };
-  box.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
-    sync(); E.tab = b.dataset.tab; E.focusBody = E.tab !== 'prev'; store.set('edTab', E.tab); renderReader();
+  box.querySelectorAll('#ed-mode-tabs [data-tab]').forEach(button => button.onclick = event => {
+    sync();
+    E.tab = button.dataset.tab;
+    E.focusBody = E.tab !== 'prev';
+    store.set('edTab', E.tab);
+    renderReader();
+    // Клавиатурный выбор оставляет фокус у переключателя, не вызывая экранную клавиатуру.
+    if (E.tab === 'prev' && event.detail === 0) focusEditorModeControl(box);
   });
   const closeEditor = () => {
     const A = E.id ? E.matchAnchor || editorAnchor(E) : null;
@@ -18623,6 +18757,7 @@ function editorPop(btn, role) {
   closeColorPop();
   const pop = colorPop = document.createElement('div');
   pop.className = 'color-pop tbl-pop';
+  if (role === 'menu') pop.classList.add('action-list');
   pop.setAttribute('role', role);
   pop.tabIndex = -1;
   pop.editorTrigger = btn;
@@ -18813,7 +18948,7 @@ function openEditorMenu(btn, active, keyboard, visual, apply) {
 function openColorPop(btn, apply, cur, keyboard) {
   if (colorPop?.editorTrigger === btn) { closeColorPop(); return; }
   const pop = editorPop(btn, 'menu');
-  pop.classList.remove('tbl-pop');
+  pop.classList.remove('tbl-pop', 'action-list');
   pop.setAttribute('aria-label', tt('tb.color'));
   btn.setAttribute('aria-expanded', 'true');
   pop.innerHTML = TEXT_COLORS.map(([c, name]) => `<button type="button" role="menuitemradio" data-c="${c}" title="${name}" aria-label="${name}" aria-checked="${cur === c}" aria-pressed="${cur === c}" style="--c:var(--tc-${c})"></button>`).join('')
@@ -19025,8 +19160,8 @@ function openTblPop(btn, vis, cell, keyboard) {
     ['col-left', tt('tbl.col.left')], ['col', tt('tbl.col')],
     ['delrow', tt('tbl.delrow'), inHead], ['delcol', tt('tbl.delcol'), lastColumn], ['confirm', tt('tbl.del')]
   ];
-  const render = (items, focus) => {
-    pop.innerHTML = items.map(([act, label, disabled]) => `<button type="button" role="menuitem" data-tbl="${act}"${disabled ? ' disabled' : ''}${act === 'del' || act === 'confirm' ? ' class="danger"' : ''}>${label}</button>`).join('');
+  const render = (items, focus, confirming = false) => {
+    pop.innerHTML = items.map(([act, label, disabled]) => `<button type="button" role="menuitem" data-tbl="${act}"${disabled ? ' disabled' : ''} class="${confirming ? 'btn' : ''}${act === 'del' || act === 'confirm' ? ' danger' : ''}">${label}</button>`).join('');
     placeTablePop(pop, btn);
     if (focus || keyboard) pop.querySelector(focus ? `[data-tbl="${focus}"]` : 'button:not(:disabled)').focus({preventScroll: true});
   };
@@ -19036,7 +19171,7 @@ function openTblPop(btn, vis, cell, keyboard) {
   pop.onclick = e => {
     const b = e.target.closest('[data-tbl]'); if (!b || b.disabled) return;
     const act = b.dataset.tbl;
-    if (act === 'confirm') { render([['del', tt('tbl.del.confirm')], ['back', tt('btn.cancel')]], 'back'); return; }
+    if (act === 'confirm') { render([['del', tt('tbl.del.confirm')], ['back', tt('btn.cancel')]], 'back', true); return; }
     if (act === 'back') { render(actions, 'confirm'); return; }
     closeColorPop(); tblAct(vis, cell, act);
   };
@@ -20966,7 +21101,7 @@ function openHistory(noteId, anchor = document.activeElement, returnView) {
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet ver-sheet" role="dialog" aria-modal="true" aria-labelledby="ver-title">
     <header class="ver-head flow-head">${flowButton('back', 'id="ver-back"')}<div class="flow-title"><h2 id="ver-title">${tt('note.history')}</h2><span class="sub">${esc(noteTitle(n))}</span></div>${flowButton('close', 'id="ver-close"')}</header>
-    <div class="ver-body"><nav class="ver-list" aria-label="${tt('ver.list')}"><p class="empty">${tt('loading')}</p></nav><section class="ver-view"></section></div></div>`;
+    <div class="ver-body"><nav class="ver-list action-list" aria-label="${tt('ver.list')}"><p class="empty">${tt('loading')}</p></nav><section class="ver-view"></section></div></div>`;
   $('#ver-close').onclick = close;
   H.close = close;
   $('#ver-back').onclick = () => {
@@ -21111,7 +21246,7 @@ function renderVersion() {
   const view = ov.querySelector('.ver-view'), active = document.activeElement, top = view.scrollTop;
   const selectedTab = view.contains(active) && active.dataset.tab;
   const selectedAction = view.contains(active) && active.id;
-  view.innerHTML = `<div class="bar"><span class="ver-tabs" role="group" aria-label="${tt('ver.tabs')}"><button type="button" data-tab="diff" aria-pressed="${H.tab === 'diff'}">${tt('ver.diff')}</button><button type="button" data-tab="view" aria-pressed="${H.tab === 'view'}">${tt('ver.view')}</button></span></div>
+  view.innerHTML = `<div class="bar"><span class="ver-tabs switcher" role="group" aria-label="${tt('ver.tabs')}"><button type="button" data-tab="diff" aria-pressed="${H.tab === 'diff'}">${tt('ver.diff')}</button><button type="button" data-tab="view" aria-pressed="${H.tab === 'view'}">${tt('ver.view')}</button></span></div>
     <p class="hint u-m0" >${esc(verDay(v.created))}, ${versionListTime(H.items, v)}${v.reason === 'restore' ? ' · ' + tt('ver.saved.restore') : ''}${H.tab === 'diff' ? ' — ' + tt('ver.diff.hint') : ''}</p>
     ${H.tab === 'diff'
       ? `${(d.title || '') !== (n.title || '') ? `<p class="ver-title">${tt('ver.title.changed', { was: esc(d.title || tt('note.untitled')), now: esc(n.title || tt('note.untitled')) })}</p>` : ''}
@@ -22178,17 +22313,17 @@ function renderTrain() {
         <div><div class="lbl u-mb8" >${tt('rail.label')}</div>
           ${S.trainFilterRemoved ? `<p class="hint" id="train-filter-removed">${tt('tr.filter.removed')}</p>` : ''}
           <div class="opt-row" id="o-secs">
-          <button class="chip" data-s="" aria-pressed="${!o.sections.length}">${tt('chips.all')}</button>
+          <button class="filter-choice" data-s="" aria-pressed="${!o.sections.length}">${tt('chips.all')}</button>
           ${sectionsSorted().map(s => {
             const count = sectionCounts.get(s.id);
             const name = nameCounts.get(s.title) > 1 ? secPath(s.id) : s.title;
-            return count ? `<button class="chip" data-s="${esc(s.id)}" aria-pressed="${o.sections.includes(s.id)}"><span class="filter-label">${esc(name)}</span> <span class="tag">${count}</span></button>` : '';
+            return count ? `<button class="filter-choice" data-s="${esc(s.id)}" aria-pressed="${o.sections.includes(s.id)}">${esc(name)} <span class="tag">${count}</span></button>` : '';
           }).join('')}
         </div></div>
-        ${tags.length ? `<div><div class="lbl u-mb8" >${tt('tags.title')}</div><p class="hint">${tt('tr.tags.any')}</p><div class="opt-row" id="o-tags">${tags.map(([t, c]) => `<button class="chip" data-t="${esc(t)}" aria-pressed="${o.tags.includes(t)}"><span class="filter-label">#${esc(t)}</span> <span class="tag">${c}</span></button>`).join('')}</div></div>` : ''}
-        <div class="opt-row"><span class="lbl u-mr6" >${tt('tr.order')}</span><div class="seg" id="o-order">
+        ${tags.length ? `<div><div class="lbl u-mb8" >${tt('tags.title')}</div><p class="hint">${tt('tr.tags.any')}</p><div class="opt-row" id="o-tags">${tags.map(([t, c]) => `<button class="filter-choice" data-t="${esc(t)}" aria-pressed="${o.tags.includes(t)}">#${esc(t)} <span class="tag">${c}</span></button>`).join('')}</div></div>` : ''}
+        <div class="opt-row"><span class="lbl u-mr6" >${tt('tr.order')}</span><div class="seg switcher" id="o-order" role="group" aria-label="${tt('tr.order')}">
           ${[['seq', tt('tr.order.seq')], ['shuffle', tt('tr.order.shuffle')], ['weak', tt('tr.order.weak')]].map(([k, l]) => `<button data-o="${k}" aria-pressed="${o.order === k}">${l}</button>`).join('')}</div></div>
-        <div class="opt-row"><span class="lbl u-mr6" >${tt('tr.limit')}</span><div class="seg" id="o-limit">
+        <div class="opt-row"><span class="lbl u-mr6" >${tt('tr.limit')}</span><div class="seg switcher" id="o-limit" role="group" aria-label="${tt('tr.limit')}">
           ${[[5, '5'], [10, '10'], [15, '15'], [25, '25'], [0, tt('chips.all')]].map(([k, l]) => `<button data-l="${k}" aria-pressed="${o.limit === k}">${l}</button>`).join('')}</div></div>
         ${o.tags.length && !pool ? `<p class="hint">${tt('tr.tags.empty')} <button class="btn" id="o-tags-clear">${tt('tr.tags.clear')}</button></p>` : ''}
         <p class="hint" id="train-pool-count">${tt('tr.pool.count', {n: pool, selected: selectedCount})}</p>
@@ -22938,10 +23073,10 @@ function trainPlusHtml() {
   const on = plusOn(), dis = on ? '' : 'disabled', r = savedTrainingSetting('retention') || 0.9, mx = savedTrainingSetting('maxIvl') || 0;
   return `<div class="train-plus${on ? '' : ' locked'}">
     <div class="lbl u-m16-8" >${tt('set.schedule')} ${on ? '' : '<span class="pro">Pro</span>'}</div>
-    ${(h => `<div class="lbl u-m0-6" >${tt('set.ret')}${h[0]}</div>${h[1]}`)(help(tt('set.ret.help')))}<div class="seg seg-wrap" id="o-ret">
+    ${(h => `<div class="lbl u-m0-6" >${tt('set.ret')}${h[0]}</div>${h[1]}`)(help(tt('set.ret.help')))}<div class="seg switcher" id="o-ret" role="group" aria-label="${tt('set.ret')}">
       ${RETENTION.map(([v, l]) => `<button type="button" data-ret="${v}" aria-pressed="${r === v}" ${dis}>${l}</button>`).join('')}</div>
     <div class="u-h12"></div>
-    <div class="lbl u-m0-6" >${tt('set.max')}</div><div class="seg seg-wrap" id="o-max">
+    <div class="lbl u-m0-6" >${tt('set.max')}</div><div class="seg switcher" id="o-max" role="group" aria-label="${tt('set.max')}">
       ${MAXIVL.map(([v, l]) => `<button type="button" data-max="${v}" aria-pressed="${mx === v}" ${dis}>${l}</button>`).join('')}</div>
   </div>`;
 }
@@ -23009,11 +23144,11 @@ function lookPanelHtml() {
   const p = effLook(), pro = proOn(), showPro = pro || planOn();   // отмечено то, что действует
   const lock = t => t[2] && !pro && p.theme !== t[0];   // действующую Pro-тему (осталась после Pro) не запираем
   return `<section class="panel" id="look-panel"><h3>${tt('look.title')}</h3>
-    <div class="opt-row u-mt10"><span class="lbl u-mr6">${tt('look.skin')}</span><div class="seg seg-wrap" id="look-skin">
+    <div class="opt-row u-mt10"><span class="lbl u-mr6">${tt('look.skin')}</span><div class="seg switcher" id="look-skin" role="group" aria-label="${tt('look.skin')}">
       ${[['classic', tt('look.skin.classic')], ['play', tt('look.skin.play')]].map(([k, l]) => `<button type="button" data-look-skin="${k}" aria-pressed="${p.skin === k}">${l}</button>`).join('')}</div></div>
-    <div class="opt-row u-mt10"><span class="lbl u-mr6">${tt('look.home')}</span><div class="seg seg-wrap" id="look-home">
+    <div class="opt-row u-mt10"><span class="lbl u-mr6">${tt('look.home')}</span><div class="seg switcher" id="look-home" role="group" aria-label="${tt('look.home')}">
       ${[['list', tt('look.home.list')], ['tiles', tt('look.home.tiles')]].map(([k, l]) => `<button type="button" data-look-home="${k}" aria-pressed="${homePref() === k}">${l}</button>`).join('')}</div></div>
-    <div class="opt-row u-mt10" ><span class="lbl u-mr6" >${tt('look.mode')}</span><div class="seg seg-wrap" id="look-mode">
+    <div class="opt-row u-mt10" ><span class="lbl u-mr6" >${tt('look.mode')}</span><div class="seg switcher" id="look-mode" role="group" aria-label="${tt('look.mode')}">
       ${[['light', tt('look.light')], ['dark', tt('look.dark')], ['system', tt('look.system')]].map(([k, l]) => `<button type="button" data-look-mode="${k}" aria-pressed="${p.mode === k}">${l}</button>`).join('')}</div></div>
     <div class="lbl u-m16-8" >${tt('look.colors')}</div>
     <p id="look-save-status" class="hint u-m0" role="status"${appearancePending ? '' : ' hidden'}>${appearancePending ? tt('look.saving') : ''}</p>
@@ -23131,7 +23266,7 @@ function renderProg() {
     </section>
     <section class="panel">
       <h3>${tt('help.toc.edit')}</h3>
-      <div class="opt-row u-mt10" ><span class="lbl u-mr6" >${tt('set.ed.open')}</span><div class="seg" id="ed-default">
+      <div class="opt-row u-mt10" ><span class="lbl u-mr6" >${tt('set.ed.open')}</span><div class="seg switcher" id="ed-default" role="group" aria-label="${tt('set.ed.open')}">
         ${editorTabs().reverse().map(([k, l]) => `<button data-edt="${k}" aria-pressed="${editorTab() === k}">${l}</button>`).join('')}</div></div>
       <p class="hint u-m8-0" >${tt('set.ed.hint')}</p>
       <div class="field u-mt10">
@@ -23583,7 +23718,7 @@ function openFeedback(kind = 'bug', trigger) {
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet fb-sheet" role="dialog" aria-modal="true" aria-labelledby="fb-title">
     <h2 id="fb-title" class="u-h20">${tt('fb.dlg')}</h2>
-    <div class="seg seg-wrap" role="group" aria-label="${tt('fb.dlg.kind')}">${Object.entries(FB_KIND).map(([k, {label}]) => `<button type="button" data-k="${k}">${label}</button>`).join('')}</div>
+    <div class="seg switcher" role="group" aria-label="${tt('fb.dlg.kind')}">${Object.entries(FB_KIND).map(([k, {label}]) => `<button type="button" data-k="${k}">${label}</button>`).join('')}</div>
     <fieldset id="fb-rating" class="fb-rating" aria-describedby="fb-status" hidden><legend>${tt('fb.rating')}</legend>
       <div class="fb-rating-options">${fbScores.map(n => `<label class="fb-rating-option"><input type="radio" name="fb-rating" value="${n}" aria-label="${tt('fb.rating.result', {n})}"><span aria-hidden="true">${VICO.fav}</span></label>`).join('')}</div>
       <button class="btn small" type="button" id="fb-rating-clear" hidden>${tt('fb.rating.clear')}</button>
@@ -23593,8 +23728,8 @@ function openFeedback(kind = 'bug', trigger) {
     ${window.NOTES_UPLOAD ? `<p class="hint" id="fb-shot-hint">${tt('fb.shot.paste')}</p>` : ''}
     ${window.NOTES_UPLOAD ? `<div class="fb-shots" id="fb-shots"></div><div><button class="btn" type="button" id="fb-shot-add">${tt('fb.shot.add')}</button></div>` : ''}
     <p class="hint">${tt('fb.dlg.hint')}</p>
-    <div class="bar"><button class="btn primary" type="button" id="fb-send">${tt('fb.send')}</button><button class="btn" type="button" id="fb-cancel">${tt('btn.cancel')}</button></div>
-    <p class="hint" id="fb-status" role="status" tabindex="-1"></p>
+    <p class="hint form-feedback" id="fb-status" role="status" tabindex="-1"></p>
+    <div class="form-actions"><button class="btn" type="button" id="fb-cancel">${tt('btn.cancel')}</button><button class="btn primary" type="button" id="fb-send">${tt('fb.send')}</button></div>
   </div>`;
   const ta = $('#fb-text'), send = $('#fb-send'), cancel = $('#fb-cancel'), ratingField = $('#fb-rating');
   const clearRating = $('#fb-rating-clear');
