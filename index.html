@@ -1987,6 +1987,23 @@ window.STR = {
   'dbg.src.trial': 'пробный',
   'dbg.src.paid': 'оплачен',
   'dbg.help': 'Всё здесь действует только на этот аккаунт — остальные пользователи ничего не замечают',
+  'adm.otvet_otpravlen_pismom_na': 'Ответ отправлен письмом на ',
+  'adm.otvet_otpravlen_v_prilozhenie': 'Ответ отправлен: в приложение и на почту ',
+  'adm.form.saved.draft': 'Отправленные значения сохранены. Последующие изменения ещё не сохранены',
+  'adm.queue.prev': 'Предыдущие обращения',
+  'adm.queue.next': 'Следующие обращения',
+  'adm.queue.count': 'Показаны {from}–{to} из {total}',
+  'adm.reply.current': 'Ответ из другого окна: {text}',
+  'adm.reply.replace': 'Заменить показанный ответ своим текстом?',
+  'adm.reply.reopened': 'Обращение открыто повторно. Предыдущий ответ сохранён',
+  'adm.reply.close': 'Закрыть обращение',
+  'adm.reply.retrymail': 'Повторить отправку письма',
+  'adm.refund.test': 'Тестовый счёт. Сумма отметки: ',
+  'adm.refund.test.safe': 'Оплаченный срок и автопродление сохраняются',
+  'adm.price.mailpending': 'Нет подтверждения доставки писем: {n}. Дата перехода уже сохранена',
+  'adm.price.result': 'Обновлено в приложении: {app}. Писем отправлено: {mail}. Отказов: {failed}',
+  'adm.export.exact': 'За период отчёта с {from} по {to} (МСК)',
+  'dbg.trial.retained': 'Пробный уже использован для привязанного способа входа. Сброс флага аккаунта не делает его доступным повторно',
   'dbg.title': 'Отладка',
   'dbg.sub': 'только для тебя',
   'dbg.now': 'Сейчас: <b>{now}</b> · пробный {trial} · автопродление {auto} · тарифы {plans}',
@@ -2660,8 +2677,6 @@ window.STR = {
   'adm.otvet_chelovek_uvidit_ego': 'Ответ — человек увидит его в приложении',
   'adm.i_poluchit_pismom': ' и получит письмом',
   'adm.otvetit': 'Ответить',
-  'adm.otvet_otpravlen_pismom_na': 'Ответ отправлен письмом на ',
-  'adm.otvet_otpravlen_v_prilozhenie': 'Ответ отправлен: в приложение и на почту ',
   'adm.otvet_otpravlen_v_prilozhenie_2': 'Ответ отправлен в приложение',
   'adm.vernut_v_bez_otveta': 'Вернуть в «без ответа»',
   'adm.razobrano': 'Разобрано',
@@ -2807,8 +2822,6 @@ window.STR = {
   'adm.uvedomit': 'Уведомить ',
   'adm.pismom_i_v_prilozhenii': ' письмом и в приложении? Через 10 дней автопродление по прежней цене перестанет списывать — перед ближайшим списанием оно отключится. Оплаченный срок у людей сохранится',
   'adm.uvedomlyayu': 'Уведомляю…',
-  'adm.uvedomleno': 'Уведомлено: ',
-  'adm.po_prezhney_cene_ne': '; по прежней цене не списываем с ',
   'adm.vse_uvedomleny_avtoprodlenie_otkly': 'Все уведомлены — автопродление отключится перед ближайшим списанием после 10 дней с уведомления',
   'adm.novye_oplaty_uzhe_idut': 'Новые оплаты уже идут по текущей цене. Кнопка уведомляет людей (письмо и плашка в приложении) и через 10 дней перестаёт списывать прежнюю сумму — подробнее в docs/payments.md',
   'adm.pochta_ili_nomer_scheta': 'почта или номер счёта',
@@ -19231,13 +19244,14 @@ function payHtml(primary, { noAuto = false, compact = false, inSettings = false 
   if (P.payTest && !P.payReady) return `<p class="hint">${tt('dbg.pay.unavailable')}</p>`;
   if (!P.payReady) return P.pro || !P.trialUsed ? '' : `<p class="hint">${tt('pay.soon')}</p>`;
   const p = P.prices || {};
-  return `${P.payTest ? `<p class="hint">${tt('pay.test.invoice')}</p>` : ''}
-    <div class="bar pay-bar"><button class="btn${primary && !compact ? ' primary' : ''}" type="button" data-pay="month">${tt(P.pro ? 'pay.extend.month' : compact ? 'pay.compact.month' : 'pay.month', { price: rub(p.month) })}</button>
-    <button class="btn${primary ? ' primary' : ''}" type="button" data-pay="year">${tt(P.pro ? 'pay.extend.year' : compact ? 'pay.compact.year' : 'pay.year', { price: rub(p.year) })} <span class="save">−${yearSave(p)}%</span></button></div>
+  return `<div data-payment-options>
+    ${P.payTest ? `<p class="hint">${tt('pay.test.invoice')}</p>` : ''}
+    <div class="bar pay-bar"><button class="btn${primary && !compact ? ' primary' : ''}" type="button" data-pay="month" data-test="${!!P.payTest}">${tt(P.pro ? 'pay.extend.month' : compact ? 'pay.compact.month' : 'pay.month', { price: rub(p.month) })}</button>
+    <button class="btn${primary ? ' primary' : ''}" type="button" data-pay="year" data-test="${!!P.payTest}">${tt(P.pro ? 'pay.extend.year' : compact ? 'pay.compact.year' : 'pay.year', { price: rub(p.year) })} <span class="save">−${yearSave(p)}%</span></button></div>
     ${P.recurringReady && !P.autorenew && !noAuto ? `<label class="pay-auto"><input type="checkbox" id="pay-auto"><span>${tt('pay.auto.agree')}</span></label>
       <p class="pay-auto-info">${compact ? tt(inSettings ? 'pay.auto.short.settings' : 'pay.auto.short') : tt('pay.auto.info', { month: rub(p.month), year: rub(p.year) })}</p>` : ''}
     <p class="hint" data-pay-feedback role="status" tabindex="-1" hidden></p>
-    <p class="hint pay-offer">${inSettings || (compact && P.recurringReady) ? '' : tt(P.recurringReady ? 'pay.via' : 'pay.via.once') + '. '}${tt('pay.offer')}</p>`;
+    <p class="hint pay-offer">${inSettings || (compact && P.recurringReady) ? '' : tt(P.recurringReady ? 'pay.via' : 'pay.via.once') + '. '}${tt('pay.offer')}</p></div>`;
 }
 function proOfferHtml({ termsId, primary, showPayment = true, trial = '', inSettings = false }) {
   return `${termsId ? `<p><a id="${termsId}" href="/offer.html#pro">${tt('plan.pro.details')}</a></p>` : ''}
@@ -19349,7 +19363,7 @@ function wirePay(root, kind = 'settings') {
       if (request.inv && request.inv === invoice?.inv) checkInvoice();
     });
     try {
-      const r = await window.NOTES_PAY(request.period, request.agree);
+      const r = await window.NOTES_PAY(request.period, request.agree, button.dataset.test === 'true');
       if (!active(request)) return;
       const E = S.editing;
       const origin = { kind, section: S.section };
@@ -19370,6 +19384,13 @@ function wirePay(root, kind = 'settings') {
     } catch (e) {
       if (!active(request)) return;
       const panel = settings ? $('#plan-panel') : root;
+      if (e?.status === 409) {
+        await loadPlan();
+        if (!settings && root.querySelector('[data-payment-options]')) {
+          root.querySelector('[data-payment-options]').outerHTML = payHtml(true, {compact:true});
+          wirePay(root, kind);
+        }
+      }
       paint(null, e?.message || tt('pay.unavailable'));
       const agree = panel.querySelector('#pay-auto');
       if (agree) agree.checked = request.agree;
@@ -21043,7 +21064,7 @@ function debugPanelHtml() {
     <div class="dbg-lim">${tt('dbg.lim')}
       <input type="number" min="0" id="dbg-notes" placeholder="${P.free.notes}" value="${esc(debugDraft.get('dbg-notes') ?? d.free_notes ?? '')}" aria-label="${tt('dbg.lim.notes.label')}"> ${tt('dbg.lim.notes')}
       <input type="number" min="0" id="dbg-secs" placeholder="${P.free.sections}" value="${esc(debugDraft.get('dbg-secs') ?? d.free_sections ?? '')}" aria-label="${tt('dbg.lim.secs.label')}"> ${tt('dbg.lim.secs')}
-      <input type="number" min="0" step="0.1" id="dbg-mb" placeholder="${Math.round(P.free.bytes / 1048576)}" value="${esc(debugDraft.get('dbg-mb') ?? d.free_mb ?? '')}" aria-label="${tt('dbg.lim.mb')}"> ${tt('dbg.lim.mb')}
+      <input type="number" min="0" step="0.1" id="dbg-mb" placeholder="${+(P.free.bytes / 1048576).toPrecision(6)}" value="${esc(debugDraft.get('dbg-mb') ?? d.free_mb ?? '')}" aria-label="${tt('dbg.lim.mb')}"> ${tt('dbg.lim.mb')}
       <button class="btn" type="button" id="dbg-lim-go">${tt('dbg.lim.go')}</button><button class="btn" type="button" id="dbg-lim-reset">${tt('dbg.lim.reset')}</button></div>
     <div class="dbg-row">${btn('free', tt('dbg.a.free'))}${btn('trial', tt('dbg.a.trial'))}${btn('paid', tt('dbg.a.paid'))}${btn('ending', tt('dbg.a.ending'))}${btn('expired', tt('dbg.a.expired'))}
       ${btn('forever', tt(P.forever ? 'dbg.a.unforever' : 'plan.sub.forever'))}${btn('trial_reset', tt('dbg.a.trialreset'))}${P.recurringReady && !P.autorenew ? btn('autorenew', tt('dbg.a.autorenew')) : ''}${P.autorenew ? btn('renew_sim', tt('dbg.a.renew')) : ''}${P.pro && P.source === 'paid' && !P.forever && !P.autorenew ? btn('remind', tt('dbg.a.remind')) : P.source === 'trial' || P.autorenew ? '<button class="btn" type="button" id="dbg-library">' + tt('dbg.trial.library') + '</button>' : ''}</div>
@@ -21074,22 +21095,29 @@ function wireDebugPanel() {
         field.setCustomValidity(tt(key === 'free_mb' ? 'dbg.lim.mb' : 'dbg.limit.integer'));
         field.reportValidity(); return;
       }
-      values[key] = n;
+      if (n !== (S.plan.debug?.[key] ?? null)) values[key] = n;
     }
-    return {set: values};
+    return {set: values, base: Object.fromEntries(Object.keys(values).map(k => [k, S.plan.debug?.[k] ?? null]))};
   };
   const go = async (body, msg, control, editLimits = false, clearDraft = false) => {
     if (debugRequest) return;
+    if (body.action === 'renew_sim' && !body.requestId) {
+      const key = 'debugRenew.' + S.uid;
+      const previous = store.get(key);
+      body.requestId = previous || crypto.randomUUID(); store.set(key, body.requestId);
+    }
     debugRequest = {control}; debugRetry = null;
     renderProg(); $('#dbg-status')?.focus({preventScroll: true});
     try {
       const plan = await window.NOTES_DEBUG(body);
       ++planLoadId; S.planAt = Date.now();
       if (clearDraft) debugDraft.clear();
-      debugMessage = msg || tt('btn.done');
+      if (body.action === 'renew_sim') store.set('debugRenew.' + S.uid, '');
+      debugMessage = body.action === 'trial_reset' && plan.trialUsed ? tt('dbg.trial.retained') : msg || tt('btn.done');
       store.set('planRemind.' + (S.uid || ''), ''); S.planWarned = false;
       debugRequest = null; applyPlan(plan); toast(debugMessage);
     } catch (e) {
+      if (body.base) await loadPlan();
       debugMessage = tt('err.failed', {why: e?.message || e});
       debugRetry = {body, msg, control, editLimits, clearDraft};
       debugRequest = null;
@@ -21101,11 +21129,12 @@ function wireDebugPanel() {
   };
   p.querySelector('#dbg-retry')?.addEventListener('click', () => {
     const d = debugRetry, body = d.editLimits ? putLimits() : d.body;
+    if (body?.base && body.set) body.base = Object.fromEntries(Object.keys(body.set).map(k => [k, S.plan.debug?.[k] ?? null]));
     if (body) go(body, d.msg, d.control, d.editLimits, d.clearDraft);
   });
   p.querySelectorAll('[data-dbg]').forEach(c => c.onchange = () => {
     const key = c.dataset.dbg;
-    go({set: {[key]: c.checked}}, null, '[data-dbg="' + key + '"]');
+    go({set: {[key]: c.checked}, base: {[key]: S.plan.debug?.[key] ?? null}}, null, '[data-dbg="' + key + '"]');
   });
   p.querySelectorAll('[data-dbg-act]').forEach(b => b.onclick = () => go({action: b.dataset.dbgAct},
     b.dataset.dbgAct === 'remind' ? tt('dbg.mail.sent') : tt('dbg.done', {what: b.textContent}), '[data-dbg-act="' + b.dataset.dbgAct + '"]'));
@@ -21117,7 +21146,7 @@ function wireDebugPanel() {
     const body = putLimits();
     if (body) go(body, tt('dbg.lim.set'), '#dbg-lim-go', true, true);
   };
-  $('#dbg-lim-reset').onclick = () => go({set: {free_notes: null, free_sections: null, free_mb: null}}, tt('dbg.lim.unset'), '#dbg-lim-reset', false, true);
+  $('#dbg-lim-reset').onclick = () => go({set: {free_notes: null, free_sections: null, free_mb: null}, base: Object.fromEntries(Object.values(debugLimits).map(k => [k, S.plan.debug?.[k] ?? null]))}, tt('dbg.lim.unset'), '#dbg-lim-reset', false, true);
 }
 function wirePlanPanel() {
   const p = $('#plan-panel'); if (!p) return;
