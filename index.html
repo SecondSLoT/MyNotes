@@ -718,7 +718,6 @@ window.STR = {
   'stage.close': 'Выйти из полноэкранного режима',
   'stage.smaller': 'Мельче',
   'stage.bigger': 'Крупнее',
-  'stage.scroll.pro': 'Автопрокрутка Pro',
   'stage.play': 'Автопрокрутка',
   'stage.pause': 'Остановить прокрутку',
   'stage.slower': 'Медленнее',
@@ -3412,13 +3411,9 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 :is(#home-all,#desk-home-all) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .quick-voice{min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center}
 .quick-voice>svg,.voice-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pro-mark{display:inline-flex;align-items:center;gap:3px;flex:none;padding:2px 5px;border:1px solid var(--line-strong);border-radius:var(--rad-xl);background:var(--raised);color:var(--ink);font:600 .75rem/1.1 var(--f-body);white-space:nowrap;vertical-align:middle}
-.pro-mark>svg,.tb .pro-mark>svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.pro-icon{position:relative}
-.pro-icon>.pro-mark{position:absolute;inset:auto 0 0 auto;padding:1px;pointer-events:none}
 .quick-voice.pro-icon>.pro-mark{inset:auto 4px 4px auto;padding:2px}
 .menu .pro-mark{margin-inline-start:auto}
-[data-tpl-pro] .pro-mark{margin-inline-start:.45em}
+:is([data-tpl-pro],#study-plan-open) .pro-mark{margin-inline-start:.45em}
 .help-sheet.voice-sheet{width:min(100%,420px);padding:18px;display:grid;gap:12px}
 .voice-sheet h2,.voice-sheet p{margin:0}
 .voice-sheet [role=status]:empty{display:none}
@@ -4023,6 +4018,32 @@ dialog.action-confirm-sheet {
   }
 }
 
+.pro-mark{display:inline-flex;align-items:center;gap:3px;flex:none;padding:2px 5px;border:1px solid var(--line-strong);border-radius:var(--rad-xl);background:var(--raised);color:var(--ink);font:600 .75rem/1.1 var(--f-body);white-space:nowrap;vertical-align:middle}
+.pro-mark>svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.pro-icon{position:relative}
+.pro-icon>.pro-mark{position:absolute;inset:auto 0 0 auto;padding:1px;pointer-events:none}
+
+.state-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--rad-m);
+  background: var(--raised);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.state-panel > p { margin: 0; }
+.state-error { border-inline-start: 3px solid var(--again); }
+.state-copy { overflow-wrap: anywhere; }
+
+@media (max-width: 760px), (pointer: coarse) {
+  .state-panel > .btn { min-block-size: 44px; }
+}
+
 .modes{flex-wrap:nowrap;max-inline-size:none;border-radius:var(--rad-pill);padding:3px}
 .modes button{flex:none;padding:6px 14px;border-radius:var(--rad-pill);font-size:inherit;font-weight:500;display:flex;gap:6px;align-items:center;justify-content:center}
 
@@ -4245,7 +4266,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .color-pop:not(.action-list) button{width:30px;height:30px;border-radius:50%;border:2px solid var(--raised);box-shadow:0 0 0 1px var(--line);padding:0;cursor:pointer}
 .color-pop button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
 .color-pop .clear{background:none;color:var(--muted);font-size:15px;display:grid;place-items:center}
-.tb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tb svg:not(.pro-mark svg){width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .tb:is([data-md="headings"],[data-md="links"]){display:flex;align-items:center;justify-content:center;gap:2px}
 .tb:is([data-md="headings"],[data-md="links"]) .chev{width:12px;height:12px}
 .lib.wide-edit{grid-template-columns:minmax(0,1fr)}
@@ -4316,7 +4337,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .today .split b{color:var(--ink);font-weight:600}
 .today .ahead{margin-top:4px}
 .train-plus.locked{opacity:.75}
-.train-plus .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px;margin-left:4px}
 .fb-mine{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .fb-mine summary{cursor:pointer;font-weight:600;font-size:14px}
 .fb-item,.fb-hidden-item{border:1px solid var(--line);border-radius:var(--rad-l);padding:10px 12px;margin-top:10px;background:var(--bg);position:relative}
@@ -4362,7 +4382,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .cal i.l1{background:color-mix(in srgb,var(--accent) 30%,var(--line))}.cal i.l2{background:color-mix(in srgb,var(--accent) 55%,var(--line))}
 .cal i.l3{background:color-mix(in srgb,var(--accent) 80%,var(--line))}.cal i.l4{background:var(--accent)}
 .hard-list li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.stats-teaser .pro,.stats .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px;vertical-align:middle}
+.stats .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px;vertical-align:middle}
 .opts{display:flex;flex-direction:column;gap:14px}
 .opt-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
@@ -4442,6 +4462,8 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .stage-bar button:disabled{opacity:.3;cursor:default}.stage-bar .stage-pos{font-size:14px;color:var(--muted);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
 .stage-bar button{min-width:42px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);font:600 17px var(--f-body);cursor:pointer;padding:0 6px}
 .stage-bar button svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.stage-bar .pro-mark>svg{width:11px;height:11px}
+.stage-bar [data-st="pro"]{height:auto;min-height:44px;font-size:14px;max-inline-size:100%;overflow-wrap:anywhere}
 .stage-bar button[aria-pressed="true"]{background:var(--accent-soft)}
 .stage-bar .stage-sep{width:1px;height:24px;background:var(--line);margin:0 4px}
 .stage-bar .stage-speed{font-size:14px;color:var(--muted);min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
@@ -5079,7 +5101,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
       <kbd title="Нажмите /, чтобы перейти к поиску">/</kbd>
     </div>
   </header>
-  <div class="notes-load-status" id="notes-load-status" role="status" hidden></div>
+  <div class="notes-load-status state-copy" id="notes-load-status" role="status" hidden></div>
   <section class="backup-bar" id="session-notice" aria-labelledby="session-notice-title" hidden>
     <div role="status"><strong id="session-notice-title"></strong><p id="session-notice-copy"></p></div>
     <div class="bar"><button class="btn primary" id="session-notice-main" type="button"></button><button class="btn" id="session-notice-alt" type="button"></button></div>
@@ -8283,7 +8305,7 @@ function openStage(soft) {   // soft — переход к соседней за
     <div class="stage-bar"${soft?.bar ? '' : ' hidden'}>
       ${nav ? `<div class="stage-row"><button type="button" data-st="prev" aria-label="${tt('stage.prev')}" title="${tt('stage.prev')}" ${nb.prev ? '' : 'disabled'}>${CH_L}</button><span class="stage-pos">${esc(nb.pos || '')}</span><button type="button" data-st="next" aria-label="${tt('stage.next')}" title="${tt('stage.next')}" ${nb.next ? '' : 'disabled'}>${CH_R}</button></div>` : ''}
       <div class="stage-row"><button type="button" data-st="fs-" aria-label="${tt('stage.smaller')}" title="${tt('stage.smaller')}">A−</button><button type="button" data-st="fs+" aria-label="${tt('stage.bigger')}" title="${tt('stage.bigger')}">A+</button>
-      ${canScroll ? `<span class="stage-sep"></span><button type="button" data-st="slow" aria-label="${tt('stage.slower')}" title="${tt('stage.slower')}">−</button><span class="stage-speed" aria-live="polite"></span><button type="button" data-st="fast" aria-label="${tt('stage.faster')}" title="${tt('stage.faster')}">+</button><button type="button" data-st="play" class="stage-play" aria-pressed="false" aria-label="${tt('stage.play')}" title="${tt('stage.play')}">▶</button>` : planOn() ? `<button type="button" data-st="pro">${tt('stage.scroll.pro')}</button>` : ''}
+      ${canScroll ? `<span class="stage-sep"></span><button type="button" data-st="slow" aria-label="${tt('stage.slower')}" title="${tt('stage.slower')}">−</button><span class="stage-speed" aria-live="polite"></span><button type="button" data-st="fast" aria-label="${tt('stage.faster')}" title="${tt('stage.faster')}">+</button><button type="button" data-st="play" class="stage-play" aria-pressed="false" aria-label="${tt('stage.play')}" title="${tt('stage.play')}">▶</button>` : planOn() ? `<button type="button" data-st="pro" aria-label="${esc(proIconLabel(tt('stage.play'), true))}">${tt('stage.play')} ${proMark('Pro')}</button>` : ''}
       <span class="stage-sep"></span><button type="button" data-st="x" aria-label="${tt('stage.close')}" title="${tt('stage.close')}">${CLOSE_ICON}</button></div>
     </div>${tipN < 2 ? `<div class="stage-tip">${tt('stage.hint')}</div>` : ''}`;   // подсказка — только первые два раза (27.10)
   ov.querySelectorAll('.stage-text .code-copy, .stage-text .code-wrap > button, .stage-text .heading-copy, .stage-text .heading-fold').forEach(b => b.remove());
@@ -8626,6 +8648,12 @@ function actionDialog({id, titleId, title, description = '', actions}) {
   </form>`;
   return dialog;
 }
+
+function proMark(text = '', hidden = false) {
+  const lock = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg>';
+  return `<span class="pro-mark"${hidden ? ' hidden' : ''}>${lock}${esc(text)}</span>`;
+}
+const proIconLabel = (label, locked) => label + (locked ? tt('plan.action.pro') : '');
 
 $('#help-close-slot').outerHTML = flowButton('close', 'id="help-close"');
 $('#push-reminder-close-slot').outerHTML = flowButton('close', 'id="push-reminder-close"');
@@ -12869,7 +12897,7 @@ function renderSecMenu() {
     const lockedBoth = bothOwner && !plusOn() ? tt('sec.both.saved.free', {section: esc(S.sections.get(bothOwner).title)}) : tt('sec.both.title');
     const bothBtn = !canManageSectionTraining(space) || !isTrainFolder(sec.id) || !(plusOn() || planOn()) ? ''
       : plusOn() && bothOwner && bothOwner !== sec.id ? `<button role="menuitem" disabled>${menuIcon(VICO.reverse)}${tt('sec.both.in', { section: esc(S.sections.get(bothOwner).title) })}</button>`
-      : `<button data-act="sec-both" role="menuitem" ${sectionBothPending.has(sec.id) ? 'disabled' : ''} aria-checked="${plusOn() && sectionBoth(sec.id)}" title="${lockedBoth}">${menuIcon(plusOn() && sectionBoth(sec.id) ? VICO.checkboxOn : VICO.checkbox)}${tt('sec.both')}${bothOwner && !plusOn() ? ' · ' + tt('sec.both.saved') : ''}${sectionBothPending.has(sec.id) ? ' · ' + tt('loading') : plusOn() ? '' : ' · Pro'}</button>`;
+      : `<button data-act="sec-both" role="menuitem" ${sectionBothPending.has(sec.id) ? 'disabled' : ''} aria-checked="${plusOn() && sectionBoth(sec.id)}" title="${lockedBoth}">${menuIcon(plusOn() && sectionBoth(sec.id) ? VICO.checkboxOn : VICO.checkbox)}${tt('sec.both')}${bothOwner && !plusOn() ? ' · ' + tt('sec.both.saved') : ''}${sectionBothPending.has(sec.id) ? ' · ' + tt('loading') : proMark('Pro', plusOn())}</button>`;
     menuEl.innerHTML = `<div class="ask u-muted" >${esc(sec.title)} · ${count}</div>
       <button data-act="sec-rename" role="menuitem">${menuIcon(VICO.text)}${tt('tags.rename')}</button>
       ${showColor ? `<button data-act="sec-color" role="menuitem">${menuIcon(VICO.palette)}${tt('sec.color')}</button>` : ''}
@@ -13044,7 +13072,7 @@ function renderMenu() {
     : M.export
     ? `<div class="ask u-muted">${tt('note.export')}</div>
        <button data-act="md-export" role="menuitem">${menuIcon(VICO.markdown)}${tt('md.file.export')}</button>
-       ${(plusOn() || planOn()) ? `<button data-act="note-print" role="menuitem">${menuIcon(VICO.print)}${tt('print.note')}${plusOn() ? '' : ' · Pro'}</button>` : ''}
+       ${(plusOn() || planOn()) ? `<button data-act="note-print" role="menuitem">${menuIcon(VICO.print)}${tt('print.note')}${proMark('Pro', plusOn())}</button>` : ''}
        <div class="sep" role="separator"></div>
        ${flowButton('back', 'data-act="export-back" role="menuitem"')}`
     : M.move
@@ -15925,7 +15953,7 @@ function templateSheet(title, anchor) {
       cancel.onclick = onReturn;
       cancel.focus();
     }
-    list.scrollTop = 0; status.textContent = '';
+    list.scrollTop = 0; status.textContent = ''; status.classList.remove('state-panel', 'state-error');
   }
   function footerAction(html, {afterCancel = false} = {}) {
     footer.insertAdjacentHTML(afterCancel ? 'beforeend' : 'afterbegin', html);
@@ -16408,7 +16436,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
   let templates, opening, detail = false, loading = 'initial';
   let mutationOrder = 0, refreshAfterOpen = false, proAction, returnToEditor;
   const appliedMutations = new Map();
-  const skeleton = `<span class="tpl-skeleton" role="img" aria-label="${tt('loading')}"></span>`;
+  const skeleton = `<span class="tpl-skeleton" aria-hidden="true"></span>`;
   function launch(id, template) {
     if (!S.plan?.pro) return;
     if (newNote(false, null, {...template, templateId: id, templateSource: Object.hasOwn(builtinTemplates, id) ? id : 'personal', anchor})) D.close(false);
@@ -16444,7 +16472,10 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
     D.screen(catalog ? tt('tpl.personal') : tt('tpl.title'), catalog && fromQuick ? showQuick : undefined,
       {quick: !catalog, showCreate: catalog && S.plan?.pro && templates?.length > 0 && templates.length < templateLimit});
     D.status.textContent = listError;
-    if (listError) addRetry(D.status, loadTemplates);
+    if (listError) {
+      D.status.classList.add('state-panel', 'state-error');
+      addRetry(D.status, loadTemplates);
+    }
     else if (catalog && templates?.length >= templateLimit && plusOn()) D.status.textContent = tt('tpl.limit');
     const standard = S.plan?.pro ? `<h3>${tt('tpl.ready')}</h3>` + Object.entries(builtinTemplates).map(([id, t]) => `<div class="tpl-card"><div class="tpl-row">
       ${launchButton(id, t.label)}<button class="btn icon-btn template-btn" type="button" data-tpl-example="${id}" aria-label="${esc(tt('tpl.preview') + ' · ' + t.label)}" title="${tt('tpl.preview')}">${VICO.eye}</button>${pinButton(id, t.label)}</div><p class="hint">${esc(t.description)}</p></div>`).join('') : '';
@@ -16636,6 +16667,8 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
   async function loadTemplates() {
     if (loading && loading !== 'initial') return;
     loading = true; listError = '';
+    D.list.setAttribute('aria-busy', 'true');
+    D.status.classList.remove('state-panel', 'state-error');
     D.status.textContent = tt('loading');
     try {
       const listed = await window.NOTES_TEMPLATES.list();
@@ -16666,7 +16699,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
     } catch (err) {
       loading = false; listError = err.message;
       refreshVisibleList();
-    }
+    } finally { D.list.removeAttribute('aria-busy'); }
   }
   loadTemplates();
 }
@@ -17161,12 +17194,12 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     if (b.dataset.md === 'pdf') {
       $('#ed-attachment-hint').hidden = true;
       filePosition = attachmentPosition(E);
-      if (S.plan?.pro) pdfInput?.click();
+      if (plusOn()) pdfInput?.click();
       else {
         const position = filePosition;
         b.focus({preventScroll: true});
         showPlanDialog('pdf', null, {resume: () => {
-          if (S.editing !== E || !S.plan?.pro) return;
+          if (S.editing !== E || !plusOn()) return;
           filePosition = null; E.attachment = {position, choose: true};
           renderAttachmentStatus(E);
           $('[data-attachment-choose]')?.focus({preventScroll: true});
@@ -17802,12 +17835,7 @@ const ICO = {
   indent: '<svg viewBox="0 0 16 16"><path d="M3 5l3 3-3 3M8 4h5M8 8h5M8 12h5"/></svg>',
   redo: '<svg viewBox="0 0 16 16"><path d="M11 3l3 3-3 3"/><path d="M13.5 6H6a4 4 0 000 8h3"/></svg>',
 };
-function proMark(text = '', hidden = false) {
-  const lock = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg>';
-  return `<span class="pro-mark"${hidden ? ' hidden' : ''}>${lock}${esc(text)}</span>`;
-}
-const proIconLabel = (label, locked) => label + (locked ? tt('plan.action.pro') : '');
-const toolbarLocked = {callout: () => !plusOn(), cloze: () => !plusOn(), pdf: () => !S.plan?.pro, voice: () => !voicePro()};
+const toolbarLocked = {callout: () => !plusOn(), cloze: () => !plusOn(), pdf: () => !plusOn(), voice: () => !voicePro()};
 const quickVoice = $('#voice-quick');
 quickVoice.classList.add('pro-icon');
 quickVoice.innerHTML = ICO.mic + proMark('', true);
@@ -21080,7 +21108,7 @@ const versionButton = (root, id) => root.querySelector(`[data-ver="${CSS.escape(
 const versionTagText = note => [...new Set(note?.tags || [])].sort().map(tag => '#' + tag).join('\n');
 const versionSnapshot = note => JSON.stringify([note?.title, note?.body, versionTagText(note), exactKey(note?.exactAnswer)]);
 function showHistoryError(container, error, retry, focus) {
-  container.innerHTML = `<p class="hint" role="status">${tt('ver.load.failed', { why: esc(error?.message || error) })}</p><button class="btn" type="button" data-ver-retry>${tt('btn.retry')}</button>`;
+  container.innerHTML = `<div class="state-panel state-error"><p class="hint" role="status">${tt('ver.load.failed', { why: esc(error?.message || error) })}</p><button class="btn" type="button" data-ver-retry>${tt('btn.retry')}</button></div>`;
   const button = container.querySelector('[data-ver-retry]');
   button.onclick = retry;
   if (focus) button.focus({preventScroll: true});
@@ -21101,7 +21129,7 @@ function openHistory(noteId, anchor = document.activeElement, returnView) {
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet ver-sheet" role="dialog" aria-modal="true" aria-labelledby="ver-title">
     <header class="ver-head flow-head">${flowButton('back', 'id="ver-back"')}<div class="flow-title"><h2 id="ver-title">${tt('note.history')}</h2><span class="sub">${esc(noteTitle(n))}</span></div>${flowButton('close', 'id="ver-close"')}</header>
-    <div class="ver-body"><nav class="ver-list action-list" aria-label="${tt('ver.list')}"><p class="empty">${tt('loading')}</p></nav><section class="ver-view"></section></div></div>`;
+    <div class="ver-body"><nav class="ver-list action-list" aria-label="${tt('ver.list')}"><p class="empty state-copy" role="status">${tt('loading')}</p></nav><section class="ver-view"></section></div></div>`;
   $('#ver-close').onclick = close;
   H.close = close;
   $('#ver-back').onclick = () => {
@@ -21209,7 +21237,7 @@ async function pickVersion(id, top) {
     $('#ver-title').textContent = tt('ver.detail');
     $('#ver-back').focus();
   }
-  view.innerHTML = `<p class="hint" role="status">${tt('loading')}</p>`;
+  view.innerHTML = `<p class="hint state-copy" role="status">${tt('loading')}</p>`;
   const loading = view.firstElementChild;
   if (fromView && !narrow) {
     loading.tabIndex = -1;
@@ -22199,7 +22227,7 @@ function studyPanel(plan, result) {
     ${result?.todayIds.length ? `<div class="bar"><button class="btn primary" type="button" id="study-start">${tt('study.start', {n: result.todayIds.length})}</button></div>`
       : nextStep ? `<p class="sub">${nextStep}</p>` : ''}
     <p class="sub" id="study-summary">${esc(studySummary(result, plan.count))}</p>` : ''}
-    <div class="bar"><button class="btn" type="button" id="study-plan-open">${label}${plusOn() ? '' : ' <span class="pro">Pro</span>'}</button></div></section>`;
+    <div class="bar"><button class="btn" type="button" id="study-plan-open">${label}${proMark('Pro', plusOn())}</button></div></section>`;
 }
 function returnToTraining() {
   setMode('train');
@@ -22246,7 +22274,7 @@ function renderTrain() {
     restoreTraining();
   }
   if (S.train) { renderSession(root); return; }
-  if (!S.loaded.notes || !S.loaded.sections || trainingRestore) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('list.loading')}</div></div>`; return; }
+  if (!S.loaded.notes || !S.loaded.sections || trainingRestore) { root.innerHTML = `<div class="wrap"><div class="empty-state state-copy" role="status">${tt('list.loading')}</div></div>`; return; }
   const studyDialog = $('#study-plan-dialog');
   if (studyDialog?.open) {
     if (plusOn()) studyDialog.dispatchEvent(new Event('study-refresh')); else studyDialog.close();
@@ -22917,7 +22945,7 @@ function trainingDatePicker(kind, entries, todayDate) {
   </details>`;
 }
 function statsHtml() {
-  if (!plusOn()) return planOn() ? `<section class="panel stats-teaser"><h3>${tt('st.title')} <span class="pro">Pro</span></h3>
+  if (!plusOn()) return planOn() ? `<section class="panel stats-teaser"><h3>${tt('st.title')} ${proMark('Pro')}</h3>
     <p class="sub">${tt('st.teaser')}</p>
     <div class="bar"><button class="btn" type="button" id="stats-pro">${tt('st.more')}</button></div></section>` : '';
   const st = trainStats(), t = today(), max = Math.max(1, ...st.ahead.map(x => x.n));
@@ -23252,7 +23280,7 @@ function renderProg() {
   const sessionFocus = focused?.closest('#acc-sessions') && (focused.id
     ? '#' + CSS.escape(focused.id) : focused.dataset.session ? `[data-session="${CSS.escape(focused.dataset.session)}"]`
     : ['more', 'retry', 'confirm', 'cancel'].map(name => `[data-session-${name}]`).find(selector => focused.matches(selector)));
-  if (!S.loaded.notes) { root.innerHTML = `<div class="wrap"><div class="empty-state">${tt('loading')}</div></div>`; return; }
+  if (!S.loaded.notes) { root.innerHTML = `<div class="wrap"><div class="empty-state state-copy" role="status">${tt('loading')}</div></div>`; return; }
   const dataHtml = window.NOTES_STANDALONE ? dataPanelHtml() : '';
   const dataPanel = dataHtml ? $('#data-panel', root) : null;
   if (dataPanel && dataPanel._dataOpenAtRender === !!S.dataOpen) S.dataOpen = dataPanel.open;
