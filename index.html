@@ -27,6 +27,32 @@
    Каждая запись — на одной строке, текст в одинарных кавычках (так файл читает сборка). Порядок — по экранам.
    Проверка — tests/strings_test.py: у каждого ключа в коде есть текст, и лишних текстов нет. */
 window.STR = {
+  'adm.bulk.sent_text': 'Отправленный текст: «{text}»',
+  'adm.bulk.union_selection': 'Добавить обращения темы к выбору',
+  'adm.bulk.current_reply': 'текущий ответ: {text}',
+  'adm.bulk.changed_item': 'обращение изменено после предпросмотра',
+  'adm.bulk.retry_mail': 'Повторить отправку писем',
+  'adm.bulk.mail_requeued': 'Писем возвращено в очередь: {n}',
+  'adm.ann.tpl_new': 'Сохранить как новый',
+  'adm.ann.tpl_update': 'Обновить шаблон',
+  'adm.ann.now': 'сейчас',
+  'adm.ann.until_adjusted': 'Показ продлён до окончания работ. Проверь срок и подтверди публикацию',
+  'adm.ann.quota': 'Показываются или запланированы {n} из {max} объявлений',
+  'adm.archive.prev': 'Архив — новее',
+  'adm.archive.next': 'Архив — старее',
+  'adm.login.rate': 'Слишком много попыток. Подожди немного и повтори вход',
+  'adm.login.network': 'Не удалось связаться с сервером. Проверь соединение и повтори вход',
+  'adm.imap.success': ' · Успешная проверка ',
+  'adm.imap.never': ' · Успешной проверки пока нет',
+  'adm.imap.attempt': 'Последняя попытка ',
+  'adm.bulk.replace_selection': 'Заменить текущий выбор обращениями этой темы?',
+  'adm.bulk.skip.smtp': 'почта временно недоступна',
+  'adm.bulk.skip.address': 'нет адреса для ответа',
+  'adm.bulk.skip.missing': 'обращение удалено',
+  'adm.bulk.skip.error': 'ошибка страницы — без ответа',
+  'adm.bulk.overwrite': 'В выборе есть обращения с ответами. Новый ответ заменит предыдущий',
+  'adm.bulk.changed': 'Ответы или каналы доставки изменились. Проверь состав и подтверди отправку ещё раз',
+
   // ===== Документы и условия тарифов
   'land.free.versions': 'история версий за последние сутки',
   'land.pro.templates': 'готовые и свои шаблоны заметок',
@@ -2588,8 +2614,7 @@ window.STR = {
   'adm.ann.send_sure': 'Точно отправить всем?',
   'adm.ann.sure_note': 'Проверь предпросмотр и нажми ещё раз',
   'adm.ann.sending': 'Отправляю…',
-  'adm.ann.sent': 'Отправлено',
-  'adm.ann.tpl_save': 'Сохранить как шаблон',
+  'adm.ann.sent': 'Опубликовано',
   'adm.ann.tpl_del': 'Удалить шаблон',
   'adm.ann.tpl_name': 'Название шаблона',
   'adm.ann.tpl_saved': 'Шаблон сохранён',
@@ -2614,7 +2639,6 @@ window.STR = {
   'adm.oshibka_stranicy': 'Ошибка страницы',
   'adm.pochta_2': 'Почта ',
   'adm.pisma_na_nee_prihodyat': ' — письма на неё приходят сюда, ответ уходит письмом',
-  'adm.proverena': '. Проверена ',
   'adm.ne_poluchilos_zabrat_pisma': 'Не получилось забрать письма: ',
   'adm.zhdem_pervuyu_proverku_server': 'Ждём первую проверку: сервер смотрит почту раз в 5 минут',
   'adm.server_davno_ne_proveryal': 'Сервер давно не проверял почту — на сервере: journalctl -u retenote-inbox --since today',
@@ -19383,7 +19407,7 @@ function wirePay(root, kind = 'settings') {
       request.inv = r.inv;
     } catch (e) {
       if (!active(request)) return;
-      const panel = settings ? $('#plan-panel') : root;
+      let panel = settings ? $('#plan-panel') : root;
       if (e?.status === 409) {
         await loadPlan();
         if (!settings && root.querySelector('[data-payment-options]')) {
@@ -19391,6 +19415,8 @@ function wirePay(root, kind = 'settings') {
           wirePay(root, kind);
         }
       }
+      panel = settings ? $('#plan-panel') : root;
+      if (!panel?.isConnected) return;
       paint(null, e?.message || tt('pay.unavailable'));
       const agree = panel.querySelector('#pay-auto');
       if (agree) agree.checked = request.agree;
