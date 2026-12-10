@@ -3024,7 +3024,6 @@ window.STR = {
   'adm.fb.topic.add': '+ Тема',
   'adm.fb.topic.ask': 'Название новой темы',
   'adm.fb.topic.new_opt': 'Новая тема…',
-  'adm.fb.topic.title_ph': 'Название темы, например «Не грузятся изображения на iPhone»',
   'adm.fb.topic.note_ph': 'Заметка для себя (необязательно)',
   'adm.fb.topic.with_sel': 'сразу добавить выбранные ({n})',
   'adm.fb.topic.create': 'Создать тему',
@@ -4638,6 +4637,7 @@ details.panel summary span{font:400 14px var(--f-body);color:var(--muted)}
 /* «Настройки» и «Справка» подписаны, когда хватает ширины; иначе — только иконки */
 @media (max-width:1180px){.modes .ml-opt{display:none}.modes #m-prog,.modes #help-btn{padding-inline:10px}}
 @media (max-width:400px){.modes button{padding-inline:3px;gap:4px;font-size:14px}.modes svg{width:16px;height:16px}.modes #m-prog,.modes #help-btn{padding-inline:7px}.top .brand{gap:6px}}
+@media (max-width:375px){.modes > button{font-size:13px;gap:3px}.modes #due-badge{padding-inline:5px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 /* Служебные классы вместо style="" (!important — как у встроенного стиля: перебивают любые селекторы) */
@@ -11508,7 +11508,14 @@ async function importRun(d, X, mode, say, opts = {}) {
           else if (window.NOTES_UPLOAD) url[h] = await window.NOTES_UPLOAD(b, newImgPath(b).slice(4), {
             original: !fromEn && b.size > IMG_MAX_BYTES && originalImageType(b.type),
           });
-          else url[h] = await uploadBlob(b);
+          else {
+            const gh = ghConf();
+            // Старая относительная ссылка остаётся в заметке, если её репозиторий совпадает с назначением.
+            if (/^img\/(?!\.{1,2}$)[^/]+$/.test(m.orig || '') && sameGhDestination(gh, legacyImageSource())) {
+              await ghPut(m.orig, b, `Add ${m.orig} (MyNotes, from backup)`, gh);
+              url[h] = m.orig;
+            } else url[h] = await uploadBlob(b);
+          }
           if (!ext && !audio) localImages[url[h]] = URL.createObjectURL(b);
           if (d.zip) {
             m.saved = url[h]; d.fileHashes[url[h]] = h; d.availableFiles.add(url[h]);
@@ -23216,7 +23223,7 @@ function wireLookPanel(root) {
     const theme = b.dataset.lookTheme;
     if (b.getAttribute('aria-pressed') === 'true') return;
     if (b.classList.contains('locked')) {
-      showPlanDialog('themes', null, {resume: () => saveLookTheme(theme)});
+      showPlanDialog('themes', null, {origin: b, resume: () => saveLookTheme(theme)});
       return;
     }
     const cur = THEMES.find(t => t[0] === effLook().theme);
@@ -23233,7 +23240,7 @@ function wireLookPanel(root) {
   if (o) o.onchange = async () => {
     const enabled = o.checked;
     o.checked = effLook().oled;
-    if (enabled && !proOn()) { showPlanDialog('themes', null, {resume: () => saveAppearance({oled: true}, tt('look.oled.on'))}); return; }
+    if (enabled && !proOn()) { showPlanDialog('themes', null, {origin: o, resume: () => saveAppearance({oled: true}, tt('look.oled.on'))}); return; }
     await saveAppearance({oled: enabled}, tt(enabled ? 'look.oled.on' : 'look.oled.off'));
   };
 }
