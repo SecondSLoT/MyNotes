@@ -10794,18 +10794,19 @@ async function annLoad(force = false) {
     renderAnnBar(); annSchedule();
   }
 }
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) clearTimeout(annPoll);
-  else { renderAnnBar(); annLoad(); }
-});
-window.addEventListener('focus', () => annLoad());
-window.addEventListener('online', () => annLoad(true));
-window.addEventListener('offline', renderAnnBar);
-window.addEventListener('notes-announcements', () => {
+function refreshAnnouncements() {
   S.annNext = 0;
   if (annLoading) annChanged = true;
   else annLoad(true);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearTimeout(annPoll);
+  else { renderAnnBar(); refreshAnnouncements(); }
 });
+window.addEventListener('focus', () => annLoad());
+window.addEventListener('online', refreshAnnouncements);
+window.addEventListener('offline', renderAnnBar);
+window.addEventListener('notes-announcements', refreshAnnouncements);
 const debugNoticeKey = 'aw.debugNotice';
 let debugNoticeOwner = '';
 try {
@@ -20892,7 +20893,10 @@ async function refreshShareTargets() {
   } catch { /* Keep the last confirmed state while the connection recovers. */ }
   finally {
     shareTargetsPending = false;
-    if (S.uid === uid && version !== shareTargetsVersion) refreshShareTargets();
+    if (S.uid === uid) {
+      if (version !== shareTargetsVersion) refreshShareTargets();
+      else $('#share-ov')?.refreshShare?.();
+    }
   }
 }
 $('#reader').addEventListener('click', event => {
@@ -20916,7 +20920,7 @@ async function openShare(kind, id, anchor) {
     if (!current()) return;
     clearInterval(spacePoll);
     ov.hidden = true; ov.innerHTML = '';
-    ov.updateCollab = null;
+    ov.updateCollab = ov.refreshShare = null;
     S.shareSection = null;
     const noteId = anchor?.dataset.more;
     const target = anchor?.isConnected ? anchor : badgeRoot ? shareBadgeAnchor(anchor.dataset.shareNote, badgeRoot) : noteId
@@ -20925,6 +20929,7 @@ async function openShare(kind, id, anchor) {
     target?.focus({ preventScroll: true });
   };
   let share = null, sections = [], busy = false, loaded = false;
+  let shareEdit = 0, refreshPending = false, refreshQueued = false;
   const previewKey = crypto.randomUUID();
   const previewEntry = () => previewKey + ':' + (share?.token || 'private');
   const url = () => share ? `${location.origin}/s.html#${share.token}` : '';
@@ -20955,13 +20960,16 @@ async function openShare(kind, id, anchor) {
       if (selection && target?.matches('input')) target.setSelectionRange(...selection);
     }
   }
-  const draw = (status) => {
+  const draw = (status, preserveCollab = false) => {
     if (!current()) return;
     const isForeign = foreign();
     const titleVars = { title: esc(item.title || tt('note.untitled')) };
     const title = isForeign ? tt(kind === 'note' ? 'share.h.note' : 'share.h.sec', titleVars)
       : tt(kind === 'note' ? 'share.title.note' : 'share.title.sec', titleVars);
-    const focused = document.activeElement?.id;
+    const active = document.activeElement;
+    const focused = ov.contains(active) && active.id;
+    const focusedSection = ov.contains(active) && active.dataset.shareSection;
+    const collabRoot = preserveCollab && ov.querySelector('#share-collab');
     let content = '';
     if (isForeign) content = `<p class="hint u-m0">${tt('share.foreign', { owner: esc(sp0().owner.name) })}</p>
         ${kind === 'section' ? '<div id="share-collab"></div>' : ''}`;
@@ -20980,13 +20988,20 @@ async function openShare(kind, id, anchor) {
       </div>`;
     const done = $('#share-done');
     done.onclick = close;
-    if (focused === 'share-done' || focused === 'share-on') {
-      (ov.querySelector(`#${focused}:enabled`) || done).focus({ preventScroll: true });
+    if (collabRoot) {
+      ov.querySelector('#share-collab')?.replaceWith(collabRoot);
+      if (collabRoot.contains(active)) active.focus({preventScroll: true});
+    }
+    if (['share-done', 'share-on', 'share-copy', 'share-url', 'share-preview-open', 'share-retry-state'].includes(focused) || focusedSection) {
+      const target = focusedSection ? ov.querySelector(`[data-share-section="${CSS.escape(focusedSection)}"]`)
+        : ov.querySelector(`#${focused}:enabled`);
+      (target || ov.querySelector('#share-on:enabled') || done).focus({ preventScroll: true });
     }
     if (kind === 'section') drawCollab();
     if (isForeign) return;
-    if (!loaded) { $('#share-retry-state')?.addEventListener('click', refreshShare); return; }
+    if (!loaded) { $('#share-retry-state')?.addEventListener('click', () => refreshShare()); return; }
     $('#share-on').onchange = async e => {
+      shareEdit++;
       busy = true; const on = e.target.checked; draw(tt(on ? 'share.turning.on' : 'share.turning.off'));
       try {
         share = (on ? await window.NOTES_SHARE.on(kind, id) : await window.NOTES_SHARE.off(kind, id)).share;
@@ -20996,17 +21011,19 @@ async function openShare(kind, id, anchor) {
         if (on) copy(false);
       }
       catch (err) { if (!current()) return; busy = false; draw(tt('err.failed', { why: err?.message || err })); $('#share-on')?.focus({ preventScroll: true }); }
+      finally { flushShareRefresh(); }
     };
     const copy = async (selectOnFailure) => {
       try {
         if (selectOnFailure) {
           const original = share?.token;
           let latest;
-          try { latest = (await window.NOTES_SHARE.get(kind, id)).share; }
+          try { latest = await window.NOTES_SHARE.get(kind, id); }
           catch { if (current()) { loaded = false; draw(tt('share.status.failed')); $('#share-retry-state')?.focus(); } return; }
-          if (!current()) return;
-          if (latest?.token !== original) {
-            share = latest; setShareTarget(kind, id, !!share); draw(tt('share.status.changed')); $('#share-on')?.focus(); return;
+          if (!current() || share?.token !== original) return;
+          if (latest.share?.token !== original) {
+            share = latest.share; sections = latest.sections || [];
+            setShareTarget(kind, id, !!share); draw(tt('share.status.changed')); $('#share-on')?.focus(); return;
           }
         }
         await navigator.clipboard.writeText(url());
@@ -21033,28 +21050,48 @@ async function openShare(kind, id, anchor) {
   };
   ov.onclick = onBackground;
   ov.updateCollab = drawCollab;
-  ov.hidden = false; busy = true; draw(tt('loading'));
-  $('#share-done').focus();
+  ov.refreshShare = () => refreshShare(true);
+  ov.hidden = false;
   ov.onkeydown = e => {
     if (e.key !== 'Escape') return;
     e.preventDefault(); e.stopPropagation();
     const cancel = ov.querySelector('#sp-cancel');
     if (cancel) cancel.click(); else close();
   };
-  if (foreign()) { loaded = true; busy = false; draw(); return; }
-  await refreshShare();
-  async function refreshShare() {
-    if (!current()) return;
-    busy = true; loaded = false; draw(tt('loading'));
+  if (foreign()) { loaded = true; draw(); $('#share-done').focus(); return; }
+  const initial = refreshShare();
+  $('#share-done').focus();
+  await initial;
+  function flushShareRefresh() {
+    if (refreshQueued && !busy && !refreshPending) {
+      refreshQueued = false;
+      refreshShare(true);
+    }
+  }
+  async function refreshShare(background = false) {
+    if (!current() || foreign()) return;
+    if (background && (document.hidden || !navigator.onLine)) return;
+    if (busy || refreshPending) { refreshQueued = true; return; }
+    const edit = shareEdit;
+    refreshPending = true;
+    if (!background) { busy = true; loaded = false; draw(tt('loading')); }
     try {
       const response = await window.NOTES_SHARE.get(kind, id);
-      if (!current()) return;
+      if (!current() || shareEdit !== edit) return;
+      const linked = response.sections || [];
+      if (background && loaded && share?.token === response.share?.token && sections.length === linked.length &&
+          sections.every((section, i) => section.id === linked[i].id && section.title === linked[i].title)) return;
       setShareTarget(kind, id, !!response.share);
-      share = response.share; sections = response.sections || []; busy = false; loaded = true; draw();
-      if (!$('#share-preview[open]')) $('#share-on')?.focus({preventScroll: true});
+      share = response.share; sections = linked; busy = false; loaded = true; draw('', background);
+      if (!background && !$('#share-preview[open]')) $('#share-on')?.focus({preventScroll: true});
     } catch (error) {
-      busy = false; draw(tt('err.failed', {why: error?.message || error}));
-      if (current() && !$('#share-preview[open]')) $('#share-retry-state')?.focus({preventScroll: true});
+      if (!background && current()) {
+        busy = false; draw(tt('err.failed', {why: error?.message || error}));
+        if (!$('#share-preview[open]')) $('#share-retry-state')?.focus({preventScroll: true});
+      }
+    } finally {
+      refreshPending = false;
+      flushShareRefresh();
     }
   }
 }
@@ -23934,6 +23971,10 @@ async function boot() {
   annWatch(); annLoad();
   if (window.NOTES_SHARE?.targets) {
     refreshShareTargets();
+    window.addEventListener('notes-share-targets', () => {
+      shareTargetsVersion++;
+      refreshShareTargets();
+    });
     window.addEventListener('focus', refreshShareTargets);
     window.addEventListener('online', refreshShareTargets);
     document.addEventListener('visibilitychange', refreshShareTargets);
