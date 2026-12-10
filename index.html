@@ -3442,11 +3442,6 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .tpl-sheet form,.tpl-list{display:grid;gap:8px;min-height:0}
 .tpl-list{overflow:auto}
 .tpl-list h3{margin:6px 0 0;font-size:19px;line-height:1.25}
-.tpl-heading{display:flex;align-items:center;gap:8px}
-.tpl-heading h2{flex:1;font-size:20px;line-height:1.25}
-.tpl-heading [data-tpl-new]{font-size:14px}
-.tpl-heading [data-tpl-all]{margin-left:auto}
-.tpl-sheet .bar{display:flex;flex-wrap:wrap;gap:8px}
 .tpl-sheet .tpl-footer{flex-wrap:nowrap;justify-content:flex-end;align-items:stretch}
 .tpl-sheet .tpl-footer:empty{display:none}
 .tpl-list + .daily-commands{border-top:1px solid var(--line);padding-top:10px;justify-content:flex-end}
@@ -3471,7 +3466,7 @@ body:has(#tpl-editor) .menu{z-index:45}
 .tpl-row [data-tpl-pin][aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
 .tpl-row [data-tpl-delete]{flex:none}
 .tpl-sheet textarea{min-height:8em;resize:vertical}
-@media (max-width:760px){.tpl-heading button,.tpl-row .btn{min-height:44px}}
+@media (max-width:760px){.tpl-heading .flow-head-actions .btn,.tpl-row .btn{min-height:44px}}
 .icon-btn{display:inline-flex;align-items:center;gap:6px}
 .icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 .icon-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
@@ -3531,7 +3526,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .item[aria-current="true"]{background:var(--raised);box-shadow:inset 3px 0 0 var(--accent)}
 .item .t{font-weight:500;line-height:1.35;display:block}
 .item .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;align-items:center}
-.help-sheet.plan-sheet{max-width:440px;padding:20px 20px 16px;gap:10px;margin-top:min(12vh,120px);max-height:none}.plan-sheet .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.plan-sheet .hint:empty{display:none}.pay-bar .btn{flex:1 1 200px}.pay-bar .btn:disabled:not(.busy){opacity:.4}.pay-bar .btn.busy:disabled{opacity:1;cursor:progress}.pay-auto{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--muted);cursor:pointer;margin:12px 0 0}.pay-auto input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.pay-auto b{color:var(--ink);font-weight:600}.pay-auto span{color:var(--ink)}.pay-auto-info{font-size:12.5px;line-height:1.45;color:var(--muted);margin:4px 0 0 28px}.pay-bar .save{font-size:12px;font-weight:600;padding:1px 6px;border-radius:var(--rad-pill);background:var(--accent-soft);color:var(--accent);margin-left:4px}.pay-bar .btn.primary .save{background:var(--accent-ink);color:var(--accent)}.plan-sheet h2{margin:0 0 4px;font:600 20px/1.25 var(--f-display)}.plan-sheet p{margin:0;line-height:1.5}
+.help-sheet.plan-sheet{max-width:440px;padding:20px 20px 16px;gap:10px;margin-top:min(12vh,120px);max-height:none}.plan-sheet .bar{margin-top:6px}.plan-sheet .hint:empty{display:none}.pay-bar .btn{flex:1 1 200px}.pay-bar .btn:disabled:not(.busy){opacity:.4}.pay-bar .btn.busy:disabled{opacity:1;cursor:progress}.pay-auto{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--muted);cursor:pointer;margin:12px 0 0}.pay-auto input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.pay-auto b{color:var(--ink);font-weight:600}.pay-auto span{color:var(--ink)}.pay-auto-info{font-size:12.5px;line-height:1.45;color:var(--muted);margin:4px 0 0 28px}.pay-bar .save{font-size:12px;font-weight:600;padding:1px 6px;border-radius:var(--rad-pill);background:var(--accent-soft);color:var(--accent);margin-left:4px}.pay-bar .btn.primary .save{background:var(--accent-ink);color:var(--accent)}.plan-sheet h2{margin:0 0 4px;font:600 20px/1.25 var(--f-display)}.plan-sheet p{margin:0;line-height:1.5}
 .plan-sheet,.plan-settings-offer{font:400 14px/1.45 var(--f-body)}
 .plan-sheet h2{margin:0;font:700 19px/1.25 var(--f-body)}
 :is(.plan-sheet,.plan-settings-offer) :is(.btn,.pay-auto,.pay-auto-info,.save),.plan-sheet .hint:not(.pay-offer){font:inherit;color:inherit}
@@ -3546,14 +3541,13 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .plan-settings-offer > :is(p,.bar){margin:0}
 .dbg-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dbg-row .btn{font-size:13px}.dbg-tog{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}.dbg-tog input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent)}.dbg-tog small{display:block;color:var(--muted)}.dbg-lim{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.dbg-lim input{width:84px;font:inherit;padding:6px 8px;border-radius:var(--rad-m);border:1px solid var(--line-strong);background:var(--raised);color:inherit}.dbg-now{background:var(--accent-soft);border-radius:var(--rad-m);padding:8px 10px;font-size:14px}
 .ver-sheet{max-width:1000px;height:min(760px,calc(100vh - 48px));overflow:hidden}
-.ver-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}.ver-head h2{margin:0;font:600 18px/1.25 var(--f-display)}.ver-head .sub{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
-.ver-caption{min-width:0;flex:1}
+.ver-head{padding:14px 16px;border-bottom:1px solid var(--line)}.ver-head .sub{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 .ver-body{display:grid;grid-template-columns:240px 1fr;min-height:0;flex:1}
 .ver-list{border-right:1px solid var(--line);overflow:auto;padding:8px}.ver-list .day{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 8px 4px}
 .ver-list button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 10px;border-radius:var(--rad-m);cursor:pointer}
 .ver-list button:hover{background:var(--hover,var(--accent-soft))}.ver-list button[aria-current="true"]{background:var(--accent-soft)}.ver-list button .t{font-variant-numeric:tabular-nums;font-weight:500}.ver-list button .r{color:var(--muted);font-size:13px}
 .ver-list button.locked{color:var(--muted)}.ver-list .empty,.ver-list .ver-more{color:var(--muted);font-size:13px;padding:8px 10px;line-height:1.45}
-.ver-view{overflow:auto;padding:14px 18px;min-width:0;display:flex;flex-direction:column;gap:12px}.ver-view .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ver-view{overflow:auto;padding:14px 18px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .ver-tabs{display:inline-flex;border:1px solid var(--line);border-radius:var(--rad-pill);padding:2px}.ver-tabs button{border:0;background:none;color:inherit;font:inherit;font-size:14px;padding:5px 12px;border-radius:var(--rad-pill);cursor:pointer}.ver-tabs button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .ver-diff{font:14px/1.6 var(--f-mono);white-space:pre-wrap;word-break:break-word;border:1px solid var(--line);border-radius:var(--rad-l);padding:10px 12px;background:var(--raised)}
 .ver-diff .l{display:block;padding:0 6px;border-radius:var(--rad-xs)}.ver-diff .l.add{background:color-mix(in srgb,var(--diff-add) 16%,transparent)}.ver-diff .l.del{background:color-mix(in srgb,var(--diff-del) 14%,transparent);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--diff-del) 60%,transparent)}
@@ -3563,7 +3557,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .help-sheet.share-sheet{max-width:480px;padding:20px 20px 16px;gap:12px;margin-top:min(12vh,120px)}.share-sheet h2{margin:0;font:600 19px/1.3 var(--f-display)}
 .share-tog{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}.share-tog input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
 .share-link{display:flex;gap:8px}.share-link input{flex:1;min-width:0;font:14px var(--f-mono);padding:8px 10px;border-radius:var(--rad-m);border:1px solid var(--line-strong);background:var(--raised);color:inherit}
-.share-sheet .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.share-sheet .bar{justify-content:flex-end}
 .shr{font-size:12px;margin-left:4px;opacity:.85}
 .collab{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}.collab h3{margin:0;font:600 16px/1.3 var(--f-display);display:flex;align-items:center;gap:8px}
 .collab .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px}
@@ -3620,11 +3614,11 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .study-plan-table :is(th,td){padding:4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .study-plan-table :is(th,td):not(:first-child){text-align:end}
 .note-sync-dialog::backdrop{background:rgba(0,0,0,.5333)}
-.note-sync-dialog h2{margin:0 0 10px;font:700 19px/1.25 var(--f-display)}
+.note-sync-dialog > .flow-head{margin-block-end:10px}
 .note-sync-dialog ul{list-style:none;margin:0 0 12px;padding:0}
 .note-sync-dialog li{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .note-sync-dialog p{margin:0;color:var(--muted);font-size:13px}
-.note-sync-dialog .bar{display:flex;flex-wrap:wrap;gap:6px}
+.note-sync-dialog .bar{gap:6px}
 .notes-load-status{flex:none;padding:6px clamp(12px,3vw,24px);font-size:13px;line-height:1.4;color:var(--ink);background:var(--hard-soft);border-bottom:1px solid var(--line)}
 .item .when{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
 .item .snip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
@@ -3685,11 +3679,6 @@ button.tchip-t:hover{text-decoration:underline}
 .chip-manage{color:var(--muted);border-style:dashed}
 .chip-more{color:var(--accent);font-weight:600}
 .bulkbar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
-dialog.action-confirm-sheet{box-sizing:border-box;margin:auto;width:min(440px,calc(100% - 32px));padding:20px;overflow:auto}
-.action-confirm-sheet:not([open]){display:none}
-.action-confirm-sheet::backdrop{background:rgba(0,0,0,.45)}
-.action-confirm-sheet h2{margin:0 0 14px;overflow-wrap:anywhere}
-.action-confirm-sheet .bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 #image-quota-dialog button[value="ok"]{background:transparent}
 .bulk-sections{margin:0;padding:2px 10px 6px 26px;max-height:min(24vh,140px);overflow:auto;overflow-wrap:anywhere;color:var(--muted);font-size:13px}
 .bulkbar .btn{padding:4px 10px;font-size:13px}
@@ -3767,17 +3756,133 @@ button.tag{border:0;background:none;padding:0}
 .doc.slide-in-prev > :not(.mbar){animation:slidePrev .22s ease-out}
 .doc.bump > :not(.mbar){animation:bump .3s ease-out}
 .back{display:none;border:0;background:none;color:var(--accent);padding:0;margin-bottom:12px;font-weight:500}
+.btn {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--rad-m);
+  padding: 6px 12px;
+  background: var(--raised);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.danger { color: var(--again); }
+.btn.danger-link {
+  border: 0;
+  background: none;
+  color: var(--again);
+  padding: 4px 0;
+  font-size: 13px;
+}
+.btn.big {
+  padding: 11px 20px;
+  font-size: 15px;
+  border-radius: var(--rad-l);
+}
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.icon-btn { justify-content: center; }
 
-.btn{border:1px solid var(--line-strong);background:var(--raised);border-radius:var(--rad-m);padding:6px 12px;font-weight:500;font-size:14px;color:var(--ink)}
-.btn:hover{border-color:var(--muted)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{filter:brightness(1.05)}
-.btn.danger{color:var(--again)}
-.btn.danger-link{border:0;background:none;color:var(--again);padding:4px 0;font-size:13px}
+.flow-nav.btn {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+}
+.flow-nav svg {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .flow-nav.btn { inline-size: 44px; block-size: 44px; }
+}
+
+.flow-head {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.flow-head > .flow-title {
+  flex: 1 1 0;
+  align-self: center;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.flow-head :is(h2.flow-title, .flow-title h2) {
+  margin: 0;
+  font: 600 20px/1.25 var(--f-display);
+}
+.flow-head > .flow-close { margin-inline-start: auto; }
+.flow-head-actions {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.flow-head-actions:not(:has(> :not([hidden]))) { display: none; }
+
+.bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-inline-size: 0;
+}
+.field label, .lbl {
+  font: 600 11px/1 var(--f-body);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--faint);
+}
+.field input, .field select, .field textarea, .field .exact-typed {
+  border: 1px solid var(--line);
+  background: var(--raised);
+  border-radius: var(--rad-m);
+  padding: 8px 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.field textarea { font: 13.5px/1.55 var(--f-mono); min-height: 360px; resize: vertical; }
+
+dialog.action-confirm-sheet {
+  box-sizing: border-box;
+  margin: auto;
+  width: min(440px, calc(100% - 32px));
+  padding: 20px;
+  overflow: auto;
+}
+.action-confirm-sheet:not([open]) { display: none; }
+.action-confirm-sheet::backdrop { background: rgba(0,0,0,.45); }
+.action-confirm-sheet h2 { margin: 0 0 14px; overflow-wrap: anywhere; }
+.action-confirm-sheet .bar { justify-content: flex-end; }
+
+
 .del-account{margin-top:14px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--again) 40%,transparent);border-radius:var(--rad-l);background:var(--again-soft)}
 .del-account p{margin:0 0 10px;line-height:1.5}
-.btn.big{padding:11px 20px;font-size:15px;border-radius:var(--rad-l)}
-.btn:disabled{opacity:.5;cursor:default}
 
 .tb .tb-h{font:700 13px/1 var(--f-body);letter-spacing:-.02em}.tb .tb-h small{font-size:9px;font-weight:700;margin-left:1px}
 .heading-copy{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-inline-start:.35em;padding:4px;width:28px;height:28px;border:0;border-radius:var(--rad-s);background:transparent;color:var(--muted);cursor:pointer}
@@ -3878,8 +3983,7 @@ button.tag{border:0;background:none;padding:0}
 .shared-reader-footer{text-align:center;color:var(--muted);font-size:13px;padding:18px 16px;border-top:1px solid var(--line)}
 
 #share-preview{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
-.share-preview-head{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--raised)}
-@media (max-width:760px){.share-preview-head .home-up{width:44px;height:44px}}
+.share-preview-head{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--raised)}
 
 .md img[width],.visual img[width]{height:auto}
 .visual img{cursor:pointer;display:inline-block;vertical-align:bottom;max-width:calc(100% - 6px)}   /* строчное изображение: курсор после него — справа снизу, как в документе */.visual img.vsel{outline:3px solid var(--accent);outline-offset:2px}
@@ -3896,10 +4000,6 @@ blockquote[data-callout]>:last-child{margin-bottom:0}
 
 /* editor */
 .editor{display:flex;flex-direction:column;gap:14px}
-.field{display:flex;flex-direction:column;gap:5px}
-.field label,.lbl{font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--faint)}
-.field input,.field select,.field textarea,.field .exact-typed{border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-m);padding:8px 10px;width:100%;box-sizing:border-box}
-.field textarea{font:13.5px/1.55 var(--f-mono);min-height:360px;resize:vertical}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ed-meta-fields{display:grid;gap:10px}
 #ed .ed-save{display:inline-grid;place-items:center}
@@ -4047,7 +4147,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .link-bar label{font-size:13px;color:var(--muted)}
 .link-bar .link-tip{flex:1 1 100%;font-size:12.5px;line-height:1.4;color:var(--muted)}.link-bar .link-tip[hidden]{display:none}
 .link-bar input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-m);padding:6px 9px}
-.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bar .spacer{flex:1}
 .hint{font-size:12.5px;color:var(--faint)}
 .help-overlay.pick-sheet{z-index:70;padding:0;align-items:flex-end;background:rgba(0,0,0,.38);animation:fade-in .15s ease-out}
@@ -4228,22 +4327,13 @@ body.sheet-open{overflow:hidden}
 @media (max-width:760px){.edit-overlay{padding:0}.edit-sheet{border-radius:0;min-height:100%}}
 .help-overlay{position:fixed;inset:0;z-index:40;background:rgba(10,14,12,.45);display:flex;justify-content:center;align-items:flex-start;padding-block:calc(24px + env(safe-area-inset-top,0px)) 24px;padding-inline:16px;overflow:auto}
 .help-sheet{background:var(--raised);color:var(--ink);border:1px solid var(--line);border-radius:var(--rad-2xl);width:100%;max-width:760px;box-shadow:var(--sh-modal);display:flex;flex-direction:column;max-height:calc(100vh - 48px)}
-.help-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 10px}
-.help-head h2{margin:0;font:600 20px/1.2 var(--f-display)}
-.help-head .spacer{flex:1}
+.help-head{padding:18px 22px 10px}
 .plan-terms .help-body{position:relative;overscroll-behavior:contain}
 .plan-terms .help-body h1,.plan-terms .help-body h2{font:600 18px/1.3 var(--f-display)}
 
-.help-head .btn{flex:none;white-space:nowrap}
-@media (max-width:760px){
-  .help-head{flex-wrap:wrap;padding:16px 16px 8px;row-gap:10px}
-  .help-head h2{flex:1 1 calc(100% - 56px);min-width:0}
-  .help-head .spacer{display:none}
-  .help-head #help-close{order:2}
-  .help-head #help-feedback{order:3}
-}
+@media (max-width:760px){.help-head{padding:16px 16px 8px}}
 .fb-sheet{max-width:520px;padding:18px 22px 20px;gap:12px;margin-top:8vh}
-.fb-sheet textarea{width:100%;box-sizing:border-box;min-height:140px;resize:vertical;border:1px solid var(--line-strong);border-radius:var(--rad-l);background:var(--bg);color:var(--ink);padding:10px 12px;font:15px/1.5 var(--f-body)}
+.fb-sheet #fb-text{min-height:140px;font:15px/1.5 var(--f-body)}
 .fb-sheet .hint{margin:0}
 .fb-shots{display:flex;flex-wrap:wrap;gap:8px}
 .fb-shots:empty{display:none}
@@ -4317,10 +4407,6 @@ details.panel summary span{font:400 14px var(--f-body);color:var(--muted)}
 .sheet-bg{display:none;position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.4)}
 .rail .sheet-head{display:none;position:sticky;top:0;z-index:1;align-items:center;gap:8px;background:var(--bg);padding:16px 4px 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
 .rail .sheet-head::before{content:'';position:absolute;top:6px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--line-strong)}
-.rail .sheet-head b{font:600 18px var(--f-display);margin-right:auto}
-.rail .sheet-head .btn{padding:6px 12px}
-.rail .sheet-head #secs-close{width:36px;height:34px;padding:0;display:grid;place-items:center}
-.rail .sheet-head #secs-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .acc-methods{margin-top:14px}
 .acc-sessions .nm{min-width:0;overflow-wrap:anywhere}
 .acc-sessions .nm .hint{display:block;font-weight:400}
@@ -4374,8 +4460,8 @@ details.panel summary span{font:400 14px var(--f-body);color:var(--muted)}
   .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:4;margin:-28px calc(-1 * clamp(16px,4vw,40px)) 14px;padding:6px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
   .mbar .note-back{margin:0}
   .mnav{margin-left:auto;display:flex;align-items:center;gap:6px}
-  .list-head .home-up,.list-head .icon-btn,.mbar .home-up,.mbar .icon-btn{box-sizing:border-box;width:40px;height:40px;padding:0;justify-content:center}
-  .list-head #home-up,.mbar .note-back,.note-head .actions .icon-btn{min-width:44px;min-height:44px;justify-content:center}
+  .list-head .icon-btn,.mbar .icon-btn{box-sizing:border-box;width:40px;height:40px;padding:0;justify-content:center}
+  .note-head .actions .icon-btn{min-width:44px;min-height:44px;justify-content:center}
   .note-head .note-title{overflow-wrap:anywhere}
   .note-head .actions{max-width:100%}
   .mnav .chev{width:18px;height:18px}
@@ -4471,7 +4557,6 @@ body.home-view .chips-row,body.home-view #scopebar,body.home-view:not(.desk-tile
 .home-top[hidden]{display:none}
 body.home-view .list-head h2{display:flex;align-items:center;gap:8px;min-width:0}
 .ttl-up{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
-@media (min-width:761px){.list-head .home-up{width:34px;height:34px}}
 .home{padding:12px 12px 12px;display:flex;flex-direction:column;gap:14px}
 button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--rad-2xl);background:var(--raised);border:1px solid var(--line);text-align:left;color:var(--ink);font:inherit;cursor:pointer}
 .home-train .pring{--rs:58px}
@@ -4520,17 +4605,10 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .home-h.sec-h h3{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .home-h.sub{padding-top:2px}
 .home-h.sub h3{font-size:15px;color:var(--muted)}
-.flow-head{display:flex;align-items:center;gap:8px}.flow-head > h2{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}
-.flow-head > .flow-close{align-self:flex-start}
-.flow-close.btn{width:40px;height:40px;padding:0;display:grid;place-items:center;flex:none;margin-inline-start:auto}
-.flow-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.home-up{width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:var(--rad-m);background:var(--raised);color:var(--ink);display:grid;place-items:center;padding:0}
 @media (min-width:761px){
   .lib:not(.wide-edit) .editor-head .editor-back{display:none}
   .lib.wide-edit .editor-head{display:flex;align-items:center;gap:10px}
 }
-@media (max-width:760px){.editor-head .editor-back{width:44px;height:44px}}
-.home-up .chev{width:20px;height:20px}
 .home-empty{text-align:center;padding:30px 0}
 .tile{position:relative}
 .tl-more{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:var(--rad-m);display:grid;place-items:center;color:var(--muted);font-size:18px;line-height:1;z-index:1}
@@ -4725,7 +4803,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 :root[data-skin="play"] .tile[data-sec][aria-current="true"]{box-shadow:inset 0 0 0 3px var(--sc,var(--accent))}
 :root[data-skin="play"] .ntile[aria-current="true"]{box-shadow:inset 0 4px 0 var(--sc,var(--accent)),inset 0 0 0 2px var(--sc,var(--accent))}
 :root[data-skin="play"] .rail-up .ttl-up{color:color-mix(in srgb,var(--sc,var(--accent)) 60%,var(--ink))}
-:root[data-skin="play"] .home-up{border:0;border-radius:var(--rad-l);background:color-mix(in srgb,var(--sc,var(--accent)) 18%,var(--raised))}
+:root[data-skin="play"] .flow-nav{border:0;border-radius:var(--rad-l);background:color-mix(in srgb,var(--sc,var(--accent)) 18%,var(--raised))}
 :root[data-skin="play"] .tl-grp{color:color-mix(in srgb,var(--sc,var(--accent)) 60%,var(--ink));font-weight:800}
 :root[data-skin="play"] .sec-h h3{color:color-mix(in srgb,var(--sc,var(--accent)) 55%,var(--ink))}
 :root[data-skin="play"] .tile .lbar{height:6px;background:var(--raised)}
@@ -4933,12 +5011,11 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 </div>
 <div class="toast" id="toast" role="status"></div>
 <dialog class="note-sync-dialog" id="note-sync-dialog" aria-labelledby="note-sync-heading">
-  <h2 id="note-sync-heading">Синхронизация заметок</h2>
+  <header class="flow-head"><h2 class="flow-title" id="note-sync-heading">Синхронизация заметок</h2><template id="note-sync-close-slot"></template></header>
   <ul id="note-sync-items"></ul>
-  <button class="btn" type="button" id="note-sync-close" autofocus>Закрыть</button>
 </dialog>
 <dialog class="note-sync-dialog" id="push-reminder-dialog" aria-labelledby="push-reminder-heading">
-  <h2 id="push-reminder-heading">Напоминание</h2>
+  <header class="flow-head"><h2 class="flow-title" id="push-reminder-heading">Напоминание</h2><template id="push-reminder-close-slot"></template></header>
   <form id="push-reminder-form">
     <div class="push-reminder-fields">
       <div>
@@ -4969,14 +5046,17 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
       <button class="btn" type="button" id="push-reminder-connect" hidden>Включить</button>
       <button class="btn" type="button" id="push-reminder-retry" hidden>Попробовать снова</button>
       <button class="btn" id="push-reminder-cancel" type="button" hidden>Убрать напоминание</button>
-      <button class="btn" type="submit" formmethod="dialog" formnovalidate>Закрыть</button>
     </div>
   </form>
 </dialog>
 <div class="edit-overlay" id="edit-overlay" hidden><div class="edit-sheet"><div class="doc"></div></div></div>
 <div class="help-overlay" id="help" hidden>
   <div class="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
-    <div class="help-head"><h2 id="help-title">Как всё устроено</h2><span class="spacer"></span><button class="btn" id="help-feedback" type="button" hidden>Написать отзыв</button><button class="btn" id="help-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="txt">Закрыть</span></button></div>
+    <header class="help-head flow-head">
+      <h2 class="flow-title" id="help-title">Как всё устроено</h2>
+      <template id="help-close-slot"></template>
+      <div class="flow-head-actions"><button class="btn" id="help-feedback" type="button" hidden>Написать отзыв</button></div>
+    </header>
     <nav class="help-toc" aria-label="Разделы справки">
       <a href="#h-notes">Заметки</a><a href="#h-search">Поиск и теги</a><a href="#h-edit">Редактор</a><a href="#h-train">Тренировка</a><a href="#h-prog">Настройки и данные</a><a href="#h-keys">Клавиши</a>
       <a class="only-public" href="/?home" target="_blank" rel="noopener">О ReteNote</a>
@@ -5853,18 +5933,14 @@ function askPurge(ids, anchor, filtered = false, branches = []) {
     : tt(filtered ? 'trash.empty.ask.filtered' : 'trash.empty.ask', { n: notes.length });
   const selector = anchor.id ? '#' + CSS.escape(anchor.id) : single && branches.length
     ? `[data-purge-branch="${CSS.escape(branches[0].id)}"]` : `[data-purge="${CSS.escape(targets[0])}"]`;
-  const dialog = document.createElement('dialog');
-  dialog.className = 'help-sheet action-confirm-sheet';
-  dialog.id = 'trash-purge-dialog';
-  dialog.setAttribute('aria-labelledby', 'trash-purge-title');
-  dialog.innerHTML = `<form method="dialog">
-    <h2 id="trash-purge-title">${heading}</h2>
-    ${hasLinksToNotes(targets) ? `<p class="hint">${tt('link.purge.warn')}</p>` : ''}
-    <div class="bar">
-      <button class="btn" id="trash-empty-no" value="cancel" autofocus>${tt('btn.cancel')}</button>
-      <button class="btn danger" id="trash-empty-yes" value="purge">${tt('trash.purge')}</button>
-    </div>
-  </form>`;
+  const dialog = actionDialog({
+    id: 'trash-purge-dialog',
+    titleId: 'trash-purge-title',
+    title: heading,
+    description: hasLinksToNotes(targets) ? `<p class="hint">${tt('link.purge.warn')}</p>` : '',
+    actions: `<button class="btn" id="trash-empty-no" value="cancel" autofocus>${tt('btn.cancel')}</button>
+      <button class="btn danger" id="trash-empty-yes" value="purge">${tt('trash.purge')}</button>`,
+  });
   dialog.addEventListener('keydown', e => e.stopPropagation());
   dialog.addEventListener('close', () => {
     dialog.remove();
@@ -7196,20 +7272,16 @@ function showImageQuotaWarning(anchor = document.activeElement) {
   if (!imageQuotaFull()) return false;
   if ($('#image-quota-dialog')) return true;
   const plan = S.plan;
-  const dialog = document.createElement('dialog');
-  dialog.className = 'help-sheet action-confirm-sheet';
-  dialog.id = 'image-quota-dialog';
-  dialog.setAttribute('aria-labelledby', 'image-quota-title');
-  dialog.setAttribute('aria-describedby', 'image-quota-description');
-  dialog.innerHTML = `<form method="dialog">
-    <h2 id="image-quota-title">${tt('img.quota.title')}</h2>
-    <p id="image-quota-description">${tt('img.quota.help', {size: fmtBytes(plan.proBytes ?? 2147483648)})}</p>
-    <div class="bar">
-      <button class="btn" value="space">${tt('plan.space.open')}</button>
+  const dialog = actionDialog({
+    id: 'image-quota-dialog',
+    titleId: 'image-quota-title',
+    title: tt('img.quota.title'),
+    description: `<p id="image-quota-description">${tt('img.quota.help', {size: fmtBytes(plan.proBytes ?? 2147483648)})}</p>`,
+    actions: `<button class="btn" value="space">${tt('plan.space.open')}</button>
       <button class="btn" value="ok" autofocus>${tt('btn.ok')}</button>
-      <button class="btn primary" value="pro">${tt('st.more')}</button>
-    </div>
-  </form>`;
+      <button class="btn primary" value="pro">${tt('st.more')}</button>`,
+  });
+  dialog.setAttribute('aria-describedby', 'image-quota-description');
   dialog.addEventListener('keydown', e => e.stopPropagation());
   dialog.addEventListener('close', () => {
     dialog.remove();
@@ -8404,16 +8476,30 @@ let addingSection = false;
 // значки «Все заметки», «Избранное», «Недавние», «Корзина» — в стиле иконок шапки
 /* стрелки «назад/вперёд» — значки, а не символы ‹ ›: глиф шрифта стоит ниже центра кнопки */
 const CLOSE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9m0-9-9 9"/></svg>';
-function flowButton(kind, attrs = '', classes = '', submit = false) {
-  const back = kind === 'back', label = back ? tt('btn.back') : tt('help.close');
-  return `<button class="${back ? 'home-up' : 'btn flow-close'} ${classes}" type="${submit ? 'submit' : 'button'}" aria-label="${label}" title="${label}" ${attrs}>${back ? CH_L : CLOSE_ICON}</button>`;
+
+function flowButton(kind, attrs = '', classes = '') {
+  const close = kind === 'close';
+  const label = tt(close ? 'help.close' : kind === 'up' ? 'home.up' : 'btn.back');
+  const variant = close ? 'flow-close' : 'home-up';
+  return `<button class="btn flow-nav ${variant} ${classes}" type="button" aria-label="${label}" title="${label}" ${attrs}>${close ? CLOSE_ICON : CH_L}</button>`;
 }
-$('#help-close').outerHTML = flowButton('close', 'id="help-close"');
-const reminderClose = $('#push-reminder-form [formmethod=dialog]');
-reminderClose.outerHTML = flowButton('close', 'id="push-reminder-close"');
-const reminderTitle = $('#push-reminder-heading');
-reminderTitle.insertAdjacentHTML('beforebegin', '<header class="flow-head"></header>');
-reminderTitle.previousElementSibling.append(reminderTitle, $('#push-reminder-close'));
+
+function actionDialog({id, titleId, title, description = '', actions}) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'help-sheet action-confirm-sheet';
+  if (id) dialog.id = id;
+  dialog.setAttribute('aria-labelledby', titleId);
+  dialog.innerHTML = `<form method="dialog">
+    <h2 id="${titleId}">${title}</h2>
+    ${description}
+    <div class="bar">${actions}</div>
+  </form>`;
+  return dialog;
+}
+
+$('#help-close-slot').outerHTML = flowButton('close', 'id="help-close"');
+$('#push-reminder-close-slot').outerHTML = flowButton('close', 'id="push-reminder-close"');
+$('#note-sync-close-slot').outerHTML = flowButton('close', 'id="note-sync-close" autofocus');
 const FOLDER_ICO = '<svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>';   // цвет — от темы (--accent)
 const VICO = {
   export: '<svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>',
@@ -8459,7 +8545,7 @@ function renderRail() {
   const virt = (id, ico, n, label = VIRTUAL[id]) => `<button class="sec virt" data-sec="${id}" aria-current="${S.section === id}"><span class="ico" aria-hidden="true">${ico}</span><span class="name">${label}</span>${n != null ? `<span class="n">${n}</span>` : ''}</button>`;
   const groupedHome = (homeOn() || deskTiles()) && !tileFlatOn();
   const ed = !!(S.secSheet && S.secSheet.edit && S.canWrite);
-  const rows = [`<div class="sheet-head"><b>${tt('rail.label')}</b>${S.canWrite ? `<button class="btn ${ed ? 'primary' : ''}" type="button" id="secs-edit">${tt(ed ? 'btn.done' : 'btn.edit')}</button>` : ''}${flowButton('close', 'id="secs-close"')}</div>`,
+  const rows = [`<header class="sheet-head flow-head"><h2 class="flow-title">${tt('rail.label')}</h2>${flowButton('close', 'id="secs-close"')}${S.canWrite ? `<div class="flow-head-actions"><button class="btn ${ed ? 'primary' : ''}" type="button" id="secs-edit">${tt(ed ? 'btn.done' : 'btn.edit')}</button></div>` : ''}</header>`,
     groupedHome ? virt('all', VICO.all, null, tt('chips.tree')) : virt('all', VICO.all, S.notes.size),
     virt('fav', VICO.fav, favN), virt('recent', VICO.recent, null), `<h4 data-drop-root="1" title="${tt('tree.root.title')}">${tt('rail.label')}</h4>`];
   const hiddenUnder = new Set();
@@ -8987,7 +9073,7 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-addt
 function renderRailTiles() {
   const rq = reviewQueue(), ctx = railCtx(), atTop = ctx === homeRoot();
   const sec = ctx ? S.sections.get(ctx) : null, list = kids(ctx);
-  const html = `<div class="rail-tiles">${atTop ? trainBarHtml(rq.due.length + rq.fresh.length, answeredToday()) + homeLinksHtml(true) : `<div class="rail-up"${scAttr(ctx)}><button class="home-up" data-rail-up="1" aria-label="${tt('home.up')}" title="${tt('home.up')}">${CH_L}</button><button class="ttl-up${S.section === ctx ? ' cur' : ''}" data-sec="${esc(ctx)}">${esc(sec?.title || '')}</button></div>`}`
+  const html = `<div class="rail-tiles">${atTop ? trainBarHtml(rq.due.length + rq.fresh.length, answeredToday()) + homeLinksHtml(true) : `<div class="rail-up"${scAttr(ctx)}>${flowButton('up', 'data-rail-up="1"')}<button class="ttl-up${S.section === ctx ? ' cur' : ''}" data-sec="${esc(ctx)}">${esc(sec?.title || '')}</button></div>`}`
     + tileUpZone(ctx) + (list.length || S.canWrite ? `<div class="tiles">${list.map(x => secTileHtml(x, rq, false)).join('')}${S.canWrite ? (atTop ? addTopTile() : addSubTile(ctx)) : ''}</div>` : '') + `</div>`;
   if (html === railTileMarkup) return;
   // Keep the native drag source and target connected until the pointer is released.
@@ -9087,7 +9173,7 @@ function renderHome(cl) {
   const lh = $('.list-head');
   if (sid && !atHome && colorSecsOn() && secColor(sid)) lh.setAttribute('data-sc', secColor(sid)); else lh.removeAttribute('data-sc');   // «Цветные разделы» выключены — шапка без цвета (15.11)
   const ttl = atHome ? tt(flat ? 'list.all' : desk ? 'nav.lib' : 'rail.label') + (S.tag ? ` · #${S.tag}` : '') : (virt ? VIRTUAL[S.section] : (sec?.title || '') + (spacesList().some(z => z.root === sid) ? ' 👥' : '')) + (S.tag ? ` · #${S.tag}` : '');
-  $('#list-title').innerHTML = atHome ? esc(ttl) : desk ? `<button class="ttl-up" id="ttl-up" title="${tt('home.up')}">${esc(ttl)}</button>` : `<button class="home-up" id="home-up" aria-label="${tt('home.up')}" title="${tt('home.up')}">${CH_L}</button><button class="ttl-up" id="ttl-up" title="${tt('home.up')}">${esc(ttl)}</button>`;
+  $('#list-title').innerHTML = atHome ? esc(ttl) : desk ? `<button class="ttl-up" id="ttl-up" title="${tt('home.up')}">${esc(ttl)}</button>` : `${flowButton('up', 'id="home-up"')}<button class="ttl-up" id="ttl-up" title="${tt('home.up')}">${esc(ttl)}</button>`;
   $('#list-count').textContent = trash ? all.length + branches.length : flat ? all.length : desk ? notesAll.length : atHome ? S.notes.size : secStats(sid, rq).notes;
   const deskSwitch = $('#desk-home-all');
   deskSwitch.hidden = !desk || virt || !!S.tag || sel || first;
@@ -15689,7 +15775,7 @@ function templateSheet(title, anchor) {
   const root = document.createElement('div');
   root.id = 'tpl-overlay'; root.className = 'help-overlay tpl-picker';
   root.innerHTML = `<div class="help-sheet tpl-sheet" role="dialog" aria-modal="true">
-    <div class="tpl-heading">${flowButton('back', 'data-tpl-back')}<h2 id="tpl-heading"></h2><button class="btn primary" type="button" data-tpl-all hidden>${tt('tpl.all')}</button>${flowButton('close', 'data-tpl-close')}</div>
+    <header class="tpl-heading flow-head">${flowButton('back', 'data-tpl-back')}<h2 class="flow-title" id="tpl-heading"></h2>${flowButton('close', 'data-tpl-close')}<div class="flow-head-actions"><button class="btn primary" type="button" data-tpl-all hidden>${tt('tpl.all')}</button></div></header>
     <div class="tpl-list"></div><p class="hint" role="status"></p>
     <div class="bar tpl-footer"></div>
   </div>`;
@@ -15703,7 +15789,6 @@ function templateSheet(title, anchor) {
   function screen(heading = title, onReturn, {quick = false, showCreate = false, confirm = false} = {}) {
     sheet.setAttribute('aria-label', heading);
     h2.textContent = heading;
-    h2.hidden = quick;
     all.hidden = !quick;
     h2.parentElement.querySelector('[data-tpl-new]')?.remove();
     if (showCreate) all.insertAdjacentHTML('beforebegin', `<button class="btn" type="button" data-tpl-new>${tt('tpl.create')}</button>`);
@@ -19784,7 +19869,7 @@ function showPlanTerms(link) {
   ov.id = 'plan-terms'; ov.className = 'help-overlay plan-terms';
   ov.dataset.source = link.id;
   ov.innerHTML = `<section class="help-sheet" role="dialog" aria-modal="true" aria-labelledby="plan-terms-title">
-    <div class="help-head flow-head">${flowButton('back', 'id="plan-terms-back"')}<h2 id="plan-terms-title">${tt('plan.pro.details')}</h2></div>
+    <div class="help-head flow-head">${flowButton('back', 'id="plan-terms-back"')}<h2 class="flow-title" id="plan-terms-title">${tt('plan.pro.details')}</h2></div>
     <div class="help-body" aria-busy="true">${tt('loading')}</div>
   </section>`;
   const back = ov.querySelector('#plan-terms-back'), body = ov.querySelector('.help-body');
@@ -20536,10 +20621,11 @@ function openSharePreview({token, key, trigger, readPreview, onUnavailable}) {
   const dialog = document.createElement('dialog');
   dialog.id = 'share-preview';
   dialog.setAttribute('aria-label', tt('share.preview'));
-  dialog.innerHTML = '<header class="share-preview-head">' + flowButton('back', 'id="share-preview-back"') +
+  dialog.innerHTML = '<header class="share-preview-head flow-head">' + flowButton('back', 'id="share-preview-back"') +
     '</header><div class="shared-reader"></div>' + sharedReaderFooter();
   const bar = dialog.querySelector('header'), brand = $('.top .brand').cloneNode(true);
   brand.querySelector('.brand-pro')?.remove();
+  brand.classList.add('flow-title');
   dialog.querySelectorAll('footer a').forEach(link => { link.target = '_blank'; link.rel = 'noopener noreferrer'; });
   bar.append(brand);
   const controller = new AbortController();
@@ -20715,7 +20801,7 @@ async function openShare(kind, id, anchor) {
         ${kind === 'section' ? '<div id="share-collab"></div>' : ''}`;
     if (!isForeign && !loaded && !busy) content = `<button type="button" class="btn" id="share-retry-state">${tt('btn.retry')}</button>`;
     ov.innerHTML = `<div class="help-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
-      <header class="flow-head"><h2 id="share-title">${title}</h2>${flowButton('close', 'id="share-done"')}</header>
+      <header class="flow-head"><h2 class="flow-title" id="share-title">${title}</h2>${flowButton('close', 'id="share-done"')}</header>
       ${content}
       <p class="hint u-m0" id="share-status" aria-live="polite">${esc(status || '')}</p>
       </div>`;
@@ -20876,7 +20962,7 @@ function openHistory(noteId, anchor = document.activeElement, returnView) {
   };
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet ver-sheet" role="dialog" aria-modal="true" aria-labelledby="ver-title">
-    <header class="ver-head">${flowButton('back', 'id="ver-back"')}<div class="ver-caption"><h2 id="ver-title">${tt('note.history')}</h2><span class="sub">${esc(noteTitle(n))}</span></div>${flowButton('close', 'id="ver-close"')}</header>
+    <header class="ver-head flow-head">${flowButton('back', 'id="ver-back"')}<div class="flow-title"><h2 id="ver-title">${tt('note.history')}</h2><span class="sub">${esc(noteTitle(n))}</span></div>${flowButton('close', 'id="ver-close"')}</header>
     <div class="ver-body"><nav class="ver-list" aria-label="${tt('ver.list')}"><p class="empty">${tt('loading')}</p></nav><section class="ver-view"></section></div></div>`;
   $('#ver-close').onclick = close;
   H.close = close;
@@ -21818,7 +21904,7 @@ function openStudyPlan() {
   const historyKey = crypto.randomUUID();
   dialog.className = 'note-sync-dialog';
   dialog.setAttribute('aria-labelledby', 'study-plan-title');
-  dialog.innerHTML = `<header class="flow-head"><h2 id="study-plan-title">${tt('study.open')}</h2>${flowButton('close', 'data-study-close')}</header>
+  dialog.innerHTML = `<header class="flow-head"><h2 class="flow-title" id="study-plan-title">${tt('study.open')}</h2>${flowButton('close', 'data-study-close')}</header>
     <form class="field study-plan-form">
       <fieldset><legend>${tt('rail.label')}</legend>
         <div class="study-plan-sections">
@@ -22197,14 +22283,12 @@ function startNoteTraining(note, anchor) {
   const start = () => startSession(cardsOf(note), 'free', tt('drill.one'));
   if (!S.train && trainingRestore?.uid === S.uid) restoreTraining();
   if (!S.train || S.train.done) { start(); return; }
-  const dialog = document.createElement('dialog');
-  dialog.className = 'help-sheet action-confirm-sheet';
-  dialog.setAttribute('aria-labelledby', 'training-switch-title');
-  dialog.innerHTML = `<form method="dialog">
-    <h2 id="training-switch-title">${tt('tr.resume.ask')}</h2>
-    <div class="bar"><button class="btn" value="new">${tt('tr.resume.new')}</button>
-      <button class="btn primary" value="resume" autofocus>${tt('tr.resume.continue')}</button></div>
-  </form>`;
+  const dialog = actionDialog({
+    titleId: 'training-switch-title',
+    title: tt('tr.resume.ask'),
+    actions: `<button class="btn" value="new">${tt('tr.resume.new')}</button>
+      <button class="btn primary" value="resume" autofocus>${tt('tr.resume.continue')}</button>`,
+  });
   dialog.addEventListener('close', () => {
     dialog.remove();
     if (dialog.returnValue === 'new') start();
@@ -23501,8 +23585,8 @@ function openFeedback(kind = 'bug', trigger) {
       <div class="fb-rating-options">${fbScores.map(n => `<label class="fb-rating-option"><input type="radio" name="fb-rating" value="${n}" aria-label="${tt('fb.rating.result', {n})}"><span aria-hidden="true">${VICO.fav}</span></label>`).join('')}</div>
       <button class="btn small" type="button" id="fb-rating-clear" hidden>${tt('fb.rating.clear')}</button>
     </fieldset>
-    <label for="fb-text">${tt('fb.message')}</label>
-    <textarea id="fb-text" maxlength="5000" aria-describedby="fb-status${window.NOTES_UPLOAD ? ' fb-shot-hint' : ''}"></textarea>
+    <div class="field"><label for="fb-text">${tt('fb.message')}</label>
+      <textarea id="fb-text" maxlength="5000" aria-describedby="fb-status${window.NOTES_UPLOAD ? ' fb-shot-hint' : ''}"></textarea></div>
     ${window.NOTES_UPLOAD ? `<p class="hint" id="fb-shot-hint">${tt('fb.shot.paste')}</p>` : ''}
     ${window.NOTES_UPLOAD ? `<div class="fb-shots" id="fb-shots"></div><div><button class="btn" type="button" id="fb-shot-add">${tt('fb.shot.add')}</button></div>` : ''}
     <p class="hint">${tt('fb.dlg.hint')}</p>
@@ -23592,6 +23676,10 @@ function openFeedback(kind = 'bug', trigger) {
     if (!busy) drawShots();
   };
   leaveFeedback = () => { if (!send.disabled) close(true); };
+  // WebKit может прокрутить форму при переносе фокуса до отпускания мыши.
+  cancel.onmousedown = e => {
+    if (e.button === 0) e.preventDefault();
+  };
   cancel.onclick = () => close(false);
   ov.onclick = e => {
     if (e.target === ov && !ta.value && !shots.length && !ratingValue()) leaveFeedback();
@@ -23727,7 +23815,7 @@ async function boot() {
       const note = act.get(H.id) || tr.get(H.id);
       if (!note) H.close();
       else {
-        $('#ver-ov .ver-caption .sub').textContent = noteTitle(note);
+        $('#ver-ov .ver-head .sub').textContent = noteTitle(note);
         renderVersion();
         loadHistory(H);
       }
