@@ -1241,7 +1241,10 @@ window.STR = {
   'push.devices.limit': 'Подключено восемь браузеров. Отключи один из списка, чтобы добавить этот',
   'push.devices.list': 'Подключённые браузеры',
   'push.devices.current': 'Этот браузер',
-  'push.devices.other': 'Браузер {id} ({provider})',
+  'push.devices.label': '{label} · {id}',
+  'push.devices.browser': 'Браузер',
+  'push.device.removed': 'Этот браузер отключён в другом сеансе. Можно подключить его снова',
+  'push.test.pause': 'Следующий тест через {n} {n|секунду|секунды|секунд}',
   'push.last.confirm': 'Это последний подключённый браузер. Запланированные напоминания не придут, если до их срока не подключить браузер. Отключить?',
   'push.device.first': 'Включи уведомления хотя бы на одном устройстве, чтобы сохранить напоминание',
   'push.save.wait': 'Сохраняем напоминание…',
@@ -1273,6 +1276,11 @@ window.STR = {
   'push.date.format': 'Введи дату в формате ДД.ММ.ГГГГ',
   'push.date.invalid': 'Такой даты нет. Проверь число, месяц и год',
   'push.time.format': 'Введи время в формате ЧЧ:ММ, от 00:00 до 23:59',
+  'push.time.repeated': 'Это время наступает дважды',
+  'push.time.first': 'Первый раз ({offset})',
+  'push.time.second': 'Второй раз ({offset})',
+  'push.reminder.save.conflict': 'В другом сеансе напоминание перенесли на {time}. Твоё время осталось в полях. Нажми «Сохранить» ещё раз, чтобы применить его',
+  'push.reminder.save.removed': 'В другом сеансе напоминание отменили. Нажми «Сохранить» ещё раз, чтобы создать его',
   'push.time.missing': 'Такого местного времени нет из-за перевода часов. Выбери другое время',
   'push.subscription.expired': 'Подписка истекла. Нажми «Включить», чтобы подключить браузер заново',
   'push.subscription.restart': 'Браузер сохранил старую подписку. Удали разрешение на уведомления для ReteNote в настройках браузера и подключись снова',
@@ -1334,6 +1342,9 @@ window.STR = {
   'pay.continue.note': 'Продолжить создание заметки',
   'renew.wait.on': 'Включаем автопродление…',
   'renew.wait.off': 'Отключаем автопродление…',
+  'renew.quote.changed': 'Цена или срок изменились. Проверь новые условия и подтверди согласие заново',
+  'renew.off.failed': 'Автопродление пока включено. Не удалось его отключить: {why}',
+  'renew.pending.many': 'Счета {invoices} уже отправлены в кассу. Списания ещё обрабатываются',
   'renew.pending': 'Счёт №{inv} отправлен в кассу. Списание ещё обрабатывается',
   'renew.failed': 'Списание по счёту №{inv} не прошло',
   'renew.retry': 'Следующая попытка — {date} около 10:00 по Москве',
@@ -1606,11 +1617,14 @@ window.STR = {
   'ann.link': 'Подробнее об объявлении',
   'ann.more': 'Ещё {n} {n|объявление|объявления|объявлений}',
   'ann.less': 'Свернуть объявления',
+  'ann.group': 'Объявления',
+  'ann.closing': 'Скрываем объявление…',
+  'ann.cached': 'Получено {time}. Проверим обновления при подключении',
   'ann.close.failed': 'Не удалось скрыть объявление. Попробуй ещё раз',
   'btn.later': 'Позже',
   'btn.ok': 'Понятно',
   'install.share': '«Поделиться»',
-  'install.done': 'Установка началась. Скоро {app} появится среди приложений',
+  'install.accepted': 'Ждём подтверждения установки от браузера…',
   'install.public.title': 'ReteNote всегда под рукой',
   'install.public.body': 'Установи ReteNote как приложение и открывай свои заметки одним нажатием, без поиска сайта в браузере',
   'install.ios.guest': 'После установки локальные заметки могут остаться только в Safari. Сохрани ZIP сейчас и загрузи его в настройках установленного приложения',
@@ -1725,6 +1739,7 @@ window.STR = {
   'orph.failed': 'Не получилось проверить: {why}',
   'orph.deleting': 'Удаляю… {n} из {total}',
   'orph.deleted': 'Удалено: {n}',
+  'orph.deleted.used': 'Оставлено файлов с новыми ссылками: {n}',
   'orph.deleted.some': 'Удалено: {n}, не получилось: {failed}',
   'gh.ok': 'Готово: изображения будут загружаться в {repo}, ветка {branch}',
   'gh.how.1': 'GitHub → аватар справа вверху → <b>Settings</b> → внизу слева <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>',
@@ -1734,6 +1749,12 @@ window.STR = {
   'gh.how.5': 'Справа от появившейся строки <b>Contents</b> смени <b>Read-only</b> на <b>Read and write</b>. <b>Metadata: Read-only</b> GitHub добавит сам — так и надо, больше ничего не нужно',
   'gh.how.6': '<b>Generate token</b>, скопируй токен (начинается на <code>github_pat_</code>) и вставь в поле «Токен» выше. Потом его уже не показать — если потеряешь, просто выпусти новый',
   'gh.need': 'Укажи репозиторий и токен',
+  'gh.destination.changed': 'Хранилище изменилось. Изображение пока осталось на устройстве',
+  'gh.pending': '{n} {n|изображение ждёт|изображения ждут|изображений ждут} подключения исходного хранилища. Подключи его заново или выбери текущее хранилище',
+  'gh.pending.move': 'Загрузить в {repo} · {branch}',
+  'gh.changed.fields': 'Проверили {repo} · {branch}. Чтобы применить новые значения, проверь их ещё раз',
+  'gh.changed.config': 'Подключение изменилось во время проверки. Проверь текущие настройки',
+  'gh.write.failed': 'Не удалось сохранить подключение в браузере',
   'gh.checking': 'Проверяю…',
   'gh.err.401.long': 'GitHub не принял токен. Проверь, что он скопирован целиком и не истёк',
   'gh.err.404': 'Репозиторий не найден или токену не дан к нему доступ',
@@ -1933,16 +1954,20 @@ window.STR = {
   'fb.mine.loading': 'Загружаем обращения…',
   'fb.mine.empty': 'Обращений пока нет',
   'fb.mine.failed': 'Не удалось обновить историю обращений',
+  'fb.less': 'Свернуть сообщение',
+  'fb.hidden': 'Скрытые обращения ({n})',
+  'fb.history.more': 'Показать более ранние обращения',
+  'fb.del.updated': 'К обращению добавился новый ответ. Оно осталось в списке',
   'fb.restore.failed': 'Не удалось вернуть обращение',
   'fb.dlg': 'Обратная связь',
   'fb.dlg.kind': 'Тип сообщения',
   'fb.dlg.hint': 'Вместе с текстом уйдут: экран приложения, размер экрана и браузер. Содержимое заметок не отправляется',
   'fb.send': 'Отправить',
   'fb.shot.add': 'Приложить скриншот',
-  'fb.shot.del': 'Убрать скриншот',
+  'fb.shot.del': 'Убрать скриншот {n}',
   'fb.shot.max': 'Можно приложить не больше {n} изображений',
   'fb.shot.up': 'Загружаю скриншоты…',
-  'fb.shot.open': 'Открыть скриншот',
+  'fb.shot.open': 'Открыть скриншот {n}',
   'fb.shot.paste': 'Скриншот можно вставить сюда же (Ctrl+V) или перетащить',
   'fb.ph.bug': 'Что случилось и что ты делал перед этим? Чем подробнее, тем быстрее сможем поправить',
   'fb.ph.idea': 'Чего не хватает или что сделать удобнее?',
@@ -1952,7 +1977,8 @@ window.STR = {
   'fb.rating.result': '{n} из 5',
   'fb.review.empty': 'Выбери оценку или напиши отзыв',
   'fb.sending': 'Отправляю…',
-  'fb.sent': 'Спасибо! Отзыв отправлен — ответ придёт в «Настройки → Обратная связь» и на почту',
+  'fb.sent': 'Спасибо! Сообщение отправлено. Ответ появится в разделе «Обратная связь»',
+  'fb.sent.email': 'Спасибо! Сообщение отправлено. Ответ появится в разделе «Обратная связь» и может прийти на почту',
   'fb.failed': 'Не отправилось: {why}',
   'boot.nodb': 'Не удалось подключиться к хранилищу заметок. Проверь интернет и обнови страницу',
 
@@ -2622,7 +2648,7 @@ window.STR = {
   'adm.zakryto_bez_otveta': '· закрыто без ответа',
   'adm.bez_temy': '(без темы)',
   'adm.vlozheniya_v_pochtovom_yaschike': ' — вложения в почтовом ящике',
-  'adm.otkryt_skrinshot': 'Открыть скриншот',
+  'adm.otkryt_skrinshot': 'Открыть скриншот {n}',
   'adm.skrinshot': 'скриншот',
   'adm.podrobnosti': 'Подробности: ',
   'adm.ekran': 'экран ',
@@ -3279,7 +3305,7 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:100%;margin-inline-start:auto}
 .backup-actions .btn{min-height:44px}
 .ann-bar{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}.ann-bar[hidden]{display:none}
-.ann-bar .backup-bar{margin:0;position:relative;padding-right:56px}.ann-bar .backup-bar p{min-width:0;overflow-wrap:anywhere}.ann-bar .ann-more{align-self:flex-end}
+#ann-bar{max-height:min(28dvh,15rem);overflow:auto;overscroll-behavior:contain}.ann-bar .backup-bar{flex:none;margin:0;position:relative;padding-right:56px}.ann-bar .backup-bar p{min-width:0;overflow-wrap:anywhere}.ann-bar .ann-more{flex:none;align-self:flex-end}.ann-bar .ann-cache-age{margin:0;color:var(--muted);font-size:var(--small,13px)}
 .ann-bar .backup-bar.maint{background:color-mix(in oklab,var(--tc-orange) 14%,var(--bg,transparent));box-shadow:inset 4px 0 0 var(--tc-orange)}
 .ann-bar .backup-bar.important{box-shadow:inset 4px 0 0 var(--accent)}
 .ann-bar .ann-kind{display:block;font-weight:600;margin-bottom:2px}.ann-bar .backup-bar.maint .ann-kind{color:var(--tc-orange)}
@@ -4015,7 +4041,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .train-plus .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px;margin-left:4px}
 .fb-mine{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .fb-mine summary{cursor:pointer;font-weight:600;font-size:14px}
-.fb-item{border:1px solid var(--line);border-radius:var(--rad-l);padding:10px 12px;margin-top:10px;background:var(--bg);position:relative}
+.fb-item,.fb-hidden-item{border:1px solid var(--line);border-radius:var(--rad-l);padding:10px 12px;margin-top:10px;background:var(--bg);position:relative}
 .fb-del{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:var(--rad-m);background:none;color:var(--faint);font-size:14px;cursor:pointer}
 .fb-del:hover{background:var(--accent-soft);color:var(--ink)}.fb-item>.fb-meta:first-of-type{padding-right:28px}
 .fb-meta{font-size:12px;color:var(--muted)}
@@ -4185,7 +4211,7 @@ body.sheet-open{overflow:hidden}
 .fb-shots{display:flex;flex-wrap:wrap;gap:8px}
 .fb-shots:empty{display:none}
 .fb-shot{position:relative;display:block;width:72px;height:72px;border-radius:var(--rad-m);overflow:hidden;border:1px solid var(--line-strong);background:var(--bg)}
-.fb-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.fb-shot-link{display:block;width:100%;height:100%}.fb-shot-link:focus-visible{outline-offset:-3px}.fb-shot img{width:100%;height:100%;object-fit:cover;display:block}
 .fb-shot button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;padding:0;background:var(--ink);color:var(--bg);font-size:14px;line-height:22px;cursor:pointer}
 .fb-item .fb-shots{margin-top:6px}
 .fb-sheet .seg{align-self:flex-start}
@@ -4844,7 +4870,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
         <div class="list-tools"><button class="btn icon-btn" id="sort-btn" title="Сортировка" aria-label="Сортировка" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M4.5 2.5v11M2 11l2.5 2.5L7 11M11.5 13.5v-11M9 5l2.5-2.5L14 5"/></svg></button><button class="btn icon-btn" id="tags-btn" hidden aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M6.2 2.5L5 13.5M11 2.5l-1.2 11M2.5 6h11M2.2 10h11"/></svg></button><button class="btn icon-btn" id="read-all" title="Читать все заметки списка подряд, одной статьёй" aria-label="Читать подряд"><svg viewBox="0 0 16 16"><path d="M8 3.5C6.5 2.5 4 2.2 1.5 2.5v10c2.5-.3 5 0 6.5 1 1.5-1 4-1.3 6.5-1v-10C12 2.2 9.5 2.5 8 3.5zM8 3.5v10"/></svg><span>Подряд</span></button><button class="btn icon-btn" id="select-btn" title="Выбрать несколько заметок" aria-label="Выбрать" aria-pressed="false"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 8.2l2 2 4-4.4"/></svg><span>Выбрать</span></button></div>
         <div class="list-actions"><button class="btn" type="button" id="desk-home-all" aria-controls="items" hidden></button><div class="note-actions" id="list-note-actions"><button class="btn quick-voice" type="button" id="voice-quick" title="Быстрая аудиозапись" aria-label="Быстрая аудиозапись" aria-haspopup="dialog" hidden></button><div class="note-split list-split"><button class="btn primary" id="new-note" title="+ Заметка">+ Заметка</button><button class="btn primary tpl-arrow" type="button" id="template-new" title="Варианты создания заметки" aria-label="Варианты создания заметки" aria-haspopup="dialog" hidden></button></div></div></div>
       </div>
-      <div class="ann-bar" id="ann-bar" role="status" hidden></div>
+      <div class="ann-bar" id="ann-bar" role="status" aria-label="Объявления" tabindex="0" hidden></div>
       <div class="backup-bar" id="debug-notice" role="status" hidden>
         <p><b>Тестовое уведомление</b></p>
         <div class="bar"><button class="btn" id="dbg-notice-close" type="button">Закрыть</button></div>
@@ -4897,6 +4923,9 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
         </div>
       </div>
     </div>
+    <label class="field" id="push-reminder-occurrence" hidden>
+      <span class="lbl">Это время наступает дважды</span><select class="ctl" id="push-reminder-offset"></select>
+    </label>
     <p class="hint" id="push-reminder-status" role="status" tabindex="-1"></p>
     <div class="bar">
       <button class="btn primary" id="push-reminder-save" type="submit">Сохранить</button>
@@ -6094,6 +6123,8 @@ function ghGuess() {
   return `${h[1]}/${seg && !/\.html?$/.test(seg) ? seg : h[1] + '.github.io'}`;
 }
 function ghConf() { const c = store.get('gh', {}); return { repo: c.repo || ghGuess(), branch: c.branch || 'main', token: c.token || '' }; }
+const sameGhDestination = (a, b) => typeof a?.repo === 'string' && typeof b?.repo === 'string' &&
+  a.repo.toLowerCase() === b.repo.toLowerCase() && a.branch === b.branch;
 const ghReady = () => { const c = ghConf(); return !!(window.NOTES_STANDALONE && c.token && c.repo); };
 // куда загружать изображения: хранилище сборки (публичная версия: window.NOTES_UPLOAD) или GitHub по токену (личная)
 const uploadReady = () => !!window.NOTES_UPLOAD || ghReady();
@@ -6104,16 +6135,44 @@ function prepVisTasks(root) {
     const nx = cb.nextSibling; cb.remove(); if (nx && nx.nodeType === 3) nx.nodeValue = nx.nodeValue.replace(/^\s+/, '');
   });
 }
+function ghImageUrl({repo, branch}, path) {
+  return `https://raw.githubusercontent.com/${repo}/${branch.split('/').map(encodeURIComponent).join('/')}/${path.split('/').map(encodeURIComponent).join('/')}`;
+}
+const ghImageLink = (gh, path) => ghImageUrl(gh, path) + '?mynotes=1';
+function legacyImageSource() {
+  const saved = S.settings.ghLegacySource;
+  return typeof saved?.repo === 'string' && /^[\w.-]+\/[\w.-]+$/.test(saved.repo) && typeof saved.branch === 'string' && saved.branch
+    ? saved : ghConf();
+}
 function githubImageSource(src) {
   if (!/^img\//.test(src)) return '';
-  const {repo, branch} = ghConf();
-  return repo ? `https://raw.githubusercontent.com/${repo}/${branch}/${src}` : '';
+  const gh = legacyImageSource();
+  return gh.repo ? ghImageUrl(gh, 'img/') + src.slice(4) : '';
+}
+function ownGitHubImage(src) {
+  if (/^img\//.test(src)) return true;
+  try {
+    const url = new URL(src);
+    return url.origin === 'https://raw.githubusercontent.com' && url.searchParams.get('mynotes') === '1' && url.pathname.includes('/img/');
+  } catch { return false; }
+}
+function githubPagesImage(src) {
+  const repo = ghGuess();
+  if (!repo || !ownGitHubImage(src) || !src.startsWith('https://')) return '';
+  const url = new URL(src), prefix = '/' + repo.toLowerCase() + '/';
+  if (!url.pathname.toLowerCase().startsWith(prefix)) return '';
+  const index = url.pathname.lastIndexOf('/img/');
+  return index >= prefix.length ? url.pathname.slice(index + 1) : '';
 }
 function fixImgs(root, retryOnError = true) {
   root.querySelectorAll('img').forEach(img => {
     const orig = img.dataset.src || img.getAttribute('src') || '';
     if (localImages[orig]) { img.dataset.src = orig; img.src = localImages[orig]; return; }
-    const fallback = retryOnError && githubImageSource(orig);
+    const fallback = retryOnError && (githubImageSource(orig) || githubPagesImage(orig));
+    if (fallback && /^img\//.test(orig) && S.settings.ghLegacySource && !sameGhDestination(S.settings.ghLegacySource, ghConf())) {
+      img.dataset.src = orig; img.src = fallback;
+      return;
+    }
     if (fallback) img.onerror = () => {
       if (img.dataset.rawTried) return; img.dataset.rawTried = '1'; img.dataset.src = orig;
       img.src = fallback;
@@ -6179,12 +6238,11 @@ async function compressImage(file, strict) {
   } catch { return file; }
 }
 const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
-async function ghPut(path, blob, message) {
-  const gh = ghConf();
-  const r = await fetch(`https://api.github.com/repos/${gh.repo}/contents/${path}`, {
-    method: 'PUT',
-    headers: { Authorization: `Bearer ${gh.token}`, Accept: 'application/vnd.github+json' },
-    body: JSON.stringify({ message, content: await blobB64(blob), branch: gh.branch }),
+async function ghPut(path, blob, message, gh = ghConf()) {
+  const content = await blobB64(blob), current = ghConf();
+  if (!sameGhDestination(gh, current) || !current.token) throw Object.assign(new Error(tt('gh.destination.changed')), { net: true });
+  const r = await ghRequest(current, '/contents/' + path.split('/').map(encodeURIComponent).join('/'), {
+    method: 'PUT', body: JSON.stringify({ message, content, branch: gh.branch }),
   });
   if (!r.ok) {
     const why = r.status === 401 ? tt('gh.err.token') : r.status === 403 || r.status === 404 ? tt('gh.err.access') : r.status === 422 ? tt('gh.err.rejected') : tt('gh.err.status', { status: r.status });
@@ -6328,6 +6386,7 @@ async function prepareImageUpload(file, selected) {
   }
   toast(tt('img.loading'));
   let blob;
+  const gh = window.NOTES_UPLOAD ? null : ghConf();
   try {
     blob = original ? file : await compressImage(file, true);
     if (original) {
@@ -6336,11 +6395,11 @@ async function prepareImageUpload(file, selected) {
     }
     if (window.NOTES_UPLOAD && !original && blob.size > IMG_MAX_BYTES) throw new Error(tt('img.big', {mb: IMG_MAX_BYTES / 1048576}));
     if (planBlocks('bytes', blob.size)) return null;
-    return {path: await uploadBlob(blob, original), blob};
+    return {path: await uploadBlob(blob, original, gh), blob};
   } catch (err) {
     if (blob && netLike(err)) {
       const path = 'uploading-' + Math.random().toString(36).slice(2, 10);
-      if (await imgqPut(path, {blob, original, uid: S.uid || '', at: Date.now()})) {
+      if (await imgqPut(path, {blob, original, uid: S.uid || '', at: Date.now(), gh: gh && {repo: gh.repo, branch: gh.branch}})) {
         if (err?.guest && S.plan?.usage) S.plan.usage.bytes += blob.size;
         return {path, blob, queued: true, guest: err?.guest};
       }
@@ -6351,9 +6410,9 @@ async function prepareImageUpload(file, selected) {
     return null;
   }
 }
-async function uploadBlob(blob, original = false) {
+async function uploadBlob(blob, original = false, gh = ghConf()) {
   if (window.NOTES_UPLOAD) { const p = await window.NOTES_UPLOAD(blob, newImgPath(blob).slice(4), { original }); if (S.plan?.usage) S.plan.usage.bytes += blob.size; return p; }
-  const p = newImgPath(blob); await ghPut(p, blob, `Add ${p} (MyNotes)`); return p;
+  const path = newImgPath(blob); await ghPut(path, blob, `Add ${path} (MyNotes)`, gh); return ghImageLink(gh, path);
 }
 function attachmentPosition(E) {
   const visual = E.pane === 'vis' && $('#ed-prev');
@@ -6535,11 +6594,13 @@ function imgqUsed(key) {
   if (tempSession()) return false;
   try { return Object.keys(localStorage).some(k => k.startsWith('aw.draft') && (localStorage.getItem(k) || '').includes(key)); } catch { return false; }
 }
-let imgqBusy = false, imgqT = 0;
+let imgqBusy = false, imgqAgain = false, imgqT = 0;
 function imgqSoon(ms = 60000) { clearTimeout(imgqT); imgqT = setTimeout(imgqRun, ms); }
 async function imgqRun() {
-  if (imgqBusy || !S.db || !S.loaded.notes) return;
+  if (!S.db || !S.loaded.notes) return;
+  if (imgqBusy) { imgqAgain = true; return; }
   imgqBusy = true; let left = 0, full = 0, needsPro = 0, done = 0;
+  const blocked = [];
   try {
     const all = ((await imgqAll()) || []).filter(([, rec]) => !(rec.uid && S.uid && rec.uid !== S.uid));   // чужой аккаунт на этом устройстве — не трогаем
     let shown = false;   // сначала показать все отложенные изображения на этом устройстве (после перезагрузки страницы) — загрузка может и не пройти
@@ -6551,8 +6612,13 @@ async function imgqRun() {
     }
     for (const [key, rec] of all) {
       if (!imgqUsed(key)) { if (Date.now() - rec.at > 7 * 86400e3) await imgqDel(key); else left++; continue; }
+      const github = !window.NOTES_UPLOAD, gh = ghConf();
+      if (github && (!gh.token || !sameGhDestination(rec.gh, gh))) {
+        blocked.push({key, source: rec.gh, at: rec.at, changed: rec.ghRedirectedAt});
+        continue;
+      }
       let path;
-      try { path = await uploadBlob(rec.blob, !!rec.original); }
+      try { path = await uploadBlob(rec.blob, !!rec.original, gh); }
       catch (e) {
         left++;
         if (e?.limit === 'limit_original') { needsPro++; continue; }
@@ -6577,14 +6643,48 @@ async function imgqRun() {
     }
   } finally {
     imgqBusy = false;
-    if ((S.imgqFull || 0) !== full || (S.imgqNeedsPro || 0) !== needsPro) { S.imgqFull = full; S.imgqNeedsPro = needsPro; renderImgqBar(); }
-    if (left) imgqSoon(full || needsPro ? 600000 : undefined);   // места нет — не дёргаем сервер каждую минуту: раз в 10 минут и когда тариф обновился (loadPlan)
+    const changed = JSON.stringify(S.imgqDestinations || []) !== JSON.stringify(blocked);
+    S.imgqDestinations = blocked;
+    if (changed || (S.imgqFull || 0) !== full || (S.imgqNeedsPro || 0) !== needsPro) {
+      S.imgqFull = full; S.imgqNeedsPro = needsPro; renderImgqBar();
+    }
+    if (imgqAgain) { imgqAgain = false; imgqSoon(20); }
+    else if (left) imgqSoon(full || needsPro ? 600000 : undefined);   // места нет — не дёргаем сервер каждую минуту: раз в 10 минут и когда тариф обновился (loadPlan)
   }
 }
 // изображения ждут на устройстве, а в аккаунте для них нет места (вставлены без входа или без связи): сказать об этом, иначе они
 // молча остаются только здесь
 function renderImgqBar() {
   const bar = $('#imgq-bar'); if (!bar) return;
+  if (!window.NOTES_UPLOAD && S.imgqDestinations?.length) {
+    const current = ghConf(), count = S.imgqDestinations.length;
+    const sources = [...new Set(S.imgqDestinations.flatMap(({source}) => source?.repo ? [source.repo + ' · ' + source.branch] : []))];
+    bar.hidden = false;
+    bar.innerHTML = `<p>${tt('gh.pending', {n: count})}</p>${sources.length ? `<p class="notice-caption">${esc(sources.join(', '))}</p>` : ''}<div class="bar"><button class="btn" type="button" id="imgq-settings">${tt('gh.title')}</button>
+      ${current.token ? `<button class="btn primary" type="button" id="imgq-redir">${tt('gh.pending.move', {repo: esc(current.repo), branch: esc(current.branch)})}</button>` : ''}</div>`;
+    $('#imgq-settings').onclick = () => {
+      S.ghOpen = true; setMode('prog');
+      const panel = $('#gh-panel');
+      if (panel) { panel.open = true; panel.querySelector('summary').focus(); }
+    };
+    const redirect = $('#imgq-redir');
+    if (redirect) redirect.onclick = async () => {
+      if (!sameGhDestination(current, ghConf())) { renderImgqBar(); return; }
+      redirect.disabled = true;
+      await imgqTx('readwrite', storage => {
+        for (const {key, at, changed} of S.imgqDestinations) {
+          const request = storage.get(key);
+          request.onsuccess = () => {
+            const item = request.result;
+            if (item?.at === at && item.ghRedirectedAt === changed && imgqUsed(key))
+              storage.put({...item, gh: {repo: current.repo, branch: current.branch}, ghRedirectedAt: Date.now()}, key);
+          };
+        }
+      });
+      await imgqRun(); renderImgqBar();
+    };
+    return;
+  }
   const n = S.imgqFull || 0, needsPro = S.imgqNeedsPro || 0, sn = store.get('imgqBar', {}), on = (n > 0 || needsPro > 0) && !(sn.snooze && sn.snooze > today());
   bar.hidden = !on;
   bar.innerHTML = on ? `<p>${n ? tt('img.full.bar', { n }) : tt('img.original.pending')}</p><div class="bar"><button class="btn primary" type="button" id="imgq-bar-what">${tt('img.full.what')}</button><button class="btn" type="button" id="imgq-bar-later">${tt('btn.later')}</button></div>` : '';
@@ -9343,10 +9443,25 @@ function ghPanelHtml() {
   </details>`;
 }
 /* unused images: files in img/ that no note (including the trash) links to */
-function usedImagePaths(notes) {
+function usedImagePaths(notes, gh) {
   const used = new Set();
-  for (const n of notes) {
-    for (const m of (n.body || '').matchAll(/img\/[^\s)"'<>\]]+/g)) { used.add(m[0]); try { used.add(decodeURIComponent(m[0])); } catch {} }
+  const rawRoot = gh.branch + '/img/';
+  for (const note of notes) {
+    for (const match of (note.body || '').matchAll(/(?:https:\/\/raw\.githubusercontent\.com\/[^\s)"'<>\]]+|img\/[^\s)"'<>\]]+)/g)) {
+      let ref = match[0].split(/[?#]/, 1)[0];
+      if (ref.startsWith('https:')) {
+        // Репозиторий нечувствителен к регистру, ветка и путь — чувствительны.
+        const prefix = 'https://raw.githubusercontent.com/' + gh.repo + '/';
+        if (ref.slice(0, prefix.length).toLowerCase() !== prefix.toLowerCase()) continue;
+        try { ref = decodeURIComponent(ref.slice(prefix.length)); } catch { continue; }
+        if (ref.startsWith('refs/heads/')) ref = ref.slice('refs/heads/'.length);
+        if (!ref.startsWith(rawRoot)) continue;
+        ref = 'img/' + ref.slice(rawRoot.length);
+      } else {
+        try { ref = decodeURIComponent(ref); } catch {}
+      }
+      used.add(ref);
+    }
   }
   return used;
 }
@@ -9395,17 +9510,34 @@ async function checkGhBranch(gh) {
   if (branch.status === 404) throw new Error(tt('gh.err.branch'));
   if (!branch.ok) throw new Error(tt('gh.err.http', {status: branch.status}));
 }
-async function freshImageReferences() {
+async function freshImageReferences(gh) {
+  const uid = S.uid;
   let snapshot;
   try { snapshot = await S.db.collection('notes').get({source: 'server'}); }
   catch { throw new Error(tt('orph.stale')); }
-  if (snapshot.metadata?.fromCache || !navigator.onLine) throw new Error(tt('orph.stale'));
-  return usedImagePaths([...snapshot.docs.map(d => d.data()), ...S.notes.values(), ...S.trash.values()]);
+  if (snapshot.metadata?.fromCache || !navigator.onLine || uid !== S.uid) throw new Error(tt('orph.stale'));
+  const current = [S.editing?.draft, S.editing?.base, S.train?.edit, {body: $('#ed-body')?.value || $('#te-body')?.value}];
+  const visual = $('#ed-prev');
+  if (S.editing && visual?.isContentEditable) current.push({body: htmlToMd(visual)});
+  for (const key of protectedDrafts?.keys() || []) current.push(protectedDrafts.get(key));
+  if (!tempSession()) {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith('aw.draft.')) continue;
+      const draft = store.get(key.slice(3), null);
+      if (draft) current.push(draft);
+    }
+  }
+  return usedImagePaths([...snapshot.docs.map(d => d.data()), ...S.notes.values(), ...S.trash.values(), ...current.filter(Boolean)], gh);
 }
 function paintOrphans(focus) {
-  if (S.mode !== 'prog') return;
-  renderProg();
-  if (focus) ($(focus) || $('#orph-status'))?.focus({preventScroll: true});
+  const panel = $('#orph-status');
+  if (!panel) return;
+  const active = document.activeElement;
+  const ownFocus = panel.contains(active);
+  const selector = active.id ? '#' + CSS.escape(active.id) : active.dataset.orph ? '[data-orph="' + CSS.escape(active.dataset.orph) + '"]' : '';
+  panel.outerHTML = orphansHtml();
+  wireOrphanControls($('#gh-panel'));
+  if (ownFocus) ((focus || selector ? $(focus || selector) : null) || $('#orph-status'))?.focus({preventScroll: true});
 }
 async function scanOrphans() {
   if (S.orphans?.busy || S.orphans?.loading) return;
@@ -9421,7 +9553,7 @@ async function scanOrphans() {
       if (!Array.isArray(entries)) throw new Error(tt('gh.err.branch'));
       files = entries.filter(f => f.type === 'file');
     }
-    const used = await freshImageReferences();
+    const used = await freshImageReferences(gh);
     state.list = files.filter(f => !used.has(f.path)); state.total = files.length; state.sel = new Set();
   } catch (err) { state.error = tt('orph.failed', {why: err.message || err}); }
   finally {
@@ -9437,9 +9569,9 @@ async function deleteOrphans() {
   const selected = state.list.filter(f => state.sel.has(f.path));
   state.confirm = false; state.busy = true; state.progress = tt('orph.loading');
   paintOrphans('#orph-status');
-  let done = 0, failed = 0;
+  let done = 0, failed = 0, skipped = 0;
   try {
-    const used = await freshImageReferences();
+    const used = await freshImageReferences(gh);
     if (state !== S.orphans) return;
     if (selected.some(f => used.has(f.path))) {
       state.list = state.list.filter(f => !used.has(f.path));
@@ -9448,7 +9580,14 @@ async function deleteOrphans() {
       return;
     }
     for (const file of selected) {
-      state.progress = tt('orph.deleting', {n: done + failed + 1, total: selected.length}); paintOrphans();
+      state.progress = tt('orph.deleting', {n: done + failed + skipped + 1, total: selected.length}); paintOrphans();
+      const lastReferences = await freshImageReferences(gh);
+      if (state !== S.orphans || !sameGhDestination(gh, ghConf()) || gh.token !== ghConf().token) break;
+      if (lastReferences.has(file.path)) {
+        skipped++;
+        state.list = state.list.filter(f => f.path !== file.path); state.sel.delete(file.path);
+        continue;
+      }
       try {
         const response = await ghRequest(gh, '/contents/' + file.path.split('/').map(encodeURIComponent).join('/'), {
           method: 'DELETE', body: JSON.stringify({message: 'Remove unused ' + file.path + ' (MyNotes)', sha: file.sha, branch: gh.branch}),
@@ -9457,39 +9596,59 @@ async function deleteOrphans() {
         done++; state.list = state.list.filter(f => f.path !== file.path); state.sel.delete(file.path);
       } catch { failed++; }
     }
-    state.total -= done;
     state.progress = failed ? tt('orph.deleted.some', {n: done, failed}) : tt('orph.deleted', {n: done});
-  } catch (err) { state.progress = err.message; }
+    if (skipped) state.progress += '. ' + tt('orph.deleted.used', {n: skipped});
+  } catch (err) { state.progress = (done ? tt('orph.deleted', {n: done}) + '. ' : '') + err.message; }
   finally {
+    state.total -= done;
     state.busy = false;
     if (S.orphans === state) { paintOrphans(state.sel.size ? '#orph-del' : '#orph-scan'); toast(state.progress); }
   }
 }
+let ghRequestVersion = 0;
+const ghSettingsVersion = () => JSON.stringify(store.get('gh', {}));
 function wireGhForm(form, prefix, done) {
   const field = name => form.querySelector('#' + prefix + '-' + name);
+  const values = () => ['repo', 'branch', 'token'].map(key => field(key).value);
   const status = form.querySelector('[role="status"]');
   form.onsubmit = async e => {
     e.preventDefault();
-    const repo = field('repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
-    const selectedBranch = field('branch').value.trim(), token = field('token').value.trim();
+    const entered = values();
+    const [repo, selectedBranch, token] = entered.map(value => value.trim());
+    const normalized = repo.replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
     if (S.orphans?.busy) return;
-    if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) { status.textContent = tt('gh.need'); return; }
-    const button = form.querySelector('[type="submit"]');
+    if (!/^[\w.-]+\/[\w.-]+$/.test(normalized) || !token) { status.textContent = tt('gh.need'); return; }
+    const version = ++ghRequestVersion, previous = ghSettingsVersion(), saved = ghConf();
+    const uid = S.uid, button = form.querySelector('[type="submit"]');
+    const stillCurrent = () => version === ghRequestVersion && previous === ghSettingsVersion() && uid === S.uid && form.isConnected && !S.orphans?.busy;
+    const keepFocus = () => form.contains(document.activeElement) && [button, status].includes(document.activeElement);
+    const changed = () => values().some((value, i) => value !== entered[i]);
     button.disabled = true;
     status.textContent = tt('gh.checking'); status.focus({preventScroll: true});
     try {
-      const info = await checkGhRepository({repo, token});
+      const info = await checkGhRepository({repo: normalized, token});
       const branch = selectedBranch || info.default_branch || 'main';
-      await checkGhBranch({repo, branch, token});
-      if (!form.isConnected || S.orphans?.busy) return;
-      const saved = ghConf();
-      if (saved.repo !== repo || saved.branch !== branch || saved.token !== token) S.orphans = null;
-      store.set('gh', {repo, branch, token});
-      S.ghStatus = tt('gh.ok', {repo, branch});
-      done();
+      await checkGhBranch({repo: normalized, branch, token});
+      if (!stillCurrent() || changed()) {
+        status.textContent = tt(changed() ? 'gh.changed.fields' : 'gh.changed.config', {repo: normalized, branch});
+        return;
+      }
+      const next = {repo: normalized, branch, token};
+      if (!sameGhDestination(saved, next) && saved.repo && !S.settings.ghLegacySource) {
+        const legacy = {repo: saved.repo, branch: saved.branch};
+        const ok = await write(() => S.db.doc(`data/users/${uid}/settings`).set({ghLegacySource: legacy}, {merge: true}), '');
+        if (!ok) return;
+        if (!stillCurrent() || changed()) { status.textContent = tt('gh.changed.config'); return; }
+        S.settings.ghLegacySource = legacy;
+      }
+      if (!sameGhDestination(saved, next) || saved.token !== token) S.orphans = null;
+      if (!store.set('gh', {...next, revision: crypto.randomUUID()})) throw new Error(tt('gh.write.failed'));
+      S.ghStatus = tt('gh.ok', {repo: normalized, branch});
+      done(keepFocus());
+      imgqSoon(20);
     } catch (err) {
-      status.textContent = err.message || String(err);
-    } finally { button.disabled = false; if (form.isConnected) button.focus({preventScroll: true}); }
+      status.textContent = changed() ? tt('gh.changed.fields', {repo: normalized, branch: selectedBranch || 'main'}) : err.message || String(err);
+    } finally { button.disabled = false; if (form.isConnected && keepFocus()) button.focus({preventScroll: true}); }
   };
 }
 function configureImageStorage(trigger) {
@@ -9516,19 +9675,45 @@ function configureImageStorage(trigger) {
   ov.querySelector('#img-gh-repo').focus({preventScroll: true});
   guardCheck();
 }
-function wireGhPanel() {
-  const p = $('#gh-panel'); if (!p) return;
-  p.ontoggle = () => { if (p.isConnected) S.ghOpen = p.open; };
-  wireGhForm($('#gh-form'), 'gh', () => { renderProg(); $('#gh-form [type=submit]')?.focus(); });
-  if (S.orphans?.busy) $('#gh-form').querySelectorAll('input,button').forEach(el => { el.disabled = true; });
+function wireOrphanControls(p) {
   $('#orph-scan') && ($('#orph-scan').onclick = scanOrphans);
-  p.querySelectorAll('[data-orph]').forEach(cb => cb.onchange = () => { const O = S.orphans; cb.checked ? O.sel.add(cb.dataset.orph) : O.sel.delete(cb.dataset.orph); O.confirm = false; renderProg(); });
-  $('#orph-all') && ($('#orph-all').onclick = () => { const O = S.orphans; O.sel = O.sel.size === O.list.length ? new Set() : new Set(O.list.map(f => f.path)); O.confirm = false; renderProg(); });
+  p.querySelectorAll('[data-orph]').forEach(cb => cb.onchange = () => { const O = S.orphans; cb.checked ? O.sel.add(cb.dataset.orph) : O.sel.delete(cb.dataset.orph); O.confirm = false; paintOrphans(); });
+  $('#orph-all') && ($('#orph-all').onclick = () => { const O = S.orphans; O.sel = O.sel.size === O.list.length ? new Set() : new Set(O.list.map(f => f.path)); O.confirm = false; paintOrphans(); });
   $('#orph-del') && ($('#orph-del').onclick = () => { S.orphans.confirm = true; paintOrphans('#orph-del-no'); });
   $('#orph-del-no') && ($('#orph-del-no').onclick = () => { S.orphans.confirm = false; paintOrphans('#orph-del'); });
   $('#orph-del-yes') && ($('#orph-del-yes').onclick = deleteOrphans);
-  $('#gh-off') && ($('#gh-off').onclick = () => { S.orphans = null; const c = store.get('gh', {}); store.set('gh', { repo: c.repo, branch: c.branch, token: '' }); S.ghStatus = tt('gh.removed'); renderProg(); });
+  const form = $('#gh-form');
+  if (form) for (const control of form.querySelectorAll('input,button')) {
+    if (S.orphans?.busy && !control.disabled) { control.disabled = true; control.dataset.orphDisabled = ''; }
+    else if (!S.orphans?.busy && 'orphDisabled' in control.dataset) { control.disabled = false; delete control.dataset.orphDisabled; }
+  }
 }
+function wireGhPanel() {
+  const p = $('#gh-panel'); if (!p) return;
+  p.ontoggle = () => { if (p.isConnected) S.ghOpen = p.open; };
+  wireGhForm($('#gh-form'), 'gh', focused => { renderProg(); if (focused) $('#gh-form [type=submit]')?.focus(); });
+  wireOrphanControls(p);
+  $('#gh-off') && ($('#gh-off').onclick = () => {
+    ghRequestVersion++;
+    S.orphans = null;
+    const c = store.get('gh', {});
+    store.set('gh', {repo: c.repo, branch: c.branch, token: '', revision: crypto.randomUUID()});
+    S.ghStatus = tt('gh.removed'); renderProg(); imgqSoon(20);
+  });
+}
+window.addEventListener('storage', event => {
+  if (event.key !== 'aw.gh') return;
+  S.orphans = null;
+  const panel = $('#gh-panel');
+  if (panel) {
+    const ready = ghReady(), status = panel.querySelector('summary span');
+    status.textContent = '· ' + tt(ready ? 'gh.on' : 'gh.off');
+    if (!ready) $('#orph-status')?.remove();
+    else if ($('#orph-status')) paintOrphans();
+    else { $('#gh-form').insertAdjacentHTML('afterend', orphansHtml()); wireOrphanControls(panel); }
+  }
+  imgqSoon(20);
+});
 function dataPanelHtml() {
   const D = S.dataPanel || {};
   const H = help(tt(window.NOTES_FLAVOR === 'public' ? 'backup.help' : 'backup.help.personal'), 'help-data-backup');
@@ -10010,12 +10195,13 @@ const imgLinks = body => [...(body || '').matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)
 const ATTACHMENT_LINKS = /(\]\(\s*<?)(\/api\/(?:files\/files|retenote\/voice)\/[^)\s>]+)/g;
 const fileAttachment = u => !!(attachmentLink(u) || voiceLink(u));
 const fileLinks = body => imgLinks(body).concat([...(body || '').matchAll(ATTACHMENT_LINKS)].map(m => m[2]).filter(fileAttachment));
-const ownImg = u => window.NOTES_FLAVOR === 'public' ? /^\/api\/files\//.test(u) || !!voiceLink(u) : /^img\//.test(u);
+const ownImg = u => window.NOTES_FLAVOR === 'public' ? /^\/api\/files\//.test(u) || !!voiceLink(u) : ownGitHubImage(u);
 async function fetchImg(u) {
   if (voiceLink(u)) {
     try { return new Uint8Array(await (await voiceBlob(u, S.uid)).arrayBuffer()); } catch { return null; }
   }
-  const gh = ghConf(), tries = [u, /^img\//.test(u) && gh.repo && `https://raw.githubusercontent.com/${gh.repo}/${gh.branch}/${u}`, localImages[u]].filter(Boolean);   // локальная копия — последней: это может быть исходник до сжатия
+  const fallback = githubImageSource(u);
+  const tries = [S.settings.ghLegacySource && fallback, u, fallback, githubPagesImage(u), localImages[u]].filter(Boolean);
   for (const t of tries) { try { const r = await fetch(t); if (r.ok) return new Uint8Array(await r.arrayBuffer()); } catch {} }
   return null;
 }
@@ -10043,7 +10229,7 @@ function backupJobHtml(origin) {
     </div></div>`;
 }
 function backupFilename(url) {
-  const part = url.split('/').pop() || 'image';
+  const part = url.split(/[?#]/, 1)[0].split('/').pop() || 'image';
   try { return decodeURIComponent(part); } catch { return part; }
 }
 function wireBackupJob(box, origin) {
@@ -10219,15 +10405,17 @@ function backupDue() {
 }
 /* ---------- объявления всем: скрытие каждой плашки синхронизируется отдельной записью ---------- */
 const ANN_EVERY = 5 * 60e3, ANN_SHOW = 3, ANN_ORDER = { maint: 0, important: 1, news: 2 };
-let annPoll, annExpiry, annLoading = false, annExpanded = false;
+let annPoll, annExpiry, annLoading = false, annExpanded = false, annFetchFailed = false, annChanged = false;
 const annMarks = new Map(), annPending = new Set(), annFailed = new Set();
 const annKind = k => k === 'maint' ? tt('ann.maint') : k === 'important' ? tt('ann.important') : tt('ann.news');
-const annNow = () => Date.now() + (S.ann?.offset || 0);
+const annSnapshot = () => S.ann || window.NOTES_ANNOUNCE_CACHED?.();
+const annNow = () => Date.now() + (annSnapshot()?.offset || 0);
 const annCollection = () => S.db.collection('data/users/' + S.uid);
 function annVisible() {
   const waitingForSync = window.NOTES_CACHED_SYNC_PENDING?.();
   const legacy = Array.isArray(S.settings.annClosed) ? S.settings.annClosed : [];
-  return (S.ann?.items || []).filter(i => i.until > annNow() &&
+  const data = annSnapshot(), time = Date.now() + (data?.offset || 0);
+  return (data?.items || []).filter(i => i.until > time &&
     (guestOn() ? i.kind === 'maint' : !i.closable || (!waitingForSync && (annPending.has(i.id) || !annMarks.has(i.id)) && !legacy.includes(i.id))))
     .sort((a, b) => (ANN_ORDER[a.kind] ?? 9) - (ANN_ORDER[b.kind] ?? 9));
 }
@@ -10239,14 +10427,23 @@ function renderAnnBar() {
     const delay = Math.min(...list.map(i => i.until)) - annNow();
     annExpiry = setTimeout(renderAnnBar, Math.max(1, Math.min(delay, 2 ** 31 - 1)));
   }
-  const visible = annExpanded ? list : list.slice(0, ANN_SHOW);
-  const html = visible.map(i => {
+  const card = (i, index) => {
     const label = esc(tt('ann.close.item', {text: i.text.slice(0, 100)}));
-    return `<div class="backup-bar ${esc(i.kind)}" data-ann="${esc(i.id)}"><p><span class="ann-kind">${annKind(i.kind)}</span>${esc(i.text)}
+    const tab = index >= ANN_SHOW && !i.closable && !i.link ? ' tabindex="0"' : '';
+    return `<div class="backup-bar ${esc(i.kind)}" data-ann="${esc(i.id)}"${tab}><p><span class="ann-kind">${annKind(i.kind)}</span>${esc(i.text)}
       ${i.link ? ` <a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.linkLabel || tt('ann.link'))}</a>` : ''}
-      ${annFailed.has(i.id) ? `<span class="ann-kind" role="status">${tt('ann.close.failed')}</span>` : ''}</p>
+      ${annFailed.has(i.id) ? `<span class="ann-kind" role="status">${tt('ann.close.failed')}</span>` : ''}
+      ${annPending.has(i.id) ? `<span class="ann-kind" role="status">${tt('ann.closing')}</span>` : ''}</p>
       ${i.closable ? `<button class="ann-x" type="button" data-ann-x="${esc(i.id)}" aria-disabled="${annPending.has(i.id)}" aria-label="${label}" title="${label}">×</button>` : ''}</div>`;
-  }).join('') + (list.length > ANN_SHOW ? `<button type="button" class="btn ann-more" aria-expanded="${annExpanded}">${annExpanded ? tt('ann.less') : tt('ann.more', {n: list.length - ANN_SHOW})}</button>` : '');
+  };
+  const cardsHtml = list.map(card);
+  const showingCached = !S.ann || !navigator.onLine || annFetchFailed;
+  const cachedAt = showingCached && annSnapshot()?.received;
+  const age = cachedAt && list.some(i => i.kind === 'maint')
+    ? `<p class="ann-cache-age">${esc(tt('ann.cached', {time: new Date(cachedAt).toLocaleString('ru-RU')}))}</p>` : '';
+  const html = age + cardsHtml.slice(0, ANN_SHOW).join('') +
+    (list.length > ANN_SHOW ? `<button type="button" class="btn ann-more" aria-expanded="${annExpanded}">${annExpanded ? tt('ann.less') : tt('ann.more', {n: list.length - ANN_SHOW})}</button>` : '') +
+    (annExpanded ? cardsHtml.slice(ANN_SHOW).join('') : '');
   if (bar._annHtml === html) return;
   const active = document.activeElement;
   const cards = [...bar.querySelectorAll('[data-ann]')], index = cards.indexOf(active?.closest('[data-ann]'));
@@ -10260,7 +10457,11 @@ function renderAnnBar() {
     const kept = id && bar.querySelector('[data-ann="' + CSS.escape(id) + '"]');
     const next = bar.querySelectorAll('[data-ann]');
     const candidate = kept || next[Math.min(index, next.length - 1)];
-    (candidate?.querySelector(active.matches('a') ? 'a, button' : 'button, a') || more || bar.querySelector('button, a') || $('#m-lib')).focus({preventScroll: true});
+    const sameControl = kept?.querySelector(active.matches('a') ? 'a' : 'button');
+    const onMore = active.matches('.ann-more');
+    const focus = (onMore ? more : sameControl) || (candidate?.hasAttribute('tabindex') ? candidate : candidate?.querySelector('button, a')) ||
+      more || bar.querySelector('button, a') || $('#m-lib');
+    focus.focus({preventScroll: true});
   }
 }
 function annWatch() {
@@ -10298,11 +10499,18 @@ async function annLoad(force = false) {
   clearTimeout(annPoll); annLoading = true;
   try {
     const d = await window.NOTES_ANNOUNCE();
-    S.ann = {items: Array.isArray(d?.items) ? d.items : [], offset: Number.isFinite(d?.now) ? d.now - Date.now() : 0};
-    S.annNext = Date.now() + ANN_EVERY;
+    S.ann = d;
+    annFetchFailed = false;
+    const untilNext = d.nextAt ? Math.max(100, d.nextAt - annNow()) : ANN_EVERY;
+    S.annNext = Date.now() + Math.min(ANN_EVERY, untilNext);
     for (const [id, until] of annMarks) if (until <= annNow()) annCollection().doc('ann-' + id).delete().catch(() => {});
-  } catch { S.annNext = Date.now() + 30000; }
-  finally { annLoading = false; renderAnnBar(); annSchedule(); }
+  } catch { annFetchFailed = true; S.annNext = Date.now() + 30000; }
+  finally {
+    annLoading = false;
+    if (annChanged) S.annNext = 0;
+    annChanged = false;
+    renderAnnBar(); annSchedule();
+  }
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) clearTimeout(annPoll);
@@ -10310,6 +10518,12 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('focus', () => annLoad());
 window.addEventListener('online', () => annLoad(true));
+window.addEventListener('offline', renderAnnBar);
+window.addEventListener('notes-announcements', () => {
+  S.annNext = 0;
+  if (annLoading) annChanged = true;
+  else annLoad(true);
+});
 const debugNoticeKey = 'aw.debugNotice';
 let debugNoticeOwner = '';
 try {
@@ -10481,7 +10695,12 @@ const installPriority = new MutationObserver(() => { if (publicInstall()) render
 for (const bar of document.querySelectorAll(installPriorityBars.join(', '))) installPriority.observe(bar, { attributes: true, attributeFilter: ['hidden'] });
 installPriority.observe($('#ann-bar'), { attributes: true, attributeFilter: ['hidden'], childList: true });
 window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); installEvt = e; installResult = ''; refreshInstall();
+  e.preventDefault();
+  if (isStandalone()) return;
+  installEvt = e;
+  installResult = '';
+  if (store.get('installHint', {}).done) store.set('installHint', {});
+  refreshInstall();
 });
 window.addEventListener('storage', event => {
   if (event.key !== 'aw.installHint' || tempSession() || event.storageArea !== localStorage) return;
@@ -10491,13 +10710,14 @@ window.addEventListener('storage', event => {
 window.addEventListener('appinstalled', () => {
   installEvt = null; installResult = 'installed';
   store.set('installHint', { done: true, installed: true });
-  refreshInstall(); toast(tt('install.done'));
+  refreshInstall(); toast(tt('install.installed'));
 });
 // дни, когда сайт открывали: подсказку показываем не в первый же день, а с третьего
 (() => { const d = store.get('visitDays', []), t = today(); if (!d.includes(t)) store.set('visitDays', [...d, t].slice(-5)); })();
 function installMode() {
-  if (!window.NOTES_STANDALONE || isStandalone() || store.get('installHint', {}).installed) return null;
-  return installEvt ? 'prompt' : isIOS() ? 'ios' : null;
+  if (!window.NOTES_STANDALONE || isStandalone()) return null;
+  if (installEvt) return 'prompt';
+  return !store.get('installHint', {}).installed && isIOS() ? 'ios' : null;
 }
 function installHintDue() {
   const m = installMode(); if (!m) return null;
@@ -10527,22 +10747,29 @@ function installBackup() {
 }
 const installIOSBackup = id => publicInstall() && guestOn() && hasSavedNotes()
   ? `<p class="notice-caption">${tt('install.ios.guest')}</p><button class="btn" type="button" id="${id}">${tt('backup.save')}</button>` : '';
-function refreshInstall(focusId) {
+function refreshInstall() {
+  const active = document.activeElement;
+  const bar = $('#install-bar');
+  const barFocused = bar?.contains(active);
   renderInstallBar();
+  if (barFocused && (bar.hidden || !active.isConnected)) {
+    const next = bar.hidden
+      ? [$('#home-new'), $('#new-note'), $('#m-lib')].find(el => el?.getClientRects().length)
+      : ($('#install-result') || $('#install-go') || $('#install-later'));
+    next?.focus({ preventScroll: true });
+  }
   const panel = $('#app-panel');
   if (panel && S.mode === 'prog') {
-    const focused = panel.contains(document.activeElement);
+    const focused = panel.contains(active);
     panel.outerHTML = appPanelHtml();
     const button = wireInstallPanel();
-    if (focused || focusId === 'install-go2') (button || $('#install-status'))?.focus({ preventScroll: true });
+    if (focused) (installBusy ? $('#install-status') : button || $('#install-status'))?.focus({ preventScroll: true });
   }
-  if (focusId === 'install-go' && S.mode === 'lib') {
-    ($('#install-go') || $('#install-result') || $('#m-lib'))?.focus({ preventScroll: true });
-  }
+  return barFocused || panel?.contains(active);
 }
-async function doInstall(event) {
+async function doInstall() {
   if (!installEvt || installBusy) return;
-  const source = event.currentTarget.id, e = installEvt;
+  const e = installEvt;
   installEvt = null; installBusy = true; installResult = '';
   refreshInstall();
   try {
@@ -10553,18 +10780,22 @@ async function doInstall(event) {
       store.set('installHint', { done: true });
     } else if (installResult !== 'installed' && publicInstall() && result?.outcome === 'dismissed') {
       deferInstall();
+      installResult = 'retry';
     } else if (installResult !== 'installed' && !installEvt) installResult = 'retry';
   } catch {
     if (installResult !== 'installed' && !installEvt) installResult = 'retry';
   } finally {
-    installBusy = false; refreshInstall(source);
+    installBusy = false;
+    const focused = refreshInstall();
+    if (installResult === 'accepted') toast(tt('install.accepted'));
+    if (!focused && installResult === 'retry') toast(tt('install.retry'));
   }
 }
 function renderInstallBar() {
   const bar = $('#install-bar'); if (!bar) return;
   const m = installHintDue();
-  const recent = (installBusy || installResult === 'retry') && !store.get('installHint', {}).snooze;
-  if ((!m && !recent) || (publicInstall() ? S.mode !== 'lib' || S.editing || document.querySelector(installBlockedSelector) : !$('#backup-bar').hidden)) {
+  const recent = installResult !== 'installed' && (installBusy || (installResult === 'retry' && !store.get('installHint', {}).snooze));
+  if (isStandalone() || (!m && !recent) || (publicInstall() ? S.mode !== 'lib' || S.editing || document.querySelector(installBlockedSelector) : !$('#backup-bar').hidden)) {
     if (!bar.hidden) { bar.hidden = true; bar.innerHTML = ''; installMarkup = ''; }
     return;
   }
@@ -10592,15 +10823,15 @@ function renderInstallBar() {
   };
   const backup = $('#install-backup');
   if (backup) backup.onclick = installBackup;
-  $('#install-later').onclick = () => { deferInstall(); renderInstallBar(); };
+  $('#install-later').onclick = () => { deferInstall(); installResult = ''; refreshInstall(); };
 }
 function appPanelHtml() {
   const m = isStandalone() ? 'standalone' : installMode();
   const message = installBusy ? tt('install.wait')
     : m === 'standalone' ? tt('install.standalone')
-    : installResult === 'installed' || store.get('installHint', {}).installed ? tt('install.installed')
-    : installResult === 'accepted' ? tt('install.done')
     : m === 'prompt' ? tt('install.prompt')
+    : installResult === 'installed' || store.get('installHint', {}).installed ? tt('install.installed')
+    : installResult === 'accepted' ? tt('install.accepted')
     : m === 'ios' ? tt('install.ios', { icon: SHARE_ICO })
     : tt(installResult === 'retry' ? 'install.retry' : 'install.none');
   const action = m === 'prompt' || installBusy
@@ -11002,7 +11233,7 @@ async function importRun(d, X, mode, say, opts = {}) {
           else if (window.NOTES_UPLOAD) url[h] = await window.NOTES_UPLOAD(b, newImgPath(b).slice(4), {
             original: !fromEn && b.size > IMG_MAX_BYTES && originalImageType(b.type),
           });
-          else { url[h] = /^img\/[^/]+$/.test(m.orig || '') ? m.orig : newImgPath(b); await ghPut(url[h], b, `Add ${url[h]} (MyNotes, ${fromEn ? 'import from Evernote' : 'from backup'})`); }
+          else url[h] = await uploadBlob(b);
           if (!ext && !audio) localImages[url[h]] = URL.createObjectURL(b);
           if (d.zip) {
             m.saved = url[h]; d.fileHashes[url[h]] = h; d.availableFiles.add(url[h]);
@@ -13221,6 +13452,7 @@ function pushPanelHtml() {
       <button class="btn" type="button" id="push-device-test" disabled>${tt('push.test.display')}</button>
     </div>
     <p class="hint" id="push-test-status" role="status" hidden></p>
+    <p class="hint" id="push-test-wait" hidden></p>
     <button class="btn" type="button" id="push-device-retry" hidden>${tt('tr.exact.retry')}</button>
     <details id="push-devices" hidden><summary>${tt('push.devices.list')}</summary><ul class="push-reminders" id="push-devices-list"></ul></details>
     <h4 id="push-reminders-title" tabindex="-1">${tt('push.reminders')}</h4>
@@ -13232,9 +13464,10 @@ function pushPanelHtml() {
 
 const pushSettings = { uid: null };
 let pushTestResult;
+const pushAttemptKey = () => 'pushAttempt.' + S.uid;
 function showPushTestResult(result) {
-  if (!['requested', 'failed'].includes(result?.status) || result.time < (pushSettings.testAt || 0)) return;
-  if (pushTestResult && result.time < pushTestResult.time) return;
+  if (!['requested', 'failed'].includes(result?.status) || !result.testId || result.testId !== store.get(pushAttemptKey(), '')) return;
+  if (pushTestResult?.testId === result.testId && result.time < pushTestResult.time) return;
   pushTestResult = result;
   const status = $('#push-test-status');
   if (!status || !S.plan?.pushTestKey) return;
@@ -13250,6 +13483,15 @@ async function pushManagerReady() {
   if (reg?.installing && !reg.active) reg = await navigator.serviceWorker.ready;
   return reg?.active && window.Notification ? reg.pushManager : null;
 }
+function pushBrowserLabel() {
+  const agent = navigator.userAgent;
+  const browser = /Edg(?:A|iOS)?\//.test(agent) ? 'Edge' : /OPR\//.test(agent) ? 'Opera'
+    : /YaBrowser\//.test(agent) ? 'YaBrowser' : /Firefox|FxiOS/.test(agent) ? 'Firefox'
+    : /Chrome|CriOS/.test(agent) ? 'Chrome' : /Safari/.test(agent) ? 'Safari' : 'Browser';
+  const platform = isIOS() ? 'iOS' : /Android/.test(agent) ? 'Android' : /Windows/.test(agent) ? 'Windows'
+    : /Macintosh/.test(agent) ? 'macOS' : /Linux/.test(agent) ? 'Linux' : 'Other';
+  return browser + ' ' + platform;
+}
 async function connectPush(manager, subscription, uid) {
   if (tempSession()) throw new Error(tt('acc.sessions.temporary.push'));
   if (!manager || Notification.permission === 'denied' ||
@@ -13263,7 +13505,7 @@ async function connectPush(manager, subscription, uid) {
     if (await manager.getSubscription()) throw new Error(tt('push.subscription.restart'));
   }
   const sub = await manager.subscribe({ userVisibleOnly: true, applicationServerKey });
-  await window.NOTES_PUSH.device('enable', { subscription: sub.toJSON() });
+  await window.NOTES_PUSH.device('enable', { subscription: sub.toJSON(), label: pushBrowserLabel() });
   return sub;
 }
 
@@ -13271,7 +13513,7 @@ function wirePushPanel(root) {
   const panel = root.querySelector('#push-panel');
   if (!panel) return;
   if (pushSettings.uid !== S.uid) {
-    Object.assign(pushSettings, { uid: S.uid, busy: '', message: '', testAt: 0, loading: false, loaded: false, failure: '', manager: null, subscription: null, devices: [], connected: false });
+    Object.assign(pushSettings, { uid: S.uid, busy: '', message: '', retryAt: 0, removed: false, loading: false, loaded: false, failure: '', manager: null, subscription: null, devices: [], connected: false });
     pushTestResult = null;
   }
   const uid = S.uid;
@@ -13279,28 +13521,48 @@ function wirePushPanel(root) {
   const state = panel.querySelector('#push-device-state'), status = panel.querySelector('#push-test-status');
   const retry = panel.querySelector('#push-device-retry'), devicesPanel = panel.querySelector('#push-devices');
   const devicesList = panel.querySelector('#push-devices-list');
-  const current = () => panel.isConnected && S.uid === uid && !!S.plan?.pushTestKey;
+  const current = () => panel.isConnected && S.mode === 'prog' && S.uid === uid && !!S.plan?.pushTestKey;
   const P = pushSettings;
+  const wait = panel.querySelector('#push-test-wait');
   wireReminderList(panel);
   function refresh() {
     if (!current()) return;
     const { busy, loading, failure, manager, connected, devices } = P;
     const denied = window.Notification?.permission === 'denied';
     toggle.textContent = tt(connected ? 'push.disable' : 'push.enable');
-    toggle.disabled = !!(busy || loading || failure || !manager);
-    test.disabled = !!(busy || loading || !connected || denied);
+    const checking = loading && !P.loaded;
+    toggle.disabled = !!(busy || checking || failure || !manager);
+    const seconds = Math.max(0, Math.ceil((P.retryAt - Date.now()) / 1000));
+    wait.hidden = !connected || !seconds;
+    wait.textContent = wait.hidden ? '' : tt('push.test.pause', {n: seconds});
+    const testFocused = document.activeElement === test;
+    test.disabled = !!(busy || checking || failure || !connected || denied || seconds);
+    if (testFocused && P.removed && !toggle.disabled) toggle.focus({preventScroll: true});
+    clearTimeout(P.cooldownTimer);
+    if (!wait.hidden) P.cooldownTimer = setTimeout(refresh, 1000);
     retry.hidden = !failure;
     retry.disabled = loading || !!busy;
-    state.textContent = busy ? tt('push.device.wait') : loading ? tt('loading') : failure ||
+    state.textContent = busy ? tt('push.device.wait') : checking ? tt('loading') : failure ||
       tt(!manager || denied ? 'push.test.unavailable' : connected ? 'push.enabled'
-        : devices.length >= 8 ? 'push.devices.limit' : 'push.disabled');
+        : devices.length >= 8 ? 'push.devices.limit' : P.removed ? 'push.device.removed' : 'push.disabled');
     devicesPanel.hidden = !devices.length;
     if (!connected && devices.length >= 8) toggle.disabled = true;
-    devicesList.innerHTML = devices.map(({id, provider, current}) =>
-      `<li><b id="push-device-${esc(id)}">${esc(current ? tt('push.devices.current') : tt('push.devices.other', { id: id.slice(-5), provider }))}</b>
-      ${current ? '' : `<button class="btn" type="button" data-push-revoke="${esc(id)}" aria-describedby="push-device-${esc(id)}" ${busy || loading ? 'disabled' : ''}>${tt('push.disable')}</button>`}</li>`).join('');
+    const browserName = ({id, label, provider}) => {
+      const known = ['mozilla', 'apple', 'windows'].find(name => provider?.includes(name));
+      const fallback = known === 'mozilla' ? 'Firefox' : known === 'apple' ? 'Safari' : known === 'windows' ? 'Edge' : tt('push.devices.browser');
+      const short = id.slice(-8);
+      return tt('push.devices.label', {label: label || fallback, id: devices.some(x => x.id !== id && x.id.endsWith(short)) ? id : short});
+    };
+    const markup = devices.map(device =>
+      `<li><b id="push-device-${esc(device.id)}">${esc(browserName(device))}${device.current ? ` · ${tt('push.devices.current')}` : ''}</b>
+      ${device.current ? '' : `<button class="btn" type="button" data-push-revoke="${esc(device.id)}" aria-describedby="push-device-${esc(device.id)}" aria-disabled="${!!(busy || loading)}">${tt('push.disable')}</button>`}</li>`).join('');
+    if (devicesList._markup !== markup) {
+      const id = devicesList.contains(document.activeElement) && document.activeElement.dataset.pushRevoke;
+      devicesList._markup = markup; devicesList.innerHTML = markup;
+      if (id) (devicesList.querySelector('[data-push-revoke="' + CSS.escape(id) + '"]') || devicesPanel.querySelector('summary'))?.focus({preventScroll: true});
+    }
     if (devices.length >= 8 && !connected) devicesPanel.open = true;
-    if (pushTestResult) showPushTestResult(pushTestResult);
+    if (pushTestResult?.testId && pushTestResult.testId === store.get(pushAttemptKey(), '')) showPushTestResult(pushTestResult);
     else { status.hidden = !pushSettings.message; status.textContent = pushSettings.message; }
   }
   async function load(restoreFocus = false) {
@@ -13310,10 +13572,15 @@ function wirePushPanel(root) {
       const manager = await pushManagerReady();
       const subscription = await manager?.getSubscription();
       if (S.uid !== uid) return;
-      const result = await window.NOTES_PUSH.device('list', { endpoint: subscription?.endpoint });
+      const result = await window.NOTES_PUSH.device('list', { endpoint: subscription?.endpoint, label: pushBrowserLabel() });
       if (S.uid !== uid) return;
       const devices = result.devices || [];
-      Object.assign(P, { manager, subscription, devices, connected: devices.some(device => device.current) });
+      const connected = devices.some(device => device.current);
+      if (!connected && P.connected) {
+        P.removed = true;
+        pushTestResult = null; P.message = ''; store.set(pushAttemptKey(), '');
+      } else if (connected) P.removed = false;
+      Object.assign(P, { manager, subscription, devices, connected, retryAt: Date.now() + (result.retryIn || 0) });
     } catch (error) {
       if (S.uid === uid) P.failure = tt('push.test.failed', { why: error.message });
     } finally {
@@ -13327,38 +13594,53 @@ function wirePushPanel(root) {
     }
   }
   retry.onclick = () => load(true);
-  window.caches?.match('/api/local-push-status', { cacheName: 'retenote-push-pilot' })
-    .then(r => r?.json()).then(result => { if (current()) showPushTestResult(result); }).catch(() => {});
+  const readTest = () => {
+    const id = store.get(pushAttemptKey(), '');
+    if (id) window.caches?.match('/api/local-push-status/' + id, { cacheName: 'retenote-push-pilot' })
+      .then(r => r?.json()).then(result => { if (current()) showPushTestResult(result); }).catch(() => {});
+  };
+  readTest();
 
   async function act(action, id) {
-    if (!current() || P.busy || P.loading) return;
-    pushSettings.busy = action;
-    if (action === 'test') { pushSettings.testAt = Date.now(); pushTestResult = null; pushSettings.message = ''; }
+    if (!current() || P.busy || P.loading || (action === 'test' && Date.now() < P.retryAt)) return;
+    const testId = action === 'test' ? crypto.randomUUID() : null;
+    const previous = testId && store.get(pushAttemptKey(), '');
+    const oldResult = pushTestResult, oldMessage = P.message;
+    P.busy = action;
+    if (testId) { store.set(pushAttemptKey(), testId); pushTestResult = null; P.message = ''; }
     P.draw?.();
     try {
       if (action === 'enable') {
         const subscription = await connectPush(P.manager, P.subscription, uid);
         if (!subscription || S.uid !== uid) return;
-        P.subscription = subscription; P.connected = true; pushSettings.message = '';
+        P.subscription = subscription; P.connected = true; P.removed = false; P.message = '';
       } else {
-        const payload = id ? { id } : { endpoint: P.subscription?.endpoint };
+        const payload = id ? { id } : { endpoint: P.subscription?.endpoint, ...(testId ? {testId} : {}) };
         let result = await window.NOTES_PUSH.device(action, { ...payload, protectLast: true });
         if (result.confirmation && S.uid === uid && confirm(tt('push.last.confirm'))) {
           result = await window.NOTES_PUSH.device(action, payload);
         }
         if (S.uid !== uid) return;
         if (action === 'disable' && !result.confirmation) {
-          P.connected = false; pushSettings.message = ''; pushTestResult = null;
+          P.connected = false; P.message = ''; pushTestResult = null; store.set(pushAttemptKey(), '');
           if (await P.subscription?.unsubscribe().catch(() => false)) P.subscription = null;
         }
         if (action === 'test') {
           P.connected = result.connected;
-          if (!pushTestResult) pushSettings.message = tt(result.accepted ? 'push.test.display.requested' : 'push.subscription.expired');
+          if (result.retryIn) {
+            store.set(pushAttemptKey(), previous); pushTestResult = oldResult; P.message = oldMessage;
+            P.retryAt = Date.now() + result.retryIn;
+          } else {
+            if (!pushTestResult) P.message = tt(result.accepted ? 'push.test.display.requested' : 'push.subscription.expired');
+            if (result.accepted) { P.retryAt = Date.now() + 10000; readTest(); }
+            else store.set(pushAttemptKey(), '');
+          }
         }
       }
     } catch (error) {
       if (S.uid === uid) {
-        pushTestResult = null; pushSettings.message = tt('push.test.failed', { why: error.message }); toast(pushSettings.message);
+        if (testId) store.set(pushAttemptKey(), '');
+        pushTestResult = null; P.message = tt('push.test.failed', { why: error.message }); toast(P.message);
       }
     } finally {
       if (S.uid === uid) {
@@ -13373,14 +13655,37 @@ function wirePushPanel(root) {
     const id = event.target.closest('[data-push-revoke]')?.dataset.pushRevoke;
     if (id) act('revoke', id);
   };
-  if (pushSettings.onDevice) window.removeEventListener('notes-push-device', pushSettings.onDevice);
-  pushSettings.onDevice = event => { if (current()) load(event.detail?.refocus && S.mode === 'prog'); };
-  window.addEventListener('notes-push-device', pushSettings.onDevice);
+  if (P.onDevice) {
+    window.removeEventListener('notes-push-device', P.onDevice);
+    window.removeEventListener('focus', P.onDevice);
+    document.removeEventListener('visibilitychange', P.onDevice);
+  }
+  clearInterval(P.poll);
+  P.onDevice = event => { if (current() && !document.hidden) load(event?.detail?.refocus); };
+  window.addEventListener('notes-push-device', P.onDevice);
+  window.addEventListener('focus', P.onDevice);
+  document.addEventListener('visibilitychange', P.onDevice);
+  P.poll = setInterval(P.onDevice, 30000);
   state.tabIndex = -1;
   P.draw = refresh; refresh();
   if (!P.loaded) load();
 }
 
+function reminderMoments(year, month, day, hours, minutes) {
+  const utc = Date.UTC(year, month - 1, day, hours, minutes);
+  const offsets = new Set([-864e5, 0, 864e5].map(delta => new Date(utc + delta).getTimezoneOffset()));
+  return [...offsets].map(offset => utc + offset * 60000).filter(ms => {
+    const d = new Date(ms);
+    return d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day && d.getHours() === hours && d.getMinutes() === minutes;
+  }).sort((a, b) => a - b);
+}
+const reminderUtcOffset = ms => new Intl.DateTimeFormat('ru-RU', {timeZoneName: 'longOffset'}).formatToParts(ms)
+  .find(part => part.type === 'timeZoneName').value.replace('GMT', 'UTC');
+function reminderTime(ms) {
+  const d = new Date(ms), local = d.toLocaleString('ru-RU', {dateStyle: 'short', timeStyle: 'short'});
+  return reminderMoments(d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes()).length > 1
+    ? local + ' (' + reminderUtcOffset(ms) + ')' : local;
+}
 const reminderDialog = $('#push-reminder-dialog');
 reminderDialog.addEventListener('keydown', event => event.stopPropagation());
 function wireReminderList(panel) {
@@ -13394,7 +13699,7 @@ function wireReminderList(panel) {
       const { items } = await window.NOTES_PUSH.reminders();
       if (!current()) return;
       list.innerHTML = items.map(({ note, due }, index) => `<li><div id="push-reminder-target-${index}"><b>${esc(noteTitle(S.notes.get(note) || S.trash.get(note)))}</b>
-        <time datetime="${new Date(due).toISOString()}">${new Date(due).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}</time></div>
+        <time datetime="${new Date(due).toISOString()}">${reminderTime(due)}</time></div>
         <button class="btn" type="button" aria-describedby="push-reminder-target-${index}" data-reminder-note="${esc(note)}" data-reminder-due="${due}">${tt('push.reminders.cancel')}</button></li>`).join('');
       status.textContent = items.length ? message : tt('push.reminders.empty');
       const buttons = [...list.querySelectorAll('button')];
@@ -13441,8 +13746,10 @@ async function openReminder(note, anchor) {
   const dateFields = [dayField, monthField, yearField], fields = [...dateFields, hourField, minuteField];
   const status = $('#push-reminder-status'), save = $('#push-reminder-save'), cancel = $('#push-reminder-cancel');
   const retry = $('#push-reminder-retry'), connect = $('#push-reminder-connect');
+  const occurrence = $('#push-reminder-occurrence'), offset = $('#push-reminder-offset');
   const uid = S.uid;
-  let savedFields, savedDue, hasDevices = true;
+  let savedFields, savedDue = null, hasDevices = true, conflictMessage = '';
+  occurrence.hidden = true; offset.innerHTML = '';
   const current = () => reminderDialog.open && form.onsubmit === submit && S.uid === uid;
   const hint = () => tt(hasDevices ? 'push.devices' : 'push.device.first');
   const two = n => String(n).padStart(2, '0');
@@ -13464,7 +13771,7 @@ async function openReminder(note, anchor) {
   save.disabled = true;
   const clearValidation = () => {
     fields.forEach(field => field.removeAttribute('aria-invalid'));
-    status.textContent = hint();
+    status.textContent = conflictMessage || hint();
   };
   form.oninput = event => {
     const field = event.target;
@@ -13476,7 +13783,7 @@ async function openReminder(note, anchor) {
         field.setSelectionRange(caret, caret);
       }
     }
-    clearValidation();
+    clearValidation(); updateOccurrences();
   };
   for (const field of fields) {
     let pressed = false;
@@ -13513,10 +13820,23 @@ async function openReminder(note, anchor) {
       if (!match) return;
       event.preventDefault();
       parts.forEach((field, index) => { field.value = field.maxLength === 2 ? two(match[index + 1]) : match[index + 1]; });
-      clearValidation();
+      clearValidation(); updateOccurrences();
     };
   }
   const dateFormat = /^(\d{2})\.(\d{2})\.(\d{4})$/;
+  function updateOccurrences(preferred = Number(offset.value)) {
+    const date = dateFormat.exec(dateValue());
+    const time = timeValue();
+    const [hours, minutes] = time.split(':').map(Number);
+    const moments = date && time && hours < 24 && minutes < 60
+      ? reminderMoments(Number(date[3]), Number(date[2]), Number(date[1]), hours, minutes) : [];
+    occurrence.hidden = moments.length < 2;
+    const markup = occurrence.hidden ? '' : moments.map((ms, index) =>
+      `<option value="${ms}">${tt(index ? 'push.time.second' : 'push.time.first', {offset: reminderUtcOffset(ms)})}</option>`).join('');
+    if (offset.innerHTML !== markup) offset.innerHTML = markup;
+    if (moments.includes(preferred)) offset.value = String(preferred);
+    return moments;
+  }
   wireParts($('#push-reminder-date'), dateFields, '.', dateFormat);
   wireParts($('#push-reminder-time'), [hourField, minuteField], ':', /^(\d{1,2}):(\d{2})$/);
   cancel.hidden = retry.hidden = connect.hidden = true;
@@ -13530,7 +13850,7 @@ async function openReminder(note, anchor) {
   close.focus({ preventScroll: true });
 
   function pending(wait) {
-    for (const element of [...fields, close, save, cancel, connect]) element.disabled = wait;
+    for (const element of [...fields, offset, close, save, cancel, connect]) element.disabled = wait;
     if (wait) status.focus({ preventScroll: true });
   }
   async function change(method, due) {
@@ -13538,8 +13858,18 @@ async function openReminder(note, anchor) {
     pending(true);
     status.textContent = tt(method === 'DELETE' ? 'push.cancel.wait' : 'push.save.wait');
     try {
-      const result = await window.NOTES_PUSH.reminder(method, note.id, due);
+      const result = await window.NOTES_PUSH.reminder(method, note.id, due, savedDue);
       if (!current()) return;
+      if (result.changed) {
+        savedDue = result.due;
+        savedFields = null;
+        cancel.hidden = !savedDue;
+        pending(false);
+        conflictMessage = savedDue ? tt('push.reminder.save.conflict', {time: reminderTime(savedDue)}) : tt('push.reminder.save.removed');
+        status.textContent = conflictMessage;
+        status.focus({preventScroll: true});
+        return;
+      }
       if (method === 'DELETE' && !result.cancelled) {
         await load(true, tt('push.reminder.changed'));
         return;
@@ -13558,8 +13888,8 @@ async function openReminder(note, anchor) {
     if (save.disabled) return;
     const dateText = dateValue();
     const timeText = timeValue();
-    // В повторяющийся час одна пара полей может означать два разных момента.
-    if (savedFields?.date === dateText && savedFields.time === timeText) {
+    if (savedFields?.date === dateText && savedFields.time === timeText &&
+        (occurrence.hidden || Number(offset.value) === savedFields.occurrence)) {
       reminderDialog.close();
       return;
     }
@@ -13578,11 +13908,10 @@ async function openReminder(note, anchor) {
     const hours = Number(hourField.value), minutes = Number(minuteField.value);
     if (!hourField.value || hours > 23) return invalid(hourField, tt('push.time.format'));
     if (!minuteField.value || minutes > 59) return invalid(minuteField, tt('push.time.format'));
-    const local = new Date(year, month - 1, day, hours, minutes);
-    if (local.getDate() !== day || local.getMonth() !== month - 1 || local.getHours() !== hours || local.getMinutes() !== minutes)
-      return invalid(hourField, tt('push.time.missing'));
+    const moments = updateOccurrences();
+    if (!moments.length) return invalid(hourField, tt('push.time.missing'));
 
-    change('POST', local.getTime());
+    change('POST', occurrence.hidden ? moments[0] : Number(offset.value));
   };
   form.onsubmit = submit;
   cancel.onclick = () => { if (!cancel.disabled && savedDue) change('DELETE', savedDue); };
@@ -13596,7 +13925,10 @@ async function openReminder(note, anchor) {
       savedDue = result.due;
       hasDevices = result.hasDevices !== false;
       if (savedDue || message) setFields(savedDue || Date.now() + 3600000);
-      savedFields = savedDue ? { date: dateValue(), time: timeValue() } : null;
+      const selected = Math.floor(savedDue / 60000) * 60000;
+      updateOccurrences(selected);
+      savedFields = savedDue ? { date: dateValue(), time: timeValue(), occurrence: selected } : null;
+      conflictMessage = '';
       cancel.hidden = !savedDue;
       connect.hidden = hasDevices;
       pending(false);
@@ -19466,7 +19798,9 @@ async function startTrial(btn, done) {
   return true;
 }
 // включить автопродление снова — новое согласие по текущей цене (сервер берёт её же, оферта п. 4.6.6)
-const renewPrice = P => (P.prices || {})[P.renewPeriod === 'year' ? 'year' : 'month'] ?? P.renewAmount;
+const renewPeriod = P => P.renewPeriod === 'year' ? 'year' : 'month';
+const renewPrice = P => Number(Number((P.prices || {})[renewPeriod(P)] ?? P.renewAmount).toFixed(2));
+const renewQuoteKey = P => renewPeriod(P) + ':' + renewPrice(P);
 const planDate = s => {
   const d = new Date(String(s).replace(' ', 'T'));
   // Дата списания уже календарная по Москве, в браузере другого часового пояса она та же.
@@ -19478,7 +19812,9 @@ function renewalText(P) {
   if (!attempt) return '';
   const params = {inv: attempt.inv};
   const messages = [];
-  if (attempt.status === 'new' || attempt.pending) messages.push(tt('renew.pending', {inv: attempt.pending || attempt.inv}));
+  const pending = attempt.pendingInvoices || (attempt.pending || attempt.status === 'new' ? [attempt.pending || attempt.inv] : []);
+  if (pending.length) messages.push(pending.length === 1 ? tt('renew.pending', {inv: pending[0]}) :
+    tt('renew.pending.many', {invoices: pending.map(inv => '№' + inv).join(', ')}));
   if (attempt.status === 'paid' && !P.autorenew) messages.push(tt('renew.paid', params));
   if (attempt.status === 'failed' && (attempt.count || !P.autorenew)) {
     messages.push(tt('renew.failed', params));
@@ -19509,7 +19845,7 @@ function planPanelHtml() {
       <button class="btn" type="button" id="plan-verify-retry" ${S.planSync === 'pending' ? 'disabled' : ''}>${tt('acc.sessions.retry')}</button></div>` : ''}
     <p class="hint" role="status" tabindex="-1" id="plan-settings-status">${esc(S.settingsTrialStatus || '')}</p>
     <div class="meters">${meter(tt('nav.lib'), planUsed('notes'), planLimit('notes'))}${meter(tt('rail.label'), planUsed('sections'), planLimit('sections'))}${meter(tt('plan.meter.space'), planUsed('bytes'), planLimit('bytes'), fmtBytes, tt('plan.meter.space.help'))}</div>
-    <p class="hint" id="renew-status" role="status" tabindex="-1" hidden></p>
+    <p class="hint" id="renew-status" role="status" tabindex="-1" ${S.renewOutcome ? '' : 'hidden'}>${esc(S.renewOutcome || '')}</p>
     ${attempt ? `<p class="sub">${attempt}</p>` : ''}
     ${P.autorenew && !P.forever ? `${P.priceNotice ? `<p class="sub plan-price">${P.priceNotice.willStop ? priceStopText(P) :
         tt('plan.price.notice', { now: rub(P.priceNotice.now), old: rub(P.priceNotice.old), date: planDate(P.priceNotice.offDate) })}</p>` : ''}
@@ -19518,7 +19854,7 @@ function planPanelHtml() {
     : pro ? (P.forever ? '' : `<p class="sub">${tt('plan.until', { date: esc(planDate(P.until)) })}${P.source === 'trial' ? tt('plan.until.trial') : ''}${P.payReady ? tt('plan.until.add') : ''}. ${tt('plan.until.after')}</p>${payHtml(false, { noAuto: P.recurringReady && P.canAutorenew })}
       ${P.recurringReady && P.canAutorenew ? `<label class="pay-auto"><input type="checkbox" id="renew-agree"><span>${tt('pay.auto.agree')}</span></label>
         <p class="pay-auto-info">${tt(P.renewPeriod === 'year' ? 'plan.auto.info.year' : 'plan.auto.info.month', { sum: rub(renewPrice(P)) })}</p>
-        <div class="bar"><button class="btn" type="button" id="renew-on" disabled>${tt(P.renewPeriod === 'year' ? 'plan.auto.year' : 'plan.auto.month', { sum: rub(renewPrice(P)) })}</button></div>` : ''}`)
+        <div class="bar"><button class="btn" type="button" id="renew-on" data-renew-quote="${esc(renewQuoteKey(P))}" disabled>${tt(P.renewPeriod === 'year' ? 'plan.auto.year' : 'plan.auto.month', { sum: rub(renewPrice(P)) })}</button></div>` : ''}`)
       : P.guest ? `<p class="sub">${tt('guest.plan')}</p><div class="bar"><button class="btn primary" type="button" id="plan-guest-in2">${tt('guest.in.short')}</button></div>`
       : `<div class="plan-settings-offer">
         <p>${tt('plan.pro', { size: fmtBytes(P.proBytes) })}</p>
@@ -20818,8 +21154,10 @@ function wirePlanPanel() {
   wireInvoice(); wirePay(p);
   const agree = $('#renew-agree');
   if (agree) {
-    if (renewChange?.on) agree.checked = true;
-    agree.onchange = () => { $('#renew-on').disabled = !agree.checked; };
+    const on = $('#renew-on');
+    agree.checked = S.renewAgree === on.dataset.renewQuote;
+    on.disabled = !agree.checked;
+    agree.onchange = () => { S.renewAgree = agree.checked ? on.dataset.renewQuote : ''; on.disabled = !agree.checked; };
   }
   $('#renew-off')?.addEventListener('click', e => changeRenew(false, e.currentTarget));
   $('#renew-on')?.addEventListener('click', e => changeRenew(true, e.currentTarget));
@@ -20836,29 +21174,65 @@ function paintRenew() {
   if (status) { status.hidden = false; status.textContent = tt(request.on ? 'renew.wait.on' : 'renew.wait.off'); }
   return status;
 }
+function goToRenewSettings() {
+  S.planOpen = true; setMode('prog');
+  ($('#renew-off') || $('#plan-panel summary'))?.focus({preventScroll:true});
+}
+function focusAfterRenewBar() {
+  [$('#home-new'), $('#new-note'), $('#m-lib')].find(el => el?.getClientRects().length)?.focus({preventScroll:true});
+}
 async function changeRenew(on, button) {
-  if (renewChange) return;
+  if (renewChange || !S.uid) return;
   const fromBar = button.id === 'plan-bar-off', statusId = fromBar ? 'renew-bar-status' : 'renew-status';
+  const uid = S.uid;
+  const [period, amount] = (button.dataset.renewQuote || '').split(':');
+  const agreed = on && !!$('#renew-agree')?.checked && S.renewAgree === button.dataset.renewQuote;
+  if (on && !agreed) return;
+  const ownFocus = () => (fromBar ? S.mode === 'lib' : S.mode === 'prog') && document.activeElement?.id === statusId;
+  S.renewOutcome = '';
   renewChange = {on, statusId};
   paintRenew()?.focus({preventScroll:true});
   try {
-    const plan = await window.NOTES_AUTORENEW(on, on && !!$('#renew-agree')?.checked);
+    const plan = await window.NOTES_AUTORENEW(on, agreed, on ? {period, amount: Number(amount)} : undefined);
+    if (S.uid !== uid) return;
+    const focused = ownFocus();
+    const changed = !!plan.renewQuoteChanged;
     ++planLoadId; S.plan = plan; S.planAt = Date.now();
-    if (fromBar) store.set('planRemind.' + S.uid, plan.until);
-    renderPlanBar(); if (S.mode === 'prog') renderProg();
-    const message = (on ? tt('auto.on') : tt('auto.off')) + (!on && plan.pro ? '. ' + tt('renew.until', {date: planDate(plan.until)}) : '') +
-      (!on && (plan.renewAttempt?.status === 'new' || plan.renewAttempt?.pending) ? '. ' + renewalText(plan) : '');
-    toast(message);
-    if (fromBar && S.mode === 'lib') {
-      const target = [$('#home-new'), $('#new-note'), $('#m-lib')].find(el => el?.getClientRects().length);
-      target?.focus({preventScroll:true});
-    } else if (S.mode === 'prog') {
-      const status = $('#renew-status'); status.hidden = false; status.textContent = message; status.focus({preventScroll:true});
+    S.renewAgree = ''; S.renewBarFailure = '';
+    if (fromBar) store.set('planRemind.' + uid, '');
+    const pending = plan.renewAttempt?.pendingInvoices?.length || plan.renewAttempt?.status === 'new';
+    const message = changed ? tt('renew.quote.changed') : tt(on ? 'auto.on' : 'auto.off') +
+      (!on && plan.pro ? '. ' + tt('renew.until', {date: planDate(plan.until)}) : '') +
+      (!on && pending ? '. ' + renewalText(plan) : '');
+    if (fromBar && !on && plan.pro && !pending) store.set('planRemind.' + uid, planReminderKey(plan));
+    S.renewOutcome = message;
+    renewChange = null;
+    renderPlanBar();
+    const settings = $('#plan-panel');
+    if (S.mode === 'prog' && settings) {
+      S.planOpen = settings.open;
+      settings.outerHTML = planPanelHtml();
+      wirePlanPanel();
     }
+    toast(message);
+    if (focused && fromBar) focusAfterRenewBar();
+    else if (focused) (changed ? $('#renew-agree') : $('#renew-status'))?.focus({preventScroll:true});
   } catch (e) {
-    const status = document.getElementById(statusId);
-    if (status) { status.hidden = false; status.textContent = tt('err.failed', {why: e?.message || e}); }
-    renewChange = null; paintRenew(); document.getElementById(button.id)?.focus({preventScroll:true});
+    if (S.uid !== uid) return;
+    const focused = ownFocus();
+    S.renewOutcome = tt(on ? 'err.failed' : 'renew.off.failed', {why: e?.message || e});
+    renewChange = null;
+    if (fromBar) {
+      S.renewBarFailure = S.renewOutcome;
+      renderPlanBar();
+      toast(S.renewOutcome, {label: tt('renew.manage'), fn: goToRenewSettings});
+    } else {
+      const status = $('#renew-status');
+      if (status) { status.hidden = false; status.textContent = S.renewOutcome; }
+      if (!focused) toast(S.renewOutcome);
+    }
+    paintRenew();
+    if (focused) document.getElementById(button.id)?.focus({preventScroll:true});
   } finally { renewChange = null; paintRenew(); }
 }
 // «Pro» у названия; у Free — ничего. Пока тариф не получен (нет связи, сервер не ответил) — остаётся то, что было известно на этом устройстве:
@@ -20871,6 +21245,11 @@ function brandPro() {
 }
 // пробный Pro заканчивается через 2 дня — одно напоминание (черновик текста, согласовать с Александром)
 let planBarTimer;
+function planReminderKey(P) {
+  return JSON.stringify([P.until, P.autorenew ? 'auto' : P.source, P.renewDate, P.renewPeriod, P.renewAmount,
+    P.priceNotice?.willStop, P.priceNotice?.old, P.priceNotice?.now, P.priceNotice?.offDate,
+    P.renewAttempt?.inv, P.renewAttempt?.status, P.renewAttempt?.pendingInvoices]);
+}
 function renderPlanBar() {
   clearTimeout(planBarTimer);
   brandPro();
@@ -20884,30 +21263,40 @@ function renderPlanBar() {
   clearTimeout(planExpiryTimer);
   if (end > now) planExpiryTimer = setTimeout(() => planExpired() ? loadPlan() : renderPlanBar(),
     Math.min(2147483647, end - now + 100));
-  if (!end || now < from || end < now || store.get(key, '') === P.until) {
+  const warning = P && planReminderKey(P), dismissed = store.get(key, '') === warning;
+  const failure = P?.autorenew && S.renewBarFailure;
+  if (!failure && (!end || now < from || end < now || dismissed)) {
     bar.hidden = true; bar.innerHTML = '';
-    if (end && now < from && store.get(key, '') !== P.until)
+    if (end && now < from && !dismissed)
       planBarTimer = setTimeout(renderPlanBar, Math.min(from - now, 2147483647));
     return;
   }
-  bar.innerHTML = P.autorenew && (P.priceNotice?.willStop || renewalText(P)) ? `<p>${P.priceNotice?.willStop ? priceStopText(P) : renewalText(P)}</p>
+  const oldFocus = bar.contains(document.activeElement) && document.activeElement.id;
+  bar.innerHTML = failure ? `<p>${esc(failure)}</p>
+    <div class="bar"><button class="btn" type="button" id="plan-bar-off">${tt('btn.retry')}</button><button class="btn" type="button" id="plan-bar-manage">${tt('renew.manage')}</button>
+      <button class="btn" type="button" id="plan-bar-ok">${tt('btn.ok')}</button></div>`
+  : P.autorenew && (P.priceNotice?.willStop || renewalText(P)) ? `<p>${P.priceNotice?.willStop ? priceStopText(P) : renewalText(P)}</p>
     <div class="bar"><button class="btn" type="button" id="plan-bar-manage">${tt('renew.manage')}</button><button class="btn" type="button" id="plan-bar-ok">${tt('btn.ok')}</button></div>`
   : P.autorenew ? `<p>${tt(P.renewPeriod === 'year' ? 'planbar.auto.year' : 'planbar.auto.month', { date: esc(planDate(P.renewDate || P.until)), sum: rub(P.renewAmount) })}</p>
     <div class="bar"><button class="btn" type="button" id="plan-bar-off">${tt('plan.auto.off')}</button><button class="btn" type="button" id="plan-bar-ok">${tt('btn.ok')}</button></div>`
   : `<p>${tt(paid ? 'planbar.end.paid' : 'planbar.end.trial', { date: esc(planDate(P.until)), notes: P.free.notes, sections: P.free.sections, size: fmtBytes(P.free.bytes) })}</p>
     <div class="bar">${P.payReady ? `<button class="btn primary" type="button" id="plan-bar-pay">${tt(paid ? 'planbar.extend' : 'plan.h.get')}</button>` : ''}<button class="btn" type="button" id="plan-bar-ok">${tt('btn.ok')}</button></div>`;
   bar.hidden = false;
-  $('#plan-bar-ok').onclick = () => { store.set(key, P.until); renderPlanBar(); };
+  $('#plan-bar-ok').onclick = () => {
+    const focused = bar.contains(document.activeElement);
+    S.renewBarFailure = '';
+    store.set(key, warning); renderPlanBar();
+    if (focused && S.mode === 'lib') focusAfterRenewBar();
+  };
   $('#plan-bar-pay') && ($('#plan-bar-pay').onclick = () => showPlanDialog('renew'));
-  $('#plan-bar-manage')?.addEventListener('click', () => {
-    S.planOpen = true; setMode('prog'); $('#plan-panel summary')?.focus();
-  });
+  $('#plan-bar-manage')?.addEventListener('click', goToRenewSettings);
   const off = $('#plan-bar-off');
   if (off) {
     bar.insertAdjacentHTML('beforeend', '<p id="renew-bar-status" class="hint" role="status" tabindex="-1" hidden></p>');
     off.onclick = () => changeRenew(false, off);
     if (renewChange) paintRenew();
   }
+  if (oldFocus) (document.getElementById(oldFocus) || $('#plan-bar-ok'))?.focus({preventScroll:true});
 }
 window.addEventListener('notes-sync', e => {
   const d = e.detail || {};
@@ -22568,7 +22957,9 @@ function renderProg() {
   const orphanFocus = focused?.closest('#orph-status') && (focused.id ? '#' + CSS.escape(focused.id) :
     focused.dataset.orph ? '[data-orph="' + CSS.escape(focused.dataset.orph) + '"]' : '');
   const ghFormFocus = focused?.closest('#gh-form') && (focused.id ? '#' + CSS.escape(focused.id) : focused.matches('button[type=submit]') ? '#gh-form [type=submit]' : null);
-  const planCheckFocus = ['plan-settings-status','plan-verify-status','plan-verify-retry'].includes(focused?.id) && focused.id;
+  const ghPanel = $('#gh-panel', root), ghVersion = ghSettingsVersion();
+  const keepGhPanel = ghPanel && ghPanel._ghVersion === ghVersion;
+  const planCheckFocus = ['plan-settings-status','plan-verify-status','plan-verify-retry','renew-status','renew-on','renew-off','renew-agree'].includes(focused?.id) && focused.id;
   const invoiceFocus = focused?.closest('#invoice-status') && focused.id;
   const invoiceOther = focused?.closest('#invoice-others') ? (focused.dataset.invoice || 'summary') : '';
   const invoiceListOpen = $('#invoice-others', root)?.open;
@@ -22634,11 +23025,16 @@ function renderProg() {
         $('#' + id, dataPanel).disabled = $('#' + id, updated).disabled;
       }
     }
-    for (const panel of [...dataPanel.parentElement.children]) {
-      if (panel !== dataPanel) panel.remove();
+    const wrapper = dataPanel.parentElement;
+    for (const panel of [...wrapper.children]) {
+      if (panel !== dataPanel && (!keepGhPanel || panel !== ghPanel)) panel.remove();
     }
-    dataPanel.before(...panels.slice(0, index));
-    dataPanel.after(...panels.slice(index + 1));
+    let before = null;
+    for (const nextPanel of panels.reverse()) {
+      const current = nextPanel.id === 'data-panel' ? dataPanel : keepGhPanel && nextPanel.id === 'gh-panel' ? ghPanel : nextPanel;
+      if (current.parentElement !== wrapper || current.nextElementSibling !== before) wrapper.insertBefore(current, before);
+      before = current;
+    }
   } else {
     root.innerHTML = html;
   }
@@ -22652,6 +23048,8 @@ function renderProg() {
   root.querySelectorAll('[data-edt]').forEach(b => b.onclick = () => { store.set('edTab', b.dataset.edt); renderProg(); });
   if (window.NOTES_STANDALONE) {
     wirePlanPanel(); wireDebugPanel(); wireAccountPanel(); wireGhPanel();
+    const imagesPanel = $('#gh-panel', root);
+    if (imagesPanel) imagesPanel._ghVersion = ghVersion;
     if (methodPassword && $('#acc-pass', root)) $('#acc-pass', root).value = methodPassword;
     if (!dataPanel || dataChanged) wireDataPanel();
     wireInstallPanel();
@@ -22827,16 +23225,17 @@ const FB_KIND = {
   review: {label: tt('fb.k.review'), action: tt('fb.review'), placeholder: tt('fb.ph.review')},
 };
 const fbScores = [1, 2, 3, 4, 5];
-let fbLoading = false, fbLoadError = false, fbRestoreFailed = null, fbRevision = 0;
-const fbChanges = new Set();
+let fbLoading = false, fbLoadError = false, fbRestoreFailed = null, fbRevision = 0, fbLimit = 50;
+let fbHiddenOpen = false;
+const fbChanges = new Set(), fbExpanded = new Set(), fbHideFailed = new Map();
 async function fbCheck(force) {
   if (!window.NOTES_FEEDBACK_MINE || !S.uid || fbLoading) return;
   if (!force && S.fbAt && Date.now() - S.fbAt < (fbLoadError ? 30000 : 30 * 60e3)) return;
   fbLoading = true; fbLoadError = false; S.fbAt = Date.now(); fbRedraw();
-  const was = S.fb?.unseen || 0, revision = fbRevision;
+  const was = S.fb?.unseen || 0, revision = fbRevision, uid = S.uid;
   try {
-    const history = await window.NOTES_FEEDBACK_MINE();
-    if (revision !== fbRevision) return;
+    const history = await window.NOTES_FEEDBACK_MINE(fbLimit);
+    if (revision !== fbRevision || S.uid !== uid) return;
     S.fb = history; fbDot();
     if (S.fb.unseen > was) toast(S.fb.unseen === 1 ? tt('fb.reply.one') : tt('fb.reply.n', {n: S.fb.unseen}), {label: tt('fb.read'), fn: openFbMine});
   } catch { fbLoadError = true; }
@@ -22849,16 +23248,36 @@ function fbHistoryStatus() {
     ${fbLoadError ? `<button type="button" class="btn" id="fb-history-retry">${tt('btn.retry')}</button>` : ''}
     ${fbRestoreFailed ? `<div class="field"><p role="status">${tt('fb.restore.failed')}</p><button class="btn" type="button" id="fb-restore-retry">${tt('btn.retry')}</button></div>` : ''}`;
 }
+function fbShotLink(url, i) {
+  const name = esc(tt('fb.shot.open', {n: i + 1}));
+  return `<a class="fb-shot-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${name}" title="${name}"><img src="${esc(url)}" alt="" loading="lazy"></a>`;
+}
 function fbMineHtml() {
   const f = S.fb || {items: [], unseen: 0};
   const when = x => shortDate(String(x).replace(' ', 'T'));
+  const rating = x => x.rating ? ` · <span class="fb-rating-score">${tt('fb.rating.result', {n: esc(x.rating)})}</span>` : '';
   return `<div id="fb-mine-wrap"><details class="fb-mine" id="fb-mine"${(S.fbOpen ?? !!f.unseen) ? ' open' : ''}><summary>${tt('fb.mine', { n: f.items.length })}${f.unseen ? ` <span class="fb-new">${tt('fb.new.reply')}</span>` : ''}</summary>
     ${fbHistoryStatus()}
     ${f.unseen ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}
-    ${f.items.map(x => `<div class="fb-item" data-fb="${esc(x.id)}">${window.NOTES_FEEDBACK_HIDE ? `<button type="button" class="fb-del" data-fb-del ${fbChanges.has(x.id) ? 'aria-disabled="true"' : ''} aria-label="${tt('fb.del')}" title="${tt('fb.del')}">✕</button>` : ''}<div class="fb-meta">${FB_KIND[x.kind]?.label || ''} · ${esc(when(x.created))}${x.rating ? ` · <span class="fb-rating-score">${tt('fb.rating.result', {n: esc(x.rating)})}</span>` : ''}</div>${x.text ? `<div class="fb-text${x.text.length > 300 || x.text.split('\n').length > 6 ? ' clamp' : ''}">${esc(x.text)}</div>` : ''}${x.text.length > 300 || x.text.split('\n').length > 6 ? `<button type="button" class="fb-more">${tt('fb.more')}</button>` : ''}${x.shots?.length ? `<div class="fb-shots">${x.shots.map(u => `<a class="fb-shot" href="${esc(u)}" target="_blank" rel="noopener" title="${tt('fb.shot.open')}"><img src="${esc(u)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}
-      ${x.reply ? `<div class="fb-reply${x.seen ? '' : ' unseen'}" tabindex="-1"><div class="fb-meta">${tt('fb.reply')} · ${esc(when(x.replied))}${x.seen ? '' : ` <span class="fb-new">${tt('fb.new')}</span>`}</div><div class="fb-text">${esc(x.reply)}</div><span class="fb-reply-end" aria-hidden="true"></span>
-        ${f.unseen > (x.seen ? 0 : 1) ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}</div>`
-        : `<div class="fb-meta fb-wait">${tt('fb.wait')}</div>`}</div>`).join('')}
+    ${f.items.map(x => {
+      const long = x.text.length > 300 || x.text.split('\n').length > 6, expanded = fbExpanded.has(x.id);
+      const error = fbHideFailed.get(x.id);
+      return `<div class="fb-item" data-fb="${esc(x.id)}">${window.NOTES_FEEDBACK_HIDE ? `<button type="button" class="fb-del" data-fb-del ${fbChanges.has(x.id) ? 'aria-disabled="true"' : ''} aria-label="${tt('fb.del')}" title="${tt('fb.del')}">✕</button>` : ''}
+        <div class="fb-meta">${FB_KIND[x.kind]?.label || ''} · ${esc(when(x.created))}${rating(x)}</div>
+        ${x.text ? `<div class="fb-text${long && !expanded ? ' clamp' : ''}">${esc(x.text)}</div>` : ''}
+        ${long ? `<button type="button" class="fb-more" aria-expanded="${expanded}">${tt(expanded ? 'fb.less' : 'fb.more')}</button>` : ''}
+        ${x.shots?.length ? `<div class="fb-shots">${x.shots.map((u, i) => `<span class="fb-shot">${fbShotLink(u, i)}</span>`).join('')}</div>` : ''}
+        ${x.reply ? `<div class="fb-reply${x.seen ? '' : ' unseen'}" tabindex="-1"><div class="fb-meta">${tt('fb.reply')} · ${esc(when(x.replied))}${x.seen ? '' : ` <span class="fb-new">${tt('fb.new')}</span>`}</div><div class="fb-text">${esc(x.reply)}</div><span class="fb-reply-end" aria-hidden="true"></span>
+          ${f.unseen > (x.seen ? 0 : 1) ? `<button type="button" class="btn small" data-fb-next>${tt('fb.next')}</button>` : ''}</div>`
+          : `<div class="fb-meta fb-wait">${tt('fb.wait')}</div>`}
+        ${error ? `<p class="hint" role="status">${tt(error)}</p>` : ''}</div>`;
+    }).join('')}
+    ${f.more ? `<button type="button" class="btn" id="fb-history-more" aria-disabled="${fbLoading}">${tt('fb.history.more')}</button>` : ''}
+    ${f.hidden?.length ? `<details id="fb-hidden"${fbHiddenOpen ? ' open' : ''}><summary>${tt('fb.hidden', {n: f.hidden.length})}</summary>
+      ${f.hidden.map(x => `<div class="fb-hidden-item" data-fb="${esc(x.id)}"><div class="fb-meta">${FB_KIND[x.kind]?.label || ''} · ${esc(when(x.created))}${rating(x)}</div>
+        <div class="fb-text clamp">${esc(x.text)}</div><button class="btn small" type="button" data-fb-restore aria-disabled="${fbChanges.has(x.id)}">${tt('btn.undo')}</button></div>`).join('')}
+      ${f.hiddenMore ? `<button type="button" class="btn" id="fb-hidden-more" aria-disabled="${fbLoading}">${tt('fb.history.more')}</button>` : ''}
+    </details>` : ''}
   </details></div>`;
 }
 
@@ -22866,14 +23285,14 @@ function fbFocus() {
   const active = document.activeElement;
   if (!active?.closest('#fb-mine')) return null;
   const item = active.closest('[data-fb]');
-  const control = ['.fb-reply', '[data-fb-next]', '[data-fb-del]', 'summary', '#fb-history-retry', '#fb-history-status', '#fb-restore-retry'].find(selector => active.matches(selector));
-  return control ? {id: item?.dataset.fb, control, top: active.getBoundingClientRect().top} : null;
+  const control = ['.fb-reply', '[data-fb-next]', '[data-fb-del]', '.fb-more', '.fb-shot-link', '#fb-hidden summary', 'summary', '#fb-history-retry', '#fb-history-status', '#fb-history-more', '#fb-hidden-more', '#fb-restore-retry', '[data-fb-restore]'].find(selector => active.matches(selector));
+  return control ? {id: item?.dataset.fb, control, url: active.getAttribute('href'), top: active.getBoundingClientRect().top} : null;
 }
 function restoreFbFocus(focus) {
   if (!focus) return;
   const history = $('#fb-mine');
   const scope = focus.id ? history?.querySelector('[data-fb="' + CSS.escape(focus.id) + '"]') : history;
-  const target = scope?.querySelector(focus.control) || history?.querySelector('summary');
+  const target = [...(scope?.querySelectorAll(focus.control) || [])].find(el => !focus.url || el.getAttribute('href') === focus.url) || history?.querySelector('summary');
   if (!target) return;
   $('#prog').scrollTop += target.getBoundingClientRect().top - focus.top;
   target.scrollIntoView({block: 'nearest'});
@@ -22884,40 +23303,55 @@ function fbRedraw() {
   const focus = fbFocus();
   panel.outerHTML = fbMineHtml(); wireFbMine(); restoreFbFocus(focus);
 }
-async function fbRestore(entry) {
-  const {item, index} = entry;
-  if (fbChanges.has(item.id)) return;
-  fbChanges.add(item.id);
-  $('#fb-restore-retry')?.setAttribute('aria-disabled', 'true');
+function fbReplace(item) {
+  if (!S.fb || !item) return;
+  const indexed = S.fb.items.findIndex(x => x.id === item.id);
+  const previous = S.fb.items[indexed];
+  if (indexed >= 0) S.fb.items.splice(indexed, 1);
+  S.fb.hidden = (S.fb.hidden || []).filter(x => x.id !== item.id);
+  const target = item.hidden ? S.fb.hidden : S.fb.items;
+  target.push(item);
+  target.sort((a, b) => b.created.localeCompare(a.created) || b.id.localeCompare(a.id));
+  S.fb.unseen = Math.max(0, S.fb.unseen - Number(!!previous?.reply && !previous.seen) + Number(!item.hidden && !!item.reply && !item.seen));
+  fbDot();
+}
+async function fbRestore(item) {
+  if (!item || fbChanges.has(item.id)) return;
+  const uid = S.uid;
+  fbChanges.add(item.id); fbRedraw();
   try {
-    await window.NOTES_FEEDBACK_HIDE(item.id, false);
-    fbRevision++; fbRestoreFailed = null; S.fbOpen = true;
-    if (!S.fb.items.some(x => x.id === item.id)) {
-      S.fb.items.splice(index, 0, item);
-      if (item.reply && !item.seen) { S.fb.unseen++; fbDot(); }
-    }
-    fbRedraw();
+    const response = await window.NOTES_FEEDBACK_HIDE(item.id, false);
+    if (S.uid !== uid) return;
+    fbRevision++; fbRestoreFailed = null;
+    fbReplace(response.item);
   } catch {
-    fbRestoreFailed = entry; S.fbOpen = true; fbRedraw();
-    $('#fb-restore-retry')?.focus(); toast(tt('fb.restore.failed'));
-  } finally { fbChanges.delete(item.id); $('#fb-restore-retry')?.removeAttribute('aria-disabled'); }
+    if (S.uid !== uid) return;
+    const historyFocused = !!fbFocus() || document.activeElement?.closest('#toast');
+    fbRestoreFailed = item;
+    if (historyFocused) S.fbOpen = true;
+    fbRedraw();
+    if (historyFocused) $('#fb-restore-retry')?.focus({preventScroll: true});
+    toast(tt('fb.restore.failed'));
+  } finally { fbChanges.delete(item.id); if (S.uid === uid) fbRedraw(); }
 }
 async function fbHide(id) {
   if (fbChanges.has(id)) return;
-  const index = S.fb?.items.findIndex(x => x.id === id);
-  const item = index >= 0 && S.fb.items[index]; if (!item) return;
-  fbChanges.add(id);
-  const selector = '[data-fb="' + CSS.escape(id) + '"] [data-fb-del]';
-  $(selector)?.setAttribute('aria-disabled', 'true');
+  const item = S.fb?.items.find(x => x.id === id);
+  if (!item) return;
+  const uid = S.uid;
+  fbChanges.add(id); fbHideFailed.delete(id); fbRedraw();
   try {
-    await window.NOTES_FEEDBACK_HIDE(id, true);
+    const response = await window.NOTES_FEEDBACK_HIDE(id, true, item.replied || '');
+    if (S.uid !== uid) return;
     fbRevision++;
-    S.fb.items = S.fb.items.filter(x => x.id !== id);
-    if (item.reply && !item.seen) { S.fb.unseen = Math.max(0, S.fb.unseen - 1); fbDot(); }
-    fbRedraw(); toast(tt('fb.deleted'), {label: tt('btn.undo'), fn: () => fbRestore({item, index})});
+    fbReplace(response.item);
+    if (!response.ok || !response.item?.hidden) {
+      fbHideFailed.set(id, 'fb.del.updated'); toast(tt('fb.del.updated'));
+    } else toast(tt('fb.deleted'), {label: tt('btn.undo'), fn: () => fbRestore(response.item), returnFocus: () => $('#fb-mine summary')});
   } catch {
-    $(selector)?.focus({preventScroll: true}); toast(tt('fb.del.fail'));
-  } finally { fbChanges.delete(id); $(selector)?.removeAttribute('aria-disabled'); }
+    if (S.uid !== uid) return;
+    fbHideFailed.set(id, 'fb.del.fail'); toast(tt('fb.del.fail'));
+  } finally { fbChanges.delete(id); if (S.uid === uid) fbRedraw(); }
 }
 const fbReading = new Set();
 async function fbSeen(id) {
@@ -22936,6 +23370,7 @@ async function fbSeen(id) {
     const reply = $('#fb-mine [data-fb="' + CSS.escape(id) + '"] .fb-reply');
     reply?.classList.remove('unseen');
     reply?.querySelector('.fb-new')?.remove();
+    if (S.fb.unseen && !S.fb.items.some(x => x.reply && !x.seen)) fbCheck(true);
     if (!S.fb.unseen) {
       $('#fb-mine summary .fb-new')?.remove();
       for (const button of document.querySelectorAll('#fb-mine [data-fb-next]')) {
@@ -22951,18 +23386,29 @@ function wireFbMine() {
   fbObserver?.disconnect();
   const d = $('#fb-mine'); if (!d) return;
   d.ontoggle = () => { if (d.isConnected) S.fbOpen = d.open; };
+  const hidden = $('#fb-hidden');
+  if (hidden) hidden.ontoggle = () => { if (hidden.isConnected) fbHiddenOpen = hidden.open; };
+  for (const selector of ['#fb-history-more', '#fb-hidden-more']) {
+    $(selector)?.addEventListener('click', () => { if (!fbLoading) { fbLimit += 50; fbCheck(true); } });
+  }
+  d.querySelectorAll('[data-fb-restore]').forEach(button => button.onclick = () => fbRestore(S.fb?.hidden?.find(x => x.id === button.closest('[data-fb]').dataset.fb)));
   $('#fb-history-retry')?.addEventListener('click', () => {
     $('#fb-history-status').focus({preventScroll: true}); fbCheck(true);
   });
   $('#fb-restore-retry')?.addEventListener('click', () => fbRestore(fbRestoreFailed));
-  d.querySelectorAll('.fb-more').forEach(b => b.onclick = () => { b.previousElementSibling.classList.remove('clamp'); b.remove(); });
+  d.querySelectorAll('.fb-more').forEach(button => button.onclick = () => {
+    const id = button.closest('[data-fb]').dataset.fb;
+    if (fbExpanded.has(id)) fbExpanded.delete(id);
+    else fbExpanded.add(id);
+    fbRedraw();
+  });
   d.querySelectorAll('[data-fb-del]').forEach(b => b.onclick = () => fbHide(b.closest('.fb-item').dataset.fb));
   if (!S.fb?.unseen) return;
   d.querySelectorAll('[data-fb-next]').forEach(button => button.onclick = () => {
     const replies = [...d.querySelectorAll('.fb-reply')], from = replies.indexOf(button.closest('.fb-reply'));
     const next = replies.slice(from + 1).concat(replies.slice(0, Math.max(0, from))).find(r => r.classList.contains('unseen'));
     if (next) { next.scrollIntoView({ block: 'start' }); next.focus({ preventScroll: true }); }
-    else button.hidden = true;
+    else fbCheck(true);
   });
   fbObserver = new IntersectionObserver(entries => {
     if (!d.open || !d.isConnected || S.mode !== 'prog') return;
@@ -23018,15 +23464,15 @@ function openFeedback(kind = 'bug', trigger) {
     clearRating.hidden = true;
   };
   // скриншоты (12.11): кнопка, вставка из буфера в поле, перетаскивание; до FB_SHOTS штук; загружаются при отправке
-  let shots = [];
+  let shots = [], attempt;
   const keepDraft = () => {
     const rating = ratingValue();
-    if (ta.value || shots.length || rating) feedbackDrafts.set(kind, {text: ta.value, shots, rating});
+    if (ta.value || shots.length || rating) feedbackDrafts.set(kind, {text: ta.value, shots, rating, attempt});
     else feedbackDrafts.delete(kind);
   };
   const drawShots = () => {
     const box = $('#fb-shots'); if (!box) return;
-    box.innerHTML = shots.map((s, i) => `<span class="fb-shot"><img src="${s.url}" alt=""><button type="button" data-shot-del="${i}" aria-label="${tt('fb.shot.del')}" title="${tt('fb.shot.del')}">×</button></span>`).join('');
+    box.innerHTML = shots.map((s, i) => `<span class="fb-shot">${fbShotLink(s.url, i)}<button type="button" data-shot-del="${i}" aria-label="${tt('fb.shot.del', {n: i + 1})}" title="${tt('fb.shot.del', {n: i + 1})}">×</button></span>`).join('');
     const add = $('#fb-shot-add'); if (add) add.disabled = shots.length >= FB_SHOTS;
   };
   const addShots = files => {
@@ -23037,7 +23483,13 @@ function openFeedback(kind = 'bug', trigger) {
   };
   if ($('#fb-shot-add')) {
     $('#fb-shot-add').onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true; inp.onchange = () => addShots(inp.files || []); inp.click(); };
-    $('#fb-shots').onclick = e => { const b = e.target.closest('[data-shot-del]'); if (!b) return; const [s] = shots.splice(+b.dataset.shotDel, 1); URL.revokeObjectURL(s.url); drawShots(); };
+    $('#fb-shots').onclick = e => {
+      const button = e.target.closest('[data-shot-del]'); if (!button) return;
+      const i = Number(button.dataset.shotDel), [shot] = shots.splice(i, 1);
+      URL.revokeObjectURL(shot.url); drawShots();
+      const remain = $('#fb-shots').querySelectorAll('[data-shot-del]');
+      (remain[Math.min(i, remain.length - 1)] || $('#fb-shot-add'))?.focus({preventScroll: true});
+    };
     ta.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].filter(x => /^image\//.test(x.type)); if (f.length) { e.preventDefault(); addShots(f); } });
     const sheet = ov.querySelector('.fb-sheet');
     sheet.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
@@ -23048,6 +23500,7 @@ function openFeedback(kind = 'bug', trigger) {
     const draft = feedbackDrafts.get(k);
     ta.value = draft?.text || '';
     shots = draft?.shots || [];
+    attempt = draft?.attempt;
     ratingField.querySelectorAll('input').forEach(input => { input.checked = Number(input.value) === draft?.rating; });
     clearRating.hidden = !ratingValue();
     ov.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
@@ -23113,8 +23566,16 @@ function openFeedback(kind = 'bug', trigger) {
         if (s.id) ids.push(s.id);
       }
       $('#fb-status').textContent = tt('fb.sending');
-      await window.NOTES_FEEDBACK(kind, text, { mode: S.mode, editing: !!S.editing, phone: window.matchMedia('(max-width:760px)').matches, theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }, ids, rating);
-      close(false); toast(tt('fb.sent')); fbCheck(true);
+      const signature = JSON.stringify([S.uid, kind, text, ids, rating]);
+      if (attempt?.signature !== signature) {
+        const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        const id = Array.from(crypto.getRandomValues(new Uint32Array(15)), n => alphabet[n % alphabet.length]).join('');
+        attempt = {id, signature};
+      }
+      await window.NOTES_FEEDBACK(kind, text, { mode: S.mode, editing: !!S.editing, phone: window.matchMedia('(max-width:760px)').matches, theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }, ids, rating, attempt.id);
+      close(false);
+      toast(tt(window.NOTES_USER_EMAIL ? 'fb.sent.email' : 'fb.sent'), {label: tt('fb.read'), fn: openFbMine});
+      fbCheck(true);
     } catch (err) {
       setSending(false);
       status.textContent = tt('fb.failed', {why: err?.message || err}); send.focus({preventScroll: true});
@@ -23484,7 +23945,7 @@ document.addEventListener('keydown', e => {
   ov.addEventListener('keydown', e => e.stopPropagation());
   document.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-    if (e.key === '?' && !typing && ov.hidden) { e.preventDefault(); open(); }
+    if (e.key === '?' && !typing && ov.hidden && !leaveFeedback) { e.preventDefault(); open(); }
   });
 })();
 // для тестов: внутренности страницы снаружи видны только при window.NOTES_TEST (ставит tests/common.py: setup / test_hooks)
