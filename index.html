@@ -14569,6 +14569,9 @@ function renderReader(scrollTop) {
   const pinFocused = active?.id === 'pin' && box.contains(active) && box.dataset.readingNote === n.id;
   const focused = active?.hasAttribute('data-reading-focus') && box.contains(active) ? active : null;
   const previousBody = box.querySelector('#md');
+  const focusedLink = box.dataset.readingNote === n.id && previousBody?.contains(active) &&
+    active.matches('a[href^="#note:"]') ? active : null;
+  const linkIndex = focusedLink ? [...previousBody.querySelectorAll('a')].indexOf(focusedLink) : -1;
   let A = S.readAnchor?.id === n.id ? S.readAnchor : null;
   if (!A && !scrollTop && previousBody && box.dataset.readingNote === n.id) {
     const matchAnchor = readerSearchAnchor();
@@ -14658,6 +14661,10 @@ function renderReader(scrollTop) {
       if (A.focus) focusReadingPoint(selected || el);
     } else if (A.focus) focusReadingPoint();
   } else if (first) { revealFoldedContent(first); scrollWithin($('#reader'), first); } else if (scrollTop) $('#reader').scrollTop = 0;
+  if (focusedLink) {
+    const link = $('#md').querySelectorAll('a')[linkIndex];
+    if (link?.getAttribute('href') === focusedLink.getAttribute('href')) link.focus({preventScroll: true});
+  }
   if (canEdit) {
     $('#md').ondblclick = e => {
       if (e.target.closest('a, input, button, img, .voice-player') || taskTextCheckbox(e.target)) return;
@@ -15939,7 +15946,7 @@ function templateSheet(title, anchor) {
     <div class="tpl-list"></div><p class="hint form-feedback" role="status"></p>
     <div class="form-actions tpl-footer"></div>
   </div>`;
-  const close = (focus = true) => { if (root.dataset.pending) return; root.remove(); if (focus && anchor?.isConnected) anchor.focus({ preventScroll: true }); };
+  const close = (focus = true) => { if (root.dataset.pending) return; root.remove(); if (focus) (anchor?.isConnected ? anchor : anchor?.id ? document.getElementById(anchor.id) : null)?.focus({ preventScroll: true }); };
   const sheet = root.firstElementChild, back = root.querySelector('[data-tpl-back]');
   const dismiss = root.querySelector('[data-tpl-close]');
   dismiss.onclick = () => close();
@@ -22357,6 +22364,7 @@ function renderTrain() {
   const filter = ['s', 't', 'o', 'l'].find(key => Object.hasOwn(focused.dataset, key));
   const focusedControl = root.contains(focused) && (focused.id ? '#' + CSS.escape(focused.id) :
     filter ? `[data-${filter}="${CSS.escape(focused.dataset[filter])}"]` : null);
+  const materialFocused = document.activeElement?.id === 'train-material';
   const openedDates = [...root.querySelectorAll('details.train-date[open]')].map(panel => panel.id);
   root.innerHTML = `<div class="wrap">
     ${intro ? `<div class="ann-bar train-intro"><div class="backup-bar">
@@ -22410,6 +22418,7 @@ function renderTrain() {
   const announcer = $('#train-selection-status');
   if (announcer.textContent !== countText) announcer.textContent = countText;
   $('#train-material')?.addEventListener('click', openTrainingMaterial);
+  if (materialFocused) ($('#train-material') || $('#train-choice'))?.focus({preventScroll: true});
   $('#train-example') && ($('#train-example').onclick = createTrainingExample);
   $('#train-intro-close')?.addEventListener('click', dismissTrainingExample);
   root.querySelector('#study-plan-open')?.addEventListener('click', openStudyPlan);
@@ -23381,7 +23390,8 @@ function renderProg() {
     let before = null;
     for (const nextPanel of panels.reverse()) {
       const current = nextPanel.id === 'data-panel' ? dataPanel : keepGhPanel && nextPanel.id === 'gh-panel' ? ghPanel : nextPanel;
-      if (current.parentElement !== wrapper || current.nextElementSibling !== before) wrapper.insertBefore(current, before);
+      if (current.parentElement === wrapper && current.nextElementSibling !== before && wrapper.moveBefore) wrapper.moveBefore(current, before);
+      else if (current.parentElement !== wrapper || current.nextElementSibling !== before) wrapper.insertBefore(current, before);
       before = current;
     }
   } else {
@@ -24306,7 +24316,7 @@ document.addEventListener('keydown', e => {
   });
 })();
 // для тестов: внутренности страницы снаружи видны только при window.NOTES_TEST (ставит tests/common.py: setup / test_hooks)
-if (window.NOTES_TEST) window.T = { NAV, renderRail, pinAutoColors, closeMenu, secColor, updateBadge, homePref, goHome, homeShown, homeLevel, openSecSheet, closeSecSheet, secStats, noteLearn, learnBar, sessionAside, etaMin, avgAnswerSec, todayBySection, ringHtml, rebuildLog, pruneLogAgain: () => { logPruned = false; return pruneLog(); }, logOwnId, searchNotes, parseQuery, plainText, autoPurgeAgain: () => { purgedOnce = false; return autoPurge(); }, compressImage, currentList, listRow, imgFail, enhance, S, store, toast, applyLook, effLook, renderTrain, schedule, fsrsNext, fsrsR, dueAhead, today, addDays, cardsOf, clozeTexts, clozeOfCard, reviewQueue, renderMd, plusOn, srsPill, setMode, selectSection, openNote, renderProg, renderList, shortDate, saveBackup, zipBlob, unzip, md5hex, htmlToMd,
+if (window.NOTES_TEST) window.T = { NAV, renderRail, pinAutoColors, closeMenu, secColor, updateBadge, homePref, goHome, homeShown, homeLevel, openSecSheet, closeSecSheet, secStats, noteLearn, learnBar, sessionAside, etaMin, avgAnswerSec, todayBySection, ringHtml, rebuildLog, pruneLogAgain: () => { logPruned = false; return pruneLog(); }, logOwnId, searchNotes, parseQuery, plainText, autoPurgeAgain: () => { purgedOnce = false; return autoPurge(); }, compressImage, currentList, listRow, imgFail, enhance, S, store, toast, applyLook, effLook, renderTrain, renderReader, schedule, fsrsNext, fsrsR, dueAhead, today, addDays, cardsOf, clozeTexts, clozeOfCard, reviewQueue, renderMd, plusOn, srsPill, setMode, selectSection, openNote, renderProg, renderList, shortDate, saveBackup, zipBlob, unzip, md5hex, htmlToMd,
   enmlToMd: (enml, media) => enmlToMd(enml, media || {}), enexToBackup, showGuestDialog, importRun, importDiff, imgqRun, startSession, resetTemplateChecks, builtinTemplate };
 boot();
 })();
