@@ -2396,6 +2396,7 @@ window.STR = {
   'adm.unit.mb': 'МБ',
   // админка (/admin.html): аналитика, обратная связь, деньги — фразы собираются в коде из фрагментов
   'adm.title': 'Аналитика — ReteNote',
+  'adm.report.nav': 'Разделы админки',
   'adm.loading': 'Загружаю…',
   'adm.load.old': 'Не удалось обновить данные. На экране предыдущие сведения',
   'adm.imap.port.conflict': 'Текущий порт: {port}. Чтобы заменить его введённым значением, нажми «Сохранить» ещё раз',
@@ -3383,9 +3384,7 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .md a.vis-file svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .backlinks{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
 .backlinks h4{font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:0 0 8px}
-.backlinks button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:5px 6px;border-radius:var(--rad-s);color:var(--ink);cursor:pointer}
-.backlinks button:hover{background:var(--surface)}
-.backlinks small{color:var(--faint);font-size:12px}
+.backlinks small{color:var(--muted);font-size:12px;margin-inline-start:4px}
 .link-back{border:0;background:var(--accent-soft);color:var(--ink);border-radius:var(--rad-pill);padding:3px 10px;font-size:12px;cursor:pointer;margin-left:8px}
 .pick{width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;gap:6px;padding:4px}
 .pick input{border:1px solid var(--line);background:var(--surface);border-radius:var(--rad-m);padding:8px 10px;font:inherit;width:100%}
@@ -3431,13 +3430,11 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .help-sheet.voice-sheet{width:min(100%,420px);padding:18px;display:grid;gap:12px}
 .voice-sheet h2,.voice-sheet p{margin:0}
 .voice-sheet [role=status]:empty{display:none}
-.voice-sheet .bar{justify-content:flex-end}
 .voice-sheet audio,.voice-player audio{display:block;width:min(100%,320px);max-width:100%}
 #voice-time{font-variant-numeric:tabular-nums;font-size:1.5rem;font-weight:700}
 .voice-player{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;gap:4px}
 .voice-player:has(audio){width:min(100%,320px)}
 .voice-player [role=status]:empty{display:none}
-.voice-player button{white-space:normal;text-align:start}
 
 .template-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 .help-sheet.tpl-sheet{max-width:420px;padding:18px;gap:12px}
@@ -3960,7 +3957,7 @@ a.action-row { text-decoration: none; }
 .action-row:where(:enabled:hover, :any-link:hover), .action-list :where(button:not(.btn, .home-up):enabled:hover) {
   background: var(--surface);
 }
-.action-list :where(a.action-row[aria-current="true"], button:not(.btn)[aria-current="true"], button[aria-checked="true"], button[aria-selected="true"]) {
+.action-list :where(a.action-row[aria-current="true"], a.action-row[aria-current="page"], button:not(.btn)[aria-current="true"], button[aria-checked="true"], button[aria-selected="true"]) {
   background: var(--accent-soft);
 }
 .action-list :where(button.danger) { color: var(--again); }
@@ -4315,8 +4312,7 @@ body.focus-edit > .app{box-sizing:border-box;padding-top:env(safe-area-inset-top
   .editor-head .eyebrow{color:var(--ink)!important;font:700 18px/1.25 var(--f-body)!important;letter-spacing:normal!important;text-transform:none!important}
   #ed .field label,#ed .lbl{font:600 13px/1.3 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   #ed .field input,#ed .field select,#ed-prev{font:400 16px/1.5 var(--f-body)}
-  #ed .ed-meta-toggle,.ed-mode-menu .ed-mode-toggle{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--rad-l);font:600 14px/1.3 var(--f-body);white-space:nowrap}
-  .ed-mode-menu .ed-mode-toggle{min-block-size:44px}
+  #ed .ed-meta-toggle,.ed-mode-menu .ed-mode-toggle{display:flex;align-items:center;gap:8px;min-block-size:44px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--rad-l);font:600 14px/1.3 var(--f-body);white-space:nowrap}
   .ed-meta-toggle .chev,.ed-mode-toggle .chev{flex:none;transform:rotate(90deg)}
   .ed-meta-toggle{max-width:100%;text-align:left}
   .ed-meta-toggle[aria-expanded="false"]+.ed-meta-fields{display:none}
@@ -4400,7 +4396,6 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .ed-panes.split .preview{position:sticky;top:48px;max-height:calc(100vh - 140px);overflow:auto}
 .field textarea#ed-body{overflow:hidden}
 #ed-exact{margin:8px 0}
-#ed-exact summary{cursor:pointer;font-weight:600}
 #ed-exact .field{margin:8px 0}
 #ed-exact textarea{min-height:0;font:inherit}
 #md li:has(> input[type=checkbox]:enabled, > p:first-child > input[type=checkbox]:enabled){cursor:pointer}
@@ -4418,10 +4413,11 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .preview.visual:empty::before{content:attr(data-empty);color:var(--faint)}
 .preview.visual a{cursor:text}
 .ed-panes:not(.split) .preview.visual{position:static;max-height:none}
-.link-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--rad-l)}
+.link-bar .link-address{flex:1 1 190px}
 .link-bar label{font-size:13px;color:var(--muted)}
-.link-bar .link-tip{flex:1 1 100%;font-size:12.5px;line-height:1.4;color:var(--muted)}.link-bar .link-tip[hidden]{display:none}
-.link-bar input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-m);padding:6px 9px}
+.link-bar .link-tip{flex:1 1 100%;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.link-bar input{border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-m);padding:6px 9px}
+@media (max-width:760px), (pointer:coarse){.link-bar input{min-block-size:44px}}
 .bar .spacer{flex:1}
 .hint{font-size:12.5px;color:var(--faint)}
 .help-overlay.pick-sheet{z-index:70;padding:0;align-items:flex-end;background:rgba(0,0,0,.38);animation:fade-in .15s ease-out}
@@ -7322,9 +7318,9 @@ function openVoice(anchor, editor = null) {
   root.innerHTML = `<section class="help-sheet voice-sheet" role="dialog" aria-modal="true" aria-labelledby="voice-title">
     <h2 id="voice-title">${tt(editor ? 'voice.record' : 'voice.quick')}</h2>
     <p id="voice-time" hidden></p>
-    <p id="voice-status" class="hint" role="status">${tt('voice.opening')}</p>
+    <p id="voice-status" class="hint state-copy" role="status">${tt('voice.opening')}</p>
     <audio id="voice-preview" controls aria-label="${tt('voice.label')}" hidden></audio>
-    <div class="bar">
+    <div class="form-actions">
       <button class="btn primary" type="button" id="voice-stop" hidden>${tt('voice.stop')}</button>
       <button class="btn primary" type="button" id="voice-save" hidden>${tt(editor ? 'voice.insert' : 'voice.save.note')}</button>
       <button class="btn" type="button" id="voice-cancel">${tt('btn.cancel')}</button>
@@ -14780,7 +14776,7 @@ function renderReader(scrollTop) {
   if (pinFocused) $('#pin')?.focus({ preventScroll: true });
   if (canEdit) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
   $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
-  { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button type="button" data-bl="${esc(x.id)}">${esc(x.title)} <small>${esc(secPath(x.section))}</small></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id, undefined, b); }; } }
+  { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks action-list'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button class="action-row" type="button" data-bl="${esc(x.id)}"><span>${esc(x.title)} <small>${esc(secPath(x.section))}</small></span></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id, undefined, b); }; } }
   wireChecklist(md, n);
   if (A) {
     const block = match?.block >= 0 ? match.block : A.block;
@@ -17040,7 +17036,19 @@ function editorBodyHtml(E) {
           </button>` : ''}
         </div>
         ${!E.template && attachmentPickerOn() ? '<input type="file" id="ed-pdf" accept=".pdf,.docx,.xlsx,.pptx" hidden>' : ''}
-        <div class="link-bar" id="link-bar" hidden><label for="link-url" id="link-label">${tt('ed.link.url')}</label><input id="link-url" type="text" inputmode="url" placeholder="https://" autocomplete="off" aria-describedby="link-error"><button class="btn primary" type="button" id="link-ok">${tt('ed.link.insert')}</button><button class="btn" type="button" id="link-cancel">${tt('btn.cancel')}</button><div class="link-tip" id="link-tip" hidden>${tt('ed.link.tip')}</div><p class="link-tip u-again u-m0" id="link-error" role="alert" hidden></p><p class="link-tip u-m0" id="img-store-help" hidden>${tt('img.store.help')} <button class="btn link-like" type="button" id="img-store-open">${tt('img.store.open')}</button></p></div>
+        <div class="link-bar state-panel" id="link-bar" hidden>
+          <div class="field link-address">
+            <label for="link-url" id="link-label">${tt('ed.link.url')}</label>
+            <input id="link-url" class="field-control" type="text" inputmode="url" placeholder="https://" autocomplete="off" aria-describedby="link-error">
+            <p class="form-feedback u-again" id="link-error" role="alert" hidden></p>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="button" id="link-ok">${tt('ed.link.insert')}</button>
+            <button class="btn" type="button" id="link-cancel">${tt('btn.cancel')}</button>
+          </div>
+          <div class="link-tip" id="link-tip" hidden>${tt('ed.link.tip')}</div>
+          <p class="link-tip u-m0" id="img-store-help" hidden>${tt('img.store.help')} <button class="btn link-like" type="button" id="img-store-open">${tt('img.store.open')}</button></p>
+        </div>
         <p class="hint u-m0" id="ed-attachment-hint" role="status" hidden></p>
         <div class="draft-note" id="ed-attachment-status" role="status" hidden></div>
         <div class="ed-panes ${E.tab === 'split' ? 'split' : ''}">
@@ -17500,7 +17508,7 @@ function renderEditor(box) {
         </div>
       </div>
       <details id="ed-exact" hidden ${E.exactOpen ? 'open' : ''}>
-        <summary>${tt('ed.exact')}</summary>
+        <summary class="disclosure compact">${tt('ed.exact')}</summary>
         <div class="field" id="ed-exact-auto-preview" hidden>
           <label for="ed-exact-auto-value">${tt('ed.exact.auto')}</label>
           <input id="ed-exact-auto-value" readonly>
