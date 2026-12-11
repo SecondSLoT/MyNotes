@@ -10,14 +10,7 @@
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
   function showGate(title, text, withButton) {
     if (!overlay) {
-      overlay = el('<div class="gate"><div class="gate-card"><div class="gate-mark">‹/›</div><h1></h1><p></p><button class="btn primary big" type="button">' + tt('login.via', { name: 'Google' }) + '</button><small role="status" tabindex="-1"></small></div></div>');
-      var st = document.createElement('style');
-      st.textContent = '.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:var(--bg,#f3f4ef);color:var(--ink,#1c201d)}' +
-        '.gate-card{max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}' +
-        '.gate-mark{font:600 28px/1 var(--f-display,system-ui);color:var(--accent,#2f6b55)}' +
-        '.gate h1{font:600 22px/1.25 var(--f-display,system-ui);margin:0}' +
-        '.gate p{margin:0;color:var(--muted,#5f6862);line-height:1.5}.gate small{color:var(--again,#b5442f);min-height:1em}';
-      document.head.appendChild(st);
+      overlay = el('<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title"><div class="gate-card centered"><div class="gate-mark">‹/›</div><h1 id="gate-title"></h1><p></p><button class="btn primary big" type="button">' + tt('login.via', { name: 'Google' }) + '</button><small class="gate-feedback state-copy" role="status" tabindex="-1"></small></div></div>');
       document.body.appendChild(overlay);
       overlay.querySelector('button').onclick = signIn;
     }
@@ -50,6 +43,7 @@
     var button = overlay.querySelector('button'), status = overlay.querySelector('small');
     button.disabled = loginPending;
     button.textContent = rejectedEmail ? tt('my.login.another') : tt('login.via', { name: 'Google' });
+    status.classList.toggle('pending', loginPending);
     gateError(loginPending ? tt('my.login.pending') : loginResult);
     if (focus) (loginPending ? status : button).focus();
   }
