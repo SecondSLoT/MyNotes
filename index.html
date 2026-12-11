@@ -7419,6 +7419,8 @@ function showImageQuotaWarning(anchor = document.activeElement) {
   if (!imageQuotaFull()) return false;
   if ($('#image-quota-dialog')) return true;
   const plan = S.plan;
+  const editing = S.editing;
+  const editorHost = anchor?.matches('[data-md="img"]') ? anchor.closest('#ed')?.parentElement : null;
   const dialog = actionDialog({
     id: 'image-quota-dialog',
     titleId: 'image-quota-title',
@@ -7432,7 +7434,9 @@ function showImageQuotaWarning(anchor = document.activeElement) {
   dialog.addEventListener('keydown', e => e.stopPropagation());
   dialog.addEventListener('close', () => {
     dialog.remove();
-    if (anchor?.isConnected) anchor.focus({preventScroll: true});
+    const target = anchor?.isConnected ? anchor : S.editing === editing
+      ? editorHost?.querySelector('#ed [data-md="img"]') : null;
+    target?.focus({preventScroll: true});
     if (dialog.returnValue === 'pro') showPlanDialog('bytes');
     if (dialog.returnValue === 'space') void openQuotaManagement('bytes');
     guardCheck();
