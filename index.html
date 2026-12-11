@@ -1265,10 +1265,8 @@ window.STR = {
   'set.ed.original.advice': 'Обычно разница в качестве незаметна, а сжатие экономит место. Включай загрузку оригиналов, только если важна максимальная детализация',
   'set.ed.original.help': 'JPEG, PNG и WebP до 10 МБ. Вставка из буфера работает как обычно',
   'push.reminders': 'Запланированные напоминания',
-  'push.reminders.empty': 'Запланированных напоминаний пока нет',
-  'push.reminders.cancel': 'Отменить',
+  'push.reminders.empty': 'Запланированных напоминаний пока нет. Создай напоминание из личной заметки',
   'push.reminder.changed': 'Напоминание уже изменилось в аккаунте. Проверь актуальное время перед отменой',
-  'push.reminders.changed': 'Напоминание уже изменилось в аккаунте. Проверь обновлённый список',
   'push.device.wait': 'Обновляем подключение уведомлений…',
   'push.devices.limit': 'Подключено восемь браузеров. Отключи один из списка, чтобы добавить этот',
   'push.devices.list': 'Подключённые браузеры',
@@ -1293,8 +1291,43 @@ window.STR = {
   'push.test.display.body': 'Тестовое уведомление ReteNote',
   'push.test.display.requested': 'Тест отправлен. Проверь баннер и центр уведомлений устройства',
   'push.reminder': 'Напоминание',
+  'push.repeat': 'Повтор',
+  'push.repeat.once': 'Один раз',
+  'push.repeat.daily': 'Каждый день',
+  'push.repeat.weekly': 'По дням недели',
+  'push.repeat.monthly': 'Раз в месяц',
+  'push.repeat.monthly.day': 'Раз в месяц · {day}-го числа',
+  'push.repeat.weekly.day': 'Раз в неделю · {day}',
+  'push.weekdays.label': 'Дни недели',
+  'push.weekdays': 'Будни',
+  'push.weekend': 'Выходные',
+  'push.weekdays.full': 'понедельник|вторник|среда|четверг|пятница|суббота|воскресенье',
+  'push.weekdays.short': 'Пн|Вт|Ср|Чт|Пт|Сб|Вс',
+  'push.weekdays.required': 'Выбери хотя бы один день недели',
+  'push.weekdays.mismatch': 'Дата не совпадает с выбранными днями',
+  'push.weekdays.fix': 'Выбрать ближайший подходящий день',
+  'push.monthDay': 'Число месяца',
+  'push.monthDay.hint': 'Если такого числа нет, напомним в последний день месяца',
+  'push.monthDay.invalid': 'Введи число от 1 до 31',
+  'push.date.start': 'Начать с',
+  'push.date.first': 'Дата первого напоминания',
+  'push.next': 'Ближайшее напоминание',
+  'push.zone': 'Часовой пояс: {zone}',
+  'push.zone.here': 'На этом устройстве: {time}',
+  'push.queued': 'Время наступило. Ожидается отправка',
+  'push.future': 'Выбери дату и время в будущем, не дальше чем через год',
+  'push.browser.denied': 'В этом браузере уведомления запрещены',
+  'push.browser.disconnected': 'Этот браузер не подключён',
+  'push.browsers.empty': 'Нет подключённых браузеров',
+  'push.conflict.load': 'Загрузить актуальное',
+  'push.conflict.keep': 'Оставить мой вариант',
+  'push.conflict.latest': 'В другом сеансе расписание изменилось: {rule} · {time}',
+  'push.cancel.series': 'Отменить серию',
+  'push.cancel.series.title': 'Отменить серию напоминаний?',
+  'push.cancel.series.info': 'Будущие отправки отменятся. Уже отправленное уведомление ещё может прийти',
+  'push.cancel.keep': 'Оставить',
   'push.date': 'Дата',
-  'push.time': 'Местное время',
+  'push.time': 'Время',
   'push.day': 'День',
   'push.day.placeholder': 'ДД',
   'push.month': 'Месяц',
@@ -1311,8 +1344,7 @@ window.STR = {
   'push.time.repeated': 'Это время наступает дважды',
   'push.time.first': 'Первый раз ({offset})',
   'push.time.second': 'Второй раз ({offset})',
-  'push.reminder.save.conflict': 'В другом сеансе напоминание перенесли на {time}. Твоё время осталось в полях. Нажми «Сохранить» ещё раз, чтобы применить его',
-  'push.reminder.save.removed': 'В другом сеансе напоминание отменили. Нажми «Сохранить» ещё раз, чтобы создать его',
+  'push.reminder.save.removed': 'В другом сеансе напоминание отменили. Можно сохранить твой вариант как новое расписание',
   'push.time.missing': 'Такого местного времени нет из-за перевода часов. Выбери другое время',
   'push.subscription.expired': 'Подписка истекла. Нажми «Включить», чтобы подключить браузер заново',
   'push.subscription.restart': 'Браузер сохранил старую подписку. Удали разрешение на уведомления для ReteNote в настройках браузера и подключись снова',
@@ -2139,7 +2171,7 @@ window.STR = {
   'help.train.plan': '<b>План подготовки.</b> Выбери разделы, дату и дни занятий. Приложение предложит нагрузку с запасом на ошибки и пересчитает её после пропусков или изменения карточек. В ReteNote доступно в Pro',
   'help.prog.account': '<b>После входа</b> в «Аккаунт → Активные сеансы» можно проверить входы и выйти с другого устройства. Тариф и автопродление доступны в разделе «Тариф»',
   'help.prog.install': '<b>Установка.</b> На Android и компьютере воспользуйся меню браузера. На iPhone в Safari выбери «Поделиться» → «На экран Домой»',
-  'help.prog.push': '<b>Напоминания по заметкам.</b> В пилоте время задаётся значком часов или через меню личной заметки. В «Настройки → Уведомления» можно подключить браузер, отправить тест и отменить запланированное напоминание',
+  'help.prog.push': '<b>Напоминания по заметкам.</b> В пилоте личной заметке можно назначить разовое или регулярное напоминание. В «Настройки → Уведомления» можно подключить браузер, отправить тест и открыть расписание',
   'help.keys': 'Горячие клавиши',
   'help.keys.1': 'перейти в поиск',
   'help.keys.2': 'редактировать открытую заметку с текущего места',
@@ -3565,7 +3597,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .collab{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}.collab h3{margin:0;font:600 16px/1.3 var(--f-display);display:flex;align-items:center;gap:8px}
 .collab .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px}
 #push-reminder-form{display:grid;gap:12px}
-.push-reminder-fields{display:grid;grid-template-columns:3fr 2fr;gap:8px}
+.push-reminder-fields{display:grid;grid-template-columns:3fr 2fr;align-items:end;gap:8px}
 .push-reminder-fields > *{min-width:0}
 .push-reminder-fields .ctl{min-width:0;width:100%;box-sizing:border-box}
 .push-reminder-parts{display:flex;align-items:center;gap:3px}
@@ -3582,7 +3614,22 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 :root[data-skin="play"] .row-item.has-share .item .t{padding-inline-end:44px}
 .note-tile-wrap{position:relative;display:grid;min-width:0}
 .note-tile-wrap .ntile .tl-name.nt{padding-inline-end:56px}
-#push-reminder-form .bar{justify-content:flex-end}
+#push-reminder-form .switcher{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#push-reminder-form .switcher button{white-space:normal;min-height:44px}
+.push-weekday-options{display:flex;flex-wrap:wrap;gap:1px;margin-block:6px}
+.push-weekday-options button{min-width:44px;min-height:44px}
+.push-month-day{width:100%}
+.push-next.state-panel{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:var(--rad-m)}
+.push-next p,#push-reminder-title,#push-reminder-status,#push-reminder-conflict p{margin:0}
+#push-reminders{display:grid;gap:6px}
+#push-reminders li{display:block;border:0;padding:0}
+#push-reminders .action-row{display:flex;width:100%;padding-block:8px;align-items:center;justify-content:space-between;min-height:44px}
+#push-reminders .state-copy{display:block;overflow-wrap:anywhere;white-space:normal}
+#push-reminder-title{overflow-wrap:anywhere}
+#push-reminder-connect,#push-reminder-fix-day{justify-self:start}
+#push-reminder-form .link-like,#push-reminder-form .danger-link{min-height:44px}
+#push-reminder-cancel{margin-inline-end:auto}
+#push-reminder-dialog [hidden]{display:none}
 #push-reminder-status:focus{outline:none}
 #push-os{margin-bottom:4px}
 .push-pilot-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:8px}
@@ -5282,6 +5329,25 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 <dialog class="note-sync-dialog" id="push-reminder-dialog" aria-labelledby="push-reminder-heading">
   <header class="flow-head"><h2 class="flow-title" id="push-reminder-heading">Напоминание</h2><template id="push-reminder-close-slot"></template></header>
   <form id="push-reminder-form">
+    <p class="flow-meta" id="push-reminder-title"></p>
+    <span class="lbl" id="push-repeat-label">Повтор</span>
+    <div class="switcher" role="group" aria-labelledby="push-repeat-label">
+      <button type="button" data-push-repeat="once" aria-pressed="true">Один раз</button>
+      <button type="button" data-push-repeat="daily" aria-pressed="false">Каждый день</button>
+      <button type="button" data-push-repeat="weekly" aria-pressed="false">По дням недели</button>
+      <button type="button" data-push-repeat="monthly" aria-pressed="false">Раз в месяц</button>
+    </div>
+    <div id="push-reminder-week" hidden>
+      <span class="lbl" id="push-week-label">Дни недели</span>
+      <div class="push-weekday-options" role="group" aria-labelledby="push-week-label" aria-describedby="push-reminder-status"></div>
+      <button class="btn link-like" type="button" id="push-weekdays">Будни</button>
+      <button class="btn link-like" type="button" id="push-weekend">Выходные</button>
+    </div>
+    <label class="field push-month-day" id="push-reminder-monthly" hidden>
+      <span class="lbl">Число месяца</span>
+      <select class="ctl" id="push-reminder-month-day" aria-describedby="push-month-hint push-reminder-status"></select>
+      <small class="state-copy" id="push-month-hint">Если такого числа нет, напомним в последний день месяца</small>
+    </label>
     <div class="push-reminder-fields">
       <div>
         <span class="lbl" id="push-reminder-date-label">Дата</span>
@@ -5294,7 +5360,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
         </div>
       </div>
       <div>
-        <span class="lbl" id="push-reminder-time-label">Местное время</span>
+        <span class="lbl" id="push-reminder-time-label">Время</span>
         <div class="ctl push-reminder-parts" id="push-reminder-time" role="group" aria-labelledby="push-reminder-time-label" aria-describedby="push-reminder-status">
           <input type="text" id="push-reminder-hour" maxlength="2" inputmode="numeric" placeholder="ЧЧ" autocomplete="off" aria-label="Часы">
           <span aria-hidden="true">:</span>
@@ -5305,12 +5371,28 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
     <label class="field" id="push-reminder-occurrence" hidden>
       <span class="lbl">Это время наступает дважды</span><select class="ctl" id="push-reminder-offset"></select>
     </label>
-    <p class="hint" id="push-reminder-status" role="status" tabindex="-1"></p>
-    <div class="bar">
-      <button class="btn primary" id="push-reminder-save" type="submit">Сохранить</button>
+    <div id="push-reminder-next" hidden>
+      <p class="state-copy" id="push-next-zone" hidden></p>
+      <div class="push-next state-panel">
+        <p class="lbl">Ближайшее напоминание</p><b id="push-next-time"></b>
+        <p class="state-copy" id="push-next-local" hidden></p>
+      </div>
+    </div>
+    <button class="btn link-like" type="button" id="push-reminder-fix-day" hidden>Выбрать ближайший подходящий день</button>
+    <div class="state-panel" id="push-reminder-conflict" hidden>
+      <p id="push-conflict-copy" class="state-copy" role="status" tabindex="-1"></p>
+      <div class="form-actions">
+        <button class="btn" type="button" id="push-conflict-load">Загрузить актуальное</button>
+        <button class="btn" type="button" id="push-conflict-keep">Оставить мой вариант</button>
+      </div>
+    </div>
+    <p class="form-feedback" id="push-reminder-status" role="status" tabindex="-1"></p>
+    <p class="state-copy" id="push-reminder-browser" hidden></p>
+    <div class="form-actions">
+      <button class="btn danger-link" id="push-reminder-cancel" type="button" hidden>Убрать напоминание</button>
       <button class="btn" type="button" id="push-reminder-connect" hidden>Включить</button>
       <button class="btn" type="button" id="push-reminder-retry" hidden>Попробовать снова</button>
-      <button class="btn" id="push-reminder-cancel" type="button" hidden>Убрать напоминание</button>
+      <button class="btn primary" id="push-reminder-save" type="submit">Сохранить</button>
     </div>
   </form>
 </dialog>
@@ -5378,7 +5460,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
         <ul>
           <li><b>Шестерёнка в шапке</b> открывает настройки. Здесь меняются тема, палитра, стиль Classic или Modern, вид «Список» или «Плитки», настройки редактора и тренировок</li>
           <li class="only-public"><b>После входа</b> в «Аккаунт → Активные сеансы» можно проверить входы и выйти с другого устройства. Тариф и автопродление доступны в разделе «Тариф»</li>
-          <li id="help-push-pilot" hidden><b>Напоминания по заметкам.</b> В пилоте время задаётся значком часов или через меню личной заметки. В «Настройки → Уведомления» можно подключить браузер, отправить тест и отменить запланированное напоминание</li>
+          <li id="help-push-pilot" hidden><b>Напоминания по заметкам.</b> В пилоте личной заметке можно назначить разовое или регулярное напоминание. В «Настройки → Уведомления» можно подключить браузер, отправить тест и открыть расписание</li>
           <li><b>Резервная копия.</b> В «Настройки → Резервное копирование и перенос» можно сохранить ZIP с заметками, разделами, вложениями и прогрессом или загрузить копию обратно. В аккаунте здесь же настраиваются напоминания о копии</li>
           <li><b>Перенос из Evernote.</b> В «Резервное копирование и перенос» выбери «Импорт из Evernote» и укажи файлы .enex. Из каждого блокнота получится раздел</li>
           <li><b>Синхронизация.</b> В аккаунте заметки и прогресс доступны на других устройствах. Уже загруженные заметки можно читать и править без связи. Правки отправятся, когда сеть вернётся</li>
@@ -13973,6 +14055,7 @@ function pushPanelHtml() {
     <p class="hint" id="push-test-wait" hidden></p>
     <button class="btn" type="button" id="push-device-retry" hidden>${tt('tr.exact.retry')}</button>
     <details id="push-devices" hidden><summary class="disclosure compact">${tt('push.devices.list')}</summary><ul class="push-reminders" id="push-devices-list"></ul></details>
+    <p class="state-copy" id="push-browsers-empty" hidden>${tt('push.browsers.empty')}</p>
     <h4 id="push-reminders-title" tabindex="-1">${tt('push.reminders')}</h4>
     <p class="hint" id="push-reminders-status" role="status"></p>
     <ul class="push-reminders" id="push-reminders" aria-labelledby="push-reminders-title"></ul>
@@ -14064,6 +14147,7 @@ function wirePushPanel(root) {
       tt(!manager || denied ? 'push.test.unavailable' : connected ? 'push.enabled'
         : devices.length >= 8 ? 'push.devices.limit' : P.removed ? 'push.device.removed' : 'push.disabled');
     devicesPanel.hidden = !devices.length;
+    panel.querySelector('#push-browsers-empty').hidden = checking || !!failure || !!devices.length;
     if (!connected && devices.length >= 8) toggle.disabled = true;
     const browserName = ({id, label, provider}) => {
       const known = ['mozilla', 'apple', 'windows'].find(name => provider?.includes(name));
@@ -14179,129 +14263,296 @@ function wirePushPanel(root) {
     document.removeEventListener('visibilitychange', P.onDevice);
   }
   clearInterval(P.poll);
-  P.onDevice = event => { if (current() && !document.hidden) load(event?.detail?.refocus); };
+  P.onDevice = event => {
+    if (!current() || document.hidden) return;
+    void load(event?.detail?.refocus);
+    panel.refreshReminders();
+  };
   window.addEventListener('notes-push-device', P.onDevice);
   window.addEventListener('focus', P.onDevice);
   document.addEventListener('visibilitychange', P.onDevice);
-  P.poll = setInterval(P.onDevice, 30000);
+  P.poll = setInterval(() => P.onDevice(), 30000);
   state.tabIndex = -1;
   P.draw = refresh; refresh();
   if (!P.loaded) load();
 }
 
-function reminderMoments(year, month, day, hours, minutes) {
-  const utc = Date.UTC(year, month - 1, day, hours, minutes);
-  const offsets = new Set([-864e5, 0, 864e5].map(delta => new Date(utc + delta).getTimezoneOffset()));
-  return [...offsets].map(offset => utc + offset * 60000).filter(ms => {
-    const d = new Date(ms);
-    return d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day && d.getHours() === hours && d.getMinutes() === minutes;
-  }).sort((a, b) => a - b);
+const reminderWeekdays = () => tt('push.weekdays.full').split('|');
+const reminderShortDays = () => tt('push.weekdays.short').split('|');
+const deviceReminderZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const reminderDay = wall => new Date(wall).getUTCDay() || 7;
+function reminderWall(ms, zone) {
+  const format = new Intl.DateTimeFormat('en-GB', {
+    timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
+  });
+  const parts = Object.fromEntries(format.formatToParts(ms).map(({ type, value }) => [type, Number(value)]));
+  return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
 }
-const reminderUtcOffset = ms => new Intl.DateTimeFormat('ru-RU', {timeZoneName: 'longOffset'}).formatToParts(ms)
+function reminderMoments(wall, zone) {
+  const offsets = new Set([-864e5, 0, 864e5].map(delta => reminderWall(wall + delta, zone) - wall - delta));
+  return [...offsets].map(offset => wall - offset).filter(ms => reminderWall(ms, zone) === wall).sort((a, b) => a - b);
+}
+const reminderUtcOffset = (ms, timeZone) => new Intl.DateTimeFormat('ru-RU', {timeZone, timeZoneName: 'longOffset'}).formatToParts(ms)
   .find(part => part.type === 'timeZoneName').value.replace('GMT', 'UTC');
-function reminderTime(ms) {
-  const d = new Date(ms), local = d.toLocaleString('ru-RU', {dateStyle: 'short', timeStyle: 'short'});
-  return reminderMoments(d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes()).length > 1
-    ? local + ' (' + reminderUtcOffset(ms) + ')' : local;
+function reminderTime(ms, timeZone = deviceReminderZone()) {
+  const local = new Date(ms).toLocaleString('ru-RU', {dateStyle: 'short', timeStyle: 'short', timeZone});
+  return reminderMoments(reminderWall(ms, timeZone), timeZone).length > 1
+    ? local + ' (' + reminderUtcOffset(ms, timeZone) + ')' : local;
+}
+function reminderZone(ms, timeZone) {
+  const name = new Intl.DateTimeFormat('ru-RU', {timeZone, timeZoneName: 'longGeneric'}).formatToParts(ms)
+    .find(part => part.type === 'timeZoneName').value;
+  return tt('push.zone', { zone: name + ' · ' + reminderUtcOffset(ms, timeZone) });
+}
+function reminderRule(rule) {
+  if (rule?.frequency === 'monthly') return tt('push.repeat.monthly.day', {day: rule.monthDay});
+  if (rule?.frequency === 'weekly') return rule.weekdays.length === 1
+    ? tt('push.repeat.weekly.day', {day: reminderWeekdays()[rule.weekdays[0] - 1]})
+    : rule.weekdays.map(day => reminderShortDays()[day - 1]).join(', ');
+  return tt(rule ? 'push.repeat.daily' : 'push.repeat.once');
 }
 const reminderDialog = $('#push-reminder-dialog');
 reminderDialog.addEventListener('keydown', event => event.stopPropagation());
 function wireReminderList(panel) {
   const list = panel.querySelector('#push-reminders'), status = panel.querySelector('#push-reminders-status');
   const retry = panel.querySelector('#push-reminders-retry'), uid = S.uid;
-  const current = () => panel.isConnected && S.uid === uid && !!S.plan?.pushTestKey;
-  async function load(focusIndex, message = '', changedNote = '') {
-    retry.hidden = true; retry.disabled = true;
-    status.textContent = tt('loading');
+  const current = () => panel.isConnected && S.mode === 'prog' && S.uid === uid && !!S.plan?.pushTestKey;
+  let generation = 0, loaded = false;
+  async function load(focusNote, focusIndex) {
+    const request = ++generation;
+    retry.hidden = true;
+    if (!loaded) status.textContent = tt('loading');
     try {
       const { items } = await window.NOTES_PUSH.reminders();
-      if (!current()) return;
-      list.innerHTML = items.map(({ note, due }, index) => `<li><div id="push-reminder-target-${index}"><b>${esc(noteTitle(S.notes.get(note) || S.trash.get(note)))}</b>
-        <time datetime="${new Date(due).toISOString()}">${reminderTime(due)}</time></div>
-        <button class="btn" type="button" aria-describedby="push-reminder-target-${index}" data-reminder-note="${esc(note)}" data-reminder-due="${due}">${tt('push.reminders.cancel')}</button></li>`).join('');
-      status.textContent = items.length ? message : tt('push.reminders.empty');
+      if (!current() || request !== generation) return;
+      loaded = true;
+      const previous = list.querySelector(':focus')?.dataset.reminderNote;
+      const markup = items.map(({ note, due, repeat }) => {
+        const title = noteTitle(S.notes.get(note) || S.trash.get(note));
+        const zone = repeat?.timeZone;
+        return `<li><button class="action-row framed" type="button" data-reminder-note="${esc(note)}">
+          <span><b>${esc(title)}</b><span class="state-copy">${esc(reminderRule(repeat))}</span>
+          <time datetime="${new Date(due).toISOString()}">${esc(reminderTime(due, zone))}</time>
+          ${zone ? `<span class="state-copy">${esc(reminderZone(due, zone))}</span>` : ''}
+          ${due <= Date.now() ? `<span class="state-copy">${tt('push.queued')}</span>` : ''}</span>${CH_R}</button></li>`;
+      }).join('');
+      if (markup !== list.reminderMarkup) { list.innerHTML = markup; list.reminderMarkup = markup; }
+      status.className = items.length ? 'form-feedback' : 'empty-state compact';
+      status.textContent = items.length ? '' : tt('push.reminders.empty');
       const buttons = [...list.querySelectorAll('button')];
-      const changedButton = changedNote && buttons.find(button => button.dataset.reminderNote === changedNote);
-      if (focusIndex != null) (changedButton || buttons[Math.min(focusIndex, buttons.length - 1)] ||
-        panel.querySelector('#push-reminders-title')).focus({ preventScroll: true });
+      const focus = focusNote || previous;
+      if (focus) (buttons.find(button => button.dataset.reminderNote === focus) ||
+        buttons[Math.min(focusIndex ?? 0, buttons.length - 1)] ||
+        panel.querySelector('#push-reminders-title')).focus({preventScroll: true});
     } catch (error) {
-      if (!current()) return;
-      status.textContent = tt('push.test.failed', { why: error.message });
-      retry.hidden = false; retry.disabled = false;
-      if (focusIndex != null) retry.focus();
+      if (!current() || request !== generation) return;
+      status.className = 'form-feedback state-error';
+      status.textContent = tt('push.test.failed', {why: error.message});
+      retry.hidden = false;
+      if (focusNote) retry.focus();
     }
   }
-  retry.onclick = () => load(0);
-  list.onclick = async event => {
-    const button = event.target.closest('[data-reminder-note]');
-    if (!button || !current() || button.disabled) return;
-    const buttons = [...list.querySelectorAll('button')], index = buttons.indexOf(button);
-    buttons.forEach(el => { el.disabled = true; });
-    status.textContent = tt('push.cancel.wait');
-    try {
-      const { cancelled } = await window.NOTES_PUSH.reminder('DELETE', button.dataset.reminderNote, Number(button.dataset.reminderDue));
-      if (!current()) return;
-      if (cancelled) button.closest('li').remove();
-      await load(index, tt(cancelled ? 'push.test.cancelled' : 'push.reminders.changed'), cancelled ? '' : button.dataset.reminderNote);
-    } catch (error) {
-      if (!current()) return;
-      status.textContent = tt('push.test.failed', { why: error.message });
-      button.disabled = false;
-      button.focus();
-    } finally { buttons.forEach(el => { el.disabled = false; }); }
+  retry.onclick = async () => {
+    await load();
+    if (retry.hidden && current()) (list.querySelector('button') || panel.querySelector('#push-reminders-title')).focus();
   };
-  load();
+  list.onclick = event => {
+    const button = event.target.closest('[data-reminder-note]');
+    if (!button || !current()) return;
+    const id = button.dataset.reminderNote;
+    const index = [...list.querySelectorAll('button')].indexOf(button);
+    const note = S.notes.get(id);
+    if (!reminderAvailable(note)) { toast(tt('push.note.unavailable')); void load(); return; }
+    void openReminder(note, button, () => load(id, index));
+  };
+  // Reuse the settings lifecycle so this reader has no independent interval.
+  panel.refreshReminders = () => { if (loaded && !reminderDialog.open) void load(); };
+  void load();
 }
 
 function reminderAvailable(note) {
   return !!(note && S.canWrite && S.plan?.pushTestKey && window.NOTES_PUSH && !spaceOfNote(note));
 }
-async function openReminder(note, anchor) {
+let closingReminderHistory = false;
+async function openReminder(note, anchor, afterClose) {
   if (!reminderAvailable(note) || reminderDialog.open) return;
   const form = $('#push-reminder-form');
   const dayField = $('#push-reminder-day'), monthField = $('#push-reminder-month'), yearField = $('#push-reminder-year');
   const hourField = $('#push-reminder-hour'), minuteField = $('#push-reminder-minute');
   const dateFields = [dayField, monthField, yearField], fields = [...dateFields, hourField, minuteField];
   const status = $('#push-reminder-status'), save = $('#push-reminder-save'), cancel = $('#push-reminder-cancel');
-  const retry = $('#push-reminder-retry'), connect = $('#push-reminder-connect');
+  const retry = $('#push-reminder-retry'), connect = $('#push-reminder-connect'), close = $('#push-reminder-close');
   const occurrence = $('#push-reminder-occurrence'), offset = $('#push-reminder-offset');
-  const uid = S.uid;
-  let savedFields, savedDue = null, hasDevices = true, conflictMessage = '';
-  occurrence.hidden = true; offset.innerHTML = '';
+  const week = $('#push-reminder-week'), dayButtons = week.querySelector('.push-weekday-options');
+  const monthly = $('#push-reminder-monthly'), monthDay = $('#push-reminder-month-day');
+  const next = $('#push-reminder-next'), fixDay = $('#push-reminder-fix-day'), browser = $('#push-reminder-browser');
+  const conflict = $('#push-reminder-conflict'), conflictCopy = $('#push-conflict-copy');
+  const modes = [...form.querySelectorAll('[data-push-repeat]')];
+  const uid = S.uid, deviceZone = deviceReminderZone();
+  let saved = {}, baseline, serverVersion, mode = 'once', seriesZone = deviceZone;
+  let days = [], hasDevices = true, connected = false, ready = false, busy = false;
   const current = () => reminderDialog.open && form.onsubmit === submit && S.uid === uid;
-  const hint = () => tt(hasDevices ? 'push.devices' : 'push.device.first');
+  const zone = () => mode === 'once' ? deviceZone : seriesZone;
   const two = n => String(n).padStart(2, '0');
   const dateValue = () => dateFields.map(field => field.value).join('.');
-  const timeValue = () => hourField.value && minuteField.value ? two(hourField.value) + ':' + two(minuteField.value) : '';
-  const setFields = value => {
-    const date = new Date(value);
-    dayField.value = two(date.getDate());
-    monthField.value = two(date.getMonth() + 1);
-    yearField.value = date.getFullYear();
-    hourField.value = two(date.getHours());
-    minuteField.value = two(date.getMinutes());
-  };
-  setFields(Date.now() + 3600000);
-  for (const field of fields) {
-    field.disabled = true;
-    field.removeAttribute('aria-invalid');
+  const timeValue = () => [hourField, minuteField].map(field => field.value ? two(field.value) : '').join(':');
+  const dateFormat = /^([0-9]{2})[.]([0-9]{2})[.]([0-9]{4})$/;
+  function wallDate() {
+    const [, day, month, year] = (dateFormat.exec(dateValue()) || []).map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+      ? date.getTime() : NaN;
   }
-  save.disabled = true;
-  const clearValidation = () => {
-    fields.forEach(field => field.removeAttribute('aria-invalid'));
-    status.textContent = conflictMessage || hint();
+  function setDate(wall) {
+    const date = new Date(wall);
+    dayField.value = two(date.getUTCDate());
+    monthField.value = two(date.getUTCMonth() + 1);
+    yearField.value = date.getUTCFullYear();
+  }
+  function setFields(instant) {
+    const wall = reminderWall(instant, zone()), date = new Date(wall);
+    setDate(wall);
+    hourField.value = two(date.getUTCHours());
+    minuteField.value = two(date.getUTCMinutes());
+  }
+  function rule() {
+    if (mode === 'once') return null;
+    return {frequency: mode, timeZone: seriesZone,
+      ...(mode === 'weekly' ? {weekdays: days} : {}),
+      ...(mode === 'monthly' ? {monthDay: Number(monthDay.value)} : {})};
+  }
+  const signature = () => JSON.stringify([dateValue(), timeValue(), rule(), offset.value]);
+  function monthWall(start, minutes) {
+    const month = new Date(start);
+    for (let step = 0; step < 2; step++) {
+      const first = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + step, 1);
+      const date = new Date(first);
+      const last = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+      date.setUTCDate(Math.min(Number(monthDay.value), last));
+      const wall = date.getTime() + minutes;
+      if (wall >= start) return wall;
+    }
+    return NaN;
+  }
+  function render(preferred = Number(offset.value), keepStatus = false) {
+    modes.forEach(button => button.setAttribute('aria-pressed', button.dataset.pushRepeat === mode));
+    week.hidden = mode !== 'weekly';
+    monthly.hidden = mode !== 'monthly';
+    dayButtons.querySelectorAll('[data-weekday]').forEach(button =>
+      button.setAttribute('aria-pressed', days.includes(Number(button.dataset.weekday))));
+    $('#push-reminder-date-label').textContent = tt(mode === 'once' ? 'push.date' : mode === 'monthly' ? 'push.date.start' : 'push.date.first');
+    fields.concat(monthDay).forEach(field => field.removeAttribute('aria-invalid'));
+    const date = wallDate(), [hour, minute] = timeValue().split(':').map(Number);
+    const minutes = (hour * 60 + minute) * 60000;
+    let message = '', invalid, moments = [];
+    if (!dateFormat.test(dateValue())) {
+      message = tt('push.date.format');
+      invalid = dateFields.find(field => field.value.length !== field.maxLength) || dayField;
+    } else if (!Number.isFinite(date)) { message = tt('push.date.invalid'); invalid = dayField; }
+    else if (!hourField.value || hour > 23) { message = tt('push.time.format'); invalid = hourField; }
+    else if (!minuteField.value || minute > 59) { message = tt('push.time.format'); invalid = minuteField; }
+    else if (mode === 'weekly' && !days.length) message = tt('push.weekdays.required');
+    else if (mode === 'weekly' && !days.includes(reminderDay(date))) {
+      message = tt('push.weekdays.mismatch'); invalid = dayField;
+    } else if (mode === 'monthly' && !(Number(monthDay.value) >= 1 && Number(monthDay.value) <= 31)) {
+      message = tt('push.monthDay.invalid'); invalid = monthDay;
+    } else {
+      const wall = mode === 'monthly' ? monthWall(date, minutes) : date + minutes;
+      if (Number.isFinite(wall)) moments = reminderMoments(wall, zone());
+      if (!moments.length) { message = tt('push.time.missing'); invalid = hourField; }
+    }
+    fixDay.hidden = !(mode === 'weekly' && days.length && Number.isFinite(date) && !days.includes(reminderDay(date)));
+    occurrence.hidden = moments.length < 2;
+    const markup = occurrence.hidden ? '' : moments.map((ms, index) =>
+      `<option value="${ms}">${tt(index ? 'push.time.second' : 'push.time.first', {offset: reminderUtcOffset(ms, zone())})}</option>`).join('');
+    if (offset.innerHTML !== markup) offset.innerHTML = markup;
+    if (moments.includes(preferred)) offset.value = String(preferred);
+    const due = occurrence.hidden ? moments[0] : Number(offset.value);
+    const unchanged = baseline === signature();
+    if (due && !unchanged && (due <= Date.now() || due > Date.now() + 366 * 864e5)) {
+      message = tt('push.future'); invalid = dayField;
+    }
+    const display = unchanged ? saved.due : due;
+    next.hidden = !display;
+    if (display) {
+      $('#push-next-time').textContent = reminderTime(display, zone());
+      $('#push-next-zone').hidden = mode === 'once';
+      $('#push-next-zone').textContent = mode === 'once' ? '' : reminderZone(display, zone());
+      $('#push-next-local').textContent = mode !== 'once' && reminderUtcOffset(display, deviceZone) !== reminderUtcOffset(display, zone())
+        ? tt('push.zone.here', {time: reminderTime(display, deviceZone)}) : '';
+      $('#push-next-local').hidden = !$('#push-next-local').textContent;
+    }
+    if (invalid) invalid.setAttribute('aria-invalid', 'true');
+    const hint = !hasDevices ? tt('push.device.first') : unchanged && display <= Date.now() ? tt('push.queued') : tt('push.devices');
+    if (!keepStatus && status.textContent !== (message || hint)) status.textContent = message || hint;
+    browser.hidden = connected || !hasDevices;
+    browser.textContent = tt(window.Notification?.permission === 'denied' ? 'push.browser.denied' : 'push.browser.disconnected');
+    connect.hidden = connected && hasDevices;
+    save.disabled = busy || !ready || !hasDevices || !conflict.hidden;
+    return {due, message, invalid, unchanged};
+  }
+  function draw() { render(); }
+  dayButtons.innerHTML = reminderShortDays().map((day, i) =>
+    `<button class="filter-choice" type="button" data-weekday="${i+1}" aria-label="${reminderWeekdays()[i]}">${day}</button>`).join('');
+  dayButtons.onclick = event => {
+    const button = event.target.closest('[data-weekday]');
+    if (!button) return;
+    const day = Number(button.dataset.weekday);
+    days = days.includes(day) ? days.filter(value => day !== value) : [...days, day].sort((a,b) => a-b);
+    draw();
   };
+  $('#push-weekdays').onclick = () => { days = [1,2,3,4,5]; draw(); };
+  $('#push-weekend').onclick = () => { days = [6,7]; draw(); };
+  monthDay.innerHTML = Array.from({length: 31}, (_, i) => `<option>${i+1}</option>`).join('');
+  let pickedDays = false;
+  for (const button of modes) button.onclick = () => {
+    const previous = render();
+    const previousZone = zone();
+    mode = button.dataset.pushRepeat;
+    if (previous.due && zone() !== previousZone) setFields(previous.due);
+    if (mode === 'weekly' && !pickedDays) {
+      days = [reminderDay(wallDate() || reminderWall(Date.now(), zone()))];
+      pickedDays = true;
+    }
+    if (mode === 'monthly' && !monthDay.value) monthDay.value = String(Math.max(1, Math.min(31, Number(dayField.value) || 1)));
+    render(previous.due);
+  };
+  fixDay.onclick = () => {
+    const [hour, minute] = timeValue().split(':').map(Number);
+    if (!hourField.value || hour > 23) { hourField.focus(); return; }
+    if (!minuteField.value || minute > 59) { minuteField.focus(); return; }
+    const now = Date.now(), today = new Date(reminderWall(now, zone()));
+    const start = Math.max(wallDate(), Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+    for (let i = 0; i <= 14; i++) {
+      const date = start + i * 864e5;
+      const first = days.includes(reminderDay(date)) &&
+        reminderMoments(date + (hour * 60 + minute) * 60000, zone()).find(ms => ms > now);
+      if (first) {
+        setDate(date);
+        render(first);
+        dayField.focus();
+        break;
+      }
+    }
+  };
+
   form.oninput = event => {
-    const field = event.target;
-    if (fields.includes(field)) {
+    const field = event.target, index = fields.indexOf(field);
+    if (index >= 0) {
       const digits = field.value.replace(/[^0-9]/g, '').slice(0, field.maxLength);
-      if (digits !== field.value) {
+      const clean = digits === field.value;
+      if (!clean) {
         const caret = field.value.slice(0, field.selectionStart).replace(/[^0-9]/g, '').length;
         field.value = digits;
         field.setSelectionRange(caret, caret);
       }
+      if (clean && event.inputType === 'insertText' && !event.isComposing &&
+          digits.length === field.maxLength && field.selectionStart === field.maxLength) {
+        fields[index + 1]?.focus({preventScroll: true});
+      }
     }
-    clearValidation(); updateOccurrences();
+    draw();
   };
   for (const field of fields) {
     let pressed = false;
@@ -14328,7 +14579,7 @@ async function openReminder(note, anchor) {
   function wireParts(group, parts, separator, format) {
     parts.slice(0, -1).forEach((field, index) => {
       field.onkeydown = event => {
-        if (event.key !== separator) return;
+        if (event.key !== separator || (field.selectionStart === 0 && field.selectionEnd === field.value.length)) return;
         event.preventDefault();
         parts[index + 1].focus();
       };
@@ -14338,125 +14589,147 @@ async function openReminder(note, anchor) {
       if (!match) return;
       event.preventDefault();
       parts.forEach((field, index) => { field.value = field.maxLength === 2 ? two(match[index + 1]) : match[index + 1]; });
-      clearValidation(); updateOccurrences();
+      draw();
     };
-  }
-  const dateFormat = /^(\d{2})\.(\d{2})\.(\d{4})$/;
-  function updateOccurrences(preferred = Number(offset.value)) {
-    const date = dateFormat.exec(dateValue());
-    const time = timeValue();
-    const [hours, minutes] = time.split(':').map(Number);
-    const moments = date && time && hours < 24 && minutes < 60
-      ? reminderMoments(Number(date[3]), Number(date[2]), Number(date[1]), hours, minutes) : [];
-    occurrence.hidden = moments.length < 2;
-    const markup = occurrence.hidden ? '' : moments.map((ms, index) =>
-      `<option value="${ms}">${tt(index ? 'push.time.second' : 'push.time.first', {offset: reminderUtcOffset(ms)})}</option>`).join('');
-    if (offset.innerHTML !== markup) offset.innerHTML = markup;
-    if (moments.includes(preferred)) offset.value = String(preferred);
-    return moments;
   }
   wireParts($('#push-reminder-date'), dateFields, '.', dateFormat);
   wireParts($('#push-reminder-time'), [hourField, minuteField], ':', /^(\d{1,2}):(\d{2})$/);
-  cancel.hidden = retry.hidden = connect.hidden = true;
-  status.textContent = tt('loading');
-  reminderDialog.onclose = () => (anchor?.isConnected ? anchor : $('#push-reminder-open'))?.focus({ preventScroll: true });
-  const close = $('#push-reminder-close');
-  close.disabled = false;
-  close.onclick = () => reminderDialog.close();
-  reminderDialog.oncancel = event => { if (close.disabled) event.preventDefault(); };
-  reminderDialog.showModal();
-  close.focus({ preventScroll: true });
 
-  function pending(wait) {
-    for (const element of [...fields, offset, close, save, cancel, connect]) element.disabled = wait;
-    if (wait) status.focus({ preventScroll: true });
+  const controls = [...fields, monthDay, ...modes, ...week.querySelectorAll('button'), offset, fixDay, cancel, connect,
+    ...conflict.querySelectorAll('button')];
+  function pending(wait, focus = true) {
+    busy = wait;
+    controls.forEach(element => { element.disabled = wait || !ready; });
+    save.disabled = wait || !ready || !hasDevices || !conflict.hidden;
+    close.disabled = wait;
+    if (wait && focus) status.focus({preventScroll: true});
   }
-  async function change(method, due) {
+  function cancelLabel() {
+    cancel.hidden = !saved.due;
+    cancel.textContent = tt(saved.repeat ? 'push.cancel.series' : 'push.test.cancel');
+  }
+  function apply(result) {
+    saved = result;
+    serverVersion = undefined;
+    mode = result.repeat?.frequency || 'once';
+    seriesZone = result.repeat?.timeZone || deviceZone;
+    days = result.repeat?.weekdays || [];
+    pickedDays = !!days.length;
+    monthDay.value = result.repeat?.monthDay || '';
+    conflict.hidden = true;
+    baseline = undefined;
+    setFields(result.due || Date.now() + 3600000);
+    render(Math.floor(result.due / 60000) * 60000);
+    baseline = result.due ? signature() : undefined;
+    cancelLabel();
+  }
+  async function change(method, due, repeat) {
     const button = method === 'DELETE' ? cancel : save;
     pending(true);
     status.textContent = tt(method === 'DELETE' ? 'push.cancel.wait' : 'push.save.wait');
     try {
-      const result = await window.NOTES_PUSH.reminder(method, note.id, due, savedDue);
+      const result = await window.NOTES_PUSH.reminder(method, note.id, due, saved.due, saved.revision, repeat);
       if (!current()) return;
       if (result.changed) {
-        savedDue = result.due;
-        savedFields = null;
-        cancel.hidden = !savedDue;
+        status.textContent = '';
+        serverVersion = result;
+        conflict.hidden = false;
+        conflictCopy.textContent = result.due ? tt('push.conflict.latest', {
+          rule: reminderRule(result.repeat), time: reminderTime(result.due, result.repeat?.timeZone)
+            + (result.repeat ? ' · ' + reminderZone(result.due, result.repeat.timeZone) : ''),
+        }) : tt('push.reminder.save.removed');
         pending(false);
-        conflictMessage = savedDue ? tt('push.reminder.save.conflict', {time: reminderTime(savedDue)}) : tt('push.reminder.save.removed');
-        status.textContent = conflictMessage;
-        status.focus({preventScroll: true});
-        return;
-      }
-      if (method === 'DELETE' && !result.cancelled) {
+        conflictCopy.focus({preventScroll: true});
+      } else if (method === 'DELETE' && !result.cancelled) {
         await load(true, tt('push.reminder.changed'));
-        return;
+      } else {
+        busy = false;
+        reminderDialog.close();
+        toast(tt(method === 'DELETE' ? 'push.test.cancelled' : 'push.test.scheduled'));
       }
-      reminderDialog.close();
-      toast(tt(method === 'DELETE' ? 'push.test.cancelled' : 'push.test.scheduled'));
     } catch (error) {
       if (!current()) return;
       pending(false);
-      status.textContent = tt('push.test.failed', { why: error.message });
+      status.textContent = tt('push.test.failed', {why: error.message});
       button.focus();
     }
   }
+  $('#push-conflict-load').onclick = () => {
+    apply(serverVersion);
+    pending(false);
+    draw();
+    dayField.focus();
+  };
+  $('#push-conflict-keep').onclick = () => {
+    saved = serverVersion;
+    baseline = undefined;
+    serverVersion = undefined;
+    conflict.hidden = true;
+    cancelLabel();
+    pending(false);
+    draw();
+    save.focus();
+  };
   const submit = event => {
     event.preventDefault();
     if (save.disabled) return;
-    const dateText = dateValue();
-    const timeText = timeValue();
-    if (savedFields?.date === dateText && savedFields.time === timeText &&
-        (occurrence.hidden || Number(offset.value) === savedFields.occurrence)) {
-      reminderDialog.close();
+    const intent = render();
+    if (intent.unchanged) { reminderDialog.close(); return; }
+    if (intent.message) {
+      (intent.invalid || dayButtons.firstElementChild).focus({preventScroll: true});
       return;
     }
-    const invalid = (field, message) => {
-      field.setAttribute('aria-invalid', 'true');
-      status.textContent = message;
-      field.focus();
-    };
-    const date = dateFormat.exec(dateText);
-    if (!date) return invalid(dateFields.find(field => field.value.length !== field.maxLength) || dayField, tt('push.date.format'));
-    const [, day, month, year] = date.map(Number);
-    const calendar = new Date(Date.UTC(year, month - 1, day));
-    if (calendar.getUTCFullYear() !== year || calendar.getUTCMonth() !== month - 1 || calendar.getUTCDate() !== day)
-      return invalid(month < 1 || month > 12 ? monthField : dayField, tt('push.date.invalid'));
-
-    const hours = Number(hourField.value), minutes = Number(minuteField.value);
-    if (!hourField.value || hours > 23) return invalid(hourField, tt('push.time.format'));
-    if (!minuteField.value || minutes > 59) return invalid(minuteField, tt('push.time.format'));
-    const moments = updateOccurrences();
-    if (!moments.length) return invalid(hourField, tt('push.time.missing'));
-
-    change('POST', occurrence.hidden ? moments[0] : Number(offset.value));
+    void change('POST', intent.due, rule());
   };
   form.onsubmit = submit;
-  cancel.onclick = () => { if (!cancel.disabled && savedDue) change('DELETE', savedDue); };
+  cancel.onclick = () => {
+    if (cancel.disabled || !saved.due || !conflict.hidden) return;
+    if (!saved.repeat) { void change('DELETE', saved.due); return; }
+    const confirmation = actionDialog({
+      id: 'push-series-cancel', titleId: 'push-series-title',
+      title: tt('push.cancel.series.title'), description: `<p>${tt('push.cancel.series.info')}</p>`,
+      actions: `<button class="btn" value="keep" autofocus>${tt('push.cancel.keep')}</button>
+        <button class="btn danger" value="cancel-series">${tt('push.cancel.series')}</button>`,
+    });
+    confirmation.onkeydown = event => event.stopPropagation();
+    confirmation.onclose = () => {
+      confirmation.remove();
+      if (!current()) return;
+      if (confirmation.returnValue === 'cancel-series') void change('DELETE', saved.due);
+      else cancel.focus();
+    };
+    document.body.append(confirmation);
+    confirmation.showModal();
+  };
   async function load(focus = false, message = '') {
-    retry.hidden = true; retry.disabled = true;
-    for (const element of [...fields, save, cancel, connect]) element.disabled = true;
+    retry.hidden = true;
+    ready = false;
+    pending(true, false);
+    close.disabled = false;
     status.textContent = tt('loading');
     try {
       const result = await window.NOTES_PUSH.reminder('GET', note.id);
       if (!current()) return;
-      savedDue = result.due;
       hasDevices = result.hasDevices !== false;
-      if (savedDue || message) setFields(savedDue || Date.now() + 3600000);
-      const selected = Math.floor(savedDue / 60000) * 60000;
-      updateOccurrences(selected);
-      savedFields = savedDue ? { date: dateValue(), time: timeValue(), occurrence: selected } : null;
-      conflictMessage = '';
-      cancel.hidden = !savedDue;
-      connect.hidden = hasDevices;
+      apply(result);
+      ready = true;
       pending(false);
-      status.textContent = message || hint();
-      if (focus || document.activeElement === close) (message && savedDue ? cancel : dayField).focus();
+      draw();
+      if (message) status.textContent = message;
+      if (focus || document.activeElement === close) (message && saved.due ? cancel : dayField).focus();
+      if (hasDevices && window.Notification?.permission !== 'denied') {
+        const manager = await pushManagerReady();
+        const sub = await manager?.getSubscription();
+        if (sub && current()) {
+          const info = await window.NOTES_PUSH.device('status', {endpoint: sub.endpoint});
+          if (current() && !busy && info.connected) { connected = true; render(undefined, true); }
+        }
+      }
     } catch (error) {
-      if (!current()) return;
-      close.disabled = false;
-      status.textContent = tt('push.test.failed', { why: error.message });
-      retry.hidden = false; retry.disabled = false; retry.focus();
+      if (!current() || ready) return;
+      status.textContent = tt('push.test.failed', {why: error.message});
+      retry.hidden = false;
+      retry.focus();
     }
   }
   retry.onclick = () => load(true);
@@ -14466,15 +14739,32 @@ async function openReminder(note, anchor) {
       const manager = await pushManagerReady();
       const sub = await connectPush(manager, await manager?.getSubscription(), uid);
       if (!sub || !current()) return;
-      hasDevices = true; connect.hidden = true;
-      status.textContent = hint();
+      connected = hasDevices = true;
+      draw();
       window.dispatchEvent(new Event('notes-push-device'));
     } catch (error) {
-      if (current()) status.textContent = tt('push.test.failed', { why: error.message });
+      if (current()) status.textContent = tt('push.test.failed', {why: error.message});
     } finally {
       if (current()) { pending(false); (connect.hidden ? save : connect).focus(); }
     }
   };
+  $('#push-reminder-title').textContent = noteTitle(note);
+  apply({});
+  cancel.hidden = retry.hidden = connect.hidden = next.hidden = true;
+  status.textContent = tt('loading');
+  close.onclick = () => reminderDialog.close();
+  reminderDialog.oncancel = event => { if (close.disabled) event.preventDefault(); };
+  reminderDialog.onclose = () => {
+    if (history.state?.pushReminder) { closingReminderHistory = true; history.back(); }
+    if (anchor?.isConnected) anchor.focus({preventScroll: true});
+    else if (!afterClose) $('#push-reminder-open')?.focus({preventScroll: true});
+    if (afterClose) void afterClose();
+  };
+  pending(true);
+  close.disabled = false;
+  reminderDialog.showModal();
+  close.focus({preventScroll: true});
+  history.pushState({nav: navNow(), pushReminder: true}, '');
   await load();
 }
 function setupHits(box, anchor) {
@@ -24451,7 +24741,7 @@ function histSync() {
   if (NAV.queued) return; NAV.queued = true;
   queueMicrotask(() => {   // still coalesces "open folder + open note" into one step
     NAV.queued = false;
-    if (NAV.popping) return;
+    if (NAV.popping || history.state?.pushReminder || closingReminderHistory) return;
     const st = navNow(), cur = history.state?.nav;
     if (!cur) { history.replaceState({ nav: st }, ''); return; }
     if (navKey(cur) !== navKey(st)) history.pushState({ nav: st }, '');
@@ -24481,7 +24771,7 @@ function cwSync(open) {
 function guardCheck() {
   if (!NAV.ready || NAV.popping) return;
   const hs = history.state, open = layerOpen();
-  if (hs?.studyPlan || closeStudyHistory) return;
+  if (hs?.studyPlan || closeStudyHistory || hs?.pushReminder || closingReminderHistory) return;
   // Переход по истории Chromium может обойти CloseWatcher. Пока открыта форма
   // шаблона, на первой странице подстраховываем введённый текст записью истории.
   if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
@@ -24518,6 +24808,16 @@ function closeTopLayer() {
   return false;
 }
 window.addEventListener('popstate', e => {
+  if (closingReminderHistory) { closingReminderHistory = false; return; }
+  if (reminderDialog.open) {
+    const confirmation = $('#push-series-cancel[open]');
+    if (confirmation || $('#push-reminder-close').disabled) {
+      history.pushState({nav: navNow(), pushReminder: true}, '');
+      confirmation?.close();
+    } else reminderDialog.close();
+    return;
+  }
+  if (e.state?.pushReminder) return;
   if (closeStudyHistory) { closeStudyHistory = false; return; }
   const study = $('#study-plan-dialog[open]');
   if (study) {
