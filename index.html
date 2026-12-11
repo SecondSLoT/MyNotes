@@ -725,6 +725,8 @@ window.STR = {
   'stage.slower': 'Медленнее',
   'stage.faster': 'Быстрее',
   'stage.speed': 'Скорость {n}',
+  'stage.controls.hide': 'Скрыть панель',
+  'stage.controls.show': 'Показать панель',
   'stage.hint': 'Слева и справа — соседние заметки, вверху и внизу — прокрутка, в центре — кнопки',
   'stage.prev': 'Предыдущая заметка',
   'stage.next': 'Следующая заметка',
@@ -1212,6 +1214,9 @@ window.STR = {
   'look.colors.saved': 'Цвета сохранены',
   'look.oled.on': 'Чёрный фон включён',
   'look.oled.off': 'Чёрный фон выключен',
+  'study.create': 'Создать план подготовки',
+  'study.intro': 'Распредели карточки до нужной даты',
+  'study.no.material': 'Для подготовки нужны карточки. Добавь материал для тренировки',
   'study.open': 'План подготовки',
   'study.all': 'Все тренировочные разделы',
   'study.until': 'Подготовиться к',
@@ -3446,7 +3451,9 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .tpl-list{overflow:auto}
 .tpl-list h3{margin:6px 0 0;font-size:19px;line-height:1.25}
 .tpl-sheet .tpl-footer:empty{display:none}
-.tpl-list + .daily-commands{border-top:1px solid var(--line);padding-top:10px;justify-content:flex-end}
+.tpl-list + .daily-commands{border-top:1px solid var(--line);padding-top:10px;justify-content:center}
+.tpl-list + .daily-commands > .btn{flex:1 1 auto;text-align:center}
+@media(max-width:760px){.tpl-heading .flow-head-actions > [data-tpl-all]{width:100%;justify-content:center}}
 .tpl-sheet .tpl-footer button,.tpl-example-actions button{flex:1}
 .tpl-sheet .tpl-footer button:only-child{flex:0 1 auto}
 .tpl-sheet:has(#tpl-editor){max-width:760px}
@@ -3884,6 +3891,7 @@ button.tag{border:0;background:none;padding:0}
   box-sizing: border-box;
 }
 .field-control { font: inherit; color: var(--ink); min-inline-size: 0; }
+.field input[type="date"], .field-control[type="date"] { padding-inline-end: 14px; }
 .field-control:is(textarea) { resize: vertical; }
 .field textarea { font: 13.5px/1.55 var(--f-mono); min-height: 360px; resize: vertical; }
 
@@ -4565,15 +4573,22 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .stage-text h1.stage-title{font:600 1.05em/1.25 var(--f-display);margin:0 0 .7em;color:var(--muted)}
 .stage-text h1,.stage-text h2{font-size:1.15em;padding-top:.4em}.stage-text h3,.stage-text h4,.stage-text h5,.stage-text h6{font-size:1.05em}
 .stage-text pre code{font-size:.8em}.stage-text p,.stage-text ul,.stage-text ol{margin:0 0 .8em}
-.stage-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;padding:6px;background:var(--raised);border:1px solid var(--line);border-radius:28px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:calc(100vw - 24px);box-sizing:border-box;width:max-content}
-.stage-bar[hidden]{display:none}.stage-bar{flex-direction:column;gap:2px;border-radius:24px}.stage-row,.stage-controls{max-inline-size:100%;justify-content:center;gap:2px}
-.stage-bar button:disabled{opacity:.3;cursor:default}.stage-bar .stage-pos{font-size:14px;color:var(--muted);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
-.stage-bar button{min-width:44px;min-height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);font:600 17px var(--f-body);cursor:pointer;padding:4px 6px}
-.stage-bar button svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.stage-bar .pro-mark>svg{width:11px;height:11px}
-.stage-bar [data-st="pro"]{height:auto;min-height:44px;font-size:14px;max-inline-size:100%;overflow-wrap:anywhere}
-.stage-bar button[aria-pressed="true"]{background:var(--accent-soft)}
-.stage-bar .stage-speed{font-size:14px;color:var(--muted);min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.stage-bar,.stage-reveal{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.stage-bar{left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(44px,1fr)) minmax(64px,1.35fr) repeat(2,minmax(44px,1fr));grid-template-rows:repeat(2,minmax(46px,auto));gap:8px;padding:8px;background:var(--raised);border:1px solid var(--line);border-radius:24px;box-shadow:0 6px 24px rgba(0,0,0,.18);box-sizing:border-box;width:min(400px,calc(100vw - 24px));align-items:stretch}
+.stage-reveal{right:max(12px,env(safe-area-inset-right,0px));min-width:44px;min-height:46px;background:var(--raised)}
+.stage-bar .btn{min-width:0;min-height:46px;justify-content:center;padding:3px;white-space:normal;overflow-wrap:anywhere}
+.stage-bar [data-st="fs-"]{grid-area:1/1}.stage-bar [data-st="fs+"]{grid-area:2/1}
+.stage-bar [data-st="slow"]{grid-area:1/2}.stage-bar [data-st="fast"]{grid-area:1/4}
+.stage-bar [data-st="prev"]{grid-area:2/2}.stage-bar [data-st="next"]{grid-area:2/4}
+.stage-bar [data-st="hide"]{grid-area:1/5}.stage-bar [data-st="x"]{grid-area:2/5}
+.stage-play{grid-area:1/3;display:grid;place-content:center;justify-items:center;gap:2px}
+.stage-bar [data-st="pro"]{grid-area:1/2/2/5}
+.stage-bar.single :is(.stage-play,[data-st="slow"],[data-st="fast"],[data-st="pro"]){grid-row:1/3;align-self:center;min-height:68px}
+.stage-bar .stage-pos{grid-area:2/3;align-self:center;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.stage-play-glyph > svg{display:block}
+.stage-speed{font-size:.75em;line-height:1;font-variant-numeric:tabular-nums}
+#o-order{flex:0 1 auto}
+#o-order > button{overflow-wrap:normal}
 .stage-tip{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:7px 14px;border-radius:var(--rad-2xl);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;pointer-events:none;transition:opacity .4s}
 .stage-tip.gone{opacity:0}
 body.stage-on{overflow:hidden}
@@ -8408,16 +8423,27 @@ function openStage(soft) {   // soft — переход к соседней за
   const nb = S.nbr || {}, nav = !!(nb.prev || nb.next);
   const ov = document.createElement('div'); ov.id = 'stage'; ov.className = 'stage'; ov.tabIndex = -1;
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'stage-title');
+  const playbackIcon = playing => `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">${playing
+    ? '<path d="M4 3h3v10H4zm5 0h3v10H9z"/>' : '<path d="m5 2 9 6-9 6z"/>'}</svg>`;
+  const control = (name, label, content, {className = '', disabled = false, extra = ''} = {}) =>
+    `<button type="button" class="btn ${className}" data-st="${name}" aria-label="${esc(label)}" title="${esc(label)}" ${disabled ? 'disabled' : ''} ${extra}>${content}</button>`;
   ov.innerHTML = `<div class="stage-scroll"><div class="stage-text md"><h1 class="stage-title" id="stage-title">${esc(noteTitle(n))}</h1>${md.innerHTML}</div></div>
-    <div class="stage-bar"${soft?.bar ? '' : ' hidden'}>
-      ${nav ? `<div class="bar stage-row"><button type="button" data-st="prev" aria-label="${tt('stage.prev')}" title="${tt('stage.prev')}" ${nb.prev ? '' : 'disabled'}>${CH_L}</button><span class="stage-pos">${esc(nb.pos || '')}</span><button type="button" data-st="next" aria-label="${tt('stage.next')}" title="${tt('stage.next')}" ${nb.next ? '' : 'disabled'}>${CH_R}</button></div>` : ''}
-      <div class="bar stage-row">
-        <div class="bar stage-controls"><button type="button" data-st="fs-" aria-label="${tt('stage.smaller')}" title="${tt('stage.smaller')}">A−</button><button type="button" data-st="fs+" aria-label="${tt('stage.bigger')}" title="${tt('stage.bigger')}">A+</button></div>
-        ${canScroll ? `<div class="bar stage-controls"><button type="button" data-st="slow" aria-label="${tt('stage.slower')}" title="${tt('stage.slower')}">−</button><span class="stage-speed" aria-live="polite"></span><button type="button" data-st="fast" aria-label="${tt('stage.faster')}" title="${tt('stage.faster')}">+</button></div>` : ''}
-        <div class="bar stage-controls">${canScroll ? `<button type="button" data-st="play" class="stage-play" aria-pressed="false" aria-label="${tt('stage.play')}" title="${tt('stage.play')}">▶</button>` : planOn() ? `<button type="button" data-st="pro" aria-label="${esc(proIconLabel(tt('stage.play'), true))}">${tt('stage.play')} ${proMark('Pro')}</button>` : ''}
-        <button type="button" data-st="x" aria-label="${tt('stage.close')}" title="${tt('stage.close')}">${CLOSE_ICON}</button></div>
-      </div>
-    </div>${tipN < 2 ? `<div class="stage-tip">${tt('stage.hint')}</div>` : ''}`;   // подсказка — только первые два раза (27.10)
+    <div class="stage-bar${nav ? '' : ' single'}"${soft?.bar ? '' : ' hidden'}>
+      ${control('fs-', tt('stage.smaller'), 'A−')}
+      ${canScroll ? control('slow', tt('stage.slower'), '−') +
+        control('play', tt('stage.play'), `<span class="stage-play-glyph" aria-hidden="true">${playbackIcon(false)}</span><span class="stage-speed" aria-live="polite"></span>`,
+          {className:'primary stage-play', extra:'aria-pressed="false" aria-describedby="stage-current-speed"'}) +
+        control('fast', tt('stage.faster'), '+') : planOn() ?
+        control('pro', proIconLabel(tt('stage.play'), true), tt('stage.play') + ' ' + proMark('Pro')) : ''}
+      ${control('hide', tt('stage.controls.hide'), '<span aria-hidden="true">⌄</span>', {className:'icon-btn'})}
+      ${control('fs+', tt('stage.bigger'), 'A+')}
+      ${nav ? control('prev', tt('stage.prev'), '<span aria-hidden="true">' + CH_L + '</span>', {className:'icon-btn', disabled:!nb.prev}) +
+        `<span class="stage-pos">${esc(nb.pos || '')}</span>` +
+        control('next', tt('stage.next'), '<span aria-hidden="true">' + CH_R + '</span>', {className:'icon-btn', disabled:!nb.next}) : ''}
+      ${control('x', tt('stage.close'), '<span aria-hidden="true">' + CLOSE_ICON + '</span>', {className:'icon-btn'})}
+    </div>
+    ${control('show', tt('stage.controls.show'), '<span aria-hidden="true">⌃</span>', {className:'icon-btn stage-reveal', extra:soft?.bar ? 'hidden' : ''})}
+    ${tipN < 2 ? `<div class="stage-tip">${tt('stage.hint')}</div>` : ''}`;
   ov.querySelectorAll('.stage-text .code-copy, .stage-text .code-wrap > button, .stage-text .heading-copy, .stage-text .heading-fold').forEach(b => b.remove());
   // The reader is still mounted, so Stage needs its own label IDs.
   ov.querySelectorAll('.stage-text .heading-label').forEach(label => {
@@ -8429,6 +8455,13 @@ function openStage(soft) {   // soft — переход к соседней за
   const sc = ov.querySelector('.stage-scroll'), text = ov.querySelector('.stage-text'), bar = ov.querySelector('.stage-bar'), sp = ov.querySelector('.stage-speed');
   addHeadingFolds(text, JSON.stringify([S.uid, n.id]));
   const button = name => bar.querySelector(`[data-st="${name}"]`);
+  const reveal = ov.querySelector('[data-st="show"]');
+  const setBar = (visible, focus = false) => {
+    bar.hidden = !visible;
+    reveal.hidden = visible;
+    if (focus) (visible ? button('hide') : reveal).focus({preventScroll:true});
+  };
+  reveal.onclick = () => setBar(true, true);
   const disableAt = (name, disabled, alternate) => {
     const control = button(name);
     if (disabled && document.activeElement === control) button(alternate)?.focus({ preventScroll: true });
@@ -8441,12 +8474,12 @@ function openStage(soft) {   // soft — переход к соседней за
   };
   const showSpeed = () => {
     if (!sp) return;
-    sp.textContent = lvl; sp.title = sp.ariaLabel = tt('stage.speed', { n: lvl });
+    sp.id = 'stage-current-speed'; sp.textContent = lvl; sp.title = sp.ariaLabel = tt('stage.speed', { n: lvl });
     disableAt('slow', lvl === 1, 'fast');
     disableAt('fast', lvl === 15, 'slow');
   };
   setFs(); showSpeed();
-  Object.assign(STAGE, { on: true, ov, sc, bar, match, raf: 0, pos: 0, last: 0, playing: false });
+  Object.assign(STAGE, { on: true, ov, sc, bar, setBar, match, raf: 0, pos: 0, last: 0, playing: false });
   const currentMatch = match?.match && text.querySelector('mark.cur');
   if (currentMatch) {
     revealFoldedContent(currentMatch);
@@ -8461,7 +8494,7 @@ function openStage(soft) {   // soft — переход к соседней за
     if (on && !plusOn()) { showPlanDialog('stage'); return; }
     STAGE.playing = on; cancelAnimationFrame(STAGE.raf);
     const b = ov.querySelector('[data-st="play"]');
-    if (b) { b.textContent = on ? '❚❚' : '▶'; b.setAttribute('aria-label', tt(on ? 'stage.pause' : 'stage.play')); b.title = tt(on ? 'stage.pause' : 'stage.play'); b.setAttribute('aria-pressed', String(on)); }
+    if (b) { b.querySelector('.stage-play-glyph').innerHTML = playbackIcon(on); b.setAttribute('aria-label', tt(on ? 'stage.pause' : 'stage.play')); b.title = tt(on ? 'stage.pause' : 'stage.play'); b.setAttribute('aria-pressed', String(on)); }
     if (!on) return;
     STAGE.pos = sc.scrollTop; STAGE.last = 0;
     const step = t => {
@@ -8482,6 +8515,7 @@ function openStage(soft) {   // soft — переход к соседней за
     const b = e.target.closest('[data-st]'); if (!b) return; e.stopPropagation();
     const k = b.dataset.st;
     if (k === 'x') { closeStage(); return; }
+    if (k === 'hide') { setBar(false, true); return; }
     if (k === 'prev' || k === 'next') { stageGo(k === 'next' ? 1 : -1); return; }
     if (k === 'fs-' || k === 'fs+') {
       const anchor = sc.scrollTop / Math.max(1, sc.scrollHeight);   // то же место текста после смены размера
@@ -8513,7 +8547,7 @@ function openStage(soft) {   // soft — переход к соседней за
       return;
     }
     const y = e.clientY / innerHeight;
-    if (y < 0.3) page(-1); else if (y > 0.7) page(1); else bar.hidden = !bar.hidden;
+    if (y < 0.3) page(-1); else if (y > 0.7) page(1); else setBar(bar.hidden, bar.contains(document.activeElement));
   });
   let t0 = null;   // смахнуть вбок — соседняя заметка
   ov.addEventListener('touchstart', e => {
@@ -8618,11 +8652,11 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeStage(); return; }
   if (e.key === 'Tab') {
     const { ov, bar } = STAGE;
-    bar.hidden = false;
+    if (bar.hidden && document.activeElement?.dataset.st !== 'show') STAGE.setBar(true);
     const controls = [...ov.querySelectorAll('button:enabled, a[href], summary')].filter(el => el.getClientRects().length);
     const i = controls.indexOf(document.activeElement);
     e.preventDefault();
-    const next = i < 0 ? (e.shiftKey ? controls.at(-1) : bar.querySelector('button:enabled'))
+    const next = i < 0 ? (e.shiftKey ? controls.at(-1) : controls[0])
       : controls[(i + (e.shiftKey ? -1 : 1) + controls.length) % controls.length];
     next?.focus({ preventScroll: true });
     return;
@@ -8737,6 +8771,63 @@ function revealFolder(id) { let ch = false; for (const a of ancestors(id)) if (c
 let addingSection = false;
 // значки «Все заметки», «Избранное», «Недавние», «Корзина» — в стиле иконок шапки
 /* стрелки «назад/вперёд» — значки, а не символы ‹ ›: глиф шрифта стоит ниже центра кнопки */
+/* Общее поведение чтения для одного ресурса в рамках текущего сеанса. */
+function createCachedResource(fetchValue, { equal = Object.is, now = Date.now } = {}) {
+  let snapshot = null;
+  let pending = null;
+  let generation = 0;
+
+  function refresh(version) {
+    if (pending) return pending;
+    const request = Promise.resolve().then(() => {
+      if (version === generation) return fetchValue();
+    }).then(value => {
+      if (version !== generation) return null;
+      const same = snapshot && equal(snapshot.value, value);
+      snapshot = {value: same ? snapshot.value : value, checkedAt: now()};
+      return snapshot;
+    }).finally(() => {
+      if (pending === request) pending = null;
+    });
+    pending = request;
+    return request;
+  }
+
+  async function read(maxAge, onValue, isCurrent = () => true) {
+    const version = generation;
+    const current = () => version === generation && isCurrent();
+    if (!current()) return false;
+    const cached = snapshot;
+    if (cached) {
+      onValue(cached.value, 'cache');
+      const age = now() - cached.checkedAt;
+      if (maxAge > 0 && age >= 0 && age < maxAge) return current();
+    }
+    if (!current()) return false;
+    let latest;
+    try {
+      latest = await refresh(version);
+    } catch (error) {
+      if (!current()) return false;
+      throw error;
+    }
+    if (!latest || !current()) return false;
+    if (!cached || !Object.is(cached.value, latest.value)) onValue(latest.value, 'server');
+    return true;
+  }
+
+  return {
+    whileFresh: (maxAgeMs, onValue, isCurrent) => read(maxAgeMs, onValue, isCurrent),
+    revalidate: (onValue, isCurrent) => read(0, onValue, isCurrent),
+    invalidate() {
+      generation++;
+      snapshot = pending = null;
+    },
+  };
+}
+
+window.NotesCache = { createResource: createCachedResource };
+
 const CLOSE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 3.5 9 9m0-9-9 9"/></svg>';
 
 function flowButton(kind, attrs = '', classes = '') {
@@ -16429,7 +16520,7 @@ function editDailyRecord(D, id) {
 }
 function dailyCommands(D, anchor) {
   const bar = document.createElement('div');
-  bar.className = 'bar daily-commands';
+  bar.className = 'form-actions daily-commands';
   bar.innerHTML = `<button class="btn" type="button" data-daily-today>${tt('daily.today')}</button><button class="btn" type="button" data-daily-list>${tt('daily.entries')}</button>`;
   D.list.before(bar);
   bar.querySelector('[data-daily-list]').onclick = () => dailyHistory(anchor);
@@ -16491,10 +16582,30 @@ function dailySettings(anchor) {
   if (select) {
     if (current && current !== 'journal') select.add(new Option(S.settings.dailyTemplateName || current, current));
     select.value = current;
-    window.NOTES_TEMPLATES.list().then(templates => {
-      if (!D.root.isConnected || S.uid !== uid) return;
+    const templateList = window.NOTES_TEMPLATES.listCache();
+    let shown = false;
+    const active = () => D.root.isConnected && S.uid === uid;
+    templateList?.whileFresh(30_000, templates => {
+      const selected = select.value;
+      while (select.options.length > 2) select.remove(2);
+      if (current && !['journal', ''].includes(current)) {
+        const name = templates.find(t => t.id === current)?.name || S.settings.dailyTemplateName || current;
+        select.add(new Option(name, current));
+      }
       for (const t of templates) if (t.id !== current) select.add(new Option(t.name, t.id));
-    }).catch(err => { if (D.root.isConnected) D.status.textContent = err.message; });
+      select.value = [...select.options].some(option => option.value === selected) ? selected : current;
+      shown = true;
+    }, active).catch(err => {
+      if (active() && (!shown || [401, 403].includes(err.status))) {
+        if ([401, 403].includes(err.status)) {
+          templateList.invalidate();
+          while (select.options.length > 2) select.remove(2);
+          if (current && current !== 'journal') select.add(new Option(S.settings.dailyTemplateName || current, current));
+          select.value = current;
+        }
+        D.status.textContent = err.message;
+      }
+    });
   }
   const save = D.footerAction(`<button class="btn primary" type="button">${tt('btn.save')}</button>`);
   save.onclick = async () => {
@@ -16593,7 +16704,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
   let pinned = section && store.get(pinKey, null), recent = store.get(recentKey, []);
   let catalog = !!resume || !!returnToNote || !S.plan?.pro || !(pinned || recent.length), fromQuick = false, listError = '';
   let templates, opening, detail = false, loading = 'initial';
-  let mutationOrder = 0, refreshAfterOpen = false, proAction, returnToEditor;
+  let mutationOrder = 0, refreshAfterOpen = false, proAction, returnToEditor, requestingList = false;
   const appliedMutations = new Map();
   const skeleton = `<span class="tpl-skeleton" aria-hidden="true"></span>`;
   function launch(id, template) {
@@ -16625,17 +16736,12 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
     const matching = namesakes.filter(t => t.caption === template.caption);
     return matching.length < 2 ? caption : tt('tpl.name.order', { caption, n: matching.findIndex(t => t.id === template.id) + 1 });
   }
-  function showList(refocus = false) {
+  function showList(refocus = false, reuseRows = false) {
     detail = false; proAction = null; commands.hidden = false;
     refreshAfterOpen = false;
     D.screen(catalog ? tt('tpl.personal') : tt('tpl.title'), catalog && fromQuick ? showQuick : undefined,
       {quick: !catalog, showCreate: catalog && S.plan?.pro && templates?.length > 0 && templates.length < templateLimit});
-    D.status.textContent = listError;
-    if (listError) {
-      D.status.classList.add('state-panel', 'state-error');
-      addRetry(D.status, loadTemplates);
-    }
-    else if (catalog && templates?.length >= templateLimit && plusOn()) D.status.textContent = tt('tpl.limit');
+    if (!listError && catalog && templates?.length >= templateLimit && plusOn()) D.status.textContent = tt('tpl.limit');
     const standard = S.plan?.pro ? `<h3>${tt('tpl.ready')}</h3>` + Object.entries(builtinTemplates).map(([id, t]) => `<div class="tpl-card"><div class="tpl-row">
       ${launchButton(id, t.label)}<button class="btn icon-btn template-btn" type="button" data-tpl-example="${id}" aria-label="${esc(tt('tpl.preview') + ' · ' + t.label)}" title="${tt('tpl.preview')}">${VICO.eye}</button>${pinButton(id, t.label)}</div><p class="hint">${esc(t.description)}</p></div>`).join('') : '';
     const personal = !templates ? (loading ? skeleton + skeleton : '') : templates.length ? templates.map(t => `<div class="tpl-row">
@@ -16645,7 +16751,30 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
     </div>`).join('') : S.plan?.pro ? `<p class="empty-state compact start">${tt('tpl.empty')} <button class="tpl-inline-action" type="button" data-tpl-new>${tt('tpl.create.inline')}</button></p>`
       : `<div class="bar"><button class="btn" type="button" data-tpl-pro>${tt('tpl.new')}${proMark('Pro')}</button></div>`;
     const focused = D.list.contains(document.activeElement) && document.activeElement.dataset.tplReady;
-    D.list.innerHTML = catalog ? personal + standard : quickList();
+    const listState = listError ? `<div class="state-panel state-error" data-tpl-list-state role="status">${esc(listError)}</div>`
+      : loading ? `<p class="hint" data-tpl-list-state role="status" tabindex="-1">${tt('loading')}</p>` : '';
+    const html = listState + (catalog ? personal + standard : quickList());
+    if (reuseRows) {
+      const expected = document.createElement('template');
+      expected.innerHTML = html;
+      const available = new Map();
+      for (const row of D.list.children) {
+        const key = row.outerHTML;
+        if (!available.has(key)) available.set(key, []);
+        available.get(key).push(row);
+      }
+      const rows = [...expected.content.children].map(row => available.get(row.outerHTML)?.shift() || row);
+      for (const unused of available.values()) for (const row of unused) row.remove();
+      let previous = null;
+      for (const row of rows) {
+        const position = previous ? previous.nextElementSibling : D.list.firstElementChild;
+        if (row !== position) {
+          if (row.parentElement === D.list && D.list.moveBefore) D.list.moveBefore(row, position);
+          else D.list.insertBefore(row, position);
+        }
+        previous = row;
+      }
+    } else D.list.innerHTML = html;
     if (catalog && templates?.length < templateLimit && (returnToEditor || returnToNote)) {
       D.list.insertAdjacentHTML('afterbegin', `<div class="bar"><button class="btn primary" type="button" data-tpl-continue>${tt('tpl.continue.editor')}</button></div>`);
       D.list.querySelector('[data-tpl-continue]').onclick = () => {
@@ -16653,6 +16782,8 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
         else { const continueEditing = returnToEditor; returnToEditor = null; continueEditing(); }
       };
     }
+    const errorPanel = D.list.querySelector('.state-error[data-tpl-list-state]');
+    if (errorPanel && !errorPanel.querySelector('button')) addRetry(errorPanel, loadTemplates);
     showNewNoteDrafts(D);
     if (focused) D.list.querySelector(`[data-tpl-ready="${focused}"]`)?.focus();
     else if (refocus) D.list.querySelector('[data-tpl-open], [data-tpl-pro], [data-tpl-ready]')?.focus();
@@ -16670,15 +16801,20 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
     if (opening?.isConnected) { refreshAfterOpen = true; return; }
     const scroll = D.list.scrollTop, focus = document.activeElement, status = listError || D.status.textContent;
     const attr = D.root.contains(focus) && focus.getAttributeNames().find(name => name.startsWith('data-tpl-'));
+    const listStateFocused = D.list.contains(focus) && focus.closest('[data-tpl-list-state]');
     const isInView = button => {
       const area = D.list.getBoundingClientRect(), box = button.getBoundingClientRect();
       return box.top >= area.top && box.bottom <= area.bottom;
     };
     const keepVisible = D.list.contains(focus) && isInView(focus);
-    showList();
+    showList(false, true);
     D.list.scrollTop = scroll;
     let target = focus;
-    if (attr && !focus.isConnected) {
+    if (listStateFocused && !focus.isConnected) {
+      target = D.list.querySelector('[data-tpl-list-state] button, [data-tpl-list-state][tabindex], [data-tpl-open], [data-tpl-new]') ||
+        D.root.querySelector('[data-tpl-new], [data-tpl-all]:not([hidden]), [data-tpl-close]:not([hidden])');
+      target?.focus({preventScroll:true});
+    } else if (attr && document.activeElement !== focus) {
       const value = CSS.escape(focus.getAttribute(attr));
       target = D.root.querySelector(`[${attr}="${value}"]`);
       target?.focus({ preventScroll: true });
@@ -16717,7 +16853,6 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
     D.list.innerHTML = `<article class="md">${renderMd(t.example)}</article><div class="bar tpl-example-actions"><button class="btn primary" data-tpl-ready="${id}">${tt('tpl.use')}</button><button class="btn" data-tpl-custom="${id}">${tt('tpl.customize')}</button></div>`;
     D.root.querySelector(focusCustomize ? '[data-tpl-custom]' : '[data-tpl-back]:not([hidden]), [data-tpl-close]:not([hidden])').focus();
   }
-  showList();
   D.root.querySelector('.tpl-sheet').onclick = async e => {
     if (uid !== S.uid) return;
     if (e.target.closest('[data-tpl-all]')) {
@@ -16801,6 +16936,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
         if (stillOpening()) {
           D.status.textContent = err.message;
           if (err.status === 404) {
+            window.NOTES_TEMPLATES.listCache()?.invalidate();
             const id = open.dataset.tplOpen || open.dataset.tplEdit;
             if (pinned === id) { pinned = null; store.set(pinKey, null); }
             recent = recent.filter(key => key !== id); store.set(recentKey, recent);
@@ -16824,41 +16960,63 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
     }
   };
   async function loadTemplates() {
-    if (loading && loading !== 'initial') return;
-    loading = true; listError = '';
-    D.list.setAttribute('aria-busy', 'true');
-    D.status.classList.remove('state-panel', 'state-error');
-    D.status.textContent = tt('loading');
+    if (requestingList) return;
+    const active = () => D.root.isConnected && uid === S.uid && window.NOTES_TEMPLATES?.listCache() === list;
+    const list = window.NOTES_TEMPLATES.listCache();
+    if (!list) return;
+    requestingList = true;
     try {
-      const listed = await window.NOTES_TEMPLATES.list();
-      loading = false;
-      const mutations = (templates || []).filter(t => appliedMutations.has(t.id));
-      templates = [...mutations, ...listed.filter(t => !appliedMutations.has(t.id))];
-      if (!D.root.isConnected || uid !== S.uid) return;
-      if (S.plan?.pro) {
-        const exists = id => Object.hasOwn(builtinTemplates, id) || templates.some(t => t.id === id);
-        if (pinned && !exists(pinned)) { pinned = null; store.set(pinKey, null); }
-        recent = recent.filter(exists);
-        if (!pinned && !recent.length) { catalog = true; fromQuick = false; }
-      }
-      if (resume && S.plan?.pro) { catalog = true; fromQuick = false; }
-      refreshVisibleList();
-      if (resume && S.plan?.pro && !detail) {
-        const action = resume === 'new' ? D.root.querySelector('[data-tpl-new]')
-          : builtinTemplates[resume] ? D.root.querySelector(`[data-tpl-example="${CSS.escape(resume)}"]`)
-          : D.root.querySelector(`[data-tpl-edit="${CSS.escape(resume)}"]`);
-        if (action) {
-          const origin = resume;
-          resume = null;
-          action.click();
-          if (builtinTemplates[origin]) D.root.querySelector('[data-tpl-custom]')?.click();
-          protectedDrafts?.use(protectedKey);
+      const request = list.revalidate((listed, source) => {
+        loading = false;
+        listError = '';
+        D.list.removeAttribute('aria-busy');
+        if (templates === listed) return;
+        templates = listed;
+        if (S.plan?.pro) {
+          const exists = id => Object.hasOwn(builtinTemplates, id) || templates.some(t => t.id === id);
+          if (source === 'server') {
+            if (pinned && !exists(pinned)) { pinned = null; store.set(pinKey, null); }
+            recent = recent.filter(exists);
+          }
+          if ((!pinned || !exists(pinned)) && !recent.some(exists)) { catalog = true; fromQuick = false; }
         }
+        if (resume && S.plan?.pro) { catalog = true; fromQuick = false; }
+        refreshVisibleList();
+        if (resume && S.plan?.pro && !detail) {
+          const action = resume === 'new' ? D.root.querySelector('[data-tpl-new]')
+            : builtinTemplates[resume] ? D.root.querySelector(`[data-tpl-example="${CSS.escape(resume)}"]`)
+            : D.root.querySelector(`[data-tpl-edit="${CSS.escape(resume)}"]`);
+          if (action) {
+            const origin = resume;
+            resume = null;
+            action.click();
+            if (builtinTemplates[origin]) D.root.querySelector('[data-tpl-custom]')?.click();
+            protectedDrafts?.use(protectedKey);
+          }
+        }
+      }, active);
+      if (templates === undefined && active()) {
+        loading = true;
+        listError = '';
+        D.list.setAttribute('aria-busy', 'true');
+        refreshVisibleList();
       }
-    } catch (err) {
-      loading = false; listError = err.message;
-      refreshVisibleList();
-    } finally { D.list.removeAttribute('aria-busy'); }
+      if (!await request && templates === undefined && active()) queueMicrotask(loadTemplates);
+    } catch (error) {
+      if (!active()) return;
+      loading = false;
+      if ([401, 403].includes(error.status)) {
+        list.invalidate();
+        templates = undefined;
+      }
+      if (!templates) {
+        listError = error.message;
+        refreshVisibleList();
+      }
+    } finally {
+      requestingList = false;
+      if (active()) D.list.removeAttribute('aria-busy');
+    }
   }
   loadTemplates();
 }
@@ -22450,18 +22608,21 @@ function openStudyPlan() {
   dialog.showModal();
   dateInput.focus({preventScroll: true});
 }
-function studyPanel(plan, result) {
-  if (!plan && !hasTrainingSection()) return '';
-  const label = tt(plan ? 'study.edit' : 'study.open');
+function studyPanel(plan, result, hasMaterial) {
+  const title = tt('study.open'), label = tt(plan ? 'study.edit' : 'study.create');
+  const action = `<div class="bar"><button class="btn" type="button" id="study-plan-open">${label}${proMark('Pro', plusOn())}</button></div>`;
   const next = result?.rows.find(row => row.date > today() && row.fresh + row.reviews > 0);
   const nextStep = !plan ? '' : !result ? tt('study.expired') : result.todayIds.length ? ''
     : next ? tt(result.rows.some(row => row.date === today()) ? 'study.next.done' : 'study.next.rest', {date: studyDate(next.date)})
     : tt(result.total > 0 && result.ready === result.total ? 'study.next.ready' : 'study.next.none');
-  return `<section class="panel">${plan ? `<h3>${tt('study.heading', { date: studyDate(plan.end) })}</h3>
+  return `<section class="panel" aria-labelledby="study-panel-title"><h3 id="study-panel-title">${title}</h3>
+    ${plan ? `<p class="sub">${tt('study.heading', {date: studyDate(plan.end)})}</p>
     ${result?.todayIds.length ? `<div class="bar"><button class="btn primary" type="button" id="study-start">${tt('study.start', {n: result.todayIds.length})}</button></div>`
       : nextStep ? `<p class="sub">${nextStep}</p>` : ''}
-    <p class="sub" id="study-summary">${esc(studySummary(result, plan.count))}</p>` : ''}
-    <div class="bar"><button class="btn" type="button" id="study-plan-open">${label}${proMark('Pro', plusOn())}</button></div></section>`;
+    <p class="sub" id="study-summary">${esc(studySummary(result, plan.count))}</p>` : `<p class="sub">${tt('study.intro')}</p>`}
+    ${!plan && !hasMaterial ? `<div class="empty-state compact start"><p>${tt('study.no.material')}</p>
+      ${S.canWrite ? `<button id="study-material" class="btn" type="button">${tt(hasTrainingSection() || !S.sections.size ? 'tr.empty.create' : 'tr.empty.sections')}</button>` : ''}</div>` : ''}
+    ${action}</section>`;
 }
 function returnToTraining() {
   setMode('train');
@@ -22571,7 +22732,7 @@ function renderTrain() {
       ${trainingWriteStatus()}
       ${!S.uid ? `<p class="notice u-m14-0" >${tt('tr.anon')}</p>` : ''}
     </section>
-    ${S.uid && S.loaded.settings && S.loaded.srs && S.loaded.sections && (plusOn() || planOn()) ? studyPanel(study, forecast) : ''}
+    ${S.uid && S.loaded.settings && S.loaded.srs && S.loaded.sections && (plusOn() || planOn()) ? studyPanel(study, forecast, sectionCounts.size > 0) : ''}
     <section class="panel">
       ${(h => `<h3>${tt('tr.free')}${h[0]}</h3>${h[1]}`)(help(tt('tr.free.help')))}
       <div class="opts">
@@ -22603,6 +22764,7 @@ function renderTrain() {
   const announcer = $('#train-selection-status');
   if (announcer.textContent !== countText) announcer.textContent = countText;
   $('#train-material')?.addEventListener('click', openTrainingMaterial);
+  $('#study-material')?.addEventListener('click', openTrainingMaterial);
   if (materialFocused) ($('#train-material') || $('#train-choice'))?.focus({preventScroll: true});
   $('#train-example') && ($('#train-example').onclick = createTrainingExample);
   $('#train-intro-close')?.addEventListener('click', dismissTrainingExample);
