@@ -65,10 +65,22 @@ window.STR = {
   'err.offline': 'Нет связи с сервером',
   'err.unknown': 'неизвестная ошибка',
   'login.tagline': 'Заметки, которые остаются с тобой',
-  'clip.login': 'Войди, чтобы сохранить ссылку в заметку',
+  'clip.discard': 'Удалить черновик клиппера?',
+  'clip.discardAction': 'Удалить черновик',
+  'clip.saved': 'Заметка сохранена',
+  'clip.login': 'Войди, чтобы сохранить материал в заметку',
   'clip.source': 'Источник — <{url}>',
-  'clip.date': 'Дата захвата — {date}',
-  'clip.lost': 'Не удалось получить ссылку. Открой исходную страницу и нажми кнопку ReteNote ещё раз',
+  'clip.image': 'Изображение',
+  'clip.date': 'Добавлено из браузера — {date}',
+  'clip.pro': 'Сохранение целой статьи доступно в Pro. Ссылку и выделенный фрагмент можно сохранить на Free',
+  'clip.planRetry': 'Не удалось проверить тариф',
+  'clip.articlePro': 'Сохранение статьи доступно в Pro',
+  'clip.link': 'Сохранить ссылку',
+  'clip.openSource': 'Открыть исходную страницу',
+  'clip.imageCount': 'Иллюстрации — вложений: {assets}, ссылок: {links}',
+  'clip.imageFailed': 'Не удалось загрузить иллюстрации. Можно попробовать ещё раз или оставить ссылки',
+  'clip.imagesAsLinks': 'Оставить иллюстрации ссылками',
+  'clip.lost': 'Не удалось получить материал. Открой исходную страницу и нажми кнопку ReteNote ещё раз',
   'consent.give': 'Даю {links}',
   'login.via': 'Войти через {name}',
   'login.continue.via': 'Продолжить через {name}',
@@ -1131,6 +1143,9 @@ window.STR = {
   'set.npd.sec.help': 'Можно ограничить, сколько новых карточек в день брать из раздела, например чтобы один большой раздел не занимал весь дневной лимит. Пусто — без отдельного лимита. Лимит раздела действует на всё его дерево вместе с лимитами подразделов',
   'set.npd': 'Новые карточки в день',
   'set.npd.sec': 'По разделам',
+  'set.npd.children': 'Подразделы',
+  'set.npd.customBelow': 'с лимитом: {n}',
+  'set.npd.custom': 'Отдельный лимит',
   'set.npd.none': 'без лимита',
   'set.npd.sec.off': '«{section}»: без отдельного лимита',
   'set.npd.sec.on': '«{section}»: не больше {n} новых в день',
@@ -1228,7 +1243,7 @@ window.STR = {
   'study.material': 'Карточек в плане — {total}, готовы к дате по прогнозу памяти — {ready}',
   'study.added': 'С момента сохранения карточек стало больше на {n}',
   'study.removed': 'С момента сохранения карточек стало меньше на {n}',
-  'study.load': 'Ответов за занятие с запасом на ошибки — около {avg}, максимум {peak}',
+  'study.load': 'Ответов за занятие — около {avg}, максимум {peak}',
   'study.risk': 'Под риском — {n} {n|карточка|карточки|карточек} ({names}). Поможет ещё один день занятий или более поздняя дата',
   'study.limit': 'Понадобится до {n} новых карточек за занятие при обычном лимите {limit}. Этот темп действует только в плане',
   'study.expired': 'Дата подготовки прошла. Можно выбрать новую дату или завершить план',
@@ -1251,8 +1266,6 @@ window.STR = {
   'study.edit': 'Настроить план',
   'study.heading': 'Подготовка к {date}',
   'study.start': 'Заняться по плану · {n}',
-  'study.method': 'Для закрепления нужны два ответа «Знаю» в разные дни. Расписание знакомых карточек учитывает, когда их пора повторить. В графе «Запас» — дополнительные ответы на случай ошибок',
-  'study.reserve': 'Запас',
   'study.table': 'Нагрузка по дням',
   'study.date': 'Дата',
   'study.fresh': 'Новые',
@@ -3001,6 +3014,8 @@ window.STR = {
   'adm.cap.all': 'Все ресурсы и пороги',
   'adm.cap.nodata': 'пока мало замеров',
   'adm.cap.over': 'выше порога {n} {n|день|дня|дней} подряд',
+  'adm.cap.exceeded': 'порог превышен',
+  'adm.cap.head.at': 'Порог достигнут: {name}',
   'adm.cap.at': 'на пороге',
   'adm.cap.left': 'до порога ~{n} {n|день|дня|дней} при таком росте',
   'adm.cap.ok': 'в порядке, не растёт к порогу',
@@ -3030,6 +3045,24 @@ window.STR = {
   'adm.resp.sub': 'мс: обычный запрос (половина быстрее) и 95% запросов быстрее; только запросы людей, без админки',
   'adm.resp.p50': 'Обычный запрос',
   'adm.resp.p95': '95% быстрее',
+  'adm.logs.title': 'Что занимает место в журнале',
+  'adm.logs.period': 'Период журнала',
+  'adm.logs.day': '24 часа',
+  'adm.logs.five_days': '5 дней',
+  'adm.logs.file': 'Файл журнала: {size} · WAL: {wal} · доступно для повторного использования: {reusable}',
+  'adm.logs.coverage': 'Обработано часов: {measured} из {total} · до {end} МСК',
+  'adm.logs.limited': 'Для {hours} ч достигнут лимит обработки записей. Итоги за эти часы неполные',
+  'adm.logs.route': 'Маршрут или тип события',
+  'adm.logs.entries': 'Записи',
+  'adm.logs.errors': 'Ошибки',
+  'adm.logs.size': 'Объём',
+  'adm.logs.events': 'Служебные события',
+  'adm.logs.other': 'Остальные HTTP-запросы',
+  'adm.logs.wait': 'Почасовые итоги ещё собираются',
+  'adm.logs.empty': 'За обработанные часы записей нет',
+  'adm.logs.size_hint': 'Объём записей — размер сообщений и данных. Индексы и свободное место входят в размер файла отдельно',
+  'adm.logs.kib': 'КиБ',
+  'adm.logs.mib': 'МиБ',
   'adm.slow.title': 'Самые медленные запросы',
   'adm.slow.sub': 'за период: по каждому адресу — самый долгий случай',
   'adm.slow.none': 'Пока нет замеров',
@@ -3603,6 +3636,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .push-reminder-parts{display:flex;align-items:center;gap:3px}
 .push-reminder-parts input{min-width:0;width:2ch;padding:0;border:0;background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
 .push-reminder-parts input:focus{outline:none;box-shadow:none}
+.push-reminder-form-keyboard .push-reminder-parts input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--rad-s)}
 #push-reminder-year{width:4ch}
 .note-share-badge{display:inline-grid;place-items:center;vertical-align:middle;width:32px;height:32px;padding:0;border:0;border-radius:var(--rad-m);background:var(--accent-soft);color:var(--accent);cursor:pointer;font:inherit}
 .note-share-badge svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -4524,10 +4558,15 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .sw.locked .sw-c{opacity:.75}
 .sw .pro,.look-oled .pro{font:600 10px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:2px 6px;margin-left:2px}
 .look-oled{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:14px;font-size:14px}.look-oled label{display:flex;align-items:center;gap:8px}
-.sec-limits{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px 18px}
-.sec-limits label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;min-width:0}
-.sec-limits label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.sec-limits input{width:130px;flex:none;border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:var(--rad-m);padding:5px 8px}
+.sec-limits{display:grid;gap:8px}
+.sec-limit-row,.sec-limits summary{margin-inline-start:var(--sec-limit-indent)}
+.sec-limit-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;min-width:0}
+.sec-limit-title{min-width:0;overflow-wrap:anywhere}
+.sec-limit-custom{display:block;color:var(--accent);font-size:12px}
+.sec-limit-row input{width:min(130px,42%);flex:none;border:1px solid var(--line);background:var(--raised);color:var(--ink);border-radius:var(--rad-m);padding:5px 8px}
+.sec-limits summary{margin-block:4px;color:var(--ink)}
+.sec-limit-children{display:grid;gap:8px;padding-block:4px 8px}
+.sec-limits details:not([open])>.sec-limit-children{display:none}
 /* статистика тренировки */
 .stats .stat-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
 @media (max-width:520px){.stats .stat-tiles{gap:6px}.stats .stat-tiles>div{padding:8px;font-size:12px}.stats .stat-tiles b{font-size:20px}.stats .stat-tiles .hint{display:none}}
@@ -4621,18 +4660,26 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .stage-text h1,.stage-text h2{font-size:1.15em;padding-top:.4em}.stage-text h3,.stage-text h4,.stage-text h5,.stage-text h6{font-size:1.05em}
 .stage-text pre code{font-size:.8em}.stage-text p,.stage-text ul,.stage-text ol{margin:0 0 .8em}
 .stage-bar,.stage-reveal{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-.stage-bar{left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(44px,1fr)) minmax(64px,1.35fr) repeat(2,minmax(44px,1fr));grid-template-rows:repeat(2,minmax(46px,auto));gap:8px;padding:8px;background:var(--raised);border:1px solid var(--line);border-radius:24px;box-shadow:0 6px 24px rgba(0,0,0,.18);box-sizing:border-box;width:min(400px,calc(100vw - 24px));align-items:stretch}
+.stage-bar{left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,minmax(44px,1fr)) minmax(52px,1.24fr) repeat(2,minmax(44px,1fr));grid-template-rows:repeat(2,minmax(46px,auto));gap:8px;padding:2px 6px;background:var(--raised);border:1px solid var(--line-strong);border-radius:22px;box-shadow:var(--sh-pop);box-sizing:border-box;width:min(350px,calc(100vw - 14px));align-items:stretch}
 .stage-reveal{right:max(12px,env(safe-area-inset-right,0px));min-width:44px;min-height:46px;background:var(--raised)}
-.stage-bar .btn{min-width:0;min-height:46px;justify-content:center;padding:3px;white-space:normal;overflow-wrap:anywhere}
+.stage .stage-bar .btn,.stage .stage-reveal.btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;gap:5px;padding:0 4px;line-height:1;font-weight:600}
+.stage-bar .btn:not(.primary):not([data-st="pro"]){border-color:transparent;background:transparent;box-shadow:none}
+.stage-bar .btn:not(.primary):not([data-st="pro"]):hover:not(:disabled){background:var(--surface)}
+.stage :is(.stage-bar .btn,.stage-reveal):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.stage .stage-bar .btn.primary:focus-visible{outline-color:var(--accent-ink)}
+.stage .stage-glyph{display:grid;place-items:center;flex:none;width:20px;height:20px}
+.stage .stage-glyph svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stage .stage-play .stage-glyph svg{fill:currentColor;stroke:none}
 .stage-bar [data-st="fs-"]{grid-area:1/1}.stage-bar [data-st="fs+"]{grid-area:2/1}
 .stage-bar [data-st="slow"]{grid-area:1/2}.stage-bar [data-st="fast"]{grid-area:1/4}
 .stage-bar [data-st="prev"]{grid-area:2/2}.stage-bar [data-st="next"]{grid-area:2/4}
 .stage-bar [data-st="hide"]{grid-area:1/5}.stage-bar [data-st="x"]{grid-area:2/5}
-.stage-play{grid-area:1/3;display:grid;place-content:center;justify-items:center;gap:2px}
+.stage-play{grid-area:1/3}
 .stage-bar [data-st="pro"]{grid-area:1/2/2/5}
-.stage-bar.single :is(.stage-play,[data-st="slow"],[data-st="fast"],[data-st="pro"]){grid-row:1/3;align-self:center;min-height:68px}
+.stage-bar.single :is(.stage-play,[data-st="slow"],[data-st="fast"],[data-st="pro"]){grid-row:1/3;align-self:center}
+.stage-bar.single .stage-play{min-height:68px}
+.stage-bar.single [data-st="pro"]{min-height:54px}
 .stage-bar .stage-pos{grid-area:2/3;align-self:center;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
-.stage-play-glyph > svg{display:block}
 .stage-speed{font-size:.75em;line-height:1;font-variant-numeric:tabular-nums}
 #o-order{flex:0 1 auto}
 #o-order > button{overflow-wrap:normal}
@@ -4772,8 +4819,8 @@ details.panel summary:not(.disclosure) span{font:400 14px var(--f-body);color:va
   #search-btn{display:grid;grid-area:1/4;margin-inline-start:8px}
   body:not(.mode-lib) #search-btn{visibility:hidden;pointer-events:none}
   .search{grid-area:1/2/2/4;min-width:0;max-width:none;margin:0 0 0 8px;display:none}
-  .mode-lib.sq-open .top :is(.brand > span,.streak){display:none}
-  .mode-lib.sq-open .search{display:block}
+  .mode-lib:is(.sq-open,.sq-closing) .top :is(.brand > span,.streak){display:none}
+  .mode-lib:is(.sq-open,.sq-closing) .search{display:block}
   .search input{display:block;height:36px;margin-inline-start:auto;min-width:0;padding:4px 10px;font-size:max(16px,1em)}
   .search kbd{display:none}
   .modes{grid-area:2/1/3/-1;justify-self:end}
@@ -6835,7 +6882,8 @@ function insertUploads(files, at, selected = false) {
   })();
   uploads.add(job); job.finally(() => uploads.delete(job));
 }
-async function prepareImageUpload(file, selected) {
+async function prepareImageUpload(file, selected, fileId) {
+  const owner = S.uid;
   const type = imgType(file), why = imgReject(file, type);
   if (why) { toast(tt('img.failed', { why })); return null; }
   if (file.type !== type) file = new File([file], file.name, {type});
@@ -6854,12 +6902,12 @@ async function prepareImageUpload(file, selected) {
       catch { throw new Error(tt('img.broken')); }
     }
     if (window.NOTES_UPLOAD && !original && blob.size > IMG_MAX_BYTES) throw new Error(tt('img.big', {mb: IMG_MAX_BYTES / 1048576}));
-    if (planBlocks('bytes', blob.size)) return null;
-    return {path: await uploadBlob(blob, original, gh), blob};
+    if (S.uid !== owner || planBlocks('bytes', blob.size)) return null;
+    return {path: await uploadBlob(blob, original, gh, fileId), blob};
   } catch (err) {
-    if (blob && netLike(err)) {
-      const path = 'uploading-' + Math.random().toString(36).slice(2, 10);
-      if (await imgqPut(path, {blob, original, uid: S.uid || '', at: Date.now(), gh: gh && {repo: gh.repo, branch: gh.branch}})) {
+    if (blob && S.uid === owner && netLike(err)) {
+      const path = 'uploading-' + (fileId || Math.random().toString(36).slice(2, 10));
+      if (await imgqPut(path, {blob, original, fileId, uid: S.uid || '', at: Date.now(), gh: gh && {repo: gh.repo, branch: gh.branch}})) {
         if (err?.guest && S.plan?.usage) S.plan.usage.bytes += blob.size;
         return {path, blob, queued: true, guest: err?.guest};
       }
@@ -6870,8 +6918,8 @@ async function prepareImageUpload(file, selected) {
     return null;
   }
 }
-async function uploadBlob(blob, original = false, gh = ghConf()) {
-  if (window.NOTES_UPLOAD) { const p = await window.NOTES_UPLOAD(blob, newImgPath(blob).slice(4), { original }); if (S.plan?.usage) S.plan.usage.bytes += blob.size; return p; }
+async function uploadBlob(blob, original = false, gh = ghConf(), fileId) {
+  if (window.NOTES_UPLOAD) { const p = await window.NOTES_UPLOAD(blob, newImgPath(blob).slice(4), { original, fileId }); if (S.plan?.usage) S.plan.usage.bytes += blob.size; return p; }
   const path = newImgPath(blob); await ghPut(path, blob, `Add ${path} (MyNotes)`, gh); return ghImageLink(gh, path);
 }
 function attachmentPosition(E) {
@@ -7078,7 +7126,7 @@ async function imgqRun() {
         continue;
       }
       let path;
-      try { path = await uploadBlob(rec.blob, !!rec.original, gh); }
+      try { path = await uploadBlob(rec.blob, !!rec.original, gh, rec.fileId); }
       catch (e) {
         left++;
         if (e?.limit === 'limit_original') { needsPro++; continue; }
@@ -8505,26 +8553,28 @@ function openStage(soft) {   // soft — переход к соседней за
   const nb = S.nbr || {}, nav = !!(nb.prev || nb.next);
   const ov = document.createElement('div'); ov.id = 'stage'; ov.className = 'stage'; ov.tabIndex = -1;
   ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'stage-title');
-  const playbackIcon = playing => `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">${playing
-    ? '<path d="M4 3h3v10H4zm5 0h3v10H9z"/>' : '<path d="m5 2 9 6-9 6z"/>'}</svg>`;
+  const iconPath = path => `<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`;
+  const glyph = svg => `<span class="stage-glyph" aria-hidden="true">${svg}</span>`;
+  const playbackIcon = playing => iconPath(playing ? 'M6 4h4v16H6zm8 0h4v16h-4z' : 'M7 4v16l13-8z');
+  const fontSizeIcon = increase => iconPath('M2 18 7.5 6 13 18M4 14h7m5-2h6' + (increase ? 'm-3-3v6' : ''));
   const control = (name, label, content, {className = '', disabled = false, extra = ''} = {}) =>
     `<button type="button" class="btn ${className}" data-st="${name}" aria-label="${esc(label)}" title="${esc(label)}" ${disabled ? 'disabled' : ''} ${extra}>${content}</button>`;
   ov.innerHTML = `<div class="stage-scroll"><div class="stage-text md"><h1 class="stage-title" id="stage-title">${esc(noteTitle(n))}</h1>${md.innerHTML}</div></div>
     <div class="stage-bar${nav ? '' : ' single'}"${soft?.bar ? '' : ' hidden'}>
-      ${control('fs-', tt('stage.smaller'), 'A−')}
-      ${canScroll ? control('slow', tt('stage.slower'), '−') +
-        control('play', tt('stage.play'), `<span class="stage-play-glyph" aria-hidden="true">${playbackIcon(false)}</span><span class="stage-speed" aria-live="polite"></span>`,
+      ${control('fs-', tt('stage.smaller'), glyph(fontSizeIcon(false)))}
+      ${canScroll ? control('slow', tt('stage.slower'), glyph(iconPath('M6 12h12'))) +
+        control('play', tt('stage.play'), `<span class="stage-glyph stage-play-glyph" aria-hidden="true">${playbackIcon(false)}</span><span class="stage-speed" aria-live="polite"></span>`,
           {className:'primary stage-play', extra:'aria-pressed="false" aria-describedby="stage-current-speed"'}) +
-        control('fast', tt('stage.faster'), '+') : planOn() ?
+        control('fast', tt('stage.faster'), glyph(iconPath('M6 12h12m-6-6v12'))) : planOn() ?
         control('pro', proIconLabel(tt('stage.play'), true), tt('stage.play') + ' ' + proMark('Pro')) : ''}
-      ${control('hide', tt('stage.controls.hide'), '<span aria-hidden="true">⌄</span>', {className:'icon-btn'})}
-      ${control('fs+', tt('stage.bigger'), 'A+')}
-      ${nav ? control('prev', tt('stage.prev'), '<span aria-hidden="true">' + CH_L + '</span>', {className:'icon-btn', disabled:!nb.prev}) +
+      ${control('hide', tt('stage.controls.hide'), glyph(iconPath('M5 5h14m-12 6 5 5 5-5')))}
+      ${control('fs+', tt('stage.bigger'), glyph(fontSizeIcon(true)))}
+      ${nav ? control('prev', tt('stage.prev'), glyph(CH_L), {disabled:!nb.prev}) +
         `<span class="stage-pos">${esc(nb.pos || '')}</span>` +
-        control('next', tt('stage.next'), '<span aria-hidden="true">' + CH_R + '</span>', {className:'icon-btn', disabled:!nb.next}) : ''}
-      ${control('x', tt('stage.close'), '<span aria-hidden="true">' + CLOSE_ICON + '</span>', {className:'icon-btn'})}
+        control('next', tt('stage.next'), glyph(CH_R), {disabled:!nb.next}) : ''}
+      ${control('x', tt('stage.close'), glyph(CLOSE_ICON))}
     </div>
-    ${control('show', tt('stage.controls.show'), '<span aria-hidden="true">⌃</span>', {className:'icon-btn stage-reveal', extra:soft?.bar ? 'hidden' : ''})}
+    ${control('show', tt('stage.controls.show'), glyph(iconPath('M5 19h14m-12-6 5-5 5 5')), {className:'stage-reveal', extra:soft?.bar ? 'hidden' : ''})}
     ${tipN < 2 ? `<div class="stage-tip">${tt('stage.hint')}</div>` : ''}`;
   ov.querySelectorAll('.stage-text .code-copy, .stage-text .code-wrap > button, .stage-text .heading-copy, .stage-text .heading-fold').forEach(b => b.remove());
   // The reader is still mounted, so Stage needs its own label IDs.
@@ -8764,7 +8814,7 @@ function setMode(m) {
   for (const b of document.querySelectorAll('.modes button[data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
   $('#lib').hidden = m !== 'lib'; $('#train').hidden = m !== 'train'; $('#prog').hidden = m !== 'prog';
   $('#search-box').style.visibility = m === 'lib' ? 'visible' : 'hidden';
-  if (m !== 'lib') searchOpening?.cancel();
+  if (m !== 'lib') cancelSearchAnimation();
   if (m === 'train') renderTrain();
   if (m === 'prog') {
     if (openingSettings && pushSettings.uid === S.uid && !pushSettings.failure) pushSettings.loaded = false;
@@ -13778,7 +13828,13 @@ $('#tagbar').addEventListener('click', e => {
   histSync();
 });
 
-let qT, searchOpening;
+let qT, searchAnimation;
+function cancelSearchAnimation() {
+  searchAnimation?.cancel();
+  searchAnimation = null;
+  document.body.classList.remove('sq-closing');
+  $('#search-box').inert = false;
+}
 function applySearchQuery(value) {
   clearTimeout(qT);
   if (S.q === value) return;
@@ -13792,23 +13848,29 @@ $('#q').addEventListener('input', e => {
 });
 /* На телефоне поиск раскрывается в верхней строке шапки. Закрытие сбрасывает запрос. */
 function setSearchOpen(on) {
-  const button = $('#search-btn'), q = $('#q'), label = tt(on ? 'search.close' : 'search.label');
+  const button = $('#search-btn'), q = $('#q'), box = $('#search-box');
+  const label = tt(on ? 'search.close' : 'search.label');
+  const width = q.getBoundingClientRect().width;
+  const animate = isPhone() && !matchMedia('(prefers-reduced-motion: reduce)').matches && (on || width > 0);
+  cancelSearchAnimation();
   document.body.classList.toggle('sq-open', on);
+  document.body.classList.toggle('sq-closing', !on && animate);
   button.setAttribute('aria-expanded', String(on));
   button.setAttribute('aria-label', label);
   button.title = label;
-  searchOpening?.cancel();
-  if (on) {
-    q.focus({ preventScroll: true });
-    if (isPhone() && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      searchOpening = q.animate({ inlineSize: ['min(36px, 100%)', '100%'] }, { duration: 200, easing: 'ease-out' });
-    }
-    return;
+  if (on) q.focus({preventScroll: true});
+  else {
+    clearTimeout(qT);
+    q.blur();
+    if (S.q || q.value) { q.value = ''; S.q = ''; renderList(); if (S.article) renderReader(true); }
+    button.focus({preventScroll: true});
   }
-  clearTimeout(qT);
-  q.blur();
-  if (S.q || q.value) { q.value = ''; S.q = ''; renderList(); if (S.article) renderReader(true); }
-  button.focus({ preventScroll: true });
+  if (!animate) return;
+  box.inert = !on;
+  const narrow = 'min(36px, 100%)';
+  searchAnimation = q.animate({inlineSize: [width ? width + 'px' : narrow, on ? '100%' : narrow]},
+    {duration: 200, easing: on ? 'ease-out' : 'ease-in'});
+  searchAnimation.onfinish = cancelSearchAnimation;
 }
 $('#search-btn').addEventListener('click', () => setSearchOpen(!document.body.classList.contains('sq-open')));
 $('#q').addEventListener('keydown', e => {
@@ -14327,7 +14389,10 @@ function wireReminderList(panel) {
       const { items } = await window.NOTES_PUSH.reminders();
       if (!current() || request !== generation) return;
       loaded = true;
-      const previous = list.querySelector(':focus')?.dataset.reminderNote;
+      const focused = document.activeElement;
+      const previous = list.contains(focused) ? focused.dataset.reminderNote : null;
+      const previousIndex = previous ? [...list.querySelectorAll('button')].indexOf(focused) : -1;
+      const restore = previous || (focused === document.body ? focusNote : null);
       const markup = items.map(({ note, due, repeat }) => {
         const title = noteTitle(S.notes.get(note) || S.trash.get(note));
         const zone = repeat?.timeZone;
@@ -14341,16 +14406,15 @@ function wireReminderList(panel) {
       status.className = items.length ? 'form-feedback' : 'empty-state compact';
       status.textContent = items.length ? '' : tt('push.reminders.empty');
       const buttons = [...list.querySelectorAll('button')];
-      const focus = focusNote || previous;
-      if (focus) (buttons.find(button => button.dataset.reminderNote === focus) ||
-        buttons[Math.min(focusIndex ?? 0, buttons.length - 1)] ||
+      if (restore) (buttons.find(button => button.dataset.reminderNote === restore) ||
+        buttons[Math.min(previousIndex >= 0 ? previousIndex : focusIndex ?? 0, buttons.length - 1)] ||
         panel.querySelector('#push-reminders-title')).focus({preventScroll: true});
     } catch (error) {
       if (!current() || request !== generation) return;
       status.className = 'form-feedback state-error';
       status.textContent = tt('push.test.failed', {why: error.message});
       retry.hidden = false;
-      if (focusNote) retry.focus();
+      if (focusNote && document.activeElement === document.body) retry.focus();
     }
   }
   retry.onclick = async () => {
@@ -14423,17 +14487,21 @@ async function openReminder(note, anchor, afterClose) {
       ...(mode === 'monthly' ? {monthDay: Number(monthDay.value)} : {})};
   }
   const signature = () => JSON.stringify([dateValue(), timeValue(), rule(), offset.value]);
-  function monthWall(start, minutes) {
-    const month = new Date(start);
-    for (let step = 0; step < 2; step++) {
+  function monthlyMoments(start, minutes) {
+    const now = Date.now(), timeZone = zone();
+    const month = new Date(Math.max(start, reminderWall(now, timeZone)));
+    // This month can have passed, and the next can lose the selected hour to a clock change.
+    for (let step = 0; step < 3; step++) {
       const first = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + step, 1);
       const date = new Date(first);
       const last = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
       date.setUTCDate(Math.min(Number(monthDay.value), last));
       const wall = date.getTime() + minutes;
-      if (wall >= start) return wall;
+      if (wall < start) continue;
+      const moments = reminderMoments(wall, timeZone).filter(instant => instant > now);
+      if (moments.length) return moments;
     }
-    return NaN;
+    return [];
   }
   function render(preferred = Number(offset.value), keepStatus = false) {
     modes.forEach(button => button.setAttribute('aria-pressed', button.dataset.pushRepeat === mode));
@@ -14458,8 +14526,7 @@ async function openReminder(note, anchor, afterClose) {
     } else if (mode === 'monthly' && !(Number(monthDay.value) >= 1 && Number(monthDay.value) <= 31)) {
       message = tt('push.monthDay.invalid'); invalid = monthDay;
     } else {
-      const wall = mode === 'monthly' ? monthWall(date, minutes) : date + minutes;
-      if (Number.isFinite(wall)) moments = reminderMoments(wall, zone());
+      moments = mode === 'monthly' ? monthlyMoments(date, minutes) : reminderMoments(date + minutes, zone());
       if (!moments.length) { message = tt('push.time.missing'); invalid = hourField; }
     }
     fixDay.hidden = !(mode === 'weekly' && days.length && Number.isFinite(date) && !days.includes(reminderDay(date)));
@@ -14490,7 +14557,7 @@ async function openReminder(note, anchor, afterClose) {
     browser.textContent = tt(window.Notification?.permission === 'denied' ? 'push.browser.denied' : 'push.browser.disconnected');
     connect.hidden = connected && hasDevices;
     save.disabled = busy || !ready || !hasDevices || !conflict.hidden;
-    return {due, message, invalid, unchanged};
+    return {due: display, message, invalid, unchanged};
   }
   function draw() { render(); }
   dayButtons.innerHTML = reminderShortDays().map((day, i) =>
@@ -14510,7 +14577,7 @@ async function openReminder(note, anchor, afterClose) {
     const previous = render();
     const previousZone = zone();
     mode = button.dataset.pushRepeat;
-    if (previous.due && zone() !== previousZone) setFields(previous.due);
+    if (previous.due && (mode === 'once' || zone() !== previousZone)) setFields(previous.due);
     if (mode === 'weekly' && !pickedDays) {
       days = [reminderDay(wallDate() || reminderWall(Date.now(), zone()))];
       pickedDays = true;
@@ -14537,6 +14604,9 @@ async function openReminder(note, anchor, afterClose) {
     }
   };
 
+  form.classList.remove('push-reminder-form-keyboard');
+  form.onpointerdown = () => form.classList.remove('push-reminder-form-keyboard');
+  form.onkeydown = () => form.classList.add('push-reminder-form-keyboard');
   form.oninput = event => {
     const field = event.target, index = fields.indexOf(field);
     if (index >= 0) {
@@ -14841,7 +14911,7 @@ function syncEditingClass() {
   const on = !!S.editing && !(isPhone() && !$('#lib').classList.contains('reading'));
   document.body.classList.toggle('editing', on);
   renderInstallBar();
-  if (on) searchOpening?.cancel();
+  if (on) cancelSearchAnimation();
   const focus = on && S.mode === 'lib' && !S.editing?.overlay && !!S.editing?.focusMode;
   document.body.classList.toggle('focus-edit', focus);
   const button = $('#ed-focus');
@@ -15704,7 +15774,12 @@ window.NOTES_CAPTURE_SESSION_DRAFT = () => {
   return saveDraft(editor);
 };
 function dropEditorDraft(E) {
-  if (E.clipId) { window.NOTES_CLIPPER.clear(); E.clipId = null; }
+  if (E.clipId) {
+    for (const key of Object.keys(E.clipAssets || {})) delete localImages[key];
+    delete E.clipAssets;
+    delete E.clipImageLinks;
+    window.NOTES_CLIPPER.clear(); E.clipId = null;
+  }
   dropDraft(E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey));
 }
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
@@ -17096,6 +17171,11 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
       const area = D.list.getBoundingClientRect(), box = button.getBoundingClientRect();
       return box.top >= area.top && box.bottom <= area.bottom;
     };
+    const readyRows = () => [...D.list.querySelectorAll('.action-row:not(:disabled)')];
+    const focusRow = D.list.contains(focus) ? focus.closest('.tpl-row') : null;
+    const rowAction = focusRow?.querySelector('.action-row:not(:disabled)');
+    const focusIndex = readyRows().indexOf(rowAction || focus);
+    const wasQuick = !D.root.querySelector('[data-tpl-all]').hidden;
     const keepVisible = D.list.contains(focus) && isInView(focus);
     showList(false, true);
     D.list.scrollTop = scroll;
@@ -17106,7 +17186,14 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
       target?.focus({preventScroll:true});
     } else if (attr && document.activeElement !== focus) {
       const value = CSS.escape(focus.getAttribute(attr));
-      target = D.root.querySelector(`[${attr}="${value}"]`);
+      target = D.root.querySelector(`[${attr}="${value}"]:not(:disabled)`);
+      if (!target && focusIndex >= 0) {
+        const rows = wasQuick && catalog ? [] : readyRows();
+        const nearest = rows[Math.min(focusIndex, rows.length - 1)];
+        const sameAction = focus !== rowAction && nearest?.closest('.tpl-row')?.querySelector(`[${attr}]:not(:disabled)`);
+        target = sameAction || nearest || D.root.querySelector('[data-tpl-new]') ||
+          D.root.querySelector('[data-tpl-back]:not([hidden]), [data-tpl-close]:not([hidden])');
+      }
       target?.focus({ preventScroll: true });
     }
     if (keepVisible && target && D.list.contains(target) && !isInView(target)) scrollWithin(D.list, target);
@@ -17324,6 +17411,9 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
   if (clip) {
     Object.assign(S.editing.draft, clip.draft, { section: S.sections.has(clip.draft.section) ? clip.draft.section : '' });
     S.editing.clipId = clip.ticket;
+    S.editing.clipAssets = clip.assets || {};
+    S.editing.clipImageLinks = clip.imageLinks || {};
+    Object.assign(localImages, S.editing.clipAssets);
     S.editing.newDraftKey = 'new~' + clip.ticket;
     const recovered = getDraft(S.editing.newDraftKey);
     if (recovered) applyEditorDraft(S.editing, recovered);
@@ -18107,7 +18197,28 @@ function renderEditor(box) {
       (trigger?.getClientRects().length ? trigger : (isPhone() ? $('#home-template') : $('#template-new')))?.focus({preventScroll: true});
     }
   };
-  $('#ed-cancel') && ($('#ed-cancel').onclick = () => { dropEditorDraft(E); closeEditor(); });
+  const discardEditor = () => { dropEditorDraft(E); closeEditor(); };
+  const cancelEditor = $('#ed-cancel');
+  if (cancelEditor) cancelEditor.onclick = () => {
+    if (!E.clipId) { discardEditor(); return; }
+    const confirmation = actionDialog({id: 'clip-discard', titleId: 'clip-discard-title', title: tt('clip.discard'),
+      actions: `<button class="btn" value="keep" autofocus>${tt('btn.cancel')}</button>
+        <button class="btn danger" value="discard">${tt('clip.discardAction')}</button>`});
+    document.body.append(confirmation);
+    confirmation.onclose = () => {
+      const confirmed = confirmation.returnValue === 'discard';
+      confirmation.remove();
+      if (confirmed && S.editing === E) discardEditor();
+      else cancelEditor.focus({preventScroll: true});
+    };
+    confirmation.onkeydown = event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      confirmation.close('keep');
+    };
+    confirmation.showModal();
+  };
   $('#ed-del') && ($('#ed-del').onclick = () => { sync(); E.warnDeleteLinks = hasLinksToNotes([E.id]); E.confirmDel = true; renderEditor(box); $('#ed-del-no')?.focus({ preventScroll: true }); });
   $('#ed-del-no') && ($('#ed-del-no').onclick = () => { E.confirmDel = false; renderEditor(box); $('#ed-del')?.focus({ preventScroll: true }); });
   $('#ed-del-yes') && ($('#ed-del-yes').onclick = async () => {
@@ -18193,6 +18304,38 @@ function renderEditor(box) {
     try { await saveEditor(anchor); }
     finally { if (!E.live) E.setSaving(false); }
   });
+  function showClipImages(error = false) {
+    const assets = Object.keys(E.clipAssets || {}).filter(path => d.body.includes(path));
+    const links = Object.entries(E.clipImageLinks || {}).filter(([path, text]) => path.startsWith('http') && d.body.includes(text)).length;
+    box.querySelector('#clip-images')?.remove();
+    if (!assets.length && !links && !error) return;
+    const panel = document.createElement('div');
+    panel.id = 'clip-images';
+    panel.className = 'state-panel' + (error ? ' state-error' : '');
+    panel.tabIndex = -1;
+    const copy = document.createElement('p');
+    copy.setAttribute('role', error ? 'alert' : 'status');
+    copy.textContent = error ? tt('clip.imageFailed') : tt('clip.imageCount', {assets: assets.length, links});
+    panel.append(copy);
+    if (error && assets.length) {
+      const link = document.createElement('button');
+      link.type = 'button'; link.className = 'btn'; link.textContent = tt('clip.imagesAsLinks');
+      link.onclick = () => {
+        for (const path of assets) {
+          const source = E.clipImageLinks[path];
+          const label = source?.slice(0, source.lastIndexOf('](') + 1);
+          if (label) d.body = d.body.split('!' + label + '(' + path + ')').join(source);
+        }
+        saveDraft(E);
+        renderReader();
+        $('#ed button[type=submit]')?.focus({preventScroll: true});
+      };
+      panel.append(link);
+    }
+    form.prepend(panel);
+    if (error) panel.focus({preventScroll: true});
+  }
+  if (E.clipId) showClipImages();
   async function saveEditor(anchor) {
     if (E.attachment?.busy) E.attachment.saveRequested = true;
     if (uploads.size) { toast(tt('ed.wait.img')); await Promise.allSettled([...uploads]); }
@@ -18264,6 +18407,7 @@ function renderEditor(box) {
       if (current) dailyId = current.id;
       else if (!window.NOTES_NOTE_SYNC) dailyId += '-' + (E.dailySuffix ||= crypto.randomUUID().slice(0, 8));
     }
+    const fromClip = !!E.clipId;
     const id = E.id || dailyId || (E.clipId ? clipNoteId(E.clipId) : 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     const prev = S.notes.get(id);
     const competingDaily = E.dailyId && !E.id ? prev || S.trash.get(id) : null;
@@ -18306,6 +18450,19 @@ function renderEditor(box) {
     const revived = !prev && E.id && S.trash.get(id);
     if (revived) { was = Object.assign({}, revived); delete was.deleted; delete was.deletedBy; }
     const order = was ? was.order : Math.max(0, ...[...S.notes.values()].filter(n => n.section === d.section).map(n => n.order ?? 0)) + 1;
+    // Upload only images still present when the user confirms the note.
+    for (const [source, data] of Object.entries(E.clipAssets || {})) {
+      if (!d.body.includes(source)) continue;
+      const bytes = Uint8Array.from(atob(data.slice(data.indexOf(',') + 1)), char => char.charCodeAt(0));
+      const fileId = md5hex(S.uid + ':' + source).slice(0, 15);
+      const image = await prepareImageUpload(new File([bytes], 'clip.webp', {type: 'image/webp'}), false, fileId);
+      if (S.editing !== E || E.revoked) return;
+      if (!image) { showClipImages(true); return; }
+      localImages[image.path] = URL.createObjectURL(image.blob);
+      replaceInEditor(source, image.path);
+      saveDraft(E);
+      if (image.queued) imgqSoon();
+    }
     const doc = { section: d.section, title: d.title.trim(), body: d.body, tags: d.tags, ref: d.ref, order, created: was?.created || now, updated: now };
     if (d.exactAnswer) doc.exactAnswer = d.exactAnswer;
     if (was?.orderTie && was.section === doc.section) doc.orderTie = was.orderTie;
@@ -18317,7 +18474,7 @@ function renderEditor(box) {
     const templateSource = wasNew ? E.templateSource : was?._templateSource;   // may still be waiting for its first sync
     if (templateSource && window.NOTES_FLAVOR === 'public') doc._templateSource = templateSource;
     const card = wasNew && E.cardSections && window.NOTES_CREATE_TRAINING_CARD;
-    const ok = card ? await write(() => card(id, doc), null) : await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!E.dailyId, guestOn() && wasNew && !was);
+    const ok = card ? await write(() => card(id, doc), null) : await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!(E.dailyId || E.clipId), guestOn() && wasNew && !was);
     if (E.revoked) return;
     if (!ok) {
       if (card && write.err?.response?.data?.section?.code === 'study_section_changed') {
@@ -18360,6 +18517,23 @@ function renderEditor(box) {
       $('#lib').classList.remove('reading');
     }
     if (background && mergedMsg && !revived) toast(mergedMsg);
+    if (fromClip && !E.leaving) {
+      selectSection(doc.section || 'all');
+      openNote(id);
+      const heading = $('#reader h1');
+      if (heading) { heading.tabIndex = -1; heading.focus({preventScroll: true}); }
+      if (background?.pending(id)) {
+        const owner = S.uid;
+        function announceSaved() {
+          if (S.uid !== owner || S.noteId !== id || !background.pending(id)) {
+            window.removeEventListener('notes-sync', announceSaved);
+            if (S.uid === owner && S.noteId === id && S.notes.has(id) && !background.pending(id)) toast(tt('clip.saved'));
+          }
+        }
+        window.addEventListener('notes-sync', announceSaved);
+      }
+      return;
+    }
     if (A && !S.article) { S.readAnchor = { ...A, id, matchAnchor: E.matchAnchor, focus: !E.leaving }; renderReader(); } else { if (S.article && !E.leaving) { S.artJumpToCurrent = true; S.artFocusEdit = id; } renderReader(true); }
     if (E.returnToTraining && !E.leaving) returnToTraining();
     if (wasNew && E.cardSource && !E.leaving) {
@@ -18374,7 +18548,7 @@ function renderEditor(box) {
     else if (E.leaving) openNote(E.leaving.id, E.leaving.dir);   // сохранили по переходу на другую заметку — открыть её
   }
   if (!E.id) {
-    if (E.templateFocus === 'topic' || E.templateFocus === 'title' || isTrainFolder(sectionField.value)) {
+    if (E.clipId || E.templateFocus === 'topic' || E.templateFocus === 'title' || isTrainFolder(sectionField.value)) {
       titleField.focus();
       if (E.templateFocus === 'topic') titleField.setSelectionRange(0, tt('tpl.meeting.topic').length);
       if (E.templateFocus === 'title') titleField.setSelectionRange(titleField.value.length, titleField.value.length);
@@ -20542,7 +20716,7 @@ const PLAN_LIMIT_HEAD = {
   bytes: n => tt('plan.limit.bytes', { size: fmtBytes(n) }),
   history: () => tt('plan.h.free', { what: tt('land.free.versions') }),
 };
-function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin } = {}) {
+function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin, onLink, source } = {}) {
   let ov = $('#plan-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'plan-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   else if (!ov.hidden) return;
@@ -20557,12 +20731,14 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin } = {}) 
       close(); toast(tt('plan.now.pro')); resume?.();
     }
   });
-  const head = kind === 'voice' ? tt('voice.pro') : kind === 'callout' ? tt('callout.pro') : kind === 'note-print' ? tt('print.pro') : kind === 'templates' ? tt('tpl.pro') : kind === 'history' ? tt('ver.pro') : kind === 'pdf' ? tt('pdf.pro') : kind === 'original' ? tt('img.original.pro') : kind === 'spaces' ? tt('plan.h.spaces') : kind === 'plus' ? tt('plan.h.plus') : kind === 'themes' ? tt('plan.h.themes') : kind === 'stage' ? tt('plan.h.stage') : renew ? tt(P.source === 'paid' ? 'plan.h.extend' : 'plan.h.get') : pro ? tt('plan.h.nospace') : (PLAN_LIMIT_HEAD[kind] || (() => tt('plan.h.get')))(P.limits?.[kind] ?? P.free?.[kind] ?? 0);
+  const head = kind === 'clip-article' ? tt('clip.articlePro') : kind === 'voice' ? tt('voice.pro') : kind === 'callout' ? tt('callout.pro') : kind === 'note-print' ? tt('print.pro') : kind === 'templates' ? tt('tpl.pro') : kind === 'history' ? tt('ver.pro') : kind === 'pdf' ? tt('pdf.pro') : kind === 'original' ? tt('img.original.pro') : kind === 'spaces' ? tt('plan.h.spaces') : kind === 'plus' ? tt('plan.h.plus') : kind === 'themes' ? tt('plan.h.themes') : kind === 'stage' ? tt('plan.h.stage') : renew ? tt(P.source === 'paid' ? 'plan.h.extend' : 'plan.h.get') : pro ? tt('plan.h.nospace') : (PLAN_LIMIT_HEAD[kind] || (() => tt('plan.h.get')))(P.limits?.[kind] ?? P.free?.[kind] ?? 0);
   ov.hidden = false;
   ov.innerHTML = `<div class="help-sheet plan-sheet" role="dialog" aria-modal="true" aria-labelledby="plan-title">
     <h2 id="plan-title">${esc(head)}</h2>
     ${msg && !pro ? '' : msg ? `<p>${esc(msg)}</p>` : ''}
     ${hint ? `<p>${esc(hint)}</p>` : ''}
+    ${onLink ? `<div class="bar"><button type="button" class="btn primary" id="clip-plan-link">${tt('clip.link')}</button>
+      <a class="btn" href="${esc(source)}" target="_blank" rel="noopener noreferrer">${tt('clip.openSource')}</a></div>` : ''}
     ${kind === 'sections' || kind === 'bytes' ? `<p>${tt(kind === 'sections' ? 'plan.manage.sections' : 'plan.manage.bytes')}</p>` : ''}
     ${kind === 'notes' && !pro && !guest ? `<p>${tt(shortage > 1 ? 'plan.notes.trash.many' : 'plan.notes.trash', { n: shortage })}</p>` : ''}
     ${renew ? `<p>${tt(P.source === 'paid' ? 'plan.renew.paid' : 'plan.renew.trial', { date: esc(planDate(P.until)) })}</p>` : pro ? '' : guest ? `<p>${tt('guest.plan')}</p>` : `
@@ -20588,6 +20764,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin } = {}) 
     (target || fallback)?.focus({ preventScroll: true });
   };
   $('#plan-no').onclick = close;
+  ov.querySelector('#clip-plan-link')?.addEventListener('click', () => { close(); void onLink(); });
   if ($('#plan-manage')) $('#plan-manage').onclick = () => { close(); void openQuotaManagement(kind); };
   ov.onclick = e => { if (e.target === ov) close(); };
   ov.onkeydown = e => {
@@ -20625,7 +20802,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin } = {}) 
   const terms = ov.querySelector('#plan-terms-link');
   if (terms) wirePlanTerms(terms);
   wirePay(ov, kind);
-  (ov.querySelector('#plan-trial, [data-pay], #plan-guest-in') || $('#plan-no')).focus();
+  (ov.querySelector('#clip-plan-link, #plan-trial, [data-pay], #plan-guest-in') || $('#plan-no')).focus();
 }
 async function openQuotaManagement(kind) {
   const editor = S.editing;
@@ -22766,7 +22943,7 @@ function openStudyPlan() {
         ${[1, 2, 3, 4, 5, 6, 0].map(day => `<label class="study-weekday"><input type="checkbox" name="weekday" value="${day}" ${!saved || saved.weekdays.includes(day) ? 'checked' : ''}> ${tt('date.weekdays').split(' ')[(day + 6) % 7]}</label>`).join('')}
       </div></fieldset>
       <p class="hint" role="status" data-study-status tabindex="-1"></p>
-      <details data-study-calendar><summary>${tt('study.table')}</summary><p class="hint">${tt('study.method')}</p><div data-study-results></div></details>
+      <details data-study-calendar><summary>${tt('study.table')}</summary><div data-study-results></div></details>
       <div class="bar"><button class="btn primary" type="submit">${tt('btn.save')}</button>
       </div>
       ${saved ? `<button class="btn" type="button" data-study-stop>${tt('study.stop')}</button>` : ''}
@@ -22792,8 +22969,8 @@ function openStudyPlan() {
     else status.textContent = studySummary(result, result.total);
     if (!calendar.open || !valid) return;
     results.innerHTML = `<table class="study-plan-table"><thead><tr>
-      ${[tt('study.date'), tt('study.fresh'), tt('study.review'), tt('study.reserve')].map(label => `<th scope="col">${label}</th>`).join('')}
-      </tr></thead><tbody>${result.rows.map(row => `<tr><th scope="row">${studyDate(row.date)}</th><td>${row.fresh}</td><td>${row.reviews}</td><td>${row.reserve}</td></tr>`).join('')}</tbody></table>`;
+      ${[tt('study.date'), tt('study.fresh'), tt('study.review')].map(label => `<th scope="col">${label}</th>`).join('')}
+      </tr></thead><tbody>${result.rows.map(row => `<tr><th scope="row">${studyDate(row.date)}</th><td>${row.fresh}</td><td>${row.reviews}</td></tr>`).join('')}</tbody></table>`;
   }
   async function persist(plan, replace = false) {
     if (busy || !plusOn() || !uid || S.uid !== uid || !S.loaded.settings) return;
@@ -23798,10 +23975,43 @@ function trainPlusHtml() {
       ${MAXIVL.map(([v, l]) => `<button type="button" data-max="${v}" aria-pressed="${mx === v}" ${dis}>${l}</button>`).join('')}</div>
   </div>`;
 }
+let sectionLimitTreeUid;
+let openSectionLimits = new Set();
+function sectionLimitTreeHtml(disabled) {
+  const byId = new Map(), roots = [];
+  for (const section of sectionsSorted()) {
+    const value = savedSectionLimit(section.id);
+    if (value == null && !isTrainFolder(section.id)) continue;
+    const parent = byId.get(ancestors(section.id).find(id => byId.has(id)));
+    const branch = {section, parent, value, children: [], customBelow: 0};
+    byId.set(section.id, branch);
+    (parent ? parent.children : roots).push(branch);
+  }
+  for (const branch of [...byId.values()].reverse()) {
+    if (branch.parent) branch.parent.customBelow += branch.customBelow + Number(branch.value != null);
+  }
+  function row({section, parent, value, children, customBelow}, depth) {
+    const id = esc(section.id);
+    const title = esc(parent ? section.title : secPath(section.id));
+    const indent = `--sec-limit-indent:${Math.min(depth, 3) * 12}px`;
+    const detail = customBelow ? ` · ${tt('set.npd.customBelow', {n: customBelow})}` : '';
+    return `<div>
+      <label class="sec-limit-row" style="${indent}">
+        <span class="sec-limit-title" id="sec-limit-title-${id}">${title}${value != null ? `<small class="sec-limit-custom" aria-hidden="true">${tt('set.npd.custom')}</small>` : ''}</span>
+        <input type="number" min="0" max="100" data-lim="${id}" value="${value ?? ''}" placeholder="${tt('set.npd.none')}" aria-describedby="section-limit-range" ${disabled}>
+      </label>
+      ${children.length ? `<details id="sec-limit-branch-${id}" data-sec-limit-branch="${id}" ${openSectionLimits.has(section.id) ? 'open' : ''}>
+        <summary class="disclosure compact" style="${indent}" aria-describedby="sec-limit-title-${id}"><span>${tt('set.npd.children')}</span><span class="disclosure-meta">${detail}</span></summary>
+        <div class="sec-limit-children">${children.map(child => row(child, depth + 1)).join('')}</div>
+      </details>` : ''}
+    </div>`;
+  }
+  return roots.map(branch => row(branch, 0)).join('');
+}
 // новые карточки в день: общий лимит (для всех) и по разделам («тренировка плюс»)
 function newPerDayHtml() {
   const on = plusOn(), dis = on ? '' : 'disabled', show = on || planOn();
-  const roots = show ? sectionsSorted().filter(x => isTrainFolder(x.id) || savedSectionLimit(x.id) != null) : [];
+  const sectionLimits = show ? sectionLimitTreeHtml(dis) : '';
   const h1 = help(tt('set.npd.help'));
   const h2 = help(tt('set.npd.sec.help'));
   return `<div class="lbl u-m18-6" >${tt('set.npd')}${h1[0]}</div>${h1[1]}
@@ -23810,10 +24020,10 @@ function newPerDayHtml() {
       <input id="npd" type="number" min="0" max="100" value="${savedTrainingSetting('newPerDay') ?? 10}" class="ctl ctl-80">
       <button class="btn">${tt('btn.save')}</button>
     </form>
-    ${roots.length ? `<div class="train-plus${on ? '' : ' locked'}">
+    ${sectionLimits ? `<div class="train-plus${on ? '' : ' locked'}">
       <div class="lbl u-m14-6" >${tt('set.npd.sec')} ${on ? '' : '<span class="pro">Pro</span>'}${h2[0]}</div>${h2[1]}
       <p class="hint" id="section-limit-range">${tt('tr.settings.range')}</p>
-      <div class="sec-limits">${roots.map(x => `<label><span>${esc(secPath(x.id))}</span><input type="number" min="0" max="100" data-lim="${esc(x.id)}" value="${savedSectionLimit(x.id) ?? ''}" placeholder="${tt('set.npd.none')}" aria-describedby="section-limit-range" ${dis}></label>`).join('')}</div>
+      <div class="sec-limits">${sectionLimits}</div>
     </div>` : ''}
     <p class="hint" role="status" data-train-settings-status>${trainingSettingWrite || sectionLimitWrites.size ? tt('tr.settings.saving') : ''}</p>
     ${show && !on ? `<div class="bar"><button class="btn" type="button" id="plus-pro">${tt('st.more')}</button></div>` : ''}`;
@@ -23940,6 +24150,13 @@ function settingsControlSelector(control) {
 let renderedDataPanel = null;
 function renderProg() {
   const root = $('#prog');
+  if (sectionLimitTreeUid !== S.uid) {
+    sectionLimitTreeUid = S.uid;
+    openSectionLimits.clear();
+  } else if ($('.sec-limits', root)) {
+    openSectionLimits = new Set([...root.querySelectorAll('details[data-sec-limit-branch][open]')]
+      .map(branch => branch.dataset.secLimitBranch));
+  }
   const planPanel = $('#plan-panel', root);
   // Нативный toggle приходит позже клика. Сохраняем раскрытие при сетевой перерисовке, если не было явной навигации.
   if (planPanel && planPanel._planOpenAtRender === !!S.planOpen) S.planOpen = planPanel.open;
@@ -24130,9 +24347,31 @@ function refreshSession() {
 let rerenderT, directNotePending = window.NOTES_GUEST_DIRECT_NOTE;
 let clipperPending = window.NOTES_CLIPPER?.pending();
 const clipNoteId = ticket => 'n' + ticket.replaceAll('-', '');
-async function openClip() {
+async function openClip(linkOnly = false) {
   const uid = S.uid;
-  const clip = await window.NOTES_CLIPPER.take(uid).catch(() => null);
+  const clip = await window.NOTES_CLIPPER.take(uid, async () => {
+    const plan = await window.NOTES_PLAN({requestKey: null}).catch(() => null);
+    if (!plan) return 'unavailable';
+    return S.uid === uid && !!(plan.enabled && plan.pro);
+  }, linkOnly).catch(() => null);
+  if (S.uid !== uid) return;
+  if (clip?.planUnavailable) {
+    const dialog = actionDialog({id: 'clip-plan-unavailable', titleId: 'clip-plan-title', title: tt('clip.planRetry'),
+      actions: `<button class="btn primary" value="link" autofocus>${tt('clip.link')}</button>
+        <button class="btn" value="retry">${tt('btn.retry')}</button><button class="btn" value="cancel">${tt('btn.cancel')}</button>`});
+    document.body.append(dialog);
+    dialog.onclose = () => {
+      const action = dialog.returnValue;
+      dialog.remove();
+      if (action === 'link' || action === 'retry') void openClip(action === 'link');
+    };
+    dialog.showModal();
+    return;
+  }
+  if (clip?.requiresPro) {
+    showPlanDialog('clip-article', null, {hint: tt('clip.pro'), resume: openClip, onLink: () => openClip(true), source: clip.source});
+    return;
+  }
   if (!clip) { toast(tt('clip.lost')); return; }
   if (S.uid !== uid || S.editing) return;
   const id = clipNoteId(clip.ticket);
