@@ -17474,9 +17474,14 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
   $('#link-ok').onclick = linkOk;
   $('#link-cancel').onclick = cancelLink;
   address.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== 'Escape') return;
+    if (e.key !== 'Enter') return;
     e.preventDefault(); e.stopPropagation();
-    if (e.key === 'Enter') linkOk(); else cancelLink();
+    linkOk();
+  });
+  lb.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || lb.hidden) return;
+    e.preventDefault(); e.stopPropagation();
+    cancelLink();
   });
 }
 
@@ -20954,6 +20959,19 @@ window.addEventListener('notes-spaces', ({ detail: { items, previous = [] } }) =
     if (S.mode === 'lib') {
       renderRail();
       if (!E && (S.article || (opened && canEditIn(view) !== canEditIn(spaceOfNote(opened))))) renderReader();
+    }
+  }
+  const backupOutput = $('#data-panel [data-backup-output]');
+  if (backupOutput) {
+    const scope = backupOutput.querySelector('.backup-scope');
+    const hasShared = backupHasShared();
+    if (hasShared && !scope) {
+      backupOutput.insertAdjacentHTML('afterbegin', backupScopeHtml('data'));
+      wireBackupJob(backupOutput, 'data');
+    } else if (!hasShared && scope) {
+      const focused = scope.contains(document.activeElement);
+      scope.remove();
+      if (focused) ($('#data-export:enabled') || $('#data-panel > summary'))?.focus({preventScroll: true});
     }
   }
   renderVersion();
