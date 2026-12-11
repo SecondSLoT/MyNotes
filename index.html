@@ -2476,6 +2476,20 @@ window.STR = {
   'adm.punktir_na_grafikah_zapusk': '<span>Пунктир на графиках — запуск сервера:</span><span><i class="bl deploy"></i>после выкладки</span><span><i class="bl"></i>сторож или сбой</span>',
   'adm.gb': 'ГБ',
   'adm.svobodno': 'Свободно',
+  'adm.overload.msk': '{time} МСК',
+  'adm.overload.title': 'Защита от перегрузки',
+  'adm.overload.total': 'Включений за период: {n} · учтённое время: {duration}',
+  'adm.overload.legend': 'Цветные участки на графиках памяти и CPU — интервалы защиты',
+  'adm.overload.at-least': 'не менее {duration}',
+  'adm.overload.active': 'Включена с {time} · {causes}',
+  'adm.overload.open': 'Активна',
+  'adm.overload.unknown': 'Конец не зафиксирован',
+  'adm.overload.empty': 'За выбранный период срабатываний не зафиксировано',
+  'adm.overload.memory': 'память — {n} МБ',
+  'adm.overload.cpu': 'CPU — {n}%',
+  'adm.overload.duration': '{n} мин',
+  'adm.overload.short': 'меньше минуты',
+  'adm.overload.rows': 'Показано {n} из {total} последних эпизодов',
   'adm.pamyat': 'Память',
   'adm.podkachka_2': 'Подкачка',
   'adm.processor_2': 'Процессор',
@@ -9252,12 +9266,12 @@ function currentList(tag = S.tag, sectionScope = false) {
   return { list, terms: null, title: VIRTUAL[S.section] || S.sections.get(S.section)?.title || tt('sec.default') };
 }
 function searchScopeId() { return S.section === 'fav' || S.sections.has(S.section) ? S.section : null; }
-function emptyLibraryText(fallback = 'home.empty') {
+function emptyLibraryText(fallback = tt('home.empty')) {
   switch (S.section) {
     case 'fav': return tt('empty.fav');
     case 'recent': return tt('empty.recent');
     case 'trash': return tt('trash.none');
-    default: return tt(fallback);
+    default: return fallback;
   }
 }
 function searchEmptyText(cl) {
@@ -9561,7 +9575,7 @@ function renderList() {
   if (S.section === 'trash') { renderTrashList(cl); return; }
   if (!list.length) {
     renderBulkBar([]);
-    const fallback = S.notes.size ? 'empty.section' : window.NOTES_STANDALONE ? 'empty.all.import' : 'empty.all';
+    const fallback = S.notes.size ? tt('empty.section') : window.NOTES_STANDALONE ? tt('empty.all.import') : tt('empty.all');
     setListContent(!terms && firstNoteAction() ? firstNoteHtml() : `<div class="empty-state">${emptySearch || emptyLibraryText(fallback)}</div>`);
     return;
   }
@@ -12296,8 +12310,21 @@ function wireAccountPanel() {
   wireAccMethods();
   wireAccountSessions();
   $('#guest-acc-in') && ($('#guest-acc-in').onclick = guestLogin);
-  $('#guest-wipe-ask') && ($('#guest-wipe-ask').onclick = () => { S.accPanel = { wipeAsk: true }; renderProg(); });
-  $('#guest-wipe-no') && ($('#guest-wipe-no').onclick = () => { S.accPanel = {}; renderProg(); });
+  const wipeAsk = $('#guest-wipe-ask'), wipeCancel = $('#guest-wipe-no');
+  if (wipeAsk) wipeAsk.onclick = () => {
+    S.accOpen = p.open; S.accPanel = {wipeAsk: true}; renderProg();
+    $('#guest-wipe-no')?.focus({preventScroll: true});
+  };
+  if (wipeCancel) {
+    wipeCancel.onclick = () => {
+      S.accOpen = p.open; S.accPanel = {}; renderProg();
+      $('#guest-wipe-ask')?.focus({preventScroll: true});
+    };
+    p.onkeydown = e => {
+      if (e.key !== 'Escape' || $('#guest-wipe-yes')?.disabled) return;
+      e.preventDefault(); e.stopPropagation(); wipeCancel.click();
+    };
+  }
   $('#guest-wipe-yes') && ($('#guest-wipe-yes').onclick = async () => {
     $('#guest-wipe-yes').disabled = true;
     for (const [key, rec] of (await imgqAll()) || []) if (rec.uid === S.uid) await imgqDel(key);   // и изображения гостя, ждавшие входа
@@ -20309,7 +20336,8 @@ function planPanelHtml() {
 const guestOn = () => !!window.NOTES_GUEST;
 const guestBrandHome = () => window.NOTES_FLAVOR === 'public' && guestOn() && !isStandalone();
 const guestLogin = () => window.NOTES_GUEST_LOGIN?.();
-function showGuestDialog() {
+function showGuestDialog(savedId = S.noteId) {
+  const anchor = document.activeElement;
   let ov = $('#guest-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'guest-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   ov.hidden = false;
@@ -20319,11 +20347,19 @@ function showGuestDialog() {
     <p>${tt('guest.dlg.2')}</p>
     <div class="bar form-actions"><button class="btn primary" type="button" id="guest-in">${tt('guest.in')}</button><button class="btn" type="button" id="guest-no">${tt('guest.stay')}</button></div>
   </div>`;
-  const close = () => { ov.hidden = true; ov.innerHTML = ''; };
-  $('#guest-no').onclick = close;
-  $('#guest-in').onclick = () => { close(); guestLogin(); };
+  const close = (restore = true) => {
+    ov.hidden = true; ov.innerHTML = '';
+    if (!restore) return;
+    if (S.mode === 'lib' && savedId && S.notes.has(savedId)) {
+      const title = S.noteId === savedId && !S.editing ? $('#reader .note-title') : null;
+      if (title?.getClientRects().length) focusReadingPoint(title);
+      else focusListNote(savedId, 0);
+    } else if (anchor?.isConnected) anchor.focus({preventScroll: true});
+  };
+  $('#guest-no').onclick = () => close();
+  $('#guest-in').onclick = () => { close(false); guestLogin(); };
   ov.onclick = e => { if (e.target === ov) close(); };
-  ov.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  ov.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
   $('#guest-in').focus();
 }
 // первая сохранённая заметка без входа: один раз на устройстве сказать, где она лежит; дальше — плашка
@@ -20343,7 +20379,7 @@ function guestSaved(firstId) {
   guestFirstBanner = !!firstId && !warned && !hasSavedNotes(firstId);
   if (warned) return;
   store.set('guestWarned', 1);
-  if (!window.NOTES_GUEST_DIRECT_NOTE) setTimeout(() => { showGuestDialog(); renderGuestBar(); }, 300);
+  if (!window.NOTES_GUEST_DIRECT_NOTE) setTimeout(() => { showGuestDialog(firstId || S.noteId); renderGuestBar(); }, 300);
 }
 function renderGuestBar() {
   const bars = document.querySelectorAll('#guest-bar, #guest-reader-bar');
@@ -23413,10 +23449,12 @@ function wireLookPanel(root) {
 }
 
 function settingsControlSelector(control) {
+  if (control?.matches('summary.disclosure') && control.parentElement.id)
+    return '#' + CSS.escape(control.parentElement.id) + ' > summary.disclosure';
   const attr = ['data-look-skin', 'data-look-home', 'data-look-mode', 'data-look-theme', 'data-edt', 'data-ret', 'data-max', 'data-lim']
     .find(key => control?.hasAttribute(key));
   if (attr) return `[${attr}="${CSS.escape(control.getAttribute(attr))}"]`;
-  if (control?.id && control.matches('#look-panel input, #ed-default-section, #ed-original-images, #npd')) return '#' + CSS.escape(control.id);
+  if (control?.id && control.matches('#look-panel input, #ed-default-section, #ed-original-images, #npd, #guest-wipe-no, #guest-wipe-ask')) return '#' + CSS.escape(control.id);
   return null;
 }
 let renderedDataPanel = null;
@@ -23535,7 +23573,7 @@ function renderProg() {
     wireInstallPanel();
   }
   if (settingSelector && !focused.isConnected) {
-    const target = root.querySelector(settingSelector) || root.querySelector('#look-panel [data-look-theme][aria-pressed="true"]');
+    const target = root.querySelector(settingSelector) || (focused.closest('#look-panel') && root.querySelector('#look-panel [data-look-theme][aria-pressed="true"]'));
     target?.focus({preventScroll: true});
   }
   if (debugFocus) ($(debugFocus) || $('#dbg-status'))?.focus({preventScroll: true});
