@@ -262,6 +262,7 @@ window.STR = {
   'voice.unsupported': 'Запись аудио недоступна в этом браузере',
   'voice.permission': 'Разреши доступ к микрофону в настройках браузера и попробуй снова',
   'voice.start.failed': 'Не удалось включить микрофон. Проверь, что он подключён и доступен браузеру',
+  'voice.recording.silent': 'Микрофон пока не улавливает звук. Проверь выбранный вход и уровень громкости',
   'voice.silent': 'Почти не слышно звука. Проверь выбранный микрофон и уровень входа в настройках звука',
   'voice.preview.failed': 'Браузер не смог воспроизвести запись. Можно сохранить её и открыть на другом устройстве',
   'voice.play.manual': 'Нажми «Воспроизвести» в плеере',
@@ -315,7 +316,7 @@ window.STR = {
   'sync.note.reason.rejected': 'Сервер отклонил сохранение. Открой заметку или повтори отправку',
   'sync.note.reason.attachment': 'Изображение ждёт загрузки. Заметка отправится вместе с ним',
   'sync.note.open': 'Открыть заметку',
-  'sync.note.retry': 'Повторить',
+  'sync.note.retry': 'Повторить синхронизацию',
   'sync.note.local': 'Не удалось записать правки на этом устройстве. Попробуй сохранить ещё раз',
   'sync.note.other_tab': 'Эта заметка ещё сохраняется в другой вкладке. Дождись синхронизации и попробуй снова',
   'sync.note.conflicts': '{n} {n|конфликт|конфликта|конфликтов} синхронизации',
@@ -821,7 +822,6 @@ window.STR = {
   'ed.tags': 'Теги через пробел',
   'ed.answer': 'Ответ',
   'ed.text': 'Текст заметки',
-  'ed.answer.ph': 'Напиши ответ',
   'ed.exact': 'Точный ответ',
   'ed.exact.auto': 'Автоматический ответ из текста карточки',
   'ed.exact.noauto': 'Отключить автоматический ответ для этой карточки',
@@ -829,7 +829,6 @@ window.STR = {
   'ed.exact.hint': 'По одному варианту на строку, до {n} вариантов по {length} символов. Текст карточки можно использовать как пояснение',
   'ed.exact.strict': 'Строгое сравнение с учётом регистра и пробелов внутри ответа',
   'ed.exact.conflict': 'Точный ответ уже изменили на другом устройстве. Открой карточку заново, чтобы увидеть изменения',
-  'ed.text.ph': 'Начни писать',
   'ed.tags.add': 'Добавить теги',
   'ed.tab.split': 'Рядом',
   'ed.tab.vis': 'Визуально',
@@ -2159,7 +2158,7 @@ window.STR = {
   'help.edit.3': 'Режимы <b>Визуально</b>, <b>Markdown</b> и <b>Рядом</b> переключаются в редакторе. Режим по умолчанию и раздел для новых заметок выбираются в «Настройки → Редактор»',
   'help.edit.focus': 'Кнопка «Сосредоточенное редактирование» рядом с панелью форматирования скрывает навигацию и поля раздела и тегов. Нажми её ещё раз или используй <kbd>Esc</kbd>, чтобы вернуться к обычному редактору',
   'help.edit.callout': 'Важное, совет, предупреждение или пример можно выделить информационным блоком. Выбери абзац и тип блока на панели редактора (Pro)',
-  'help.edit.4': 'В «Визуально» разметка Markdown превращается в оформление при вводе. На панели есть заголовки, списки, чек-листы, цитаты, код, цвет текста, таблицы и эмодзи. Строки и столбцы меняются через «Редактировать таблицу»',
+  'help.edit.4': 'В «Визуально» разметка Markdown превращается в оформление при вводе. На панели есть заголовки, списки, чек-листы, цитаты, код, цвет текста, таблицы и эмодзи. Enter продолжает цитату, а на пустой строке в её конце возвращает к обычному тексту. Строки и столбцы меняются через «Редактировать таблицу»',
   'help.edit.7': '<b>Ссылки.</b> Вставь URL поверх выделенного текста или набери <code>[[</code> для ссылки на заметку. В чтении видны обратные ссылки, а значок у заголовка копирует ссылку на него (в ReteNote — Pro)',
   'help.edit.8': '<b>Файлы.</b> Вставь изображение из буфера, перетащи его или выбери кнопкой. Оно сожмётся и загрузится на сервер. В Pro скрепка прикрепляет PDF и документы Word, Excel и PowerPoint',
   'help.edit.9': '<b>Изображения.</b> Подключи GitHub в «Настройках» ⚙ → «Изображения» — тогда изображение можно вставить из буфера, перетащить файлом или выбрать кнопкой: оно загрузится в папку <code>img</code> твоего репозитория. Неиспользуемые файлы находятся там же — «Найти неиспользуемые»',
@@ -2363,7 +2362,8 @@ window.STR = {
   'lp.foot.3': 'Политика конфиденциальности',
   'lp.foot.4': 'Согласие на обработку персональных данных',
   'lp.foot.5': 'Пользовательское соглашение',
-  'lp.cookie.1': 'Сайт использует файлы cookie для анализа посещаемости. Разрешить их использование? Сайт работает и без них. Подробнее — в <a href="/privacy.html#cookie">политике конфиденциальности</a>\n  <div class="row"><button class="btn primary small" type="button" id="cookie-yes">Разрешить</button><button class="btn ghost small" type="button" id="cookie-no">Отказаться</button></div>',
+  'lp.cookie.1': 'Сайт использует файлы cookie для анализа посещаемости. Разрешить их использование? Сайт работает и без них. Подробнее — в <a href="/privacy.html#cookie">политике конфиденциальности</a>\n  <div class="row"><button class="btn primary small" type="button" id="cookie-yes">Разрешить</button></div>',
+  'lp.cookie.close': 'Закрыть без аналитики',
   'lp.head.content.1': 'Попробуй онлайн-блокнот без регистрации. Создавай заметки, чек-листы и таблицы, организуй записи по разделам и тегам. Синхронизация после входа',
   'lp.head.content.2': 'Онлайн-блокнот с разделами, тегами и поиском. Начни писать без регистрации',
   'lp.top.label.1': 'Разделы страницы',
@@ -3007,10 +3007,12 @@ window.STR = {
   'adm.cap.head.warn': 'Скоро порог: {name}',
   'adm.cap.head.bad': 'Выше порога: {name}',
   'adm.cap.head.nodata': 'Пока мало замеров',
-  'adm.cap.near': '{name} ближе всех к порогу: сейчас {v} при пороге {thr}',
+  'adm.cap.near': '{name} ближе всех к порогу · {reading}',
   'adm.cap.near.left': ', до порога ~{n} {n|день|дня|дней} при таком росте',
   'adm.cap.near.flat': ', к порогу не растёт',
-  'adm.cap.now': ' · сейчас {v} при пороге {thr}',
+  'adm.cap.reading': '{v} при пороге {thr}',
+  'adm.cap.reading.today': 'за сегодня — {v} при пороге {thr}',
+  'adm.cap.reading.date': 'за {date} — {v} при пороге {thr}',
   'adm.cap.all': 'Все ресурсы и пороги',
   'adm.cap.nodata': 'пока мало замеров',
   'adm.cap.over': 'выше порога {n} {n|день|дня|дней} подряд',
@@ -4402,6 +4404,7 @@ body.focus-edit > .app{box-sizing:border-box;padding-top:env(safe-area-inset-top
   .editor-head .eyebrow{color:var(--ink)!important;font:700 18px/1.25 var(--f-body)!important;letter-spacing:normal!important;text-transform:none!important}
   #ed .field label,#ed .lbl{font:600 13px/1.3 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   #ed .field input,#ed .field select,#ed-prev{font:400 16px/1.5 var(--f-body)}
+  #ed > .field:has(> .ed-tools){row-gap:8px}
   #ed .ed-meta-toggle,.ed-mode-menu .ed-mode-toggle{display:flex;align-items:center;gap:8px;min-block-size:44px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--rad-l);font:600 14px/1.3 var(--f-body);white-space:nowrap}
   .ed-meta-toggle .chev,.ed-mode-toggle .chev{flex:none;transform:rotate(90deg)}
   .ed-meta-toggle{max-width:100%;text-align:left}
@@ -4494,7 +4497,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .visual ul:has(> li.task),.visual ol:has(> li.task){padding-left:.3em}
 .visual li.task{list-style:none;position:relative;padding-left:1.55em}
 .visual li{min-height:1.55em}
-.visual td,.visual th{height:1lh;box-sizing:content-box}
+.visual :is(td,th):empty::before{content:"\00a0"}
 .visual li.task::before{content:'';position:absolute;left:0;top:.28em;width:.95em;height:.95em;border:1.5px solid var(--muted);border-radius:3px;background:var(--raised);box-sizing:border-box;cursor:pointer}
 .visual li.task[data-checked="true"]::before{background:var(--accent);border-color:var(--accent)}
 .visual li.task[data-checked="true"]::after{content:'';position:absolute;left:.3em;top:.36em;width:.28em;height:.55em;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
@@ -4559,7 +4562,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .sw .pro,.look-oled .pro{font:600 10px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:2px 6px;margin-left:2px}
 .look-oled{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:14px;font-size:14px}.look-oled label{display:flex;align-items:center;gap:8px}
 .sec-limits{display:grid;gap:8px}
-.sec-limit-row,.sec-limits summary{margin-inline-start:var(--sec-limit-indent)}
+.sec-limit-row,.sec-limits summary{margin-inline-start:var(--indent)}
 .sec-limit-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;min-width:0}
 .sec-limit-title{min-width:0;overflow-wrap:anywhere}
 .sec-limit-custom{display:block;color:var(--accent);font-size:12px}
@@ -5372,6 +5375,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
 <dialog class="note-sync-dialog" id="note-sync-dialog" aria-labelledby="note-sync-heading">
   <header class="flow-head"><h2 class="flow-title" id="note-sync-heading">Синхронизация заметок</h2><template id="note-sync-close-slot"></template></header>
   <ul id="note-sync-items"></ul>
+  <button class="btn" type="button" id="note-sync-retry" hidden>Повторить синхронизацию</button>
 </dialog>
 <dialog class="note-sync-dialog" id="push-reminder-dialog" aria-labelledby="push-reminder-heading">
   <header class="flow-head"><h2 class="flow-title" id="push-reminder-heading">Напоминание</h2><template id="push-reminder-close-slot"></template></header>
@@ -5483,7 +5487,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
           <li>Открой редактор двойным нажатием на текст, кнопкой «Редактировать» или клавишей <kbd>E</kbd>. <kbd>MOD</kbd>+<kbd>S</kbd> сохраняет, <kbd>Esc</kbd> — сохраняет и закрывает. Черновик можно продолжить после перезагрузки</li>
           <li>Режимы <b>Визуально</b>, <b>Markdown</b> и <b>Рядом</b> переключаются в редакторе. Режим по умолчанию и раздел для новых заметок выбираются в «Настройки → Редактор»</li>
           <li>Кнопка «Сосредоточенное редактирование» рядом с панелью форматирования скрывает навигацию и поля раздела и тегов. Нажми её ещё раз или используй <kbd>Esc</kbd>, чтобы вернуться к обычному редактору</li>
-          <li>В «Визуально» разметка Markdown превращается в оформление при вводе. На панели есть заголовки, списки, чек-листы, цитаты, код, цвет текста, таблицы и эмодзи. Строки и столбцы меняются через «Редактировать таблицу»</li>
+          <li>В «Визуально» разметка Markdown превращается в оформление при вводе. На панели есть заголовки, списки, чек-листы, цитаты, код, цвет текста, таблицы и эмодзи. Enter продолжает цитату, а на пустой строке в её конце возвращает к обычному тексту. Строки и столбцы меняются через «Редактировать таблицу»</li>
           <li>Важное, совет, предупреждение или пример можно выделить информационным блоком. Выбери абзац и тип блока на панели редактора (Pro)</li>
           <li><b>Ссылки.</b> Вставь URL поверх выделенного текста или набери <code>[[</code> для ссылки на заметку. В чтении видны обратные ссылки, а значок у заголовка копирует ссылку на него (в ReteNote — Pro)</li>
           <li class="only-public"><b>Файлы.</b> Вставь изображение из буфера, перетащи его или выбери кнопкой. Оно сожмётся и загрузится на сервер. В Pro скрепка прикрепляет PDF и документы Word, Excel и PowerPoint</li>
@@ -7514,6 +7518,9 @@ function openVoice(anchor, editor = null) {
       for (const value of waveform) peak = Math.max(peak, Math.abs(value));
     }
     const elapsed = Math.floor((Date.now() - started) / 1000);
+    const muted = stream.getAudioTracks().every(track => track.muted);
+    const hint = tt(muted || (elapsed >= 3 && samples >= 3 && peak < 0.003) ? 'voice.recording.silent' : 'voice.recording');
+    if (status.textContent !== hint) status.textContent = hint;
     clock.textContent = String(Math.floor(elapsed / 60)).padStart(2, '0') + ':' + String(elapsed % 60).padStart(2, '0');
     if (Date.now() - started >= VOICE_MAX_MS) finish(tt('voice.max.time'));
   }
@@ -7597,7 +7604,7 @@ function openVoice(anchor, editor = null) {
     if (recovered) { stopMeter(); rec = recovered; ready(tt('voice.recovered')); return; }
     if (!entries) { status.textContent = tt('voice.local.failed'); return; }
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!current()) { stream.getTracks().forEach(track => track.stop()); return; }
       if (audioContext) {
         try {
@@ -13966,7 +13973,10 @@ function artWire(root, terms) {
   root.querySelectorAll('.art-head h2').forEach(title => title.onkeydown = e => {
     if (e.key !== 'Escape') return;
     const link = $('#reader').querySelector(`[data-art-jump="${CSS.escape(title.closest('.art-note').dataset.id)}"]`);
-    if (link) { link.closest('details').open = true; link.focus(); }
+    if (!link) return;
+    e.preventDefault(); e.stopPropagation();
+    link.closest('details').open = true;
+    link.focus();
   });
   root.querySelectorAll('[data-art-open]').forEach(b => b.onclick = () => { S.article = false; $('#read-all').setAttribute('aria-pressed', 'false'); openNote(b.dataset.artOpen); });
   root.querySelectorAll('[data-art-edit]').forEach(b => b.onclick = () => {
@@ -13991,6 +14001,8 @@ function renderArticle(box, scrollTop) {
   const previousToc = box.querySelector('.art-toc');
   const focused = document.activeElement;
   const focusedLink = previousToc?.contains(focused) ? focused.dataset.artJump || '' : null;
+  const focusedTitle = box.contains(focused) && focused.matches('.art-head > h2')
+    ? focused.closest('.art-note').dataset.id : null;
   const focusEdit = scrollTop && S.artFocusEdit;
   S.artFocusEdit = null;
   // «Читать подряд» по тысячам заметок рисуем частями (ART_STEP заметок / ART_CHARS текста), дальше — по мере прокрутки
@@ -14044,6 +14056,9 @@ function renderArticle(box, scrollTop) {
   if (focusEdit) {
     (box.querySelector(`[data-art-edit="${CSS.escape(focusEdit)}"]`) || box.querySelector('.art-toc summary') || $('#art-close'))?.focus({ preventScroll: true });
   }
+  if (sameArticle && focusedTitle && !focusEdit) {
+    box.querySelector(`#art-${CSS.escape(focusedTitle)} .art-head > h2`)?.focus({ preventScroll: true });
+  }
   S.artJumpToCurrent = false;
   // highlight in the list the note being read
   artObserver?.disconnect();
@@ -14085,10 +14100,12 @@ function openNote(id, dir, followingLink = false) {
   const E = S.editing, f = E && document.getElementById('ed');
   if (E?.saving) return;
   if (E && f && (!E.leaving || E.live)) E.sync?.();
-  if (E && f && !E.clipId && !E.dailyId && !E.leaving && !E.L?.finish && id !== E.id && (E.live || (draftDiffers(E.id, E.draft) && (E.draft.title.trim() || canInferTitle(E))))) {
+  const pristineTemplate = E && templateUntouched(E);
+  if (E && f && !pristineTemplate && !E.clipId && !E.dailyId && !E.leaving && !E.L?.finish && id !== E.id && (E.live || (draftDiffers(E.id, E.draft) && (E.draft.title.trim() || canInferTitle(E))))) {
     E.leaving = { id, dir }; f.requestSubmit(); return;
   }
-  if (E && !E.id && id !== E.id && draftDiffers(E.id, E.draft)) saveDraft(E);
+  if (pristineTemplate) dropEditorDraft(E);
+  else if (E && !E.id && id !== E.id && draftDiffers(E.id, E.draft)) saveDraft(E);
   if (S.article && !S.editing && !followingLink && selectArticleNote(id, false)) return;
   S.article = false; $('#read-all')?.setAttribute('aria-pressed', 'false');
   if (!followingLink) { S.linkBack = null; S.headingVisit = null; }
@@ -14671,7 +14688,7 @@ async function openReminder(note, anchor, afterClose) {
     busy = wait;
     controls.forEach(element => { element.disabled = wait || !ready; });
     save.disabled = wait || !ready || !hasDevices || !conflict.hidden;
-    close.disabled = wait;
+    close.disabled = wait && focus;
     if (wait && focus) status.focus({preventScroll: true});
   }
   function cancelLabel() {
@@ -14830,8 +14847,7 @@ async function openReminder(note, anchor, afterClose) {
     else if (!afterClose) $('#push-reminder-open')?.focus({preventScroll: true});
     if (afterClose) void afterClose();
   };
-  pending(true);
-  close.disabled = false;
+  pending(true, false);
   reminderDialog.showModal();
   close.focus({preventScroll: true});
   history.pushState({nav: navNow(), pushReminder: true}, '');
@@ -15164,6 +15180,8 @@ function renderReader(scrollTop) {
   const pinFocused = active?.id === 'pin' && box.contains(active) && box.dataset.readingNote === n.id;
   const focused = active?.hasAttribute('data-reading-focus') && box.contains(active) ? active : null;
   const previousBody = box.querySelector('#md');
+  const focusedBacklink = box.dataset.readingNote === n.id && box.contains(active) &&
+    active.matches('.backlinks button[data-bl]') ? active.dataset.bl : null;
   const focusedLink = box.dataset.readingNote === n.id && previousBody?.contains(active) &&
     active.matches('a[href^="#note:"]') ? active : null;
   const linkIndex = focusedLink ? [...previousBody.querySelectorAll('a')].indexOf(focusedLink) : -1;
@@ -15256,6 +15274,7 @@ function renderReader(scrollTop) {
       if (A.focus) focusReadingPoint(selected || el);
     } else if (A.focus) focusReadingPoint();
   } else if (first) { revealFoldedContent(first); scrollWithin($('#reader'), first); } else if (scrollTop) $('#reader').scrollTop = 0;
+  if (focusedBacklink) box.querySelector(`.backlinks [data-bl="${CSS.escape(focusedBacklink)}"]`)?.focus({preventScroll: true});
   if (focusedLink) {
     const link = $('#md').querySelectorAll('a')[linkIndex];
     if (link?.getAttribute('href') === focusedLink.getAttribute('href')) link.focus({preventScroll: true});
@@ -15741,10 +15760,22 @@ function draftDiffers(id, d) {
   if (!n) return !!(d.title || d.body || d.exactAnswer);
   return d.title !== n.title || d.body !== (n.body || '') || d.section !== n.section || (d.tags || []).join(' ') !== (n.tags || []).join(' ') || !!d.ref !== !!n.ref || (Object.hasOwn(d, 'exactAnswer') && exactKey(d.exactAnswer) !== exactKey(n.exactAnswer));
 }
+function templateUntouched(editor) {
+  const {draft, templateSeed: seed} = editor;
+  return !editor.id && !!seed && draft.title.trim() === seed.title.trim() && draft.body === seed.body &&
+    draft.section === seed.section && JSON.stringify(draft.tags) === JSON.stringify(seed.tags) &&
+    !!draft.ref === !!seed.ref && exactKey(draft.exactAnswer) === exactKey(seed.exactAnswer);
+}
 const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exactAnswer') ? draft.exactAnswer : note?.exactAnswer);
 function applyEditorDraft(editor, draft, note) {
   Object.assign(editor.draft, { title: draft.title, section: S.sections.has(draft.section) ? draft.section : editor.draft.section,
     tags: draft.tags || [], ref: !!draft.ref, body: draft.body, exactAnswer: draftExact(draft, note) });
+  if (!editor.id && draft.templateId) {
+    editor.fromTemplate = true;
+    editor.templateId = draft.templateId;
+    editor.templateSource = draft.templateSource;
+    editor.templateSeed = draft.templateSeed;
+  }
   if (!editor.id && draft.trainingCard) {
     editor.cardSections = new Set(materialCardSections());
     editor.cardSource = draft.cardSource;
@@ -15759,12 +15790,13 @@ function saveDraft(E) {
   if (E.clipId && !tempSession() && !protectedDrafts?.has(draftKey(key))) {
     return window.NOTES_CLIPPER.save(E.clipId, S.uid, d);
   }
-  if (dailyUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
+  if (dailyUntouched(E) || templateUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
   const protectedWrite = tempSession() || protectedDrafts?.has(draftKey(key));
   return store.set(draftKey(key), {
     dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body,
     trainingCard: E.cardSections ? true : undefined, cardSource: E.cardSource, returnToTraining: E.returnToTraining,
-    exactAnswer: d.exactAnswer, templateId: E.templateId, templateSource: E.templateSource, ts: Date.now(), uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
+    exactAnswer: d.exactAnswer, templateId: E.templateId, templateSource: E.templateSource, templateSeed: E.templateSeed,
+    ts: Date.now(), uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
   });
 }
 window.NOTES_CAPTURE_SESSION_DRAFT = () => {
@@ -15862,15 +15894,13 @@ function queueEditorCaret(alignTop = false) {
     keepEditorCaretVisible(align);
   });
 }
-function visualCaretRect(field) {
-  const sel = getSelection();
-  if (!sel?.rangeCount || !field.contains(sel.focusNode)) return null;
-  const range = document.createRange(); range.setStart(sel.focusNode, sel.focusOffset); range.collapse(true);
+function visualCaretRect(field, node, offset) {
+  if (!node || !field.contains(node)) return null;
+  const range = document.createRange(); range.setStart(node, offset); range.collapse(true);
   const caret = range.getBoundingClientRect();
   if (caret.height) return caret;
-  const node = sel.focusNode;
   const element = node.nodeType === 1 ? node : node.parentElement;
-  const block = node === field ? node.childNodes[sel.focusOffset] : (element.closest('td, th, li, p, div') || element);
+  const block = node === field ? node.childNodes[offset] : (element.closest('td, th, li, p, div') || element);
   const rect = block?.getBoundingClientRect?.() || field.getBoundingClientRect();
   const style = getComputedStyle(block?.nodeType === 1 ? block : field);
   const line = parseFloat(style.lineHeight) || 20;
@@ -15889,9 +15919,14 @@ function keepEditorCaretVisible(alignTop = false, includeDesktop = false) {
   const visibleBottom = Math.min(bounds.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
   const bottom = Math.min(visibleBottom, actions && actions.bottom > top ? actions.top : Infinity) - 6;
   if (bottom <= top) return;
-  let caret;
+  const rect = field.getBoundingClientRect();
+  const belowToolbar = Math.max(top, (toolbar?.bottom || 0) + 6);
+  const stickyBottom = Math.max(bounds.top + box.clientTop, vv?.offsetTop || 0) + (toolbar?.height || 0);
+  const fieldTop = (alignTop ? stickyBottom : Math.max(stickyBottom, toolbar?.bottom || 0)) + 8;
+  const checkFirstLine = isPhone() && (alignTop || rect.top < fieldTop);
+  let caret, firstLine = false;
   if (field.id === 'ed-body') {
-    const rect = field.getBoundingClientRect(), line = parseFloat(getComputedStyle(field).lineHeight) || 20;
+    const line = parseFloat(getComputedStyle(field).lineHeight) || 20;
     const offset = caretY(field, field.selectionDirection === 'backward' ? field.selectionStart : field.selectionEnd);
     if (field.scrollHeight > field.clientHeight) {
       if (offset < field.scrollTop) field.scrollTop = offset;
@@ -15899,9 +15934,22 @@ function keepEditorCaretVisible(alignTop = false, includeDesktop = false) {
     }
     const y = rect.top + offset - field.scrollTop;
     caret = { top: y, bottom: y + line };
-  } else caret = visualCaretRect(field);
+    if (checkFirstLine) firstLine = offset === caretY(field, 0);
+  } else {
+    const selection = getSelection();
+    caret = visualCaretRect(field, selection?.focusNode, selection?.focusOffset);
+    if (caret && checkFirstLine) {
+      let start = field;
+      while (start.firstChild) start = start.firstChild;
+      const first = visualCaretRect(field, start, 0);
+      firstLine = caret.top < first.bottom && caret.bottom > first.top;
+    }
+  }
   if (!caret) return;
-  const belowToolbar = Math.max(top, (toolbar?.bottom || 0) + 6);
+  if (firstLine) {
+    box.scrollTop += rect.top - fieldTop;
+    return;
+  }
   if (alignTop || caret.top < belowToolbar) box.scrollTop += caret.top - (alignTop ? top : belowToolbar);
   else if (caret.bottom > bottom) box.scrollTop += caret.bottom - bottom;
 }
@@ -17427,6 +17475,7 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
     const today = new Date();
     const expand = text => template.dateEnabled ? expandTemplateDates(text, today) : text;
     Object.assign(S.editing.draft, {title: expand(template.title), body: resetTemplateChecks(expand(template.body)), tags: template.tags});
+    S.editing.templateSeed = {...S.editing.draft, tags: [...template.tags]};
     S.editing.templateFocus = template.focus;
   }
   if (card) {
@@ -17455,9 +17504,6 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
     if (resume || direct) {
       const dr = entry.draft;
       E.newDraftKey = entry.key;
-      E.fromTemplate = !!dr.templateId;
-      E.templateId = dr.templateId;
-      E.templateSource = dr.templateSource;
       applyEditorDraft(E, dr);
     } else {
       E.draftOffer = entry.draft;
@@ -17465,6 +17511,7 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
     }
   }
   $('#lib').classList.add('reading'); renderReader(true);
+  if (E.fromTemplate) guardCheck();
   return true;
 }
 $('#new-note').addEventListener('click', e => { e.currentTarget.focus({ preventScroll: true }); newNote(); });
@@ -17563,7 +17610,7 @@ function pasteVisFile(vis, text) {
 
 function editorBodyHtml(E) {
   const tabs = editorTabs(), d = E.draft;
-  return `<div class="bar"><span class="lbl" id="ed-content-label">${tt('ed.text')}</span><span class="spacer"></span>
+  return `<div class="bar"><span class="${E.template ? 'lbl' : 'visually-hidden'}" id="ed-content-label">${tt('ed.text')}</span><span class="spacer"></span>
           <div class="ed-mode-menu">
             <div class="tabs switcher" id="ed-mode-tabs" role="group" aria-labelledby="ed-content-label">${tabs.map(([k, label]) => `<button type="button" data-tab="${k}" aria-pressed="${E.tab === k}">${label}</button>`).join('')}</div>
             <button class="btn ed-mode-toggle" id="ed-mode-toggle" type="button" aria-expanded="false" aria-controls="ed-mode-tabs">${tabs.find(([k]) => k === E.tab)?.[1] || tt('ed.tab.vis')} ${CH_R}</button>
@@ -17655,7 +17702,23 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
   if (vis) {
     try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch {}
     const trackBody = liveTrackInput(E, 'body', vis, true);
-    const fromVis = e => { const body = htmlToMd(vis); trackBody(body, e); visDirty = true; d.body = body; refreshExactPreview(); if (ta) { ta.value = body; grow(); } if (E.live) liveOwn(E); };
+    let visualSeed;
+    const fromVis = e => {
+      let body = htmlToMd(vis);
+      if (E.templateSeed) {
+        if (visualSeed === undefined) {
+          // После отмены визуальной правки сохраняем исходный Markdown шаблона.
+          const rendered = document.createElement('template');
+          rendered.innerHTML = renderMd(E.templateSeed.body);
+          visTidy(rendered.content); prepVisTasks(rendered.content);
+          visualSeed = htmlToMd(rendered.content);
+        }
+        if (body === visualSeed) body = E.templateSeed.body;
+      }
+      trackBody(body, e); visDirty = true; d.body = body; refreshExactPreview();
+      if (ta) { ta.value = body; grow(); }
+      if (E.live) liveOwn(E);
+    };
     vis.addEventListener('input', e => {
       if (e.inputType !== 'insertParagraph') return;
       const li = closestIn(vis, 'li'); const prevLi = li?.previousElementSibling;
@@ -17672,7 +17735,8 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     vis.addEventListener('click', labelMenu);
     vis.addEventListener('keydown', labelMenu);
     vis.addEventListener('beforeinput', e => {
-      if (e.cancelable && e.inputType === 'insertParagraph' && exitCallout(vis)) e.preventDefault();
+      if (!e.cancelable || e.isComposing || e.inputType !== 'insertParagraph') return;
+      if (exitCallout(vis) || visQuoteEnter(vis)) e.preventDefault();
     });
     // изображения (27.10): Chrome не удаляет изображение-блок по Backspace/Delete. Нажал на изображение — оно выделено (рамка),
     // Backspace/Delete удаляют его; курсор вплотную к изображению (или в начале строки сразу после строки с изображением) — тоже
@@ -18041,7 +18105,7 @@ function renderEditor(box) {
     ${E.templatePrivate ? `<p class="hint">${tt('tpl.private')}</p>` : ''}
     ${E.draftOffer ? `<div class="draft-note u-mt10" ><span>${tt(E.id ? 'ed.draft.this' : 'ed.draft.new', { time: hhmm(E.draftOffer.ts) })}${E.draftOffer.title && !E.id ? ` — «${esc(E.draftOffer.title.slice(0, 40))}»` : ''}</span><button class="btn primary" type="button" id="dr-restore">${tt('trash.restore')}</button><button class="btn" type="button" id="dr-drop">${tt('ed.draft.drop')}</button></div>` : ''}
     <form class="editor u-mt14" id="ed" >
-      <div class="field"><label for="ed-title">${tt('ed.title')}</label><input id="ed-title"${E.live ? ' required' : ''} value="${esc(d.title)}"></div>
+      <div class="field"><label class="visually-hidden" for="ed-title">${tt('ed.title')}</label><input id="ed-title"${E.live ? ' required' : ''} value="${esc(d.title)}"></div>
       <div class="ed-meta">
         <button class="btn ed-meta-toggle" id="ed-meta-toggle" type="button" aria-expanded="${!!E.metaOpen}" aria-controls="ed-meta-fields"><span class="ed-meta-summary" id="ed-meta-summary"></span>${CH_R}</button>
         <div class="ed-meta-fields" id="ed-meta-fields">
@@ -18139,10 +18203,10 @@ function renderEditor(box) {
     if (training) validateExact();
     titleField.setAttribute('aria-required', String(!!E.id || training));
     if (!E.id) editorLabel.textContent = tt(training ? 'ed.new.card' : 'ed.new');
-    $('label[for="ed-title"]').textContent = tt(training ? 'ed.question' : 'ed.title');
-    $('#ed-content-label').textContent = tt(training ? 'ed.answer' : 'ed.text');
+    titleField.placeholder = titleField.labels[0].textContent = tt(training ? 'ed.question' : 'ed.title');
+    const hint = tt(training ? 'ed.answer' : 'ed.text');
+    $('#ed-content-label').textContent = hint;
     $('#ed-ref-wrap').hidden = !training || !!E.live || !canManageSectionTraining(spaceOfSection(sectionField.value));
-    const hint = tt(training ? 'ed.answer.ph' : 'ed.text.ph');
     if (ta) ta.placeholder = hint;
     if (vis) vis.dataset.empty = hint;
     const section = S.sections.get(sectionField.value)?.title || sectionField.selectedOptions[0]?.textContent || tt('ed.sec.none');
@@ -18227,7 +18291,8 @@ function renderEditor(box) {
   const form = $('#ed');
   const finishEditor = () => {
     sync();
-    if (E.clipId || (!E.id && (E.dailyId || E.cardSections))) { saveDraft(E); closeEditor(); }
+    if (templateUntouched(E)) discardEditor();
+    else if (E.clipId || (!E.id && (E.dailyId || E.cardSections))) { saveDraft(E); closeEditor(); }
     else if (E.live || draftDiffers(E.id, d)) form.requestSubmit();
     else closeEditor();
   };
@@ -19733,6 +19798,40 @@ function openCalloutMenu(button, field, keyboard, quote = null) {
   };
 }
 
+function visQuoteEnter(vis) {
+  const quote = closestIn(vis, 'blockquote');
+  const block = closestIn(vis, 'p, div');
+  const paragraph = block?.parentElement === quote ? block : quote;
+  const selection = getSelection();
+  if (!quote || quote.hasAttribute('data-callout') || !selection.rangeCount ||
+      !paragraph.contains(selection.focusNode) ||
+      (paragraph === quote && [...quote.children].some(child => BLOCK_TAGS.has(child.tagName)))) return false;
+  if (selection.isCollapsed && (paragraph === quote || !paragraph.nextElementSibling)) {
+    const head = document.createRange(), tail = document.createRange();
+    head.selectNodeContents(paragraph);
+    head.setEnd(selection.anchorNode, selection.anchorOffset);
+    tail.selectNodeContents(paragraph);
+    tail.setStart(selection.anchorNode, selection.anchorOffset);
+    const before = head.cloneContents(), after = tail.cloneContents();
+    const hasContent = fragment => fragment.textContent.replace(/\u200b/g, '').trim() ||
+      fragment.querySelector('img, input, a');
+    const atEmptyLine = !hasContent(after) &&
+      (!hasContent(before) || mdInline([...before.childNodes]).endsWith('\n'));
+    if (atEmptyLine) {
+      histRecord(vis);
+      tail.deleteContents();
+      if (paragraph !== quote && !hasContent(paragraph)) paragraph.remove();
+      const next = document.createElement('p');
+      next.append(document.createElement('br'));
+      quote.after(next);
+      if (!hasContent(quote)) quote.remove();
+      caretAfter(next, 0);
+      vis.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    }
+  }
+  return exec('insertLineBreak');
+}
 function exitCallout(vis) {
   const p = closestIn(vis, 'p, div');
   const quote = p?.parentElement;
@@ -22554,13 +22653,17 @@ function renderNoteSync() {
   if (!noteSyncDialog.open) return;
   if (!n && !conflictCount) { noteSyncDialog.close(); return; }
   const items = $('#note-sync-items'), focused = document.activeElement?.dataset;
+  const retry = $('#note-sync-retry');
+  const hasRetry = noteSyncItems.some(item => item.error && !item.retrying);
+  retry.hidden = !hasRetry && !noteSyncItems.some(item => item.retrying);
+  retry.setAttribute('aria-disabled', String(!hasRetry));
+  if (retry.hidden && document.activeElement === retry) $('#note-sync-close').focus();
   const openButton = (id, label, titleId) => `<button class="btn" type="button" data-sync-open="${esc(id)}" aria-describedby="${titleId}">${label}</button>`;
   const html = noteSyncItems.map((item, index) => {
     const titleId = 'note-sync-title-' + index;
     return `<li><strong id="${titleId}">${esc(item.title || tt('note.untitled'))}</strong>
       <p role="status">${item.error && !item.retrying ? NOTE_SYNC_REASON[item.error] : tt('sync.note.label.sending')}</p>
-      <div class="bar">${openButton(item.id, tt('sync.note.open'), titleId)}
-      ${item.error || item.retrying ? `<button class="btn" type="button" data-sync-retry="${esc(item.id)}" aria-describedby="${titleId}" aria-disabled="${!!item.retrying}">${tt('sync.note.retry')}</button>` : ''}</div></li>`;
+      <div class="bar">${openButton(item.id, tt('sync.note.open'), titleId)}</div></li>`;
   }).concat([...noteSyncConflicts].map(([copy, original], index) => {
     const titleId = 'note-sync-conflict-' + index;
     const note = S.notes.get(original) || S.trash.get(original) || S.notes.get(copy) || S.trash.get(copy);
@@ -22570,12 +22673,12 @@ function renderNoteSync() {
       <button class="btn" type="button" data-sync-dismiss="${esc(copy)}" aria-describedby="${titleId}">${tt('btn.ok')}</button></div></li>`;
   })).join('');
   if (items.innerHTML !== html) {
-    const action = ['syncRetry', 'syncOpen', 'syncDismiss'].find(name => focused?.[name]);
+    const action = ['syncOpen', 'syncDismiss'].find(name => focused?.[name]);
     const id = action && CSS.escape(focused[action]);
     const index = [...items.children].indexOf(document.activeElement?.closest('li'));
     items.innerHTML = html;
     if (id) {
-      const field = { syncRetry: 'retry', syncOpen: 'open', syncDismiss: 'dismiss' }[action];
+      const field = { syncOpen: 'open', syncDismiss: 'dismiss' }[action];
       const sameAction = items.querySelector(`[data-sync-${field}="${id}"]`);
       const sameNote = items.querySelector(`[data-sync-open="${id}"]`);
       (sameAction || sameNote || items.children[Math.min(index, items.children.length - 1)]?.querySelector('button') || $('#note-sync-close')).focus();
@@ -22591,6 +22694,11 @@ function focusAfterNoteSync() {
   else $(`[data-mode="${S.mode}"]`)?.focus({ preventScroll: true });
 }
 $('#note-sync-close').onclick = () => noteSyncDialog.close();
+$('#note-sync-retry').onclick = event => {
+  if (event.currentTarget.getAttribute('aria-disabled') === 'true') return;
+  window.NOTES_NOTE_SYNC.retry(noteSyncItems.filter(item => item.error && !item.retrying).map(item => item.id));
+  imgqSoon(0);
+};
 noteSyncDialog.onclose = () => {
   if (syncNavigating) { syncNavigating = false; return; }
   if (!noteSyncItems.length && !noteSyncConflicts.size) focusAfterNoteSync();
@@ -22607,9 +22715,7 @@ function openSyncedNote(id) {
 noteSyncDialog.onclick = e => {
   if (e.target === noteSyncDialog) { noteSyncDialog.close(); return; }
   const open = e.target.closest('[data-sync-open]')?.dataset.syncOpen;
-  const retry = e.target.closest('[data-sync-retry]:not([aria-disabled="true"])')?.dataset.syncRetry;
   const dismiss = e.target.closest('[data-sync-dismiss]')?.dataset.syncDismiss;
-  if (retry) { window.NOTES_NOTE_SYNC.retry(retry); imgqSoon(0); }
   if (dismiss) dismissNoteSyncConflict(dismiss);
   if (open) {
     syncNavigating = true; noteSyncDialog.close(); openSyncedNote(open);
@@ -23756,7 +23862,7 @@ document.addEventListener('keydown', e => {
       !$('.help-overlay:not([hidden]), dialog[open]')) {
     e.preventDefault();
     if (matchMedia('(max-width:760px)').matches) setSearchOpen(true);
-    else $('#q').focus();
+    else { cancelSearchAnimation(); $('#q').focus(); }
     $('#q').select();
   }
   // Delete (на Mac — и Backspace): раздел в фокусе — спросить об удалении; отмеченные заметки — как кнопка «Удалить»;
@@ -23993,15 +24099,15 @@ function sectionLimitTreeHtml(disabled) {
   function row({section, parent, value, children, customBelow}, depth) {
     const id = esc(section.id);
     const title = esc(parent ? section.title : secPath(section.id));
-    const indent = `--sec-limit-indent:${Math.min(depth, 3) * 12}px`;
+    const indent = Math.min(depth, 3) * 12;
     const detail = customBelow ? ` · ${tt('set.npd.customBelow', {n: customBelow})}` : '';
     return `<div>
-      <label class="sec-limit-row" style="${indent}">
+      <label class="sec-limit-row" style="--indent:${indent}px">
         <span class="sec-limit-title" id="sec-limit-title-${id}">${title}${value != null ? `<small class="sec-limit-custom" aria-hidden="true">${tt('set.npd.custom')}</small>` : ''}</span>
         <input type="number" min="0" max="100" data-lim="${id}" value="${value ?? ''}" placeholder="${tt('set.npd.none')}" aria-describedby="section-limit-range" ${disabled}>
       </label>
       ${children.length ? `<details id="sec-limit-branch-${id}" data-sec-limit-branch="${id}" ${openSectionLimits.has(section.id) ? 'open' : ''}>
-        <summary class="disclosure compact" style="${indent}" aria-describedby="sec-limit-title-${id}"><span>${tt('set.npd.children')}</span><span class="disclosure-meta">${detail}</span></summary>
+        <summary class="disclosure compact" style="--indent:${indent}px" aria-describedby="sec-limit-title-${id}"><span>${tt('set.npd.children')}</span><span class="disclosure-meta">${detail}</span></summary>
         <div class="sec-limit-children">${children.map(child => row(child, depth + 1)).join('')}</div>
       </details>` : ''}
     </div>`;
@@ -25011,9 +25117,9 @@ function guardCheck() {
   if (!NAV.ready || NAV.popping) return;
   const hs = history.state, open = layerOpen();
   if (hs?.studyPlan || closeStudyHistory || hs?.pushReminder || closingReminderHistory) return;
-  // Переход по истории Chromium может обойти CloseWatcher. Пока открыта форма
-  // шаблона, на первой странице подстраховываем введённый текст записью истории.
-  if (cwSync(open) && !hs?.guard && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
+  // Переход по истории Chromium может обойти CloseWatcher. Для форм и заготовок
+  // шаблонов на первой странице добавляем защитную запись.
+  if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
