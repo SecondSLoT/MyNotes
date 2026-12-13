@@ -1328,6 +1328,7 @@ window.STR = {
   'push.zone.here': 'На этом устройстве: {time}',
   'push.queued': 'Время наступило. Ожидается отправка',
   'push.future': 'Выбери дату и время в будущем, не дальше чем через год',
+  'push.past': 'Это время уже прошло. Выбери будущую дату и время',
   'push.browser.denied': 'В этом браузере уведомления запрещены',
   'push.browser.disconnected': 'Этот браузер не подключён',
   'push.browsers.empty': 'Нет подключённых браузеров',
@@ -1362,7 +1363,7 @@ window.STR = {
   'push.subscription.restart': 'Браузер сохранил старую подписку. Удали разрешение на уведомления для ReteNote в настройках браузера и подключись снова',
   'push.devices': 'Отправим напоминание на все подключённые устройства',
   'push.test.cancel': 'Убрать напоминание',
-  'push.test.notification': 'Напоминание о заметке. Нажми, чтобы открыть её',
+  'push.test.notification': 'Напоминание о заметке',
   'push.test.scheduled': 'Напоминание запланировано',
   'push.test.cancelled': 'Напоминание отменено',
   'push.test.unavailable': 'Уведомления недоступны. Проверь разрешения браузера и устройства',
@@ -3632,14 +3633,16 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .collab{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}.collab h3{margin:0;font:600 16px/1.3 var(--f-display);display:flex;align-items:center;gap:8px}
 .collab .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px}
 #push-reminder-form{display:grid;gap:12px}
-.push-reminder-fields{display:grid;grid-template-columns:3fr 2fr;align-items:end;gap:8px}
-.push-reminder-fields > *{min-width:0}
+.push-reminder-fields{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.push-reminder-fields > *{flex:3 0 max-content;min-width:0;max-width:100%}
+.push-reminder-fields > :last-child{flex-grow:2}
 .push-reminder-fields .ctl{min-width:0;width:100%;box-sizing:border-box}
-.push-reminder-parts{display:flex;align-items:center;gap:3px}
-.push-reminder-parts input{min-width:0;width:2ch;padding:0;border:0;background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
-.push-reminder-parts input:focus{outline:none;box-shadow:none}
-.push-reminder-form-keyboard .push-reminder-parts input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--rad-s)}
-#push-reminder-year{width:4ch}
+.push-reminder-parts{display:flex;align-items:baseline;gap:3px}
+.push-reminder-parts input{flex:none;width:calc(2ch + 1px);padding:0 0 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
+.push-reminder-parts input:focus{outline:none;box-shadow:none;border-bottom-color:var(--accent)}
+#push-reminder-status.state-error{color:var(--again);padding-inline-start:8px}
+.push-reminder-fields #push-reminder-status{contain:inline-size;margin-block-start:8px}
+#push-reminder-year{width:calc(4ch + 1px)}
 .note-share-badge{display:inline-grid;place-items:center;vertical-align:middle;width:32px;height:32px;padding:0;border:0;border-radius:var(--rad-m);background:var(--accent-soft);color:var(--accent);cursor:pointer;font:inherit}
 .note-share-badge svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .note-share-badge:hover{background:var(--line)}
@@ -3974,6 +3977,7 @@ button.tag{border:0;background:none;padding:0}
   box-sizing: border-box;
 }
 .field-control { font: inherit; color: var(--ink); min-inline-size: 0; }
+.field :is(input, textarea)::placeholder, .field-control::placeholder { color: var(--muted); opacity: 1; }
 .field input[type="date"], .field-control[type="date"] { padding-inline-end: 14px; }
 .field-control:is(textarea) { resize: vertical; }
 .field textarea { font: 13.5px/1.55 var(--f-mono); min-height: 360px; resize: vertical; }
@@ -4503,7 +4507,7 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .visual li.task[data-checked="true"]::after{content:'';position:absolute;left:.3em;top:.36em;width:.28em;height:.55em;border:solid var(--on-accent);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 .preview.visual{cursor:text;min-height:360px;outline:none;transition:border-color .12s,box-shadow .12s}
 .preview.visual:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.preview.visual:empty::before{content:attr(data-empty);color:var(--faint)}
+.preview.visual:empty::before{content:attr(data-empty);color:var(--muted)}
 .preview.visual a{cursor:text}
 .ed-panes:not(.split) .preview.visual{position:static;max-height:none}
 .link-bar .link-address{flex:1 1 190px}
@@ -14465,6 +14469,8 @@ async function openReminder(note, anchor, afterClose) {
   const status = $('#push-reminder-status'), save = $('#push-reminder-save'), cancel = $('#push-reminder-cancel');
   const retry = $('#push-reminder-retry'), connect = $('#push-reminder-connect'), close = $('#push-reminder-close');
   const occurrence = $('#push-reminder-occurrence'), offset = $('#push-reminder-offset');
+  const fieldRow = form.querySelector('.push-reminder-fields');
+  const dateGroup = $('#push-reminder-date'), timeGroup = $('#push-reminder-time');
   const week = $('#push-reminder-week'), dayButtons = week.querySelector('.push-weekday-options');
   const monthly = $('#push-reminder-monthly'), monthDay = $('#push-reminder-month-day');
   const next = $('#push-reminder-next'), fixDay = $('#push-reminder-fix-day'), browser = $('#push-reminder-browser');
@@ -14504,6 +14510,21 @@ async function openReminder(note, anchor, afterClose) {
       ...(mode === 'monthly' ? {monthDay: Number(monthDay.value)} : {})};
   }
   const signature = () => JSON.stringify([dateValue(), timeValue(), rule(), offset.value]);
+  function placeStatus(error, invalid) {
+    let anchor = error ? fieldRow : conflict;
+    const group = error && invalid?.closest('.push-reminder-parts');
+    if (group) {
+      const date = dateGroup.getBoundingClientRect(), time = timeGroup.getBoundingClientRect();
+      if (date.left < time.right && time.left < date.right) anchor = group;
+    }
+    if (status.previousElementSibling !== anchor) anchor.after(status);
+    status.classList.toggle('state-error', error);
+  }
+  const fieldLayout = new ResizeObserver(() => {
+    if (current() && status.classList.contains('state-error')) {
+      placeStatus(true, fields.find(field => field.hasAttribute('aria-invalid')));
+    }
+  });
   function monthlyMoments(start, minutes) {
     const now = Date.now(), timeZone = zone();
     const month = new Date(Math.max(start, reminderWall(now, timeZone)));
@@ -14527,7 +14548,10 @@ async function openReminder(note, anchor, afterClose) {
     dayButtons.querySelectorAll('[data-weekday]').forEach(button =>
       button.setAttribute('aria-pressed', days.includes(Number(button.dataset.weekday))));
     $('#push-reminder-date-label').textContent = tt(mode === 'once' ? 'push.date' : mode === 'monthly' ? 'push.date.start' : 'push.date.first');
-    fields.concat(monthDay).forEach(field => field.removeAttribute('aria-invalid'));
+    for (const field of [...fields, monthDay]) {
+      field.removeAttribute('aria-invalid');
+      if (field !== monthDay) field.removeAttribute('aria-describedby');
+    }
     const date = wallDate(), [hour, minute] = timeValue().split(':').map(Number);
     const minutes = (hour * 60 + minute) * 60000;
     let message = '', invalid, moments = [];
@@ -14554,10 +14578,14 @@ async function openReminder(note, anchor, afterClose) {
     if (moments.includes(preferred)) offset.value = String(preferred);
     const due = occurrence.hidden ? moments[0] : Number(offset.value);
     const unchanged = baseline === signature();
-    if (due && !unchanged && (due <= Date.now() || due > Date.now() + 366 * 864e5)) {
+    const now = Date.now();
+    if (mode === 'once' && due && !unchanged && due <= now) {
+      message = tt('push.past');
+      invalid = date < Math.floor(reminderWall(now, deviceZone) / 864e5) * 864e5 ? dayField : hourField;
+    } else if (due && !unchanged && (due <= now || due > now + 366 * 864e5)) {
       message = tt('push.future'); invalid = dayField;
     }
-    const display = unchanged ? saved.due : due;
+    const display = unchanged ? saved.due : message ? null : due;
     next.hidden = !display;
     if (display) {
       $('#push-next-time').textContent = reminderTime(display, zone());
@@ -14567,9 +14595,15 @@ async function openReminder(note, anchor, afterClose) {
         ? tt('push.zone.here', {time: reminderTime(display, deviceZone)}) : '';
       $('#push-next-local').hidden = !$('#push-next-local').textContent;
     }
-    if (invalid) invalid.setAttribute('aria-invalid', 'true');
+    if (invalid) {
+      invalid.setAttribute('aria-invalid', 'true');
+      if (invalid !== monthDay) invalid.setAttribute('aria-describedby', status.id);
+    }
     const hint = !hasDevices ? tt('push.device.first') : unchanged && display <= Date.now() ? tt('push.queued') : tt('push.devices');
-    if (!keepStatus && status.textContent !== (message || hint)) status.textContent = message || hint;
+    if (!keepStatus) {
+      placeStatus(!!message, invalid);
+      if (status.textContent !== (message || hint)) status.textContent = message || hint;
+    }
     browser.hidden = connected || !hasDevices;
     browser.textContent = tt(window.Notification?.permission === 'denied' ? 'push.browser.denied' : 'push.browser.disconnected');
     connect.hidden = connected && hasDevices;
@@ -14621,9 +14655,6 @@ async function openReminder(note, anchor, afterClose) {
     }
   };
 
-  form.classList.remove('push-reminder-form-keyboard');
-  form.onpointerdown = () => form.classList.remove('push-reminder-form-keyboard');
-  form.onkeydown = () => form.classList.add('push-reminder-form-keyboard');
   form.oninput = event => {
     const field = event.target, index = fields.indexOf(field);
     if (index >= 0) {
@@ -14679,13 +14710,14 @@ async function openReminder(note, anchor, afterClose) {
       draw();
     };
   }
-  wireParts($('#push-reminder-date'), dateFields, '.', dateFormat);
-  wireParts($('#push-reminder-time'), [hourField, minuteField], ':', /^(\d{1,2}):(\d{2})$/);
+  wireParts(dateGroup, dateFields, '.', dateFormat);
+  wireParts(timeGroup, [hourField, minuteField], ':', /^(\d{1,2}):(\d{2})$/);
 
   const controls = [...fields, monthDay, ...modes, ...week.querySelectorAll('button'), offset, fixDay, cancel, connect,
     ...conflict.querySelectorAll('button')];
   function pending(wait, focus = true) {
     busy = wait;
+    if (wait) placeStatus(false);
     controls.forEach(element => { element.disabled = wait || !ready; });
     save.disabled = wait || !ready || !hasDevices || !conflict.hidden;
     close.disabled = wait && focus;
@@ -14706,7 +14738,7 @@ async function openReminder(note, anchor, afterClose) {
     conflict.hidden = true;
     baseline = undefined;
     setFields(result.due || Date.now() + 3600000);
-    render(Math.floor(result.due / 60000) * 60000);
+    render(Math.floor(result.due / 60000) * 60000, true);
     baseline = result.due ? signature() : undefined;
     cancelLabel();
   }
@@ -14763,7 +14795,14 @@ async function openReminder(note, anchor, afterClose) {
     const intent = render();
     if (intent.unchanged) { reminderDialog.close(); return; }
     if (intent.message) {
-      (intent.invalid || dayButtons.firstElementChild).focus({preventScroll: true});
+      const field = intent.invalid || dayButtons.firstElementChild;
+      field.focus({preventScroll: true});
+      const bounds = (field.closest('.push-reminder-parts')?.parentElement || field).getBoundingClientRect();
+      const top = reminderDialog.getBoundingClientRect().top + reminderDialog.clientTop;
+      const bottom = top + reminderDialog.clientHeight;
+      const below = Math.max(bounds.bottom, status.getBoundingClientRect().bottom) - bottom;
+      const scroll = Math.min(bounds.top - top, Math.max(0, below));
+      if (scroll) reminderDialog.scrollTop += scroll;
       return;
     }
     void change('POST', intent.due, rule());
@@ -14842,6 +14881,7 @@ async function openReminder(note, anchor, afterClose) {
   close.onclick = () => reminderDialog.close();
   reminderDialog.oncancel = event => { if (close.disabled) event.preventDefault(); };
   reminderDialog.onclose = () => {
+    fieldLayout.disconnect();
     if (history.state?.pushReminder) { closingReminderHistory = true; history.back(); }
     if (anchor?.isConnected) anchor.focus({preventScroll: true});
     else if (!afterClose) $('#push-reminder-open')?.focus({preventScroll: true});
@@ -14849,6 +14889,7 @@ async function openReminder(note, anchor, afterClose) {
   };
   pending(true, false);
   reminderDialog.showModal();
+  fieldLayout.observe(fieldRow);
   close.focus({preventScroll: true});
   history.pushState({nav: navNow(), pushReminder: true}, '');
   await load();
@@ -15762,8 +15803,12 @@ function draftDiffers(id, d) {
 }
 function templateUntouched(editor) {
   const {draft, templateSeed: seed} = editor;
-  return !editor.id && !!seed && draft.title.trim() === seed.title.trim() && draft.body === seed.body &&
-    draft.section === seed.section && JSON.stringify(draft.tags) === JSON.stringify(seed.tags) &&
+  if (editor.id || !seed) return false;
+  const title = value => value.replace(/[\r\n]/g, '').trim();
+  const body = value => value.replace(/\r\n?/g, '\n');
+  const tags = value => JSON.stringify(editorTags(value.join(' ')));
+  return title(draft.title) === title(seed.title) && body(draft.body) === body(seed.body) &&
+    draft.section === seed.section && tags(draft.tags) === tags(seed.tags) &&
     !!draft.ref === !!seed.ref && exactKey(draft.exactAnswer) === exactKey(seed.exactAnswer);
 }
 const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exactAnswer') ? draft.exactAnswer : note?.exactAnswer);
@@ -16111,7 +16156,7 @@ const liveFor = n => {
 };
 const LIVE_COLORS = ['blue', 'green', 'purple', 'orange', 'red', 'gray'];
 const liveColor = uid => { let h = 0; for (const ch of String(uid)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return LIVE_COLORS[h % LIVE_COLORS.length]; };
-const editorTags = value => value.split(/[\s,]+/).map(t => t.replace(/^#/, '')).filter(Boolean);
+const editorTags = value => value.split(/[\s,]+/).map(t => t.replace(/^#+/, '')).filter(Boolean);
 function liveStart(E, n) {
   E.live = true;
   E.L = { c: new RNCollab.Client('w' + Math.random().toString(36).slice(2, 10), { title: n.title || '', body: n.body || '' }), sentTags: JSON.stringify(n.tags || []),
