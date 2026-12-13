@@ -2469,6 +2469,7 @@ window.STR = {
   'adm.chisla': 'Числа',
   'adm.poka_malo_dannyh_zamer': 'Пока мало данных — замер раз в минуту',
   'adm.vremya': 'Время',
+  'adm.bar.average': 'В среднем за день: {value}',
   'adm.za_period': 'За период: ',
   'adm.den': 'День',
   'adm.period': 'Период',
@@ -2897,10 +2898,13 @@ window.STR = {
   'adm.edinica': 'Единица',
   'adm.povtoryat': 'Повторять',
   'adm.povtoryat_raz_v': 'Повторять раз в',
+  'adm.exp.due': 'Когда платить',
+  'adm.exp.next': 'Когда снова платить',
+  'adm.exp.paid': 'Оплачено {date}',
+  'adm.exp.dates.help': 'Дата оплаты — день фактического платежа. У регулярного расхода можно оставить срок следующей оплаты пустым: он рассчитается по периодичности. Напоминание приходит за 7 дней',
   'adm.data_oplaty': 'Дата оплаты',
   'adm.kategoriya': 'Категория',
   'adm.schitat_s_mesyaca': 'Считать с месяца',
-  'adm.data_oplaty_blizhayshaya_posle': 'Дата оплаты — ближайшая; после неё сервер сам перенесёт её на следующий период. За 7 дней — напоминание здесь и во ВКонтакте. Сегодняшняя или прошедшая дата — эта оплата уже была, ближайшей станет следующая; разовый расход с сегодняшней датой — просто потрачено, без напоминания',
   'adm.dobavit': 'Добавить',
   'adm.oplaty_i_vozvraty': 'Оплаты и возвраты',
   'adm.avtoprodlenie_po_prezhney_cene': 'Автопродление по прежней цене: ',
@@ -2942,6 +2946,7 @@ window.STR = {
   'adm.s3.usage.visible': 'Текущие объекты',
   'adm.s3.usage.latest': 'Занято {used} · замер {date}',
   'adm.s3.usage.visible.latest': 'Текущие объекты: {used} · замер {date}',
+  'adm.s3.usage.total.missing': 'Общий объём бакета пока неизвестен',
   'adm.s3.usage.limit': 'свободно {free} из {limit} {unit}',
   'adm.s3.how': 'Оценка: размер бакета × тариф Яндекса, цены — в настройках расчёта',
   'adm.s3.last': 'Замер: ',
@@ -3106,6 +3111,8 @@ window.STR = {
   'adm.slow.adm': 'Админка и служебное: {n} — людям не мешает',
   'adm.ago.now': 'только что',
   'adm.ago.s': '{n} с назад',
+  'adm.ago.hm': '{h} ч {m} мин назад',
+  'adm.ago.dhm': '{d} д {h} ч {m} мин назад',
   'adm.ago.m': '{n} мин назад',
   'adm.fb.topics': 'Темы:',
   'adm.fb.topics.all': 'Все',
@@ -15755,6 +15762,14 @@ function pickForVis(vis, anchorEl) {
 /* ---------- editing where you read: anchors, drafts ---------- */
 const draftKey = id => 'draft.' + (id || 'new');
 const dailyDraftKey = id => id + '~new';
+const reloadDraftStorage = 'aw.reloadDraft';
+let reloadDraft = '';
+try {
+  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    reloadDraft = sessionStorage.getItem(reloadDraftStorage) || '';
+  }
+  sessionStorage.removeItem(reloadDraftStorage);
+} catch {}
 // черновик помнит, чей он: после входа другим аккаунтом на этом устройстве чужой не предлагаем (и выбрасываем)
 function getDraft(id) {
   const d = store.get(draftKey(id), null); if (!d || typeof d.body !== 'string') return null;
@@ -15813,7 +15828,7 @@ function templateUntouched(editor) {
 }
 const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exactAnswer') ? draft.exactAnswer : note?.exactAnswer);
 function applyEditorDraft(editor, draft, note) {
-  Object.assign(editor.draft, { title: draft.title, section: S.sections.has(draft.section) ? draft.section : editor.draft.section,
+  Object.assign(editor.draft, { title: draft.title, section: draft.section === '' || S.sections.has(draft.section) ? draft.section : editor.draft.section,
     tags: draft.tags || [], ref: !!draft.ref, body: draft.body, exactAnswer: draftExact(draft, note) });
   if (!editor.id && draft.templateId) {
     editor.fromTemplate = true;
@@ -15844,6 +15859,16 @@ function saveDraft(E) {
     ts: Date.now(), uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
   });
 }
+function captureNewDraft(remember = false) {
+  const E = S.editing;
+  if (!E?.newDraftKey || E.id || E.saving || E.clipId || E.dailyId || E.fromTemplate || E.fromFile || E.cardSections) return;
+  E.sync?.();
+  const saved = saveDraft(E);
+  if (remember && saved === true) {
+    try { sessionStorage.setItem(reloadDraftStorage, E.newDraftKey); } catch {}
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) captureNewDraft(); });
 window.NOTES_CAPTURE_SESSION_DRAFT = () => {
   const editor = S.editing;
   if (!tempSession() || !editor) return;
@@ -16514,6 +16539,8 @@ function liveOff(E) {
 // закрыли вкладку посреди правки — последнее отправляем «в фоне» (fetch keepalive)
 window.addEventListener('pagehide', () => {
   const E = S.editing;
+  try { sessionStorage.removeItem(reloadDraftStorage); } catch {}
+  if (!tempSession()) captureNewDraft(true);
   if ((E?.clipId || E?.dailyId) && !E.saving) { E.sync?.(); saveDraft(E); }
   if (!E?.live || !E.L || E.L.done || !window.NOTES_COLLAB?.beacon) return;
   const cur = liveCur(E); if (E.L.c.dirty(cur)) window.NOTES_COLLAB.beacon(E.id, Object.assign({}, E.L.c.request(cur, null), { done: true }));
@@ -24581,6 +24608,17 @@ function rerender(delay = 40) {
     if (clipperPending && S.uid && !guestOn() && !S.guestBusy && S.loaded.notes && S.loaded.sections && S.loaded.settings && S.canWrite && !S.editing) {
       clipperPending = false;
       void openClip();
+    }
+    if (reloadDraft && S.loaded.notes && S.loaded.sections && S.loaded.settings) {
+      const key = reloadDraft;
+      reloadDraft = '';
+      if (S.canWrite && !S.editing && !S.guestBusy && S.uid && /^new~[a-f0-9-]{36}$/.test(key)) {
+        const draft = getDraft(key);
+        if (draft) {
+          if (S.mode !== 'lib') setMode('lib');
+          resumeNewDraft({ key, draft });
+        }
+      }
     }
     if (directNotePending && S.loaded.notes && S.loaded.sections && S.loaded.settings) {
       directNotePending = false;
