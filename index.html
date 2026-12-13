@@ -419,6 +419,8 @@ window.STR = {
   'sort.current': 'Сортировка: {mode}',
   'empty.fav': 'Здесь будут избранные заметки. Отметь заметку звёздочкой ☆ рядом с заголовком или через «⋮ → В избранное»',
   'empty.recent': 'Здесь появятся заметки, которые ты недавно открывал или менял',
+  'search.edited.empty': 'Заметка сохранена и больше не совпадает с запросом',
+  'search.edited.open': 'Открыть заметку',
   'empty.search': 'Ничего не нашлось. Попробуй другое слово или часть слова',
   'empty.search.scope': 'В выбранной области ничего не нашлось. Выбери «Везде», чтобы увидеть совпадения',
   'empty.search.tag': 'С этим тегом ничего не нашлось. Нажми на выбранный тег, чтобы снять фильтр',
@@ -457,6 +459,8 @@ window.STR = {
   'list.goto': 'в разделе →',
   'btn.delete': 'Удалить',
   'trash.empty': 'Очистить корзину',
+  'trash.restore.selected': 'Восстановить выбранные',
+  'trash.restore.selected.ask': 'Восстановить {n} {n|заметку|заметки|заметок}?',
   'trash.restore': 'Восстановить',
   'trash.search': 'Поиск в корзине: «{q}»',
   'trash.working': 'Сохраняем…',
@@ -801,6 +805,8 @@ window.STR = {
   'ed.draft.this': 'Есть несохранённый черновик этой заметки от {time}',
   'ed.draft.new': 'Есть несохранённый черновик новой заметки от {time}',
   'ed.sec.none': 'Без раздела',
+  'ed.sec.unavailable': 'Раздел недоступен',
+  'ed.sec.unavailable.pick': 'Исходный раздел недоступен. Выбери другой раздел или сохрани заметку без раздела',
   'ed.sec.live': 'Перенести заметку можно из списка заметок',
   'ed.tags.ph': 'работа идеи',
   'ed.ref': 'Не тренировать: заметка остаётся в разделе, но не попадает в тренировку',
@@ -3622,7 +3628,8 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .dbg-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.dbg-row .btn{font-size:13px}.dbg-tog{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}.dbg-tog input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent)}.dbg-tog small{display:block;color:var(--muted)}.dbg-lim{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.dbg-lim input{width:84px;font:inherit;padding:6px 8px;border-radius:var(--rad-m);border:1px solid var(--line-strong);background:var(--raised);color:inherit}.dbg-now{background:var(--accent-soft);border-radius:var(--rad-m);padding:8px 10px;font-size:14px}
 .ver-sheet{max-width:1000px;height:min(760px,calc(100vh - 48px));overflow:hidden}
 .ver-head{padding:14px 16px;border-bottom:1px solid var(--line)}
-.ver-body{display:grid;grid-template-columns:240px 1fr;min-height:0;flex:1}
+.ver-body{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:0;flex:1}
+.ver-body.is-empty{grid-template-columns:1fr}.ver-body.is-empty .ver-list{border-right:0}.ver-body.is-empty .ver-view{display:none}
 .ver-list{border-right:1px solid var(--line);overflow:auto;padding:8px}.ver-list .day{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 8px 4px}
 .ver-list button{align-items:baseline;flex-wrap:wrap}.ver-list button .t{font-variant-numeric:tabular-nums;font-weight:500}.ver-list button .r{color:var(--muted);font-size:13px}
 .ver-list button.locked{color:var(--muted)}.ver-list .empty,.ver-list .ver-more{color:var(--muted);font-size:13px;padding:8px 10px;line-height:1.45}
@@ -3630,7 +3637,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .ver-diff{font:14px/1.6 var(--f-mono);white-space:pre-wrap;word-break:break-word;border:1px solid var(--line);border-radius:var(--rad-l);padding:10px 12px;background:var(--raised)}
 .ver-diff .l{display:block;padding:0 6px;border-radius:var(--rad-xs)}.ver-diff .l.add{background:color-mix(in srgb,var(--diff-add) 16%,transparent)}.ver-diff .l.del{background:color-mix(in srgb,var(--diff-del) 14%,transparent);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--diff-del) 60%,transparent)}
 .ver-diff ins{background:color-mix(in srgb,var(--diff-add) 30%,transparent);text-decoration:none;border-radius:3px}.ver-diff del{background:color-mix(in srgb,var(--diff-del) 28%,transparent);border-radius:3px}.ver-diff .skip{display:block;color:var(--muted);font-family:var(--f-body);font-size:13px;padding:2px 6px}
-.ver-title{font-size:14px}.ver-title del{color:var(--muted)}.ver-head #ver-back{display:none}
+.ver-title,.ver-h1{overflow-wrap:anywhere}.ver-title{font-size:14px}.ver-title del{color:var(--muted)}.ver-head #ver-back{display:none}
 @media (max-width:700px){.ver-sheet{height:calc(100vh - 32px)}.ver-body{grid-template-columns:1fr}.ver-list{border-right:0}.ver-view{display:none}.ver-sheet.show-view .ver-list{display:none}.ver-sheet.show-view .ver-view{display:flex}.ver-sheet.show-view #ver-back{display:grid}.ver-head button,.ver-view button{min-height:44px}}
 .help-sheet.share-sheet{max-width:480px;padding:20px 20px 16px;gap:12px;margin-top:min(12vh,120px)}.share-sheet h2{margin:0;font:600 19px/1.3 var(--f-display)}
 .share-tog{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer}.share-tog input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
@@ -4963,7 +4970,7 @@ button.home-train{display:flex;align-items:center;gap:14px;padding:16px;border-r
 .tl-ico{display:inline-flex}
 .ntile{gap:6px}
 .ntile .tl-name.nt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;font-size:15px}
-.trash-tile{cursor:default}.trash-tile [data-trash-open]{display:flex;flex-direction:column;gap:6px;flex:1;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;min-height:44px}.trash-tile .tl-name.nt{padding-right:0}
+.trash-tile{cursor:default}.trash-tile [data-trash-open]{display:flex;flex-direction:column;gap:6px;flex:1;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;min-height:44px}.trash-tile .tl-name.nt{padding-right:0}.trash-tile [aria-pressed] .tl-name.nt{padding-right:24px}
 .ntile .pin{color:var(--star)}
 .tl-text{font-size:13px;color:var(--muted);line-height:1.35;max-height:4.05em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .tl-preview-block,.tl-preview-quote,.tl-preview-heading,.tl-preview-list,.tl-preview-code{display:block}
@@ -6165,12 +6172,18 @@ function trashNoteActions(n, css) {
   if (!S.canWrite || !canEditIn(spaceOfNote(n))) return '';
   return `<div class="${css}"><button type="button" class="btn" data-restore="${esc(n.id)}">${tt('trash.restore')}</button>${canPurge(n) ? `<button type="button" class="btn danger" data-purge="${esc(n.id)}">${tt('trash.purge')}</button>` : ''}</div>`;
 }
+function trashSelectionAttrs(n) {
+  return S.select ? ` aria-pressed="${S.select.has(n.id)}"${trashSelectable(n) ? '' : ' disabled'}` : '';
+}
+function trashSelectionMark(n, css) {
+  return S.select ? `<span class="${css}" aria-hidden="true">${css === 'selbox' && S.select.has(n.id) ? '✓' : ''}</span>` : '';
+}
 function trashNoteTile(n) {
-  return `<div class="tile ntile trash-tile" data-note="${esc(n.id)}"${scAttr(n.section)}>
-    <button type="button" data-trash-open="${esc(n.id)}" aria-current="${S.noteId === n.id}">
+  return `<div class="tile ntile trash-tile${S.select?.has(n.id) ? ' picked' : ''}" data-note="${esc(n.id)}"${scAttr(n.section)}>
+    <button type="button" data-trash-open="${esc(n.id)}" aria-current="${S.noteId === n.id}"${trashSelectionAttrs(n)}>${trashSelectionMark(n, 'tl-check')}
       <span class="tl-name nt">${esc(noteTitle(n))}</span><span class="tl-text">${tilePreview(n.body)}</span>
       <span class="tl-meta"><span class="pill">${esc(trashSectionLabel(n))}</span><span class="hint">${tt('trash.left', { n: daysLeft(n) })}</span></span>
-    </button>${trashNoteActions(n, 'tl-acts')}</div>`;
+    </button>${S.select ? '' : trashNoteActions(n, 'tl-acts')}</div>`;
 }
 function renderTrashOperations(ids) {
   if (S.mode !== 'lib') return;
@@ -6324,7 +6337,48 @@ function trashBranchCards(branches) {
     </div>`;
   }).join('');
 }
+function trashSelectable(note) {
+  return S.canWrite && !!note && canEditIn(spaceOfNote(note)) && !trashNoteBusy(note.id);
+}
+function askRestoreSelected(anchor) {
+  const targets = [...S.select].filter(id => trashSelectable(S.trash.get(id)));
+  if (!targets.length || $('#trash-restore-dialog')) return;
+  const destinations = new Map(), uid = S.uid;
+  for (const id of targets) {
+    const section = trashDestination(S.trash.get(id));
+    const key = section?.id || '';
+    const group = destinations.get(key) || {label: S.sections.has(key) ? secPath(key) : section?.title || VIRTUAL.all, count: 0};
+    group.count++;
+    destinations.set(key, group);
+  }
+  const dialog = actionDialog({
+    id: 'trash-restore-dialog',
+    titleId: 'trash-restore-title',
+    title: tt('trash.restore.selected.ask', {n: targets.length}),
+    description: `<ul class="bulk-sections">${[...destinations.values()].map(({label, count}) => `<li>${esc(label)} · ${count}</li>`).join('')}</ul>`,
+    actions: `<button class="btn" value="cancel" autofocus>${tt('btn.cancel')}</button>
+      <button class="btn primary" value="restore">${tt('trash.restore')}</button>`
+  });
+  const restoreFocus = () => {
+    if (S.section !== 'trash' || !S.select) return;
+    (anchor.isConnected && !anchor.disabled ? anchor : $('#bulkbar [data-bulk="restore"]:enabled, #bulkbar [data-bulk="done"]'))?.focus({preventScroll: true});
+  };
+  dialog.addEventListener('keydown', e => e.stopPropagation());
+  dialog.addEventListener('close', async () => {
+    dialog.remove();
+    restoreFocus();
+    if (dialog.returnValue !== 'restore' || S.uid !== uid || !S.canWrite || S.section !== 'trash' || !S.select) return;
+    await restoreNotes(targets);
+    if (uid === S.uid && S.section === 'trash' && document.activeElement?.dataset.bulk === 'done') {
+      $('#bulkbar [data-bulk="restore"]:enabled')?.focus({preventScroll: true});
+    }
+  }, {once: true});
+  document.body.append(dialog);
+  dialog.showModal();
+  guardCheck();
+}
 function trashTools(list, branches = []) {
+  if (S.select) return '';
   const shared = list.some(n => spaceOfNote(n));
   const clear = S.canWrite && (list.some(canPurge) || branches.length) ? `<button class="btn" id="trash-empty">${tt('trash.empty')}</button>` : '';
   return `<div class="trash-tools"><span>${tt(branches.length ? 'trash.info.branches' : 'trash.info', { n: TRASH_DAYS })}${shared ? '. ' + tt('trash.info.shared') : ''}</span><span class="spacer"></span>${clear}</div>`;
@@ -8857,13 +8911,15 @@ window.addEventListener('resize', fitModes); fitModes();
 if (window.ResizeObserver) new ResizeObserver(fitModes).observe(document.querySelector('.top'));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitModes);
 
-let toastT;
+let toastT, dismissCurrentToast;
 function toast(msg, action) {
   const t = $('#toast');
   t.innerHTML = esc(window.withoutFinalPeriod(msg)) + (action ? ` <button class="toast-act" type="button">${esc(action.label)}</button>` : '');
   t.classList.toggle('has-act', !!action); t.classList.add('on');
   const button = t.querySelector('.toast-act');
   const hide = () => {
+    if (dismissCurrentToast !== hide) return;
+    dismissCurrentToast = null;
     clearTimeout(toastT);
     const wasFocused = button && document.activeElement === button;
     t.classList.remove('on', 'has-act');
@@ -8877,7 +8933,10 @@ function toast(msg, action) {
     button.onclick = () => { hide(); action.fn(); };
     if (action.focus) button.focus({ preventScroll: true });
   }
-  clearTimeout(toastT); toastT = setTimeout(hide, action ? 6000 : 2200);
+  clearTimeout(toastT);
+  dismissCurrentToast = hide;
+  toastT = setTimeout(hide, action ? 6000 : 2200);
+  return hide;
 }
 async function setRef(id, val, undoable) {
   const n = S.notes.get(id);
@@ -9472,7 +9531,18 @@ function keepTileScroll(fn, back) {
   put(); requestAnimationFrame(put);
 }
 function selectSection(id, back) { keepTileScroll(() => selectSectionNow(id), back); }
-function selectSectionNow(id) { S.tileLimit = 0; if (!isVirtual(id)) { revealFolder(id); store.set('lastFolder', id); } S.section = id; S.tag = null; store.set('section', id); if (S.q) { S.q = ''; $('#q').value = ''; } renderRail(); renderList(); if (S.article) renderReader(true); histSync(); }
+function selectSectionNow(id) {
+  if (id !== S.section && (id === 'trash' || S.section === 'trash') && S.select) updateSelectMode(false);
+  S.tileLimit = 0;
+  if (!isVirtual(id)) { revealFolder(id); store.set('lastFolder', id); }
+  S.section = id;
+  S.tag = null;
+  store.set('section', id);
+  if (S.q) { S.q = ''; $('#q').value = ''; }
+  renderRail(); renderList();
+  if (S.article) renderReader(true);
+  histSync();
+}
 
 function currentList(tag = S.tag, sectionScope = false) {
   const inTrash = S.section === 'trash';
@@ -9513,7 +9583,18 @@ function emptyLibraryText(fallback = tt('home.empty')) {
     default: return fallback;
   }
 }
+let searchEditFeedback = null;
+const searchContext = () => JSON.stringify([S.uid, S.q, S.section, S.searchHere, S.tag]);
+function searchEditCandidate(id) {
+  if (!id || !S.q.trim() || S.section === 'trash') return null;
+  const {list} = currentList();
+  return list.length === 1 && list[0].id === id ? {id, context: searchContext()} : null;
+}
+function showSearchEditFeedback(candidate) {
+  if (candidate?.context === searchContext() && S.notes.has(candidate.id) && !currentList().list.length) searchEditFeedback = candidate;
+}
 function searchEmptyText(cl) {
+  if (searchEditFeedback) return tt('search.edited.empty');
   if (cl.scope && S.searchHere && cl.allN) return tt('empty.search.scope');
   if (cl.canClearTag) return tt('empty.search.tag');
   return tt('empty.search');
@@ -9570,7 +9651,13 @@ function tileNoteOrder(list) {
 }
 const homeShown = () => (homeOn() || deskTiles()) && S.mode === 'lib' && !S.q && (isVirtual(S.section) || S.sections.has(S.section));
 function goHome() { keepTileScroll(goHomeNow); }
-function goHomeNow() { S.tileLimit = 0; S.section = 'all'; S.tag = null; store.set('section', 'all'); $('#lib').classList.remove('reading'); renderRail(); renderList(); histSync(); window.scrollTo(0, 0); }
+function goHomeNow() {
+  if (S.section === 'trash' && S.select) updateSelectMode(false);
+  S.tileLimit = 0;
+  S.section = 'all'; S.tag = null; store.set('section', 'all');
+  $('#lib').classList.remove('reading');
+  renderRail(); renderList(); histSync(); window.scrollTo(0, 0);
+}
 // уровень главной: верхние разделы; если наверху один раздел с подразделами (как «Android-шпаргалка») — его подразделы (и его заметки)
 // главная плиток — всегда верхний уровень разделов (14.11: раньше при единственном корневом разделе с подразделами главная сразу показывала
 // его содержимое — раздел пропадал, подраздел выглядел корневым, выхода в раздел не было). Одинаково в ReteNote и MyNotes
@@ -9713,7 +9800,7 @@ function renderHome(cl) {
   // закреплённые разделы и плашка тренировки — внутри прокручиваемой области, над плитками (иначе на телефоне съедают экран); кнопки списка остаются над ними (08.11)
   const topHtml = (atHome && !desk ? `${trainBarHtml(total, a)}${homeLinksHtml(false)}` : '')
     + (!atHome && !virt && sid && trainBarOn() && isTrainFolder(sid) && !S.q ? secHeroHtml(sid) : '');
-  const trashHead = trash ? trashTools(all, branches) + trashBranchCards(branches) : '';
+  const trashHead = trash ? trashTools(all, branches) + (sel ? '' : trashBranchCards(branches)) : '';
   setListContent(`<div class="home">
     ${first ? firstNoteHtml() : ''}
     ${topHtml ? `<div class="home-top in-items">${topHtml}</div>` : ''}
@@ -9788,6 +9875,7 @@ function renderList() {
   const tagsInSection = !S.q ? allTags(currentList(null, true).list) : [];
   if (S.tag && !S.q && S.loaded.sections && (S.section !== 'fav' || S.loaded.settings) && !tagsInSection.some(([tag]) => tag === S.tag)) S.tag = null;
   const cl = currentList(); const { list, terms, title } = cl;
+  if (searchEditFeedback && (searchEditFeedback.context !== searchContext() || !S.notes.has(searchEditFeedback.id) || list.length)) searchEditFeedback = null;
   const emptySearch = terms && !list.length ? searchEmptyText(cl) : '';
   const emptyStatus = $('#search-empty-status');
   if (emptyStatus.textContent !== emptySearch) emptyStatus.textContent = emptySearch;
@@ -9809,13 +9897,15 @@ function renderList() {
   }
   const sortable = !terms && S.section !== 'trash' && S.section !== 'recent';
   const sb = $('#sort-btn'); if (sb) { sb.hidden = !sortable; const m = sortMode(S.section); sb.setAttribute('aria-pressed', String(sortable && m !== 'manual')); sb.title = tt('sort.current', { mode: (SORTS.find(x => x[0] === m) || SORTS[0])[1].toLowerCase() }); }
-  $('#select-btn').hidden = S.section === 'trash';
+  $('#select-btn').hidden = S.section === 'trash' && (!S.canWrite || !S.select && ![...S.trash.values()].some(trashSelectable));
   if (hv) { renderSecHero(true); renderHome(cl); return; }
   if (S.section === 'trash') { renderTrashList(cl); return; }
   if (!list.length) {
     renderBulkBar([]);
     const fallback = S.notes.size ? tt('empty.section') : window.NOTES_STANDALONE ? tt('empty.all.import') : tt('empty.all');
-    setListContent(!terms && firstNoteAction() ? firstNoteHtml() : `<div class="empty-state">${emptySearch || emptyLibraryText(fallback)}</div>`);
+    setListContent(searchEditFeedback
+      ? `<div class="empty-state compact"><p>${emptySearch}</p><button class="btn" type="button" id="search-edited-open">${tt('search.edited.open')}</button></div>`
+      : !terms && firstNoteAction() ? firstNoteHtml() : `<div class="empty-state">${emptySearch || emptyLibraryText(fallback)}</div>`);
     return;
   }
   const grouped = !terms && !S.tag && !isVirtual(S.section) && hasKids(S.section) && sortMode(S.section) === 'manual';
@@ -9873,17 +9963,18 @@ function listRow(id) {
 }
 function renderTrashList(cl) {
   const {list, terms} = cl;
-  renderBulkBar([]);
-  const branches = S.tag || terms ? [] : visibleTrashBranches();
+  renderBulkBar(list);
+  const branches = S.select || S.tag || terms ? [] : visibleTrashBranches();
   $('#list-count').textContent = list.length + branches.length;
   setListContent(trashTools(list, branches) + trashBranchCards(branches) + (list.length ? list.map(n => `
-    <div class="row-item" data-id="${esc(n.id)}">
-      <button class="item" data-id="${esc(n.id)}" aria-current="${n.id === S.noteId}">
+    <div class="row-item${S.select ? ' selecting' : ''}${S.select?.has(n.id) ? ' selected' : ''}" data-id="${esc(n.id)}">
+      ${trashSelectionMark(n, 'selbox')}
+      <button class="item" data-id="${esc(n.id)}" aria-current="${n.id === S.noteId}"${trashSelectionAttrs(n)}>
         <span class="t">${hl(noteTitle(n), terms)}</span>
         ${terms ? `<span class="snip">${snippet(n, terms)}</span>` : ''}
         <span class="meta"><span class="pill">${esc(trashSectionLabel(n))}</span>${n.deletedBy && spaceOfNote(n) ? `<span class="hint">${tt('trash.deleted.by', { name: esc(personName(n.deletedBy) || tt('trash.member')) })}</span>` : ''}<span class="hint">${tt('trash.left', { n: daysLeft(n) })}</span></span>
       </button>
-      ${trashNoteActions(n, 'tr-acts')}
+      ${S.select ? '' : trashNoteActions(n, 'tr-acts')}
     </div>`).join('') : branches.length ? '' : `<div class="empty-state">${terms ? searchEmptyText(cl) : tt('trash.none')}</div>`));
 }
 $('#items').addEventListener('click', e => {
@@ -9897,7 +9988,12 @@ $('#items').addEventListener('click', e => {
     return;
   }
   const tile = e.target.closest('[data-trash-open]');
-  if (tile) { e.stopPropagation(); openNote(tile.dataset.trashOpen); focusReadingPoint(); return; }
+  if (tile) {
+    e.stopPropagation();
+    if (S.select) toggleSelect(tile.dataset.trashOpen, e.shiftKey, tile);
+    else { openNote(tile.dataset.trashOpen); focusReadingPoint(); }
+    return;
+  }
   const r = e.target.closest('[data-restore]'); if (r) { e.stopPropagation(); restoreNotes([r.dataset.restore]); return; }
   const p = e.target.closest('[data-purge]');
   if (p) { e.stopPropagation(); askPurge([p.dataset.purge], p); return; }
@@ -12885,9 +12981,10 @@ function bulkEditable(ids) {
 let bulkSaving = null;
 function toggleSelect(id, range, trigger) {
   if (!S.select) return;
-  if (bulkSaving) return;
+  const trash = S.section === 'trash';
+  if (bulkSaving || trash && !trashSelectable(S.trash.get(id))) return;
   const focused = document.activeElement === trigger;
-  const list = range && S.selAnchor ? currentList().list.map(n => n.id) : [];
+  const list = range && S.selAnchor ? currentList().list.filter(n => !trash || trashSelectable(n)).map(n => n.id) : [];
   const a = list.indexOf(S.selAnchor), b = list.indexOf(id);
   if (a >= 0 && b >= 0) {
     for (let i = Math.min(a, b); i <= Math.max(a, b); i++) S.select.add(list[i]);
@@ -12898,13 +12995,17 @@ function toggleSelect(id, range, trigger) {
   renderList();
   if (focused && !trigger.isConnected) {
     const key = CSS.escape(id);
-    $(`#items .item[data-id="${key}"], #items .ntile[data-note="${key}"]`)?.focus({ preventScroll: true });
+    $(`#items .item[data-id="${key}"], #items button.ntile[data-note="${key}"], #items [data-trash-open="${key}"]`)?.focus({ preventScroll: true });
   }
 }
-function setSelectMode(on) {
+function updateSelectMode(on) {
   S.select = on ? new Set() : null; S.selAnchor = null;
   $('#select-btn').setAttribute('aria-pressed', String(!!on));
-  closeMenu(); renderList();
+  closeMenu();
+}
+function setSelectMode(on) {
+  updateSelectMode(on);
+  renderList();
   if (!on) $('#select-btn').focus({ preventScroll: true });
 }
 $('#select-btn').addEventListener('click', () => { if (!bulkSaving) setSelectMode(!S.select); });
@@ -12912,22 +13013,26 @@ document.addEventListener('keydown', e => { if (S.select && !bulkSaving && e.key
 function renderBulkBar(list) {
   const bar = $('#bulkbar'); if (!bar) return;
   if (!S.select) { bar.hidden = true; bar.innerHTML = ''; return; }
-  for (const id of S.select) if (!S.notes.has(id) && !trashingNotes.has(id)) S.select.delete(id);
+  const trash = S.section === 'trash', notes = trash ? S.trash : S.notes;
+  for (const id of S.select) if (!notes.has(id) && (trash || !trashingNotes.has(id))) S.select.delete(id);
   const n = S.select.size;
-  if (S.selAnchor && !S.notes.has(S.selAnchor)) S.selAnchor = null;
-  const canEdit = [...S.select].some(id => S.notes.has(id) && canEditIn(spaceOfNote(S.notes.get(id))));
+  if (S.selAnchor && !notes.has(S.selAnchor)) S.selAnchor = null;
+  const canEdit = [...S.select].some(id => trash ? trashSelectable(notes.get(id)) : notes.has(id) && canEditIn(spaceOfNote(notes.get(id))));
+  const selectable = trash ? list.filter(trashSelectable) : list;
+  const visibleSelectable = selectable.filter(note => S.select.has(note.id)).length;
   const visible = list.reduce((count, note) => count + Number(S.select.has(note.id)), 0);
   const hidden = n - visible;
   const focused = bar.contains(document.activeElement) && document.activeElement.dataset.bulk;
   bar.hidden = false;
   const html = bulkSaving ? `<span class="bcount" role="status" tabindex="-1">${bulkSaving}</span>` : `<span class="bcount" aria-live="polite">${n ? tt('bulk.n', { n }) : tt('bulk.none')}${hidden ? ` · ${tt('bulk.hidden', { n: hidden })}` : ''}</span>
-    <button class="btn" data-bulk="all" ${list.length ? '' : 'disabled'}>${tt(visible === list.length && visible ? 'bulk.visible.clear' : 'bulk.visible.all')}</button>
+    <button class="btn" data-bulk="all" ${selectable.length ? '' : 'disabled'}>${tt(visibleSelectable && visibleSelectable === selectable.length ? 'bulk.visible.clear' : 'bulk.visible.all')}</button>
     ${hidden ? `<button class="btn" data-bulk="clear-hidden">${tt('bulk.hidden.clear')}</button>` : ''}
+    ${trash ? `<button class="btn primary" data-bulk="restore" ${canEdit ? '' : 'disabled'}>${tt('trash.restore.selected')}</button>` : `
     <button class="btn" data-bulk="tags" ${canEdit ? '' : 'disabled'}>${tt('bulk.tags.btn')}</button>
     <button class="btn" data-bulk="move" ${canEdit ? '' : 'disabled'}>${tt('bulk.move.btn')}</button>
     <button class="btn" data-bulk="train" ${canEdit ? '' : 'disabled'}>${tt('nav.train')}</button>
-    <button class="btn danger" data-bulk="del" ${n ? '' : 'disabled'}>${tt('btn.delete')}</button>
-    <button class="btn primary" data-bulk="done">${tt('btn.done')}</button>`;
+    <button class="btn danger" data-bulk="del" ${n ? '' : 'disabled'}>${tt('btn.delete')}</button>`}
+    <button class="btn ${trash ? '' : 'primary'}" data-bulk="done">${tt('btn.done')}</button>`;
   if (bar.dataset.markup === html && bar.firstChild) return;
   bar.dataset.markup = html;
   bar.innerHTML = html;
@@ -12937,14 +13042,16 @@ $('#bulkbar').addEventListener('click', e => {
   const b = e.target.closest('[data-bulk]'); if (!b || b.disabled || bulkSaving) return;
   const k = b.dataset.bulk;
   if (k === 'done') { setSelectMode(false); return; }
+  if (k === 'restore' && S.section === 'trash') { askRestoreSelected(b); return; }
   if (k === 'all' || k === 'clear-hidden') {
     const list = currentList().list;
     if (k === 'clear-hidden') {
       const shown = new Set(list.map(note => note.id));
       for (const id of S.select) if (!shown.has(id)) S.select.delete(id);
     } else {
-      const all = list.every(note => S.select.has(note.id));
-      for (const note of list) {
+      const eligible = S.section === 'trash' ? list.filter(trashSelectable) : list;
+      const all = eligible.every(note => S.select.has(note.id));
+      for (const note of eligible) {
         if (all) S.select.delete(note.id); else S.select.add(note.id);
       }
     }
@@ -13753,6 +13860,7 @@ async function saveRename() {
   R.index = Math.max(0, currentList().list.findIndex(note => note.id === R.id));
   renderList();
   const patch = { title, updated: new Date().toISOString() };
+  const candidate = searchEditCandidate(R.id);
   const ok = await write(() => S.db.collection('notes').doc(R.id).update(patch), tt('note.renamed'));
   R.saving = false;
   if (R !== S.renaming) return;
@@ -13761,10 +13869,16 @@ async function saveRename() {
   }
   const current = S.notes.get(R.id);
   if (current) Object.assign(current, patch);
+  showSearchEditFeedback(candidate);
   cancelRename(R);
   if (S.noteId === R.id && !S.editing) renderReader();
 }
 $('#items').addEventListener('click', e => {
+  if (e.target.closest('#search-edited-open') && searchEditFeedback) {
+    openNote(searchEditFeedback.id);
+    focusReadingPoint();
+    return;
+  }
   const badge = e.target.closest('[data-share-note]');
   if (badge) { openShare('note', badge.dataset.shareNote, badge); return; }
   const m = e.target.closest('[data-more]');
@@ -13805,9 +13919,13 @@ function editTitleInReader(id) {
     if (!save || title === n.title) { renderReader(); focusReadingPoint(); return; }
     ta.readOnly = true;
     const patch = { title, updated: new Date().toISOString() };
+    const candidate = searchEditCandidate(id);
     const ok = await write(() => S.db.collection('notes').doc(id).update(patch), tt('note.renamed'));
     if (!ok && ta.isConnected) { done = false; ta.readOnly = false; ta.focus(); return; }
-    if (ok && S.notes.has(id)) Object.assign(S.notes.get(id), patch);
+    if (ok && S.notes.has(id)) {
+      Object.assign(S.notes.get(id), patch);
+      showSearchEditFeedback(candidate);
+    }
     renderList();
     if (S.noteId === id && !S.editing) { renderReader(); focusReadingPoint(); }
   };
@@ -15192,7 +15310,7 @@ function focusListNote(id, index) {
     const item = target.getBoundingClientRect(), viewport = box.getBoundingClientRect();
     if (item.top < viewport.top || item.bottom > viewport.bottom) scrollWithin(box, target);
   } else {
-    target = $('#q').getClientRects().length ? $('#q') : $('#search-btn');
+    target = $('#search-edited-open') || ($('#q').getClientRects().length ? $('#q') : $('#search-btn'));
   }
   target?.focus({ preventScroll: true });
 }
@@ -15828,7 +15946,9 @@ function templateUntouched(editor) {
 }
 const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exactAnswer') ? draft.exactAnswer : note?.exactAnswer);
 function applyEditorDraft(editor, draft, note) {
-  Object.assign(editor.draft, { title: draft.title, section: draft.section === '' || S.sections.has(draft.section) ? draft.section : editor.draft.section,
+  const section = typeof draft.section === 'string' && (editor.restoredDraft || !draft.section || S.sections.has(draft.section))
+    ? draft.section : editor.draft.section;
+  Object.assign(editor.draft, { title: draft.title, section,
     tags: draft.tags || [], ref: !!draft.ref, body: draft.body, exactAnswer: draftExact(draft, note) });
   if (!editor.id && draft.templateId) {
     editor.fromTemplate = true;
@@ -17576,6 +17696,8 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
     if (resume || direct) {
       const dr = entry.draft;
       E.newDraftKey = entry.key;
+      E.reloadedDraft = entry.reloaded;
+      E.restoredDraft = !!resume && !dr.templateId && !dr.trainingCard;
       applyEditorDraft(E, dr);
     } else {
       E.draftOffer = entry.draft;
@@ -18166,11 +18288,20 @@ const notepadHeading = notepadIntro?.querySelector('h1');
 function renderEditor(box) {
   const E = S.editing, d = E.draft;
   const writableSections = E.fromTemplate ? new Set([...S.sections.keys()].filter(id => canEditIn(spaceOfSection(id)))) : E.cardSections;
+  const sectionUnavailable = () => E.restoredDraft && !E.id && d.section && !S.sections.has(d.section);
+  const sectionOptions = () => {
+    if (E.dailyId && !E.id) return dailySectionOptions(d.section);
+    const missing = sectionUnavailable();
+    const previous = missing ? `<option value="${esc(d.section)}" selected disabled>${tt('ed.sec.unavailable')}</option>` : '';
+    const withoutSection = !d.section || missing ? `<option value="">${tt('ed.sec.none')}</option>` : '';
+    return previous + withoutSection + folderOptions(d.section, null, writableSections);
+  };
+  let options = sectionOptions();
   E.exactOpen ??= !!d.exactAnswer;
   box.dataset.artSig = '';
   const markup = `
     <div class="editor-head">
-      ${flowButton('back', 'id="back"', 'editor-back')}
+      ${flowButton('back', 'id="back"', E.reloadedDraft && !E.id ? '' : 'editor-back')}
       <div class="eyebrow">${tt(E.live ? 'ed.live' : E.id ? 'ed.editing' : 'ed.new')}</div>
       ${guestBrandHome() ? `<a class="editor-home" href="/?home" target="_blank" rel="noopener">${tt('help.about.retenote')}</a>` : ''}
     </div>
@@ -18182,7 +18313,7 @@ function renderEditor(box) {
         <button class="btn ed-meta-toggle" id="ed-meta-toggle" type="button" aria-expanded="${!!E.metaOpen}" aria-controls="ed-meta-fields"><span class="ed-meta-summary" id="ed-meta-summary"></span>${CH_R}</button>
         <div class="ed-meta-fields" id="ed-meta-fields">
           <div class="grid2">
-            <div class="field"><label for="ed-sec">${tt('ed.sec')}</label><select id="ed-sec" ${E.live ? `disabled title="${tt('ed.sec.live')}"` : ''}>${E.dailyId && !E.id ? dailySectionOptions(d.section) : (!d.section ? `<option value="">${tt('ed.sec.none')}</option>` : '') + folderOptions(d.section, null, writableSections)}</select></div>
+            <div class="field"><label for="ed-sec">${tt('ed.sec')}</label><select id="ed-sec" ${E.live ? `disabled title="${tt('ed.sec.live')}"` : ''}>${options}</select></div>
             <div class="field"><label for="ed-tags">${tt('ed.tags')}</label><input id="ed-tags" value="${esc(d.tags.join(' '))}" placeholder="${tt('ed.tags.ph')}" list="tag-list"><datalist id="tag-list">${allTags().map(([t]) => `<option value="${esc(t)}">`).join('')}</datalist></div>
           </div>
           <label class="check" id="ed-ref-wrap" hidden><input type="checkbox" id="ed-ref" ${d.ref ? 'checked' : ''}><span>${tt('ed.ref')}</span></label>
@@ -18286,6 +18417,14 @@ function renderEditor(box) {
   };
   refreshMeta();
   sectionField.addEventListener('change', refreshMeta);
+  if (E.restoredDraft) E.refreshDraftSections = () => {
+    d.section = sectionField.value;
+    const updated = sectionOptions();
+    if (updated === options) return;
+    options = updated;
+    sectionField.innerHTML = options;
+    refreshMeta();
+  };
   tagsField.addEventListener('input', refreshMeta);
   metaToggle.onclick = () => { E.metaOpen = !E.metaOpen; metaToggle.setAttribute('aria-expanded', String(E.metaOpen)); };
   if (E.live) {
@@ -18361,7 +18500,14 @@ function renderEditor(box) {
     await trashNotes([E.id], true, E.warnDeleteLinks);
   });
   const form = $('#ed');
+  const leaveReloadedDraft = () => {
+    sync();
+    if (saveDraft(E) === false) { toast(tt('store.failed')); return; }
+    closeEditor();
+    ($('#home-template') || $('#template-new'))?.focus({preventScroll: true});
+  };
   const finishEditor = () => {
+    if (E.reloadedDraft && !E.id) { leaveReloadedDraft(); return; }
     sync();
     if (templateUntouched(E)) discardEditor();
     else if (E.clipId || (!E.id && (E.dailyId || E.cardSections))) { saveDraft(E); closeEditor(); }
@@ -18370,6 +18516,7 @@ function renderEditor(box) {
   };
   $('#back').onclick = () => {
     if (E.saving) return;
+    if (E.reloadedDraft && !E.id) { leaveReloadedDraft(); return; }
     if (E.fromDaily || E.returnToTraining || ((!E.id) && (E.fromTemplate || E.fromFile || E.cardSections))) { finishEditor(); return; }
     if ($('#lib').classList.contains('wide-edit')) { sync(); E.tab = 'edit'; renderReader(); }
     else { document.activeElement?.blur?.(); $('#lib').classList.remove('reading'); syncEditingClass(); }
@@ -18437,6 +18584,12 @@ function renderEditor(box) {
     const anchor = saveAnchor || (E.id ? editorAnchor(E) || E.matchAnchor : null);
     saveAnchor = null;
     sync();
+    if (sectionUnavailable()) {
+      if (!E.metaOpen) metaToggle.click();
+      sectionField.focus({preventScroll: true});
+      toast(tt('ed.sec.unavailable.pick'));
+      return;
+    }
     if (!E.live) setSaving(true);
     try { await saveEditor(anchor); }
     finally { if (!E.live) E.setSaving(false); }
@@ -18485,6 +18638,7 @@ function renderEditor(box) {
       return;
     }
     sync();
+    const candidate = searchEditCandidate(E.id);
     if (E.live) {   // совместная правка: всё уже у сервера — досылаем последнее и выходим
       const A = anchor, id = E.id;
       if (exactKey(d.exactAnswer) !== exactKey(E.base.exactAnswer)) {
@@ -18498,9 +18652,10 @@ function renderEditor(box) {
         } finally { setSaving(false); }
         const note = S.notes.get(id); if (note) note.exactAnswer = d.exactAnswer;
       }
-      await liveFinish(E);
+      const saved = await liveFinish(E);
       if (S.editing !== E) return;
       const prev = S.notes.get(id); if (prev) S.notes.set(id, Object.assign({}, prev, { title: d.title || prev.title, body: d.body, tags: d.tags }));
+      if (saved) showSearchEditFeedback(candidate);
       S.editing = null; S.artJumpToCurrent = true; renderList();
       if (A && !S.article) { S.readAnchor = { ...A, id, matchAnchor: E.matchAnchor, focus: !E.leaving }; renderReader(); } else { if (S.article && !E.leaving) { S.artJumpToCurrent = true; S.artFocusEdit = id; } renderReader(true); }
       if (E.leaving) openNote(E.leaving.id, E.leaving.dir);
@@ -18557,7 +18712,7 @@ function renderEditor(box) {
       if (background) return background.save(id, value, {createOnly});
       const note = S.db.collection('notes').doc(id);
       return guestFirstSave ? note.set(value, {guestFirstSave: true}) : note.set(value);
-    }, background ? null : message);
+    }, background ? null : message, background ? msg => { E.dismissSaveError = toast(msg); } : undefined);
     // пока правил, заметку изменили на другом устройстве: правки в разных местах сливаем, в одних и тех же — наша версия копией рядом (02.11)
     let mergedMsg = null, copyOf = null;
     if (competingDaily) copyOf = {title: tt('sync.edit.copy', {title: d.title}), body: d.body, tags: d.tags};
@@ -18626,6 +18781,8 @@ function renderEditor(box) {
       if (write.err?.status === 403 && spaceOfSection(doc.section)) { if (await keepOwnCopy(doc)) { dropEditorDraft(E); S.editing = null; renderList(); renderReader(true); } }
       return;
     }
+    E.dismissSaveError?.();
+    E.dismissSaveError = null;
     if (wasNew && E.templateId) {
       const key = 'recentTemplates.' + S.uid;
       store.set(key, [E.templateId, ...store.get(key, []).filter(id => id !== E.templateId)].slice(0, 4));
@@ -18634,6 +18791,7 @@ function renderEditor(box) {
     E.base = editBase(doc);   // «Сохранить и остаться» (Ctrl+S): дальше сравниваем с только что сохранённым
     if (revived) { S.trash.delete(id); toast(tt('ed.revived', { title: doc.title }), { label: tt('btn.ok'), fn() {} }); updateBadge(); renderRail(); }
     S.notes.set(id, Object.assign({ id }, was || {}, doc));
+    showSearchEditFeedback(candidate);
     if (doc.body.includes('/api/retenote/voice/')) voiceQueueSoon();
     dropEditorDraft(E);
     S.noteId = id; store.set('note', id);
@@ -22134,6 +22292,28 @@ function verDay(s) {
   return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', ...(d.getFullYear() !== t.getFullYear() ? { year: 'numeric' } : {}) });
 }
 const pendingVersionRestores = new Map();
+const narrowHistory = matchMedia('(max-width:700px)');
+function syncHistoryLayout() {
+  const H = S.history;
+  if (!H) return;
+  const ov = $('#ver-ov');
+  const detail = narrowHistory.matches && H.sel;
+  $('#ver-title').textContent = tt(detail ? 'ver.detail' : 'note.history');
+  const focused = document.activeElement === document.body ? H.lastFocus : document.activeElement;
+  if (focused && ov.contains(focused) && !focused.getClientRects().length) {
+    const target = detail ? $('#ver-back')
+      : ov.querySelector('.ver-tabs [aria-pressed="true"], .ver-view [data-ver-retry]')
+        || versionButton(ov, H.sel) || $('#ver-close');
+    target.focus({preventScroll: true});
+  }
+  if (!narrowHistory.matches && !H.sel) chooseWideVersion(H);
+}
+function chooseWideVersion(H) {
+  const available = H.items?.filter(v => !v.locked);
+  const version = available?.find(v => v.id === H.lastVersion) || available?.[0];
+  if (version) pickVersion(version.id, version.id === H.lastVersion ? H.lastTop : 0);
+}
+narrowHistory.addEventListener('change', syncHistoryLayout);
 const versionButton = (root, id) => root.querySelector(`[data-ver="${CSS.escape(id || '')}"]`);
 const versionTagText = note => [...new Set(note?.tags || [])].sort().map(tag => '#' + tag).join('\n');
 const versionSnapshot = note => JSON.stringify([note?.title, note?.body, versionTagText(note), exactKey(note?.exactAnswer)]);
@@ -22146,7 +22326,11 @@ function showHistoryError(container, error, retry, focus) {
 function openHistory(noteId, anchor = document.activeElement, returnView) {
   const n = S.notes.get(noteId) || S.trash.get(noteId); if (!n || !window.NOTES_VERSIONS) return;
   let ov = $('#ver-ov');
-  if (!ov) { ov = document.createElement('div'); ov.id = 'ver-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
+  if (!ov) {
+    ov = document.createElement('div'); ov.id = 'ver-ov'; ov.className = 'help-overlay';
+    ov.addEventListener('focusin', event => { if (S.history) S.history.lastFocus = event.target; });
+    document.body.appendChild(ov);
+  }
   const H = S.history = { id: noteId, items: null, sel: null, tab: returnView?.tab || 'diff', data: null, requested: null };
   const close = (refocus = true) => {
     ov.hidden = true; ov.innerHTML = ''; S.history = null;
@@ -22164,8 +22348,12 @@ function openHistory(noteId, anchor = document.activeElement, returnView) {
   H.close = close;
   $('#ver-back').onclick = () => {
     const selected = H.sel;
+    const view = ov.querySelector('.ver-view');
+    H.lastTop = view.scrollTop;
     H.sel = H.data = null;
+    versionButton(ov, selected)?.setAttribute('aria-current', 'false');
     ov.querySelector('.ver-sheet').classList.remove('show-view');
+    view.replaceChildren();
     $('#ver-title').textContent = tt('note.history');
     (versionButton(ov, selected) || $('#ver-close')).focus({ preventScroll: true });
   };
@@ -22202,10 +22390,9 @@ async function loadHistory(H, desired, viewTop) {
       await pickVersion(selectedVersion.id, viewTop);
     } else if (H.sel && !items.some(v => v.id === H.sel && !v.locked)) {
       $('#ver-back').click();
-      $('#ver-ov .ver-view').replaceChildren();
-    } else if (firstLoad && innerWidth > 700 && !H.sel) {
-      const first = items.find(v => !v.locked);
-      if (first) pickVersion(first.id);
+      if (!narrowHistory.matches) chooseWideVersion(H);
+    } else if (firstLoad && !narrowHistory.matches && !H.sel) {
+      chooseWideVersion(H);
     }
   } catch (e) {
     if (!current()) return;
@@ -22226,8 +22413,13 @@ function historyBackOrClose() {
 }
 function renderHistory() {
   const H = S.history, ov = $('#ver-ov'); if (!H || !ov) return;
-  const list = ov.querySelector('.ver-list'), locked = H.items.filter(v => v.locked).length;
-  if (!H.items.length) { list.innerHTML = `<p class="empty-state compact start">${tt('ver.none')}</p>`; return; }
+  const list = ov.querySelector('.ver-list');
+  list.parentElement.classList.toggle('is-empty', !H.items.length);
+  if (!H.items.length) {
+    list.innerHTML = `<p class="empty-state compact">${tt('ver.none')}</p>`;
+    return;
+  }
+  const locked = H.items.filter(v => v.locked).length;
   let day = '', html = '';
   for (const v of H.items) {
     const d = verDay(v.created); if (d !== day) { html += `<div class="day">${esc(d)}</div>`; day = d; }
@@ -22258,10 +22450,10 @@ function versionListTime(items, version) {
 async function pickVersion(id, top) {
   const H = S.history, ov = $('#ver-ov'); if (!H || !ov) return;
   const request = H.request = {};
-  H.sel = id; H.data = null;
+  H.sel = H.lastVersion = id; H.data = null;
   ov.querySelectorAll('.ver-list [data-ver]').forEach(row => row.setAttribute('aria-current', row.dataset.ver === id));
   const view = ov.querySelector('.ver-view'); ov.querySelector('.ver-sheet').classList.add('show-view');
-  const narrow = matchMedia('(max-width:700px)').matches;
+  const narrow = narrowHistory.matches;
   const fromView = view.contains(document.activeElement);
   if (narrow) {
     $('#ver-title').textContent = tt('ver.detail');
@@ -22278,7 +22470,7 @@ async function pickVersion(id, top) {
   catch (e) {
     const focused = document.activeElement;
     if (S.history === H && H.sel === id && H.request === request) {
-      showHistoryError(view, e, () => pickVersion(id, top), focused === loading || (narrow && focused === $('#ver-back')));
+      showHistoryError(view, e, () => pickVersion(id, top), focused === loading || (narrowHistory.matches && focused === $('#ver-back')));
     }
     return;
   }
@@ -22823,18 +23015,18 @@ window.addEventListener('notes-sync', e => {
   for (const r of d.refused || []) keepOwnCopy(r.data || {});   // правка из очереди в общем разделе не принята по правам — копией себе
 });
 document.addEventListener('click', e => { if (e.target.closest?.('#sync-badge')) toast(SYNC.stale ? STALE_MSG : $('#sync-badge').title); });
-async function write(fn, okMsg) {
+async function write(fn, okMsg, notify = toast) {
   write.err = null;
-  if (!S.db) { toast(tt('store.none')); return false; }
-  try { await fn(); if (okMsg) toast(okMsg); return true; }
+  if (!S.db) { notify(tt('store.none')); return false; }
+  try { await fn(); if (okMsg) notify(okMsg); return true; }
   catch (e) {
     write.err = e;
-    if (e?.code === 'note-stage') { toast(e.message); return false; }
+    if (e?.code === 'note-stage') { notify(e.message); return false; }
     if (e && e.code === 'limit') { showPlanDialog((e.limit || '').replace('limit_', ''), e.message); return false; }
-    if (e && e.code === 'invalid_argument') { S.canWrite = false; toast(tt('store.ro')); renderLib(); }
-    else if (e && e.code === 'quota_exceeded') toast(tt('store.full'));
-    else if (e && (e.status === 403 || e.status === 400) && e.response?.message) toast(e.response.message);   // понятный текст сервера (общий раздел, лимит…)
-    else toast(tt('store.failed'));
+    if (e && e.code === 'invalid_argument') { S.canWrite = false; notify(tt('store.ro')); renderLib(); }
+    else if (e && e.code === 'quota_exceeded') notify(tt('store.full'));
+    else if (e && (e.status === 403 || e.status === 400) && e.response?.message) notify(e.response.message);   // понятный текст сервера (общий раздел, лимит…)
+    else notify(tt('store.failed'));
     return false;
   }
 }
@@ -24616,7 +24808,7 @@ function rerender(delay = 40) {
         const draft = getDraft(key);
         if (draft) {
           if (S.mode !== 'lib') setMode('lib');
-          resumeNewDraft({ key, draft });
+          resumeNewDraft({ key, draft, reloaded: true });
         }
       }
     }
@@ -25073,6 +25265,7 @@ async function boot() {
       if (section) Object.assign(section, visible);
     }
     S.sections = sections;
+    if (!S.editing?.saving) S.editing?.refreshDraftSections?.();
     S.loaded.sections = true; restorePaymentOrigin(); renderSessionNotice(); syncTrainIntro(); rerender(); updateBadge(); migrateTree(); pinAutoColorsSoon();
   }, () => {});
   const notesCollection = db.collection('notes');
@@ -25182,7 +25375,7 @@ function navStart() {
 }
 // «назад» в самой первой записи истории уходит с сайта, даже когда открыто окно: пока что-то открыто, ставим позади него защитную запись
 // (back закрывает окно и возвращает запись); закрыли окно кнопкой — защитную молча убираем
-const layerOpen = () => !!($('#trash-purge-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
+const layerOpen = () => !!($('#trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
 // Chrome умеет закрывать окна жестом «назад» без записей истории — CloseWatcher: нет анимации возврата, окно закрывается сразу;
 // без него (Safari, Firefox, старый Chrome) остаётся защитная запись
 function cwSync(open) {
@@ -25202,7 +25395,7 @@ function guardCheck() {
   if (hs?.studyPlan || closeStudyHistory || hs?.pushReminder || closingReminderHistory) return;
   // Переход по истории Chromium может обойти CloseWatcher. Для форм и заготовок
   // шаблонов на первой странице добавляем защитную запись.
-  if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
+  if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
@@ -25215,7 +25408,7 @@ function closeTopLayer() {
   if (study) { study.querySelector('[data-study-close]').click(); return true; }
   const preview = $('#share-preview[open]');
   if (preview) { $('#share-preview-back').click(); return true; }
-  const confirmDialog = $('#trash-purge-dialog[open], #image-quota-dialog[open]');
+  const confirmDialog = $('#trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open]');
   if (confirmDialog) { confirmDialog.close('cancel'); return true; }
   if (noteSyncDialog.open) { noteSyncDialog.close(); return true; }
   if (S.mode === 'prog' && $('#note-signout-no')?.getClientRects().length) { $('#note-signout-no').click(); return true; }
@@ -25231,6 +25424,10 @@ function closeTopLayer() {
   const spaceCancel = dlg?.id === 'share-ov' && dlg.querySelector('#sp-cancel');
   if (spaceCancel) { spaceCancel.click(); return true; }
   if (dlg) { const c = dlg.querySelector('[data-tpl-back]:not([hidden]), [data-tpl-close]:not([hidden]), #tpl-cancel, #help-close, #plan-terms-back, #plan-no, #guest-no, #share-done, #move-no, #join-no, #ver-close, [data-ps="no"], #img-gh-close'); if (c) c.click(); else dlg.hidden = true; return true; }
+  if (S.editing?.reloadedDraft && !S.editing.id && !S.editing.focusMode) {
+    $('#reader #back')?.click();
+    return true;
+  }
   if (S.editing) { const f = $('#edit-overlay #ed') || $('#ed'); if (f) { f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); return true; } }
   if (S.select) { setSelectMode(false); return true; }
   return false;
