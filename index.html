@@ -14340,12 +14340,12 @@ function wirePushPanel(root) {
     const denied = window.Notification?.permission === 'denied';
     toggle.textContent = tt(connected ? 'push.disable' : 'push.enable');
     const checking = loading && !P.loaded;
-    toggle.disabled = !!(busy || checking || failure || !manager);
+    toggle.disabled = !!(busy || loading || failure || !manager);
     const seconds = Math.max(0, Math.ceil((P.retryAt - Date.now()) / 1000));
     wait.hidden = !connected || !seconds;
     wait.textContent = wait.hidden ? '' : tt('push.test.pause', {n: seconds});
     const testFocused = document.activeElement === test;
-    test.disabled = !!(busy || checking || failure || !connected || denied || seconds);
+    test.disabled = !!(busy || loading || failure || !connected || denied || seconds);
     if (testFocused && P.removed && !toggle.disabled) toggle.focus({preventScroll: true});
     clearTimeout(P.cooldownTimer);
     if (!wait.hidden) P.cooldownTimer = setTimeout(refresh, 1000);
@@ -15964,7 +15964,13 @@ function applyEditorDraft(editor, draft, note) {
   }
   if (editor.id && draft.recoveryBase) editor.base = draft.recoveryBase;
 }
+let draftCaptureStopped = false;
+window.NOTES_STOP_DRAFT_CAPTURE = () => {
+  draftCaptureStopped = true;
+  try { sessionStorage.removeItem(reloadDraftStorage); } catch {}
+};
 function saveDraft(E) {
+  if (draftCaptureStopped) return false;
   const d = E.draft;
   const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey);
   if (E.clipId && !tempSession() && !protectedDrafts?.has(draftKey(key))) {
@@ -16007,6 +16013,7 @@ function dropEditorDraft(E) {
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
 // недавние, выбранный раздел; вид (тема) и прочее про устройство — остаются
 window.NOTES_LOCAL_CLEAR = function (keepNoteWrites) {
+  window.NOTES_STOP_DRAFT_CAPTURE();
   setDebugNotice();
   clearTraining();
   clearTimeout(voiceRetry);
@@ -16658,6 +16665,7 @@ function liveOff(E) {
 // «Готово» (или ушли из редактора): досылаем своё и выходим из заметки; без связи — обычная запись (уйдёт с очередью правок)
 // закрыли вкладку посреди правки — последнее отправляем «в фоне» (fetch keepalive)
 window.addEventListener('pagehide', () => {
+  if (draftCaptureStopped) return;
   const E = S.editing;
   try { sessionStorage.removeItem(reloadDraftStorage); } catch {}
   if (!tempSession()) captureNewDraft(true);
