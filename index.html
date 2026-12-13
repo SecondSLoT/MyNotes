@@ -1304,7 +1304,13 @@ window.STR = {
   'push.enabled': 'Уведомления в этом браузере включены',
   'push.disabled': 'Уведомления в этом браузере выключены',
   'push.os': 'Разреши уведомления сайта в браузере. В Windows и macOS включи системные уведомления и разреши их для браузера. Если баннера нет, проверь центр уведомлений и режим «Не беспокоить»',
+  'push.os.ios': 'Открой на устройстве Настройки → Уведомления → ReteNote и включи «Допуск уведомлений»',
   'push.ios': 'На iPhone и iPad открой ReteNote с экрана «Домой»',
+  'push.device.intro': 'Напоминания приходят туда, где включены уведомления. Чтобы получать их на другом устройстве, открой там ReteNote → Настройки → Уведомления',
+  'push.device.hint': 'У тебя есть запланированные напоминания. Включи уведомления здесь, чтобы получать их',
+  'push.device.how': 'Как разрешить',
+  'push.device.install': 'Как установить',
+  'push.device.hint.close': 'Закрыть подсказку об уведомлениях',
   'push.test.display': 'Отправить тестовое уведомление',
   'push.test.display.body': 'Тестовое уведомление ReteNote',
   'push.test.display.requested': 'Тест отправлен. Проверь баннер и центр уведомлений устройства',
@@ -3671,6 +3677,10 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 #push-reminder-form .switcher button{white-space:normal;min-height:44px}
 .push-weekday-options{display:flex;flex-wrap:wrap;gap:1px;margin-block:6px}
 .push-weekday-options button{min-width:44px;min-height:44px}
+#push-device-hint{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;margin:8px 12px}
+#push-device-hint .flow-close{grid-area:1/2}
+#push-device-hint-action{justify-self:start}
+#push-device-hint-detail{grid-column:1/-1}
 .push-month-day{width:100%}
 .push-next.state-panel{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:var(--rad-m)}
 .push-next p,#push-reminder-title,#push-reminder-status,#push-reminder-conflict p{margin:0}
@@ -5376,6 +5386,12 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
       <div class="backup-bar" id="plan-bar" role="status" hidden></div>
       <div class="backup-bar" id="space-bar" role="status" hidden></div>
       <div class="backup-bar" id="install-bar" role="status" hidden></div>
+      <div class="state-panel" id="push-device-hint" hidden>
+        <p class="state-copy" id="push-device-hint-copy" role="status"></p>
+        <template id="push-device-hint-close-slot"></template>
+        <button class="btn primary" type="button" id="push-device-hint-action" aria-describedby="push-device-hint-copy"></button>
+        <p class="state-copy" id="push-device-hint-detail" role="status" tabindex="-1" hidden></p>
+      </div>
       <div class="tagbar" id="tagbar" hidden></div>
     <p class="hint u-m8-0" id="recent-scope" hidden>Изменения заметок и открытия на этом устройстве</p>
       <div class="scopebar" id="scopebar" hidden></div>
@@ -8895,6 +8911,7 @@ function setMode(m) {
     loadPlan();
   }
   if (m === 'lib') renderLib();
+  renderPushDeviceHint(true);
   syncEditingClass(); sessionClass(); histSync();
 }
 document.querySelectorAll('.modes button[data-mode]').forEach(b => b.addEventListener('click', () => { if (b.dataset.mode === 'lib' && S.mode === 'lib' && (homeOn() || deskTiles()) && (S.section !== 'all' || S.q || S.tag)) goHome(); else setMode(b.dataset.mode); }));
@@ -8912,7 +8929,7 @@ if (window.ResizeObserver) new ResizeObserver(fitModes).observe(document.querySe
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitModes);
 
 let toastT, dismissCurrentToast;
-function toast(msg, action) {
+function toast(msg, action, duration = action ? 6000 : 2200) {
   const t = $('#toast');
   t.innerHTML = esc(window.withoutFinalPeriod(msg)) + (action ? ` <button class="toast-act" type="button">${esc(action.label)}</button>` : '');
   t.classList.toggle('has-act', !!action); t.classList.add('on');
@@ -8935,7 +8952,7 @@ function toast(msg, action) {
   }
   clearTimeout(toastT);
   dismissCurrentToast = hide;
-  toastT = setTimeout(hide, action ? 6000 : 2200);
+  toastT = setTimeout(hide, duration);
   return hide;
 }
 async function setRef(id, val, undoable) {
@@ -9866,7 +9883,7 @@ function renderHome(cl) {
 }
 function renderList() {
   if (!S.loaded.notes) return;
-  renderAnnBar(); annLoad(); renderGuestBar(); renderImgqBar(); renderBackupBar(); renderInstallBar();
+  renderAnnBar(); annLoad(); renderGuestBar(); renderImgqBar(); renderBackupBar(); renderInstallBar(); renderPushDeviceHint();
   const hv = homeShown(); document.body.classList.toggle('home-view', hv);
   $('#new-note').hidden = !S.canWrite || (hv && deskTiles() && (S.section === 'trash' || !!S.select || firstNoteAction()));
   updateTemplateButtons();
@@ -14248,13 +14265,17 @@ function openNote(id, dir, followingLink = false) {
   renderReader(true); histSync();
 }
 
+function pushPermissionHelp() {
+  return tt(isIOS() && isStandalone() ? 'push.os.ios' : 'push.os');
+}
+
 function pushPanelHtml() {
   if (!S.plan?.pushTestKey || !window.NOTES_PUSH) return '';
   return `<section class="panel" id="push-panel">
     <h3>${tt('push.settings')}</h3>
     <p id="push-device-state" class="sub" role="status">${tt('loading')}</p>
-    <p class="hint" id="push-os">${tt('push.os')}</p>
-    <p class="hint">${tt('push.ios')}</p>
+    <p class="hint" id="push-os">${pushPermissionHelp()}</p>
+    ${isIOS() && isStandalone() ? '' : `<p class="hint">${tt('push.ios')}</p>`}
     <div class="push-pilot-actions">
       <button class="btn" type="button" id="push-device-toggle" aria-describedby="push-os" disabled>${tt('push.enable')}</button>
       <button class="btn" type="button" id="push-device-test" disabled>${tt('push.test.display')}</button>
@@ -14301,22 +14322,182 @@ function pushBrowserLabel() {
     : /Macintosh/.test(agent) ? 'macOS' : /Linux/.test(agent) ? 'Linux' : 'Other';
   return browser + ' ' + platform;
 }
-async function connectPush(manager, subscription, uid) {
+let pendingPushRegistration;
+async function connectPush(manager, uid) {
   if (tempSession()) throw new Error(tt('acc.sessions.temporary.push'));
   if (!manager || Notification.permission === 'denied' ||
       (Notification.permission === 'default' && await Notification.requestPermission() !== 'granted'))
     throw new Error(tt('push.test.unavailable'));
-  if (S.uid !== uid || !S.plan?.pushTestKey) return null;
-  const key = S.plan.pushTestKey.replace(/-/g, '+').replace(/_/g, '/');
-  const applicationServerKey = Uint8Array.from(atob(key + '='), c => c.charCodeAt(0));
-  if (subscription) {
-    await subscription.unsubscribe();
+  const key = S.plan?.pushTestKey;
+  const current = () => S.uid === uid && key && S.plan?.pushTestKey === key && !tempSession();
+  if (!current()) return null;
+  let sub = await manager.getSubscription();
+  if (!current()) return null;
+  const pending = pendingPushRegistration;
+  const retrying = pending?.uid === uid && pending.key === key && pending.endpoint === sub?.endpoint;
+  if (sub && !retrying) {
+    await sub.unsubscribe();
     if (await manager.getSubscription()) throw new Error(tt('push.subscription.restart'));
+    sub = null;
   }
-  const sub = await manager.subscribe({ userVisibleOnly: true, applicationServerKey });
+  if (!sub) {
+    if (!current()) return null;
+    const base64 = key.replace(/-/g, '+').replace(/_/g, '/');
+    const applicationServerKey = Uint8Array.from(atob(base64 + '='), c => c.charCodeAt(0));
+    sub = await manager.subscribe({ userVisibleOnly: true, applicationServerKey });
+  }
+  if (!current()) return null;
+  // Если сервер недоступен, следующий клик регистрирует уже созданную подписку.
+  const registration = { uid, key, endpoint: sub.endpoint };
+  pendingPushRegistration = registration;
   await window.NOTES_PUSH.device('enable', { subscription: sub.toJSON(), label: pushBrowserLabel() });
+  if (pendingPushRegistration === registration) pendingPushRegistration = null;
   return sub;
 }
+
+const pushDeviceHint = $('#push-device-hint');
+const pushHintCopy = $('#push-device-hint-copy');
+const pushHintAction = $('#push-device-hint-action');
+const pushHintDetail = $('#push-device-hint-detail');
+$('#push-device-hint-close-slot').outerHTML = flowButton('close', 'id="push-device-hint-close"');
+const pushHintClose = $('#push-device-hint-close');
+pushHintClose.setAttribute('aria-label', tt('push.device.hint.close'));
+pushHintClose.title = tt('push.device.hint.close');
+let pushHintState;
+const dismissedPushHints = new Set();
+const pushHintKey = uid => 'pushDeviceHint.' + uid;
+
+function pushHintBrowser() {
+  if (isIOS() && !isStandalone()) {
+    const version = navigator.userAgent.match(/(?:OS |Version\/)(\d+)[_.](\d+)/);
+    if (!version || +version[1] > 16 || (+version[1] === 16 && +version[2] >= 4)) return 'install';
+    return '';
+  }
+  return navigator.serviceWorker && window.Notification && window.PushManager ? 'browser' : '';
+}
+
+function hidePushDeviceHint() {
+  if (pushDeviceHint.hidden) return;
+  const focused = pushDeviceHint.contains(document.activeElement);
+  pushDeviceHint.hidden = true;
+  if (focused && S.mode === 'lib') {
+    const target = $('#new-note').getClientRects().length ? $('#new-note') : $('.modes [data-mode="lib"]');
+    target?.focus({preventScroll: true});
+  }
+}
+
+function drawPushDeviceHint(state) {
+  if (!(state.nextDue > Date.now()) || state.connected) { hidePushDeviceHint(); return; }
+  const label = tt(state.install ? 'push.device.install' : Notification.permission === 'denied' ? 'push.device.how' : 'push.enable');
+  if (pushHintAction.textContent !== label) {
+    pushHintAction.textContent = label;
+    state.help = false;
+  }
+  if (state.help) {
+    const help = state.install ? tt('install.ios', {icon: SHARE_ICO}) : esc(pushPermissionHelp());
+    if (pushHintDetail.innerHTML !== help) pushHintDetail.innerHTML = help;
+  } else if (pushHintDetail.textContent !== state.message) pushHintDetail.textContent = state.message;
+  pushHintDetail.hidden = !state.help && !state.message;
+  pushHintAction.setAttribute('aria-disabled', String(state.busy));
+  if (state.install || Notification.permission === 'denied') {
+    pushHintAction.setAttribute('aria-controls', pushHintDetail.id);
+    pushHintAction.setAttribute('aria-expanded', String(state.help));
+  } else {
+    pushHintAction.removeAttribute('aria-controls');
+    pushHintAction.removeAttribute('aria-expanded');
+  }
+  const copy = tt('push.device.hint');
+  if (pushHintCopy.textContent !== copy) pushHintCopy.textContent = copy;
+  pushDeviceHint.hidden = false;
+}
+
+function renderPushDeviceHint(refresh = false) {
+  const uid = S.uid;
+  const eligible = S.mode === 'lib' && S.loaded.notes && uid && S.plan?.pushTestKey &&
+    window.NOTES_PUSH && !tempSession() && !dismissedPushHints.has(uid) && !store.get(pushHintKey(uid), false);
+  const browser = eligible && pushHintBrowser();
+  if (!browser || pushHintState?.uid !== uid || pushHintState.install !== (browser === 'install')) {
+    clearTimeout(pushHintState?.timer);
+    pushHintState = null;
+    hidePushDeviceHint();
+  }
+  if (!browser || document.hidden) return;
+  const state = pushHintState ??= { uid, install: browser === 'install', message: '', busy: false, help: false };
+  if (state.nextDue && state.nextDue <= Date.now()) hidePushDeviceHint();
+  if (state.loading) {
+    if (refresh === 'changed') state.refreshAgain = true;
+    return;
+  }
+  if (state.checkedAt && (!refresh || (refresh === true && Date.now() - state.checkedAt < 1000))) return;
+  state.loading = true;
+  clearTimeout(state.timer);
+  void (async () => {
+    try {
+      const manager = state.install ? null : await pushManagerReady();
+      if (!state.install && !manager) return;
+      const subscription = await manager?.getSubscription();
+      if (pushHintState !== state || S.uid !== uid) return;
+      const endpoint = !state.install && Notification.permission === 'granted' ? subscription?.endpoint : '';
+      const { connected, nextDue } = await window.NOTES_PUSH.device('availability', {endpoint: endpoint || ''});
+      if (pushHintState !== state || state.refreshAgain) return;
+      Object.assign(state, {connected, nextDue, manager});
+      if (!connected && nextDue > Date.now()) {
+        state.timer = setTimeout(() => renderPushDeviceHint('changed'), Math.min(2147483647, nextDue - Date.now()));
+      }
+      drawPushDeviceHint(state);
+    } catch {
+      // Применяем только подтверждённое расписание и состояние текущей подписки.
+      if (pushHintState === state) hidePushDeviceHint();
+    } finally {
+      state.loading = false;
+      state.checkedAt = Date.now();
+      if (state.refreshAgain && pushHintState === state) {
+        state.refreshAgain = false;
+        renderPushDeviceHint('changed');
+      }
+    }
+  })();
+}
+
+pushHintClose.onclick = () => {
+  if (!pushHintState) return;
+  const {uid} = pushHintState;
+  dismissedPushHints.add(uid);
+  store.set(pushHintKey(uid), true);
+  renderPushDeviceHint();
+};
+pushHintAction.onclick = async () => {
+  const state = pushHintState;
+  if (!state || state.busy) return;
+  if (state.install || Notification.permission === 'denied') {
+    state.help = !state.help;
+    drawPushDeviceHint(state);
+    if (state.help) pushHintDetail.focus({preventScroll: true});
+    return;
+  }
+  state.busy = true;
+  state.message = '';
+  drawPushDeviceHint(state);
+  try {
+    if (await connectPush(state.manager, state.uid)) {
+      if (pushHintState === state) {
+        state.connected = true;
+        hidePushDeviceHint();
+      }
+      window.dispatchEvent(new Event('notes-push-device'));
+    }
+  } catch (error) {
+    if (Notification.permission !== 'denied') state.message = tt('push.test.failed', {why: error.message});
+  } finally {
+    state.busy = false;
+    if (pushHintState === state) drawPushDeviceHint(state);
+  }
+};
+for (const event of ['focus', 'online', 'pageshow']) window.addEventListener(event, () => renderPushDeviceHint(true));
+for (const event of ['notes-push-device', 'notes-push-reminders']) window.addEventListener(event, () => renderPushDeviceHint('changed'));
+document.addEventListener('visibilitychange', () => renderPushDeviceHint(true));
+navigator.serviceWorker?.addEventListener('controllerchange', () => renderPushDeviceHint('changed'));
+window.addEventListener('storage', event => { if (event.key === 'aw.' + pushHintKey(S.uid)) renderPushDeviceHint(); });
 
 function wirePushPanel(root) {
   const panel = root.querySelector('#push-panel');
@@ -14421,7 +14602,7 @@ function wirePushPanel(root) {
     P.draw?.();
     try {
       if (action === 'enable') {
-        const subscription = await connectPush(P.manager, P.subscription, uid);
+        const subscription = await connectPush(P.manager, uid);
         if (!subscription || S.uid !== uid) return;
         P.subscription = subscription; P.connected = true; P.removed = false; P.message = '';
       } else {
@@ -14889,7 +15070,10 @@ async function openReminder(note, anchor, afterClose) {
       } else {
         busy = false;
         reminderDialog.close();
-        toast(tt(method === 'DELETE' ? 'push.test.cancelled' : 'push.test.scheduled'));
+        const message = tt(method === 'DELETE' ? 'push.test.cancelled' : 'push.test.scheduled');
+        if (result.showDeviceIntro) toast(message + '. ' + tt('push.device.intro'), null, 9000);
+        else toast(message);
+        window.dispatchEvent(new Event('notes-push-reminders'));
       }
     } catch (error) {
       if (!current()) return;
@@ -14988,7 +15172,7 @@ async function openReminder(note, anchor, afterClose) {
     pending(true); status.textContent = tt('push.device.wait');
     try {
       const manager = await pushManagerReady();
-      const sub = await connectPush(manager, await manager?.getSubscription(), uid);
+      const sub = await connectPush(manager, uid);
       if (!sub || !current()) return;
       connected = hasDevices = true;
       draw();
@@ -15295,6 +15479,7 @@ function focusReadingPoint(target = $('#md mark.cur') || $('#reader .note-title'
 function returnFromNote(id) {
   if (S.trainNoteId === id && history.state?.nav?.m === 'lib') { history.back(); return; }
   $('#lib').classList.remove('reading');
+  renderPushDeviceHint(true);
   focusListNote(id, readerListPosition?.id === id ? readerListPosition.index : 0);
 }
 function focusListNote(id, index) {
@@ -21019,6 +21204,7 @@ async function loadPlan() {
 function applyPlan(plan) {
   const wasPro = plusOn(), hadPush = !!S.plan?.pushTestKey;
   S.plan = plan;
+  renderPushDeviceHint();
   $('#help-push-pilot').hidden = !plan?.pushTestKey;
   renderDebugNotice();
   updateTemplateButtons();
