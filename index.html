@@ -1294,14 +1294,19 @@ window.STR = {
   'set.ed.original': 'Загружать изображения в исходном качестве',
   'set.ed.original.advice': 'Обычно разница в качестве незаметна, а сжатие экономит место. Включай загрузку оригиналов, только если важна максимальная детализация',
   'set.ed.original.help': 'JPEG, PNG и WebP до 10 МБ. Вставка из буфера работает как обычно',
-  'push.reminders': 'Запланированные напоминания',
-  'push.reminders.empty': 'Запланированных напоминаний пока нет. Создай напоминание из личной заметки',
+  'push.reminders': 'Напоминания',
+  'push.reminders.empty': 'Пока нет напоминаний',
+  'push.reminders.add': 'Добавить напоминание можно из личной заметки',
+  'push.reminders.today': 'Сегодня',
+  'push.reminders.upcoming': 'Предстоящие',
+  'push.reminders.waiting': 'Ожидают отправки',
   'push.reminder.changed': 'Напоминание уже изменилось в аккаунте. Проверь актуальное время перед отменой',
   'push.device.wait': 'Обновляем подключение уведомлений…',
   'push.devices.limit': 'Подключено восемь браузеров. Отключи один из списка, чтобы добавить этот',
   'push.devices.list': 'Подключённые браузеры',
   'push.devices.current': 'Этот браузер',
-  'push.devices.label': '{label} · {id}',
+  'push.devices.menu': 'Действия подключения {label}',
+  'push.devices.add': 'Чтобы подключить ещё один браузер, открой в нём ReteNote и включи уведомления',
   'push.devices.browser': 'Браузер',
   'push.device.removed': 'Этот браузер отключён в другом сеансе. Можно подключить его снова',
   'push.test.pause': 'Следующий тест через {n} {n|секунду|секунды|секунд}',
@@ -1313,17 +1318,16 @@ window.STR = {
   'push.settings': 'Уведомления',
   'push.enable': 'Включить',
   'push.disable': 'Отключить',
-  'push.enabled': 'Уведомления в этом браузере включены',
-  'push.disabled': 'Уведомления в этом браузере выключены',
+  'push.enabled': 'В этом браузере включены',
+  'push.disabled': 'В этом браузере выключены',
   'push.os': 'Разреши уведомления сайта в браузере. В Windows и macOS включи системные уведомления и разреши их для браузера. Если баннера нет, проверь центр уведомлений и режим «Не беспокоить»',
   'push.os.ios': 'Открой на устройстве Настройки → Уведомления → ReteNote и включи «Допуск уведомлений»',
-  'push.ios': 'На iPhone и iPad открой ReteNote с экрана «Домой»',
   'push.device.intro': 'Напоминания приходят туда, где включены уведомления. Чтобы получать их на другом устройстве, открой там ReteNote → Настройки → Уведомления',
   'push.device.hint': 'У тебя есть запланированные напоминания. Включи уведомления здесь, чтобы получать их',
   'push.device.how': 'Как разрешить',
   'push.device.install': 'Как установить',
   'push.device.hint.close': 'Закрыть подсказку об уведомлениях',
-  'push.test.display': 'Отправить тестовое уведомление',
+  'push.test.display': 'Проверить уведомления',
   'push.test.display.body': 'Тестовое уведомление ReteNote',
   'push.test.display.requested': 'Тест отправлен. Проверь баннер и центр уведомлений устройства',
   'push.reminder': 'Напоминание',
@@ -1392,7 +1396,7 @@ window.STR = {
   'push.test.cancelled': 'Напоминание отменено',
   'push.test.unavailable': 'Уведомления недоступны. Проверь разрешения браузера и устройства',
   'push.test.failed': 'Не удалось выполнить действие. {why}',
-  'push.test.requested': 'Последний push в этом браузере: {time}. Браузер получил push и запросил показ. Появление баннера система не подтверждает',
+  'push.test.requested': 'Последнее тестовое уведомление: {time}. Если баннер не появился, проверь центр уведомлений и режим «Не беспокоить»',
   'push.test.failedDisplay': 'Последний push в этом браузере: {time}. Браузер получил его, но не смог показать уведомление',
   'set.ed.hint': 'Режим запоминается и при переключении прямо в редакторе',
   'fb.title': 'Обратная связь',
@@ -3382,6 +3386,25 @@ a{color:var(--accent)}
 .search{flex:1;min-width:200px;max-width:520px;margin-left:auto;position:relative}
 .search input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-pill);padding:8px 36px 8px 14px}
 .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:11px var(--f-mono);color:var(--faint);border:1px solid var(--line);border-radius:var(--rad-xs);padding:1px 5px}
+#reminders-open{order:1;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+#reminders-open[hidden],body:not(.mode-lib) #reminders-open,body.reminders-list #reminders-open,body.reminders-note #reminders-open{display:none}
+#reminders-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.reminders-list #lib,body:is(.reminders-list,.reminders-note) :is(#search-box,#search-btn){display:none}
+.reminders-note #lib{grid-template-columns:minmax(0,1fr)}
+.reminders-note #lib > :not(.reader){display:none}
+.reminders-note #reader .mbar{display:flex}
+.reminders-note #reader .mnav{display:none}
+#reminders-page{width:min(100%,720px);box-sizing:border-box;margin-inline:auto;padding:16px clamp(12px,4vw,24px)}
+#reminders-page .flow-head{justify-content:flex-start}
+#reminders-page .reminder-group-title{margin:18px 0 8px;font:600 16px/1.35 var(--f-body)}
+#reminders-page .action-list{display:grid;gap:6px;list-style:none;padding:0}
+#reminders-page .action-row{gap:12px}
+#reminders-page .action-row > span{min-width:0;overflow-wrap:anywhere}
+#reminders-page .state-copy{display:block;white-space:normal;color:var(--muted);font-weight:400}
+#push-devices-list{display:grid;gap:6px}
+#push-devices-list .action-row{flex-wrap:wrap}
+#push-devices-list .icon-btn{min-width:44px;min-height:44px;padding:0}
+#push-devices-list .form-feedback{flex-basis:100%}
 .status{font-size:12px;color:var(--faint)}
 
 /* library */
@@ -4123,14 +4146,16 @@ summary.disclosure:focus-visible {
 }
 
 .switcher {
+  --switcher-border-width: 1px;
+  --switcher-padding: 2px;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 2px;
   max-inline-size: 100%;
   min-inline-size: 0;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: var(--rad-m);
+  padding: var(--switcher-padding);
+  border: var(--switcher-border-width) solid var(--line);
+  border-radius: var(--rad-2xl);
   background: var(--surface);
 }
 .switcher > button, .filter-choice {
@@ -4148,7 +4173,7 @@ summary.disclosure:focus-visible {
 .switcher > button {
   flex: 1 1 auto;
   border: 0;
-  border-radius: var(--rad-s, 6px);
+  border-radius: calc(var(--rad-2xl) - var(--switcher-padding) - var(--switcher-border-width));
   background: transparent;
   padding: 4px 10px;
 }
@@ -4862,6 +4887,10 @@ details.panel summary:not(.disclosure) span{font:400 14px var(--f-body);color:va
   .top > .streak{grid-area:1/3}
   .top > .sync-badge{grid-area:3/1/4/-1;justify-self:end;box-sizing:border-box;max-width:100%;white-space:normal;overflow-wrap:anywhere}
   #search-btn{display:grid;grid-area:1/4;margin-inline-start:8px}
+  #reminders-open{grid-area:1/3;justify-content:center;min-width:44px;padding:0;background:var(--accent-soft);color:var(--accent)}
+  #reminders-open span,.mode-lib:is(.sq-open,.sq-closing) #reminders-open{display:none}
+  .top:has(#reminders-open:not([hidden])) > .streak{grid-area:1/2;justify-self:end}
+  #push-panel .push-pilot-actions > .btn{width:100%;justify-content:center}
   body:not(.mode-lib) #search-btn{visibility:hidden;pointer-events:none}
   .search{grid-area:1/2/2/4;min-width:0;max-width:none;margin:0 0 0 8px;display:none}
   .mode-lib:is(.sq-open,.sq-closing) .top :is(.brand > span,.streak){display:none}
@@ -4933,8 +4962,8 @@ html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 :root[data-skin="play"] .brand,:root[data-skin="play"] .brand b{font-weight:700}
 :root[data-skin="play"] .chip{border-width:2px;font-weight:700}
 :root[data-skin="play"] .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-:root[data-skin="play"] :is(.switcher,.filter-choice){border-width:2px}
-:root[data-skin="play"] .switcher:not(.modes){border-radius:var(--rad-l)}
+:root[data-skin="play"] .switcher{--switcher-border-width:2px}
+:root[data-skin="play"] .filter-choice{border-width:2px}
 :root[data-skin="play"] :is(.switcher > button,.filter-choice){font-weight:700}
 :root[data-skin="play"] .badge{font:800 12px/1 var(--f-body);padding:4px 8px}
 :root[data-skin="play"] .sec{font-weight:600;border-radius:var(--rad-l)}
@@ -5346,6 +5375,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
     <div class="brand" aria-label="MyNotes">‹/›<span><b>My</b>Notes</span><span class="brand-pro" id="brand-pro" hidden>Pro</span></div>
     <span class="streak" id="streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.2 4.8 5.2 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.6.2 1.6 1 2.6 2 3 0-3.2-.6-5.6.8-8.4z"/></svg><b id="streak-n">0</b><span class="st-days" id="streak-d"></span></span>
     <button class="sync-badge" id="sync-badge" type="button" aria-live="polite" hidden></button>
+    <button class="btn icon-btn" id="reminders-open" type="button" aria-label="Напоминания" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-2 9h16c0-2-2-3-2-9m-8 12a2 2 0 0 0 4 0"/></svg><span>Напоминания</span></button>
     <button id="search-btn" class="top-btn" type="button" aria-expanded="false" aria-controls="search-box" title="Поиск по заметкам" aria-label="Поиск по заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="search-open-icon"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g><path class="search-close-icon" d="M6 6l12 12M18 6L6 18"/></svg></button>
     <nav class="modes switcher" aria-label="Режим">
       <button id="m-lib" data-mode="lib" aria-pressed="true" title="Заметки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14.5 3.5V7H18M9 11.5h6M9 15h6"/></svg><span class="ml">Заметки</span></button>
@@ -5413,6 +5443,13 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
       <div class="items" id="items"></div>
     </section>
     <article class="reader" id="reader"><div class="doc"></div></article>
+  </main>
+
+  <main class="page" id="reminders-page" aria-labelledby="push-reminders-title" hidden>
+    <header class="flow-head"><template id="reminders-back-slot"></template><h2 class="flow-title" id="push-reminders-title" tabindex="-1">Напоминания</h2></header>
+    <div id="push-reminders-status" role="status"></div>
+    <button class="btn" type="button" id="push-reminders-retry" hidden>Попробовать снова</button>
+    <div id="push-reminders"></div>
   </main>
 
   <div id="train-selection-status" class="train-live" role="status"></div>
@@ -8911,6 +8948,7 @@ if (window.NOTES_FLAVOR === 'public') document.body.classList.add('flavor-public
 const softBreaks = t => esc(t).replace(/[A-Za-z0-9_.]{16,}/g, w => w.replace(/([a-z0-9])([A-Z])/g, '$1<wbr>$2').replace(/\./g, '.<wbr>'));
 function sessionClass() { document.body.classList.toggle('in-session', S.mode === 'train' && !!S.train && !S.train.done); }
 function setMode(m) {
+  if (m !== 'lib' && S.reminderView) setReminderView(null);
   const openingSettings = m === 'prog' && S.mode !== 'prog';
   if (m !== 'prog' && S.mode === 'prog' && checkout?.kind === 'settings') checkout = null;
   if (m !== 'train' && S.creatingTrainingExample) S.creatingTrainingExample.start = false;
@@ -9112,6 +9150,7 @@ const VICO = {
   eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
   fav: '<svg viewBox="0 0 24 24"><path d="M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z"/></svg>',
   alarm: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 1.5M4 5l3-2m10 0 3 2M7 19l-2 2m12-2 2 2"/></svg>',
+  more: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>',
   recent: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',
   trash: '<svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5h5v2M6.5 7l1 12.5h9l1-12.5M10 11v5.5M14 11v5.5"/></svg>',
   pencil: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
@@ -10054,6 +10093,7 @@ function canReorder() {
 }
 function gotoInSection(id) {
   const n = S.notes.get(id); if (!n) return;
+  if (S.reminderView) setReminderView(null);
   S.article = false;
   S.q = ''; $('#q').value = ''; S.tag = null;
   S.section = n.section; store.set('section', n.section); revealFolder(n.section);
@@ -13359,7 +13399,7 @@ function closeMenu(refocus) {
   if (!S.menu) return;
   const { id, kind, anchor, mode, onClose, anchorRoot } = S.menu;
   S.menu = null; menuEl.hidden = true;
-  if (kind === 'backup') {
+  if (kind === 'backup' || kind === 'push-device') {
     anchor.setAttribute('aria-expanded', 'false');
     if (refocus) anchor.focus({ preventScroll: true });
     return;
@@ -13601,6 +13641,13 @@ function renderMenu() {
     $('#backup-off').focus({ preventScroll: true });
     return;
   }
+  if (M.kind === 'push-device') {
+    menuEl.innerHTML = `<button class="danger" type="button" data-act="push-device-off" role="menuitem">${tt('push.disable')}</button>`;
+    placeMenu(M.anchor, true);
+    M.anchor.setAttribute('aria-expanded', 'true');
+    menuEl.querySelector('button').focus({preventScroll: true});
+    return;
+  }
   if (M.kind === 'bulk') { renderBulkMenu(); return; }
   const n = S.notes.get(M.id); if (!n) { closeMenu(); return; }
   const editable = canEditIn(spaceOfNote(n));
@@ -13749,6 +13796,12 @@ menuEl.addEventListener('click', async e => {
   const id = S.menu.id; const act = b.dataset.act;
   if (S.menu.kind === 'bulk') { bulkMenuAct(act, b); return; }
   if (S.menu.kind === 'backup') { if (act === 'backup-off') disableBackupReminder(e.detail === 0); return; }
+  if (S.menu.kind === 'push-device') {
+    const { revoke } = S.menu;
+    closeMenu(true);
+    if (act === 'push-device-off') void revoke();
+    return;
+  }
   if (S.menu.kind === 'pick') {
     if (act === 'pick') chooseNote(S.notes.get(b.dataset.id));
     if (act === 'pick-more') {
@@ -14303,22 +14356,19 @@ function pushPanelHtml() {
   if (!S.plan?.pushTestKey || !window.NOTES_PUSH) return '';
   return `<section class="panel" id="push-panel">
     <h3>${tt('push.settings')}</h3>
-    <p id="push-device-state" class="sub" role="status">${tt('loading')}</p>
-    <p class="hint" id="push-os">${pushPermissionHelp()}</p>
-    ${isIOS() && isStandalone() ? '' : `<p class="hint">${tt('push.ios')}</p>`}
+    <p id="push-device-state" class="state-copy" role="status">${tt('loading')}</p>
     <div class="push-pilot-actions">
-      <button class="btn" type="button" id="push-device-toggle" aria-describedby="push-os" disabled>${tt('push.enable')}</button>
-      <button class="btn" type="button" id="push-device-test" disabled>${tt('push.test.display')}</button>
+      <button class="btn primary" type="button" id="push-device-toggle" aria-controls="push-os" disabled>${tt('push.enable')}</button>
+      <button class="btn" type="button" id="push-device-test" hidden disabled>${tt('push.test.display')}</button>
     </div>
-    <p class="hint" id="push-test-status" role="status" hidden></p>
-    <p class="hint" id="push-test-wait" hidden></p>
+    <p class="form-feedback" id="push-os" tabindex="-1" hidden></p>
+    <p class="form-feedback" id="push-test-status" role="status" hidden></p>
+    <p class="state-copy" id="push-test-wait" hidden></p>
     <button class="btn" type="button" id="push-device-retry" hidden>${tt('tr.exact.retry')}</button>
-    <details id="push-devices" hidden><summary class="disclosure compact">${tt('push.devices.list')}</summary><ul class="push-reminders" id="push-devices-list"></ul></details>
-    <p class="state-copy" id="push-browsers-empty" hidden>${tt('push.browsers.empty')}</p>
-    <h4 id="push-reminders-title" tabindex="-1">${tt('push.reminders')}</h4>
-    <p class="hint" id="push-reminders-status" role="status"></p>
-    <ul class="push-reminders" id="push-reminders" aria-labelledby="push-reminders-title"></ul>
-    <button class="btn" type="button" id="push-reminders-retry" hidden>${tt('tr.exact.retry')}</button>
+    <details id="push-devices"><summary class="disclosure compact">${tt('push.devices.list')} <span class="disclosure-meta" id="push-device-count"></span></summary>
+      <ul class="push-reminders action-list" id="push-devices-list"></ul>
+      <p class="state-copy" id="push-browsers-empty" hidden>${tt('push.browsers.empty')}</p>
+      <p class="state-copy">${tt('push.devices.add')}</p></details>
   </section>`;
 }
 
@@ -14343,14 +14393,22 @@ async function pushManagerReady() {
   if (reg?.installing && !reg.active) reg = await navigator.serviceWorker.ready;
   return reg?.active && window.Notification ? reg.pushManager : null;
 }
-function pushBrowserLabel() {
+async function pushBrowserLabel() {
   const agent = navigator.userAgent;
   const browser = /Edg(?:A|iOS)?\//.test(agent) ? 'Edge' : /OPR\//.test(agent) ? 'Opera'
     : /YaBrowser\//.test(agent) ? 'YaBrowser' : /Firefox|FxiOS/.test(agent) ? 'Firefox'
     : /Chrome|CriOS/.test(agent) ? 'Chrome' : /Safari/.test(agent) ? 'Safari' : 'Browser';
   const platform = isIOS() ? 'iOS' : /Android/.test(agent) ? 'Android' : /Windows/.test(agent) ? 'Windows'
     : /Macintosh/.test(agent) ? 'macOS' : /Linux/.test(agent) ? 'Linux' : 'Other';
-  return browser + ' ' + platform;
+  let version;
+  if (platform === 'Android' && navigator.userAgentData?.platform === 'Android') {
+    try {
+      const hints = await navigator.userAgentData.getHighEntropyValues(['platformVersion']);
+      version = hints.platformVersion?.match(/^([1-9]\d?)(?:\.\d+){0,2}$/)?.[1];
+    } catch {}
+  }
+  if (platform === 'iOS') version = agent.match(/(?:CPU (?:iPhone )?OS|iPhone OS) ([1-9]\d?)[_.]/)?.[1];
+  return [browser, platform, version].filter(Boolean).join(' ');
 }
 let pendingPushRegistration;
 async function connectPush(manager, uid) {
@@ -14380,7 +14438,9 @@ async function connectPush(manager, uid) {
   // Если сервер недоступен, следующий клик регистрирует уже созданную подписку.
   const registration = { uid, key, endpoint: sub.endpoint };
   pendingPushRegistration = registration;
-  await window.NOTES_PUSH.device('enable', { subscription: sub.toJSON(), label: pushBrowserLabel() });
+  const label = await pushBrowserLabel();
+  if (!current()) return null;
+  await window.NOTES_PUSH.device('enable', { subscription: sub.toJSON(), label });
   if (pendingPushRegistration === registration) pendingPushRegistration = null;
   return sub;
 }
@@ -14533,7 +14593,7 @@ function wirePushPanel(root) {
   const panel = root.querySelector('#push-panel');
   if (!panel) return;
   if (pushSettings.uid !== S.uid) {
-    Object.assign(pushSettings, { uid: S.uid, busy: '', message: '', retryAt: 0, removed: false, loading: false, loaded: false, failure: '', manager: null, subscription: null, devices: [], connected: false });
+    Object.assign(pushSettings, { uid: S.uid, busy: '', message: '', retryAt: 0, removed: false, loading: false, loaded: false, failure: '', manager: null, subscription: null, devices: [], connected: false, devicesOpen: false, revokeError: null, focusDevice: null, help: false });
     pushTestResult = null;
   }
   const uid = S.uid;
@@ -14543,46 +14603,69 @@ function wirePushPanel(root) {
   const devicesList = panel.querySelector('#push-devices-list');
   const current = () => panel.isConnected && S.mode === 'prog' && S.uid === uid && !!S.plan?.pushTestKey;
   const P = pushSettings;
-  const wait = panel.querySelector('#push-test-wait');
-  wireReminderList(panel);
+  const wait = panel.querySelector('#push-test-wait'), help = panel.querySelector('#push-os');
+  devicesPanel.open = P.devicesOpen;
+  devicesPanel.ontoggle = () => { if (current()) P.devicesOpen = devicesPanel.open; };
+  const entryButtons = () => [...devicesList.querySelectorAll('[data-push-device-menu]')];
   function refresh() {
     if (!current()) return;
     const { busy, loading, failure, manager, connected, devices } = P;
     const denied = window.Notification?.permission === 'denied';
-    toggle.textContent = tt(connected ? 'push.disable' : 'push.enable');
+    const install = isIOS() && !isStandalone();
+    const guidance = denied || install;
     const checking = loading && !P.loaded;
-    toggle.disabled = !!(busy || loading || failure || !manager);
+    toggle.hidden = connected && !denied;
+    test.hidden = !toggle.hidden;
+    toggle.textContent = tt(install ? 'push.device.install' : denied ? 'push.device.how' : 'push.enable');
+    toggle.classList.toggle('primary', !guidance);
+    toggle.disabled = !!(busy || loading || failure || !guidance && (!manager || devices.length >= 8));
+    toggle.setAttribute('aria-expanded', String(!!P.help && guidance));
+    help.hidden = !P.help || !guidance;
+    help.innerHTML = help.hidden ? '' : install ? tt('install.ios', {icon: SHARE_ICO}) : esc(pushPermissionHelp());
     const seconds = Math.max(0, Math.ceil((P.retryAt - Date.now()) / 1000));
     wait.hidden = !connected || !seconds;
     wait.textContent = wait.hidden ? '' : tt('push.test.pause', {n: seconds});
     const testFocused = document.activeElement === test;
     test.disabled = !!(busy || loading || failure || !connected || denied || seconds);
-    if (testFocused && P.removed && !toggle.disabled) toggle.focus({preventScroll: true});
+    if (testFocused && P.removed && !toggle.disabled && !toggle.hidden) toggle.focus({preventScroll: true});
     clearTimeout(P.cooldownTimer);
     if (!wait.hidden) P.cooldownTimer = setTimeout(refresh, 1000);
     retry.hidden = !failure;
     retry.disabled = loading || !!busy;
     state.textContent = busy ? tt('push.device.wait') : checking ? tt('loading') : failure ||
-      tt(!manager || denied ? 'push.test.unavailable' : connected ? 'push.enabled'
+      tt(denied || install ? 'push.disabled' : !manager ? 'push.test.unavailable' : connected ? 'push.enabled'
         : devices.length >= 8 ? 'push.devices.limit' : P.removed ? 'push.device.removed' : 'push.disabled');
-    devicesPanel.hidden = !devices.length;
+    panel.querySelector('#push-device-count').textContent = checking || failure ? '' : '· ' + devices.length;
     panel.querySelector('#push-browsers-empty').hidden = checking || !!failure || !!devices.length;
-    if (!connected && devices.length >= 8) toggle.disabled = true;
-    const browserName = ({id, label, provider}) => {
-      const known = ['mozilla', 'apple', 'windows'].find(name => provider?.includes(name));
-      const fallback = known === 'mozilla' ? 'Firefox' : known === 'apple' ? 'Safari' : known === 'windows' ? 'Edge' : tt('push.devices.browser');
-      const short = id.slice(-8);
-      return tt('push.devices.label', {label: label || fallback, id: devices.some(x => x.id !== id && x.id.endsWith(short)) ? id : short});
+    const browserName = ({ label }) => {
+      const [browser, platform, version] = label?.split(' ') || [];
+      return [!browser || browser === 'Browser' ? tt('push.devices.browser') : browser,
+        platform && platform !== 'Other' ? [platform, version].filter(Boolean).join(' ') : ''].filter(Boolean).join(' · ');
     };
-    const markup = devices.map(device =>
-      `<li><b id="push-device-${esc(device.id)}">${esc(browserName(device))}${device.current ? ` · ${tt('push.devices.current')}` : ''}</b>
-      ${device.current ? '' : `<button class="btn" type="button" data-push-revoke="${esc(device.id)}" aria-describedby="push-device-${esc(device.id)}" aria-disabled="${!!(busy || loading)}">${tt('push.disable')}</button>`}</li>`).join('');
+    const markup = devices.map(device => {
+      const label = browserName(device), error = P.revokeError?.id === device.id && P.revokeError.message;
+      return `<li class="action-row framed"><span><b>${esc(label)}</b>
+        ${device.current ? `<span class="state-copy">${tt('push.devices.current')}</span>` : ''}</span>
+        <button class="btn icon-btn" type="button" data-push-device-menu="${esc(device.id)}" aria-haspopup="menu" aria-expanded="false"
+          aria-label="${esc(tt('push.devices.menu', {label: label + (device.current ? ' · ' + tt('push.devices.current') : '')}))}"
+          aria-disabled="${!!(busy || loading)}">${VICO.more}</button>
+        ${error ? `<div class="form-feedback state-error" role="status">${esc(error)}
+          <button class="btn" type="button" data-push-retry="${esc(device.id)}" aria-disabled="${!!(busy || loading)}">${tt('tr.exact.retry')}</button></div>` : ''}</li>`;
+    }).join('');
     if (devicesList._markup !== markup) {
-      const id = devicesList.contains(document.activeElement) && document.activeElement.dataset.pushRevoke;
+      const active = document.activeElement;
+      const focused = devicesList.contains(active);
+      const id = focused && (active.dataset.pushDeviceMenu || active.dataset.pushRetry) || P.focusDevice?.id;
+      if (S.menu?.kind === 'push-device') closeMenu(true);
       devicesList._markup = markup; devicesList.innerHTML = markup;
-      if (id) (devicesList.querySelector('[data-push-revoke="' + CSS.escape(id) + '"]') || devicesPanel.querySelector('summary'))?.focus({preventScroll: true});
+      if (id && (focused || document.activeElement === document.body)) {
+        const rows = entryButtons();
+        const error = devicesList.querySelector('[data-push-retry="' + CSS.escape(id) + '"]');
+        const next = error || rows.find(button => button.dataset.pushDeviceMenu === id) ||
+          rows[Math.min(P.focusDevice?.index ?? 0, rows.length - 1)] || devicesPanel.querySelector('summary');
+        next.focus({preventScroll: true});
+      }
     }
-    if (devices.length >= 8 && !connected) devicesPanel.open = true;
     if (pushTestResult?.testId && pushTestResult.testId === store.get(pushAttemptKey(), '')) showPushTestResult(pushTestResult);
     else { status.hidden = !pushSettings.message; status.textContent = pushSettings.message; }
   }
@@ -14593,9 +14676,11 @@ function wirePushPanel(root) {
       const manager = await pushManagerReady();
       const subscription = await manager?.getSubscription();
       if (S.uid !== uid) return;
-      const result = await window.NOTES_PUSH.device('list', { endpoint: subscription?.endpoint, label: pushBrowserLabel() });
+      const label = subscription ? await pushBrowserLabel() : '';
       if (S.uid !== uid) return;
-      const devices = result.devices || [];
+      const result = await window.NOTES_PUSH.device('list', { endpoint: subscription?.endpoint, label });
+      if (S.uid !== uid) return;
+      const devices = (result.devices || []).sort((a, b) => Number(b.current) - Number(a.current));
       const connected = devices.some(device => device.current);
       if (!connected && P.connected) {
         P.removed = true;
@@ -14606,9 +14691,9 @@ function wirePushPanel(root) {
       if (S.uid === uid) P.failure = tt('push.test.failed', { why: error.message });
     } finally {
       if (S.uid === uid) {
-        P.loading = false; P.loaded = true; P.draw?.();
+        P.loading = false; P.loaded = true; P.draw?.(); P.focusDevice = null;
         if (restoreFocus && S.mode === 'prog') {
-          const button = P.failure ? $('#push-device-retry') : $('#push-device-toggle:enabled') || $('#push-device-state');
+          const button = P.failure ? $('#push-device-retry') : $('#push-device-toggle:not([hidden]):enabled, #push-device-test:not([hidden]):enabled') || $('#push-device-state');
           button?.focus({ preventScroll: true });
         }
       }
@@ -14627,6 +14712,11 @@ function wirePushPanel(root) {
     const testId = action === 'test' ? crypto.randomUUID() : null;
     const previous = testId && store.get(pushAttemptKey(), '');
     const oldResult = pushTestResult, oldMessage = P.message;
+    const device = id && P.devices.find(device => device.id === id);
+    if (device) {
+      P.focusDevice = {id, index: P.devices.indexOf(device)};
+      P.revokeError = null;
+    }
     P.busy = action;
     if (testId) { store.set(pushAttemptKey(), testId); pushTestResult = null; P.message = ''; }
     P.draw?.();
@@ -14642,7 +14732,7 @@ function wirePushPanel(root) {
           result = await window.NOTES_PUSH.device(action, payload);
         }
         if (S.uid !== uid) return;
-        if (action === 'disable' && !result.confirmation) {
+        if (action === 'revoke' && device?.current && !result.confirmation) {
           P.connected = false; P.message = ''; pushTestResult = null; store.set(pushAttemptKey(), '');
           if (await P.subscription?.unsubscribe().catch(() => false)) P.subscription = null;
         }
@@ -14661,20 +14751,33 @@ function wirePushPanel(root) {
     } catch (error) {
       if (S.uid === uid) {
         if (testId) store.set(pushAttemptKey(), '');
-        pushTestResult = null; P.message = tt('push.test.failed', { why: error.message }); toast(P.message);
+        const message = tt('push.test.failed', {why: error.message});
+        if (id) P.revokeError = {id, message};
+        else { pushTestResult = null; P.message = message; }
       }
     } finally {
       if (S.uid === uid) {
         pushSettings.busy = '';
-        window.dispatchEvent(new CustomEvent('notes-push-device', { detail: { refocus: action === 'revoke' } }));
+        window.dispatchEvent(new Event('notes-push-device'));
       }
     }
   }
-  toggle.onclick = () => act(P.connected ? 'disable' : 'enable');
+  toggle.onclick = () => {
+    if (window.Notification?.permission === 'denied' || isIOS() && !isStandalone()) {
+      P.help = !P.help; refresh();
+      if (P.help) help.focus({preventScroll: true});
+    } else void act('enable');
+  };
   test.onclick = () => act('test');
   devicesList.onclick = event => {
-    const id = event.target.closest('[data-push-revoke]')?.dataset.pushRevoke;
-    if (id) act('revoke', id);
+    const retry = event.target.closest('[data-push-retry]');
+    if (retry) { void act('revoke', retry.dataset.pushRetry); return; }
+    const anchor = event.target.closest('[data-push-device-menu]');
+    if (!anchor || anchor.getAttribute('aria-disabled') === 'true') return;
+    if (S.menu?.anchor === anchor) { closeMenu(true); return; }
+    closeMenu();
+    S.menu = {kind: 'push-device', anchor, revoke: () => act('revoke', anchor.dataset.pushDeviceMenu)};
+    renderMenu();
   };
   if (P.onDevice) {
     window.removeEventListener('notes-push-device', P.onDevice);
@@ -14685,7 +14788,6 @@ function wirePushPanel(root) {
   P.onDevice = event => {
     if (!current() || document.hidden) return;
     void load(event?.detail?.refocus);
-    panel.refreshReminders();
   };
   window.addEventListener('notes-push-device', P.onDevice);
   window.addEventListener('focus', P.onDevice);
@@ -14733,64 +14835,117 @@ function reminderRule(rule) {
 }
 const reminderDialog = $('#push-reminder-dialog');
 reminderDialog.addEventListener('keydown', event => event.stopPropagation());
-function wireReminderList(panel) {
-  const list = panel.querySelector('#push-reminders'), status = panel.querySelector('#push-reminders-status');
-  const retry = panel.querySelector('#push-reminders-retry'), uid = S.uid;
-  const current = () => panel.isConnected && S.mode === 'prog' && S.uid === uid && !!S.plan?.pushTestKey;
-  let generation = 0, loaded = false;
-  async function load(focusNote, focusIndex) {
-    const request = ++generation;
-    retry.hidden = true;
-    if (!loaded) status.textContent = tt('loading');
-    try {
-      const { items } = await window.NOTES_PUSH.reminders();
-      if (!current() || request !== generation) return;
-      loaded = true;
-      const focused = document.activeElement;
-      const previous = list.contains(focused) ? focused.dataset.reminderNote : null;
-      const previousIndex = previous ? [...list.querySelectorAll('button')].indexOf(focused) : -1;
-      const restore = previous || (focused === document.body ? focusNote : null);
-      const markup = items.map(({ note, due, repeat }) => {
-        const title = noteTitle(S.notes.get(note) || S.trash.get(note));
-        const zone = repeat?.timeZone;
-        return `<li><button class="action-row framed" type="button" data-reminder-note="${esc(note)}">
-          <span><b>${esc(title)}</b><span class="state-copy">${esc(reminderRule(repeat))}</span>
-          <time datetime="${new Date(due).toISOString()}">${esc(reminderTime(due, zone))}</time>
-          ${zone ? `<span class="state-copy">${esc(reminderZone(due, zone))}</span>` : ''}
-          ${due <= Date.now() ? `<span class="state-copy">${tt('push.queued')}</span>` : ''}</span>${CH_R}</button></li>`;
-      }).join('');
-      if (markup !== list.reminderMarkup) { list.innerHTML = markup; list.reminderMarkup = markup; }
-      status.className = items.length ? 'form-feedback' : 'empty-state compact';
-      status.textContent = items.length ? '' : tt('push.reminders.empty');
-      const buttons = [...list.querySelectorAll('button')];
-      if (restore) (buttons.find(button => button.dataset.reminderNote === restore) ||
-        buttons[Math.min(previousIndex >= 0 ? previousIndex : focusIndex ?? 0, buttons.length - 1)] ||
-        panel.querySelector('#push-reminders-title')).focus({preventScroll: true});
-    } catch (error) {
-      if (!current() || request !== generation) return;
-      status.className = 'form-feedback state-error';
-      status.textContent = tt('push.test.failed', {why: error.message});
-      retry.hidden = false;
-      if (focusNote && document.activeElement === document.body) retry.focus();
-    }
-  }
-  retry.onclick = async () => {
-    await load();
-    if (retry.hidden && current()) (list.querySelector('button') || panel.querySelector('#push-reminders-title')).focus();
-  };
-  list.onclick = event => {
-    const button = event.target.closest('[data-reminder-note]');
-    if (!button || !current()) return;
-    const id = button.dataset.reminderNote;
-    const index = [...list.querySelectorAll('button')].indexOf(button);
-    const note = S.notes.get(id);
-    if (!reminderAvailable(note)) { toast(tt('push.note.unavailable')); void load(); return; }
-    void openReminder(note, button, () => load(id, index));
-  };
-  // Reuse the settings lifecycle so this reader has no independent interval.
-  panel.refreshReminders = () => { if (loaded && !reminderDialog.open) void load(); };
-  void load();
+const reminderPage = $('#reminders-page');
+const reminderRows = $('#push-reminders');
+const reminderStatus = $('#push-reminders-status');
+const reminderRetry = $('#push-reminders-retry');
+let reminderRequest = 0, reminderOrigin, reminderSelected;
+$('#reminders-back-slot').outerHTML = flowButton('back', 'id="reminders-back"');
+function remindersAllowed() {
+  return !!(S.uid && S.loaded.notes && S.canWrite && S.plan?.pushTestKey && window.NOTES_PUSH);
 }
+function updateReminderEntry() {
+  $('#reminders-open').hidden = !remindersAllowed();
+  if (S.reminderView && !remindersAllowed()) setReminderView(null);
+}
+function setReminderView(view) {
+  S.reminderView = view;
+  document.body.classList.toggle('reminders-list', view === 'list');
+  document.body.classList.toggle('reminders-note', view === 'note');
+  reminderPage.hidden = view !== 'list';
+  if (view !== 'list') ++reminderRequest;
+}
+function showReminderList(focus) {
+  if (!remindersAllowed()) return;
+  setReminderView('list');
+  if (focus) {
+    const previous = reminderSelected && reminderRows.querySelector('[data-reminder-note="' + CSS.escape(reminderSelected.id) + '"]');
+    (previous || $('#push-reminders-title')).focus({preventScroll: true});
+  }
+  void loadReminderList(focus);
+}
+async function loadReminderList(restoreFocus = false, missing = false) {
+  const request = ++reminderRequest, uid = S.uid;
+  const current = () => S.reminderView === 'list' && S.uid === uid && reminderRequest === request;
+  const active = document.activeElement;
+  reminderRetry.hidden = true;
+  if (!reminderRows.childElementCount) {
+    reminderStatus.className = 'state-copy';
+    reminderStatus.textContent = tt('loading');
+  }
+  try {
+    const { items } = await window.NOTES_PUSH.reminders();
+    if (!current()) return;
+    const groups = {
+      waiting: {title: tt('push.reminders.waiting'), rows: []},
+      today: {title: tt('push.reminders.today'), rows: []},
+      upcoming: {title: tt('push.reminders.upcoming'), rows: []},
+    };
+    const now = Date.now();
+    const available = items.filter(item => reminderAvailable(S.notes.get(item.note))).sort((a, b) => a.due - b.due);
+    for (const {note, due, repeat} of available) {
+      const zone = repeat?.timeZone || deviceReminderZone();
+      const scheduledToday = Math.floor(reminderWall(now, zone) / 864e5) === Math.floor(reminderWall(due, zone) / 864e5);
+      groups[scheduledToday ? 'today' : due <= now ? 'waiting' : 'upcoming'].rows.push(
+        `<li><button class="action-row framed" type="button" data-reminder-note="${esc(note)}">
+          <span><b>${esc(noteTitle(S.notes.get(note)))}</b>
+          <time class="state-copy" datetime="${new Date(due).toISOString()}">${esc(reminderTime(due, zone))}</time>
+          ${repeat ? `<span class="state-copy">${esc(reminderRule(repeat))}</span><span class="state-copy">${esc(reminderZone(due, zone))}</span>` : ''}
+          ${due <= now ? `<span class="state-copy">${tt('push.queued')}</span>` : ''}</span>${CH_R}</button></li>`);
+    }
+    const markup = Object.entries(groups).filter(([, group]) => group.rows.length).map(([key, {title, rows}]) =>
+      `<section aria-labelledby="reminders-${key}"><h3 class="reminder-group-title" id="reminders-${key}">${title}</h3><ul class="action-list">${rows.join('')}</ul></section>`).join('');
+    const focused = document.activeElement;
+    const focusedRow = reminderRows.contains(focused) && focused.dataset.reminderNote;
+    const focus = focusedRow
+      ? {id: focusedRow, index: [...reminderRows.querySelectorAll('button')].indexOf(focused)}
+      : restoreFocus && (focused === active || focused === document.body) ? reminderSelected : null;
+    if (reminderRows.markup !== markup) { reminderRows.innerHTML = markup; reminderRows.markup = markup; }
+    reminderStatus.className = missing ? 'form-feedback' : markup ? 'state-copy' : 'empty-state compact start';
+    reminderStatus.innerHTML = missing ? esc(tt('push.note.unavailable')) : markup ? '' :
+      `<strong>${tt('push.reminders.empty')}</strong><p>${tt('push.reminders.add')}</p>`;
+    if (focus) {
+      const rows = [...reminderRows.querySelectorAll('button')];
+      const next = rows.find(row => row.dataset.reminderNote === focus.id) || rows[Math.min(focus.index, rows.length - 1)];
+      (next || $('#push-reminders-title')).focus({preventScroll: true});
+    }
+  } catch (error) {
+    if (!current()) return;
+    reminderStatus.className = 'state-panel state-error';
+    reminderStatus.textContent = tt('push.test.failed', {why: error.message});
+    reminderRetry.hidden = false;
+    if (restoreFocus && document.activeElement === document.body) reminderRetry.focus();
+  }
+}
+$('#reminders-open').onclick = () => {
+  if (!remindersAllowed() || S.editing) return;
+  navStart();
+  reminderOrigin = { uid: S.uid, scroll: $('#items').scrollTop, reader: $('#reader').scrollTop };
+  reminderSelected = null;
+  reminderRows.replaceChildren();
+  reminderRows.markup = '';
+  showReminderList(true);
+  histSync();
+};
+$('#reminders-back').onclick = () => history.back();
+reminderRetry.onclick = async () => {
+  await loadReminderList(true);
+  if (reminderRetry.hidden && S.reminderView === 'list' && document.activeElement === document.body)
+    (reminderRows.querySelector('button') || $('#push-reminders-title')).focus({preventScroll: true});
+};
+reminderRows.onclick = event => {
+  const button = event.target.closest('[data-reminder-note]');
+  if (!button || S.reminderView !== 'list') return;
+  const id = button.dataset.reminderNote;
+  if (!reminderAvailable(S.notes.get(id))) { void loadReminderList(true, true); return; }
+  reminderSelected = {id, index: [...reminderRows.querySelectorAll('button')].indexOf(button)};
+  setReminderView('note');
+  openNote(id, null, true);
+  $('#reader #back')?.focus({preventScroll: true});
+};
+for (const event of ['notes-push-reminders', 'focus', 'online']) window.addEventListener(event, () => {
+  if (S.reminderView === 'list' && !document.hidden) void loadReminderList();
+});
 
 function reminderAvailable(note) {
   return !!(note && S.canWrite && S.plan?.pushTestKey && window.NOTES_PUSH && !spaceOfNote(note));
@@ -15512,6 +15667,7 @@ function focusReadingPoint(target = $('#md mark.cur') || $('#reader .note-title'
   target.focus({ preventScroll: true });
 }
 function returnFromNote(id) {
+  if (S.reminderView === 'note' && history.state?.nav?.reminderView === 'note') { history.back(); return; }
   if (S.trainNoteId === id && history.state?.nav?.m === 'lib') { history.back(); return; }
   $('#lib').classList.remove('reading');
   renderPushDeviceHint(true);
@@ -15698,7 +15854,7 @@ function renderReader(scrollTop) {
   const reader = $('#reader'); let t0 = null;
   const phone = () => window.matchMedia('(max-width:760px)').matches;
   reader.addEventListener('touchstart', e => {
-    if (!phone() || S.editing || S.article || e.touches.length !== 1) { t0 = null; return; }
+    if (!phone() || S.editing || S.article || S.reminderView || e.touches.length !== 1) { t0 = null; return; }
     const p = e.touches[0];
     if (p.clientX < 24 || p.clientX > window.innerWidth - 24) { t0 = null; return; }
     if (e.target.closest('pre, table, .mbar, img, a, button, input, textarea, [contenteditable]')) { t0 = null; return; }
@@ -21250,6 +21406,7 @@ async function loadPlan() {
 function applyPlan(plan) {
   const wasPro = plusOn(), hadPush = !!S.plan?.pushTestKey;
   S.plan = plan;
+  updateReminderEntry();
   renderPushDeviceHint();
   $('#help-push-pilot').hidden = !plan?.pushTestKey;
   renderDebugNotice();
@@ -23281,7 +23438,7 @@ async function writeAll(fns, okMsg) {
   if (okMsg) toast(okMsg);
   return true;
 }
-function renderLib() { renderRail(); renderList(); renderReader(); pinAutoColorsSoon(); }
+function renderLib() { updateReminderEntry(); renderRail(); renderList(); renderReader(); pinAutoColorsSoon(); }
 
 /* ---------- training ---------- */
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -24760,6 +24917,7 @@ function settingsControlSelector(control) {
 let renderedDataPanel = null;
 function renderProg() {
   const root = $('#prog');
+  if (pushSettings.uid === S.uid && $('#push-devices', root)) pushSettings.devicesOpen = $('#push-devices', root).open;
   if (sectionLimitTreeUid !== S.uid) {
     sectionLimitTreeUid = S.uid;
     openSectionLimits.clear();
@@ -25048,6 +25206,7 @@ function openPushTestNote() {
     toast(tt('push.note.unavailable'), { label: tt('nav.lib'), fn: () => { setMode('lib'); goHome(); returnFromNote(S.noteId); } });
     return;
   }
+  if (S.reminderView) setReminderView(null);
   if (S.mode !== 'lib') setMode('lib');
   selectSection(note.section || 'all');
   openNote(id);
@@ -25639,10 +25798,11 @@ function navNow() {
   // Новый редактор остаётся поверх списка и не создаёт запись чтения.
   const reading = isPhone() && $('#lib').classList.contains('reading') && !(S.editing && !S.editing.id);
   return {m: S.mode, s: S.section, n: S.noteId || null, r: reading, ...(S.tag ? {tag: S.tag, owner: S.uid} : {}),
+    ...(S.mode === 'lib' && S.reminderView ? {reminderView: S.reminderView, owner: S.uid} : {}),
     ...(S.mode === 'lib' && S.article ? {article: true, q: S.q, here: S.searchHere, position: $('#reader').scrollTop, owner: S.uid} : {}),
     ...(visit ? {fragment: visit.fragment, visit, owner: S.uid} : {})};
 }
-const navKey = st => st ? [st.m, st.s, st.m === 'lib' && !st.article ? st.n : '', st.fragment || '', st.tag || '', st.m === 'lib' && st.r ? 1 : 0, st.article ? 'article' : '', st.q || '', st.here || ''].join('|') : '';
+const navKey = st => st ? [st.m, st.s, st.m === 'lib' && !st.article ? st.n : '', st.fragment || '', st.tag || '', st.m === 'lib' && st.r ? 1 : 0, st.article ? 'article' : '', st.q || '', st.here || '', st.reminderView || ''].join('|') : '';
 function histSync() {
   if (!NAV || !NAV.ready || NAV.popping) return;
   // a microtask, not a timer: the entry must be pushed before the browser paints the new note,
@@ -25780,6 +25940,15 @@ function restoreHistoryEntry(st) {
   const here = navNow();
   try {
     if (st.m !== S.mode) setMode(st.m);
+    if (st.m === 'lib' && st.owner === S.uid && remindersAllowed()) {
+      if (st.reminderView === 'list') { showReminderList(true); return; }
+      if (st.reminderView === 'note' && reminderAvailable(S.notes.get(st.n))) {
+        setReminderView('note'); openNote(st.n, null, true);
+        $('#reader #back')?.focus({preventScroll: true});
+        return;
+      }
+    }
+    if (S.reminderView) setReminderView(null);
     if (st.m === 'train' && here.m === 'lib') restoreTrainingNote(history.state?.trainNote);
     if (st.m === 'lib') {
       const article = st.article && st.owner === S.uid;
@@ -25813,6 +25982,7 @@ function restoreHistoryEntry(st) {
         }
         return;
       }
+      if (here.reminderView && !st.n) { S.noteId = null; renderReader(true); }
       if (here.article) renderReader(true);
       if (S.headingVisit && S.headingVisit.from === st.n && S.headingVisit.previous?.fragment === st.fragment) {
         backFromHeading(true);
@@ -25830,7 +26000,14 @@ function restoreHistoryEntry(st) {
         else $('#lib').classList.toggle('reading', !!st.r);
       }
     }
-  } finally { setTimeout(() => { NAV.popping = false; }, 0); }
+  } finally {
+    if (here.reminderView && !S.reminderView && st.m === 'lib' && reminderOrigin?.uid === S.uid) {
+      $('#items').scrollTop = reminderOrigin.scroll;
+      $('#reader').scrollTop = reminderOrigin.reader;
+      $('#reminders-open').focus({preventScroll: true});
+    }
+    setTimeout(() => { NAV.popping = false; }, 0);
+  }
 }
 
 /* Tab в открытом окне (справка, тариф, «Поделиться», история…) ходит по кругу внутри него: раньше фокус уходил на список и поле поиска под затемнением */
