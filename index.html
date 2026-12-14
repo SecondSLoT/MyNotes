@@ -6359,7 +6359,10 @@ function trashSelectable(note) {
 }
 function askRestoreSelected(anchor) {
   const targets = [...S.select].filter(id => trashSelectable(S.trash.get(id)));
-  if (!targets.length || $('#trash-restore-dialog')) return;
+  const previous = $('#trash-restore-dialog');
+  if (!targets.length || previous?.open || previous?.returnValue === 'restore') return;
+  // Отменённое окно может оставаться в DOM до события close, хотя кнопка уже получила фокус.
+  previous?.remove();
   const destinations = new Map(), uid = S.uid;
   for (const id of targets) {
     const section = trashDestination(S.trash.get(id));
@@ -6383,7 +6386,7 @@ function askRestoreSelected(anchor) {
   dialog.addEventListener('keydown', e => e.stopPropagation());
   dialog.addEventListener('close', async () => {
     dialog.remove();
-    restoreFocus();
+    if (!$('#trash-restore-dialog[open]')) restoreFocus();
     if (dialog.returnValue !== 'restore' || S.uid !== uid || !S.canWrite || S.section !== 'trash' || !S.select) return;
     await restoreNotes(targets);
     if (uid === S.uid && S.section === 'trash' && document.activeElement?.dataset.bulk === 'done') {
