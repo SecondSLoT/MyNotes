@@ -68,6 +68,18 @@ window.STR = {
   'clip.discard': 'Удалить черновик клиппера?',
   'clip.discardAction': 'Удалить черновик',
   'clip.saved': 'Заметка сохранена',
+  'clip.guide': 'Сохранять из браузера',
+  'clip.helpAction': 'Как сохранить из браузера',
+  'clip.help': 'Расширение ReteNote работает в Chrome на компьютере. Сохрани ссылку на рецепт, выделенную цитату или статью с иллюстрациями',
+  'clip.about': 'Расширение для Chrome на компьютере открывает материал в черновике ReteNote. Ссылку и выделенный фрагмент можно сохранить бесплатно, статью с форматированием и иллюстрациями — с Pro',
+  'clip.first': 'Первое сохранение',
+  'clip.firstHow': 'Открой страницу, которую хочешь сохранить. В Chrome открой меню «Расширения» и выбери ReteNote',
+  'clip.pin': 'Как закрепить значок',
+  'clip.pinHow': 'В меню «Расширения» нажми булавку рядом с ReteNote',
+  'clip.example': 'Открыть пример страницы',
+  'clip.return': 'Вернуться к заметкам',
+  'clip.install': 'Установить расширение',
+  'clip.installed': 'Уже установлено',
   'clip.login': 'Войди, чтобы сохранить материал в заметку',
   'clip.source': 'Источник — <{url}>',
   'clip.image': 'Изображение',
@@ -3657,6 +3669,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .push-reminder-fields > *{flex:3 0 max-content;min-width:0;max-width:100%}
 .push-reminder-fields > :last-child{flex-grow:2}
 .push-reminder-fields .ctl{min-width:0;width:100%;box-sizing:border-box}
+@media (max-width:760px){.clipper-desktop{display:none!important}}
 .push-reminder-parts{display:flex;align-items:baseline;gap:3px}
 .push-reminder-parts input{flex:none;width:calc(2ch + 1px);padding:0 0 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
 .push-reminder-parts input:focus{outline:none;box-shadow:none;border-bottom-color:var(--accent)}
@@ -5502,6 +5515,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
           <li><b>Порядок.</b> Под ⇅ — ручная сортировка, по дате и по алфавиту. При ручной сортировке перетаскивай заметки. Мышью можно менять порядок разделов, вкладывать их друг в друга и переносить выше. В плитках значки списка и папки переключают вид</li>
           <li><b>Ежедневные записи.</b> Стрелка у «+ Заметка» → «Сегодня». Прошлые записи ищи в этом же меню по датам</li>
           <li class="only-public"><b>Шаблоны (Pro).</b> Стрелка у «+ Заметка» открывает готовые и личные шаблоны с примерами. Свой можно создать в каталоге или сохранить из меню личной заметки, а часто используемый — закрепить в разделе</li>
+          <li id="help-clipper" hidden>Расширение ReteNote работает в Chrome на компьютере. Сохрани ссылку на рецепт, выделенную цитату или статью с иллюстрациями <button class="btn link-like clipper-desktop" type="button" id="help-clipper-open">Как сохранить из браузера</button></li>
           <li><b>Экспорт и перенос.</b> В меню заметки ⋮ можно переместить её или экспортировать в .md, а в ReteNote Pro — открыть печать / PDF. Markdown импортируется через меню раздела или настройки данных</li>
           <li><b>«Читать подряд»</b> собирает заметки раздела в одну статью. Стрелка у заголовка сворачивает текст и подзаголовки. В открытой заметке нажатие на текст пункта переключает отметку чек-листа</li>
           <li><b>«Сцена»</b> открывает заметку на весь экран крупным текстом и старается не дать экрану погаснуть. В ReteNote автопрокрутка доступна в Pro</li>
@@ -17339,6 +17353,10 @@ function dailyCommands(D, anchor) {
   const bar = document.createElement('div');
   bar.className = 'form-actions daily-commands';
   bar.innerHTML = `<button class="btn" type="button" data-daily-today>${tt('daily.today')}</button><button class="btn" type="button" data-daily-list>${tt('daily.entries')}</button>`;
+  if (window.NOTES_CLIPPER) {
+    bar.insertAdjacentHTML('beforeend', `<button class="btn clipper-desktop" type="button" data-clipper-info>${tt('clip.guide')}</button>`);
+    bar.querySelector('[data-clipper-info]').onclick = e => openClipGuide(e.currentTarget);
+  }
   D.list.before(bar);
   bar.querySelector('[data-daily-list]').onclick = () => dailyHistory(anchor);
   bar.querySelector('[data-daily-today]').onclick = () => openDaily(D, anchor);
@@ -24930,6 +24948,51 @@ function refreshSession() {
 let rerenderT, directNotePending = window.NOTES_GUEST_DIRECT_NOTE;
 let clipperPending = window.NOTES_CLIPPER?.pending();
 const clipNoteId = ticket => 'n' + ticket.replaceAll('-', '');
+function openClipGuide(anchor, installed = false) {
+  const clipper = window.NOTES_CLIPPER;
+  if (!clipper || isPhone() || $('#clipper-guide')) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'help-sheet action-confirm-sheet'; dialog.id = 'clipper-guide';
+  dialog.setAttribute('aria-labelledby', 'clipper-guide-title');
+  function draw(instructions) {
+    dialog.innerHTML = `<header class="flow-head">
+      ${instructions && !installed ? flowButton('back', 'data-clipper-back') : ''}
+      <h2 class="flow-title" id="clipper-guide-title">${tt(instructions ? 'clip.first' : 'clip.guide')}</h2>
+      ${flowButton('close', 'data-clipper-close')}
+    </header>
+    <p>${tt(instructions ? 'clip.firstHow' : 'clip.about')}</p>
+    ${instructions ? `<details class="disclosure compact"><summary>${tt('clip.pin')}</summary><p>${tt('clip.pinHow')}</p></details>` : ''}
+    <div class="form-actions">
+    ${instructions ? `<a class="btn primary" href="https://example.com/" target="_blank" rel="noopener noreferrer">${tt('clip.example')}</a>
+      <button class="btn" type="button" data-clipper-return>${tt('clip.return')}</button>`
+      : `${clipper.storeUrl ? `<a class="btn primary" href="${esc(clipper.storeUrl)}" target="_blank" rel="noopener noreferrer">${tt('clip.install')}</a>` : ''}
+        <button class="btn" type="button" data-clipper-installed>${tt('clip.installed')}</button>`}
+    </div>`;
+    dialog.querySelector('[data-clipper-back]')?.addEventListener('click', () => draw(false));
+    dialog.querySelector('[data-clipper-installed]')?.addEventListener('click', () => draw(true));
+    dialog.querySelector('[data-clipper-close]').onclick = () => dialog.close();
+    dialog.querySelector('[data-clipper-return]')?.addEventListener('click', () => dialog.close());
+    dialog.querySelector('.form-actions > :first-child')?.focus({preventScroll: true});
+  }
+  dialog.onclose = () => {
+    dialog.remove();
+    (anchor?.isConnected ? anchor : ($('#new-note')?.getClientRects().length ? $('#new-note') : null) || $('#m-lib'))?.focus({preventScroll: true});
+  };
+  document.body.append(dialog);
+  draw(installed);
+  dialog.showModal();
+  dialog.querySelector('.form-actions > :first-child')?.focus({preventScroll: true});
+}
+if (window.NOTES_CLIPPER) {
+  $('#help-clipper').hidden = false;
+  $('#help-clipper-open').onclick = e => openClipGuide(e.currentTarget);
+  const target = new URL(location.href), launch = target.searchParams.get('clipper');
+  if (launch === 'info' || launch === 'installed') {
+    target.searchParams.delete('clipper');
+    history.replaceState(history.state, '', target);
+    window.addEventListener('load', () => openClipGuide(null, launch === 'installed'), {once: true});
+  }
+}
 async function openClip(linkOnly = false) {
   const uid = S.uid;
   const clip = await window.NOTES_CLIPPER.take(uid, async () => {
