@@ -1320,7 +1320,8 @@ window.STR = {
   'push.disable': 'Отключить',
   'push.enabled': 'В этом браузере включены',
   'push.disabled': 'В этом браузере выключены',
-  'push.os': 'Разреши уведомления сайта в браузере. В Windows и macOS включи системные уведомления и разреши их для браузера. Если баннера нет, проверь центр уведомлений и режим «Не беспокоить»',
+  'push.os': 'Разреши уведомления сайта в браузере. В системных настройках разреши уведомления для браузера. Если баннера нет, проверь центр уведомлений и режим «Не беспокоить»',
+  'push.os.android': 'В браузере разреши уведомления сайта ReteNote. Затем открой Настройки Android → Приложения → твой браузер → Уведомления и разреши их. Проверь шторку уведомлений и режим «Не беспокоить»',
   'push.os.ios': 'Открой на устройстве Настройки → Уведомления → ReteNote и включи «Допуск уведомлений»',
   'push.device.intro': 'Напоминания приходят туда, где включены уведомления. Чтобы получать их на другом устройстве, открой там ReteNote → Настройки → Уведомления',
   'push.device.hint': 'У тебя есть запланированные напоминания. Включи уведомления здесь, чтобы получать их',
@@ -1398,6 +1399,7 @@ window.STR = {
   'push.test.failed': 'Не удалось выполнить действие. {why}',
   'push.test.requested': 'Последнее тестовое уведомление: {time}. Если баннер не появился, проверь центр уведомлений и режим «Не беспокоить»',
   'push.test.failedDisplay': 'Последний push в этом браузере: {time}. Браузер получил его, но не смог показать уведомление',
+  'push.test.help': 'Что проверить',
   'set.ed.hint': 'Режим запоминается и при переключении прямо в редакторе',
   'fb.title': 'Обратная связь',
   'fb.sub': 'Расскажи, как тебе ReteNote, предложи идею или сообщи о проблеме',
@@ -2212,7 +2214,7 @@ window.STR = {
   'help.train.plan': '<b>План подготовки.</b> Выбери разделы, дату и дни занятий. Приложение предложит нагрузку с запасом на ошибки и пересчитает её после пропусков или изменения карточек. В ReteNote доступно в Pro',
   'help.prog.account': '<b>После входа</b> в «Аккаунт → Активные сеансы» можно проверить входы и выйти с другого устройства. Тариф и автопродление доступны в разделе «Тариф»',
   'help.prog.install': '<b>Установка.</b> На Android и компьютере воспользуйся меню браузера. На iPhone в Safari выбери «Поделиться» → «На экран Домой»',
-  'help.prog.push': '<b>Напоминания по заметкам.</b> В пилоте личной заметке можно назначить разовое или регулярное напоминание. В «Настройки → Уведомления» можно подключить браузер, отправить тест и открыть расписание',
+  'help.prog.push': '<b>Напоминания по заметкам.</b> Личной заметке можно назначить разовое или регулярное напоминание. В «Настройки → Уведомления» можно подключить браузер, отправить тест и открыть расписание',
   'help.keys': 'Горячие клавиши',
   'help.keys.1': 'перейти в поиск',
   'help.keys.2': 'редактировать открытую заметку с текущего места',
@@ -3403,6 +3405,7 @@ a{color:var(--accent)}
 #reminders-page .state-copy{display:block;white-space:normal;color:var(--muted);font-weight:400}
 #push-devices-list{display:grid;gap:6px}
 #push-devices-list .action-row{flex-wrap:wrap}
+#push-devices-list .state-copy{display:block;color:var(--muted)}
 #push-devices-list .icon-btn{min-width:44px;min-height:44px;padding:0}
 #push-devices-list .form-feedback{flex-basis:100%}
 .status{font-size:12px;color:var(--faint)}
@@ -5597,7 +5600,7 @@ body.desk-tiles .home-links{grid-template-columns:minmax(0,1fr)}
         <ul>
           <li><b>Шестерёнка в шапке</b> открывает настройки. Здесь меняются тема, палитра, стиль Classic или Modern, вид «Список» или «Плитки», настройки редактора и тренировок</li>
           <li class="only-public"><b>После входа</b> в «Аккаунт → Активные сеансы» можно проверить входы и выйти с другого устройства. Тариф и автопродление доступны в разделе «Тариф»</li>
-          <li id="help-push-pilot" hidden><b>Напоминания по заметкам.</b> В пилоте личной заметке можно назначить разовое или регулярное напоминание. В «Настройки → Уведомления» можно подключить браузер, отправить тест и открыть расписание</li>
+          <li id="help-push-pilot" hidden><b>Напоминания по заметкам.</b> Личной заметке можно назначить разовое или регулярное напоминание. В «Настройки → Уведомления» можно подключить браузер, отправить тест и открыть расписание</li>
           <li><b>Резервная копия.</b> В «Настройки → Резервное копирование и перенос» можно сохранить ZIP с заметками, разделами, вложениями и прогрессом или загрузить копию обратно. В аккаунте здесь же настраиваются напоминания о копии</li>
           <li><b>Перенос из Evernote.</b> В «Резервное копирование и перенос» выбери «Импорт из Evernote» и укажи файлы .enex. Из каждого блокнота получится раздел</li>
           <li><b>Синхронизация.</b> В аккаунте заметки и прогресс доступны на других устройствах. Уже загруженные заметки можно читать и править без связи. Правки отправятся, когда сеть вернётся</li>
@@ -14349,7 +14352,8 @@ function openNote(id, dir, followingLink = false) {
 }
 
 function pushPermissionHelp() {
-  return tt(isIOS() && isStandalone() ? 'push.os.ios' : 'push.os');
+  if (isIOS() && isStandalone()) return tt('push.os.ios');
+  return tt(/Android/i.test(navigator.userAgent) ? 'push.os.android' : 'push.os');
 }
 
 function pushPanelHtml() {
@@ -14361,8 +14365,9 @@ function pushPanelHtml() {
       <button class="btn primary" type="button" id="push-device-toggle" aria-controls="push-os" disabled>${tt('push.enable')}</button>
       <button class="btn" type="button" id="push-device-test" hidden disabled>${tt('push.test.display')}</button>
     </div>
-    <p class="form-feedback" id="push-os" tabindex="-1" hidden></p>
     <p class="form-feedback" id="push-test-status" role="status" hidden></p>
+    <button class="btn link-like" type="button" id="push-test-help" aria-controls="push-os" aria-expanded="false" hidden>${tt('push.test.help')}</button>
+    <p class="form-feedback" id="push-os" tabindex="-1" hidden></p>
     <p class="state-copy" id="push-test-wait" hidden></p>
     <button class="btn" type="button" id="push-device-retry" hidden>${tt('tr.exact.retry')}</button>
     <details id="push-devices"><summary class="disclosure compact">${tt('push.devices.list')} <span class="disclosure-meta" id="push-device-count"></span></summary>
@@ -14386,7 +14391,10 @@ function showPushTestResult(result) {
   status.hidden = false;
 }
 navigator.serviceWorker?.addEventListener('message', event => {
-  if (event.data?.type === 'retenote-push-test') showPushTestResult(event.data);
+  if (event.data?.type === 'retenote-push-test') {
+    showPushTestResult(event.data);
+    pushSettings.draw?.();
+  }
 });
 async function pushManagerReady() {
   let reg = await navigator.serviceWorker?.getRegistration();
@@ -14593,7 +14601,7 @@ function wirePushPanel(root) {
   const panel = root.querySelector('#push-panel');
   if (!panel) return;
   if (pushSettings.uid !== S.uid) {
-    Object.assign(pushSettings, { uid: S.uid, busy: '', message: '', retryAt: 0, removed: false, loading: false, loaded: false, failure: '', manager: null, subscription: null, devices: [], connected: false, devicesOpen: false, revokeError: null, focusDevice: null, help: false });
+    Object.assign(pushSettings, { uid: S.uid, busy: '', message: '', retryAt: 0, removed: false, loading: false, loaded: false, failure: '', manager: null, subscription: null, devices: [], connected: false, devicesOpen: false, revokeError: null, focusDevice: null, help: '' });
     pushTestResult = null;
   }
   const uid = S.uid;
@@ -14604,6 +14612,7 @@ function wirePushPanel(root) {
   const current = () => panel.isConnected && S.mode === 'prog' && S.uid === uid && !!S.plan?.pushTestKey;
   const P = pushSettings;
   const wait = panel.querySelector('#push-test-wait'), help = panel.querySelector('#push-os');
+  const testHelp = panel.querySelector('#push-test-help');
   devicesPanel.open = P.devicesOpen;
   devicesPanel.ontoggle = () => { if (current()) P.devicesOpen = devicesPanel.open; };
   const entryButtons = () => [...devicesList.querySelectorAll('[data-push-device-menu]')];
@@ -14614,20 +14623,29 @@ function wirePushPanel(root) {
     const install = isIOS() && !isStandalone();
     const guidance = denied || install;
     const checking = loading && !P.loaded;
+    const toggleFocused = document.activeElement === toggle;
+    const testFocused = document.activeElement === test;
     toggle.hidden = connected && !denied;
     test.hidden = !toggle.hidden;
     toggle.textContent = tt(install ? 'push.device.install' : denied ? 'push.device.how' : 'push.enable');
     toggle.classList.toggle('primary', !guidance);
-    toggle.disabled = !!(busy || loading || failure || !guidance && (!manager || devices.length >= 8));
-    toggle.setAttribute('aria-expanded', String(!!P.help && guidance));
-    help.hidden = !P.help || !guidance;
-    help.innerHTML = help.hidden ? '' : install ? tt('install.ios', {icon: SHARE_ICO}) : esc(pushPermissionHelp());
+    toggle.disabled = false;
+    toggle.setAttribute('aria-disabled', String(!!(busy || loading || failure || !guidance && (!manager || devices.length >= 8))));
+    const permissionHelpOpen = guidance && P.help === 'permission';
+    const testHelpAvailable = connected && pushTestResult?.status === 'failed';
+    const testHelpOpen = testHelpAvailable && P.help === 'test';
+    toggle.setAttribute('aria-expanded', String(permissionHelpOpen));
+    testHelp.hidden = !testHelpAvailable;
+    testHelp.setAttribute('aria-expanded', String(!!testHelpOpen));
+    help.hidden = !permissionHelpOpen && !testHelpOpen;
+    help.innerHTML = help.hidden ? '' : permissionHelpOpen && install ? tt('install.ios', {icon: SHARE_ICO}) : esc(pushPermissionHelp());
     const seconds = Math.max(0, Math.ceil((P.retryAt - Date.now()) / 1000));
     wait.hidden = !connected || !seconds;
     wait.textContent = wait.hidden ? '' : tt('push.test.pause', {n: seconds});
-    const testFocused = document.activeElement === test;
-    test.disabled = !!(busy || loading || failure || !connected || denied || seconds);
-    if (testFocused && P.removed && !toggle.disabled && !toggle.hidden) toggle.focus({preventScroll: true});
+    test.disabled = test.hidden;
+    test.setAttribute('aria-disabled', String(!!(busy || loading || failure || !connected || denied || seconds)));
+    if (toggleFocused && toggle.hidden) test.focus({preventScroll: true});
+    if (testFocused && P.removed && !toggle.hidden) toggle.focus({preventScroll: true});
     clearTimeout(P.cooldownTimer);
     if (!wait.hidden) P.cooldownTimer = setTimeout(refresh, 1000);
     retry.hidden = !failure;
@@ -14693,7 +14711,7 @@ function wirePushPanel(root) {
       if (S.uid === uid) {
         P.loading = false; P.loaded = true; P.draw?.(); P.focusDevice = null;
         if (restoreFocus && S.mode === 'prog') {
-          const button = P.failure ? $('#push-device-retry') : $('#push-device-toggle:not([hidden]):enabled, #push-device-test:not([hidden]):enabled') || $('#push-device-state');
+          const button = P.failure ? $('#push-device-retry') : $('#push-device-toggle:not([hidden])[aria-disabled="false"], #push-device-test:not([hidden])[aria-disabled="false"]') || $('#push-device-state');
           button?.focus({ preventScroll: true });
         }
       }
@@ -14703,7 +14721,7 @@ function wirePushPanel(root) {
   const readTest = () => {
     const id = store.get(pushAttemptKey(), '');
     if (id) window.caches?.match('/api/local-push-status/' + id, { cacheName: 'retenote-push-pilot' })
-      .then(r => r?.json()).then(result => { if (current()) showPushTestResult(result); }).catch(() => {});
+      .then(r => r?.json()).then(result => { if (current()) { showPushTestResult(result); P.draw?.(); } }).catch(() => {});
   };
   readTest();
 
@@ -14718,7 +14736,7 @@ function wirePushPanel(root) {
       P.revokeError = null;
     }
     P.busy = action;
-    if (testId) { store.set(pushAttemptKey(), testId); pushTestResult = null; P.message = ''; }
+    if (testId) { store.set(pushAttemptKey(), testId); pushTestResult = null; P.message = ''; P.help = ''; }
     P.draw?.();
     try {
       if (action === 'enable') {
@@ -14762,13 +14780,19 @@ function wirePushPanel(root) {
       }
     }
   }
+  function showHelp(mode) {
+    P.help = P.help === mode ? '' : mode;
+    refresh();
+    if (P.help) help.focus({preventScroll: true});
+  }
   toggle.onclick = () => {
+    if (toggle.getAttribute('aria-disabled') === 'true') return;
     if (window.Notification?.permission === 'denied' || isIOS() && !isStandalone()) {
-      P.help = !P.help; refresh();
-      if (P.help) help.focus({preventScroll: true});
+      showHelp('permission');
     } else void act('enable');
   };
-  test.onclick = () => act('test');
+  test.onclick = () => { if (test.getAttribute('aria-disabled') !== 'true') void act('test'); };
+  testHelp.onclick = () => showHelp('test');
   devicesList.onclick = event => {
     const retry = event.target.closest('[data-push-retry]');
     if (retry) { void act('revoke', retry.dataset.pushRetry); return; }
@@ -16345,34 +16369,41 @@ window.NOTES_STOP_DRAFT_CAPTURE = () => {
   draftCaptureStopped = true;
   try { sessionStorage.removeItem(reloadDraftStorage); } catch {}
 };
-function saveDraft(E, skipUnchanged = false) {
+const ordinaryNewDraft = E => !E.id && !E.clipId && !E.dailyId && !E.fromTemplate && !E.fromFile && !E.cardSections;
+const draftEditorValue = d => JSON.stringify([d.title, d.section, d.tags, !!d.ref, d.body, exactKey(d.exactAnswer)]);
+function saveDraft(E) {
   if (draftCaptureStopped) return false;
   const d = E.draft;
   const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey);
   if (E.clipId && !tempSession() && !protectedDrafts?.has(draftKey(key))) {
     return window.NOTES_CLIPPER.save(E.clipId, S.uid, d);
   }
-  if (dailyUntouched(E) || templateUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
   const storageKey = draftKey(key);
   const protectedWrite = tempSession() || protectedDrafts?.has(storageKey);
+  const checkpoint = !protectedWrite && ordinaryNewDraft(E) && E.draftCheckpoint?.key === key ? E.draftCheckpoint : null;
+  const value = checkpoint && draftEditorValue(d);
+  // Сравниваем с состоянием редактора в этой вкладке. Хранилище уже могло обновиться из другой вкладки.
+  if (checkpoint && checkpoint.value === value) return true;
+  if (dailyUntouched(E) || templateUntouched(E) || !draftDiffers(E.id, d)) {
+    dropDraft(key);
+    if (checkpoint) checkpoint.value = value;
+    return;
+  }
   const next = {
     dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body,
     trainingCard: E.cardSections ? true : undefined, cardSource: E.cardSource, returnToTraining: E.returnToTraining,
     exactAnswer: d.exactAnswer, templateId: E.templateId, templateSource: E.templateSource, templateSeed: E.templateSeed,
     uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
   };
-  if (skipUnchanged && !protectedWrite) {
-    const previous = store.get(storageKey, null);
-    const compare = draft => JSON.stringify({...draft, ts: undefined, exactAnswer: draft.exactAnswer ?? undefined});
-    if (Number.isFinite(previous?.ts) && compare(previous) === compare(next)) return true;
-  }
-  return store.set(storageKey, {...next, ts: Date.now()});
+  const saved = store.set(storageKey, {...next, ts: Date.now()});
+  if (saved && checkpoint) checkpoint.value = value;
+  return saved;
 }
 function captureNewDraft(remember = false) {
   const E = S.editing;
-  if (!E?.newDraftKey || E.id || E.saving || E.clipId || E.dailyId || E.fromTemplate || E.fromFile || E.cardSections) return;
+  if (!E?.newDraftKey || E.saving || !ordinaryNewDraft(E)) return;
   E.sync?.();
-  const saved = saveDraft(E, true);
+  const saved = saveDraft(E);
   if (remember && saved === true) {
     try { sessionStorage.setItem(reloadDraftStorage, E.newDraftKey); } catch {}
   }
@@ -18935,6 +18966,11 @@ function renderEditor(box) {
     }
   });
   E.sync = sync;   // openNote: свежий текст из полей (черновик пишется с задержкой 0,5 с)
+  if (ordinaryNewDraft(E) && !tempSession() &&
+      (!E.draftCheckpoint || E.draftCheckpoint.key !== E.newDraftKey)) {
+    sync();
+    E.draftCheckpoint = {key: E.newDraftKey, value: draftEditorValue(d)};
+  }
   let drT;
   form.addEventListener('input', () => {
     if (E.live && !tempSession()) return;
@@ -25742,6 +25778,14 @@ async function boot() {
     const H = S.history;
     const changed = H && versionSnapshot(S.notes.get(H.id) || S.trash.get(H.id)) !== versionSnapshot(act.get(H.id) || tr.get(H.id));
     S.notes = act; S.trash = tr;
+    if (S.reminderView === 'list') {
+      for (const row of reminderRows.querySelectorAll('[data-reminder-note]')) {
+        const note = act.get(row.dataset.reminderNote);
+        const title = row.querySelector('b');
+        const next = note && noteTitle(note);
+        if (next && title && title.textContent !== next) title.textContent = next;
+      }
+    }
     if (changed) {
       const note = act.get(H.id) || tr.get(H.id);
       if (!note) H.close();
@@ -25763,6 +25807,7 @@ async function boot() {
     if (noteSyncConflicts.size) renderNoteSync();
     if (first && window.BOOT_READ && !S.notes.has(S.noteId)) $('#lib').classList.remove('reading');   // открытой заметки уже нет — к списку
     S.loaded.notes = true;
+    if (first) updateReminderEntry();
     restoreAccountLink();
     restorePaymentOrigin(); renderSessionNotice();
     renderNotesLoadStatus();
