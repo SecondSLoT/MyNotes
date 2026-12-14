@@ -15414,7 +15414,7 @@ function offerMaterialCard(note) {
   dock.innerHTML = `<button class="btn primary" type="button" id="selection-card" hidden>${tt('tpl.card')}</button>`;
   md.parentElement.prepend(dock);
   const button = dock.firstElementChild;
-  let range, pressed = false;
+  let range, pressed = false, releaseTimer;
   function refresh() {
     const selection = getSelection();
     const current = selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null;
@@ -15428,16 +15428,21 @@ function offerMaterialCard(note) {
   // На телефоне тап по кнопке может сбросить системное выделение до click.
   button.onpointerdown = e => {
     if (e.button !== 0) return;
-    refresh();
+    clearTimeout(releaseTimer);
     pressed = true;
+    refresh();
     e.preventDefault();
   };
-  const release = () => requestAnimationFrame(() => { pressed = false; refresh(); });
-  button.onpointerup = button.onpointercancel = button.onpointerleave = release;
+  const release = () => { clearTimeout(releaseTimer); pressed = false; refresh(); };
+  // Совместимый click после тапа может прийти позже кадра. До него кнопка должна оставаться на месте.
+  button.onpointerup = () => { releaseTimer = setTimeout(release, 500); };
+  button.onpointercancel = release;
+  button.onpointerleave = e => { if (e.pointerType === 'mouse') release(); };
   button.onblur = refresh;
   button.onclick = () => {
-    if (!range) return;
     const selected = range;
+    release();
+    if (!selected) return;
     const fragment = selected.cloneContents();
     fragment.querySelectorAll('button, img').forEach(el => el.remove());
     const answer = htmlToMd(fragment);
@@ -16161,7 +16166,7 @@ window.NOTES_STOP_DRAFT_CAPTURE = () => {
   draftCaptureStopped = true;
   try { sessionStorage.removeItem(reloadDraftStorage); } catch {}
 };
-function saveDraft(E) {
+function saveDraft(E, skipUnchanged = false) {
   if (draftCaptureStopped) return false;
   const d = E.draft;
   const key = E.id || (E.dailyId ? dailyDraftKey(E.dailyId) : E.newDraftKey);
@@ -16169,19 +16174,26 @@ function saveDraft(E) {
     return window.NOTES_CLIPPER.save(E.clipId, S.uid, d);
   }
   if (dailyUntouched(E) || templateUntouched(E) || !draftDiffers(E.id, d)) { dropDraft(key); return; }
-  const protectedWrite = tempSession() || protectedDrafts?.has(draftKey(key));
-  return store.set(draftKey(key), {
+  const storageKey = draftKey(key);
+  const protectedWrite = tempSession() || protectedDrafts?.has(storageKey);
+  const next = {
     dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body,
     trainingCard: E.cardSections ? true : undefined, cardSource: E.cardSource, returnToTraining: E.returnToTraining,
     exactAnswer: d.exactAnswer, templateId: E.templateId, templateSource: E.templateSource, templateSeed: E.templateSeed,
-    ts: Date.now(), uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
-  });
+    uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
+  };
+  if (skipUnchanged && !protectedWrite) {
+    const previous = store.get(storageKey, null);
+    const compare = draft => JSON.stringify({...draft, ts: undefined, exactAnswer: draft.exactAnswer ?? undefined});
+    if (Number.isFinite(previous?.ts) && compare(previous) === compare(next)) return true;
+  }
+  return store.set(storageKey, {...next, ts: Date.now()});
 }
 function captureNewDraft(remember = false) {
   const E = S.editing;
   if (!E?.newDraftKey || E.id || E.saving || E.clipId || E.dailyId || E.fromTemplate || E.fromFile || E.cardSections) return;
   E.sync?.();
-  const saved = saveDraft(E);
+  const saved = saveDraft(E, true);
   if (remember && saved === true) {
     try { sessionStorage.setItem(reloadDraftStorage, E.newDraftKey); } catch {}
   }
