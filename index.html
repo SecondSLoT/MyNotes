@@ -4770,6 +4770,7 @@ body.sheet-open{overflow:hidden}
 .keys-table td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .keys-table td:first-child{white-space:nowrap;width:1%}
 .help-body kbd,.keys-table kbd{font:12px var(--f-mono);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--surface)}
+@media (max-width:480px){.keys-table td:first-child{white-space:normal}.keys-table kbd{white-space:nowrap}}
 body.in-session .help-fab{display:none}
 @media (max-width:760px){.help-fab{padding:7px}.help-fab{font-size:0;gap:0}.help-fab span{font-size:12px}}
 
@@ -9732,8 +9733,9 @@ function setListContent(html) {
   const voice = $('#voice-quick'), focused = document.activeElement;
   const focusedMenu = focused?.matches('#items [data-more]') ? focused.dataset.more : null;
   const focusedShare = focused?.matches('#items [data-share-note]') ? focused.dataset.shareNote : null;
-  const focusedResult = S.q && focused?.matches('#items .item[data-id]') ? focused : null;
-  const resultIndex = focusedResult ? [...list.querySelectorAll('.item[data-id]')].indexOf(focusedResult) : -1;
+  const focusedRow = focused?.matches('#items .item[data-id]') ? focused : null;
+  const focusedTile = focused?.matches('#items button.ntile[data-note]') ? focused.dataset.note : null;
+  const resultIndex = S.q && focusedRow ? [...list.querySelectorAll('.item[data-id]')].indexOf(focusedRow) : -1;
   const backup = $('#backup-bar'), backupInList = backup.parentElement === list;
   if (list.contains(voice)) $('#list-note-actions').prepend(voice);
   listMarkup = html;
@@ -9745,7 +9747,9 @@ function setListContent(html) {
   if (top) list.scrollTop = top;
   if (focusedMenu) list.querySelector(`[data-more="${CSS.escape(focusedMenu)}"]`)?.focus({ preventScroll: true });
   if (focusedShare) shareBadgeAnchor(focusedShare, list)?.focus({ preventScroll: true });
-  if (focusedResult) focusListNote(focusedResult.dataset.id, resultIndex);
+  if (focusedRow && S.q) focusListNote(focusedRow.dataset.id, resultIndex);
+  else if (focusedRow) list.querySelector(`.item[data-id="${CSS.escape(focusedRow.dataset.id)}"]`)?.focus({ preventScroll: true });
+  else if (focusedTile) noteTileElement(focusedTile)?.focus({ preventScroll: true });
 }
 function renameForm(id, tile = false) {
   const R = S.renaming;
