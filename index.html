@@ -21489,7 +21489,7 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin, onLink,
   const P = S.plan || {}, pro = !!P.pro && !planExpired(), guest = !!P.guest, canTrial = planOn() && !pro && !guest && !P.trialUsed && !planExpired(), renew = kind === 'renew';
   // окно «нужен Pro», а Pro, может, уже оплачен (на другом устройстве) — сверяемся с сервером; оказался Pro — окно закрываем
   if (!pro && !renew && window.NOTES_PLAN && Date.now() - (S.planAt || 0) > 3000) loadPlan().then(() => {
-    if (S.plan?.pro && sheet.isConnected && !pending && !ov.inert) {
+    if (plusOn() && sheet.isConnected && !pending && !ov.inert) {
       close(); toast(tt('plan.now.pro')); resume?.();
     }
   });
