@@ -11199,11 +11199,20 @@ const annKind = k => k === 'maint' ? tt('ann.maint') : k === 'important' ? tt('a
 const annSnapshot = () => S.ann || window.NOTES_ANNOUNCE_CACHED?.();
 const annNow = () => Date.now() + (annSnapshot()?.offset || 0);
 const annCollection = () => S.db.collection('data/users/' + S.uid);
+function clipperAnnouncement(link) {
+  if (!link) return false;
+  try {
+    const url = new URL(link, location.origin);
+    return url.origin === location.origin && ['/app', '/app/', '/app/index.html'].includes(url.pathname) &&
+      url.searchParams.get('clipper') === 'info';
+  } catch { return false; }
+}
 function annVisible() {
   const waitingForSync = window.NOTES_CACHED_SYNC_PENDING?.();
   const legacy = Array.isArray(S.settings.annClosed) ? S.settings.annClosed : [];
   const data = annSnapshot(), time = Date.now() + (data?.offset || 0);
   return (data?.items || []).filter(i => i.until > time &&
+    (window.NOTES_CLIPPER?.promote || !clipperAnnouncement(i.link)) &&
     (guestOn() ? i.kind === 'maint' : !i.closable || (!waitingForSync && (annPending.has(i.id) || !annMarks.has(i.id)) && !legacy.includes(i.id))))
     .sort((a, b) => (ANN_ORDER[a.kind] ?? 9) - (ANN_ORDER[b.kind] ?? 9));
 }
@@ -17353,7 +17362,7 @@ function dailyCommands(D, anchor) {
   const bar = document.createElement('div');
   bar.className = 'form-actions daily-commands';
   bar.innerHTML = `<button class="btn" type="button" data-daily-today>${tt('daily.today')}</button><button class="btn" type="button" data-daily-list>${tt('daily.entries')}</button>`;
-  if (window.NOTES_CLIPPER) {
+  if (window.NOTES_CLIPPER?.promote) {
     bar.insertAdjacentHTML('beforeend', `<button class="btn clipper-desktop" type="button" data-clipper-info>${tt('clip.guide')}</button>`);
     bar.querySelector('[data-clipper-info]').onclick = e => openClipGuide(e.currentTarget);
   }
@@ -24984,13 +24993,16 @@ function openClipGuide(anchor, installed = false) {
   dialog.querySelector('.form-actions > :first-child')?.focus({preventScroll: true});
 }
 if (window.NOTES_CLIPPER) {
-  $('#help-clipper').hidden = false;
-  $('#help-clipper-open').onclick = e => openClipGuide(e.currentTarget);
+  if (window.NOTES_CLIPPER.promote) {
+    $('#help-clipper').hidden = false;
+    $('#help-clipper-open').onclick = e => openClipGuide(e.currentTarget);
+  }
   const target = new URL(location.href), launch = target.searchParams.get('clipper');
   if (launch === 'info' || launch === 'installed') {
     target.searchParams.delete('clipper');
     history.replaceState(history.state, '', target);
-    window.addEventListener('load', () => openClipGuide(null, launch === 'installed'), {once: true});
+    if (launch === 'installed' || window.NOTES_CLIPPER.promote)
+      window.addEventListener('load', () => openClipGuide(null, launch === 'installed'), {once: true});
   }
 }
 async function openClip(linkOnly = false) {
