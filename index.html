@@ -8640,7 +8640,7 @@ function registerNoteFormatting(hashCloze) {
       html(token) {
         const raw = typeof token === 'string' ? token : (token?.raw || token?.text || '');
         const tag = raw.trim();
-        return /^(<u>|<\/u>|<span class="(?:tc-(?:red|orange|green|blue|purple|gray)|note-align-(?:center|right|justify))">|<\/span>)$/.test(tag) ? tag : esc(raw);
+        return /^(<\/?(?:u|strong|em)>|<span class="(?:tc-(?:red|orange|green|blue|purple|gray)|note-align-(?:center|right|justify))">|<\/span>)$/.test(tag) ? tag : esc(raw);
       },
       image(href, title, text) {
         const token = href && typeof href === 'object' ? href : { href, title, text };
@@ -18533,6 +18533,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     const trackBody = liveTrackInput(E, 'body', ta);
     ta.addEventListener('input', e => {
       trackBody(ta.value, e);
+      delete E.visualUndo;
       d.body = ta.value; grow(); refreshExactPreview();
       if (E.live) { liveOwn(E); livePeers(E); }
       if (vis) { clearTimeout(pT); if (E.template) renderVis(); else pT = setTimeout(renderVis, 160); }
@@ -18585,6 +18586,11 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       const li = closestIn(vis, 'li'); const prevLi = li?.previousElementSibling;
       if (li && prevLi?.classList.contains('task')) { li.classList.add('task'); if (!li.textContent.trim()) li.dataset.checked = 'false'; }
     });
+    if (E.visualUndo?.body === d.body && !E.live) {
+      vis._h = E.visualUndo.history;
+      vis.innerHTML = vis._h.stack[vis._h.i].html;
+    }
+    delete E.visualUndo;
     visHist(vis);
     vis.addEventListener('mousedown', e => { if (e.target.closest('[data-callout-label]')) e.preventDefault(); });
     const labelMenu = e => {
@@ -18709,7 +18715,8 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
         return;
       }
       if (cut && cutAnchoredHeading(vis, e.clipboardData)) { e.preventDefault(); return; }
-      const im = vis.querySelector('img.vsel'); if (!im) return;
+      const im = vis.querySelector('img.vsel');
+      if (!im) { copyVisFormatting(vis, e, cut); return; }
       e.preventDefault(); const dt = e.clipboardData, c = imgData(im);
       dt.setData('application/x-rn-img', JSON.stringify(c.d)); dt.setData('text/plain', c.text); S.imgBuf = c;
       if (cut) imgDrop(vis, im);
@@ -18737,6 +18744,13 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       if (e.clipboardData?.files.length) return;
       e.preventDefault();
       const t = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+      if (closestIn(vis, 'pre') && t) {
+        const range = getSelection().getRangeAt(0);
+        range.deleteContents();
+        const node = document.createTextNode(t.replace(/\r\n?/g, '\n'));
+        range.insertNode(node); caretAfter(node, node.length);
+        vis.dispatchEvent(new Event('input', {bubbles: true})); return;
+      }
       if (pasteVisFile(vis, t.trim())) return;
       const url = pastedUrl(e.clipboardData), sl = getSelection(), selText = sl.toString();
       if (url && !sl.isCollapsed && selText.trim() && !selText.includes('\n') && !pastedUrl(selText) && !closestIn(vis, 'pre')) {
@@ -19148,6 +19162,10 @@ function renderEditor(box) {
   };
   box.querySelectorAll('#ed-mode-tabs [data-tab]').forEach(button => button.onclick = event => {
     sync();
+    if (vis && !E.live && (!ta || htmlToMd(vis) === ta.value)) {
+      histRecord(vis);
+      E.visualUndo = {body: d.body, history: visHist(vis)};
+    }
     E.tab = button.dataset.tab;
     E.focusBody = E.tab !== 'prev';
     store.set('edTab', E.tab);
@@ -19833,12 +19851,12 @@ function mdKeydown(e, ta) {
 /* ---------- visual editor: HTML -> Markdown ---------- */
 const BLOCK_TAGS = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'PRE', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'HR', 'TABLE', 'SECTION', 'ARTICLE', 'FIGURE']);
 function htmlToMd(root) {
-  return mdBlocks(root).join('\n\n').replace(/[\u200b\u0001]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  return mdBlocks(root).join('\n\n').replace(/[\u200b\u0001]/g, '').trim();
 }
 function mdBlocks(parent, alignInline = false) {
   const out = []; let buf = [];
   const flush = () => {
-    const text = mdLeadEsc(mdInline(buf)).replace(/^[ \t]+|\s+$/g, '').replace(/^\n+/, '');
+    const text = mdLeadEsc(mdInline(buf)).replace(/\n{3,}/g, '\n\n').replace(/^[ \t]+|\s+$/g, '').replace(/^\n+/, '');
     if (text.trim()) out.push(alignInline ? alignedMarkdown(parent, text) : text);
     buf = [];
   };
@@ -19858,7 +19876,9 @@ function mdBlock(el) {
     const lang = ((code?.className || '').match(/language-([\w+#-]+)/) || [])[1] || '';
     // весь текст блока, а не только <code>: Chrome мог вклеить в <pre> текст мимо <code> (Backspace после блока) — он пропадал (12.11)
     const text = el.textContent.replace(/ /g, ' ').replace(/\u200b/g, '').replace(/\n$/, '');
-    return '```' + lang + '\n' + text + '\n```';
+    const runs = text.match(/^ {0,3}`{3,}/gm) || [];
+    const fence = '`'.repeat(runs.reduce((size, run) => Math.max(size, run.trim().length + 1), 3));
+    return fence + lang + '\n' + text + '\n' + fence;
   }
   if (tag === 'UL' || tag === 'OL') return mdList(el);
   if (tag === 'BLOCKQUOTE') {
@@ -19907,7 +19927,7 @@ function mdText(v) {
     let html = ''; try { html = marked.parseInline(v, { gfm: true, breaks: true }); } catch {}
     if (/<(em|strong|del|code|a)\b/i.test(html)) v = v.replace(/([\\*_~`[\]])/g, '\\$1');
   }
-  return v.replace(/<(?=span\b)/gi, '\\<');
+  return v.replace(/<(?=span\b|\/?(?:strong|em)>)/gi, '\\<');
 }
 // адрес ссылки: русские буквы — как есть, а не %D0%BF… (так он и был написан в Markdown)
 function mdHref(h) {
@@ -19924,8 +19944,12 @@ function mdInline(nodes) {
     if (n.nodeType === 3) { s += mdText(n.nodeValue.replace(/​/g, '').replace(/ /g, ' ').replace(/[ \t\r\n]+/g, ' ')); continue; }
     if (n.nodeType !== 1) continue;
     const t = n.tagName, kids = () => mdInline([...n.childNodes]);
-    if (t === 'STRONG' || t === 'B') s += mdWrap('**', kids());
-    else if (t === 'EM' || t === 'I') s += mdWrap('*', kids());
+    if (['B', 'STRONG', 'I', 'EM'].includes(t)) {
+      const strong = t === 'B' || t === 'STRONG', tag = strong ? 'strong' : 'em';
+      const adjacent = n.nextSibling?.matches?.('b,strong,i,em') || n.previousSibling?.matches?.('b,strong,i,em');
+      const nested = n.querySelector('b,strong,i,em');
+      s += adjacent || nested ? mdWrap('<' + tag + '>', kids(), '</' + tag + '>') : mdWrap(strong ? '**' : '*', kids());
+    }
     else if (t === 'U') s += mdWrap('<u>', kids(), '</u>');
     else if (t === 'DEL' || t === 'S' || t === 'STRIKE') s += mdWrap('~~', kids());
     else if (t === 'SPAN' && n.classList.contains('cloze')) { const inner = kids(); s += inner.trim() ? `{{${inner.trim()}}}` : inner; }
@@ -19996,12 +20020,38 @@ function cutAnchoredHeading(vis, clipboard) {
   return true;
 }
 
+// A browser may omit CSS classes, generated checkboxes and the enclosing
+// paragraph from its native HTML clipboard fragment. Preserve those semantics.
+function copyVisFormatting(vis, event, cut) {
+  const selection = getSelection();
+  if (!event.clipboardData || selection.isCollapsed || !selection.rangeCount) return;
+  const range = selection.getRangeAt(0);
+  if (!vis.contains(range.commonAncestorContainer)) return;
+  let fragment = range.cloneContents();
+  let parent = range.commonAncestorContainer;
+  if (parent.nodeType === 3) parent = parent.parentElement;
+  while (parent && parent !== vis) {
+    const outer = parent.cloneNode(false); outer.append(fragment);
+    fragment = outer; parent = parent.parentElement;
+  }
+  const box = document.createElement('div'); box.append(fragment);
+  if (!box.querySelector('li.task,[data-note-align],span[class^="tc-"]')) return;
+  const md = htmlToMd(box);
+  if (!md) return;
+  event.clipboardData.setData('text/plain', selection.toString());
+  event.clipboardData.setData('text/html', renderMd(md));
+  event.preventDefault();
+  if (cut) {
+    histRecord(vis); range.deleteContents(); selection.collapse(range.startContainer, range.startOffset);
+    vis.dispatchEvent(new Event('input', {bubbles: true}));
+  }
+}
 function visPasteRich(vis, cd, plain) {
   const html = cd?.getData('text/html') || '';
   if (!html || !window.DOMPurify || html.length > 3e6) return false;
   const box = document.createElement('div');
   box.innerHTML = DOMPurify.sanitize(html, { ALLOWED_TAGS: ['p', 'div', 'br', 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'a', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-    'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'span', 'hr'], ALLOWED_ATTR: ['href', 'style', 'align', 'start'] });
+    'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'span', 'hr', 'input'], ALLOWED_ATTR: ['href', 'style', 'align', 'start', 'class', 'type', 'checked'] });
   if (!box.textContent.trim()) return false;
   const pastedHeadings = box.querySelectorAll('[data-heading-id]');
   if (pastedHeadings.length) {
@@ -20030,13 +20080,29 @@ function visPasteRich(vis, cd, plain) {
     if (/text-decoration[^;]*underline/.test(v)) wrap(sp, 'u');
     if (/text-decoration[^;]*line-through/.test(v)) wrap(sp, 's');
   });
-  box.querySelectorAll('span').forEach(unwrap);
+  box.querySelectorAll('input:not([type=checkbox])').forEach(el => el.remove());
+  box.querySelectorAll('span').forEach(el => { if (!tcOf(el)) unwrap(el); });
   box.querySelectorAll('th, td').forEach(c => { if (!c.getAttribute('align') && /text-align\s*:\s*(center|right)/.test(st(c))) c.setAttribute('align', st(c).match(/text-align\s*:\s*(center|right)/)[1]); });
   box.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
   const md = htmlToMd(box);
   if (!md.trim()) return false;
   const tmp = document.createElement('div'); tmp.innerHTML = renderMd(md); enhance(tmp, null, true);
-  document.execCommand('insertHTML', false, tmp.innerHTML);
+  prepVisTasks(tmp); visTidy(tmp);
+  const structural = tmp.querySelector('li.task,[data-note-align]');
+  if (structural && !vis.textContent.trim() && !vis.querySelector('img,table,hr')) {
+    vis.replaceChildren(...tmp.childNodes);
+    const selection = getSelection(); selection.selectAllChildren(vis); selection.collapseToEnd();
+    vis.dispatchEvent(new Event('input', {bubbles: true}));
+  } else if (structural && getSelection().rangeCount) {
+    const selection = getSelection(), range = selection.getRangeAt(0);
+    const blocks = [...tmp.children], first = blocks.shift();
+    range.deleteContents();
+    if (range.startContainer === vis) range.insertNode(first);
+    else visPlacePara(vis, range, first);
+    first.after(...blocks);
+    selection.selectAllChildren(blocks.at(-1) || first); selection.collapseToEnd();
+    vis.dispatchEvent(new Event('input', {bubbles: true}));
+  } else document.execCommand('insertHTML', false, tmp.innerHTML);
   return true;
 }
 function visPastePlain(vis, t) {
@@ -20482,6 +20548,42 @@ function visAction(act, vis) {
   if (['h1', 'h2', 'h3', 'heading', 'ul', 'ol', 'task'].includes(act)) return visPreserveAlignment(vis, change);
   return change();
 }
+// Apply decorations to individual text runs. Native strikeThrough/underline can
+// move the other decoration to a common ancestor when two selections overlap.
+function visDecoration(vis, act) {
+  const selection = getSelection(), range = selection.getRangeAt(0);
+  if (range.collapsed) return exec(act === 'strike' ? 'strikeThrough' : 'underline');
+  const offsets = visRangeOffsets(vis, range), selector = act === 'strike' ? 's,del,strike' : 'u';
+  const walker = document.createTreeWalker(vis, NodeFilter.SHOW_TEXT), runs = [];
+  let at = 0, node;
+  while ((node = walker.nextNode())) {
+    const start = Math.max(0, offsets[0] - at), end = Math.min(node.length, offsets[1] - at);
+    if (start < end) runs.push({node, start, end});
+    at += node.length;
+    if (at >= offsets[1]) break;
+  }
+  const remove = runs.length && runs.every(run => run.node.parentElement.closest(selector));
+  for (let {node, start, end} of runs) {
+    const mark = node.parentElement.closest(selector);
+    if (!remove && mark) continue;
+    if (end < node.length) node.splitText(end);
+    if (start) node = node.splitText(start);
+    if (remove) {
+      for (const before of [false, true]) {
+        const side = document.createRange(); side.selectNodeContents(mark);
+        if (before) side.setEndBefore(node); else side.setStartAfter(node);
+        const clone = mark.cloneNode(false); clone.append(side.extractContents());
+        if (clone.hasChildNodes()) { if (before) mark.before(clone); else mark.after(clone); }
+      }
+      mark.replaceWith(...mark.childNodes);
+    } else {
+      const wrapper = document.createElement(act === 'strike' ? 's' : 'u');
+      node.before(wrapper); wrapper.append(node);
+    }
+  }
+  visSetOffsets(vis, offsets);
+  vis.dispatchEvent(new Event('input', {bubbles: true}));
+}
 function visCommand(act, vis) {
   const sel = getSelection(); const text = sel.toString();
   switch (act) {
@@ -20494,12 +20596,15 @@ function visCommand(act, vis) {
     }
     case 'bold': return exec('bold');
     case 'italic': return exec('italic');
-    case 'strike': return exec('strikeThrough');
-    case 'underline': return exec('underline');
+    case 'strike': case 'underline': return visDecoration(vis, act);
     case 'code': {
       const c = closestIn(vis, 'code');
-      if (c && !c.closest('pre')) {   // снять код: вместо <code> — обычный текст, выделенный (insertText оставлял его внутри <code>)
-        const t = document.createTextNode(c.textContent); c.replaceWith(t);
+      if (c && !c.closest('pre') && (sel.isCollapsed || c.contains(sel.getRangeAt(0).commonAncestorContainer))) {   // снять код: вместо <code> — обычный текст, выделенный (insertText оставлял его внутри <code>)
+        let start = 0, end = c.textContent.length;
+        if (!sel.isCollapsed) [start, end] = visRangeOffsets(c, sel.getRangeAt(0));
+        const value = c.textContent, t = document.createTextNode(value.slice(start, end));
+        const part = text => Object.assign(document.createElement('code'), {textContent: text});
+        c.replaceWith(...(start ? [part(value.slice(0, start))] : []), t, ...(end < value.length ? [part(value.slice(end))] : []));
         const r = document.createRange(); r.selectNodeContents(t); sel.removeAllRanges(); sel.addRange(r);
         vis.dispatchEvent(new Event('input', { bubbles: true })); return;
       }
