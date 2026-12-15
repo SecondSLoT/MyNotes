@@ -26804,7 +26804,15 @@ function openFeedback(kind = 'bug', trigger) {
   const ta = $('#fb-text'), send = $('#fb-send'), cancel = $('#fb-cancel'), ratingField = $('#fb-rating');
   const clearRating = $('#fb-rating-clear');
   const ratingValue = () => Number(ratingField.querySelector('input:checked')?.value || 0);
-  ratingField.onchange = () => { clearRating.hidden = !ratingValue(); };
+  let emptyError = false;
+  const clearEmptyError = () => {
+    if (!emptyError || !(ta.value.trim() || (kind === 'review' && ratingValue()))) return;
+    emptyError = false;
+    ta.removeAttribute('aria-invalid');
+    $('#fb-status').textContent = '';
+  };
+  ta.oninput = clearEmptyError;
+  ratingField.onchange = () => { clearRating.hidden = !ratingValue(); clearEmptyError(); };
   clearRating.onclick = () => {
     const checked = ratingField.querySelector('input:checked');
     if (checked) { checked.checked = false; checked.focus(); }
@@ -26852,6 +26860,7 @@ function openFeedback(kind = 'bug', trigger) {
     clearRating.hidden = !ratingValue();
     ov.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
     ratingField.hidden = k !== 'review';
+    emptyError = false;
     ta.placeholder = FB_KIND[k].placeholder;
     ta.removeAttribute('aria-invalid');
     $('#fb-status').textContent = '';
@@ -26898,11 +26907,13 @@ function openFeedback(kind = 'bug', trigger) {
   send.onclick = async () => {
     const text = ta.value.trim(), status = $('#fb-status'), rating = kind === 'review' ? ratingValue() : 0;
     if (!text && !rating) {
+      emptyError = true;
       status.textContent = tt(kind === 'review' ? 'fb.review.empty' : 'fb.message.empty');
       if (kind === 'review') ratingField.querySelector('input').focus();
       else { ta.setAttribute('aria-invalid', 'true'); ta.focus(); }
       return;
     }
+    emptyError = false;
     ta.removeAttribute('aria-invalid');
     setSending(true); status.textContent = tt(shots.length ? 'fb.shot.up' : 'fb.sending');
     status.focus({preventScroll: true});
