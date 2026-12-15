@@ -19090,7 +19090,21 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     };
     let splittingItem;
     vis.addEventListener('beforeinput', e => {
-      splittingItem = e.inputType === 'insertParagraph' ? closestIn(vis, 'li[value]') : null;
+      splittingItem = null;
+      if (e.inputType !== 'insertParagraph' || e.isComposing) return;
+      const item = visCaretLiStart(vis);
+      if (e.cancelable && item?.matches('li[value], li.task') && item.textContent.trim()) {
+        // Перед текстом создаётся пустой сосед. Номер и отметка принадлежат исходному тексту.
+        e.preventDefault();
+        histRecord(vis);
+        const blank = document.createElement('li');
+        if (item.classList.contains('task')) { blank.className = 'task'; blank.dataset.checked = 'false'; }
+        blank.append(document.createElement('br'));
+        visKeepSel(() => item.before(blank));
+        vis.dispatchEvent(new Event('input', {bubbles: true}));
+        return;
+      }
+      splittingItem = closestIn(vis, 'li[value]');
     });
     vis.addEventListener('input', e => {
       if (e.inputType !== 'insertParagraph') return;
@@ -19186,16 +19200,31 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
           const hasContent = fragment => fragment.textContent.trim() || fragment.querySelector('img,hr,table');
           outside.selectNodeContents(vis);
           outside.setEnd(range.startContainer, range.startOffset);
-          if (hasContent(outside.cloneContents())) return;
+          const before = hasContent(outside.cloneContents());
           outside.selectNodeContents(vis);
           outside.setStart(range.endContainer, range.endOffset);
-          if (hasContent(outside.cloneContents())) return;
-          e.preventDefault();
-          histRecord(vis);
-          const paragraph = document.createElement('p');
-          paragraph.append(document.createElement('br'));
-          vis.replaceChildren(paragraph);
-          caretAfter(paragraph, 0);
+          if (before || hasContent(outside.cloneContents())) {
+            const itemOf = node => (node.nodeType === 1 ? node : node.parentElement)?.closest('li.task');
+            const first = itemOf(range.startContainer), last = itemOf(range.endContainer);
+            if (!first || !last || first === last || first.parentNode !== last.parentNode) return;
+            e.preventDefault();
+            histRecord(vis);
+            // WebKit может оставить курсор прямо в UL. Ввод должен остаться внутри первой задачи.
+            const caret = range.cloneRange();
+            caret.collapse(true);
+            range.deleteContents();
+            first.append(...last.childNodes);
+            last.remove();
+            selection.removeAllRanges();
+            selection.addRange(caret);
+          } else {
+            e.preventDefault();
+            histRecord(vis);
+            const paragraph = document.createElement('p');
+            paragraph.append(document.createElement('br'));
+            vis.replaceChildren(paragraph);
+            caretAfter(paragraph, 0);
+          }
           vis.dispatchEvent(new Event('input', {bubbles: true}));
         }
         return;
@@ -20393,6 +20422,10 @@ function mdKeydown(e, ta) {
     const end = v.indexOf('\n', pos);
     const tail = v.slice(pos, end < 0 ? v.length : end);
     if (!m[4].trim() && !tail.trim()) return replaceRange(ta, ls, pos + tail.length, (ls ? '\n' : '') + m[1]);
+    if (!m[4] && /\[[xX]\]/.test(m[2])) {
+      const blank = m[1] + m[2].replace(/\[[xX]\]/, '[ ]') + '\n';
+      return replaceRange(ta, ls, ls, blank, pos + blank.length);
+    }
     const next = m[3] ? `${+m[3] + 1}${m[2].slice(-2)}` : /\[[ xX]\]/.test(m[2]) ? m[2][0] + ' [ ] ' : m[2];
     replaceRange(ta, pos, pos, '\n' + m[1] + next);
   }
