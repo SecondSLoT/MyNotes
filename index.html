@@ -18738,6 +18738,10 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
           visImgSel(vis, im); vis.dispatchEvent(new Event('input', { bubbles: true })); return;
         } catch {}
       }
+      const fragment = e.clipboardData?.getData('application/x-retenote-markdown');
+      if (fragment && !closestIn(vis, 'pre')) {
+        e.preventDefault(); insertVisMarkdown(vis, fragment); return;
+      }
       hintDocumentDrop(e, e.clipboardData);
       const f = imageFiles(e.clipboardData);
       if (f.length) { e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } saveSel(); insertUploads(f); return; }
@@ -19940,18 +19944,32 @@ function mdWrap(mark, inner, end = mark) {
 }
 function mdInline(nodes) {
   let s = '';
-  for (const n of nodes) {
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i];
     if (n.nodeType === 3) { s += mdText(n.nodeValue.replace(/​/g, '').replace(/ /g, ' ').replace(/[ \t\r\n]+/g, ' ')); continue; }
     if (n.nodeType !== 1) continue;
     const t = n.tagName, kids = () => mdInline([...n.childNodes]);
     if (['B', 'STRONG', 'I', 'EM'].includes(t)) {
       const strong = t === 'B' || t === 'STRONG', tag = strong ? 'strong' : 'em';
       const adjacent = n.nextSibling?.matches?.('b,strong,i,em') || n.previousSibling?.matches?.('b,strong,i,em');
-      const nested = n.querySelector('b,strong,i,em');
+      // A single complementary wrapper has an unambiguous Markdown spelling (***text***).
+      const only = n.childNodes.length === 1 && n.firstElementChild;
+      const combined = only && only.matches(strong ? 'i,em' : 'b,strong') && !only.querySelector('b,strong,i,em');
+      const nested = !combined && n.querySelector('b,strong,i,em');
       s += adjacent || nested ? mdWrap('<' + tag + '>', kids(), '</' + tag + '>') : mdWrap(strong ? '**' : '*', kids());
     }
     else if (t === 'U') s += mdWrap('<u>', kids(), '</u>');
-    else if (t === 'DEL' || t === 'S' || t === 'STRIKE') s += mdWrap('~~', kids());
+    else if (t === 'DEL' || t === 'S' || t === 'STRIKE') {
+      let inner = kids();
+      // Splitting a selection can leave empty text nodes between two struck runs.
+      while (i + 1 < nodes.length) {
+        const next = nodes[i + 1];
+        if (next.matches?.('s,del,strike')) inner += mdInline([...next.childNodes]);
+        else if (next.nodeType !== 3 || next.data) break;
+        i++;
+      }
+      s += mdWrap('~~', inner);
+    }
     else if (t === 'SPAN' && n.classList.contains('cloze')) { const inner = kids(); s += inner.trim() ? `{{${inner.trim()}}}` : inner; }
     else if (t === 'SPAN' && tcOf(n)) { const inner = kids(); const lead = inner.match(/^\s*/)[0], trail = inner.match(/\s*$/)[0]; s += inner.trim() ? `${lead}<span class="tc-${tcOf(n)}">${inner.trim()}</span>${trail}` : inner; }
     else if (t === 'CODE') { const c = n.textContent.replace(/ /g, ' ').replace(/\u200b/g, ''); s += c.includes('`') ? '`` ' + c + ' ``' : '`' + c + '`'; }
@@ -20035,14 +20053,19 @@ function copyVisFormatting(vis, event, cut) {
     fragment = outer; parent = parent.parentElement;
   }
   const box = document.createElement('div'); box.append(fragment);
-  if (!box.querySelector('li.task,[data-note-align],span[class^="tc-"]')) return;
+  if (!box.querySelector('img,li.task,[data-note-align],span[class^="tc-"]')) return;
   const md = htmlToMd(box);
   if (!md) return;
   event.clipboardData.setData('text/plain', selection.toString());
   event.clipboardData.setData('text/html', renderMd(md));
+  if (box.querySelector('img')) event.clipboardData.setData('application/x-retenote-markdown', md);
   event.preventDefault();
   if (cut) {
-    histRecord(vis); range.deleteContents(); selection.collapse(range.startContainer, range.startOffset);
+    histRecord(vis); range.deleteContents();
+    // An empty paragraph needs a caret position of its own for the next paste.
+    const empty = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+    if (empty?.matches('p') && !empty.textContent && !empty.children.length) empty.append(document.createElement('br'));
+    selection.collapse(range.startContainer, range.startOffset);
     vis.dispatchEvent(new Event('input', {bubbles: true}));
   }
 }
@@ -20086,6 +20109,9 @@ function visPasteRich(vis, cd, plain) {
   box.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
   const md = htmlToMd(box);
   if (!md.trim()) return false;
+  return insertVisMarkdown(vis, md);
+}
+function insertVisMarkdown(vis, md) {
   const tmp = document.createElement('div'); tmp.innerHTML = renderMd(md); enhance(tmp, null, true);
   prepVisTasks(tmp); visTidy(tmp);
   const structural = tmp.querySelector('li.task,[data-note-align]');
