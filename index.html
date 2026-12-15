@@ -19104,14 +19104,19 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
         vis.dispatchEvent(new Event('input', {bubbles: true}));
         return;
       }
-      splittingItem = closestIn(vis, 'li[value]');
+      splittingItem = closestIn(vis, 'li[value], li.task');
     });
     vis.addEventListener('input', e => {
       if (e.inputType !== 'insertParagraph') return;
       const li = closestIn(vis, 'li'); const prevLi = li?.previousElementSibling;
-      if (splittingItem && li !== splittingItem && prevLi === splittingItem) li.removeAttribute('value');
+      if (splittingItem && li !== splittingItem && prevLi === splittingItem) {
+        if (splittingItem.hasAttribute('value')) li.removeAttribute('value');
+        if (splittingItem.classList.contains('task')) {
+          li.classList.add('task');
+          li.dataset.checked = 'false';
+        }
+      }
       splittingItem = null;
-      if (li && prevLi?.classList.contains('task')) { li.classList.add('task'); if (!li.textContent.trim()) li.dataset.checked = 'false'; }
     });
     if (E.visualUndo?.body === d.body && !E.live) {
       vis._h = E.visualUndo.history;
@@ -19186,8 +19191,9 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       const selection = getSelection();
       if (!selection.isCollapsed && selection.rangeCount) {
         const range = selection.getRangeAt(0);
-        const task = closestIn(vis, 'li.task');
-        if (task && task.contains(range.startContainer) && task.contains(range.endContainer)) {
+        const itemOf = node => (node.nodeType === 1 ? node : node.parentElement)?.closest('li.task');
+        const first = itemOf(range.startContainer), last = itemOf(range.endContainer);
+        if (first && first === last) {
           e.preventDefault();
           histRecord(vis);
           range.deleteContents();
@@ -19204,19 +19210,10 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
           outside.selectNodeContents(vis);
           outside.setStart(range.endContainer, range.endOffset);
           if (before || hasContent(outside.cloneContents())) {
-            const itemOf = node => (node.nodeType === 1 ? node : node.parentElement)?.closest('li.task');
-            const first = itemOf(range.startContainer), last = itemOf(range.endContainer);
-            if (!first || !last || first === last || first.parentNode !== last.parentNode) return;
+            if (!first || !last || last.contains(first)) return;
             e.preventDefault();
             histRecord(vis);
-            // WebKit может оставить курсор прямо в UL. Ввод должен остаться внутри первой задачи.
-            const caret = range.cloneRange();
-            caret.collapse(true);
-            range.deleteContents();
-            first.append(...last.childNodes);
-            last.remove();
-            selection.removeAllRanges();
-            selection.addRange(caret);
+            visJoinSelectedTasks(range, first, last);
           } else {
             e.preventDefault();
             histRecord(vis);
@@ -20824,6 +20821,32 @@ function closestIn(vis, sel) {
   }
   if (n && n.nodeType !== 1) n = n.parentElement; const hit = n?.closest(sel); return hit && vis.contains(hit) ? hit : null; }
 function exec(cmd, val) { try { return document.execCommand(cmd, false, val); } catch { return false; } }
+// Удаляем выделение, соединяем остатки строк и оставляем курсор внутри задачи.
+function visJoinSelectedTasks(range, first, last) {
+  const paragraphAt = (node, item) => {
+    const paragraph = (node.nodeType === 1 ? node : node.parentElement)?.closest('p');
+    return paragraph?.parentNode === item ? paragraph : null;
+  };
+  const head = paragraphAt(range.startContainer, first);
+  const tail = paragraphAt(range.endContainer, last);
+  const caret = range.cloneRange();
+  caret.collapse(true);
+  range.deleteContents();
+
+  if (tail) {
+    (head || first).append(...tail.childNodes);
+    tail.remove();
+  } else if (head) {
+    while (last.firstChild && !BLOCK_TAGS.has(last.firstChild.tagName)) head.append(last.firstChild);
+  }
+  first.append(...last.childNodes);
+  const list = last.parentElement;
+  last.remove();
+  if (list && !list.firstElementChild) list.remove();
+  const selection = getSelection();
+  selection.removeAllRanges();
+  selection.addRange(caret);
+}
 // пункт списка, в самом начале которого стоит курсор (без выделения); иначе null
 function visCaretLiStart(vis) {
   const sel = getSelection(); if (!sel.rangeCount || !sel.isCollapsed) return null;
