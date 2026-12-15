@@ -9154,7 +9154,7 @@ function registerNoteFormatting(hashCloze) {
       html(token) {
         const raw = typeof token === 'string' ? token : (token?.raw || token?.text || '');
         const tag = raw.trim();
-        return /^(<\/?(?:u|strong|em)>|<span class="(?:tc-(?:red|orange|green|blue|purple|gray)|note-align-(?:center|right|justify))">|<\/span>)$/.test(tag) ? tag : esc(raw);
+        return /^(<\/?(?:u|strong|em)>|<span class="(?:tc-(?:red|orange|green|blue|purple|gray)|note-align-(?:center|right|justify)|note-list-(?:reversed|value)--?\d{1,16})">|<\/span>)$/.test(tag) ? tag : esc(raw);
       },
       image(href, title, text) {
         const token = href && typeof href === 'object' ? href : { href, title, text };
@@ -9211,9 +9211,19 @@ function renderNoteMarkdown(src, hashCloze) {
   src = withEmptyTasks(src || '');
   const html = marked.parse(src, { gfm: true, breaks: true });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
   const safe = purifier.sanitize(html, { ADD_ATTR: ['target'] });
-  if (!safe.includes('class="note-align-')) return safe;
+  if (!safe.includes('class="note-align-') && !safe.includes('class="note-list-')) return safe;
   const rendered = document.createElement('template');
   rendered.innerHTML = safe;
+  for (const marker of rendered.content.querySelectorAll('span[class^="note-list-"]')) {
+    const match = /^note-list-(reversed|value)-(-?\d{1,16})$/.exec(marker.className);
+    const li = marker.closest('li');
+    if (!match || marker.hasChildNodes() || !li || li.parentElement.tagName !== 'OL') continue;
+    if (match[1] === 'reversed' && li === li.parentElement.firstElementChild) {
+      li.parentElement.reversed = true;
+      li.parentElement.start = Number(match[2]);
+    } else li.value = Number(match[2]);
+    marker.remove();
+  }
   for (const marker of rendered.content.querySelectorAll('span[class^="note-align-"]')) {
     const block = marker.parentElement;
     const alignment = marker.className.slice('note-align-'.length);
@@ -20340,11 +20350,11 @@ function mdKeydown(e, ta) {
     const ls = v.lastIndexOf('\n', pos - 1) + 1; const line = v.slice(ls, pos);
     const before = v.slice(0, ls); const inCode = ((before.match(/^```/gm) || []).length % 2) === 1;
     if (inCode) { e.preventDefault(); const ind = line.match(/^\s*/)[0]; return replaceRange(ta, pos, pos, '\n' + ind); }
-    const m = line.match(/^(\s*)([-*+] \[[ xX]\] |[-*+] |(\d+)\. |> )(.*)$/);
+    const m = line.match(/^(\s*)([-*+] \[[ xX]\] |[-*+] |(\d+)[.)] |> )(.*)$/);
     if (!m) return;
     e.preventDefault();
     if (!m[4].trim()) return replaceRange(ta, ls, pos, m[1]);
-    const next = m[3] ? `${+m[3] + 1}. ` : /\[[ xX]\]/.test(m[2]) ? m[2][0] + ' [ ] ' : m[2];
+    const next = m[3] ? `${+m[3] + 1}${m[2].slice(-2)}` : /\[[ xX]\]/.test(m[2]) ? m[2][0] + ' [ ] ' : m[2];
     replaceRange(ta, pos, pos, '\n' + m[1] + next);
   }
 }
@@ -20361,15 +20371,18 @@ function mdBlocks(parent, alignInline = false) {
     if (text.trim()) out.push(alignInline ? alignedMarkdown(parent, text) : text);
     buf = [];
   };
+  let delimiter = ')';
   for (const n of parent.childNodes) {
+    if (n.tagName === 'OL') delimiter = delimiter === '.' ? ')' : '.';
+    else if (n.nodeType === 1 || n.textContent.trim()) delimiter = ')';
     if (n.nodeType === 1 && n.hasAttribute('data-callout-label') && Object.hasOwn(CALLOUTS, parent.dataset?.callout)) continue;
-    if (n.nodeType === 1 && BLOCK_TAGS.has(n.tagName)) { flush(); const b = mdBlock(n); if (b && b.trim()) out.push(b); }
+    if (n.nodeType === 1 && BLOCK_TAGS.has(n.tagName)) { flush(); const b = mdBlock(n, delimiter); if (b && b.trim()) out.push(b); }
     else buf.push(n);
   }
   flush();
   return out;
 }
-function mdBlock(el) {
+function mdBlock(el, delimiter = '.') {
   const tag = el.tagName;
   if (/^H[1-6]$/.test(tag)) { const t = mdInline([...el.childNodes]).replace(/\s+/g, ' ').trim(); return t ? '#'.repeat(+tag[1]) + ' ' + alignedMarkdown(el, t) + (/^rn-[a-f0-9]{32}$/.test(el.dataset.headingId) ? ' {#' + el.dataset.headingId + '}' : '') : ''; }
   if (tag === 'PRE') {
@@ -20381,7 +20394,7 @@ function mdBlock(el) {
     const fence = '`'.repeat(runs.reduce((size, run) => Math.max(size, run.trim().length + 1), 3));
     return fence + lang + '\n' + text + '\n' + fence;
   }
-  if (tag === 'UL' || tag === 'OL') return mdList(el);
+  if (tag === 'UL' || tag === 'OL') return mdList(el, delimiter);
   if (tag === 'BLOCKQUOTE') {
     const body = mdBlocks(el).join('\n\n');
     return [Object.hasOwn(CALLOUTS, el.dataset.callout) ? '> [!' + el.dataset.callout + ']' : '',
@@ -20392,18 +20405,26 @@ function mdBlock(el) {
   if (tag === 'LI') return '- ' + mdBlocks(el).join('\n');
   return mdBlocks(el, true).join('\n\n');
 }
-function mdList(el) {
-  const ordered = el.tagName === 'OL'; const start = parseInt(el.getAttribute('start'), 10) || 1;
+function mdList(el, delimiter = '.') {
+  const ordered = el.tagName === 'OL';
   const items = [...el.children].filter(c => c.tagName === 'LI');
   const loose = items.some(li => [...li.children].some(c => c.tagName === 'P'));
+  let next = ordered && el.reversed && !el.hasAttribute('start') ? items.length : el.start;
   return items.map((li, i) => {
-    let marker = ordered ? `${start + i}. ` : '- ';
+    let annotation = '';
+    if (ordered) {
+      if (li.hasAttribute('value')) next = li.value;
+      const kind = el.reversed && !i ? 'reversed' : li.hasAttribute('value') || next < 0 || next > 999999999 ? 'value' : '';
+      if (kind) annotation = '<span class="note-list-' + kind + '-' + next + '"></span>';
+    }
+    let marker = ordered ? (next >= 0 && next <= 999999999 ? next : 1) + delimiter + ' ' : '- ';
+    if (ordered) next += el.reversed ? -1 : 1;
     const cb = li.querySelector(':scope > input[type=checkbox], :scope > p:first-child > input[type=checkbox]');
     if (cb) marker += (cb.checked || cb.hasAttribute('checked')) ? '[x] ' : '[ ] ';
     else if (li.classList.contains('task')) marker += li.dataset.checked === 'true' ? '[x] ' : '[ ] ';
     const body = mdBlocks(li, true).join(loose ? '\n\n' : '\n');
     const ind = ' '.repeat(ordered ? marker.length : 2);
-    return marker + body.split('\n').map((l, j) => j === 0 || !l ? l : ind + l).join('\n');
+    return marker + annotation + body.split('\n').map((l, j) => j === 0 || !l ? l : ind + l).join('\n');
   }).join(loose ? '\n\n' : '\n');
 }
 function mdTable(el) {
