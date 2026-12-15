@@ -19088,9 +19088,15 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       if (ta) { ta.value = body; grow(); }
       if (E.live) liveOwn(E);
     };
+    let splittingItem;
+    vis.addEventListener('beforeinput', e => {
+      splittingItem = e.inputType === 'insertParagraph' ? closestIn(vis, 'li[value]') : null;
+    });
     vis.addEventListener('input', e => {
       if (e.inputType !== 'insertParagraph') return;
       const li = closestIn(vis, 'li'); const prevLi = li?.previousElementSibling;
+      if (splittingItem && li !== splittingItem && prevLi === splittingItem) li.removeAttribute('value');
+      splittingItem = null;
       if (li && prevLi?.classList.contains('task')) { li.classList.add('task'); if (!li.textContent.trim()) li.dataset.checked = 'false'; }
     });
     if (E.visualUndo?.body === d.body && !E.live) {
@@ -19163,6 +19169,37 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     // Склеивает с предыдущей строкой уже следующий Backspace (браузер сразу склеивал, и курсор «перепрыгивал» наверх)
     vis.addEventListener('beforeinput', e => {
       if (e.inputType !== 'deleteContentBackward' || e.defaultPrevented || !e.cancelable) return;
+      const selection = getSelection();
+      if (!selection.isCollapsed && selection.rangeCount) {
+        const range = selection.getRangeAt(0);
+        const task = closestIn(vis, 'li.task');
+        if (task && task.contains(range.startContainer) && task.contains(range.endContainer)) {
+          e.preventDefault();
+          histRecord(vis);
+          range.deleteContents();
+          range.collapse(true);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          vis.dispatchEvent(new Event('input', {bubbles: true}));
+        } else if (vis.querySelector('li.task')) {
+          const outside = range.cloneRange();
+          const hasContent = fragment => fragment.textContent.trim() || fragment.querySelector('img,hr,table');
+          outside.selectNodeContents(vis);
+          outside.setEnd(range.startContainer, range.startOffset);
+          if (hasContent(outside.cloneContents())) return;
+          outside.selectNodeContents(vis);
+          outside.setStart(range.endContainer, range.endOffset);
+          if (hasContent(outside.cloneContents())) return;
+          e.preventDefault();
+          histRecord(vis);
+          const paragraph = document.createElement('p');
+          paragraph.append(document.createElement('br'));
+          vis.replaceChildren(paragraph);
+          caretAfter(paragraph, 0);
+          vis.dispatchEvent(new Event('input', {bubbles: true}));
+        }
+        return;
+      }
       const li = visCaretLiStart(vis); if (!li) return;
       e.preventDefault();
       if (!deleteMiddleBullet(vis, li)) visUnlist(vis, li);
@@ -20353,7 +20390,9 @@ function mdKeydown(e, ta) {
     const m = line.match(/^(\s*)([-*+] \[[ xX]\] |[-*+] |(\d+)[.)] |> )(.*)$/);
     if (!m) return;
     e.preventDefault();
-    if (!m[4].trim()) return replaceRange(ta, ls, pos, m[1]);
+    const end = v.indexOf('\n', pos);
+    const tail = v.slice(pos, end < 0 ? v.length : end);
+    if (!m[4].trim() && !tail.trim()) return replaceRange(ta, ls, pos + tail.length, (ls ? '\n' : '') + m[1]);
     const next = m[3] ? `${+m[3] + 1}${m[2].slice(-2)}` : /\[[ xX]\]/.test(m[2]) ? m[2][0] + ' [ ] ' : m[2];
     replaceRange(ta, pos, pos, '\n' + m[1] + next);
   }
@@ -20805,10 +20844,10 @@ function visImageTail(vis) {
 // Keep a tight list intact when Backspace joins or removes a middle bullet.
 function deleteMiddleBullet(vis, li) {
   const previous = li.previousElementSibling;
-  if (li.parentElement.tagName !== 'UL' || !previous || !li.nextElementSibling || li.classList.contains('task') ||
+  if (!previous || !li.nextElementSibling ||
       li.querySelector('ul, ol')) return false;
   const empty = !li.textContent.replace(/[\u200b\s]/g, '') && !li.querySelector('img, a, input, hr, table');
-  if (!empty && (li.querySelector('p, div, blockquote, pre, table') ||
+  if (!empty && (li.parentElement.tagName !== 'UL' || li.classList.contains('task') || li.querySelector('p, div, blockquote, pre, table') ||
       previous.querySelector(':scope > :is(ul, ol, p, div, blockquote, pre, table)'))) return false;
   histRecord(vis);
   const target = empty && previous.lastElementChild?.matches('p') ? previous.lastElementChild : previous;
@@ -20822,10 +20861,10 @@ function deleteMiddleBullet(vis, li) {
 }
 // убрать список у пункта: вложенный — на уровень выше, обычный — в обычную строку (на месте, курсор там же); изображения и текст не трогаем
 function visUnlist(vis, li) {
-  li.classList.remove('task'); delete li.dataset.checked;
   const parentLi = li.parentElement && li.parentElement.parentElement && li.parentElement.parentElement.closest('li');
   if (parentLi && vis.contains(parentLi)) visOutdentLi(li);
   else {
+    visUntask(li);
     exec(li.parentElement && li.parentElement.tagName === 'OL' ? 'insertOrderedList' : 'insertUnorderedList');
     const n = getSelection().anchorNode; if (n && (n === vis || n.parentNode === vis)) exec('formatBlock', 'p');   // осталась «голая» строка прямо в редакторе — оборачиваем в абзац
   }
