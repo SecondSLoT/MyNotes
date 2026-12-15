@@ -19191,9 +19191,9 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       const selection = getSelection();
       if (!selection.isCollapsed && selection.rangeCount) {
         const range = selection.getRangeAt(0);
-        const itemOf = node => (node.nodeType === 1 ? node : node.parentElement)?.closest('li.task');
+        const itemOf = node => (node.nodeType === 1 ? node : node.parentElement)?.closest('li');
         const first = itemOf(range.startContainer), last = itemOf(range.endContainer);
-        if (first && first === last) {
+        if (first === last && first?.classList.contains('task')) {
           e.preventDefault();
           histRecord(vis);
           range.deleteContents();
@@ -19210,7 +19210,8 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
           outside.selectNodeContents(vis);
           outside.setStart(range.endContainer, range.endOffset);
           if (before || hasContent(outside.cloneContents())) {
-            if (!first || !last || last.contains(first)) return;
+            if (!first || !last || last.contains(first) ||
+                !(first.classList.contains('task') || last.classList.contains('task'))) return;
             e.preventDefault();
             histRecord(vis);
             visJoinSelectedTasks(range, first, last);
@@ -20833,13 +20834,22 @@ function visJoinSelectedTasks(range, first, last) {
   caret.collapse(true);
   range.deleteContents();
 
+  // Если сохранены соседние подзадачи, хвост строки должен оказаться перед их списком.
+  let start = caret.startContainer;
+  while (start !== first && start.parentNode !== first) start = start.parentNode;
+  const boundary = start === first ? first.childNodes[caret.startOffset] : start.nextSibling;
+  const inline = document.createDocumentFragment();
   if (tail) {
-    (head || first).append(...tail.childNodes);
+    inline.append(...tail.childNodes);
     tail.remove();
-  } else if (head) {
-    while (last.firstChild && !BLOCK_TAGS.has(last.firstChild.tagName)) head.append(last.firstChild);
+  } else {
+    while (last.firstChild && !BLOCK_TAGS.has(last.firstChild.tagName)) inline.append(last.firstChild);
   }
-  first.append(...last.childNodes);
+  if (head) head.append(inline);
+  else first.insertBefore(inline, boundary || null);
+  const blocks = document.createDocumentFragment();
+  blocks.append(...last.childNodes);
+  first.insertBefore(blocks, boundary || null);
   const list = last.parentElement;
   last.remove();
   if (list && !list.firstElementChild) list.remove();
