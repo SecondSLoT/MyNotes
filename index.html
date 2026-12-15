@@ -19974,7 +19974,10 @@ function mdInline(nodes) {
       const only = children.length === 1 && children[0];
       const combined = only && only.matches?.(strong ? 'i,em' : 'b,strong') && !only.querySelector('b,strong,i,em');
       const nested = !combined && children.some(child => child.matches?.('b,strong,i,em') || child.querySelector?.('b,strong,i,em'));
-      s += adjacent || nested ? mdWrap('<' + tag + '>', inner, '</' + tag + '>') : mdWrap(strong ? '**' : '*', inner);
+      // Markdown cannot reliably open or close emphasis at a word/punctuation boundary.
+      const punctuationEdge = (/^[\p{P}\p{S}]/u.test(inner) && /[^\s\p{P}\p{S}]$/u.test(s)) ||
+        (/[\p{P}\p{S}]$/u.test(inner) && /^[^\s\p{P}\p{S}]/u.test(nodes[i + 1]?.nodeValue || ''));
+      s += adjacent || nested || punctuationEdge ? mdWrap('<' + tag + '>', inner, '</' + tag + '>') : mdWrap(strong ? '**' : '*', inner);
     }
     else if (t === 'U') s += mdWrap('<u>', kids(), '</u>');
     else if (t === 'SPAN' && n.classList.contains('cloze')) { const inner = kids(); s += inner.trim() ? `{{${inner.trim()}}}` : inner; }
@@ -20606,7 +20609,11 @@ function visDecoration(vis, act) {
         const side = document.createRange(); side.selectNodeContents(mark);
         if (before) side.setEndBefore(node); else side.setStartAfter(node);
         const clone = mark.cloneNode(false); clone.append(side.extractContents());
-        if (clone.hasChildNodes()) { if (before) mark.before(clone); else mark.after(clone); }
+        // extractContents can leave a shell of nested formatting at the cut.
+        // An empty strike between adjacent emphasis runs splits their Markdown delimiters.
+        if (clone.textContent || clone.querySelector('br,img,hr,input')) {
+          if (before) mark.before(clone); else mark.after(clone);
+        }
       }
       mark.replaceWith(...mark.childNodes);
     } else {
