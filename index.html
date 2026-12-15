@@ -19942,6 +19942,10 @@ function mdWrap(mark, inner, end = mark) {
   const lead = inner.match(/^\s*/)[0], trail = inner.match(/\s*$/)[0];
   return lead + mark + inner.trim() + end + trail;
 }
+// Read the complete final code point before classifying a Markdown delimiter boundary.
+function mdLastChar(text) {
+  return text.slice(/[\uDC00-\uDFFF]/.test(text.slice(-1)) ? -2 : -1);
+}
 function mdInline(nodes) {
   let s = '';
   for (let i = 0; i < nodes.length; i++) {
@@ -19975,8 +19979,8 @@ function mdInline(nodes) {
       const combined = only && only.matches?.(strong ? 'i,em' : 'b,strong') && !only.querySelector('b,strong,i,em');
       const nested = !combined && children.some(child => child.matches?.('b,strong,i,em') || child.querySelector?.('b,strong,i,em'));
       // Markdown cannot reliably open or close emphasis at a word/punctuation boundary.
-      const punctuationEdge = (/^[\p{P}\p{S}]/u.test(inner) && /[^\s\p{P}\p{S}]$/u.test(s)) ||
-        (/[\p{P}\p{S}]$/u.test(inner) && /^[^\s\p{P}\p{S}]/u.test(nodes[i + 1]?.nodeValue || ''));
+      const punctuationEdge = (/^[\p{P}\p{S}]/u.test(inner) && /^[^\s\p{P}\p{S}]/u.test(mdLastChar(s))) ||
+        (/^[\p{P}\p{S}]/u.test(mdLastChar(inner)) && /^[^\s\p{P}\p{S}]/u.test(nodes[i + 1]?.nodeValue || ''));
       s += adjacent || nested || punctuationEdge ? mdWrap('<' + tag + '>', inner, '</' + tag + '>') : mdWrap(strong ? '**' : '*', inner);
     }
     else if (t === 'U') s += mdWrap('<u>', kids(), '</u>');
