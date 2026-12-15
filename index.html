@@ -19949,27 +19949,34 @@ function mdInline(nodes) {
     if (n.nodeType === 3) { s += mdText(n.nodeValue.replace(/​/g, '').replace(/ /g, ' ').replace(/[ \t\r\n]+/g, ' ')); continue; }
     if (n.nodeType !== 1) continue;
     const t = n.tagName, kids = () => mdInline([...n.childNodes]);
-    if (['B', 'STRONG', 'I', 'EM'].includes(t)) {
-      const strong = t === 'B' || t === 'STRONG', tag = strong ? 'strong' : 'em';
-      const adjacent = n.nextSibling?.matches?.('b,strong,i,em') || n.previousSibling?.matches?.('b,strong,i,em');
-      // A single complementary wrapper has an unambiguous Markdown spelling (***text***).
-      const only = n.childNodes.length === 1 && n.firstElementChild;
-      const combined = only && only.matches(strong ? 'i,em' : 'b,strong') && !only.querySelector('b,strong,i,em');
-      const nested = !combined && n.querySelector('b,strong,i,em');
-      s += adjacent || nested ? mdWrap('<' + tag + '>', kids(), '</' + tag + '>') : mdWrap(strong ? '**' : '*', kids());
-    }
-    else if (t === 'U') s += mdWrap('<u>', kids(), '</u>');
-    else if (t === 'DEL' || t === 'S' || t === 'STRIKE') {
-      let inner = kids();
-      // Splitting a selection can leave empty text nodes between two struck runs.
+    if (['B', 'STRONG', 'I', 'EM', 'DEL', 'S', 'STRIKE'].includes(t)) {
+      // Join equivalent runs before serializing their contents. An inner style
+      // may span the boundary of two independently formatted outer runs.
+      const strike = t === 'DEL' || t === 'S' || t === 'STRIKE';
+      const strong = t === 'B' || t === 'STRONG';
+      const selector = strike ? 's,del,strike' : strong ? 'b,strong' : 'i,em';
+      const children = [...n.childNodes];
+      const previous = nodes[i - 1];
       while (i + 1 < nodes.length) {
         const next = nodes[i + 1];
-        if (next.matches?.('s,del,strike')) inner += mdInline([...next.childNodes]);
-        else if (next.nodeType !== 3 || next.data) break;
+        if (next.matches?.(selector)) {
+          for (const child of next.childNodes) children.push(child);
+        } else if (next.nodeType !== 3 || next.data) break;
         i++;
       }
-      s += mdWrap('~~', inner);
+      const inner = mdInline(children);
+      if (strike) {
+        s += mdWrap('~~', inner);
+        continue;
+      }
+      const tag = strong ? 'strong' : 'em';
+      const adjacent = previous?.matches?.('b,strong,i,em') || nodes[i + 1]?.matches?.('b,strong,i,em');
+      const only = children.length === 1 && children[0];
+      const combined = only && only.matches?.(strong ? 'i,em' : 'b,strong') && !only.querySelector('b,strong,i,em');
+      const nested = !combined && children.some(child => child.matches?.('b,strong,i,em') || child.querySelector?.('b,strong,i,em'));
+      s += adjacent || nested ? mdWrap('<' + tag + '>', inner, '</' + tag + '>') : mdWrap(strong ? '**' : '*', inner);
     }
+    else if (t === 'U') s += mdWrap('<u>', kids(), '</u>');
     else if (t === 'SPAN' && n.classList.contains('cloze')) { const inner = kids(); s += inner.trim() ? `{{${inner.trim()}}}` : inner; }
     else if (t === 'SPAN' && tcOf(n)) { const inner = kids(); const lead = inner.match(/^\s*/)[0], trail = inner.match(/\s*$/)[0]; s += inner.trim() ? `${lead}<span class="tc-${tcOf(n)}">${inner.trim()}</span>${trail}` : inner; }
     else if (t === 'CODE') { const c = n.textContent.replace(/ /g, ' ').replace(/\u200b/g, ''); s += c.includes('`') ? '`` ' + c + ' ``' : '`' + c + '`'; }
