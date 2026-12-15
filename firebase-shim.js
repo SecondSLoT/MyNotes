@@ -10,7 +10,7 @@
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
   function showGate(title, text, withButton) {
     if (!overlay) {
-      overlay = el('<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title"><div class="gate-card centered"><div class="gate-mark">‹/›</div><h1 id="gate-title"></h1><p></p><button class="btn primary big" type="button">' + tt('login.via', { name: 'Google' }) + '</button><small class="gate-feedback state-copy" role="status" tabindex="-1"></small></div></div>');
+      overlay = el('<div class="gate library-ui" role="dialog" aria-modal="true" aria-labelledby="gate-title"><div class="gate-card"><div class="gate-mark">‹/›</div><h1 id="gate-title"></h1><p></p><button class="btn primary big" type="button">' + tt('login.via', { name: 'Google' }) + '</button><small class="gate-feedback state-copy" role="status" tabindex="-1"></small></div></div>');
       document.body.appendChild(overlay);
       overlay.querySelector('button').onclick = signIn;
     }
