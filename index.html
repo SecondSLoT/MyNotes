@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta name="theme-color" content="#f3f4ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MyNotes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6b55'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3E%E2%80%B9/%E2%80%BA%3C/text%3E%3C/svg%3E">
@@ -15,7 +15,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<script>/* тема оформления — до отрисовки, чтобы не мигало (applyLook сохраняет в aw.look) */try{var L=JSON.parse(localStorage.getItem("aw.look")||"null"),R=document.documentElement;if(L){if(L.theme&&L.theme!=="forest")R.dataset.palette=L.theme;if(L.mode==="light"||L.mode==="dark")R.dataset.theme=L.mode;if(L.oled)R.dataset.oled=""}}catch(e){}</script>
+<script>/* тема оформления — до отрисовки, чтобы не мигало (applyLook сохраняет в aw.look) */var R=document.documentElement;R.dataset.palette="sea";try{var L=JSON.parse(localStorage.getItem("aw.look")||"null");if(L){if(L.theme==="forest")delete R.dataset.palette;else if(L.theme)R.dataset.palette=L.theme;if(L.mode==="light"||L.mode==="dark")R.dataset.theme=L.mode;if(L.oled)R.dataset.oled=""}}catch(e){}</script>
 <script>/* Тексты интерфейса — все в одном месте (как strings.xml в Android).
 
    Как пользоваться:
@@ -1204,6 +1204,7 @@ window.STR = {
   'theme.terra': 'Терракота',
   'theme.rose': 'Сакура',
   'theme.sepia': 'Сепия',
+  'theme.lagoon': 'Лагуна',
   'look.title': 'Оформление',
   'look.mode': 'Тема',
   'look.system': 'Как в системе',
@@ -1502,7 +1503,7 @@ window.STR = {
   'plan.renew.trial': 'Пробный Pro действует до {date}. Оплаченный срок добавится к текущему',
   'plan.pro.details.failed': 'Не удалось открыть условия Pro',
   'plan.pro.details': 'Полные условия Pro',
-  'plan.benefit.themes': 'Выбирай из семи палитр и включай чёрный фон в тёмной теме',
+  'plan.benefit.themes': 'Выбирай из восьми палитр и включай чёрный фон в тёмной теме',
   'plan.benefit.voice': 'Записывай звук прямо в заметку или начинай запись из списка заметок',
   'plan.benefit.stage': 'Текст движется сам. Во время выступления можно менять скорость и ставить прокрутку на паузу',
   'plan.benefit.plus': 'Тренируйся по пропускам и в обе стороны, составляй план подготовки и следи за прогрессом',
@@ -2340,7 +2341,7 @@ window.STR = {
   'lp.notes.15': 'История версий',
   'lp.notes.16': 'История версий за последние 24 часа в Free и до 90 дней в Pro',
   'lp.notes.17': 'Оформление',
-  'lp.notes.18': 'Светлая и тёмная тема, семь цветовых палитр, чёрный фон для экранов OLED',
+  'lp.notes.18': 'Светлая и тёмная тема, восемь цветовых палитр, чёрный фон для экранов OLED',
   'lp.train.2': 'Прочитанное быстро забывается: через неделю в памяти остаётся малая часть. Если повторить в нужный момент, знание возвращается — и каждый раз держится дольше. Эти моменты ReteNote считает сам, по алгоритму FSRS',
   'lp.train.3': '<i></i>с повторениями ReteNote',
   'lp.train.4': '<i class="no"></i>без повторения',
@@ -3326,6 +3327,18 @@ window.withoutFinalPeriod = function (message) {
   --kt:#f08aa8; --kt-ink:#101010;
   --bg:#0f141a; --surface:#141b22; --raised:#1a222b; --ink:#e2e9f0; --muted:#9aa9b8; --faint:#697581;
   --line:#26313c; --line-strong:#404b55; --accent:#6fb2ec; --accent-ink:#08131d; --accent-soft:#1a2b3b; --code-bg:#1e252c;}
+:root[data-palette="lagoon"], .sw-preview[data-palette="lagoon"]{
+  --kt:#a64428; --kt-ink:#ffffff;
+  --bg:#e6f5f4; --surface:#f5fcfb; --raised:#ffffff; --ink:#10282c; --muted:#456469; --faint:#728e92;
+  --line:#c5e2e1; --line-strong:#9dbfbe; --accent:#006e75; --accent-ink:#ffffff; --accent-soft:#c7efec; --code-bg:#e1f1f0;}
+@media (prefers-color-scheme: dark){:root[data-palette="lagoon"]:not([data-theme="light"]){
+  --kt:#ff9b76; --kt-ink:#191010;
+  --bg:#07191c; --surface:#0c2226; --raised:#102e32; --ink:#e0f6f5; --muted:#a0c2c3; --faint:#709092;
+  --line:#214246; --line-strong:#3b6266; --accent:#38e0d5; --accent-ink:#042326; --accent-soft:#113f42; --code-bg:#113337;}}
+:root[data-palette="lagoon"][data-theme="dark"], .sw-preview[data-palette="lagoon"][data-theme="dark"]{
+  --kt:#ff9b76; --kt-ink:#191010;
+  --bg:#07191c; --surface:#0c2226; --raised:#102e32; --ink:#e0f6f5; --muted:#a0c2c3; --faint:#709092;
+  --line:#214246; --line-strong:#3b6266; --accent:#38e0d5; --accent-ink:#042326; --accent-soft:#113f42; --code-bg:#113337;}
 :root[data-palette="plum"], .sw-preview[data-palette="plum"]{
   --kt:#14786d; --kt-ink:#ffffff;
   --bg:#f3f1f6; --surface:#faf9fc; --raised:#ffffff; --ink:#211b29; --muted:#665d72; --faint:#9791a0;
@@ -27663,24 +27676,24 @@ function wireTrainPlus(root) {
    Выбор — в настройках аккаунта (settings.theme / mode / oled, на всех устройствах); действующий вид — в localStorage aw.look,
    его ставит скрипт в начале страницы ещё до отрисовки. Pro закончился — выбранная тема и чёрный фон остаются (решено 26.10),
    но сменил на бесплатную / выключил — вернуть без Pro нельзя. Тарифы выключены (ReteNote) — Pro-тем нет совсем. */
-const THEMES = [['forest', tt('theme.forest'), 0], ['sea', tt('theme.sea'), 0], ['graphite', tt('theme.graphite'), 0], ['plum', tt('theme.plum'), 1], ['terra', tt('theme.terra'), 1], ['rose', tt('theme.rose'), 1], ['sepia', tt('theme.sepia'), 1]];
+const THEMES = [['sea', tt('theme.sea'), 0], ['forest', tt('theme.forest'), 0], ['graphite', tt('theme.graphite'), 0], ['plum', tt('theme.plum'), 1], ['terra', tt('theme.terra'), 1], ['rose', tt('theme.rose'), 1], ['sepia', tt('theme.sepia'), 1], ['lagoon', tt('theme.lagoon'), 1]];
 const proOn = () => plusOn();
 let appearancePending = null;
 const lookPrefs = () => {
   const previous = appearancePending?.uid === S.uid ? appearancePending.previous : null;
   const s = previous ? {...S.settings, ...previous} : S.settings || {};
-  return {theme: s.theme || 'forest', mode: s.mode || 'system', oled: !!s.oled};
+  return {theme: s.theme || 'sea', mode: s.mode || 'system', oled: !!s.oled};
 };
 function effLook() {
   const p = lookPrefs(), t = THEMES.find(x => x[0] === p.theme), keep = proOn() || planOn();   // planOn без Pro — уже выбранное остаётся
-  // ReteNote: тариф ещё не загружен (настройки приходят раньше) — цвета и чёрный фон те же, что были (aw.look), иначе мигает «Лес»
+  // ReteNote: тариф ещё не загружен (настройки приходят раньше) — цвета и чёрный фон те же, что были (aw.look), иначе мигает «Море»
   // (Pro-тема и чёрный фон остаются, если уже действовали на этом устройстве; бесплатное меняется сразу)
   if (window.NOTES_PLAN && !S.plan) { const was = store.get('look', null) || {};
-    return { theme: t && (!t[2] || was.theme === p.theme) ? p.theme : 'forest', mode: ['light', 'dark'].includes(p.mode) ? p.mode : 'system', oled: p.oled && !!was.oled }; }
-  return { theme: t && (!t[2] || keep) ? p.theme : 'forest', mode: ['light', 'dark'].includes(p.mode) ? p.mode : 'system', oled: p.oled && keep };
+    return { theme: t && (!t[2] || was.theme === p.theme) ? p.theme : 'sea', mode: ['light', 'dark'].includes(p.mode) ? p.mode : 'system', oled: p.oled && !!was.oled }; }
+  return { theme: t && (!t[2] || keep) ? p.theme : 'sea', mode: ['light', 'dark'].includes(p.mode) ? p.mode : 'system', oled: p.oled && keep };
 }
 function applyLook() {
-  // настройки аккаунта ещё не пришли (тариф или другое событие успели раньше) — остаётся вид из aw.look, который поставил ранний скрипт; иначе на миг «Лес»
+  // настройки аккаунта ещё не пришли (тариф или другое событие успели раньше) — остаётся вид из aw.look, который поставил ранний скрипт; иначе на миг «Море»
   if (!S.loaded.settings && store.get('look', null)) return;
   const l = effLook(), r = document.documentElement;
   if (l.theme === 'forest') delete r.dataset.palette; else r.dataset.palette = l.theme;
