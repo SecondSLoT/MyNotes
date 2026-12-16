@@ -227,6 +227,32 @@ window.STR = {
   // ===== Синхронизация и аккаунт (общие сообщения)
   'sync.offline.copy': '{title} (копия: правка без интернета)',
   'note.untitled': 'Без названия',
+  'cover.title': 'Обложка',
+  'cover.add': 'Добавить обложку',
+  'cover.choose': 'Выбрать обложку',
+  'cover.file': 'Выбрать файл',
+  'cover.attachments': 'Изображения в заметке',
+  'cover.attachment': 'Изображение {n}',
+  'cover.crop': 'Кадрировать',
+  'cover.crop.title': 'Кадрирование',
+  'cover.replace': 'Заменить изображение',
+  'cover.replace.title': 'Заменить обложку',
+  'cover.remove': 'Убрать обложку',
+  'cover.preview': 'Предпросмотр обложки',
+  'cover.x': 'По горизонтали',
+  'cover.y': 'По вертикали',
+  'cover.scale': 'Масштаб',
+  'cover.reset': 'Сбросить кадр',
+  'cover.apply': 'Применить',
+  'cover.preview.note': 'В заметке',
+  'cover.preview.list': 'В списке',
+  'cover.crop.hint': 'Перетащи фото или настрой положение ползунками.',
+  'cover.retry': 'Обложку не удалось загрузить. Можно повторить.',
+  'cover.loading': 'Загружаем обложку…',
+  'cover.unavailable': 'Не удалось открыть обложку',
+  'cover.quota': 'Для этого изображения не хватает места в аккаунте',
+  'cover.github': 'Чтобы загрузить файл, подключи GitHub в настройках изображений',
+  'cover.conflict': 'Обложку уже изменили на другом устройстве.',
   'err.signin': 'нужно войти',
   'kind.password.name': 'Почта и пароль',
   'plan.limit.default': 'Лимит бесплатной версии',
@@ -359,8 +385,15 @@ window.STR = {
   'linkCard.open': 'Открыть сайт',
   'linkCard.copy': 'Копировать ссылку',
   'linkCard.copyFailed': 'Не удалось скопировать ссылку',
-  'linkCard.comment': 'Добавить комментарий',
+  'linkCard.comment': 'Зачем сохраняю',
+  'linkCard.savedIn': 'Эта страница уже сохранена в разделе «{section}»',
+  'linkCard.saved': 'Эта страница уже сохранена',
+  'linkCard.openNote': 'Открыть заметку',
+  'linkCard.noteUnavailable': 'Заметка больше недоступна',
+  'linkCard.saveAgain': 'Сохранить ещё раз',
   'linkCard.refresh': 'Обновить превью',
+  'linkCard.readTime': '≈ {n} мин чтения',
+  'linkCard.priceDate': 'Цена на {date}',
   'linkCard.large': 'Большая карточка',
   'linkCard.imageLoading': 'Загружаю изображение…',
   'linkCard.imageFailed': 'Не удалось загрузить изображение',
@@ -3965,6 +3998,8 @@ button.tag{border:0;background:none;padding:0}
 .doc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .doc .actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
 .mbar{display:none}
+#reader .mbar.clip-original-back{display:flex}
+#reader .clip-original-back .mnav{display:none}
 @keyframes slideNext{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes slidePrev{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes bump{0%,100%{transform:none}30%{transform:translateX(-8px)}60%{transform:translateX(6px)}}
@@ -4342,6 +4377,9 @@ summary.disclosure:focus-visible {
   overflow-wrap: anywhere;
 }
 .state-panel > p { margin: 0; }
+.state-panel.link-duplicate { margin-block-end: 1rem; }
+.state-panel.link-duplicate > p { flex: 1 1 16rem; min-inline-size: 0; margin: 0; }
+.state-panel.link-duplicate > .btn { flex: 1 0 auto; max-inline-size: 100%; min-block-size: 44px; white-space: normal; }
 .state-error { border-inline-start: 3px solid var(--again); }
 .state-copy { overflow-wrap: anywhere; }
 
@@ -4477,6 +4515,50 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
 .library-ui .note-row > :is(strong,small) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .library-ui .note-row strong { font-weight: 550; }
 .library-ui .note-row small { font-size: var(--library-caption-size); color: var(--muted); }
+.library-ui .note-row.cover-note-row {
+  grid-template-areas: "title" "snippet";
+  min-block-size: 66px;
+}
+.library-ui .note-row.cover-note-row:has(.note-cover-image:not([hidden]) > img:is([src], [data-card-media]):not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 48px;
+  grid-template-areas: "title image" "snippet image";
+  column-gap: 12px;
+}
+.cover-note-row > strong { grid-area: title; align-self: end; }
+.cover-note-row > small { grid-area: snippet; align-self: start; }
+.note-cover-image {
+  display: block;
+  background: var(--surface);
+  overflow: hidden;
+  margin: 0;
+}
+.note-cover-image--note {
+  inline-size: 100%;
+  aspect-ratio: 2.9;
+  border-radius: var(--library-panel-radius);
+}
+.note-cover-image--thumb {
+  grid-area: image;
+  align-self: center;
+  inline-size: 48px;
+  aspect-ratio: 1;
+  border-radius: var(--library-control-radius);
+}
+.note-cover-image[hidden], .note-cover-image:not(:has(> img:is([src], [data-card-media]):not([hidden]))) { display: none; }
+.note-cover-image > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--cover-x, 50%) var(--cover-y, 50%);
+  transform-origin: var(--cover-x, 50%) var(--cover-y, 50%);
+  transform: scale(var(--cover-scale, 1));
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 760px) {
+  .note-cover-image--note { aspect-ratio: 2; }
+}
 .library-ui .folder-row { display: flex; justify-content: start; }
 .library-ui .folder-row strong { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
 .library-ui .folder-row svg { color: var(--muted); }
@@ -4966,6 +5048,8 @@ button.home-train {
 .link-card .link-favicon { object-fit: contain; }
 .link-card .link-favicon ~ svg[data-icon="link"] { display: none; }
 .link-card .link-title { font-weight: 600; line-height: 1.25; }
+.link-card .link-context { font-size: .9375rem; font-weight: 600; }
+.link-card .link-context-detail { color: var(--muted); font-weight: 400; }
 .link-card .link-description, .link-card .link-status, .link-card .link-address {
   font-size: .9375rem; color: var(--muted);
 }
@@ -5288,6 +5372,32 @@ img[data-card-media]:not([src]){visibility:hidden}
 .link-card .link-favicon[data-card-media]:not([src]):not([hidden]) ~ svg[data-icon="link"]{margin-inline-start:-1.4rem}
 .link-card .link-favicon[data-card-media]:is([hidden],:not([src])) ~ svg[data-icon="link"]{display:block}
 .library-ui .note-row:has(> .link-thumb[data-card-media][hidden]){grid-template-columns:minmax(0,1fr);column-gap:0}
+.library-ui .note-row.cover-note-row{grid-template-areas:none}
+.library-ui .note-row.cover-note-row:has(> .note-cover-image:not([hidden]) > img:is([src], [data-card-media]):not([hidden])) > .link-thumb{display:none}
+.library-ui .note-row > .note-cover-image--thumb{grid-area:1 / 2 / span 3 / 3}
+.note-heading + .note-cover-image, .note-cover-image--note:has(+ .note-heading){margin-block-end:var(--library-step)}
+#ed-cover{display:grid;gap:var(--library-step);justify-items:start}
+#ed-cover button{display:inline-flex;align-items:center;gap:.45rem}
+.cover-sheet{box-sizing:border-box;inline-size:min(100% - 24px, 420px);max-block-size:calc(100dvh - 24px);margin:auto;border:1px solid var(--line);color:var(--ink);overflow:auto}
+.cover-sheet:has(.cover-crop-controls){inline-size:min(100% - 24px, 42rem)}
+.cover-sheet::backdrop{background:rgba(0,0,0,.42)}
+.cover-sheet-content,.cover-range{display:grid;gap:var(--library-step)}
+.cover-sheet-content{margin-block-start:var(--library-step)}
+.cover-crop-controls{display:grid;gap:calc(2 * var(--library-step))}
+.cover-crop-previews,.cover-frame-controls{display:grid;align-content:start;min-width:0;gap:var(--library-step)}
+.cover-sheet .form-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);padding-block-start:var(--library-step)}
+.cover-sheet .hint{margin:0}
+.cover-frame-controls > button{justify-self:start}
+@media(min-width:761px){.cover-crop-controls{grid-template-columns:minmax(0,1.6fr) minmax(150px,1fr)}}
+.cover-crop-wide.is-ready{touch-action:none;cursor:grab}
+.cover-crop-wide.is-ready:active{cursor:grabbing}
+.cover-range input{inline-size:100%;margin-inline:0}
+@media(max-width:760px){
+  .cover-sheet .flow-head .flow-title{font-size:clamp(1rem,5vw,1.375rem)}
+  .cover-range{grid-template-columns:minmax(0,125px) minmax(0,1fr);align-items:center}
+}
+.cover-attachments{max-block-size:16rem;overflow:auto}
+.cover-sheet .cover-attachments button{justify-content:start}
 /* совместная правка: курсоры соавторов (Markdown), их абзацы (Визуально), строка состояния */
 .peer-layer{position:absolute;pointer-events:none;overflow:hidden;z-index:2}
 .peer-caret{position:absolute;width:2px;margin-left:-1px;background:var(--pc);left:var(--x);top:var(--y);height:var(--h)}
@@ -5459,6 +5569,7 @@ img[data-card-media]:not([src]){visibility:hidden}
 body.stage-on{overflow:hidden}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;line-height:1.4;width:max-content;max-width:min(560px,calc(100vw - 24px));box-sizing:border-box;text-align:center;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.toast:empty{transition:none}
 .help-fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:var(--raised);color:var(--muted);border-radius:var(--rad-pill);padding:6px 13px 6px 7px;font:500 13px var(--f-body);box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .help-fab span{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:600 12px/1 var(--f-display)}
 .help-fab:hover{color:var(--ink);border-color:var(--muted)}
@@ -7673,7 +7784,11 @@ function newImgPath(blob) {
 }
 function replaceInEditor(from, to) {
   const E = S.editing;
-  if (E) E.draft.body = E.draft.body.split(from).join(to);
+  if (E) {
+    E.draft.body = E.draft.body.split(from).join(to);
+    if (E.draft.cover?.src === from) E.draft.cover = to ? {...E.draft.cover, src: to} : null;
+    if (E.coverCrop?.src === from) E.coverCrop.src = to;
+  }
   if (S.train?.edit) S.train.edit.body = S.train.edit.body.split(from).join(to);
   const ta = $('#ed-body') || $('#te-body');
   if (ta && ta.value.includes(from)) { const a = ta.selectionStart, b = ta.selectionEnd, i = ta.value.indexOf(from), dl = to.length - from.length; ta.value = ta.value.split(from).join(to); const f = x => x > i ? x + dl : x; ta.setSelectionRange(f(a), f(b)); }
@@ -7792,17 +7907,17 @@ function insertUploads(files, at, selected = false) {
   })();
   uploads.add(job); job.finally(() => uploads.delete(job));
 }
-async function prepareImageUpload(file, selected, fileId) {
+async function prepareImageUpload(file, selected, fileId, {onQuota, notify = toast} = {}) {
   const owner = S.uid;
   const type = imgType(file), why = imgReject(file, type);
-  if (why) { toast(tt('img.failed', { why })); return null; }
+  if (why) { notify(tt('img.failed', { why })); return null; }
   if (file.type !== type) file = new File([file], file.name, {type});
   let original = IMAGE_ORIGINALS_ENABLED && selected && imageOriginalsPro() && !!S.settings.imageOriginals && originalImageType(type);
   if (original && file.size > ORIGINAL_IMG_MAX_BYTES) {
     if (!confirm(tt('img.original.big', {name: file.name, mb: ORIGINAL_IMG_MAX_BYTES / 1048576}))) return null;
     original = false;
   }
-  toast(tt('img.loading'));
+  notify(tt('img.loading'));
   let blob;
   const gh = window.NOTES_UPLOAD ? null : ghConf();
   try {
@@ -7812,7 +7927,7 @@ async function prepareImageUpload(file, selected, fileId) {
       catch { throw new Error(tt('img.broken')); }
     }
     if (window.NOTES_UPLOAD && !original && blob.size > IMG_MAX_BYTES) throw new Error(tt('img.big', {mb: IMG_MAX_BYTES / 1048576}));
-    if (S.uid !== owner || planBlocks('bytes', blob.size)) return null;
+    if (S.uid !== owner || planBlocks('bytes', blob.size, {onLimit: onQuota})) return null;
     return {path: await uploadBlob(blob, original, gh, fileId), blob};
   } catch (err) {
     if (blob && S.uid === owner && netLike(err)) {
@@ -7822,9 +7937,12 @@ async function prepareImageUpload(file, selected, fileId) {
         return {path, blob, queued: true, guest: err?.guest};
       }
     }
-    if (err?.limit === 'limit_original') { loadPlan(); toast(tt('img.original.pro')); }
-    else if (err?.code === 'limit') showPlanDialog('bytes', err.message);
-    else toast(tt('img.failed', {why: err?.message || err}));
+    if (err?.limit === 'limit_original') { loadPlan(); notify(tt('img.original.pro')); }
+    else if (err?.code === 'limit') {
+      if (onQuota) onQuota(err.message);
+      else showPlanDialog('bytes', err.message);
+    }
+    else notify(tt('img.failed', {why: err?.message || err}));
     return null;
   }
 }
@@ -8000,15 +8118,20 @@ async function imgqAll() {
 function imgqInDrafts(key, path) {
   for (const k of protectedDrafts?.keys() || []) {
     const draft = protectedDrafts.get(k);
-    if (draft.body?.includes(key)) protectedDrafts.put(k, { ...draft, body: draft.body.split(key).join(path) });
+    if (hasPendingImage(draft, key)) protectedDrafts.put(k, replacePendingImage(draft, key, path));
   }
   if (tempSession()) return;
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('aw.draft')) { const v = localStorage.getItem(k) || ''; if (v.includes(key)) localStorage.setItem(k, v.split(key).join(path)); } } catch {}
 }
+const hasPendingImage = (note, path) => note?.cover?.src === path || !!note?.body?.includes(path);
+function replacePendingImage(note, from, to) {
+  return {...note, body: (note.body || '').split(from).join(to),
+    ...(note.cover?.src === from ? {cover: {...note.cover, src: to}} : {})};
+}
 function imgqUsed(key) {
-  if ([...S.notes.values(), ...S.trash.values()].some(n => (n.body || '').includes(key))) return true;
-  if ((S.editing?.draft?.body || '').includes(key) || ($('#ed-body')?.value || '').includes(key) || document.querySelector(`#ed-prev img[data-src="${CSS.escape(key)}"]`)) return true;
-  if (protectedDrafts?.keys().some(k => protectedDrafts.get(k).body?.includes(key))) return true;
+  if ([...S.notes.values(), ...S.trash.values()].some(n => hasPendingImage(n, key))) return true;
+  if (hasPendingImage(S.editing?.draft, key) || ($('#ed-body')?.value || '').includes(key) || document.querySelector(`#ed-prev img[data-src="${CSS.escape(key)}"]`)) return true;
+  if (protectedDrafts?.keys().some(k => hasPendingImage(protectedDrafts.get(k), key))) return true;
   if (tempSession()) return false;
   try { return Object.keys(localStorage).some(k => k.startsWith('aw.draft') && (localStorage.getItem(k) || '').includes(key)); } catch { return false; }
 }
@@ -8023,7 +8146,7 @@ async function imgqRun() {
     const all = ((await imgqAll()) || []).filter(([, rec]) => !(rec.uid && S.uid && rec.uid !== S.uid));   // чужой аккаунт на этом устройстве — не трогаем
     let shown = false;   // сначала показать все отложенные изображения на этом устройстве (после перезагрузки страницы) — загрузка может и не пройти
     for (const [key, rec] of all) if (!localImages[key]) { localImages[key] = URL.createObjectURL(rec.blob); shown = true; }
-    if (shown) renderReader();
+    if (shown) { listMarkup = ''; renderList(); renderReader(); }
     if (guestOn()) {   // без входа загружать некуда: только показать и выбросить давно не нужные
       for (const [key, rec] of all) if (!imgqUsed(key) && Date.now() - rec.at > 7 * 86400e3) await imgqDel(key);
       return;
@@ -8046,11 +8169,11 @@ async function imgqRun() {
       done++;
       localImages[path] = localImages[key];
       replaceInEditor(key, path); imgqInDrafts(key, path);
-      if (S.editing?.base) S.editing.base.body = S.editing.base.body.split(key).join(path);
+      if (hasPendingImage(S.editing?.base, key)) S.editing.base = replacePendingImage(S.editing.base, key, path);
       let recorded = true;
       for (const coll of [S.notes, S.trash]) for (const n of [...coll.values()]) {
-        if (!(n.body || '').includes(key)) continue;
-        const doc = Object.assign({}, n, { body: n.body.split(key).join(path) }); delete doc.id;
+        if (!hasPendingImage(n, key)) continue;
+        const doc = replacePendingImage(n, key, path); delete doc.id;
         if (await write(() => window.NOTES_NOTE_SYNC?.pending(n.id)
           ? window.NOTES_NOTE_SYNC.save(n.id, doc) : S.db.collection('notes').doc(n.id).set(doc), null)) coll.set(n.id, Object.assign({ id: n.id }, doc));
         else recorded = false;
@@ -8578,7 +8701,7 @@ function imageQuotaFull() {
   return window.NOTES_FLAVOR === 'public' && plan?.enabled && !plan.pro && !guestOn() &&
     Number.isFinite(plan.usage?.bytes) && Number.isFinite(plan.limits?.bytes) && plan.usage.bytes >= plan.limits.bytes;
 }
-function showImageQuotaWarning(anchor = document.activeElement) {
+function showImageQuotaWarning(anchor = document.activeElement, onAction) {
   if (!imageQuotaFull()) return false;
   if ($('#image-quota-dialog')) return true;
   const plan = S.plan;
@@ -8600,8 +8723,10 @@ function showImageQuotaWarning(anchor = document.activeElement) {
     const target = anchor?.isConnected ? anchor : S.editing === editing
       ? editorHost?.querySelector('#ed [data-md="img"]') : null;
     target?.focus({preventScroll: true});
-    if (dialog.returnValue === 'pro') showPlanDialog('bytes');
-    if (dialog.returnValue === 'space') void openQuotaManagement('bytes');
+    const action = dialog.returnValue;
+    if (onAction && (action === 'pro' || action === 'space')) onAction(action);
+    else if (action === 'pro') showPlanDialog('bytes');
+    else if (action === 'space') void openQuotaManagement('bytes');
     guardCheck();
   }, {once: true});
   document.body.append(dialog);
@@ -9003,11 +9128,12 @@ function trainingShortcut(total, answered, minutes) {
 }
 
 // Источник изображений — уже доступное приложению превью. Внешний сайт открывается только по ссылке.
-function localLinkImage(src, className, lazy = false, prepareImage) {
+function localLinkImage(src, className, lazy = false, prepareImage, allowOwnGitHub = false) {
   if (!src) return;
   let asset;
   try { asset = new URL(src, document.baseURI); } catch { return; }
-  if (asset.origin !== location.origin || !['https:', 'http:', 'blob:', 'file:'].includes(asset.protocol)) return;
+  const local = asset.origin === location.origin && ['https:', 'http:', 'blob:', 'file:'].includes(asset.protocol);
+  if (!local && !(allowOwnGitHub && githubCoverPath(asset.href))) return;
   const img = document.createElement('img');
   img.alt = '';
   img.className = className;
@@ -9015,6 +9141,57 @@ function localLinkImage(src, className, lazy = false, prepareImage) {
   img.onerror = () => img.remove();
   if (!prepareImage?.(img, asset)) img.src = asset.href;
   return img;
+}
+
+function githubCoverPath(path) {
+  return /^https:\/\/raw\.githubusercontent\.com\/[\w.-]+\/[\w.-]+\/(?:[^/?#]+\/)+img\/[\w.%-]+\?mynotes=1$/.test(path);
+}
+
+function noteCoverConfig(value) {
+  const src = value?.src;
+  if (typeof src !== 'string' || src.length > 2048) return null;
+  if (!/^\/api\/files\/files\/[a-z0-9]{15}\/[\w-]+\.(?:png|webp|jpe?g|gif|avif)$/i.test(src) &&
+      !/^(?:img\/[\w%-]+\.[a-z0-9]+|uploading-[a-z0-9]+)$/i.test(src) && !githubCoverPath(src)) return null;
+  const bound = (n, min, max, fallback) => Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+  return {src, x: bound(value.x, 0, 100, 50), y: bound(value.y, 0, 100, 50), scale: bound(value.scale, 100, 170, 100)};
+}
+
+function noteCoverFrame({variant = 'note', cover, prepareImage} = {}) {
+  const frame = document.createElement('figure');
+  frame.className = 'note-cover-image note-cover-image--' + (variant === 'thumb' ? 'thumb' : 'note');
+  setNoteCover(frame, cover, prepareImage);
+  return frame;
+}
+
+function setNoteCover(frame, cover, prepareImage) {
+  const src = cover?.src;
+  if (typeof src !== 'string' || !src) {
+    frame.replaceChildren();
+    frame.hidden = true;
+    return;
+  }
+  let image = frame.firstElementChild;
+  if (image?.dataset.coverSource !== src) {
+    image = localLinkImage(src, 'note-cover-photo', true, prepareImage, true);
+    frame.replaceChildren();
+    if (image) {
+      image.dataset.coverSource = src;
+      image.draggable = false;
+      image.addEventListener('error', () => {
+        if (image.hasAttribute('data-card-media')) return;
+        image.loading = 'eager';
+        image.hidden = true;
+      });
+      image.addEventListener('load', () => { if (!image.hasAttribute('data-card-media')) image.hidden = false; });
+      frame.append(image);
+    }
+  }
+  frame.hidden = !image;
+  const bounded = (value, min, max, fallback) =>
+    Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+  frame.style.setProperty('--cover-x', bounded(cover.x, 0, 100, 50) + '%');
+  frame.style.setProperty('--cover-y', bounded(cover.y, 0, 100, 50) + '%');
+  frame.style.setProperty('--cover-scale', bounded(cover.scale, 100, 170, 100) / 100);
 }
 
 function setLinkThumbnail(row, src, prepareImage) {
@@ -9025,6 +9202,22 @@ function setLinkThumbnail(row, src, prepareImage) {
 }
 
 // Для обычной ссылки кнопку можно разместить вне редактируемого текста.
+// Only for an accessible match. Keep the editor’s single submit action.
+function linkDuplicateNotice({section, onOpen}) {
+  const notice = document.createElement('div');
+  notice.className = 'state-panel link-duplicate';
+  const text = document.createElement('p');
+  text.role = 'status';
+  text.textContent = section ? tt('linkCard.savedIn', {section}) : tt('linkCard.saved');
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'btn';
+  open.textContent = tt('linkCard.openNote');
+  open.onclick = onOpen;
+  notice.append(text, open);
+  return {notice, saveLabel: tt('linkCard.saveAgain')};
+}
+
 function linkMenuButton(label, onMenu) {
   const menu = document.createElement('button');
   menu.type = 'button';
@@ -9037,7 +9230,7 @@ function linkMenuButton(label, onMenu) {
   return menu;
 }
 
-function linkCard({url, title, description, image, favicon, compact = false, state = 'ready', linkView, onMenu, onRetry, prepareImage}) {
+function linkCard({url, title, description, image, favicon, metadata, compact = false, state = 'ready', linkView, onMenu, onRetry, prepareImage}) {
   const target = new URL(url);
   if (!['http:', 'https:'].includes(target.protocol) || target.username || target.password) {
     throw new TypeError('Expected an HTTP(S) link without credentials');
@@ -9079,6 +9272,17 @@ function linkCard({url, title, description, image, favicon, compact = false, sta
     host.insertAdjacentHTML('beforeend', uiIcon('external', 16));
     if (hasPreview) {
       if (title) line('link-title', title);
+      const primary = typeof metadata?.primary === 'string' ? metadata.primary.trim() : '';
+      const secondary = typeof metadata?.secondary === 'string' ? metadata.secondary.trim() : '';
+      if (primary) {
+        const context = line('link-context', primary);
+        if (secondary) {
+          const detail = document.createElement('span');
+          detail.className = 'link-context-detail';
+          detail.textContent = ' · ' + secondary;
+          context.append(detail);
+        }
+      }
       if (description) line('link-description', description);
       if (refreshing) {
         const message = state === 'refreshing' ? tt('linkCard.refreshing') : tt('linkCard.refreshFailed');
@@ -9154,13 +9358,15 @@ function linkActionDialog({current, onSelect, onOpen, onCopy, onRefresh}) {
   dialog.className = 'library-ui choice-sheet link-actions';
   dialog.setAttribute('aria-label', tt('linkCard.menu'));
   dialog.innerHTML = `<header class="flow-head">
-    <h2 class="flow-title">${tt('linkCard.format')}</h2>${flowButton('close')}
+    <h2 class="flow-title">${tt(onSelect ? 'linkCard.format' : 'linkCard.menu')}</h2>${flowButton('close')}
   </header>`;
   dialog.querySelector('.flow-close').onclick = () => dialog.close();
-  const formats = linkFormatChoices(kind => {
-    dialog.close();
-    if (kind !== current) onSelect(kind);
-  }, {expanded: true, current});
+  if (onSelect) {
+    dialog.append(linkFormatChoices(kind => {
+      dialog.close();
+      if (kind !== current) onSelect(kind);
+    }, {expanded: true, current}));
+  }
   const actions = document.createElement('div');
   actions.className = 'action-list';
   for (const [label, icon, run] of [
@@ -9180,7 +9386,6 @@ function linkActionDialog({current, onSelect, onOpen, onCopy, onRefresh}) {
     };
     actions.append(button);
   }
-  dialog.append(formats);
   if (actions.childElementCount) dialog.append(actions);
   dialog.addEventListener('keydown', event => {
     if (event.key === 'Escape') event.stopPropagation();
@@ -9397,11 +9602,13 @@ function mountSharedReader(app, initialHash, { onTitle = () => {}, scroll = () =
     var body = cur
       ? (single ? '' : '<a class="btn shared-back" href="#' + token + '">' + uiIcon('back', 16) + ' ' + tt('list.all') + '</a>') + noteHeadingHtml(cur) +
         (tags ? '<div class="tagrow">' + tags + '</div>' : '') + '<p class="meta">' + esc(when(cur.updated)) +
-        '</p><p class="clipboard-status" role="status"></p><div class="md">' + renderNoteMarkdown(cur.body) + '</div>'
+        '</p><p class="clipboard-status" role="status"></p><div class="md">' + renderNoteMarkdown(cur.body, undefined, undefined, cur.title) + '</div>'
       : '<p class="empty-state compact start">' + (empty ? tt('share.reader.empty') : tt('share.reader.choose')) + '</p>';
     app.innerHTML = '<div class="shared-reader-layout' + (single ? ' single' : '') + (empty ? ' is-empty' : '') + (cur ? ' reading' : '') + '">' + nav + '<main class="note-sheet"><article class="doc">' + body + '</article></main></div>';
     onTitle((cur ? noteTitle(cur) + ' — ' : '') + (single ? '' : (shared.title || '') + ' — ') + 'ReteNote', shared.title || '');
     if (cur) {
+      const cover = noteCoverConfig(cur.cover);
+      if (cover?.src.startsWith('/api/files/files/')) app.querySelector('main h1')?.before(noteCoverFrame({cover}));
       const root = app.querySelector('.md');
       enhanceSharedNote(root, ids);
       addHeadingFolds(root, cur.id);
@@ -9536,6 +9743,112 @@ function linkCardMetadata(data) {
   return JSON.stringify(data).replaceAll('--', '\\u002d\\u002d')
     .replace(/[<>]/g, ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
 }
+const linkCardCurrencies = typeof Intl.supportedValuesOf === 'function' ? new Set(Intl.supportedValuesOf('currency')) : null;
+function linkCardSource(url, source) {
+  const {hostname, pathname, searchParams, port} = new URL(url);
+  const field = (value, limit = 160) => typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, limit) : '';
+  const count = (value, limit) => Number.isInteger(value) && value > 0 && value <= limit ? value : undefined;
+  const youtube = ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(hostname);
+  if (youtube || hostname === 'youtu.be') {
+    const id = hostname === 'youtu.be' ? /^\/([\w-]{11})\/?$/.exec(pathname)?.[1] :
+      pathname === '/watch' ? searchParams.get('v') : /^\/(?:shorts|live)\/([^/]+)\/?$/.exec(pathname)?.[1];
+    if (port || !/^[\w-]{11}$/.test(id || '') || source?.kind !== 'video') return;
+    const channel = field(source.channel), seconds = count(source.seconds, 7 * 86400);
+    if (channel || seconds) return {kind: 'video', channel, seconds};
+  } else if (hostname === 'github.com') {
+    const repository = /^\/([a-z0-9-]+\/[a-z0-9_.-]+)\/?$/i.exec(pathname)?.[1];
+    if (!port && repository && source?.kind === 'repository' &&
+        repository.toLowerCase() === field(source.repository).toLowerCase()) {
+      return {kind: 'repository', repository: field(source.repository)};
+    }
+  } else if (source?.kind === 'article') {
+    const author = field(source.author), minutes = count(source.minutes, 1440);
+    if (author || minutes) return {kind: 'article', author, minutes};
+  } else if (source?.kind === 'product') {
+    const {price, currency, day} = source;
+    if (typeof price !== 'string' || !/^[0-9]{1,12}(?:\.[0-9]{1,4})?$/.test(price) ||
+        typeof currency !== 'string' || !/^[A-Z]{3}$/.test(currency) ||
+        linkCardCurrencies && !linkCardCurrencies.has(currency) ||
+        typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+    const date = new Date(day);
+    if (Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === day) return {kind: 'product', price, currency, day};
+  } else if (source?.kind === 'place') {
+    const name = field(source.name), address = field(source.address, 320);
+    if (name && address) return {kind: 'place', name, address};
+  }
+}
+function titleMentionsRepository(title, repository) {
+  // A dot can end a sentence or be part of a different repository name.
+  const identifier = repository.replaceAll('.', '\\.');
+  return new RegExp('(?:^|[^a-z0-9_.-])' + identifier + '(?![a-z0-9_-]|\\.+[a-z0-9_-])', 'i').test(title);
+}
+function githubTitleSummary(title, repository) {
+  const heading = `github - ${repository.toLowerCase()}`;
+  const lower = title.toLowerCase();
+  if (lower === heading) return '';
+  if (lower.startsWith(heading + ': ')) return title.slice(heading.length + 2).trim();
+}
+function githubPreviewDescription(preview, repository) {
+  let description = String(preview.description || '').trim();
+  const invitation = `Contribute to ${repository} development by creating an account on GitHub.`;
+  const lower = description.toLowerCase();
+  if (lower === invitation.toLowerCase()) description = '';
+  else {
+    for (const suffix of [` - ${repository}`, ` ${invitation}`]) {
+      if (lower.endsWith(suffix.toLowerCase())) {
+        description = description.slice(0, -suffix.length).trimEnd();
+        break;
+      }
+    }
+  }
+  return description || githubTitleSummary(preview.title || '', repository) || '';
+}
+function titleRepeatsRepositoryDescription(title, repository, description) {
+  const summary = githubTitleSummary(title, repository);
+  if (!summary || !description) return false;
+  const normalize = value => value.replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+  return normalize(summary) === normalize(description) || title.length === 200 && normalize(description).startsWith(normalize(summary));
+}
+function normalizedLinkPreview(url, preview) {
+  const repository = linkCardSource(url, preview.source)?.repository;
+  return repository ? {...preview, title: repository, description: githubPreviewDescription(preview, repository)} : preview;
+}
+function linkCardContext(token, title, trackTitle = false) {
+  const source = linkCardSource(token.url, token.data.source);
+  if (!source) return;
+  if (source.kind === 'repository') {
+    const hidden = titleMentionsRepository(title, source.repository);
+    if (trackTitle) return {primary: source.repository, hidden};
+    if (!hidden) return {primary: source.repository};
+    return;
+  }
+  if (source.kind === 'product') {
+    const primary = new Intl.NumberFormat('ru-RU', {
+      style: 'currency', currency: source.currency, minimumFractionDigits: 0, maximumFractionDigits: 4,
+    }).format(source.price);
+    const date = source.day.split('-').reverse().join('.');
+    return {primary, secondary: tt('linkCard.priceDate', {date})};
+  }
+  if (source.kind === 'place') {
+    const normalized = value => value.replace(/\s+/g, ' ').trim().toLowerCase();
+    if (![source.name, title].some(value => normalized(value) === normalized(source.address))) return {primary: source.address};
+    return;
+  }
+  let name, detail;
+  if (source.kind === 'video') {
+    name = source.channel;
+    if (source.seconds) {
+      const hours = Math.floor(source.seconds / 3600);
+      const minutes = Math.floor(source.seconds / 60) % 60;
+      const seconds = String(source.seconds % 60).padStart(2, '0');
+      detail = hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + seconds : minutes + ':' + seconds;
+    }
+  } else {
+    name = source.author;
+    if (source.minutes) detail = tt('linkCard.readTime', {n: source.minutes});
+  }
+  return {primary: name || detail, secondary: name ? detail : undefined};
+}
 function linkCardMarkdown(url, title, preview, id = crypto.randomUUID()) {
   const target = new URL(url).href.replace(/[()\\<>]/g, ch => encodeURIComponent(ch).replace('(', '%28').replace(')', '%29'));
   title = (title || new URL(url).hostname).replace(/\s+/g, ' ').trim().slice(0, 200);
@@ -9545,7 +9858,8 @@ function linkCardMarkdown(url, title, preview, id = crypto.randomUUID()) {
   const metadata = linkCardMetadata({id, view, title, standalone: preview.standalone !== false, site: String(preview.site || '').slice(0, 200),
     description: String(preview.description || '').slice(0, 1000),
     ...(preview.needsPreview ? {needsPreview: true} : {}),
-    label: typeof preview.label === 'string' ? preview.label.slice(0, 200) : undefined, ...files});
+    label: typeof preview.label === 'string' ? preview.label.slice(0, 200) : undefined,
+    source: linkCardSource(target, preview.source), ...files});
   return '[' + label + '](' + target + ')\n<!--rn-card ' + metadata + '-->';
 }
 
@@ -9565,16 +9879,42 @@ const noteLinkCardExtension = {
   },
   renderer(token) {
     if (typeof linkCard !== 'function') return '<p><a href="' + esc(token.url) + '">' + esc(token.title) + '</a></p>';
-    return noteLinkCardElement(token, undefined, { prepareImage: this.parser.options.prepareCardImage }).outerHTML;
+    return noteLinkCardElement(token, undefined, {
+      prepareImage: this.parser.options.prepareCardImage, noteTitle: this.parser.options.cardNoteTitle,
+    }).outerHTML;
   },
 };
 
-function noteLinkCardElement(token, onMenu, {state, onRetry, prepareImage} = {}) {
+function noteLinkCardElement(token, onMenu, {state, onRetry, prepareImage, noteTitle, trackNoteTitle} = {}) {
   const {view, standalone, needsPreview} = token.data;
-  const block = linkCard({url: token.url, title: view === 'large' && standalone !== false ? '' : view === 'text' ? token.title : token.data.label || token.title,
-    description: token.data.description, image: linkThumbnailPath(token.data.thumbnail), favicon: linkCardFilePath('favicon', token.data.favicon), compact: view === 'compact',
+  const standaloneCard = view === 'large' && standalone !== false;
+  const repository = linkCardSource(token.url, token.data.source)?.repository;
+  const description = repository ? githubPreviewDescription({...token.data, title: token.title}, repository) : token.data.description;
+  const autoTitle = repository && (githubTitleSummary(token.title, repository) === '' ||
+    titleRepeatsRepositoryDescription(token.title, repository, description)) ? repository : token.title;
+  const title = standaloneCard ? '' : view === 'text' ? autoTitle : token.data.label || autoTitle;
+  const heading = standaloneCard ? noteTitle ?? token.title : title;
+  const metadata = linkCardContext(token, heading, trackNoteTitle && standaloneCard);
+  const repeatedDescription = standaloneCard && repository && titleRepeatsRepositoryDescription(heading, repository, description);
+  const block = linkCard({url: token.url, title, metadata,
+    description: repeatedDescription && !trackNoteTitle ? '' : description,
+    image: linkThumbnailPath(token.data.thumbnail), favicon: linkCardFilePath('favicon', token.data.favicon), compact: view === 'compact',
     linkView: needsPreview ? (state ? undefined : 'url') : view, state, onMenu, onRetry, prepareImage});
   block.dataset.cardMarkdown = encodeURIComponent(token.raw);
+  if (metadata?.hidden !== undefined) {
+    const row = block.querySelector('.link-context');
+    if (row) {
+      row.dataset.linkTitleContext = metadata.primary;
+      row.hidden = metadata.hidden;
+    }
+  }
+  if (trackNoteTitle && standaloneCard && repository) {
+    const row = block.querySelector('.link-description');
+    if (row) {
+      row.dataset.linkTitleContext = repository;
+      row.hidden = repeatedDescription;
+    }
+  }
   return block;
 }
 
@@ -9659,14 +9999,14 @@ function ensureNoteFormatting(hashCloze) {
     registerNoteFormatting(hashCloze);
   }
 }
-function renderNoteMarkdown(src, hashCloze, prepareCardImage) {
+function renderNoteMarkdown(src, hashCloze, prepareCardImage, cardNoteTitle) {
   const purifier = window.DOMPurify;
   if (!window.marked || typeof purifier?.sanitize !== 'function' || purifier.isSupported === false) {
     return '<pre>' + esc(src) + '</pre>';
   }
   ensureNoteFormatting(hashCloze);
   src = withEmptyTasks(src || '');
-  const html = marked.parse(src, { gfm: true, breaks: true, prepareCardImage });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
+  const html = marked.parse(src, { gfm: true, breaks: true, prepareCardImage, cardNoteTitle });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
   const safe = purifier.sanitize(html, { ADD_ATTR: ['target'] });
   if (!safe.includes('class="note-align-') && !safe.includes('class="note-list-')) return safe;
   const rendered = document.createElement('template');
@@ -9803,9 +10143,25 @@ wireCodeCopy(message => {
   else toast(message);
 });
 const cardMediaByNote = new WeakMap();
+const coverKey = value => JSON.stringify(noteCoverConfig(value));
+function displayCover(cover) {
+  const clean = noteCoverConfig(cover);
+  if (!clean) return null;
+  const src = clean.src;
+  if (!window.NOTES_STANDALONE && githubCoverPath(src)) return null;
+  if (src.startsWith('uploading-') && !localImages[src]) return null;
+  return {...clean, src: localImages[src] || src};
+}
+function insertNoteCover(heading, note, variant = 'note') {
+  const cover = displayCover(note.cover);
+  if (!heading || !cover) return;
+  heading.before(noteCoverFrame({variant, cover, prepareImage: cardMediaForNote(note.id)}));
+}
 function noteCardMedia(note) {
   if (cardMediaByNote.has(note)) return cardMediaByNote.get(note);
   const paths = new Set();
+  const cover = noteCoverConfig(note.cover);
+  if (cover?.src.startsWith('/api/files/files/')) paths.add(cover.src);
   if (note.body?.includes('<!--rn-card ')) mapLinkCardMarkdown(note.body, token => {
     for (const key of linkCardFileKeys) {
       const path = linkCardFilePath(key, token.data[key]);
@@ -9817,7 +10173,7 @@ function noteCardMedia(note) {
   return paths;
 }
 const cardMediaForNote = id => window.NOTES_CARD_MEDIA?.forNote(id);
-const renderMd = (src, noteId) => renderNoteMarkdown(src, clozeHash, cardMediaForNote(noteId));
+const renderMd = (src, noteId, title) => renderNoteMarkdown(src, clozeHash, cardMediaForNote(noteId), title);
 const noteSummaries = new Map();
 const linkRowSummaries = new Map();
 function standaloneLinkRow(body = '') {
@@ -10343,7 +10699,7 @@ window.addEventListener('resize', fitModes); fitModes();
 if (window.ResizeObserver) new ResizeObserver(fitModes).observe(document.querySelector('.top'));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitModes);
 
-let toastT, dismissCurrentToast;
+let toastT, dismissCurrentToast, dismissNotesRefreshed;
 function toast(msg, action, duration = action ? 6000 : 2200) {
   const t = $('#toast');
   t.innerHTML = esc(window.withoutFinalPeriod(msg)) + (action ? ` <button class="toast-act" type="button">${esc(action.label)}</button>` : '');
@@ -11123,6 +11479,11 @@ function setListContent(html) {
     const path = row.dataset.linkThumbnail;
     setLinkThumbnail(row, path ? localImages[path] || path : null, cardMediaForNote(row.dataset.id));
   }
+  for (const row of list.querySelectorAll('.note-row[data-note-cover]')) {
+    const n = S.notes.get(row.dataset.id);
+    const cover = displayCover(n?.cover);
+    if (cover) row.append(noteCoverFrame({variant: 'thumb', cover, prepareImage: cardMediaForNote(n.id)}));
+  }
   if (backupInList) list.prepend(backup);
   if (focused === voice || (backupInList && backup.contains(focused))) focused.focus({ preventScroll: true });
   if (top) list.scrollTop = top;
@@ -11276,13 +11637,13 @@ function renderList() {
   const shown = list.length > S.listLimit + LIST_STEP / 4 ? list.slice(0, S.listLimit) : list;
   setListContent(prefix + shown.map(n => {
     const linkRow = standaloneLinkRow(n.body);
-    const thumbnail = linkRow?.thumbnail;
+    const thumbnail = linkRow?.thumbnail, cover = noteCoverConfig(n.cover);
     const badge = S.select ? '' : noteShareBadge(n);
     return (grouped && n.section !== prevSec ? (prevSec = n.section, `<button type="button" class="grp-h" data-grp="${esc(n.section)}" title="${tt('list.group.open', { section: esc(secPath(n.section)) })}"><span>${n.section === S.section ? '' : uiIcon('folder', 20, 'fico')}${esc(relPath(n.section))}</span><span class="n">${gcount.get(n.section)}</span></button>`) : '') + (S.renaming?.id === n.id ? renameForm(n.id) : `
     <div class="row-item${reorder ? ' can-drag' : ''}${S.select ? ' selecting' : ''}${S.select?.has(n.id) ? ' selected' : ''}${badge ? ' has-share' : ''}" data-id="${esc(n.id)}" data-sec="${esc(n.section)}">
       ${S.select ? `<span class="selbox" aria-hidden="true">${S.select.has(n.id) ? '✓' : ''}</span>` : ''}
       ${reorder ? `<span class="grip" data-grip="${esc(n.id)}" title="${tt('list.grip')}" aria-hidden="true">${uiIcon('grip', 16)}</span>` : ''}
-      <button class="item action-row note-row"${scAttr(n.section)} data-id="${esc(n.id)}"${thumbnail ? ` data-link-thumbnail="${esc(thumbnail)}"` : ''} aria-current="${!S.select && n.id === S.noteId}" ${S.select ? `aria-pressed="${S.select.has(n.id)}"` : ''} ${S.canWrite && !S.select && FINE && canEditIn(spaceOfNote(n)) ? 'draggable="true"' : ''}>
+      <button class="item action-row note-row${cover ? ' cover-note-row' : ''}"${scAttr(n.section)} data-id="${esc(n.id)}"${cover ? ` data-note-cover="${esc(coverKey(cover))}"` : ''}${thumbnail ? ` data-link-thumbnail="${esc(thumbnail)}"` : ''} aria-current="${!S.select && n.id === S.noteId}" ${S.select ? `aria-pressed="${S.select.has(n.id)}"` : ''} ${S.canWrite && !S.select && FINE && canEditIn(spaceOfNote(n)) ? 'draggable="true"' : ''}>
         <span class="t">${isPinned(n) ? `<span class="star" title="${tt('list.star')}">${uiIcon('star', 14)}</span>` : ''}${hl(noteTitle(n), terms)}</span>
         ${terms ? `<span class="snip">${snippet(n, terms)}</span>` : `<span class="tl-text">${linkRow?.summary ?? noteSummaryHtml(n.body)}</span>`}
         <span class="meta">${srsPill(n.id)}${learnBar(n)}${showSec && n.section !== S.section ? `<span class="pill" title="${esc(secPath(n.section))}">${esc(S.sections.get(n.section)?.title || '—')}</span>` : ''}${tagsMeta(n.tags)}${whenHtml(n)}</span>
@@ -11936,6 +12297,8 @@ function sanitizeBackup(d) {
     const c = Object.assign({}, n, { title: str(n.title, 500), body: str(n.body, 500000), tags: [...new Set((Array.isArray(n.tags) ? n.tags : typeof n.tags === 'string' ? n.tags.split(',') : []).map(t => normTagText(str(t, 200))).filter(Boolean))] });
     const exact = exactAnswerConfig(n.exactAnswer);
     if (exact) c.exactAnswer = exact; else delete c.exactAnswer;
+    const cover = noteCoverConfig(n.cover);
+    if (cover) c.cover = cover; else delete c.cover;
     if (typeof c.order !== 'number' || !isFinite(c.order)) c.order = 0;
     for (const k of ['created', 'updated']) if (!isoOk(c[k])) delete c[k];
     if (c.section !== '' && !(typeof c.section === 'string' && ids.has(c.section))) { c.section = RESTORED; lost = true; withoutSection++; }
@@ -11989,9 +12352,13 @@ function zipLinkKey(d, body) {
 function backupBodyKey(d, body) {
   return bodyKey(d.zip ? rewriteBackupFiles(body, url => d.fileHashes?.[url] ? 'enex:' + d.fileHashes[url] : url) : body);
 }
+function backupCoverKey(d, value) {
+  const cover = noteCoverConfig(value);
+  return cover ? {...cover, src: d.fileHashes?.[cover.src] || cover.src} : null;
+}
 function backupNoteKey(d, note) {
   return backupValueKey([note.title || '', backupBodyKey(d, note.body), d.guest || d.source === 'evernote' ? [] : zipLinkKey(d, note.body), note.section || '',
-    !!note.deleted, !!note.ref, note.tags || [], exactKey(note.exactAnswer), !!note.pinned, note.order ?? 0, note.orderTie || null]);
+    !!note.deleted, !!note.ref, note.tags || [], exactKey(note.exactAnswer), backupCoverKey(d, note.cover), !!note.pinned, note.order ?? 0, note.orderTie || null]);
 }
 function importDiff(d) {
   const notes = [], same = [], currentNotes = [], currentSections = [];
@@ -12071,6 +12438,7 @@ function importConfirmBody(d, X, head, conflicts) {
     if (!!c.site.pinned !== !!c.file.pinned) what.push(tt('imp.diff.pin'));
     if ((c.site.order ?? 0) !== (c.file.order ?? 0) || backupValueKey(c.site.orderTie || null) !== backupValueKey(c.file.orderTie || null)) what.push(tt('imp.diff.order'));
     if (exactKey(c.site.exactAnswer) !== exactKey(c.file.exactAnswer)) what.push(tt('ed.exact'));
+    if (backupValueKey(backupCoverKey(d, c.site.cover)) !== backupValueKey(backupCoverKey(d, c.file.cover))) what.push(tt('cover.title'));
     if ((c.site.section || '') !== (c.file.section || '')) what.push(tt('imp.diff.section'));
     if ((c.site.tags || []).join() !== (c.file.tags || []).join()) what.push(tt('imp.diff.tags'));
     if (!!c.site.ref !== !!c.file.ref) what.push(tt('imp.diff.train'));
@@ -12307,6 +12675,9 @@ function imgAndCardLinks(body) {
   return links;
 }
 const fileLinks = body => imgAndCardLinks(body).concat([...(body || '').matchAll(ATTACHMENT_LINKS)].map(m => m[2]).filter(fileAttachment));
+const noteFileLinks = note => [
+  ...fileLinks(typeof note?.body === 'string' ? note.body : ''), ...[noteCoverConfig(note?.cover)?.src].filter(Boolean),
+];
 const ownImg = u => window.NOTES_FLAVOR === 'public' ? /^\/api\/files\//.test(u) || !!voiceLink(u) || sharedSiteIcon(u) : ownGitHubImage(u);
 async function fetchImg(u) {
   if (voiceLink(u)) {
@@ -12411,7 +12782,7 @@ async function saveBackup(origin, cached = false) {
     const notes = [...S.notes.values(), ...S.trash.values()].filter(n => shared || !spaceOfNote(n));
     const ids = new Set(notes.map(note => note.id));
     const srs = Object.fromEntries([...S.srs].filter(([id]) => ids.has(baseId(id))));
-    const links = [...new Set(notes.flatMap(n => fileLinks(n.body)))];
+    const links = [...new Set(notes.flatMap(noteFileLinks))];
     if (!guestOn() && links.some(url => /^uploading-/.test(url))) B.local = true;
     const owned = links.filter(url => ownImg(url) || /^uploading-/.test(url));
     const images = {}, files = [], used = new Set(), missing = [];
@@ -12477,7 +12848,7 @@ async function zipToBackup(file) {
   const dir = jn.slice(0, -'notes.json'.length), d = JSON.parse(new TextDecoder().decode(z.get(jn)));
   if (d.format !== 'android-notes' || !Array.isArray(d.notes) || !Array.isArray(d.sections)) throw new Error('format');
   const map = d.images || {}, images = Object.create(null), key = Object.create(null), archive = Object.create(null);
-  const linked = new Set(d.notes.flatMap(n => fileLinks(n?.body && typeof n.body === 'string' ? n.body : '')));
+  const linked = new Set(d.notes.flatMap(noteFileLinks));
   const urls = Object.keys(map).filter(u => linked.has(u));
   const missing = new Set((Array.isArray(d.missingFiles) ? d.missingFiles : []).filter(u => typeof u === 'string' && linked.has(u)));
   d.imgTotal = urls.length; d.attachmentTotal = urls.filter(fileAttachment).length;
@@ -12498,7 +12869,7 @@ async function zipToBackup(file) {
       ? personalBackupId(n.id) : null;
     const id = copyId || n?.id;
     const current = S.notes.get(id) || S.trash.get(id);
-    if (current) for (const u of fileLinks(current.body)) candidates.add(u);
+    if (current) for (const u of noteFileLinks(current)) candidates.add(u);
   }
   const mine = window.NOTES_OWN_FILES && candidates.size ? await window.NOTES_OWN_FILES(candidates).catch(() => new Set()) : null;
   d.availableFiles = new Set();
@@ -12513,7 +12884,7 @@ async function zipToBackup(file) {
   d.images = images; d.fileHashes = key; d.archiveHashes = archive; d.zip = true;
   d.missingArchiveFiles = missing;
   d.missing = [...missing].map(u => (typeof map[u] === 'string' ? map[u].split('/').pop() : u.split('/').pop()) || u);
-  d.missingNotes = d.notes.filter(n => typeof n?.body === 'string' && fileLinks(n.body).some(u => missing.has(u)))
+  d.missingNotes = d.notes.filter(n => typeof n?.body === 'string' && noteFileLinks(n).some(u => missing.has(u)))
     .map(n => typeof n.title === 'string' && n.title || tt('note.untitled'));
   d.originalBodies = new Map();
   for (const n of d.notes) {
@@ -13318,7 +13689,7 @@ async function importRun(d, X, mode, say, opts = {}) {
     for (const n of d.notes) {
       if (writing.has(n.id)) continue;
       const existing = S.notes.get(n.id) || S.trash.get(n.id);
-      if (existing) for (const path of imgAndCardLinks(existing.body)) retainedImages.add(path);
+      if (existing) for (const path of noteFileLinks(existing).filter(path => !fileAttachment(path))) retainedImages.add(path);
     }
   }
   const fromEn = d.source === 'evernote', repairs = uploadReady() ? d.repairs || [] : [];
@@ -13327,7 +13698,7 @@ async function importRun(d, X, mode, say, opts = {}) {
   if (d.zip) for (const note of d.notes) {
     const current = S.notes.get(note.id) || S.trash.get(note.id);
     if (!current || writing.has(note.id) || !own(spaceOfNote(current))) continue;
-    const missing = new Set(fileLinks(current.body).filter(u => d.archiveHashes?.[u] && !d.availableFiles?.has(u)));
+    const missing = new Set(noteFileLinks(current).filter(u => d.archiveHashes?.[u] && !d.availableFiles?.has(u)));
     if (missing.size) zipRepairs.set(note.id, missing);
   }
   if (safe) {
@@ -13340,7 +13711,11 @@ async function importRun(d, X, mode, say, opts = {}) {
   }
   const referenced = new Set(repairs.flatMap(repair => [...repair.hashes]));
   for (const missing of zipRepairs.values()) for (const url of missing) referenced.add(d.archiveHashes[url]);
-  for (const n of notes) for (const [, hash] of n.body.matchAll(/enex:([0-9a-f]{32})/g)) referenced.add(hash);
+  for (const n of notes) {
+    for (const [, hash] of n.body.matchAll(/enex:([0-9a-f]{32})/g)) referenced.add(hash);
+    const coverHash = d.archiveHashes?.[n.cover?.src];
+    if (coverHash) referenced.add(coverHash);
+  }
   const need = Object.keys(imgs).filter(h => referenced.has(h) ||
     (/^img\/[^/]+$/.test(imgs[h].orig || '') && retainedImages.has(imgs[h].orig)));
   let upOk = 0, upFail = 0, upLater = 0;
@@ -13390,6 +13765,7 @@ async function importRun(d, X, mode, say, opts = {}) {
       for (const note of notes) {
         const original = d.originalBodies.get(note.id);
         if (typeof original === 'string') note.body = rewriteBackupFiles(original.slice(0, 500000), path => url[d.archiveHashes[path]] || path);
+        if (note.cover && url[d.archiveHashes[note.cover.src]]) note.cover = {...note.cover, src: url[d.archiveHashes[note.cover.src]]};
       }
     } else for (const n of notes) n.body = n.body.replace(ENEX_IMAGE, (all, alt, h) => {
       if (url[h]) return `![${alt}](${url[h]})`;
@@ -13448,7 +13824,11 @@ async function importRun(d, X, mode, say, opts = {}) {
       const path = 'notes/' + id, expected = accepted.get(path);
       if (!expected) return;
       const body = rewriteBackupFiles(expected.body, original => missing.has(original) && url[d.archiveHashes[original]] || original);
-      if (body !== expected.body) await writeImport(path, {...expected, body, updated: new Date().toISOString()});
+      const cover = expected.cover;
+      const coverSrc = missing.has(cover?.src) && url[d.archiveHashes[cover.src]];
+      if (body !== expected.body || coverSrc) await writeImport(path, {
+        ...expected, body, ...(coverSrc ? {cover: {...cover, src: coverSrc}} : {}), updated: new Date().toISOString(),
+      });
     }, ([id]) => 'notes/' + id);
     let repaired = 0;
     await inChunks(repairs, async repair => {
@@ -16750,7 +17130,8 @@ function renderTrashed(box, n) {
     ${S.canWrite ? `<div class="trash-banner"><span>${tt('trash.banner', { n: daysLeft(n) })}${n.deletedBy && spaceOfNote(n) ? '. ' + tt('trash.banner.by', { name: esc(personName(n.deletedBy) || tt('trash.member')) }) : ''}</span>${trashNoteBusy(n.id)
       ? `<span role="status">${tt('trash.working')}</span>`
       : (canEditIn(spaceOfNote(n)) ? '<button class="btn primary" id="tr-restore">' + tt('trash.restore') + '</button>' : '') + (canPurge(n) ? '<button class="btn danger" id="tr-purge">' + tt('trash.purge') + '</button>' : '')}</div>` : ''}
-    <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body, n.id) : `<p class="hint">${tt('note.empty')}</p>`}</div>`;
+    <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body, n.id, n.title) : `<p class="hint">${tt('note.empty')}</p>`}</div>`;
+  insertNoteCover(box.querySelector('.note-heading'), n);
   enhance($('#md'), null);
   addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
   $('#back').onclick = () => S.headingVisit ? backFromHeading() : returnFromNote(n.id);
@@ -17076,7 +17457,7 @@ function renderReader(scrollTop) {
   const srsLine = n.ref ? '' : multi ? (cs => cs.length ? `<span class="hint">${tt('reader.srs', { seen: cs.reduce((a, x) => a + (x.seen || 0), 0), lapses: cs.reduce((a, x) => a + (x.lapses || 0), 0), next: (d => d <= today() ? tt('ivl.today') : d.split('-').reverse().join('.'))(cs.map(x => x.due).sort()[0]) })}</span>` : '')(cards.map(c => S.srs.get(c)).filter(x => x && x.introduced && x.due))
     : s && s.introduced ? `<span class="hint">${tt('reader.srs', { seen: s.seen || 0, lapses: s.lapses || 0, next: s.due <= today() ? tt('ivl.today') : s.due.split('-').reverse().join('.') })}</span>` : '';
   box.innerHTML = `
-    <div class="mbar"${scAttr(S.section)}>${readerBackButton()}<span class="mnav"><button class="btn icon-btn" type="button" id="prev-note" aria-label="${tt('reader.prev')}" ${nbr.prev ? '' : 'disabled'}>${CH_L}</button><span class="mpos">${nbr.pos}</span><button class="btn icon-btn" type="button" id="next-note" aria-label="${tt('reader.next')}" ${nbr.next ? '' : 'disabled'}>${CH_R}</button></span></div>
+    <div class="mbar${clipOriginal ? ' clip-original-back' : ''}"${scAttr(S.section)}>${readerBackButton()}<span class="mnav"${clipOriginal ? ' hidden' : ''}><button class="btn icon-btn" type="button" id="prev-note" aria-label="${tt('reader.prev')}" ${nbr.prev ? '' : 'disabled'}>${CH_L}</button><span class="mpos">${nbr.pos}</span><button class="btn icon-btn" type="button" id="next-note" aria-label="${tt('reader.next')}" ${nbr.next ? '' : 'disabled'}>${CH_R}</button></span></div>
     ${window.NOTES_GUEST_DIRECT_NOTE ? '<div class="backup-bar" id="guest-reader-bar" role="status" hidden></div>' : ''}
     <div class="note-head"${scAttr(n.section)}>
     <div class="eyebrow"><button class="sec-link" id="sec-link" title="${tt('list.goto.title')}">${esc(secPath(n.section))}</button>${S.linkBack && S.notes.has(S.linkBack) ? `<button class="link-back" id="link-back" title="${tt('reader.linkback')}">← ${esc(S.notes.get(S.linkBack).title.slice(0, 40))}</button>` : ''}</div>
@@ -17088,7 +17469,8 @@ function renderReader(scrollTop) {
     </div>
     ${trainable(n) || canEdit ? `<div class="r-cta">${trainable(n) ? `<button class="btn primary" id="drill">${tt('reader.drill')}</button>` : ''}${canEdit ? `<button class="btn" id="edit" title="${tt('note.edit')}" aria-label="${tt('note.edit')}"><span class="edit-t">${tt('note.edit')}</span><span class="edit-i" aria-hidden="true">${uiIcon('edit')}</span></button>` : ''}</div>` : ''}
     ${canEdit && getDraft(n.id) && draftDiffers(n.id, getDraft(n.id)) ? `<div class="draft-note"><span>${tt('draft.has', { time: hhmm(getDraft(n.id).ts) })}</span><button class="btn primary" id="dr-cont">${tt('draft.continue')}</button></div>` : ''}
-    <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body, n.id) : exactAnswerHtml(n.exactAnswer) || `<p class="hint">${tt('reader.noanswer')}</p>`}</div>`;
+    <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body, n.id, n.title) : exactAnswerHtml(n.exactAnswer) || `<p class="hint">${tt('reader.noanswer')}</p>`}</div>`;
+  insertNoteCover(box.querySelector('.note-heading'), n);
   renderNoteSyncLabel();
   if ($('#note-history-open')) $('#note-history-open').onclick = event => openHistory(n.id, event.currentTarget);
   if ($('#push-reminder-open')) $('#push-reminder-open').onclick = event => openReminder(n, event.currentTarget);
@@ -17151,7 +17533,7 @@ function renderReader(scrollTop) {
     $('#dr-cont') && ($('#dr-cont').onclick = () => startEdit(n.id, readerAnchor(), true));
   }
   if (S.slide) { const dcl = S.slide === 'next' ? 'slide-in-next' : 'slide-in-prev'; S.slide = null; box.classList.remove('slide-in-next', 'slide-in-prev'); void box.offsetWidth; box.classList.add(dcl); }
-  $('#back').onclick = () => S.headingVisit ? backFromHeading() : returnFromNote(n.id);
+  $('#back').onclick = () => clipOriginal ? returnToClipDraft() : S.headingVisit ? backFromHeading() : returnFromNote(n.id);
   $('#sec-link').onclick = () => gotoInSection(n.id);
   S.nbr = nbr;
   $('#prev-note').onclick = () => S.notes.has(nbr.prev) && openNote(nbr.prev, 'prev');
@@ -17629,7 +18011,8 @@ function dropDraft(id) {
 }
 function draftDiffers(id, d) {
   const n = id ? S.notes.get(id) : null;
-  if (!n) return !!(d.title || d.body || d.exactAnswer);
+  if (!n) return !!(d.title || d.body || d.exactAnswer || d.cover);
+  if (Object.hasOwn(d, 'cover') && coverKey(d.cover) !== coverKey(n.cover)) return true;
   return d.title !== n.title || d.body !== (n.body || '') || d.section !== n.section || (d.tags || []).join(' ') !== (n.tags || []).join(' ') || !!d.ref !== !!n.ref || (Object.hasOwn(d, 'exactAnswer') && exactKey(d.exactAnswer) !== exactKey(n.exactAnswer));
 }
 function templateUntouched(editor) {
@@ -17640,14 +18023,15 @@ function templateUntouched(editor) {
   const tags = value => JSON.stringify(editorTags(value.join(' ')));
   return title(draft.title) === title(seed.title) && body(draft.body) === body(seed.body) &&
     draft.section === seed.section && tags(draft.tags) === tags(seed.tags) &&
-    !!draft.ref === !!seed.ref && exactKey(draft.exactAnswer) === exactKey(seed.exactAnswer);
+    !!draft.ref === !!seed.ref && exactKey(draft.exactAnswer) === exactKey(seed.exactAnswer) && coverKey(draft.cover) === coverKey(seed.cover);
 }
 const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exactAnswer') ? draft.exactAnswer : note?.exactAnswer);
 function applyEditorDraft(editor, draft, note) {
   const section = typeof draft.section === 'string' && (editor.restoredDraft || !draft.section || S.sections.has(draft.section))
     ? draft.section : editor.draft.section;
   Object.assign(editor.draft, { title: draft.title, section,
-    tags: draft.tags || [], ref: !!draft.ref, body: draft.body, exactAnswer: draftExact(draft, note) });
+    tags: draft.tags || [], ref: !!draft.ref, body: draft.body, exactAnswer: draftExact(draft, note),
+    cover: noteCoverConfig(Object.hasOwn(draft, 'cover') ? draft.cover : note?.cover) });
   if (!editor.id && draft.templateId) {
     editor.fromTemplate = true;
     editor.templateId = draft.templateId;
@@ -17668,7 +18052,7 @@ window.NOTES_STOP_DRAFT_CAPTURE = () => {
   try { sessionStorage.removeItem(reloadDraftStorage); } catch {}
 };
 const ordinaryNewDraft = E => !E.id && !E.clipId && !E.dailyId && !E.fromTemplate && !E.fromFile && !E.cardSections;
-const draftEditorValue = d => JSON.stringify([d.title, d.section, d.tags, !!d.ref, d.body, exactKey(d.exactAnswer)]);
+const draftEditorValue = d => JSON.stringify([d.title, d.section, d.tags, !!d.ref, d.body, exactKey(d.exactAnswer), coverKey(d.cover)]);
 function saveDraft(E) {
   if (draftCaptureStopped) return false;
   const d = E.draft;
@@ -17690,7 +18074,7 @@ function saveDraft(E) {
   const next = {
     dailySeed: E.dailySeed, title: d.title, section: d.section, tags: d.tags, ref: d.ref, body: d.body,
     trainingCard: E.cardSections ? true : undefined, cardSource: E.cardSource, returnToTraining: E.returnToTraining,
-    exactAnswer: d.exactAnswer, templateId: E.templateId, templateSource: E.templateSource, templateSeed: E.templateSeed,
+    cover: d.cover, exactAnswer: d.exactAnswer, templateId: E.templateId, templateSource: E.templateSource, templateSeed: E.templateSeed,
     uid: S.uid || '', recoveryBase: protectedWrite ? E.base : undefined,
   };
   const saved = store.set(storageKey, {...next, ts: Date.now()});
@@ -17726,6 +18110,7 @@ function dropEditorDraft(E) {
 // недавние, выбранный раздел; вид (тема) и прочее про устройство — остаются
 window.NOTES_LOCAL_CLEAR = function (keepNoteWrites) {
   window.NOTES_STOP_DRAFT_CAPTURE();
+  clipOriginal = clipIndex = null;
   setDebugNotice();
   clearTraining();
   clearTimeout(voiceRetry);
@@ -18167,6 +18552,7 @@ function liveApply(E, res, req) {
     const a = ti.selectionStart, b = ti.selectionEnd, direction = ti.selectionDirection;
     ti.value = out.title;
     fitNoteHeading(ti);
+    updateEditorLinkTitle(E.linkCardView, out.title);
     if (document.activeElement === ti) ti.setSelectionRange(...liveSelectionOffsets(liveSelectionDiff(before.title, out.title, L.c.selection.title), a, b), direction);
   }
   if (out.body !== before.body) liveSetBody(E, before.body, out.body, null, L.c.selection.body);
@@ -19020,7 +19406,7 @@ function dailyUntouched(E) {
   if (!E.dailyId || E.id) return false;
   const {draft, dailySeed} = E;
   return draft.title.trim() === dailySeed.title && draft.body.trim() === dailySeed.body.trim() &&
-    !draft.ref && !draft.exactAnswer && draft.tags.join(' ') === (dailySeed.tags || []).join(' ');
+    !draft.ref && !draft.exactAnswer && !draft.cover && draft.tags.join(' ') === (dailySeed.tags || []).join(' ');
 }
 function openTemplates(anchor, resume, protectedKey, returnToNote) {
   if (!templatesShown()) return;
@@ -19449,7 +19835,7 @@ function startEdit(id, anchor, restore, overlay) {
   if (S.editing?.saving) return;
   const n = S.notes.get(id);
   if (roRefuse(spaceOfNote(n))) return;   // общий раздел: читатель не правит
-  S.editing = { id, draft: { title: n.title, section: n.section, tags: [...(n.tags || [])], ref: !!n.ref, body: n.body || '', exactAnswer: exactAnswerConfig(n.exactAnswer) }, tab: editorTab(), confirmDel: false, anchor: anchor || null, matchAnchor: !overlay && id === S.noteId ? readerSearchAnchor() : null, overlay: !!overlay, focusBody: !!overlay,
+  S.editing = { id, draft: { title: n.title, section: n.section, tags: [...(n.tags || [])], ref: !!n.ref, body: n.body || '', exactAnswer: exactAnswerConfig(n.exactAnswer), cover: noteCoverConfig(n.cover) }, tab: editorTab(), confirmDel: false, anchor: anchor || null, matchAnchor: !overlay && id === S.noteId ? readerSearchAnchor() : null, overlay: !!overlay, focusBody: !!overlay,
     base: editBase(n) };   // какой заметка была, когда открыли редактор: пока правишь, её могут изменить на другом устройстве (mergeEdit)
   if (liveFor(n)) { liveStart(S.editing, n); renderReader(!anchor); return; }   // общая заметка: живая правка, без черновиков
   const dr = getDraft(id);
@@ -19568,7 +19954,7 @@ function editorBodyHtml(E) {
         <div class="ed-panes ${E.tab === 'split' ? 'split' : ''}">
           ${E.tab !== 'prev' ? `<textarea id="ed-body" spellcheck="true" aria-labelledby="ed-content-label">
 ${esc(d.body)}</textarea>` : ''}
-          ${E.tab !== 'edit' ? `<div class="preview md visual" id="ed-prev" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-labelledby="ed-content-label">${renderMd(d.body, E.id)}</div>` : ''}
+          ${E.tab !== 'edit' ? `<div class="preview md visual" id="ed-prev" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-labelledby="ed-content-label">${renderMd(d.body, E.id, d.title)}</div>` : ''}
         </div>`;
 }
 function focusEditorModeControl(box) {
@@ -19586,8 +19972,24 @@ function prepareEditorLinkCards(vis) {
       replaceEditorLinkCard(card, editorLinkCard(token, editorLinkJobOptions(job)));
     }
   }
+  updateEditorLinkTitle(vis);
   const last = vis.lastElementChild;
   if (last?.matches('.link-card[data-card-markdown]')) editorParagraphAfterCard(last);
+}
+function updateEditorLinkTitle(vis, title = $('#ed-title')?.value) {
+  if (!vis || title === undefined) return;
+  const rows = [...vis.querySelectorAll('[data-link-title-context]')].filter(row => {
+    const repository = row.dataset.linkTitleContext;
+    const hidden = row.classList.contains('link-description')
+      ? titleRepeatsRepositoryDescription(title, repository, row.textContent) : titleMentionsRepository(title, repository);
+    return row.hidden !== hidden;
+  });
+  if (!rows.length) return;
+  const scrollTop = vis.scrollTop;
+  keepScroll(() => {
+    for (const row of rows) row.hidden = !row.hidden;
+    vis.scrollTop = scrollTop;
+  });
 }
 function canLoadEditorLinkPreview() {
   return !!window.NOTES_LINK_PREVIEW && !!S.uid && !guestOn();
@@ -19595,7 +19997,8 @@ function canLoadEditorLinkPreview() {
 function editorLinkCard(token, options) {
   const failedInitial = !options && token.data.needsPreview && token.data.view !== 'url' && canLoadEditorLinkPreview();
   const card = noteLinkCardElement(token, () => {}, {
-    ...(failedInitial ? {state: 'error', onRetry: () => {}} : options), prepareImage: cardMediaForNote(S.editing?.id),
+    ...(failedInitial ? {state: 'error', onRetry: () => {}} : options),
+    prepareImage: cardMediaForNote(S.editing?.id), noteTitle: $('#ed-title')?.value ?? S.editing?.draft.title, trackNoteTitle: true,
   });
   if (options?.state) card.dataset.linkRefresh = options.state;
   const retry = card.querySelector('.link-retry');
@@ -19783,8 +20186,9 @@ async function refreshEditorLinkCard(vis, token) {
   } finally { job.finish(); }
 }
 function loadedLinkMarkdown(token, preview) {
+  preview = normalizedLinkPreview(token.url, preview);
   return linkCardMarkdown(token.url, preview.title, {
-    ...token.data, needsPreview: false, site: preview.site, description: preview.description,
+    ...token.data, needsPreview: false, site: preview.site, description: preview.description, source: preview.source,
   }, token.data.id);
 }
 function openEditorLinkActions(vis, card) {
@@ -19820,14 +20224,17 @@ function openEditorLinkActions(vis, card) {
   }, {once: true});
   dialog.showModal();
 }
-function previewPasteUrl(clipboard) {
-  if (!canLoadEditorLinkPreview() || clipboard?.files.length) return '';
+function browserOnlyLinkPreview(url) {
+  return /(?:^|\.)ikea\.com\.?$/i.test(url.hostname);
+}
+function editorPasteLinkUrl(clipboard) {
+  if (!canLoadEditorLinkPreview() || clipboard?.files.length) return null;
   const address = pastedUrl(clipboard);
-  if (!/^https?:\/\//i.test(address) || address.length > 2048) return '';
+  if (!/^https?:\/\//i.test(address) || address.length > 2048) return null;
   try {
     const url = new URL(address);
-    return url.username || url.password ? '' : url.href;
-  } catch { return ''; }
+    return url.username || url.password ? null : url;
+  } catch { return null; }
 }
 function pastedLinkMarkdown(url, view) {
   return linkCardMarkdown(url, url, {view, standalone: false, needsPreview: true});
@@ -19925,6 +20332,7 @@ async function loadMarkdownLinkMedia(field, token, image, icon) {
   const show = state => {
     problem = state;
     status.replaceChildren(linkCard({url: token.url, title: token.title, description: token.data.description,
+      metadata: linkCardContext(token, token.title),
       image: linkThumbnailPath(token.data.thumbnail), favicon: linkCardFilePath('favicon', token.data.favicon),
       compact: true, state, onRetry: state === 'image-loading' ? undefined : retry}));
   };
@@ -20203,7 +20611,7 @@ function wireSavedSiteLinks(box, E, vis, field) {
     surface.addEventListener('beforeinput', beforeEdit);
     surface.addEventListener('input', removeIfStale);
     try {
-      const preview = await window.NOTES_LINK_PREVIEW(saved.url);
+      const preview = normalizedLinkPreview(saved.url, await window.NOTES_LINK_PREVIEW(saved.url));
       if (panel.isConnected && current()) changeLabel(saved, preview.title || saved.label || saved.url);
       remove();
     } catch {
@@ -20246,8 +20654,9 @@ function wireSavedSiteLinks(box, E, vis, field) {
     if (!target || dialog?.open || !stillCurrent(target)) return;
     const saved = target;
     let action;
+    const canChooseFormat = saved.card || !browserOnlyLinkPreview(new URL(saved.url));
     const sheet = dialog = linkActionDialog({current: saved.card?.data.view ?? (saved.label === saved.url ? 'url' : undefined),
-      onSelect: view => { action = view; },
+      onSelect: canChooseFormat ? view => { action = view; } : undefined,
       onOpen: () => window.open(saved.url, '_blank', 'noopener,noreferrer'),
       onCopy: async () => toast(await copyText(saved.url) ? tt('share.copied') : tt('linkCard.copyFailed')),
     });
@@ -20315,7 +20724,7 @@ document.addEventListener('scroll', positionSavedLinkMenu, {capture: true, passi
 window.addEventListener('resize', positionSavedLinkMenu, {passive: true});
 window.visualViewport?.addEventListener('resize', positionSavedLinkMenu, {passive: true});
 
-function focusClipComment(E, ta, vis) {
+function focusClipComment(E, ta, vis, focus = true) {
   if (!E.clipId) return false;
   const card = noteLinkCardExtension.tokenizer(E.draft.body);
   if (card?.data.id !== E.clipId) return false;
@@ -20323,15 +20732,13 @@ function focusClipComment(E, ta, vis) {
   if (!rest.startsWith(tt('clip.date', {date: ''}).trimEnd())) return false;
   if (ta && E.tab === 'edit') {
     ta.value = card.raw + '\n\n\n\n' + rest;
-    focusEditorField(ta);
-    ta.setSelectionRange(card.raw.length + 2, card.raw.length + 2);
+    if (focus) { focusEditorField(ta); ta.setSelectionRange(card.raw.length + 2, card.raw.length + 2); }
   } else if (vis?.firstElementChild?.matches('.link-card[data-card-markdown]')) {
     const line = document.createElement('p');
     line.dataset.clipComment = tt('linkCard.comment');
     line.append(document.createElement('br'));
     vis.firstElementChild.after(line);
-    focusEditorField(vis);
-    caretAfter(line, 0);
+    if (focus) { focusEditorField(vis); caretAfter(line, 0); }
     visHist(vis).stack[0].html = vis.innerHTML;
   } else return false;
   return true;
@@ -20362,7 +20769,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     const sides = offsets && visRangeSides(range);
     const backward = offsets && !range.collapsed && (selection.anchorNode !== range.startContainer || selection.anchorOffset !== range.startOffset);
     const previous = offsets && vis.textContent;
-    vis.innerHTML = renderMd(d.body, E.id);
+    vis.innerHTML = renderMd(d.body, E.id, d.title);
     enhance(vis);
     if (offsets) {
       const mapped = visRangeFromOffsets(vis, liveSelectionOffsets(liveSelectionDiff(previous, vis.textContent), ...offsets), sides);
@@ -20463,7 +20870,8 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     });
     ta.addEventListener('paste', e => {
       const url = pastedUrl(e.clipboardData), a0 = ta.selectionStart, a1 = ta.selectionEnd, sel = ta.value.slice(a0, a1);
-      const address = !E.template && previewPasteUrl(e.clipboardData);
+      const pastedLink = !E.template && editorPasteLinkUrl(e.clipboardData);
+      const address = pastedLink && !browserOnlyLinkPreview(pastedLink) && pastedLink.href;
       const start = a0 ? ta.value.lastIndexOf('\n', a0 - 1) + 1 : 0;
       const nextLine = ta.value.indexOf('\n', a1);
       const end = nextLine < 0 ? ta.value.length : nextLine;
@@ -20809,14 +21217,15 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
         range.insertNode(node); caretAfter(node, node.length);
         vis.dispatchEvent(new Event('input', {bubbles: true})); return;
       }
-      const address = !E.template && previewPasteUrl(e.clipboardData);
+      const pastedLink = !E.template && editorPasteLinkUrl(e.clipboardData);
       const selection = getSelection();
-      if (address && selection.isCollapsed && selection.rangeCount) {
+      if (pastedLink && selection.isCollapsed && selection.rangeCount) {
         const range = selection.getRangeAt(0);
         const block = closestIn(vis, 'p,div,li,td,th,blockquote,pre,h1,h2,h3,h4,h5,h6');
         const emptyLine = block?.parentElement === vis && block.matches('p,div:not(.link-card)') &&
           !block.textContent.trim() && !block.querySelector(':not(br)');
         if (emptyLine || (!vis.textContent.trim() && !vis.querySelector(':not(p,br)'))) {
+          const address = pastedLink.href;
           const line = emptyLine ? block : document.createElement('p');
           if (line !== block) visPlacePara(vis, range, line);
           const link = document.createElement('a');
@@ -20826,6 +21235,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
           caretAfter(line, 1);
           vis.dispatchEvent(new Event('input', {bubbles: true}));
           histRecord(vis);
+          if (browserOnlyLinkPreview(pastedLink)) return;
           showOffer(vis, line, view => {
             if (!vis.contains(line) || line.firstChild !== link || line.childNodes.length !== 1) return;
             histRecord(vis);
@@ -21077,6 +21487,333 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
 
 const notepadIntro = document.getElementById('notepad-intro');
 const notepadHeading = notepadIntro?.querySelector('h1');
+function wireCoverEditor(editor, region) {
+  const button = region.querySelector('button');
+  const preview = noteCoverFrame({});
+  region.prepend(preview);
+  const draw = editor.drawCover = () => {
+    const cover = displayCover(editor.draft.cover);
+    const saved = S.notes.get(editor.id)?.cover?.src;
+    setNoteCover(preview, cover, saved === editor.draft.cover?.src ? cardMediaForNote(editor.id) : undefined);
+    button.innerHTML = uiIcon('image') + tt(editor.draft.cover ? 'cover.title' : 'cover.add');
+  };
+  draw();
+  button.onclick = () => {
+    if (editor.saving || S.editing !== editor || editor.revoked) return;
+    editor.sync?.();
+    const sheet = document.createElement('dialog');
+    sheet.className = 'library-ui choice-sheet cover-sheet';
+    sheet.setAttribute('aria-labelledby', 'cover-heading');
+    sheet.innerHTML = `<header class="flow-head">${flowButton('back', 'data-cover-back')}
+      <h2 class="flow-title" id="cover-heading"></h2>${flowButton('close')}</header>
+      <div class="cover-sheet-content"></div><p class="state-panel" role="status" hidden></p>`;
+    const content = sheet.querySelector('.cover-sheet-content'), status = sheet.querySelector('[role=status]');
+    const back = sheet.querySelector('[data-cover-back]'), close = sheet.querySelector('.flow-close');
+    let file, objectUrl, busy = false, suspended = false, drawId = 0, releaseCrop;
+    const current = () => sheet.open && S.editing === editor && !editor.revoked;
+    const complete = cover => {
+      if (!current()) return;
+      editor.draft.cover = cover;
+      saveDraft(editor);
+      editor.drawCover?.();
+      sheet.close();
+    };
+    const cleanup = () => {
+      releaseCrop?.();
+      releaseCrop = null;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = file = editor.coverCrop = null;
+    };
+    const dispose = () => {
+      cleanup(); sheet.remove();
+      guardCheck();
+      if (S.editing !== editor || editor.revoked) return;
+      (region.isConnected ? button : $('#ed-cover button'))?.focus({preventScroll: true});
+    };
+    const suspend = () => {
+      suspended = true;
+      sheet.close();
+    };
+    const reopen = anchor => {
+      if (S.editing !== editor || editor.revoked) { dispose(); return; }
+      suspended = false;
+      sheet.showModal();
+      guardCheck();
+      anchor.focus({preventScroll: true});
+    };
+    const manageQuota = async anchor => {
+      if (sheet.open) suspend();
+      if (await openQuotaManagement('bytes')) dispose();
+      else reopen(anchor);
+    };
+    const quotaPlan = (anchor, hint) => {
+      if (!current()) return;
+      suspend();
+      const resume = () => reopen(anchor);
+      if (!showPlanDialog('bytes', null, {hint, origin: button, resume, onDismiss: resume, onManage: () => manageQuota(anchor)})) resume();
+    };
+    const actions = (label, command, style = 'action-row', parent = content, icon) => {
+      const action = document.createElement('button');
+      action.type = 'button'; action.className = style; action.textContent = tt(label);
+      if (icon) action.insertAdjacentHTML('afterbegin', uiIcon(icon));
+      action.onclick = command;
+      parent.append(action);
+      return action;
+    };
+    function screen(heading, previous) {
+      releaseCrop?.();
+      releaseCrop = null;
+      drawId++;
+      sheet.querySelector('h2').textContent = tt(heading);
+      status.hidden = true;
+      back.hidden = !previous;
+      back.onclick = previous;
+      content.replaceChildren();
+    }
+    const error = label => { status.textContent = tt(label); status.hidden = false; };
+    const choose = () => {
+      cleanup();
+      screen(editor.draft.cover ? 'cover.replace.title' : 'cover.choose', editor.draft.cover && manage);
+      const input = document.createElement('input');
+      input.type = 'file'; input.accept = 'image/*'; input.hidden = true;
+      const githubHint = document.createElement('p');
+      githubHint.className = 'form-feedback'; githubHint.id = 'cover-github-hint'; githubHint.hidden = true;
+      githubHint.setAttribute('role', 'status');
+      const browse = actions('cover.file', () => {
+        if (!uploadReady()) {
+          githubHint.hidden = false;
+          githubHint.textContent = tt('cover.github');
+          browse.setAttribute('aria-describedby', githubHint.id);
+          return;
+        }
+        githubHint.hidden = true;
+        browse.removeAttribute('aria-describedby');
+        if (!showImageQuotaWarning(browse, action => {
+          if (!current()) return;
+          if (action === 'pro') quotaPlan(browse);
+          else void manageQuota(browse);
+        })) input.click();
+      }, 'btn primary', content, 'folder');
+      input.onchange = async () => {
+        const selected = input.files[0];
+        input.value = '';
+        if (!selected) return;
+        const why = imgReject(selected, imgType(selected));
+        if (why) { status.textContent = tt('img.failed', {why}); status.hidden = false; return; }
+        const src = URL.createObjectURL(selected), id = ++drawId;
+        const image = new Image(); image.src = src;
+        try {
+          await image.decode();
+          if (!current() || drawId !== id) { URL.revokeObjectURL(src); return; }
+          file = selected; objectUrl = src;
+          crop({src, x: 50, y: 50, scale: 100}, choose);
+        } catch {
+          URL.revokeObjectURL(src);
+          if (current() && drawId === id) error('img.broken');
+        }
+      };
+      content.append(githubHint, input);
+      const paths = new Set();
+      if (window.marked) marked.walkTokens(marked.lexer(editor.draft.body), token => {
+        if (paths.size < 100 && token.type === 'image' && displayCover({src: token.href})) paths.add(token.href);
+      });
+      if (paths.size) {
+        const gallery = document.createElement('div'); gallery.className = 'action-list cover-attachments';
+        const title = document.createElement('p'); title.className = 'hint'; title.textContent = tt('cover.attachments');
+        content.append(title, gallery);
+        for (const [i, src] of [...paths].entries()) {
+          const value = {src, x: 50, y: 50, scale: 100};
+          const frame = noteCoverFrame({variant: 'thumb', cover: displayCover(value)});
+          const image = frame.querySelector('img');
+          if (!image) continue;
+          const item = document.createElement('button');
+          item.className = 'action-row'; item.type = 'button';
+          item.append(frame, tt('cover.attachment', {n: i + 1}));
+          item.onclick = async () => {
+            const id = drawId;
+            try { await image.decode(); } catch { return; }
+            if (current() && drawId === id) crop(value, choose);
+          };
+          image.addEventListener('error', () => {
+            item.remove();
+            if (!gallery.childElementCount) title.hidden = true;
+          });
+          gallery.append(item);
+        }
+      }
+      browse.focus();
+    };
+    const manage = () => {
+      cleanup();
+      screen('cover.title');
+      actions('cover.crop', () => crop(noteCoverConfig(editor.draft.cover), manage), 'action-row', content, 'image').focus();
+      actions('cover.replace', choose, 'action-row', content, 'folder');
+      actions('cover.remove', () => complete(null), 'action-row', content, 'trash');
+    };
+    function crop(value, previous) {
+      if (!value) return;
+      editor.coverCrop = {...value};
+      const draft = editor.coverCrop;
+      screen('cover.crop.title', previous);
+      const source = () => objectUrl ? {...draft, src: objectUrl} : displayCover(draft);
+      const wide = noteCoverFrame({}), thumb = noteCoverFrame({variant: 'thumb'});
+      wide.classList.add('cover-crop-wide'); wide.setAttribute('aria-label', tt('cover.preview'));
+      const row = document.createElement('div'); row.className = 'action-row note-row cover-note-row';
+      const name = document.createElement('strong'); name.textContent = editor.draft.title || tt('note.untitled');
+      const excerpt = document.createElement('small'); excerpt.textContent = plainText(editor.draft.body).slice(0, 100);
+      row.append(name, excerpt, thumb);
+      const layout = document.createElement('div'); layout.className = 'cover-crop-controls';
+      const previews = document.createElement('div'); previews.className = 'cover-crop-previews';
+      const controls = document.createElement('div'); controls.className = 'cover-frame-controls';
+      const caption = key => {
+        const element = document.createElement('p'); element.className = 'hint'; element.textContent = tt(key); return element;
+      };
+      previews.append(caption('cover.preview.note'), wide, caption('cover.preview.list'), row);
+      const instruction = caption('cover.crop.hint');
+      controls.append(instruction);
+      layout.append(previews, controls); content.append(layout);
+      const entries = [['scale', 'cover.scale', 100, 170], ['x', 'cover.x', 0, 100], ['y', 'cover.y', 0, 100]];
+      const ranges = entries.map(([key, title, min, max]) => {
+        const label = document.createElement('label');
+        label.className = 'cover-range'; label.textContent = tt(title);
+        const input = document.createElement('input');
+        input.type = 'range'; input.min = min; input.max = max;
+        input.oninput = () => { draft[key] = Number(input.value); update(); };
+        label.append(input); controls.append(label);
+        return [key, input];
+      });
+      const update = () => {
+        for (const [key, input] of ranges) {
+          input.value = draft[key];
+          input.setAttribute('aria-valuetext', draft[key] + '%');
+        }
+        setNoteCover(wide, source(), prepare);
+        setNoteCover(thumb, source(), prepare);
+      };
+      const prepare = cardMediaForNote(editor.id);
+      let drag;
+      wide.onpointerdown = event => {
+        if (!ready || busy || event.button !== 0) return;
+        drag = [event.pointerId, event.clientX, event.clientY, draft.x, draft.y];
+        wide.setPointerCapture(event.pointerId);
+      };
+      wide.onpointermove = event => {
+        if (drag?.[0] !== event.pointerId) return;
+        const clamp = value => Math.round(Math.max(0, Math.min(100, value)));
+        draft.x = clamp(drag[3] - 100 * (event.clientX - drag[1]) / Math.max(1, wide.clientWidth));
+        draft.y = clamp(drag[4] - 100 * (event.clientY - drag[2]) / Math.max(1, wide.clientHeight));
+        update();
+      };
+      wide.onlostpointercapture = () => { drag = null; };
+      const reset = actions('cover.reset', () => { Object.assign(draft, {x: 50, y: 50, scale: 100}); update(); }, 'btn', controls);
+      const mediaState = document.createElement('div'); mediaState.className = 'state-panel';
+      const message = document.createElement('p'); message.setAttribute('role', 'status');
+      mediaState.append(message);
+      const retry = actions('btn.retry', () => loadPreviews(true), 'btn', mediaState);
+      const replace = actions('cover.replace', choose, 'btn', mediaState);
+      content.append(mediaState);
+      const buttons = document.createElement('div'); buttons.className = 'form-actions'; content.append(buttons);
+      const apply = actions('cover.apply', async () => {
+        if (busy || !ready) return;
+        if (file) {
+          const id = drawId;
+          busy = true;
+          updateControls();
+          status.textContent = tt('img.loading'); status.hidden = false;
+          let image, quota;
+          try {
+            image = await prepareImageUpload(file, true, undefined, {
+              onQuota: msg => { quota = msg || tt('cover.quota'); },
+              notify: message => { status.textContent = message; },
+            });
+          } finally { busy = false; updateControls(); }
+          if (!current() || drawId !== id) {
+            if (image?.queued) await imgqDel(image.path);
+            if (sheet.open && !current()) sheet.close();
+            return;
+          }
+          if (quota) {
+            status.textContent = quota;
+            quotaPlan(apply, quota);
+            return;
+          }
+          if (!image) {
+            if (status.textContent === tt('img.loading')) error('cover.retry');
+            return;
+          }
+          localImages[image.path] = URL.createObjectURL(image.blob);
+          draft.src = image.path;
+          if (image.queued) imgqSoon();
+        }
+        complete(noteCoverConfig(draft));
+      }, 'btn primary', buttons);
+      const cancel = actions('btn.cancel', () => sheet.close(), 'btn', buttons);
+      let ready = false, failed = false, stopWatching = [];
+      function updateControls() {
+        for (const control of [reset, apply, ...ranges.map(([, input]) => input)]) control.disabled = busy || !ready;
+        for (const control of [back, close, cancel]) control.disabled = busy;
+        instruction.hidden = !ready;
+        previews.hidden = failed;
+        wide.classList.toggle('is-ready', ready && !busy);
+      }
+      function loadPreviews(restoreFocus = false) {
+        if (restoreFocus) back.focus({preventScroll: true});
+        for (const stop of stopWatching) stop();
+        stopWatching = [];
+        ready = failed = false;
+        mediaState.hidden = false;
+        mediaState.classList.remove('state-error');
+        message.textContent = tt('cover.loading');
+        retry.hidden = replace.hidden = true;
+        updateControls();
+        wide.replaceChildren(); thumb.replaceChildren();
+        update();
+        const photos = [wide.firstElementChild, thumb.firstElementChild];
+        const unavailable = () => {
+          ready = false; failed = true;
+          mediaState.hidden = false;
+          mediaState.classList.add('state-error');
+          message.textContent = tt('cover.unavailable');
+          retry.hidden = replace.hidden = false;
+          updateControls();
+          if (restoreFocus && document.activeElement === back) retry.focus({preventScroll: true});
+        };
+        if (!photos.every(Boolean)) { unavailable(); return; }
+        const loaded = () => {
+          if (failed || !photos.every(img => img.isConnected && img.complete && img.naturalWidth)) return;
+          ready = true; mediaState.hidden = true;
+          updateControls();
+          if (restoreFocus && document.activeElement === back) ranges[0][1].focus({preventScroll: true});
+        };
+        for (const img of photos) {
+          img.loading = 'eager';
+          img.addEventListener('load', loaded, {once: true});
+          img.addEventListener('error', unavailable, {once: true});
+          img.addEventListener('card-media-unavailable', unavailable);
+          if (img.dataset.cardMedia) stopWatching.push(window.NOTES_CARD_MEDIA.watchPreview(img));
+        }
+        loaded();
+      }
+      const retryOnline = () => { if (failed && current()) loadPreviews(); };
+      window.addEventListener('online', retryOnline);
+      releaseCrop = () => {
+        window.removeEventListener('online', retryOnline);
+        for (const stop of stopWatching) stop();
+      };
+      loadPreviews();
+      if (ready) ranges[0][1].focus();
+      else back.focus();
+    }
+    close.onclick = () => sheet.close();
+    sheet.oncancel = event => { if (busy) event.preventDefault(); };
+    sheet.onclose = () => { if (!suspended && !sheet.open) dispose(); };
+    document.body.append(sheet);
+    sheet.showModal();
+    guardCheck();
+    if (editor.draft.cover) manage(); else choose();
+  };
+}
+
 function renderEditor(box) {
   const E = S.editing, d = E.draft;
   const writableSections = E.fromTemplate ? new Set([...S.sections.keys()].filter(id => canEditIn(spaceOfSection(id)))) : E.cardSections;
@@ -21101,6 +21838,8 @@ function renderEditor(box) {
     ${E.templatePrivate ? `<p class="hint">${tt('tpl.private')}</p>` : ''}
     ${E.draftOffer ? `<div class="draft-note u-mt10" ><span>${tt(E.id ? 'ed.draft.this' : 'ed.draft.new', { time: hhmm(E.draftOffer.ts) })}${E.draftOffer.title && !E.id ? ` — «${esc(E.draftOffer.title.slice(0, 40))}»` : ''}</span><button class="btn primary" type="button" id="dr-restore">${tt('trash.restore')}</button><button class="btn" type="button" id="dr-drop">${tt('ed.draft.drop')}</button></div>` : ''}
     <form class="editor u-mt14" id="ed" >
+      ${E.clipId ? '<div data-clip-duplicate hidden></div><span class="visually-hidden" data-clip-status role="status"></span>' : ''}
+      ${E.template ? '' : '<div id="ed-cover"><button class="btn" type="button" aria-haspopup="dialog"></button></div>'}
       <div class="${libraryEditor ? 'editor-title' : 'field'}"><label class="visually-hidden" for="ed-title">${tt('ed.title')}</label>${libraryEditor
         ? `<textarea class="note-heading" id="ed-title" rows="1" enterkeyhint="next"${E.live ? ' required' : ''}>${esc(d.title)}</textarea>`
         : `<input id="ed-title"${E.live ? ' required' : ''} value="${esc(d.title)}">`}</div>
@@ -21166,7 +21905,9 @@ function renderEditor(box) {
     field.addEventListener('keydown', e => { if (E.focusMode) checkMovement(e); });
     field.addEventListener('keyup', e => { if (isPhone() || E.focusMode) checkMovement(e); });
   }
+  if (box.querySelector('#ed-cover')) wireCoverEditor(E, box.querySelector('#ed-cover'));
   const titleField = $('#ed-title'), tagsField = $('#ed-tags');
+  if (vis) titleField.addEventListener('input', () => updateEditorLinkTitle(vis, titleField.value));
   if (libraryEditor) {
     fitNoteHeading(titleField);
     titleField.addEventListener('input', () => fitNoteHeading(titleField));
@@ -21348,6 +22089,7 @@ function renderEditor(box) {
     }
   });
   E.sync = sync;   // openNote: свежий текст из полей (черновик пишется с задержкой 0,5 с)
+  if (E.clipId) wireClipDuplicate(E, form);
   if (ordinaryNewDraft(E) && !tempSession() &&
       (!E.draftCheckpoint || E.draftCheckpoint.key !== E.newDraftKey)) {
     sync();
@@ -21454,16 +22196,26 @@ function renderEditor(box) {
     const candidate = searchEditCandidate(E.id);
     if (E.live) {   // совместная правка: всё уже у сервера — досылаем последнее и выходим
       const A = anchor, id = E.id;
-      if (exactKey(d.exactAnswer) !== exactKey(E.base.exactAnswer)) {
+      const coverChanged = coverKey(d.cover) !== coverKey(E.base.cover);
+      if (coverChanged) {
+        const currentCover = coverKey(S.notes.get(id)?.cover);
+        if (currentCover !== coverKey(E.base.cover) && currentCover !== coverKey(d.cover)) {
+          toast(tt('cover.conflict')); return;
+        }
+      }
+      if (coverChanged || exactKey(d.exactAnswer) !== exactKey(E.base.exactAnswer)) {
         const current = exactKey(S.notes.get(id)?.exactAnswer);
-        if (current !== exactKey(E.base.exactAnswer) && current !== exactKey(d.exactAnswer)) {
+        const exactChanged = exactKey(d.exactAnswer) !== exactKey(E.base.exactAnswer);
+        if (exactChanged && current !== exactKey(E.base.exactAnswer) && current !== exactKey(d.exactAnswer)) {
           toast(tt('ed.exact.conflict')); return;
         }
         setSaving(true);
+        const patch = {updated: new Date().toISOString(),
+          ...(exactChanged ? {exactAnswer: d.exactAnswer} : {}), ...(coverChanged ? {cover: d.cover} : {})};
         try {
-          if (!await write(() => S.db.collection('notes').doc(id).update({ exactAnswer: d.exactAnswer, updated: new Date().toISOString() }), null)) return;
+          if (!await write(() => S.db.collection('notes').doc(id).update(patch), null)) return;
         } finally { setSaving(false); }
-        const note = S.notes.get(id); if (note) note.exactAnswer = d.exactAnswer;
+        const note = S.notes.get(id); if (note) S.notes.set(id, {...note, ...patch});
       }
       const saved = await liveFinish(E);
       if (S.editing !== E) return;
@@ -21521,8 +22273,9 @@ function renderEditor(box) {
     if (prev && d.section !== prev.section && spaceMoveTarget(prev, d.section)) { spaceTarget = d.section; d.section = prev.section; }
     const space = spaceOfNote(prev) || spaceOfSection(d.section);
     const background = spaceTarget || E.cardSections || (space && space.role !== 'owner') ? null : window.NOTES_NOTE_SYNC;
-    const save = (id, value, message, createOnly = false, guestFirstSave = false) => write(() => {
-      if (background) return background.save(id, value, {createOnly});
+    const save = (id, value, message, createOnly = false, guestFirstSave = false, clipRecordId) => write(async () => {
+      if (background) return background.save(id, value, {createOnly, clipRecordId});
+      if (clipRecordId) { Object.assign(value, await window.NOTES_CLIP_CREATE(id, value, clipRecordId)); return; }
       const note = S.db.collection('notes').doc(id);
       return guestFirstSave ? note.set(value, {guestFirstSave: true}) : note.set(value);
     }, background ? null : message, background ? msg => { E.dismissSaveError = toast(msg); } : undefined);
@@ -21532,13 +22285,14 @@ function renderEditor(box) {
     if (prev && E.base) {
       const m = mergeEdit(E.base, d, prev);
       if (m && m.conflict) copyOf = { title: tt('sync.edit.copy', { title: d.title.trim() || tt('note.untitled') }), body: d.body, tags: d.tags };
-      else if (m) { Object.assign(d, { title: m.title, body: m.body, tags: m.tags, section: m.section, exactAnswer: m.exactAnswer }); mergedMsg = tt('sync.edit.merged', { title: m.title }); }
+      else if (m) { Object.assign(d, { title: m.title, body: m.body, tags: m.tags, section: m.section, exactAnswer: m.exactAnswer, cover: m.cover }); mergedMsg = tt('sync.edit.merged', { title: m.title }); }
     }
     if (copyOf) {   // заметку не трогаем (там версия с другого устройства), наша — новой заметкой рядом
       const original = competingDaily || prev;
       const cid = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const cdoc = { section: competingDaily ? d.section : original.section, title: copyOf.title, body: copyOf.body, tags: copyOf.tags, ref: competingDaily ? d.ref : !!original.ref, order: (original.order ?? 0) + 0.5, created: now, updated: now };
       if (d.exactAnswer) cdoc.exactAnswer = d.exactAnswer;
+      if (d.cover) cdoc.cover = d.cover;
       const saved = await save(cid, cdoc, null);
       if (E.revoked) return;
       if (!saved) { saveDraft(E); return; }
@@ -21557,7 +22311,7 @@ function renderEditor(box) {
     const order = was ? was.order : Math.max(0, ...[...S.notes.values()].filter(n => n.section === d.section).map(n => n.order ?? 0)) + 1;
     // Upload only images still present when the user confirms the note.
     for (const [source, data] of Object.entries(E.clipAssets || {})) {
-      if (!d.body.includes(source)) continue;
+      if (!hasPendingImage(d, source)) continue;
       const bytes = Uint8Array.from(atob(data.slice(data.indexOf(',') + 1)), char => char.charCodeAt(0));
       const fileId = md5hex(S.uid + ':' + source).slice(0, 15);
       const image = await prepareImageUpload(new File([bytes], 'clip.webp', {type: 'image/webp'}), false, fileId);
@@ -21570,6 +22324,7 @@ function renderEditor(box) {
     }
     const doc = { section: d.section, title: d.title.trim(), body: d.body, tags: d.tags, ref: d.ref, order, created: was?.created || now, updated: now };
     if (d.exactAnswer) doc.exactAnswer = d.exactAnswer;
+    if (d.cover || was?.cover) doc.cover = noteCoverConfig(d.cover);
     if (was?.orderTie && was.section === doc.section) doc.orderTie = was.orderTie;
     if (was?.pinned) doc.pinned = true;
     if (was?.evernoteKey) doc.evernoteKey = was.evernoteKey;
@@ -21579,7 +22334,8 @@ function renderEditor(box) {
     const templateSource = wasNew ? E.templateSource : was?._templateSource;   // may still be waiting for its first sync
     if (templateSource && window.NOTES_FLAVOR === 'public') doc._templateSource = templateSource;
     const card = wasNew && E.cardSections && window.NOTES_CREATE_TRAINING_CARD;
-    const ok = card ? await write(() => card(id, doc), null) : await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!(E.dailyId || E.clipId), guestOn() && wasNew && !was);
+    const clipRecordId = wasNew && fromClip ? clipRecordKey(S.uid, E.clipId) : undefined;
+    const ok = card ? await write(() => card(id, doc), null) : await save(id, doc, revived ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!(E.dailyId || E.clipId), guestOn() && wasNew && !was, clipRecordId);
     if (E.revoked) return;
     if (!ok) {
       if (card && write.err?.response?.data?.section?.code === 'study_section_changed') {
@@ -21615,11 +22371,13 @@ function renderEditor(box) {
     }
     if (stay) {
       E.id = id;
+      E.refreshClipDuplicate?.();
       delete E.dailyId;
       delete E.dailySeed;
       if (!titleField.value.trim()) {
         titleField.value = doc.title;
         fitNoteHeading(titleField);
+        updateEditorLinkTitle(vis, doc.title);
       }
       titleField.setAttribute('aria-required', 'true');
       S.notes.set(id, Object.assign({ id }, doc));
@@ -21669,7 +22427,8 @@ function renderEditor(box) {
     if (spaceTarget) moveToSpace(id, spaceTarget);
     else if (E.leaving) openNote(E.leaving.id, E.leaving.dir);   // сохранили по переходу на другую заметку — открыть её
   }
-  if (!E.id && !focusClipComment(E, ta, vis)) {
+  if (E.clipRestoreFocus) focusClipComment(E, ta, vis, false);
+  else if (!E.id && !focusClipComment(E, ta, vis)) {
     if (E.clipId || E.templateFocus === 'topic' || E.templateFocus === 'title' || isTrainFolder(sectionField.value)) {
       titleField.focus();
       if (E.templateFocus === 'topic') titleField.setSelectionRange(0, tt('tpl.meeting.topic').length);
@@ -21695,9 +22454,9 @@ function renderEditor(box) {
    которую трогала и другая, — конфликт (наша версия — копией рядом). Без RNCollab (MyNotes) любое расхождение текста — конфликт.
    Заголовок: менял один — берём его; оба по-разному — конфликт. Теги — изменения обеих сторон; раздел — наш, если мы его меняли.
    null — с другого устройства ничего не менялось */
-function editBase(n) { return { title: n.title || '', body: n.body || '', tags: [...(n.tags || [])], section: n.section, exactAnswer: exactAnswerConfig(n.exactAnswer) }; }
+function editBase(n) { return { title: n.title || '', body: n.body || '', tags: [...(n.tags || [])], section: n.section, exactAnswer: exactAnswerConfig(n.exactAnswer), cover: noteCoverConfig(n.cover) }; }
 function mergeEdit(base, mine, theirs) {
-  const T = editBase(theirs), key = x => JSON.stringify([x.title, x.body, [...x.tags].sort(), x.section, exactKey(x.exactAnswer)]);
+  const T = editBase(theirs), key = x => JSON.stringify([x.title, x.body, [...x.tags].sort(), x.section, exactKey(x.exactAnswer), coverKey(x.cover)]);
   if (key(T) === key(base)) return null;
   const pick = (b, m, t) => m === b ? t : (t === b || t === m ? m : undefined);
   const out = { conflict: false };
@@ -21705,6 +22464,9 @@ function mergeEdit(base, mine, theirs) {
   const exact = pick(exactKey(base.exactAnswer), exactKey(mine.exactAnswer), exactKey(T.exactAnswer));
   if (exact === undefined) { out.conflict = true; out.exactAnswer = mine.exactAnswer; }
   else out.exactAnswer = JSON.parse(exact);
+  const cover = pick(coverKey(base.cover), coverKey(mine.cover), coverKey(T.cover));
+  if (cover === undefined) { out.conflict = true; out.cover = mine.cover; }
+  else out.cover = JSON.parse(cover);
   out.section = mine.section !== base.section ? mine.section : T.section;
   const B = new Set(base.tags), M = new Set(mine.tags), Th = new Set(T.tags);
   out.tags = [...new Set([...mine.tags, ...T.tags])].filter(t => !(B.has(t) && (!M.has(t) || !Th.has(t))));
@@ -23029,7 +23791,7 @@ function visSetOffsets(vis, o) {
   const sl = getSelection(); sl.removeAllRanges(); sl.addRange(visRangeFromOffsets(vis, o));
 }
 function visualHistoryHtml(vis) {
-  if (vis.querySelector('[data-link-refresh], .editor-link-offer, img[data-card-media]')) {
+  if (vis.querySelector('[data-link-refresh], .editor-link-offer, img[data-card-media], [data-link-title-context][hidden]')) {
     const snapshot = vis.cloneNode(true);
     snapshot.querySelector('.editor-link-offer')?.remove();
     for (const card of snapshot.querySelectorAll('[data-link-refresh]')) {
@@ -23040,6 +23802,8 @@ function visualHistoryHtml(vis) {
       img.removeAttribute('src');
       img.removeAttribute('hidden');
     }
+    // Visible metadata is derived from the current title, outside the body history.
+    for (const row of snapshot.querySelectorAll('[data-link-title-context][hidden]')) row.hidden = false;
     return snapshot.innerHTML;
   }
   return vis.innerHTML;
@@ -23075,6 +23839,7 @@ function histStep(vis, d) {
   h.i = j; h.applying = true;
   vis.innerHTML = h.stack[j].html;
   if (vis._linkEditor?.linkCardJobs?.size) prepareEditorLinkCards(vis);
+  else updateEditorLinkTitle(vis);
   vis.focus();
   const line = vis.children[h.stack[j].afterCard];
   if (line) caretAfter(line, 0);
@@ -24268,7 +25033,9 @@ function planBlocks(kind, add = 1, action) {
     if (planOn() && kind === 'notes' && isFinite(lim) && left < lim * 0.1 && !S.planWarned) { S.planWarned = true; setTimeout(() => toast(tt('plan.notes.left', { n: Math.max(0, left), limit: lim })), 1500); }
     return false;
   }
-  showPlanDialog(kind, null, { ...action, shortage: planUsed(kind) + add - planLimit(kind) }); return true;
+  if (action?.onLimit) action.onLimit();
+  else showPlanDialog(kind, null, { ...action, shortage: planUsed(kind) + add - planLimit(kind) });
+  return true;
 }
 const PLAN_LIMIT_HEAD = {
   notes: n => tt('plan.limit.notes', { n }),
@@ -24289,7 +25056,7 @@ const PLAN_FEATURES = {
   'clip-article': {title: tt('clip.articlePro')},
   original: {title: tt('img.original.pro')},
 };
-function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin, onLink, source } = {}) {
+function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin, onLink, source, onDismiss, onManage } = {}) {
   let ov = $('#plan-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'plan-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   else if (!ov.hidden) return;
@@ -24348,13 +25115,22 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin, onLink,
     const fallback = trigger?.id && document.getElementById(trigger.id) || (noteMenu ? [...document.querySelectorAll(`[data-more="${CSS.escape(noteMenu)}"]`)].find(b => b.getClientRects().length) : null);
     (target || fallback)?.focus({ preventScroll: true });
   };
-  $('#plan-no').onclick = close;
+  const dismiss = () => { if (!pending) { close(); onDismiss?.(); } };
+  $('#plan-no').onclick = dismiss;
   ov.querySelector('#clip-plan-link')?.addEventListener('click', () => { close(); void onLink(); });
-  if ($('#plan-manage')) $('#plan-manage').onclick = () => { close(); void openQuotaManagement(kind); };
-  ov.onclick = e => { if (e.target === ov) close(); };
+  if ($('#plan-manage')) $('#plan-manage').onclick = () => { close(); void (onManage ? onManage() : openQuotaManagement(kind)); };
+  ov.onclick = e => { if (e.target === ov) dismiss(); };
   ov.onkeydown = e => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
-    if (pending && e.key === 'Tab') e.preventDefault();
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dismiss(); }
+    if (e.key !== 'Tab') return;
+    if (pending) { e.preventDefault(); return; }
+    const active = [...sheet.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled)')]
+      .filter(el => el.tabIndex >= 0 && !el.inert && el.getClientRects().length);
+    const edge = e.shiftKey ? active[0] : active.at(-1);
+    if (e.target === edge) {
+      e.preventDefault();
+      (e.shiftKey ? active.at(-1) : active[0]).focus();
+    }
   };
   const toList = $('#plan-to-list');
   if (toList) toList.onclick = () => {
@@ -24388,13 +25164,14 @@ function showPlanDialog(kind, msg, { resume, shortage = 1, hint, origin, onLink,
   if (terms) wirePlanTerms(terms);
   wirePay(ov, kind);
   (ov.querySelector('#clip-plan-link, #plan-trial, [data-pay], #plan-guest-in') || $('#plan-no')).focus();
+  return true;
 }
 async function openQuotaManagement(kind) {
   const editor = S.editing;
   if (editor) {
     editor.sync?.();
     const saved = editor.live ? await liveFlush(editor) : await saveDraft(editor);
-    if (saved === false || S.editing !== editor) return;
+    if (saved === false || S.editing !== editor) return false;
     S.editing = null; guardCheck();
   }
   setMode('lib');
@@ -24406,6 +25183,7 @@ async function openQuotaManagement(kind) {
     goHome();
     ($('#rail [data-sec] button, #rail #add-sec') || $('#m-lib'))?.focus({preventScroll: true});
   }
+  return true;
 }
 function wirePlanTerms(link) {
   link.onclick = e => {
@@ -25590,7 +26368,7 @@ function chooseWideVersion(H) {
 narrowHistory.addEventListener('change', syncHistoryLayout);
 const versionButton = (root, id) => root.querySelector(`[data-ver="${CSS.escape(id || '')}"]`);
 const versionTagText = note => [...new Set(note?.tags || [])].sort().map(tag => '#' + tag).join('\n');
-const versionSnapshot = note => JSON.stringify([note?.title, note?.body, versionTagText(note), exactKey(note?.exactAnswer)]);
+const versionSnapshot = note => JSON.stringify([note?.title, note?.body, versionTagText(note), exactKey(note?.exactAnswer), coverKey(note?.cover)]);
 function showHistoryError(container, error, retry, focus) {
   container.innerHTML = `<div class="state-panel state-error"><p class="hint" role="status">${tt('ver.load.failed', { why: esc(error?.message || error) })}</p><button class="btn" type="button" data-ver-retry>${tt('btn.retry')}</button></div>`;
   const button = container.querySelector('[data-ver-retry]');
@@ -25764,7 +26542,8 @@ function renderVersion() {
     return exact ? [...exact.answers, ...(exact.strict ? [tt('ed.exact.strict')] : []), ...(exact.auto === false ? [tt('ed.exact.noauto')] : [])].join('\n') : '';
   };
   const oldTags = versionTagText(d), newTags = versionTagText(n), sameTags = oldTags === newTags;
-  const same = (d.title || '') === (n.title || '') && (d.body || '') === (n.body || '') && sameExact && sameTags;
+  const sameCover = coverKey(d.cover) === coverKey(n.cover);
+  const same = (d.title || '') === (n.title || '') && (d.body || '') === (n.body || '') && sameExact && sameTags && sameCover;
   const writable = S.canWrite && S.notes.has(H.id) && canEditIn(spaceOfNote(n));
   const pending = pendingVersionRestores.get(H.id);
   const view = ov.querySelector('.ver-view'), active = document.activeElement, top = view.scrollTop;
@@ -25775,9 +26554,10 @@ function renderVersion() {
     ${H.tab === 'diff'
       ? `${(d.title || '') !== (n.title || '') ? `<p class="ver-title">${tt('ver.title.changed', { was: esc(d.title || tt('note.untitled')), now: esc(n.title || tt('note.untitled')) })}</p>` : ''}
          ${sameExact ? '' : `<p class="ver-title">${tt('ed.exact')}</p><div class="ver-diff">${diffHtml(exactText(d.exactAnswer), exactText(n.exactAnswer))}</div>`}
+         ${sameCover ? '' : `<p class="ver-title">${tt('cover.title')}</p>`}
          ${sameTags ? '' : `<p class="ver-title">${tt('tags.title')}</p><div class="ver-diff">${diffHtml(oldTags, newTags)}</div>`}
          ${same ? `<p class="hint">${tt('ver.same')}</p>` : (d.body || '') === (n.body || '') ? `<p class="hint">${tt('ver.nochange')}</p>` : `<div class="ver-diff">${diffHtml(d.body || '', n.body || '')}</div>`}`
-      : `<h1 class="ver-h1 note-heading">${esc(d.title || tt('note.untitled'))}</h1>${exactAnswerHtml(d.exactAnswer)}${oldTags ? `<p class="hint">${esc(oldTags.replaceAll('\n', ' '))}</p>` : ''}<div class="md ver-md">${renderMd(d.body || '')}</div>`}
+      : `<h1 class="ver-h1 note-heading">${esc(d.title || tt('note.untitled'))}</h1>${exactAnswerHtml(d.exactAnswer)}${oldTags ? `<p class="hint">${esc(oldTags.replaceAll('\n', ' '))}</p>` : ''}<div class="md ver-md">${renderMd(d.body || '', undefined, d.title)}</div>`}
     ${H.listError ? '<div class="ver-error" data-ver-stale></div>' : ''}
     ${pending ? `<p class="hint" role="status">${tt('ver.restoring', { time: pending.time })}</p>` : ''}
     ${writable ? '' : `<p class="hint">${tt('ver.read.only')}</p>`}
@@ -25786,7 +26566,7 @@ function renderVersion() {
   view.scrollTop = top;
   if (selectedTab) view.querySelector(`[data-tab="${selectedTab}"]`).focus({preventScroll: true});
   if (selectedAction) (view.querySelector(`#${selectedAction}:not(:disabled)`) || view.querySelector('[aria-pressed=true]')).focus({preventScroll: true});
-  if (H.tab === 'view') { const md = view.querySelector('.ver-md'); try { enhance(md, null); } catch {} try { fixImgs(md); } catch {} }
+  if (H.tab === 'view') { insertNoteCover(view.querySelector('.ver-h1'), {cover: d.cover}); const md = view.querySelector('.ver-md'); try { enhance(md, null); } catch {} try { fixImgs(md); } catch {} }
   view.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { H.tab = b.dataset.tab; renderVersion(); });
   $('#ver-copy').onclick = async () => { try { await navigator.clipboard.writeText(d.body || ''); toast(tt('ver.copied')); } catch { toast(tt('ver.copy.failed')); } };
   const restore = $('#ver-restore');
@@ -26274,7 +27054,9 @@ window.addEventListener('notes-sync', e => {
     b.hidden = true;
     if (!SYNC.pending) {
       if (syncWasOffline) { toast(tt(syncHadPending ? 'sync.back.sent' : 'sync.back')); syncWasOffline = syncHadPending = false; }
-      else if (d.refreshed && !$('#toast').classList.contains('has-act')) toast(tt('sync.refreshed'));
+      else if (d.refreshed && !S.editing?.clipId && !window.NOTES_CLIPPER?.pending() && !$('#toast').classList.contains('has-act')) {
+        dismissNotesRefreshed = toast(tt('sync.refreshed'));
+      }
     }
   }
   const newConflicts = (d.conflicts || []).filter(t => t.copy && t.original);
@@ -27980,6 +28762,176 @@ function refreshSession() {
 let rerenderT, directNotePending = window.NOTES_GUEST_DIRECT_NOTE;
 let clipperPending = window.NOTES_CLIPPER?.pending();
 const clipNoteId = ticket => 'n' + ticket.replaceAll('-', '');
+const clipRecordKey = (uid, ticket) => (BigInt('0x' + md5hex(`${uid}:clip:${ticket}`)) % (36n ** 15n)).toString(36).padStart(15, '0');
+let clipIndex, clipOriginal;
+const clipCardUrls = new WeakMap();
+function savedCardUrls(note) {
+  if (!clipCardUrls.has(note)) {
+    const urls = new Set();
+    mapLinkCardMarkdown(note.body || '', token => { urls.add(token.url); return ''; });
+    clipCardUrls.set(note, urls);
+  }
+  return clipCardUrls.get(note);
+}
+function clipUrlIndex(notes, uid, excluded) {
+  if (clipIndex?.notes === notes && clipIndex.uid === uid && clipIndex.excluded === excluded) return clipIndex.result;
+  const result = (async () => {
+    await new Promise(resolve => setTimeout(resolve, 0));
+    if (S.uid !== uid || S.notes !== notes) return new Map();
+    const index = new Map();
+    let started = performance.now();
+    for (const note of notes.values()) {
+      if (note.id !== excluded && note.body?.includes('<!--rn-card ')) {
+        for (const url of savedCardUrls(note)) {
+          const previous = index.get(url);
+          if (!previous || (note.updated || '') > (previous.updated || '')) index.set(url, note);
+        }
+      }
+      if (performance.now() - started > 8) {
+        await new Promise(resolve => setTimeout(resolve, 0));
+        if (S.uid !== uid || S.notes !== notes) return new Map();
+        started = performance.now();
+      }
+    }
+    return index;
+  })();
+  clipIndex = {notes, uid, excluded, result};
+  return result;
+}
+function keepClipNoticeScroll(change) {
+  const reader = $('#reader'), top = reader.scrollTop, pageTop = window.scrollY;
+  change();
+  reader.scrollTop = top;
+  if (window.scrollY !== pageTop) window.scrollTo(0, pageTop);
+}
+function wireClipDuplicate(E, form) {
+  const host = form.querySelector('[data-clip-duplicate]');
+  const status = form.querySelector('[data-clip-status]');
+  const label = form.querySelector('.ed-save-ready');
+  const uid = S.uid;
+  let url, body, ticket, request, shown, opening = false;
+  const active = () => S.editing === E && form.isConnected && S.uid === uid && !draftCaptureStopped;
+  const source = () => {
+    if (body === E.draft.body && ticket === E.clipId) return url;
+    body = E.draft.body; ticket = E.clipId; url = null;
+    if (ticket && body.includes(ticket)) {
+      const first = noteLinkCardExtension.tokenizer(body);
+      if (first?.data.id === ticket) url = first.url;
+      else mapLinkCardMarkdown(body, token => { if (token.data.id === ticket) url = token.url; return ''; });
+    }
+    return url;
+  };
+  const fallbackFocus = () => (form.querySelector('#ed-body, #ed-prev') || form.querySelector('#ed-title')).focus({preventScroll: true});
+  function draw(note, address, settled = true) {
+    const section = note && S.sections.has(note.section) ? secPath(note.section) : '';
+    if (shown?.note === note?.id && shown?.section === section && shown?.address === address && !(settled && E.clipRestoreFocus)) return;
+    const hadFocus = host.contains(document.activeElement);
+    shown = {note: note?.id, section, address};
+    keepClipNoticeScroll(() => {
+      host.replaceChildren(); host.hidden = !note;
+      label.textContent = tt('btn.save');
+      if (!note) { status.textContent = ''; if (settled) delete E.clipAnnounced; return; }
+      const {notice, saveLabel} = linkDuplicateNotice({section, onOpen: () => void open(note.id, address)});
+      const text = notice.querySelector('p');
+      text.removeAttribute('role');
+      host.append(notice); label.textContent = saveLabel;
+      if (E.clipAnnounced !== text.textContent) status.textContent = E.clipAnnounced = text.textContent;
+    });
+    if (hadFocus || settled && E.clipRestoreFocus) {
+      const position = E.clipRestoreFocus;
+      delete E.clipRestoreFocus;
+      const openButton = host.querySelector('button');
+      if (openButton) openButton.focus({preventScroll: true}); else fallbackFocus();
+      if (position) {
+        $('#reader').scrollTop = position.scroll;
+        if (window.scrollY !== position.pageScroll) window.scrollTo(0, position.pageScroll);
+      }
+    }
+  }
+  async function verified(id, address) {
+    try {
+      const note = await window.NOTES_CLIP_ORIGINAL?.(id);
+      if (note && !note.deleted && savedCardUrls(note).has(address) && S.notes.has(id) && !revokedSpaceForSection(note.section)) {
+        return {...note, id};
+      }
+    } catch {}
+  }
+  async function open(id, address) {
+    if (opening || E.saving || !active()) return;
+    opening = true;
+    E.sync?.();
+    if (source() !== address) { opening = false; void refresh(); return; }
+    const note = await verified(id, address);
+    opening = false;
+    if (!active() || E.saving) return;
+    E.sync?.();
+    if (source() !== address) return;
+    if (!note) {
+      if (request) request.note = null;
+      draw(null); toast(tt('linkCard.noteUnavailable')); fallbackFocus(); return;
+    }
+    if (saveDraft(E) === false) { toast(tt('store.failed')); return; }
+    navStart();
+    clipOriginal = {editor: E, uid, id, noteId: S.noteId, scroll: $('#reader').scrollTop, pageScroll: window.scrollY};
+    S.editing = null;
+    NAV.popping = true;
+    try { openNote(id); } finally { NAV.popping = false; }
+    history.pushState({nav: navNow(), clipOriginal: E.clipId}, '');
+    focusReadingPoint();
+  }
+  async function refresh() {
+    if (!active()) return;
+    const address = source(), notes = S.notes;
+    if (!address || E.id || draftCaptureStopped || SYNC.notesError || SYNC.stale || window.NOTES_CACHED_SYNC_PENDING?.()) {
+      request = null; draw(null); return;
+    }
+    if (request?.notes === notes && request.address === address) {
+      if (!request.note || notes.has(request.note.id)) {
+        if (request.note) draw(request.note, address);
+        return request.result;
+      }
+      clipIndex = null;
+    }
+    const job = request = {notes, address};
+    if (shown?.address !== address || !notes.has(shown?.note)) draw(null, undefined, false);
+    const current = () => active() && request === job && S.notes === notes && source() === address;
+    job.result = (async () => {
+      try {
+        const index = await clipUrlIndex(notes, uid, clipNoteId(E.clipId));
+        if (!current()) return;
+        const match = index.get(address);
+        job.note = match ? await verified(match.id, address) : null;
+        if (current()) draw(job.note, address);
+      } catch { if (current()) draw(null); }
+    })();
+    return job.result;
+  }
+  E.refreshClipDuplicate = refresh;
+  form.addEventListener('input', () => { E.sync?.(); void refresh(); });
+  void refresh();
+}
+function returnToClipDraft() {
+  if (!clipOriginal || clipOriginal.returning) return;
+  if (history.state?.clipOriginal === clipOriginal.editor.clipId) {
+    clipOriginal.returning = true;
+    history.back();
+  } else restoreClipDraft();
+}
+function restoreClipDraft() {
+  const visit = clipOriginal;
+  clipOriginal = null;
+  if (!visit || visit.uid !== S.uid || draftCaptureStopped || !window.NOTES_CLIPPER?.pending()) return;
+  if (S.mode !== 'lib') setMode('lib');
+  const E = S.editing = visit.editor;
+  S.noteId = visit.noteId;
+  store.set('note', visit.noteId);
+  E.clipRestoreFocus = {scroll: visit.scroll, pageScroll: visit.pageScroll};
+  $('#lib').classList.add('reading');
+  renderReader();
+  $('#reader').scrollTop = visit.scroll;
+  if (window.scrollY !== visit.pageScroll) window.scrollTo(0, visit.pageScroll);
+  if (visit.unavailable) toast(tt('linkCard.noteUnavailable'));
+}
 function openClipGuide(anchor, installed = false) {
   const clipper = window.NOTES_CLIPPER;
   if (!clipper || isPhone() || $('#clipper-guide')) return;
@@ -28029,12 +28981,17 @@ if (window.NOTES_CLIPPER) {
   }
 }
 async function openClip(linkOnly = false) {
+  if (dismissNotesRefreshed && dismissCurrentToast === dismissNotesRefreshed) {
+    dismissNotesRefreshed();
+    $('#toast').textContent = '';
+  }
+  dismissNotesRefreshed = null;
   const uid = S.uid;
   const clip = await window.NOTES_CLIPPER.take(uid, async () => {
     const plan = await window.NOTES_PLAN({requestKey: null}).catch(() => null);
     if (!plan) return 'unavailable';
     return S.uid === uid && !!(plan.enabled && plan.pro);
-  }, linkOnly, linkCardMarkdown).catch(() => null);
+  }, linkOnly, {formatCard: linkCardMarkdown, normalizePreview: normalizedLinkPreview}).catch(() => null);
   if (S.uid !== uid) return;
   if (clip?.planUnavailable) {
     const dialog = actionDialog({id: 'clip-plan-unavailable', titleId: 'clip-plan-title', title: tt('clip.planRetry'),
@@ -28079,6 +29036,7 @@ function openPushTestNote() {
 window.addEventListener('hashchange', openPushTestNote);
 window.addEventListener('notes-sync', event => {
   if (event.detail?.refreshed || event.detail?.stale) openPushTestNote();
+  S.editing?.refreshClipDuplicate?.();
 });
 function rerender(delay = 40) {
   clearTimeout(rerenderT);
@@ -28089,6 +29047,11 @@ function rerender(delay = 40) {
       restoreHistoryEntry(target);
     }
     updateBadge(); maybeOnboard();
+    if (clipOriginal && !S.notes.has(clipOriginal.id)) {
+      clipOriginal.unavailable = true;
+      returnToClipDraft();
+    }
+    S.editing?.refreshClipDuplicate?.();
     if (S.mode === 'lib') { renderRail(); renderList(); if (!S.editing && !$('#title-input')) renderReader(); }
     else if (S.mode === 'train') { if (!S.train) renderTrain(); else refreshSession(); }
     else if (S.mode === 'prog') renderProg();
@@ -28627,7 +29590,7 @@ async function boot() {
       for (const notes of [S.notes, S.trash]) for (const [id, prev] of notes) {
         const next = act.get(id) || tr.get(id);
         if (!next) removed.push(id);
-        else if (prev.body !== next.body && prev.body?.includes('<!--rn-card ')) {
+        else if (prev.cover?.src !== next.cover?.src || prev.body !== next.body && prev.body?.includes('<!--rn-card ')) {
           const retained = noteCardMedia(next);
           const gone = [...noteCardMedia(prev)].filter(path => !retained.has(path));
           if (gone.length) void window.NOTES_CARD_MEDIA.forgetPaths(S.uid, id, gone);
@@ -28635,6 +29598,7 @@ async function boot() {
       }
       if (removed.length) void window.NOTES_CARD_MEDIA.forget(S.uid, removed);
     }
+    clipIndex = null;
     S.notes = act; S.trash = tr;
     if (S.reminderView === 'list') {
       for (const row of reminderRows.querySelectorAll('[data-reminder-note]')) {
@@ -28707,7 +29671,7 @@ function navNow() {
 }
 const navKey = st => st ? [st.owner, st.m, st.s, st.m === 'lib' && !st.article ? st.n : '', st.fragment || '', st.tag || '', st.m === 'lib' && st.r ? 1 : 0, st.article ? 'article' : '', st.q || '', st.here || '', st.reminderView || ''].join('|') : '';
 function histSync() {
-  if (!NAV || !NAV.ready || NAV.popping) return;
+  if (!NAV || !NAV.ready || NAV.popping || clipOriginal) return;
   // a microtask, not a timer: the entry must be pushed before the browser paints the new note,
   // otherwise Chrome's back-swipe preview snapshots the new note as the picture of the old entry
   if (NAV.queued) return; NAV.queued = true;
@@ -28761,6 +29725,8 @@ function closeTopLayer() {
   if (preview) { $('#share-preview-back').click(); return true; }
   const confirmDialog = $('#trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open]');
   if (confirmDialog) { confirmDialog.close('cancel'); return true; }
+  const cover = $('.cover-sheet[open]');
+  if (cover) { cover.querySelector('.flow-close').click(); return true; }
   if (noteSyncDialog.open) { noteSyncDialog.close(); return true; }
   if (S.mode === 'prog' && $('#note-signout-no')?.getClientRects().length) { $('#note-signout-no').click(); return true; }
   if (voiceSession) { voiceSession.discard(); return true; }
@@ -28822,6 +29788,10 @@ window.addEventListener('popstate', e => {
     return;
   }
   if (e.state?.planTerms && link?.matches(sources)) { showPlanTerms(link); return; }
+  if (clipOriginal && e.state?.clipOriginal !== clipOriginal.editor.clipId) {
+    restoreClipDraft();
+    return;
+  }
   if (!S.loaded.notes || !S.loaded.sections) {
     // Жест уже изменил запись браузера. Применим последнюю цель, когда будут известны её раздел и заметка.
     NAV.reloadHeading = null;
