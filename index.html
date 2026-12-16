@@ -350,6 +350,28 @@ window.STR = {
   'reader.empty': 'Выбери заметку слева или найди её через поиск',
   'nav.modes': 'Режим',
   'nav.lib': 'Заметки',
+  'linkCard.format': 'Вид ссылки',
+  'linkCard.title': 'Название страницы',
+  'linkCard.url': 'Ссылка',
+  'linkCard.card': 'Карточка',
+  'linkCard.text': 'Текст',
+  'linkCard.compact': 'Компактная карточка',
+  'linkCard.open': 'Открыть сайт',
+  'linkCard.copy': 'Копировать ссылку',
+  'linkCard.copyFailed': 'Не удалось скопировать ссылку',
+  'linkCard.comment': 'Добавить комментарий',
+  'linkCard.refresh': 'Обновить превью',
+  'linkCard.large': 'Большая карточка',
+  'linkCard.imageLoading': 'Загружаю изображение…',
+  'linkCard.imageFailed': 'Не удалось загрузить изображение',
+  'linkCard.imageQuota': 'Освободи место в хранилище, чтобы добавить изображение',
+  'linkCard.retryImage': 'Загрузить изображение',
+  'linkCard.loading': 'Загружаю превью…',
+  'linkCard.refreshing': 'Обновляю превью…',
+  'linkCard.refreshFailed': 'Не удалось обновить превью. Показана сохранённая версия',
+  'linkCard.failed': 'Не удалось загрузить превью',
+  'linkCard.menu': 'Действия со ссылкой',
+  'linkCard.retry': 'Повторить',
   'nav.train': 'Тренировка',
   'nav.prog': 'Настройки',
   'nav.help.title': 'Справка: как всё устроено (клавиша ?)',
@@ -1956,6 +1978,7 @@ window.STR = {
   'sp.copy.open.section': 'Открыть раздел',
 
   // ===== Общие разделы: плашки, перенос, приглашение; ссылка на чтение
+  'sp.images.skipped': 'Пропущено {n} {n|изображение|изображения|изображений}',
   'sp.copy.failed': 'Не получилось сохранить копию: {why}',
   'sp.bar.closing': '<b>{name} больше не делится разделом «{title}».</b> До {date} он у тебя только для чтения, потом пропадёт. Можно сохранить копию себе — со всеми заметками и изображениями',
   'sp.member': 'Участник',
@@ -2488,6 +2511,7 @@ window.STR = {
   'adm.u.cal': 'Дни активности',
   'adm.u.cal.sub': 'последние 90 дней, закрашены дни, когда открывал приложение; столбец — неделя, сверху понедельник',
   'adm.u.cal.on': 'открывал приложение',
+  'adm.unit.b': 'Б',
   'adm.unit.kb': 'КБ',
   'adm.unit.mb': 'МБ',
   // админка (/admin.html): аналитика, обратная связь, деньги — фразы собираются в коде из фрагментов
@@ -2600,6 +2624,9 @@ window.STR = {
   'adm.ms_2': 'мс',
   'adm.chto_zanimaet_mesto': 'Что занимает место',
   'adm.storage.files': 'Файлы ',
+  'adm.site_icons.title': 'Общие значки сайтов',
+  'adm.site_icons.slots': '{count} из {capacity}',
+  'adm.site_icons.size': 'Объём файлов · {size}',
   'adm.storage.attachments': 'Остальные вложения',
   'adm.storage.legacy': 'Все файлы (старые замеры)',
   'adm.storage.breakdown': 'МБ · изображения и остальные вложения заметок измеряются отдельно с момента обновления',
@@ -3802,7 +3829,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .note-sync-dialog .bar{gap:6px}
 .notes-load-status{flex:none;padding:6px clamp(12px,3vw,24px);font-size:13px;line-height:1.4;color:var(--ink);background:var(--hard-soft);border-bottom:1px solid var(--line)}
 .item .when{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
-.item .snip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.item .snip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
 .row-item{position:relative;border-bottom:1px solid var(--line)}
 .row-item .item{border-bottom:0;padding-right:46px}
 .more{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:var(--rad-m);background:none;color:var(--muted);font-size:18px;line-height:1;display:grid;place-items:center;opacity:0;transition:opacity .12s}
@@ -4896,6 +4923,114 @@ button.home-train {
   .home-train .pring { font-size: min(1rem, 11cqi); }
 }
 
+/* Карточка сайта внутри заметки */
+.link-card {
+  position: relative; min-inline-size: 0; container-type: inline-size;
+  background: var(--library-paper); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--library-panel-radius); overflow: hidden;
+  font: 400 1rem/1.45 var(--f-body); overflow-wrap: anywhere;
+}
+.md .link-card { margin-block: .75rem; }
+[data-clip-comment]:has(> br:only-child)::before {
+  content: attr(data-clip-comment); color: var(--muted); position: absolute; pointer-events: none;
+}
+.link-card > a {
+  display: flex; flex-direction: column; min-block-size: var(--library-target);
+  color: inherit; text-decoration: none; align-items: stretch;
+}
+.link-card > a:hover, .link-menu:hover { background: var(--accent-soft); }
+.link-card.is-inline { background: transparent; border: 0; border-radius: 0; display: flex; align-items: center; gap: .375rem; }
+.link-card.is-inline > a { display: inline; min-block-size: auto; color: var(--accent); text-decoration: underline; }
+.link-card.is-inline .link-menu { position: static; flex: none; }
+.link-card :is(a,button):focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.link-card .link-photo { display: block; width: 100%; aspect-ratio: 2.3; object-fit: cover; margin: 0; }
+.link-card .link-copy { min-width: 0; display: grid; align-content: center; gap: .35rem; padding: .875rem 1rem 1rem; }
+.link-card .link-host {
+  display: flex; align-items: center; gap: .4rem; color: var(--accent);
+  font-size: .875rem; font-weight: 600; line-height: 1.35;
+}
+.link-card .link-host svg, .link-card .link-favicon { width: 1rem; height: 1rem; flex: none; margin: 0; }
+.link-card .link-favicon { object-fit: contain; }
+.link-card .link-favicon ~ svg[data-icon="link"] { display: none; }
+.link-card .link-title { font-weight: 600; line-height: 1.25; }
+.link-card .link-description, .link-card .link-status, .link-card .link-address {
+  font-size: .9375rem; color: var(--muted);
+}
+.link-card .link-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.link-card .link-menu { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; }
+.link-menu {
+  flex: none; padding: 0;
+  width: var(--library-target); height: var(--library-target); cursor: pointer;
+  display: grid; place-items: center; background: var(--library-paper);
+  color: var(--ink); border: none; border-radius: 50%;
+}
+.link-card:has(.link-menu):not(:has(.link-photo)) .link-host { padding-inline-end: 38px; min-height: 24px; }
+.link-card .link-image-status { border-top: 1px solid var(--line); padding: .75rem 1rem; }
+.link-card .link-retry { white-space: normal; overflow-wrap: anywhere; margin: 0 1rem 1rem; max-width: calc(100% - 2rem); min-height: var(--library-target); }
+@container (min-width: 16rem) {
+  .link-card.is-compact:has(.link-menu) .link-host { padding-inline-end: 38px; min-height: 24px; }
+  .link-card.is-compact > a { flex-direction: row; }
+  .link-card.is-compact .link-photo { width: 28%; aspect-ratio: auto; object-fit: cover; min-height: 100%; }
+  .link-card.is-compact .link-description { -webkit-line-clamp: 2; }
+}
+.link-formats:not(.action-list) {
+  display: flex; flex-wrap: wrap; gap: .25rem; padding: .25rem;
+  background: var(--surface); border-radius: var(--library-panel-radius); border: 1px solid var(--line);
+}
+.link-formats > button.btn {
+  flex: auto; min-height: var(--library-target); padding: .375rem .625rem;
+  overflow-wrap: anywhere; white-space: normal; color: var(--accent); background: transparent;
+  border: none; box-shadow: none; font: 500 .9rem/1.3 var(--f-body); text-align: center;
+}
+.link-formats > button.btn:is(:hover,:focus-visible) { background: var(--accent-soft); }
+
+@container (max-width: 13rem) {
+  .link-card .link-copy { padding: 14px; }
+  .link-card .link-host :is(svg, img) { inline-size: 18px; block-size: 18px; }
+}
+
+.link-actions {
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: min(23rem, calc(100% - 24px));
+  max-height: calc(100dvh - 32px);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.link-actions::backdrop { background: rgb(0 0 0 / 35%); }
+.link-actions .action-row {
+  min-block-size: var(--library-target);
+  font-size: 1rem;
+  gap: .75rem;
+}
+.link-actions .action-row[aria-pressed=true] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.link-actions [data-icon=check] { margin-inline-start: auto; }
+.link-actions .action-list { margin-block: .5rem 0; }
+.link-actions .action-list + .action-list {
+  border-top: 1px solid var(--line);
+  padding-top: .5rem;
+}
+
+@container (max-width: 13rem) {
+  .link-actions .action-row { gap: 4px; padding-inline: 3px; letter-spacing: -.015em; }
+  .link-actions .action-row[aria-pressed=true] > svg:first-child { display: none; }
+  .link-actions .flow-head .flow-title { font-size: 1rem; }
+}
+
+.library-ui .note-row:has(> .link-thumb) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: .75rem;
+}
+.library-ui .note-row > .link-thumb {
+  grid-area: 1 / 2 / span 3 / 3; align-self: center;
+  width: 44px; height: 44px; object-fit: cover; border-radius: var(--library-control-radius);
+}
+
 .modes{flex-wrap:nowrap;max-inline-size:none;--switcher-padding:3px}
 .modes button{flex:none;padding:6px 14px;font-size:inherit;font-weight:500;display:flex;gap:6px;align-items:center;justify-content:center}
 
@@ -5035,7 +5170,8 @@ blockquote[data-callout]>:last-child{margin-bottom:0}
 .check input{margin-top:4px}
 .preview{border:1px solid var(--line);border-radius:var(--rad-m);padding:14px 16px;background:var(--raised);min-height:200px;min-width:0;overflow-wrap:anywhere}
 .ed-tools{position:sticky;top:0;z-index:3;min-width:0}
-.ed-tools:has(> #ed-focus){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px}
+.ed-tools:has(> #ed-focus),.ed-tools:has(> .editor-saved-link-menu:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;grid-auto-flow:column;align-items:start;gap:6px}
+.ed-tools > .editor-saved-link-menu{align-self:center;box-shadow:0 0 0 1px var(--line)}
 #ed-focus{box-sizing:border-box;display:grid;place-items:center;width:40px;height:40px;padding:0}
 #ed-focus[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}
 #ed-focus svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -5129,6 +5265,16 @@ button,.tb,[role=button]{-webkit-tap-highlight-color:transparent}   /* сист�
 .lib.wide-edit .doc{max-width:1600px}
 .lib.wide-edit .back{display:inline-block}
 .ed-panes{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);position:relative}
+.ed-panes > .editor-link-offer{position:absolute;z-index:3;max-width:100%;margin-top:4px}
+#ed-prev > .editor-link-offer{margin-block:4px 12px}
+.editor-saved-link-menu.is-by-link{position:absolute;z-index:3;box-shadow:0 0 0 1px var(--line)}
+.editor-saved-link-menu[hidden]{display:none}
+.ed-panes + .editor-link-status:not(:empty){margin-top:8px}
+img[data-card-media][hidden]{display:none!important}
+img[data-card-media]:not([src]){visibility:hidden}
+.link-card .link-favicon[data-card-media]:not([src]):not([hidden]) ~ svg[data-icon="link"]{margin-inline-start:-1.4rem}
+.link-card .link-favicon[data-card-media]:is([hidden],:not([src])) ~ svg[data-icon="link"]{display:block}
+.library-ui .note-row:has(> .link-thumb[data-card-media][hidden]){grid-template-columns:minmax(0,1fr);column-gap:0}
 /* совместная правка: курсоры соавторов (Markdown), их абзацы (Визуально), строка состояния */
 .peer-layer{position:absolute;pointer-events:none;overflow:hidden;z-index:2}
 .peer-caret{position:absolute;width:2px;margin-left:-1px;background:var(--pc);left:var(--x);top:var(--y);height:var(--h)}
@@ -7242,20 +7388,38 @@ function sortedNotes() {
 }
 const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');   // не текст интерфейса
 const plainCache = new Map();
+function linkSearchText(token, query) {
+  const host = new URL(token.url).hostname;
+  const site = typeof token.data.site === 'string' ? token.data.site : '';
+  if (!query) return [token.title, host, token.url, site, token.data.description].join(' ');
+  const normalizedHost = norm(host), normalizedUrl = norm(token.url);
+  const fullAddress = query.pos.some(term => term.kind !== 'tag' &&
+    normalizedUrl.includes(term.s) && !normalizedHost.includes(term.s));
+  const address = fullAddress ? token.url : host;
+  const fields = [token.title, site, token.data.description]
+    .map(text => text.trim()).filter(text => {
+      const value = norm(text);
+      return value && value !== normalizedHost && value !== normalizedUrl;
+    });
+  return [...new Set([address, ...fields])].join(' · ');
+}
 // Текст заметки для поиска: разметка убрана, а знаки в самом тексте остались — snake_case, C#, foo.*, #include, a > b ищутся как написаны.
 // Код (``` и `…`) берём как есть; вне кода снимаем только разметку: заголовки, цитаты, маркеры списка, **жирный**, *курсив*, ссылки, картинки.
-function plainText(body) {
+function plainText(body, query) {
   const strip = s => s.replace(/ \{#rn-[a-f0-9]{32}\}(?=[ \t]*(?:#+[ \t]*)?$)/gm, '').replace(/^> ?\[!(IMPORTANT|TIP|WARNING|EXAMPLE)\][ \t]*$/gim, (_, kind) => CALLOUTS[kind.toUpperCase()].label).replace(/```[a-z]*\n?/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<\/?span[^>]*>/g, '')
     .replace(/^[ \t]*#{1,6}[ \t]+/gm, '').replace(/^[ \t]*(?:>[ \t]?)+/gm, '').replace(/^[ \t]*[*+][ \t]+/gm, '')
     .replace(/(^|[^\w*])(\*\*|__)(?=\S)([^\n]*?\S)\2(?![\w*])/g, '$1$3').replace(/(^|[^\w*])([*_])(?=\S)([^*_\n]*?\S)\2(?![\w*])/g, '$1$3');
-  return String(body || '').split(/(```[\s\S]*?```|`[^`\n]+`)/g).map((x, i) => i % 2 ? x.replace(/^```[a-z0-9+#-]*\n?|```$/gi, ' ').replace(/^`|`$/g, '') : strip(x)).join('').replace(/\s+/g, ' ').trim();
+  const stripMarkdown = source => source.split(/(```[\s\S]*?```|`[^`\n]+`)/g)
+    .map((x, i) => i % 2 ? x.replace(/^```[a-z0-9+#-]*\n?|```$/gi, ' ').replace(/^`|`$/g, '') : strip(x)).join('');
+  return mapLinkCardMarkdown(String(body || '').replace(/\r\n?/g, '\n'),
+    token => ' ' + linkSearchText(token, query) + ' ', stripMarkdown).replace(/\s+/g, ' ').trim();
 }
 function plain(n) {
-  const key = n.id + '|' + (n.updated || '') + '|' + (n.body || '').length;
+  const body = n.body || '';
   const hit = plainCache.get(n.id);
-  if (hit && hit.key === key) return hit.text;
-  const text = plainText(n.body);
-  plainCache.set(n.id, { key, text });
+  if (hit && hit.body === body) return hit.text;
+  const text = plainText(body);
+  plainCache.set(n.id, { body, text });
   return text;
 }
 /* ---------- search: word forms, "phrases", -exclude, #tag ---------- */
@@ -7325,23 +7489,29 @@ function searchNotes(q, includeSection = false, notes = S.notes.values()) {
   return { terms: Q, list: out.map(x => x.n) };
 }
 function hl(text, Q) {
-  const h = esc(text);
-  if (!Q || !Q.re) return h;
+  if (!Q?.re) return esc(text);
+  text = String(text ?? '');
   Q.re.lastIndex = 0;
-  return h.replace(Q.re, '<mark>$1</mark>');
+  let html = '', start = 0;
+  for (const match of text.matchAll(Q.re)) {
+    html += esc(text.slice(start, match.index)) + '<mark>' + esc(match[0]) + '</mark>';
+    start = match.index + match[0].length;
+  }
+  return html + esc(text.slice(start));
 }
 function snippet(n, Q) {
   if (!Q || !Q.re) return '';
-  const p = plain(n); Q.re.lastIndex = 0;
+  const p = n.body?.includes('<!--rn-card ') ? plainText(n.body, Q) : plain(n);
+  Q.re.lastIndex = 0;
   const hits = []; let m;
-  while ((m = Q.re.exec(p)) && hits.length < 12) { hits.push(m.index); if (m[0].length === 0) Q.re.lastIndex++; }
+  while ((m = Q.re.exec(p)) && hits.length < 12) { hits.push([m.index, m[0].length]); if (m[0].length === 0) Q.re.lastIndex++; }
   Q.re.lastIndex = 0;
   if (!hits.length) return '';
   const frags = []; let lastEnd = -1;
-  for (const i of hits) {
+  for (const [i, length] of hits) {
     if (frags.length >= 2) break;
     if (i < lastEnd) continue;
-    const a = Math.max(0, i - 35), b = Math.min(p.length, i + 75);
+    const a = Math.max(0, i - 35), b = Math.min(p.length, i + Math.max(75, length));
     frags.push([a, b]); lastEnd = b + 40;
   }
   return frags.map(([a, b]) => (a > 0 ? '…' : '') + hl(p.slice(a, b), Q) + (b < p.length ? '…' : '')).join(' ');
@@ -7522,7 +7692,8 @@ function visPlacePara(vis, rg, para) {
       if (frag.textContent.trim() || frag.querySelector?.('img')) { head = li.cloneNode(false); if (head.dataset.checked) head.dataset.checked = 'false'; head.appendChild(frag); }
       else if (!li.textContent.trim() && !li.querySelector('img, ul, ol')) { const prev = li.previousElementSibling; if (prev) { li.remove(); li = prev; } }   // пустой пункт — изображение встаёт вместо него
     }
-    const anchor = li === top || !top.isConnected ? li : top;
+    // При преобразовании ссылки список может быть собран вне документа.
+    const anchor = top.parentNode === block ? top : li;
     const rest = block.cloneNode(false), idx = [...block.children].indexOf(anchor);
     if (head) { rest.appendChild(head); [...anchor.childNodes].filter(n => n.nodeType === 1 && /^(UL|OL)$/.test(n.nodeName)).forEach(n => head.appendChild(n)); }
     while (anchor.nextSibling) rest.appendChild(anchor.nextSibling);
@@ -8464,7 +8635,7 @@ function noGhHint() { if (window.NOTES_STANDALONE) toast(tt('img.nogh')); }
 /* ---------- изображения в «Визуально»: выделить и удалить ---------- */
 function visImgSel(vis, img) {
   vis.querySelectorAll('img.vsel').forEach(i => i.classList.remove('vsel'));
-  if (!img) { imgGrip(vis, null); return; }
+  if (!img || img.closest('.link-card')) { imgGrip(vis, null); return; }
   img.classList.add('vsel'); imgGrip(vis, img);
   // курсор сразу после изображения: на телефоне «стереть» на клавиатуре удалит его (там нет keydown с Backspace — только beforeinput)
   const r = document.createRange(); r.setStartAfter(img); r.collapse(true); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r);
@@ -8535,10 +8706,11 @@ const VIS_BLOCK = /^(P|LI|H[1-6]|BLOCKQUOTE|PRE|DIV|UL|OL|TABLE|HR)$/;
 function visImgBeside(vis, dir) {
   const sl = getSelection(); if (!sl.rangeCount || !sl.isCollapsed || !vis.contains(sl.anchorNode)) return null;
   const blank = t => !t.replace(/[\u200b\s]/g, '');
-  const edgeImg = el => { const im = [...el.querySelectorAll('img')]; return im.length ? im[dir < 0 ? im.length - 1 : 0] : null; };
+  const edgeImg = el => { const im = [...el.querySelectorAll('img:not(.link-card img)')]; return im.length ? im[dir < 0 ? im.length - 1 : 0] : null; };
   const look = node => {   // img — нашли; null — дальше нельзя; undefined — пусто, идём дальше
     if (node.nodeType === 3) return blank(node.textContent) ? undefined : null;
     if (node.nodeType !== 1) return undefined;
+    if (node.closest('.link-card')) return null;
     if (node.nodeName === 'IMG') return node;
     if (node.nodeName === 'BR') return undefined;
     if (VIS_BLOCK.test(node.nodeName)) return blank(node.textContent) && edgeImg(node) ? edgeImg(node) : null;
@@ -8568,6 +8740,11 @@ function visImgDrop(vis, img) {
 
 /* ---------- markdown ---------- */
 const UI_ICONS = {
+  copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/>',
+  refresh: '<path d="M20 4v6h-6M4 20v-6h6M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/>',
+  linkCompact: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M9 5v14m3-9h6m-6 4h4"/>',
+  linkLarge: '<rect x="3.5" y="3" width="17" height="18" rx="2.5"/><path d="M4 12h16M7 16h7"/>',
+  external: '<path d="M14 4h6v6M20 4 10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/>',
   exitFullscreen: '<path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/>',
   fullscreen: '<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
   streak: '<path d="M12 2.5c1 3.2 4.8 5.2 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2 .9-3.4 2-4.6.2 1.6 1 2.6 2 3 0-3.2-.6-5.6.8-8.4z"/>',
@@ -8810,6 +8987,192 @@ function trainingShortcut(total, answered, minutes) {
     <span class="ht-t"><b>${tt('nav.train')}</b><span>${tt('home.train.sub', { n: total, m: minutes })}</span></span>
     ${uiIcon('next', 20, 'chev')}
   </button></div>`;
+}
+
+// Источник изображений — уже доступное приложению превью. Внешний сайт открывается только по ссылке.
+function localLinkImage(src, className, lazy = false, prepareImage) {
+  if (!src) return;
+  let asset;
+  try { asset = new URL(src, document.baseURI); } catch { return; }
+  if (asset.origin !== location.origin || !['https:', 'http:', 'blob:', 'file:'].includes(asset.protocol)) return;
+  const img = document.createElement('img');
+  img.alt = '';
+  img.className = className;
+  if (lazy) img.loading = 'lazy';
+  img.onerror = () => img.remove();
+  if (!prepareImage?.(img, asset)) img.src = asset.href;
+  return img;
+}
+
+function setLinkThumbnail(row, src, prepareImage) {
+  const previous = row.querySelector(':scope > .link-thumb');
+  const next = localLinkImage(src, 'link-thumb', true, prepareImage);
+  if (previous) previous.remove();
+  if (next) row.append(next);
+}
+
+// Для обычной ссылки кнопку можно разместить вне редактируемого текста.
+function linkMenuButton(label, onMenu) {
+  const menu = document.createElement('button');
+  menu.type = 'button';
+  menu.className = 'link-menu';
+  menu.setAttribute('aria-label', tt('linkCard.menu') + (label ? ' — ' + label : ''));
+  menu.setAttribute('aria-haspopup', 'dialog');
+  menu.setAttribute('aria-expanded', 'false');
+  menu.innerHTML = uiIcon('more');
+  menu.onclick = () => onMenu(menu);
+  return menu;
+}
+
+function linkCard({url, title, description, image, favicon, compact = false, state = 'ready', linkView, onMenu, onRetry, prepareImage}) {
+  const target = new URL(url);
+  if (!['http:', 'https:'].includes(target.protocol) || target.username || target.password) {
+    throw new TypeError('Expected an HTTP(S) link without credentials');
+  }
+  const card = document.createElement('div');
+  card.className = 'link-card' + (compact ? ' is-compact' : '');
+  card.contentEditable = 'false';
+  const link = document.createElement('a');
+  link.href = target.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  card.append(link);
+  const inline = linkView === 'url' || linkView === 'text';
+  if (inline) {
+    card.classList.add('is-inline');
+    link.textContent = linkView === 'url' ? target.href : title || target.hostname;
+  }
+
+  const imageStatus = !inline && ['image-loading', 'image-error', 'image-quota'].includes(state);
+  if (!inline) {
+    const refreshing = state === 'refreshing' || state === 'refresh-error';
+    const hasPreview = state === 'ready' || refreshing || imageStatus;
+    const photo = hasPreview && localLinkImage(image, 'link-photo', true, prepareImage);
+    if (photo) link.append(photo);
+    const copy = document.createElement('span');
+    copy.className = 'link-copy';
+    link.append(copy);
+    function line(className, text) {
+      const node = document.createElement('span');
+      node.className = className;
+      node.textContent = text;
+      copy.append(node);
+      return node;
+    }
+    const host = line('link-host', target.hostname);
+    const icon = localLinkImage(favicon, 'link-favicon', false, prepareImage);
+    host.insertAdjacentHTML('afterbegin', uiIcon('link', 16));
+    if (icon) host.prepend(icon);
+    host.insertAdjacentHTML('beforeend', uiIcon('external', 16));
+    if (hasPreview) {
+      if (title) line('link-title', title);
+      if (description) line('link-description', description);
+      if (refreshing) {
+        const message = state === 'refreshing' ? tt('linkCard.refreshing') : tt('linkCard.refreshFailed');
+        line('link-status', message).role = 'status';
+      }
+    } else {
+      line('link-address', target.href);
+      line('link-status', state === 'loading' ? tt('linkCard.loading') : tt('linkCard.failed')).role = 'status';
+    }
+  }
+  if (onMenu) card.append(linkMenuButton(title || target.hostname, onMenu));
+  if (imageStatus) {
+    const status = document.createElement('div');
+    status.className = 'link-status link-image-status';
+    status.role = 'status';
+    if (state === 'image-loading') status.textContent = tt('linkCard.imageLoading');
+    if (state === 'image-error') status.textContent = tt('linkCard.imageFailed');
+    if (state === 'image-quota') status.textContent = tt('linkCard.imageQuota');
+    card.append(status);
+  }
+  const retryImage = imageStatus && state !== 'image-loading';
+  if ((state === 'error' || state === 'refresh-error' || retryImage) && onRetry) {
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn link-retry';
+    retry.textContent = retryImage ? tt('linkCard.retryImage') : tt('linkCard.retry');
+    retry.onclick = () => onRetry(retry);
+    card.append(retry);
+  }
+  return card;
+}
+
+// После вставки — три действия. Расширенное меню позволяет также увеличить карточку.
+function linkFormatChoices(onSelect, {expanded = false, current, onDismiss} = {}) {
+  const group = document.createElement('div');
+  group.className = expanded ? 'link-formats action-list' : 'link-formats';
+  group.role = 'group';
+  group.setAttribute('aria-label', tt('linkCard.format'));
+  const formats = [['url', tt('linkCard.url'), 'link']];
+  if (expanded) {
+    formats.push(['text', tt('linkCard.title'), 'text'],
+      ['compact', tt('linkCard.compact'), 'linkCompact'], ['large', tt('linkCard.large'), 'linkLarge']);
+  } else {
+    formats.push(['compact', tt('linkCard.card')], ['text', tt('linkCard.text')]);
+  }
+  for (const [kind, label, icon] of formats) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    if (expanded) {
+      button.className = 'action-row';
+      button.innerHTML = uiIcon(icon);
+      button.setAttribute('aria-pressed', String(kind === current));
+    } else {
+      button.className = 'btn';
+    }
+    button.append(label);
+    if (expanded && kind === current) button.insertAdjacentHTML('beforeend', uiIcon('check'));
+    button.onclick = () => onSelect(kind);
+    group.append(button);
+  }
+  group.onkeydown = event => {
+    if (event.key !== 'Escape' || !onDismiss) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onDismiss();
+  };
+  return group;
+}
+
+// Выбор вида и команды ссылки. Редактор передаёт обработчики для конкретной вставки.
+function linkActionDialog({current, onSelect, onOpen, onCopy, onRefresh}) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'library-ui choice-sheet link-actions';
+  dialog.setAttribute('aria-label', tt('linkCard.menu'));
+  dialog.innerHTML = `<header class="flow-head">
+    <h2 class="flow-title">${tt('linkCard.format')}</h2>${flowButton('close')}
+  </header>`;
+  dialog.querySelector('.flow-close').onclick = () => dialog.close();
+  const formats = linkFormatChoices(kind => {
+    dialog.close();
+    if (kind !== current) onSelect(kind);
+  }, {expanded: true, current});
+  const actions = document.createElement('div');
+  actions.className = 'action-list';
+  for (const [label, icon, run] of [
+    [tt('linkCard.open'), 'external', onOpen],
+    [tt('linkCard.copy'), 'copy', onCopy],
+    [tt('linkCard.refresh'), 'refresh', onRefresh],
+  ]) {
+    if (!run) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'action-row';
+    button.innerHTML = uiIcon(icon);
+    button.append(label);
+    button.onclick = () => {
+      dialog.close();
+      run();
+    };
+    actions.append(button);
+  }
+  dialog.append(formats);
+  if (actions.childElementCount) dialog.append(actions);
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') event.stopPropagation();
+  });
+  return dialog;
 }
 
 mountUiIcons(document);
@@ -9148,6 +9511,87 @@ function alignedMarkdown(el, body) {
   return body && noteAlignmentMarker.test(align) ? '<span class="note-align-' + align + '"></span>' + body : body;
 }
 // Markdown formatting shared by the app and public reading links.
+function linkThumbnailPath(value) {
+  // Only saved image paths, never the URLs supplied by a source site's metadata.
+  return typeof value === 'string' &&
+    /^(?:\/api\/files\/files\/[a-z0-9]{15}\/|img\/)[a-z0-9_-]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(value) ? value : '';
+}
+const linkCardFileKeys = ['thumbnail', 'favicon'];
+const sharedSiteIcon = path => typeof path === 'string' && /^\/api\/retenote\/site-icon\/[0-9a-f]{64}\.webp$/.test(path);
+const linkCardFilePath = (key, path) => key === 'favicon' && sharedSiteIcon(path) ? path : linkThumbnailPath(path);
+function linkCardMetadata(data) {
+  return JSON.stringify(data).replaceAll('--', '\\u002d\\u002d')
+    .replace(/[<>]/g, ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
+}
+function linkCardMarkdown(url, title, preview, id = crypto.randomUUID()) {
+  const target = new URL(url).href.replace(/[()\\<>]/g, ch => encodeURIComponent(ch).replace('(', '%28').replace(')', '%29'));
+  title = (title || new URL(url).hostname).replace(/\s+/g, ' ').trim().slice(0, 200);
+  const view = preview.view || 'large';
+  const files = Object.fromEntries(linkCardFileKeys.map(key => [key, linkCardFilePath(key, preview[key]) || undefined]));
+  const label = (view === 'url' ? target : title).replace(/[\\\[\]]/g, ch => '\\' + ch);
+  const metadata = linkCardMetadata({id, view, title, standalone: preview.standalone !== false, site: String(preview.site || '').slice(0, 200),
+    description: String(preview.description || '').slice(0, 1000),
+    ...(preview.needsPreview ? {needsPreview: true} : {}),
+    label: typeof preview.label === 'string' ? preview.label.slice(0, 200) : undefined, ...files});
+  return '[' + label + '](' + target + ')\n<!--rn-card ' + metadata + '-->';
+}
+
+const noteLinkCardExtension = {
+  name: 'noteLinkCard', level: 'block',
+  start(src) { return src.search(/^\[(?:\\.|[^\]\\\n])+\]\(https?:\/\/[^\s()]+\)\n<!--rn-card /m); },
+  tokenizer(src) {
+    const m = /^(\[((?:\\.|[^\]\\\n])+)\]\((https?:\/\/[^\s()]+)\))\n<!--rn-card ([^\n]{1,8192}?)-->(?=\n|$)/.exec(src);
+    if (!m) return;
+    try {
+      const data = JSON.parse(m[4]), url = new URL(m[3]);
+      if (url.username || url.password || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(data.id) ||
+          !['large','compact','url','text'].includes(data.view) || typeof data.description !== 'string') return;
+      return {type: 'noteLinkCard', raw: m[0], link: m[1], url: url.href,
+        title: typeof data.title === 'string' ? data.title : m[2].replace(/\\(.)/g, '$1'), data};
+    } catch { return; }
+  },
+  renderer(token) {
+    if (typeof linkCard !== 'function') return '<p><a href="' + esc(token.url) + '">' + esc(token.title) + '</a></p>';
+    return noteLinkCardElement(token, undefined, { prepareImage: this.parser.options.prepareCardImage }).outerHTML;
+  },
+};
+
+function noteLinkCardElement(token, onMenu, {state, onRetry, prepareImage} = {}) {
+  const {view, standalone, needsPreview} = token.data;
+  const block = linkCard({url: token.url, title: view === 'large' && standalone !== false ? '' : view === 'text' ? token.title : token.data.label || token.title,
+    description: token.data.description, image: linkThumbnailPath(token.data.thumbnail), favicon: linkCardFilePath('favicon', token.data.favicon), compact: view === 'compact',
+    linkView: needsPreview ? (state ? undefined : 'url') : view, state, onMenu, onRetry, prepareImage});
+  block.dataset.cardMarkdown = encodeURIComponent(token.raw);
+  return block;
+}
+
+function storedLinkCard(block) {
+  try { return noteLinkCardExtension.tokenizer(decodeURIComponent(block.dataset.cardMarkdown)); }
+  catch { return null; }
+}
+
+function mapLinkCardMarkdown(body, replace, other = text => text) {
+  if (!body.includes('<!--rn-card ') || !window.marked) return other(body);
+  ensureNoteFormatting();
+  let offset = 0, unchanged = 0, out = '';
+  for (const token of marked.lexer(body)) {
+    const index = body.indexOf(token.raw, offset);
+    if (index < 0) continue;
+    offset = index + token.raw.length;
+    if (token.type !== 'noteLinkCard') continue;
+    out += other(body.slice(unchanged, index)) + replace(token);
+    unchanged = offset;
+  }
+  return out + other(body.slice(unchanged));
+}
+
+function exportCardMarkdown(body) {
+  return mapLinkCardMarkdown(body, token => {
+    const label = typeof token.data.label === 'string' && token.data.label.trim();
+    return label ? '[' + label.replace(/[\\\[\]]/g, ch => '\\' + ch) + '](' + token.url + ')' : token.link;
+  });
+}
+
 function registerNoteFormatting(hashCloze) {
   marked.use({
     renderer: {
@@ -9163,7 +9607,7 @@ function registerNoteFormatting(hashCloze) {
         return `<img src="${esc(token.href || '')}" alt="${esc(sized[1])}" width="${Math.min(4000, +sized[2])}"${token.title ? ` title="${esc(token.title)}"` : ''}>`;
       },
     },
-    extensions: [{
+    extensions: [noteLinkCardExtension, {
       name: 'cloze', level: 'inline',
       start(src) { const i = src.indexOf('{{'); return i < 0 ? undefined : i; },
       tokenizer(src) {
@@ -9202,14 +9646,14 @@ function ensureNoteFormatting(hashCloze) {
     registerNoteFormatting(hashCloze);
   }
 }
-function renderNoteMarkdown(src, hashCloze) {
+function renderNoteMarkdown(src, hashCloze, prepareCardImage) {
   const purifier = window.DOMPurify;
   if (!window.marked || typeof purifier?.sanitize !== 'function' || purifier.isSupported === false) {
     return '<pre>' + esc(src) + '</pre>';
   }
   ensureNoteFormatting(hashCloze);
   src = withEmptyTasks(src || '');
-  const html = marked.parse(src, { gfm: true, breaks: true });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
+  const html = marked.parse(src, { gfm: true, breaks: true, prepareCardImage });   // перенос строки — перенос (27.10: тексты песен, стихи, вставленный текст)
   const safe = purifier.sanitize(html, { ADD_ATTR: ['target'] });
   if (!safe.includes('class="note-align-') && !safe.includes('class="note-list-')) return safe;
   const rendered = document.createElement('template');
@@ -9253,7 +9697,7 @@ function decorateMarkdownAttachment(a) {
 function prepareMarkdownImages(root) {
   root.querySelectorAll('img').forEach(img => {
     img.loading = 'lazy';
-    img.alt ||= tt('img.alt');
+    if (!img.matches('.link-photo, .link-favicon')) img.alt ||= tt('img.alt');
   });
 }
 // Изображение не загрузилось (сервер не отвечает, нет сети) — вместо пустого места рамка с подписью; само пробует ещё раз (через 5, 20, 60 с),
@@ -9270,7 +9714,12 @@ function imgFail(img) {
   if (n < IMG_RETRY.length) { img.dataset.tries = n + 1; setTimeout(() => { if (img.classList.contains('img-fail')) imgRetry(img); }, IMG_RETRY[n]); }
 }
 const imgRetryAll = () => document.querySelectorAll('img.img-fail').forEach(i => { i.dataset.tries = 0; imgRetry(i); });
-document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG') imgFail(t); }, true);
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!img?.matches?.('img') || img.hasAttribute('data-card-media')) return;
+  if (img.matches('.link-photo, .link-favicon')) img.remove();
+  else if (!img.matches('.link-thumb')) imgFail(img);
+}, true);
 document.addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('img-fail')) { t.classList.remove('img-fail'); delete t.dataset.fail; delete t.dataset.tries; } }, true);
 document.addEventListener('click', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('img-fail') && !t.closest('.visual')) { e.preventDefault(); e.stopPropagation(); t.dataset.tries = 0; imgRetry(t); } }, true);
 window.addEventListener('online', imgRetryAll);
@@ -9340,8 +9789,50 @@ wireCodeCopy(message => {
   if (status) status.textContent = message;
   else toast(message);
 });
-const renderMd = src => renderNoteMarkdown(src, clozeHash);
+const cardMediaByNote = new WeakMap();
+function noteCardMedia(note) {
+  if (cardMediaByNote.has(note)) return cardMediaByNote.get(note);
+  const paths = new Set();
+  if (note.body?.includes('<!--rn-card ')) mapLinkCardMarkdown(note.body, token => {
+    for (const key of linkCardFileKeys) {
+      const path = linkCardFilePath(key, token.data[key]);
+      if (path) paths.add(path);
+    }
+    return '';
+  });
+  cardMediaByNote.set(note, paths);
+  return paths;
+}
+const cardMediaForNote = id => window.NOTES_CARD_MEDIA?.forNote(id);
+const renderMd = (src, noteId) => renderNoteMarkdown(src, clozeHash, cardMediaForNote(noteId));
 const noteSummaries = new Map();
+const linkRowSummaries = new Map();
+function standaloneLinkRow(body = '') {
+  if (!body.includes('<!--rn-card ') || !window.marked) return null;
+  if (linkRowSummaries.has(body)) return linkRowSummaries.get(body);
+  let link, count = 0;
+  const comment = mapLinkCardMarkdown(body, token => {
+    link = token;
+    count++;
+    return '';
+  }).trim();
+  let result = null;
+  if (count === 1 && link.data.standalone !== false) {
+    const lines = comment.split('\n');
+    const datePrefix = tt('clip.date', {date: ''}).trimEnd();
+    const last = lines.at(-1).trim();
+    if (last.startsWith(datePrefix) && /^\d{2}\.\d{2}\.\d{4}$/.test(last.slice(datePrefix.length).trim())) lines.pop();
+    const host = new URL(link.url).hostname;
+    const label = (plainText(lines.join('\n').slice(0, 2400)) || link.data.description.trim()).slice(0, 160);
+    result = {
+      summary: esc(label ? label + ' · ' + host : host),
+      thumbnail: linkThumbnailPath(link.data.thumbnail),
+    };
+  }
+  if (linkRowSummaries.size >= 400) linkRowSummaries.delete(linkRowSummaries.keys().next().value);
+  linkRowSummaries.set(body, result);
+  return result;
+}
 const noteSummaryBlocks = { P: 'block', BLOCKQUOTE: 'quote', ASIDE: 'quote', PRE: 'code', TABLE: 'table', TR: 'row', TH: 'cell', TD: 'cell', UL: 'list', OL: 'list ordered', LI: 'item', A: 'link' };
 function noteSummaryHtml(body = '') {
   if (!body) return '';
@@ -9358,6 +9849,14 @@ function noteSummaryHtml(body = '') {
     if (tag === 'BR') return '<br>';
     if (tag === 'IMG') return esc(node.alt);
     if (tag === 'INPUT') return node.checked ? '☑ ' : '☐ ';
+    if (node.matches?.('.link-card[data-card-markdown]')) {
+      const token = storedLinkCard(node);
+      if (token) {
+        const host = new URL(token.url).hostname;
+        const label = token.data.description || token.title;
+        return `<span class="tl-preview-block">${esc(label ? label + ' · ' + host : host)}</span>`;
+      }
+    }
     const content = [...node.childNodes].map(inline).join('');
     if (/^(STRONG|EM|DEL|S|U|CODE)$/.test(tag)) return `<${tag.toLowerCase()}>${content}</${tag.toLowerCase()}>`;
     const block = /^H[1-6]$/.test(tag) || node.classList?.contains('callout-title') ? 'heading' : noteSummaryBlocks[tag];
@@ -9451,12 +9950,12 @@ function enhance(root, terms, editable = root.id === 'ed-prev') {
     if (attachmentLink(a.getAttribute('href')) && !decorateAttachment(a, editable)) return;
     const nid = noteLinkId(a.getAttribute('href'));
     if (nid) { a.classList.add('note-link'); const t = S.notes.get(nid); if (t) a.title = tt('link.note', { title: t.title }); else { a.classList.add('broken'); a.title = tt(S.trash.has(nid) ? 'trash.moved' : 'link.note.deleted'); } return; }
-    a.target = '_blank'; a.rel = 'noopener';
+    a.target = '_blank'; a.rel = a.closest('.link-card') ? 'noopener noreferrer' : 'noopener';
   });
   prepareMarkdownImages(root);
   fixImgs(root);
   if (editable) root.querySelectorAll('[data-callout-label]').forEach(editCalloutTitle);
-  if (root.id === 'ed-prev') { visTidy(root); prepVisTasks(root); }
+  if (root.id === 'ed-prev') { visTidy(root); prepVisTasks(root); prepareEditorLinkCards(root); }
   enhanceMarkdownCode(root);
   if (terms) markTerms(root, terms);
 }
@@ -10607,6 +11106,10 @@ function setListContent(html) {
   if (list.contains(voice)) $('#list-note-actions').prepend(voice);
   listMarkup = html;
   list.innerHTML = html;
+  for (const row of list.querySelectorAll('.note-row[data-link-thumbnail], .note-row:has(> .link-thumb)')) {
+    const path = row.dataset.linkThumbnail;
+    setLinkThumbnail(row, path ? localImages[path] || path : null, cardMediaForNote(row.dataset.id));
+  }
   if (backupInList) list.prepend(backup);
   if (focused === voice || (backupInList && backup.contains(focused))) focused.focus({ preventScroll: true });
   if (top) list.scrollTop = top;
@@ -10759,14 +11262,16 @@ function renderList() {
   if (want >= S.listLimit) S.listLimit = want + LIST_STEP;
   const shown = list.length > S.listLimit + LIST_STEP / 4 ? list.slice(0, S.listLimit) : list;
   setListContent(prefix + shown.map(n => {
+    const linkRow = standaloneLinkRow(n.body);
+    const thumbnail = linkRow?.thumbnail;
     const badge = S.select ? '' : noteShareBadge(n);
     return (grouped && n.section !== prevSec ? (prevSec = n.section, `<button type="button" class="grp-h" data-grp="${esc(n.section)}" title="${tt('list.group.open', { section: esc(secPath(n.section)) })}"><span>${n.section === S.section ? '' : uiIcon('folder', 20, 'fico')}${esc(relPath(n.section))}</span><span class="n">${gcount.get(n.section)}</span></button>`) : '') + (S.renaming?.id === n.id ? renameForm(n.id) : `
     <div class="row-item${reorder ? ' can-drag' : ''}${S.select ? ' selecting' : ''}${S.select?.has(n.id) ? ' selected' : ''}${badge ? ' has-share' : ''}" data-id="${esc(n.id)}" data-sec="${esc(n.section)}">
       ${S.select ? `<span class="selbox" aria-hidden="true">${S.select.has(n.id) ? '✓' : ''}</span>` : ''}
       ${reorder ? `<span class="grip" data-grip="${esc(n.id)}" title="${tt('list.grip')}" aria-hidden="true">${uiIcon('grip', 16)}</span>` : ''}
-      <button class="item action-row note-row"${scAttr(n.section)} data-id="${esc(n.id)}" aria-current="${!S.select && n.id === S.noteId}" ${S.select ? `aria-pressed="${S.select.has(n.id)}"` : ''} ${S.canWrite && !S.select && FINE && canEditIn(spaceOfNote(n)) ? 'draggable="true"' : ''}>
+      <button class="item action-row note-row"${scAttr(n.section)} data-id="${esc(n.id)}"${thumbnail ? ` data-link-thumbnail="${esc(thumbnail)}"` : ''} aria-current="${!S.select && n.id === S.noteId}" ${S.select ? `aria-pressed="${S.select.has(n.id)}"` : ''} ${S.canWrite && !S.select && FINE && canEditIn(spaceOfNote(n)) ? 'draggable="true"' : ''}>
         <span class="t">${isPinned(n) ? `<span class="star" title="${tt('list.star')}">${uiIcon('star', 14)}</span>` : ''}${hl(noteTitle(n), terms)}</span>
-        ${terms ? `<span class="snip">${snippet(n, terms)}</span>` : `<span class="tl-text">${noteSummaryHtml(n.body)}</span>`}
+        ${terms ? `<span class="snip">${snippet(n, terms)}</span>` : `<span class="tl-text">${linkRow?.summary ?? noteSummaryHtml(n.body)}</span>`}
         <span class="meta">${srsPill(n.id)}${learnBar(n)}${showSec && n.section !== S.section ? `<span class="pill" title="${esc(secPath(n.section))}">${esc(S.sections.get(n.section)?.title || '—')}</span>` : ''}${tagsMeta(n.tags)}${whenHtml(n)}</span>
       </button>
       ${badge}
@@ -11777,8 +12282,19 @@ const IMG_MIME = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg
 const imgLinks = body => [...(body || '').matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)].map(m => m[1]);
 const ATTACHMENT_LINKS = /(\]\(\s*<?)(\/api\/(?:files\/files|retenote\/voice)\/[^)\s>]+)/g;
 const fileAttachment = u => !!(attachmentLink(u) || voiceLink(u));
-const fileLinks = body => imgLinks(body).concat([...(body || '').matchAll(ATTACHMENT_LINKS)].map(m => m[2]).filter(fileAttachment));
-const ownImg = u => window.NOTES_FLAVOR === 'public' ? /^\/api\/files\//.test(u) || !!voiceLink(u) : ownGitHubImage(u);
+function imgAndCardLinks(body) {
+  const links = imgLinks(body);
+  mapLinkCardMarkdown(body || '', token => {
+    for (const key of linkCardFileKeys) {
+      const path = linkCardFilePath(key, token.data[key]);
+      if (path) links.push(path);
+    }
+    return '';
+  });
+  return links;
+}
+const fileLinks = body => imgAndCardLinks(body).concat([...(body || '').matchAll(ATTACHMENT_LINKS)].map(m => m[2]).filter(fileAttachment));
+const ownImg = u => window.NOTES_FLAVOR === 'public' ? /^\/api\/files\//.test(u) || !!voiceLink(u) || sharedSiteIcon(u) : ownGitHubImage(u);
 async function fetchImg(u) {
   if (voiceLink(u)) {
     try { return new Uint8Array(await (await voiceBlob(u, S.uid)).arrayBuffer()); } catch { return null; }
@@ -11922,8 +12438,24 @@ function zipFileHash(bytes, url) {
   return ext ? md5hex(new TextEncoder().encode(ext + ':' + hash)) : hash;
 }
 function rewriteBackupFiles(body, replace) {
-  return (body || '').replace(/(!\[[^\]]*\]\(\s*<?)([^)\s>]+)/g, (all, pre, url) => pre + replace(url))
+  const rewritten = (body || '').replace(/(!\[[^\]]*\]\(\s*<?)([^)\s>]+)/g, (all, pre, url) => pre + replace(url))
     .replace(ATTACHMENT_LINKS, (all, pre, url) => pre + replace(url));
+  return rewriteCardFiles(rewritten, replace);
+}
+function rewriteCardFiles(body, replace) {
+  return mapLinkCardMarkdown(body, token => {
+    const data = {...token.data};
+    let changed = false;
+    for (const key of linkCardFileKeys) {
+      const path = linkCardFilePath(key, data[key]);
+      if (!path) continue;
+      const next = replace(path);
+      if (next === path) continue;
+      data[key] = next || undefined;
+      changed = true;
+    }
+    return changed ? token.link + '\n<!--rn-card ' + linkCardMetadata(data) + '-->' : token.raw;
+  });
 }
 async function zipToBackup(file) {
   const z = await unzip(file);
@@ -11958,7 +12490,7 @@ async function zipToBackup(file) {
   const mine = window.NOTES_OWN_FILES && candidates.size ? await window.NOTES_OWN_FILES(candidates).catch(() => new Set()) : null;
   d.availableFiles = new Set();
   for (const u of candidates) {
-    if (!ownImg(u) || (mine && !mine.has(u))) continue;
+    if (!ownImg(u) || (mine && !mine.has(u) && !sharedSiteIcon(u))) continue;
     const bytes = await fetchImg(u);
     if (!bytes) continue;
     const hash = zipFileHash(bytes, u);
@@ -11966,6 +12498,7 @@ async function zipToBackup(file) {
     if (!images[hash]) continue; images[hash].saved ||= u;
   }
   d.images = images; d.fileHashes = key; d.archiveHashes = archive; d.zip = true;
+  d.missingArchiveFiles = missing;
   d.missing = [...missing].map(u => (typeof map[u] === 'string' ? map[u].split('/').pop() : u.split('/').pop()) || u);
   d.missingNotes = d.notes.filter(n => typeof n?.body === 'string' && fileLinks(n.body).some(u => missing.has(u)))
     .map(n => typeof n.title === 'string' && n.title || tt('note.untitled'));
@@ -12772,7 +13305,7 @@ async function importRun(d, X, mode, say, opts = {}) {
     for (const n of d.notes) {
       if (writing.has(n.id)) continue;
       const existing = S.notes.get(n.id) || S.trash.get(n.id);
-      if (existing) for (const path of imgLinks(existing.body)) retainedImages.add(path);
+      if (existing) for (const path of imgAndCardLinks(existing.body)) retainedImages.add(path);
     }
   }
   const fromEn = d.source === 'evernote', repairs = uploadReady() ? d.repairs || [] : [];
@@ -12852,6 +13385,10 @@ async function importRun(d, X, mode, say, opts = {}) {
       return `*[(${enexImageLabel(imgs[h])})](#enex-image-${h})*`;
     })
       .replace(/(\]\(\s*<?)enex:([0-9a-f]{32})(?=[>)\s])/g, (all, pre, h) => fileAttachment(imgs[h]?.orig) ? pre + (url[h] || imgs[h].orig) : all);
+  }
+  if (d.zip && d.missingArchiveFiles?.size) for (const note of notes) {
+    // Missing card images fall back to text. Existing Markdown attachments keep their original link.
+    note.body = rewriteCardFiles(note.body, path => d.missingArchiveFiles.has(path) && !d.availableFiles.has(path) ? '' : path);
   }
   const strip = o => { const c = { ...o }; delete c.id; return c; };
   let done = 0; const total = secs.length + notes.length + repairs.length + srs.length;
@@ -13002,7 +13539,7 @@ function pickMarkdown(section) {
   picker.click();
 }
 function exportMarkdown(note) {
-  const url = URL.createObjectURL(new Blob([note.body || ''], {type:'text/markdown;charset=utf-8'}));
+  const url = URL.createObjectURL(new Blob([exportCardMarkdown(note.body || '')], {type:'text/markdown;charset=utf-8'}));
   const link = document.createElement('a');
   link.href = url;
   link.download = (note.title.replace(/[\x00-\x1f<>:"/\\|?*]/g, '_').trim().slice(0, 100) || tt('note.untitled')) + '.md';
@@ -16200,7 +16737,7 @@ function renderTrashed(box, n) {
     ${S.canWrite ? `<div class="trash-banner"><span>${tt('trash.banner', { n: daysLeft(n) })}${n.deletedBy && spaceOfNote(n) ? '. ' + tt('trash.banner.by', { name: esc(personName(n.deletedBy) || tt('trash.member')) }) : ''}</span>${trashNoteBusy(n.id)
       ? `<span role="status">${tt('trash.working')}</span>`
       : (canEditIn(spaceOfNote(n)) ? '<button class="btn primary" id="tr-restore">' + tt('trash.restore') + '</button>' : '') + (canPurge(n) ? '<button class="btn danger" id="tr-purge">' + tt('trash.purge') + '</button>' : '')}</div>` : ''}
-    <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body) : `<p class="hint">${tt('note.empty')}</p>`}</div>`;
+    <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body, n.id) : `<p class="hint">${tt('note.empty')}</p>`}</div>`;
   enhance($('#md'), null);
   addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
   $('#back').onclick = () => S.headingVisit ? backFromHeading() : returnFromNote(n.id);
@@ -16538,7 +17075,7 @@ function renderReader(scrollTop) {
     </div>
     ${trainable(n) || canEdit ? `<div class="r-cta">${trainable(n) ? `<button class="btn primary" id="drill">${tt('reader.drill')}</button>` : ''}${canEdit ? `<button class="btn" id="edit" title="${tt('note.edit')}" aria-label="${tt('note.edit')}"><span class="edit-t">${tt('note.edit')}</span><span class="edit-i" aria-hidden="true">${uiIcon('edit')}</span></button>` : ''}</div>` : ''}
     ${canEdit && getDraft(n.id) && draftDiffers(n.id, getDraft(n.id)) ? `<div class="draft-note"><span>${tt('draft.has', { time: hhmm(getDraft(n.id).ts) })}</span><button class="btn primary" id="dr-cont">${tt('draft.continue')}</button></div>` : ''}
-    <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body) : exactAnswerHtml(n.exactAnswer) || `<p class="hint">${tt('reader.noanswer')}</p>`}</div>`;
+    <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body, n.id) : exactAnswerHtml(n.exactAnswer) || `<p class="hint">${tt('reader.noanswer')}</p>`}</div>`;
   renderNoteSyncLabel();
   if ($('#note-history-open')) $('#note-history-open').onclick = event => openHistory(n.id, event.currentTarget);
   if ($('#push-reminder-open')) $('#push-reminder-open').onclick = event => openReminder(n, event.currentTarget);
@@ -17655,8 +18192,7 @@ function liveSetBody(E, from, to, at, ops) {
       if (!offsets) return null;
       // Общая позиция двух текстовых узлов может быть началом нового пункта
       // или концом предыдущего. Запоминаем сторону до замены DOM.
-      const next = (node, offset) => node.nodeType === Node.TEXT_NODE ? offset === 0 : offset < node.childNodes.length;
-      return { offsets, sides: [next(range.startContainer, range.startOffset), next(range.endContainer, range.endOffset)] };
+      return { offsets, sides: visRangeSides(range) };
     };
     const selected = capture(r), saved = capture(savedRange);
     const backward = selected && !r.collapsed && (s.anchorNode !== r.startContainer || s.anchorOffset !== r.startOffset);
@@ -18880,6 +19416,16 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
   }
   $('#lib').classList.add('reading'); renderReader(true);
   if (E.fromTemplate) guardCheck();
+  if ((clip?.previewImage || clip?.previewIcon) && canLoadEditorLinkPreview()) {
+    const token = noteLinkCardExtension.tokenizer(E.draft.body);
+    if (token?.data.id === E.clipId && linkCardCanHaveImage(token)) {
+      const image = !token.data.thumbnail && clip.previewImage;
+      const icon = !token.data.favicon && clip.previewIcon;
+      const vis = $('#ed-prev'), field = $('#ed-body');
+      if (vis) void loadVisualLinkMedia(vis, token, image, icon);
+      else if (field) void loadMarkdownLinkMedia(field, token, image, icon);
+    }
+  }
   return true;
 }
 $('#new-note').addEventListener('click', e => { e.currentTarget.focus({ preventScroll: true }); newNote(); });
@@ -19009,7 +19555,7 @@ function editorBodyHtml(E) {
         <div class="ed-panes ${E.tab === 'split' ? 'split' : ''}">
           ${E.tab !== 'prev' ? `<textarea id="ed-body" spellcheck="true" aria-labelledby="ed-content-label">
 ${esc(d.body)}</textarea>` : ''}
-          ${E.tab !== 'edit' ? `<div class="preview md visual" id="ed-prev" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-labelledby="ed-content-label">${renderMd(d.body)}</div>` : ''}
+          ${E.tab !== 'edit' ? `<div class="preview md visual" id="ed-prev" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-labelledby="ed-content-label">${renderMd(d.body, E.id)}</div>` : ''}
         </div>`;
 }
 function focusEditorModeControl(box) {
@@ -19017,16 +19563,857 @@ function focusEditorModeControl(box) {
   const control = toggle?.getClientRects().length ? toggle : box.querySelector('#ed-mode-tabs [aria-pressed="true"]');
   control?.focus({preventScroll: true});
 }
+function prepareEditorLinkCards(vis) {
+  for (const card of vis.querySelectorAll('.link-card[data-card-markdown]')) {
+    const token = storedLinkCard(card);
+    if (!token) continue;
+    card.contentEditable = 'false';
+    const job = vis._linkEditor?.linkCardJobs?.get(token.raw);
+    if (job?.state || !card.querySelector('.link-menu')) {
+      replaceEditorLinkCard(card, editorLinkCard(token, editorLinkJobOptions(job)));
+    }
+  }
+  const last = vis.lastElementChild;
+  if (last?.matches('.link-card[data-card-markdown]')) editorParagraphAfterCard(last);
+}
+function canLoadEditorLinkPreview() {
+  return !!window.NOTES_LINK_PREVIEW && !!S.uid && !guestOn();
+}
+function editorLinkCard(token, options) {
+  const failedInitial = !options && token.data.needsPreview && token.data.view !== 'url' && canLoadEditorLinkPreview();
+  const card = noteLinkCardElement(token, () => {}, {
+    ...(failedInitial ? {state: 'error', onRetry: () => {}} : options), prepareImage: cardMediaForNote(S.editing?.id),
+  });
+  if (options?.state) card.dataset.linkRefresh = options.state;
+  const retry = card.querySelector('.link-retry');
+  if (retry) retry.onclick = null;
+  const button = card.querySelector('.link-menu');
+  // Делегируем меню родителю, чтобы оно работало и после восстановления HTML из истории.
+  button.onclick = null;
+  button.tabIndex = 0;
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-expanded', 'false');
+  return card;
+}
+function editorParagraphAfterCard(card) {
+  const next = card.nextElementSibling;
+  if (next?.tagName === 'P' && next.contentEditable !== 'false') return next;
+  const line = document.createElement('p');
+  line.append(document.createElement('br'));
+  card.after(line);
+  return line;
+}
+function restoreEditorCardCaret(vis) {
+  const line = vis.lastElementChild;
+  if (line?.tagName !== 'P' || !line.previousElementSibling?.matches('.link-card[data-card-markdown]') ||
+      line.childNodes.length !== 1 || line.firstChild.nodeName !== 'BR') return;
+  const selection = getSelection();
+  const anchor = selection.anchorNode;
+  const element = anchor?.nodeType === 1 ? anchor : anchor?.parentElement;
+  if (!vis.contains(anchor) ||
+      (selection.isCollapsed && (anchor === vis || element?.closest('.link-card[data-card-markdown]')))) {
+    caretAfter(line, 0);
+  }
+}
+function replaceEditorLinkCard(current, next, preferRetry = false) {
+  const focused = current.contains(document.activeElement);
+  current.replaceWith(next);
+  if (focused) next.querySelector(preferRetry ? '.link-retry' : '.link-menu')?.focus({preventScroll: true});
+}
+function commitEditorLinkCard(vis, card, token, options) {
+  const E = vis._linkEditor, history = visHist(vis);
+  const conversion = E?.savedLinkUndo;
+  const joinsConversion = conversion?.id === token.data.id && E.draft.body === conversion.body;
+  const start = joinsConversion ? history.stack.indexOf(conversion.before) : -1;
+  histRecord(vis);
+  replaceEditorLinkCard(card, editorLinkCard(token, options));
+  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  histRecord(vis);
+  if (start >= 0 && history.i > start && history.stack[start] === conversion.before) {
+    history.stack.splice(start + 1, history.i - start - 1);
+    history.i = start + 1;
+    conversion.snapshot = history.stack[history.i];
+    conversion.body = E.draft.body;
+  }
+}
+function editorLinkJobOptions(job) {
+  return job?.state ? {state: job.state, onRetry: job.busy ? undefined : job.retry} : undefined;
+}
+function pruneEditorLinkJobs(E) {
+  if (!E.linkCardJobs?.size) return;
+  for (const raw of E.linkCardJobs.keys()) if (!E.draft.body.includes(raw)) E.linkCardJobs.delete(raw);
+}
+const linkCardCanHaveImage = token => ['large', 'compact'].includes(token.data.view);
+async function linkPreviewThumbnail(reply, icon) {
+  const {type, data} = reply || {};
+  const raster = /^image\/(?:png|jpeg|webp|gif)$/.test(type);
+  const ico = icon && /^image\/(?:x-icon|vnd\.microsoft\.icon|ico)$/.test(type);
+  if (!(raster || ico) || typeof data !== 'string' || data.length > 1048576) {
+    throw new Error('Invalid preview image');
+  }
+  const bytes = Uint8Array.from(atob(data), ch => ch.charCodeAt(0));
+  const bitmap = await createImageBitmap(new Blob([bytes], {type}));
+  const canvas = document.createElement('canvas');
+  try {
+    const scale = Math.min(1, (icon ? 32 : 480) / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  } finally { bitmap.close(); }
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.8));
+  if (!blob?.size) throw new Error('Invalid preview image');
+  return blob;
+}
+async function loadLinkCardImage(source, isCurrent, show, save, icon = false, refresh = false) {
+  const uid = S.uid;
+  const current = () => S.uid === uid && isCurrent();
+  if (!current()) return;
+  const busy = show && setTimeout(() => { if (current()) show('image-loading'); }, 220);
+  try {
+    let preview = await window.NOTES_LINK_PREVIEW(source, icon ? 'icon' : true, refresh);
+    for (const delay of [400, 1000, 2200]) {
+      if (!icon || !preview?.pending || !current()) break;
+      await new Promise(resolve => setTimeout(resolve, delay));
+      if (!current()) return;
+      preview = await window.NOTES_LINK_PREVIEW(source, 'icon', refresh);
+    }
+    if (!current()) return;
+    if (icon && sharedSiteIcon(preview?.path)) { save(preview.path); return; }
+    const blob = await linkPreviewThumbnail(preview, icon);
+    if (!current()) return;
+    const fileId = crypto.randomUUID().replaceAll('-', '').slice(0, 15);
+    const path = await uploadBlob(blob, false, undefined, fileId);
+    if (current()) save(path);
+    else if (S.uid === uid) void window.NOTES_DISCARD_LINK_IMAGE?.(fileId, uid).catch(() => {});
+  } catch (error) {
+    if (current()) show?.(error?.code === 'limit' ? 'image-quota' : 'image-error');
+  } finally { clearTimeout(busy); }
+}
+function startVisualLinkJob(vis, token, retry) {
+  const E = vis._linkEditor;
+  let raw = token.raw;
+  if (!E || S.editing !== E || !vis.isConnected || !E.draft.body.includes(raw)) return;
+  // Превью и фото относятся к вставке в черновике, которая переживает перерисовку DOM.
+  const jobs = E.linkCardJobs ||= new Map();
+  if (jobs.get(raw)?.busy) return;
+  const renderedCard = () => E.linkCardView.querySelector(`[data-card-markdown="${CSS.escape(encodeURIComponent(raw))}"]`);
+  const uid = S.uid;
+  const current = () => S.editing === E && S.uid === uid && E.linkCardView?.isConnected &&
+    jobs.get(raw) === job && E.draft.body.includes(raw);
+  const job = {busy: true, state: null, retry: () => { if (!job.busy && current()) retry(E.linkCardView, token); }};
+  jobs.set(raw, job);
+  return {
+    current,
+    show(state, busy) {
+      job.state = state;
+      job.busy = busy;
+      const card = renderedCard();
+      if (card) replaceEditorLinkCard(card, editorLinkCard(token, editorLinkJobOptions(job)), !busy);
+    },
+    commit(next, keep = false, clearStatus = false) {
+      const view = E.linkCardView;
+      const card = renderedCard();
+      const field = view.parentElement.querySelector('#ed-body');
+      jobs.delete(raw);
+      const previous = token;
+      if (keep) {
+        raw = next.raw;
+        token = next;
+        if (clearStatus) job.state = null;
+        jobs.set(raw, job);
+      }
+      // В режиме «Рядом» визуальная область может ещё ждать перерисовки по Markdown.
+      if (field && (!card || document.activeElement === field || view._renderedMarkdownRevision !== view._markdownRevision)) {
+        replaceMarkdownLinkCard(field, previous, next.raw);
+      } else if (card) commitEditorLinkCard(view, card, next, keep ? editorLinkJobOptions(job) : undefined);
+      return view;
+    },
+    finish() {
+      if (!job.busy || jobs.get(raw) !== job) return;
+      const card = job.state && current() ? renderedCard() : null;
+      jobs.delete(raw);
+      if (card) replaceEditorLinkCard(card, editorLinkCard(token));
+    },
+  };
+}
+async function loadVisualLinkMedia(vis, token, image, icon, refresh = false) {
+  if (!image && !icon) return;
+  const job = startVisualLinkJob(vis, token, (view, latest) => loadVisualLinkMedia(view, latest, image));
+  if (!job) return;
+  const save = (key, path) => {
+    const next = linkCardMarkdown(token.url, token.title, {...token.data, [key]: path}, token.data.id);
+    token = noteLinkCardExtension.tokenizer(next);
+    job.commit(token, true, key === 'thumbnail');
+  };
+  try {
+    if (image) await loadLinkCardImage(image, job.current, state => job.show(state, state === 'image-loading'), path => save('thumbnail', path));
+    if (icon) await loadLinkCardImage(icon, () => job.current() && !S.editing?.saving, null, path => save('favicon', path), true, refresh);
+  } finally { job.finish(); }
+}
+async function refreshEditorLinkCard(vis, token) {
+  const job = startVisualLinkJob(vis, token, view => refreshEditorLinkCard(view, token));
+  if (!job) return;
+  histRecord(vis);
+  const initial = token.data.needsPreview;
+  job.show(initial ? 'loading' : 'refreshing', true);
+  try {
+    let preview;
+    try { preview = await window.NOTES_LINK_PREVIEW(token.url); }
+    catch {
+      if (job.current()) job.show(initial ? 'error' : 'refresh-error', false);
+      return;
+    }
+    if (!job.current() || S.editing.saving) return;
+    const next = noteLinkCardExtension.tokenizer(loadedLinkMarkdown(token, preview));
+    const view = job.commit(next);
+    if (linkCardCanHaveImage(next)) void loadVisualLinkMedia(view, next, preview.image, preview.favicon, !initial);
+  } finally { job.finish(); }
+}
+function loadedLinkMarkdown(token, preview) {
+  return linkCardMarkdown(token.url, preview.title, {
+    ...token.data, needsPreview: false, site: preview.site, description: preview.description,
+  }, token.data.id);
+}
+function openEditorLinkActions(vis, card) {
+  const token = storedLinkCard(card);
+  if (!token) return;
+  let trigger = card.querySelector('.link-menu');
+  const dialog = linkActionDialog({
+    current: token.data.view,
+    onSelect(view) {
+      if (!vis.isConnected || !vis.contains(card)) return;
+      histRecord(vis);
+      const md = linkCardMarkdown(token.url, token.title, {...token.data, view}, token.data.id);
+      const replacement = editorLinkCard(noteLinkCardExtension.tokenizer(md));
+      card.replaceWith(replacement);
+      trigger = replacement.querySelector('.link-menu');
+      vis.dispatchEvent(new Event('input', {bubbles: true}));
+      histRecord(vis);
+      if (token.data.needsPreview && view !== 'url' && canLoadEditorLinkPreview()) {
+        refreshEditorLinkCard(vis, storedLinkCard(replacement));
+      }
+    },
+    onOpen: () => window.open(token.url, '_blank', 'noopener,noreferrer'),
+    onCopy: async () => toast(await copyText(token.url) ? tt('share.copied') : tt('linkCard.copyFailed')),
+    onRefresh: canLoadEditorLinkPreview() && !vis._linkEditor?.linkCardJobs?.get(token.raw)?.busy &&
+      ['large', 'compact'].includes(token.data.view) ? () => refreshEditorLinkCard(vis, token) : undefined,
+  });
+  document.body.append(dialog);
+  trigger.setAttribute('aria-expanded', 'true');
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus({preventScroll: true});
+  }, {once: true});
+  dialog.showModal();
+}
+function previewPasteUrl(clipboard) {
+  if (!canLoadEditorLinkPreview() || clipboard?.files.length) return '';
+  const address = pastedUrl(clipboard);
+  if (!/^https?:\/\//i.test(address) || address.length > 2048) return '';
+  try {
+    const url = new URL(address);
+    return url.username || url.password ? '' : url.href;
+  } catch { return ''; }
+}
+function pastedLinkMarkdown(url, view) {
+  return linkCardMarkdown(url, url, {view, standalone: false, needsPreview: true});
+}
+function insertMarkdownLinkBlock(field, start, end, raw) {
+  const before = field.value.slice(0, start);
+  const after = field.value.slice(end);
+  replaceRange(field, start, end, (before && !/\n\s*\n$/.test(before) ? '\n' : '') + raw +
+    (after && !/^\n\s*\n/.test(after) ? '\n' : ''));
+}
+function replaceMarkdownKeepingSelection(field, start, end, next) {
+  if (document.activeElement !== field) {
+    field.setRangeText(next, start, end, 'preserve');
+    field.dispatchEvent(new Event('input', {bubbles: true}));
+    return;
+  }
+  const shift = pos => pos <= start ? pos : pos >= end ? pos + next.length - (end - start) : start + next.length;
+  const direction = field.selectionDirection;
+  const a = shift(field.selectionStart), b = shift(field.selectionEnd);
+  replaceRange(field, start, end, next, a, b);
+  if (direction === 'backward') field.setSelectionRange(a, b, direction);
+}
+function replaceMarkdownLinkCard(field, token, next) {
+  const start = field.value.indexOf(token.raw);
+  if (start < 0) return;
+  const history = S.editing?.savedMarkdownLinkHistory;
+  if (!history) return replaceMarkdownKeepingSelection(field, start, start + token.raw.length, next);
+  const last = history.undo.at(-1);
+  const joinsCurrent = last?.after === field.value && document.activeElement === field;
+  history.applying = true;
+  try { replaceMarkdownKeepingSelection(field, start, start + token.raw.length, next); }
+  finally { history.applying = false; }
+  // Позднее превью должно появиться и в снимках следующих преобразований той же заметки.
+  for (const entry of [...history.undo, ...history.redo]) {
+    for (const [snapshot, caret] of [['before', 'beforeCaret'], ['after', 'afterCaret']]) {
+      const body = entry[snapshot], offset = body.indexOf(token.raw);
+      if (offset < 0) continue;
+      const end = offset + token.raw.length;
+      entry[snapshot] = body.slice(0, offset) + next + body.slice(end);
+      if (entry[caret] >= end) entry[caret] += next.length - token.raw.length;
+      else if (entry[caret] > offset) entry[caret] = offset + Math.min(next.length, entry[caret] - offset);
+    }
+  }
+  if (joinsCurrent) last.steps++;
+}
+function stepSavedMarkdownLink(field, redo) {
+  const history = S.editing?.savedMarkdownLinkHistory;
+  if (!history || history.applying) return false;
+  const fromStack = redo ? history.redo : history.undo;
+  const conversion = fromStack.at(-1);
+  if (!conversion) return false;
+  const [from, to] = redo ? [conversion.before, conversion.after] : [conversion.after, conversion.before];
+  if (field.value !== from) return false;
+  field.focus({preventScroll: true});
+  const command = redo ? 'redo' : 'undo';
+  history.applying = true;
+  try {
+    // В браузере у загрузки превью могут быть отдельные шаги или ни одного, если поле было без фокуса.
+    for (let i = 0; i < conversion.steps && field.value !== to; i++) {
+      if (!document.execCommand(command)) break;
+    }
+    if (field.value !== to) {
+      field.setRangeText(to, 0, field.value.length, 'preserve');
+      field.dispatchEvent(new Event('input', {bubbles: true}));
+    }
+    const caret = redo ? conversion.afterCaret : conversion.beforeCaret;
+    field.setSelectionRange(caret, caret);
+    fromStack.pop();
+    (redo ? history.undo : history.redo).push(conversion);
+  } finally { history.applying = false; }
+  return true;
+}
+function markdownLinkStatus(field, readToken) {
+  const status = document.createElement('div');
+  const remove = () => {
+    status.remove();
+    field.removeEventListener('input', removeStale);
+  };
+  const current = () => field.isConnected && status.isConnected && field.value.includes(readToken().raw);
+  const removeStale = () => { if (!current()) remove(); };
+  status.className = 'editor-link-status';
+  field.parentElement.after(status);
+  field.addEventListener('input', removeStale);
+  return {status, current, remove};
+}
+async function loadMarkdownLinkMedia(field, token, image, icon) {
+  if (!image && !icon) return;
+  const {status, current, remove} = markdownLinkStatus(field, () => token);
+  let problem = '';
+  const retry = () => {
+    field.focus({preventScroll: true});
+    remove();
+    loadMarkdownLinkMedia(field, token, image);
+  };
+  const show = state => {
+    problem = state;
+    status.replaceChildren(linkCard({url: token.url, title: token.title, description: token.data.description,
+      image: linkThumbnailPath(token.data.thumbnail), favicon: linkCardFilePath('favicon', token.data.favicon),
+      compact: true, state, onRetry: state === 'image-loading' ? undefined : retry}));
+  };
+  const save = (key, path) => {
+    const previous = token;
+    const next = linkCardMarkdown(token.url, token.title, {...token.data, [key]: path}, token.data.id);
+    token = noteLinkCardExtension.tokenizer(next);
+    replaceMarkdownLinkCard(field, previous, next);
+    if (key === 'thumbnail') { problem = ''; status.replaceChildren(); }
+    else if (problem) show(problem);
+  };
+  if (image) await loadLinkCardImage(image, current, show, path => save('thumbnail', path));
+  if (icon) await loadLinkCardImage(icon, () => current() && !S.editing?.saving, null, path => save('favicon', path), true);
+  if (!problem) remove();
+}
+async function loadMarkdownLinkPreview(field, token) {
+  const {status, current, remove} = markdownLinkStatus(field, () => token);
+  const show = (state, onRetry) => status.replaceChildren(linkCard({url: token.url, compact: true, state, onRetry}));
+  show('loading');
+  let preview;
+  try {
+    preview = await window.NOTES_LINK_PREVIEW(token.url);
+  } catch {
+    if (current()) show('error', () => {
+      field.focus({preventScroll: true});
+      remove();
+      loadMarkdownLinkPreview(field, token);
+    });
+    return;
+  }
+  if (!current() || S.editing?.saving) return;
+  remove();
+  const next = loadedLinkMarkdown(token, preview);
+  replaceMarkdownLinkCard(field, token, next);
+  if (linkCardCanHaveImage(token)) void loadMarkdownLinkMedia(field, noteLinkCardExtension.tokenizer(next), preview.image, preview.favicon);
+}
+function savedSiteAddress(href) {
+  try {
+    const url = new URL(href);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.href.length > 2048) return '';
+    if (url.origin === location.origin && url.pathname.startsWith('/app/')) return '';
+    return url.href;
+  } catch { return ''; }
+}
+function savedVisualSiteLink(anchor) {
+  return anchor && !anchor.closest('.link-card, pre, code, .vis-file, .voice-player') && !anchor.querySelector('img, code') &&
+    savedSiteAddress(anchor.getAttribute('href')) ? anchor : null;
+}
+function placeSavedLinkCard(root, anchor, card) {
+  const at = document.createRange();
+  at.setStartBefore(anchor);
+  at.collapse(true);
+  anchor.remove();
+  let block = at.startContainer;
+  while (block && block !== root && block.parentNode !== root) block = block.parentNode;
+  if (!block?.matches?.('blockquote, h1, h2, h3, h4, h5, h6')) {
+    visPlacePara(root, at, card);
+    return;
+  }
+  at.setEnd(block, block.childNodes.length);
+  const after = block.cloneNode(false);
+  after.append(at.extractContents());
+  block.after(card);
+  if (after.textContent.trim() || after.querySelector('img')) card.after(after);
+  if (!block.textContent.trim() && !block.querySelector('img')) block.remove();
+}
+function markdownTokenRange(body, raw, from, limit) {
+  if (!raw) return;
+  const [first, ...lines] = raw.split('\n');
+  const head = first || '\n';
+  for (let start = body.indexOf(head, from); start >= 0 && start < limit; start = body.indexOf(head, start + 1)) {
+    if (start + raw.length <= limit && body.startsWith(raw, start)) return {start, end: start + raw.length};
+    let end = start + first.length;
+    for (const [i, line] of lines.entries()) {
+      if (end >= limit || body[end++] !== '\n') { end = -1; break; }
+      // Marked removes ancestor indentation and quote prefixes from nested tokens.
+      while (line && end < limit && !body.startsWith(line, end) && /[ \t>]/.test(body[end])) end++;
+      if (!line && i < lines.length - 1) while (end < limit && /[ \t>]/.test(body[end])) end++;
+      if (!body.startsWith(line, end)) { end = -1; break; }
+      end += line.length;
+    }
+    if (end >= 0 && end <= limit) return {start, end};
+  }
+}
+function savedMarkdownTargets(body) {
+  const targets = [];
+  let offset = 0;
+  for (const block of marked.lexer(body)) {
+    if (block.type === 'noteLinkCard') {
+      targets.push({start: offset, end: offset + block.link.length, url: block.url,
+        label: block.data.label || (block.data.view === 'url' ? block.url : block.title), card: block});
+    } else if (['paragraph', 'heading', 'blockquote', 'list'].includes(block.type)) {
+      let index = 0;
+      function scan(tokens, start, limit, nested) {
+        let at = start;
+        for (const token of tokens) {
+          const raw = token.type === 'text' && token.tokens ? token.text : token.raw;
+          const range = markdownTokenRange(body, raw, at, limit);
+          if (!range) break;
+          if (token.type === 'link') {
+            const url = savedSiteAddress(token.href);
+            if (url && !token.tokens?.some(child => ['image', 'codespan'].includes(child.type))) {
+              targets.push({...range, url, label: plainText(token.text), block, offset, index: index++, nested});
+            }
+          } else if (['strong', 'em', 'del', 'paragraph', 'blockquote', 'list', 'list_item', 'text'].includes(token.type)) {
+            scan(token.tokens || token.items || [], range.start, range.end, true);
+          }
+          at = range.end;
+        }
+      }
+      scan(block.tokens || block.items || [], offset, offset + block.raw.length, block.type !== 'paragraph');
+    }
+    offset += block.raw.length;
+  }
+  return targets;
+}
+function savedLinkCardToken(target, view) {
+  const {url, label} = target;
+  return noteLinkCardExtension.tokenizer(linkCardMarkdown(url, label || url, {
+    view, standalone: false, needsPreview: view !== 'url', label: label === url ? undefined : label,
+  }));
+}
+function wireSavedSiteLinks(box, E, vis, field) {
+  if (E.template || !canLoadEditorLinkPreview()) return;
+  const panes = (field || vis).parentElement;
+  const toolbar = box.querySelector('.md-toolbar');
+  const tools = toolbar.parentElement;
+  let target, cachedBody, cachedLinks, dialog, pointedAnchor;
+  const button = linkMenuButton('', open);
+  button.classList.add('editor-saved-link-menu');
+  button.hidden = true;
+  panes.append(button);
+  const dismiss = () => { if (!dialog) { target = null; pointedAnchor = null; button.hidden = true; } };
+  function show(next) {
+    if (!next || dialog) return;
+    if (box.querySelector('.editor-link-offer')) return dismiss();
+    target = next;
+    button.setAttribute('aria-label', tt('linkCard.menu') + ' — ' + (next.label || new URL(next.url).hostname));
+    button.hidden = false;
+    position();
+  }
+  function position() {
+    if (!target || dialog || !box.isConnected) return;
+    const focused = document.activeElement === button;
+    const anchor = target.anchor;
+    const line = anchor?.closest('p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th');
+    const rect = anchor && [...anchor.getClientRects()].at(-1);
+    const bounds = panes.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    let beside = false, top;
+    if (line && rect) {
+      const remaining = document.createRange();
+      remaining.setStartAfter(anchor);
+      remaining.setEnd(line, line.childNodes.length);
+      const height = button.offsetHeight;
+      top = rect.top + (rect.height - height) / 2;
+      beside = !remaining.toString().trim() && !remaining.cloneContents().querySelector('img, br, svg') &&
+        rect.right + button.offsetWidth + 4 <= Math.min(line.getBoundingClientRect().right, bounds.right, (viewport?.offsetLeft || 0) + (viewport?.width || innerWidth)) &&
+        top >= Math.max(tools.getBoundingClientRect().bottom, viewport?.offsetTop || 0) &&
+        top + height <= (viewport?.offsetTop || 0) + (viewport?.height || innerHeight);
+    }
+    if (!beside) {
+      if (button.parentElement !== tools) toolbar.after(button);
+      button.classList.remove('is-by-link');
+      if (focused && document.activeElement !== button) button.focus({preventScroll: true});
+      return;
+    }
+    if (button.parentElement !== panes) panes.append(button);
+    button.classList.add('is-by-link');
+    button.style.left = (rect.right + 4 - bounds.left) + 'px';
+    button.style.top = (top - bounds.top) + 'px';
+    if (focused && document.activeElement !== button) button.focus({preventScroll: true});
+  }
+  E.positionSavedLinkMenu = position;
+  function markdownTargets(body) {
+    if (cachedBody !== body) { cachedBody = body; cachedLinks = savedMarkdownTargets(body); }
+    return cachedLinks;
+  }
+  function visualTarget(node) {
+    const anchor = savedVisualSiteLink((node?.nodeType === 1 ? node : node?.parentElement)?.closest('a'));
+    if (!vis?.contains(anchor)) return null;
+    return {anchor, url: savedSiteAddress(anchor.getAttribute('href')), label: anchor.textContent.trim()};
+  }
+  function update() {
+    if (dialog || document.activeElement === button || !box.isConnected) return;
+    if (box.querySelector('.editor-link-offer')) return dismiss();
+    if (pointedAnchor && pointedAnchor === target?.anchor) {
+      const pointed = visualTarget(pointedAnchor);
+      if (pointed) {
+        if (pointed.url !== target.url || pointed.label !== target.label) show(pointed);
+        return;
+      }
+    }
+    pointedAnchor = null;
+    if (field && document.activeElement === field && field.selectionStart === field.selectionEnd) {
+      const pos = field.selectionStart, body = field.value;
+      const end = body.indexOf('\n', pos);
+      if (!/https?:\/\/|www\./i.test(body.slice(body.lastIndexOf('\n', Math.max(0, pos - 1)) + 1, end < 0 ? body.length : end))) return dismiss();
+      const link = markdownTargets(body).find(item => pos >= item.start && pos < item.end);
+      if (link) return show({...link, body: cachedBody});
+    } else if (vis?.contains(document.activeElement) && getSelection().isCollapsed) {
+      const link = visualTarget(getSelection().anchorNode) || visualTarget(document.activeElement);
+      if (link) return show(link);
+    }
+    dismiss();
+  }
+  E.updateSavedLinkMenu = update;
+  const fieldFor = saved => saved.anchor ? vis : field;
+  const stillCurrent = saved => S.editing === E && box.isConnected && (saved.anchor ?
+    vis.contains(saved.anchor) && savedSiteAddress(saved.anchor.getAttribute('href')) === saved.url &&
+    saved.anchor.textContent.trim() === saved.label : field.value === saved.body);
+  function focusTarget(saved) {
+    const surface = fieldFor(saved);
+    if (!surface.isConnected) return;
+    surface.focus({preventScroll: true});
+    if (saved.anchor?.isConnected) {
+      const range = document.createRange();
+      range.selectNodeContents(saved.anchor);
+      range.collapse(false);
+      getSelection().removeAllRanges(); getSelection().addRange(range);
+    } else if (!saved.anchor && stillCurrent(saved)) field.setSelectionRange(saved.start, saved.start);
+  }
+  function changeLabel(saved, label) {
+    if (!stillCurrent(saved)) return;
+    if (saved.anchor) {
+      histRecord(vis);
+      saved.anchor.textContent = label;
+      vis.dispatchEvent(new Event('input', {bubbles: true}));
+      histRecord(vis);
+    } else replaceMarkdownKeepingSelection(field, saved.start, saved.end, `[${label.replace(/[\\\[\]]/g, ch => '\\' + ch)}](<${saved.url}>)`);
+  }
+  function trackMarkdownTitle(saved) {
+    const body = field.value;
+    if (body === saved.body) return saved;
+    const {start, end} = saved;
+    let shift = 0;
+    if (!body.startsWith(saved.body.slice(0, end))) {
+      if (!body.endsWith(saved.body.slice(start))) return null;
+      shift = body.length - saved.body.length;
+    }
+    const moved = markdownTargets(body).find(link => !link.card && link.start === start + shift && link.end === end + shift && link.url === saved.url);
+    return moved && {...moved, body};
+  }
+  async function loadTitle(saved) {
+    if (!stillCurrent(saved)) return;
+    const panel = document.createElement('div');
+    panel.className = 'editor-link-status';
+    const draw = (state, onRetry) => panel.replaceChildren(linkCard({url: saved.url, compact: true, state, onRetry}));
+    draw('loading');
+    panes.after(panel);
+    const surface = fieldFor(saved);
+    let editsLink = false;
+    function beforeEdit(event) {
+      if (saved.anchor || field.value !== saved.body || event.inputType?.startsWith('history')) return;
+      const {selectionStart, selectionEnd} = field;
+      const collapsed = selectionStart === selectionEnd;
+      const start = selectionStart - (collapsed && event.inputType === 'deleteContentBackward' ? 1 : 0);
+      const end = selectionEnd + (collapsed && event.inputType === 'deleteContentForward' ? 1 : 0);
+      editsLink = start < saved.end && end > saved.start;
+    }
+    const current = () => {
+      if (S.editing !== E || !surface.isConnected) return false;
+      if (saved.anchor) return stillCurrent(saved);
+      if (editsLink && field.value !== saved.body) return false;
+      const moved = trackMarkdownTitle(saved);
+      if (!moved) return false;
+      saved = moved;
+      return true;
+    };
+    const removeIfStale = () => { if (!current()) remove(); editsLink = false; };
+    function remove() {
+      surface.removeEventListener('beforeinput', beforeEdit);
+      surface.removeEventListener('input', removeIfStale);
+      panel.remove();
+    }
+    surface.addEventListener('beforeinput', beforeEdit);
+    surface.addEventListener('input', removeIfStale);
+    try {
+      const preview = await window.NOTES_LINK_PREVIEW(saved.url);
+      if (panel.isConnected && current()) changeLabel(saved, preview.title || saved.label || saved.url);
+      remove();
+    } catch {
+      if (panel.isConnected && current()) draw('error', () => { remove(); void loadTitle(saved); });
+      else remove();
+    }
+  }
+  function convert(saved, view) {
+    if (!stillCurrent(saved)) return;
+    const token = savedLinkCardToken(saved, view);
+    if (saved.anchor) {
+      histRecord(vis);
+      const history = visHist(vis), before = history.stack[history.i];
+      const card = editorLinkCard(token);
+      placeSavedLinkCard(vis, saved.anchor, card);
+      vis.dispatchEvent(new Event('input', {bubbles: true}));
+      histRecord(vis);
+      E.savedLinkUndo = {id: token.data.id, before, snapshot: history.stack[history.i], body: E.draft.body};
+      card.querySelector('.link-menu').focus({preventScroll: true});
+      void refreshEditorLinkCard(vis, token);
+      return;
+    }
+    if (saved.nested) {
+      // Для ссылки внутри форматирования делим отрисованный блок с сохранением разметки по обе стороны.
+      const root = document.createElement('div');
+      root.innerHTML = renderMd(saved.block.raw);
+      const anchor = [...root.querySelectorAll('a')].filter(savedVisualSiteLink)[saved.index];
+      if (!anchor) return;
+      placeSavedLinkCard(root, anchor, editorLinkCard(token));
+      const trailing = saved.block.raw.match(/\n*$/)[0];
+      replaceRange(field, saved.offset, saved.offset + saved.block.raw.length, htmlToMd(root) + trailing);
+    } else insertMarkdownLinkBlock(field, saved.start, saved.end, token.raw);
+    const history = E.savedMarkdownLinkHistory ||= {undo: [], redo: [], applying: false};
+    history.undo.push({before: saved.body, after: field.value, beforeCaret: saved.start, afterCaret: field.selectionStart, steps: 1});
+    if (history.undo.length > 200) history.undo.shift();
+    history.redo.length = 0;
+    void loadMarkdownLinkPreview(field, token);
+  }
+  function open(trigger) {
+    if (!target || dialog?.open || !stillCurrent(target)) return;
+    const saved = target;
+    let action;
+    const sheet = dialog = linkActionDialog({current: saved.card?.data.view ?? (saved.label === saved.url ? 'url' : undefined),
+      onSelect: view => { action = view; },
+      onOpen: () => window.open(saved.url, '_blank', 'noopener,noreferrer'),
+      onCopy: async () => toast(await copyText(saved.url) ? tt('share.copied') : tt('linkCard.copyFailed')),
+    });
+    document.body.append(sheet);
+    trigger.setAttribute('aria-expanded', 'true');
+    sheet.addEventListener('close', () => {
+      sheet.remove();
+      if (dialog !== sheet) return;
+      dialog = null;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (!action) { if (trigger.isConnected) trigger.focus({preventScroll: true}); return; }
+      if (saved.card) {
+        if (!stillCurrent(saved)) return;
+        const token = saved.card;
+        focusTarget(saved);
+        const markdown = linkCardMarkdown(token.url, token.title, {...token.data, view: action}, token.data.id);
+        replaceMarkdownKeepingSelection(field, saved.start, saved.start + token.raw.length, markdown);
+        if (token.data.needsPreview && action !== 'url') void loadMarkdownLinkPreview(field, noteLinkCardExtension.tokenizer(markdown));
+      } else if (action === 'url' || action === 'text') {
+        focusTarget(saved);
+        if (action === 'url') changeLabel(saved, saved.url);
+        else void loadTitle(saved);
+      } else { dismiss(); convert(saved, action); }
+    }, {once: true});
+    sheet.showModal();
+  }
+  const updateFromCaret = () => { pointedAnchor = null; update(); };
+  box.addEventListener('focusin', event => { if (event.target !== button) updateFromCaret(); });
+  for (const surface of [vis, field].filter(Boolean)) {
+    surface.addEventListener('input', event => {
+      if (event.isTrusted && document.activeElement === surface) updateFromCaret();
+      else update();
+    });
+    surface.addEventListener('keydown', event => {
+      if (['Tab', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key) || event.key.startsWith('Arrow')) pointedAnchor = null;
+      if (event.key !== 'Tab' || event.shiftKey || event.ctrlKey || event.metaKey) return;
+      update();
+      if (!target || button.hidden) return;
+      event.preventDefault(); event.stopImmediatePropagation();
+      button.focus({preventScroll: true});
+    }, true);
+  }
+  field?.addEventListener('click', updateFromCaret);
+  if (vis) {
+    // Переход через текст к панели не меняет цель, которую человек выбрал указателем.
+    const showPointed = link => { pointedAnchor = link.anchor; show(link); };
+    vis.addEventListener('pointerover', event => { const link = visualTarget(event.target); if (link) showPointed(link); });
+    vis.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const link = visualTarget(event.target);
+      if (link) { event.preventDefault(); showPointed(link); }
+      else updateFromCaret();
+    });
+    vis.addEventListener('contextmenu', event => {
+      const link = visualTarget(event.target);
+      if (link) { event.preventDefault(); showPointed(link); open(button); }
+    });
+  }
+  button.addEventListener('blur', () => requestAnimationFrame(update));
+}
+
+document.addEventListener('selectionchange', () => S.editing?.updateSavedLinkMenu?.());
+const positionSavedLinkMenu = () => S.editing?.positionSavedLinkMenu?.();
+document.addEventListener('scroll', positionSavedLinkMenu, {capture: true, passive: true});
+window.addEventListener('resize', positionSavedLinkMenu, {passive: true});
+window.visualViewport?.addEventListener('resize', positionSavedLinkMenu, {passive: true});
+
+function focusClipComment(E, ta, vis) {
+  if (!E.clipId) return false;
+  const card = noteLinkCardExtension.tokenizer(E.draft.body);
+  if (card?.data.id !== E.clipId) return false;
+  const rest = E.draft.body.slice(card.raw.length).trimStart();
+  if (!rest.startsWith(tt('clip.date', {date: ''}).trimEnd())) return false;
+  if (ta && E.tab === 'edit') {
+    ta.value = card.raw + '\n\n\n\n' + rest;
+    focusEditorField(ta);
+    ta.setSelectionRange(card.raw.length + 2, card.raw.length + 2);
+  } else if (vis?.firstElementChild?.matches('.link-card[data-card-markdown]')) {
+    const line = document.createElement('p');
+    line.dataset.clipComment = tt('linkCard.comment');
+    line.append(document.createElement('br'));
+    vis.firstElementChild.after(line);
+    focusEditorField(vis);
+    caretAfter(line, 0);
+    visHist(vis).stack[0].html = vis.innerHTML;
+  } else return false;
+  return true;
+}
 function wireEditorBody(box, E, refreshExactPreview = () => {}) {
   const d = E.draft, ta = box.querySelector('#ed-body'), vis = box.querySelector('#ed-prev');
   const modeToggle = box.querySelector('#ed-mode-toggle');
   modeToggle.onclick = () => modeToggle.setAttribute('aria-expanded', String(modeToggle.getAttribute('aria-expanded') === 'false'));
   E.pane = ta ? 'md' : 'vis';
-  if (vis) { lastVisPos = savedRange = null; enhance(vis); }
+  E.linkCardView = vis;
+  pruneEditorLinkJobs(E);
+  if (vis) {
+    vis._linkEditor = E;
+    lastVisPos = savedRange = null;
+    enhance(vis);
+  }
   const grow = () => { if (!ta || E.template) return; keepScroll(() => { ta.style.height = 'auto'; ta.style.height = Math.max(360, ta.scrollHeight + 4) + 'px'; }); };
   let pT, visDirty = false;
-  const renderVis = () => { clearTimeout(pT); if (vis) { visDirty = false; vis.innerHTML = renderMd(d.body); enhance(vis); } };
+  const renderVis = (keepSelection = false) => {
+    clearTimeout(pT);
+    if (!vis) return;
+    visDirty = false;
+    vis._renderedMarkdownRevision = vis._markdownRevision;
+    pruneEditorLinkJobs(E);
+    const selection = keepSelection && window.RNCollab && document.activeElement === vis ? getSelection() : null;
+    const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+    const offsets = visRangeOffsets(vis, range);
+    const sides = offsets && visRangeSides(range);
+    const backward = offsets && !range.collapsed && (selection.anchorNode !== range.startContainer || selection.anchorOffset !== range.startOffset);
+    const previous = offsets && vis.textContent;
+    vis.innerHTML = renderMd(d.body, E.id);
+    enhance(vis);
+    if (offsets) {
+      const mapped = visRangeFromOffsets(vis, liveSelectionOffsets(liveSelectionDiff(previous, vis.textContent), ...offsets), sides);
+      if (backward) selection.setBaseAndExtent(mapped.endContainer, mapped.endOffset, mapped.startContainer, mapped.startOffset);
+      else { selection.removeAllRanges(); selection.addRange(mapped); }
+    }
+    if (document.activeElement === vis) restoreEditorCardCaret(vis);
+  };
   E.ui = { grow, renderVis, refreshExactPreview };
+  wireSavedSiteLinks(box, E, vis, ta);
+  let offer;
+  const dismissOffer = () => { offer?.remove(); offer = null; };
+  const showOffer = (field, anchor, choose) => {
+    dismissOffer();
+    const markdownOffset = field === ta ? field.selectionEnd : null;
+    const restoreCaret = () => {
+      field.focus({preventScroll: true});
+      if (markdownOffset !== null) field.setSelectionRange(markdownOffset, markdownOffset);
+      else if (field.contains(anchor)) caretAfter(anchor, anchor.childNodes.length);
+    };
+    offer = linkFormatChoices(view => {
+      dismissOffer();
+      choose(view);
+    }, {onDismiss() { dismissOffer(); restoreCaret(); }});
+    offer.classList.add('editor-link-offer');
+    offer.addEventListener('mousedown', event => event.preventDefault());
+    // The buttons keep their native keyboard actions inside contenteditable.
+    offer.addEventListener('keydown', event => event.stopPropagation());
+    if (typeof anchor !== 'number') {
+      offer.contentEditable = 'false';
+      anchor.after(offer);
+      E.updateSavedLinkMenu?.();
+      return;
+    }
+    const panes = field.parentElement;
+    const rect = field.getBoundingClientRect();
+    const bounds = panes.getBoundingClientRect();
+    offer.style.left = (rect.left - bounds.left) + 'px';
+    offer.style.top = (anchor - bounds.top) + 'px';
+    offer.style.width = rect.width + 'px';
+    panes.append(offer);
+    E.updateSavedLinkMenu?.();
+  };
+  const offerKeys = event => {
+    if (!offer?.isConnected || event.target !== event.currentTarget) return;
+    if ((event.key === 'Tab' && event.shiftKey) || !['Tab', 'Escape'].includes(event.key)) {
+      if (!['Control', 'Alt', 'Meta', 'Shift'].includes(event.key)) dismissOffer();
+      return;
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (event.key === 'Escape') dismissOffer();
+    else offer.querySelector('button').focus({preventScroll: true});
+  };
+  for (const field of [ta, vis].filter(Boolean)) {
+    field.addEventListener('keydown', offerKeys, true);
+    field.addEventListener('beforeinput', dismissOffer);
+    field.addEventListener('input', dismissOffer);
+  }
+  const panes = (ta || vis).parentElement;
+  (panes.closest('form') || panes).addEventListener('pointerdown', event => {
+    if (offer && !offer.contains(event.target)) dismissOffer();
+  }, true);
+
   if (E.template) {
     // Шаблоны не поддерживают загруженные файлы, в том числе из буфера или при перетаскивании.
     for (const field of [ta, vis].filter(Boolean)) for (const type of ['paste', 'drop']) {
@@ -19040,10 +20427,17 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     const trackBody = liveTrackInput(E, 'body', ta);
     ta.addEventListener('input', e => {
       trackBody(ta.value, e);
+      const history = E.savedMarkdownLinkHistory;
+      if (history?.redo.length && !history.applying && !e.inputType?.startsWith('history')) history.redo.length = 0;
       delete E.visualUndo;
-      d.body = ta.value; grow(); refreshExactPreview();
+      d.body = ta.value; pruneEditorLinkJobs(E); grow(); refreshExactPreview();
       if (E.live) { liveOwn(E); livePeers(E); }
-      if (vis) { clearTimeout(pT); if (E.template) renderVis(); else pT = setTimeout(renderVis, 160); }
+      if (vis) {
+        vis._markdownRevision = (vis._markdownRevision || 0) + 1;
+        clearTimeout(pT);
+        if (E.template) renderVis();
+        else pT = setTimeout(() => renderVis(true), 160);
+      }
     });
     ta.addEventListener('keydown', e => {
       if (E.live && (e.ctrlKey || e.metaKey) && !e.altKey && (e.code === 'KeyZ' || e.code === 'KeyY')) { e.preventDefault(); liveUndo(E, e.code === 'KeyY' || e.shiftKey ? 1 : -1); return; }
@@ -19056,6 +20450,28 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     });
     ta.addEventListener('paste', e => {
       const url = pastedUrl(e.clipboardData), a0 = ta.selectionStart, a1 = ta.selectionEnd, sel = ta.value.slice(a0, a1);
+      const address = !E.template && previewPasteUrl(e.clipboardData);
+      const start = a0 ? ta.value.lastIndexOf('\n', a0 - 1) + 1 : 0;
+      const nextLine = ta.value.indexOf('\n', a1);
+      const end = nextLine < 0 ? ta.value.length : nextLine;
+      const left = ta.value.slice(start, a0), right = ta.value.slice(a1, end);
+      if (address && a0 === a1 && !(left + right).trim() &&
+          !blockOffsets(ta.value).some(block => block.start <= a0 && a0 < block.start + block.raw.length &&
+            /^ {0,3}(?:`{3,}|~{3,})/.test(block.raw))) {
+        e.preventDefault();
+        replaceRange(ta, start, end, address);
+        const snapshot = ta.value;
+        const rect = ta.getBoundingClientRect();
+        const lineHeight = parseFloat(getComputedStyle(ta).lineHeight) || 24;
+        showOffer(ta, rect.top + caretY(ta, start + address.length) + lineHeight - ta.scrollTop, view => {
+          if (ta.value !== snapshot) return;
+          const raw = pastedLinkMarkdown(address, view);
+          insertMarkdownLinkBlock(ta, start, start + address.length, raw);
+          if (view === 'url') return;
+          loadMarkdownLinkPreview(ta, noteLinkCardExtension.tokenizer(raw));
+        });
+        return;
+      }
       if (!url || !sel.trim() || sel.includes('\n') || pastedUrl(sel)) return;
       e.preventDefault(); store.set('tipLinkPaste', true);
       const lead = sel.match(/^\s*/)[0], trail = sel.match(/\s*$/)[0];
@@ -19073,6 +20489,9 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     const trackBody = liveTrackInput(E, 'body', vis, true);
     let visualSeed;
     const fromVis = e => {
+      clearTimeout(pT);
+      const comment = vis.querySelector('[data-clip-comment]');
+      if (comment?.textContent.trim()) comment.removeAttribute('data-clip-comment');
       let body = htmlToMd(vis);
       if (E.templateSeed) {
         if (visualSeed === undefined) {
@@ -19084,8 +20503,19 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
         }
         if (body === visualSeed) body = E.templateSeed.body;
       }
-      trackBody(body, e); visDirty = true; d.body = body; refreshExactPreview();
-      if (ta) { ta.value = body; grow(); }
+      trackBody(body, e); visDirty = true; d.body = body;
+      vis._renderedMarkdownRevision = vis._markdownRevision;
+      pruneEditorLinkJobs(E);
+      refreshExactPreview();
+      if (ta) {
+        if (window.RNCollab && document.activeElement === ta && ta.value !== body) {
+          const range = liveSelectionOffsets(liveSelectionDiff(ta.value, body), ta.selectionStart, ta.selectionEnd);
+          const direction = ta.selectionDirection;
+          ta.value = body;
+          ta.setSelectionRange(...range, direction);
+        } else if (ta.value !== body) ta.value = body;
+        grow();
+      }
       if (E.live) liveOwn(E);
     };
     let splittingItem;
@@ -19121,9 +20551,40 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
     if (E.visualUndo?.body === d.body && !E.live) {
       vis._h = E.visualUndo.history;
       vis.innerHTML = vis._h.stack[vis._h.i].html;
+      prepareEditorLinkCards(vis);
     }
     delete E.visualUndo;
     visHist(vis);
+    vis.addEventListener('click', event => {
+      const card = event.target.closest('.link-retry')?.closest('.link-card[data-card-markdown]');
+      const token = card && storedLinkCard(card);
+      if (!token || !canLoadEditorLinkPreview()) return;
+      const job = E.linkCardJobs?.get(token.raw);
+      if (job) job.retry();
+      else refreshEditorLinkCard(vis, token);
+    });
+    for (const type of ['click', 'contextmenu']) vis.addEventListener(type, event => {
+      const origin = event.target.closest(type === 'click' ? '.link-menu' : '.link-card');
+      const card = origin?.closest('.link-card[data-card-markdown]');
+      if (!card) return;
+      event.preventDefault();
+      openEditorLinkActions(vis, card);
+    });
+    vis.addEventListener('keydown', event => {
+      if (!['Enter', ' '].includes(event.key)) return;
+      const card = event.target.closest('.link-menu')?.closest('.link-card[data-card-markdown]');
+      if (!card) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openEditorLinkActions(vis, card);
+    }, true);
+    vis.addEventListener('click', event => {
+      const card = event.target.closest('.link-card[data-card-markdown]');
+      if (!card || event.target.closest('button') || !event.detail || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      focusEditorField(vis);
+      caretAfter(editorParagraphAfterCard(card), 0);
+    });
     vis.addEventListener('mousedown', e => { if (e.target.closest('[data-callout-label]')) e.preventDefault(); });
     const labelMenu = e => {
       const label = e.target.closest('[data-callout-label][role="button"]');
@@ -19254,16 +20715,25 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
       const li = e.target.closest?.('li.task'); if (!li || e.target !== li || e.clientX - li.getBoundingClientRect().left > 20) return;
       e.preventDefault(); li.dataset.checked = String(li.dataset.checked !== 'true'); fromVis();
     });
-    vis.addEventListener('focus', () => { E.pane = 'vis'; });
+    vis.addEventListener('focus', () => {
+      E.pane = 'vis';
+      restoreEditorCardCaret(vis);
+    });
     vis.addEventListener('blur', e => {
       if (vis._fileClipboard) return;
-      if (e.relatedTarget && (e.relatedTarget.closest('[data-callout-label], #link-bar, .ed-tools, .color-pop, .pick-sheet, [data-tpl-date]') || menuEl.contains(e.relatedTarget))) return;
+      if (e.relatedTarget && (e.relatedTarget.closest('[data-callout-label], .link-card, .link-actions, .editor-link-offer, .editor-saved-link-menu, #link-bar, .ed-tools, .color-pop, .pick-sheet, [data-tpl-date]') || menuEl.contains(e.relatedTarget))) return;
       if (S.menu?.kind === 'pick') return;
       if (visDirty) { visDirty = false; renderVis(); }
     });
     vis.addEventListener('keydown', e => { if (!e.defaultPrevented) visKeydown(e, vis); });
     // изображение в «Визуально»: перетаскивание мышью переносит (а не копирует), копировать и вырезать — Ctrl+C / Ctrl+X у выделенного изображения (08.11)
-    vis.addEventListener('dragstart', e => { const im = e.target.closest?.('img'); if (!im || !vis.contains(im)) return; vis._dragImg = im; e.dataTransfer.effectAllowed = 'move'; });
+    vis.addEventListener('dragstart', e => {
+      const im = e.target.closest?.('img');
+      if (!im || !vis.contains(im)) return;
+      if (im.closest('.link-card')) { e.preventDefault(); return; }
+      vis._dragImg = im;
+      e.dataTransfer.effectAllowed = 'move';
+    });
     vis.addEventListener('dragend', () => { vis._dragImg = null; });
     vis.addEventListener('dragover', e => { if (vis._dragImg || [...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
     vis.addEventListener('drop', e => {
@@ -19325,6 +20795,38 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}) {
         const node = document.createTextNode(t.replace(/\r\n?/g, '\n'));
         range.insertNode(node); caretAfter(node, node.length);
         vis.dispatchEvent(new Event('input', {bubbles: true})); return;
+      }
+      const address = !E.template && previewPasteUrl(e.clipboardData);
+      const selection = getSelection();
+      if (address && selection.isCollapsed && selection.rangeCount) {
+        const range = selection.getRangeAt(0);
+        const block = closestIn(vis, 'p,div,li,td,th,blockquote,pre,h1,h2,h3,h4,h5,h6');
+        const emptyLine = block?.parentElement === vis && block.matches('p,div:not(.link-card)') &&
+          !block.textContent.trim() && !block.querySelector(':not(br)');
+        if (emptyLine || (!vis.textContent.trim() && !vis.querySelector(':not(p,br)'))) {
+          const line = emptyLine ? block : document.createElement('p');
+          if (line !== block) visPlacePara(vis, range, line);
+          const link = document.createElement('a');
+          link.href = address;
+          link.textContent = address;
+          line.replaceChildren(link);
+          caretAfter(line, 1);
+          vis.dispatchEvent(new Event('input', {bubbles: true}));
+          histRecord(vis);
+          showOffer(vis, line, view => {
+            if (!vis.contains(line) || line.firstChild !== link || line.childNodes.length !== 1) return;
+            histRecord(vis);
+            const token = noteLinkCardExtension.tokenizer(pastedLinkMarkdown(address, view));
+            const card = editorLinkCard(token);
+            line.replaceWith(card);
+            vis.focus({preventScroll: true});
+            caretAfter(editorParagraphAfterCard(card), 0);
+            vis.dispatchEvent(new Event('input', {bubbles: true}));
+            histRecord(vis);
+            if (view !== 'url') refreshEditorLinkCard(vis, token);
+          });
+          return;
+        }
       }
       if (pasteVisFile(vis, t.trim())) return;
       const url = pastedUrl(e.clipboardData), sl = getSelection(), selText = sl.toString();
@@ -20154,7 +21656,7 @@ function renderEditor(box) {
     if (spaceTarget) moveToSpace(id, spaceTarget);
     else if (E.leaving) openNote(E.leaving.id, E.leaving.dir);   // сохранили по переходу на другую заметку — открыть её
   }
-  if (!E.id) {
+  if (!E.id && !focusClipComment(E, ta, vis)) {
     if (E.clipId || E.templateFocus === 'topic' || E.templateFocus === 'title' || isTrainFolder(sectionField.value)) {
       titleField.focus();
       if (E.templateFocus === 'topic') titleField.setSelectionRange(0, tt('tpl.meeting.topic').length);
@@ -20387,14 +21889,15 @@ function mdAction(act, ta) {
       const t = sel.replace(/^\s+|\s+$/g, ''), lead = sel.match(/^\s*/)[0];
       return replaceRange(ta, s, e, sel.replace(t, '{{' + t + '}}'), s + lead.length + 2, s + lead.length + 2 + t.length);
     }
-    case 'undo': if (S.editing?.live) return liveUndo(S.editing, -1); ta.focus(); try { document.execCommand('undo'); } catch {} return;
-    case 'redo': if (S.editing?.live) return liveUndo(S.editing, 1); ta.focus(); try { document.execCommand('redo'); } catch {} return;
+    case 'undo': if (S.editing?.live) return liveUndo(S.editing, -1); if (stepSavedMarkdownLink(ta, false)) return; ta.focus(); try { document.execCommand('undo'); } catch {} return;
+    case 'redo': if (S.editing?.live) return liveUndo(S.editing, 1); if (stepSavedMarkdownLink(ta, true)) return; ta.focus(); try { document.execCommand('redo'); } catch {} return;
   }
 }
 function mdKeydown(e, ta) {
   const mod = e.ctrlKey || e.metaKey;
   if (mod && e.altKey && /^Digit[123]$/.test(e.code)) { e.preventDefault(); mdAction('h' + e.code.slice(-1), ta); return; }
   if (mod && !e.altKey) {
+    if ((e.code === 'KeyZ' || e.code === 'KeyY') && stepSavedMarkdownLink(ta, e.code === 'KeyY' || e.shiftKey)) { e.preventDefault(); return; }
     const k = e.key.toLowerCase(), code = e.code;
     const map = !e.shiftKey ? { KeyB: 'bold', KeyI: 'italic', KeyU: 'underline', KeyE: 'code', KeyK: 'link' } : { KeyX: 'strike', KeyC: 'block', Digit8: 'ul', Digit7: 'ol' };
     const act = map[code];
@@ -20445,6 +21948,7 @@ function mdBlocks(parent, alignInline = false) {
   for (const n of parent.childNodes) {
     if (n.tagName === 'OL') delimiter = delimiter === '.' ? ')' : '.';
     else if (n.nodeType === 1 || n.textContent.trim()) delimiter = ')';
+    if (n.matches?.('.editor-link-offer')) continue;
     if (n.nodeType === 1 && n.hasAttribute('data-callout-label') && Object.hasOwn(CALLOUTS, parent.dataset?.callout)) continue;
     if (n.nodeType === 1 && BLOCK_TAGS.has(n.tagName)) { flush(); const b = mdBlock(n, delimiter); if (b && b.trim()) out.push(b); }
     else buf.push(n);
@@ -20453,6 +21957,10 @@ function mdBlocks(parent, alignInline = false) {
   return out;
 }
 function mdBlock(el, delimiter = '.') {
+  if (el.matches('.link-card[data-card-markdown]')) {
+    const token = storedLinkCard(el);
+    if (token) return token.raw;
+  }
   const tag = el.tagName;
   if (/^H[1-6]$/.test(tag)) { const t = mdInline([...el.childNodes]).replace(/\s+/g, ' ').trim(); return t ? '#'.repeat(+tag[1]) + ' ' + alignedMarkdown(el, t) + (/^rn-[a-f0-9]{32}$/.test(el.dataset.headingId) ? ' {#' + el.dataset.headingId + '}' : '') : ''; }
   if (tag === 'PRE') {
@@ -20655,12 +22163,12 @@ function copyVisFormatting(vis, event, cut) {
     fragment = outer; parent = parent.parentElement;
   }
   const box = document.createElement('div'); box.append(fragment);
-  if (!box.querySelector('img,li.task,[data-note-align],span[class^="tc-"]')) return;
+  if (!box.querySelector('img,.link-card[data-card-markdown],li.task,[data-note-align],span[class^="tc-"]')) return;
   const md = htmlToMd(box);
   if (!md) return;
   event.clipboardData.setData('text/plain', selection.toString());
   event.clipboardData.setData('text/html', renderMd(md));
-  if (box.querySelector('img')) event.clipboardData.setData('application/x-retenote-markdown', md);
+  if (box.querySelector('img,.link-card[data-card-markdown]')) event.clipboardData.setData('application/x-retenote-markdown', md);
   event.preventDefault();
   if (cut) {
     histRecord(vis); range.deleteContents();
@@ -20716,21 +22224,39 @@ function visPasteRich(vis, cd, plain) {
 function insertVisMarkdown(vis, md) {
   const tmp = document.createElement('div'); tmp.innerHTML = renderMd(md); enhance(tmp, null, true);
   prepVisTasks(tmp); visTidy(tmp);
-  const structural = tmp.querySelector('li.task,[data-note-align]');
-  if (structural && !vis.textContent.trim() && !vis.querySelector('img,table,hr')) {
+  for (const card of tmp.querySelectorAll('.link-card[data-card-markdown]')) {
+    const source = storedLinkCard(card);
+    if (!source) continue;
+    const copy = linkCardMarkdown(source.url, source.title, source.data);
+    card.replaceWith(editorLinkCard(noteLinkCardExtension.tokenizer(copy)));
+  }
+  const structural = tmp.querySelector('li.task,[data-note-align],.link-card[data-card-markdown]');
+  const selection = getSelection();
+  const last = tmp.lastElementChild;
+  const empty = structural && !vis.textContent.trim() && !vis.querySelector('img,table,hr');
+  if (empty) {
     vis.replaceChildren(...tmp.childNodes);
-    const selection = getSelection(); selection.selectAllChildren(vis); selection.collapseToEnd();
-    vis.dispatchEvent(new Event('input', {bubbles: true}));
-  } else if (structural && getSelection().rangeCount) {
-    const selection = getSelection(), range = selection.getRangeAt(0);
-    const blocks = [...tmp.children], first = blocks.shift();
+  } else if (structural && selection.rangeCount) {
+    const range = selection.getRangeAt(0);
+    const [first, ...blocks] = tmp.children;
     range.deleteContents();
     if (range.startContainer === vis) range.insertNode(first);
     else visPlacePara(vis, range, first);
     first.after(...blocks);
-    selection.selectAllChildren(blocks.at(-1) || first); selection.collapseToEnd();
-    vis.dispatchEvent(new Event('input', {bubbles: true}));
-  } else document.execCommand('insertHTML', false, tmp.innerHTML);
+  } else {
+    document.execCommand('insertHTML', false, tmp.innerHTML);
+    return true;
+  }
+
+  const endsWithCard = last?.matches('.link-card[data-card-markdown]');
+  if (endsWithCard) {
+    caretAfter(editorParagraphAfterCard(last), 0);
+  } else {
+    selection.selectAllChildren(empty ? vis : last);
+    selection.collapseToEnd();
+  }
+  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  if (endsWithCard) histRecord(vis);
   return true;
 }
 function visPastePlain(vis, t) {
@@ -21465,6 +22991,10 @@ function visRangeOffsets(vis, r) {
   if (!r || !vis.contains(r.startContainer) || !vis.contains(r.endContainer)) return null;
   return [textOffsetIn(vis, r.startContainer, r.startOffset), textOffsetIn(vis, r.endContainer, r.endOffset)];
 }
+function visRangeSides(range) {
+  const next = (node, offset) => node.nodeType === Node.TEXT_NODE ? offset === 0 : offset < node.childNodes.length;
+  return [next(range.startContainer, range.startOffset), next(range.endContainer, range.endOffset)];
+}
 function visRangeFromOffsets(vis, o, [startNext, endNext] = []) {
   const w = document.createTreeWalker(vis, NodeFilter.SHOW_TEXT); let pos = 0, n, r = document.createRange(), st = false, last = null;
   while ((n = w.nextNode())) {
@@ -21485,27 +23015,57 @@ function visSetOffsets(vis, o) {
   if (!o) return;
   const sl = getSelection(); sl.removeAllRanges(); sl.addRange(visRangeFromOffsets(vis, o));
 }
+function visualHistoryHtml(vis) {
+  if (vis.querySelector('[data-link-refresh], .editor-link-offer, img[data-card-media]')) {
+    const snapshot = vis.cloneNode(true);
+    snapshot.querySelector('.editor-link-offer')?.remove();
+    for (const card of snapshot.querySelectorAll('[data-link-refresh]')) {
+      const token = storedLinkCard(card);
+      if (token) card.replaceWith(editorLinkCard(token));
+    }
+    for (const img of snapshot.querySelectorAll('img[data-card-media]')) {
+      img.removeAttribute('src');
+      img.removeAttribute('hidden');
+    }
+    return snapshot.innerHTML;
+  }
+  return vis.innerHTML;
+}
 function visHist(vis) {
-  if (!vis._h) vis._h = { stack: [{ html: vis.innerHTML, sel: null }], i: 0, t: 0, applying: false };
+  if (!vis._h) vis._h = { stack: [{ html: visualHistoryHtml(vis), sel: null }], i: 0, t: 0, applying: false };
   return vis._h;
 }
 function histRecord(vis) {   // save the current state if it changed since the last snapshot
   const h = visHist(vis); clearTimeout(h.t);
-  if (h.applying || vis.innerHTML === h.stack[h.i].html) return;
+  if (h.applying) return;
+  const html = visualHistoryHtml(vis);
+  if (html === h.stack[h.i].html) return;
   h.stack.length = h.i + 1;
-  h.stack.push({ html: vis.innerHTML, sel: visSelOffsets(vis) });
+  const selection = getSelection();
+  const line = selection.anchorNode;
+  // Текстовое смещение пустого абзаца совпадает с концом защищённой карточки.
+  const afterCard = selection.isCollapsed && selection.anchorOffset === 0 &&
+    line?.parentNode === vis && line.matches?.('p') && line.previousElementSibling?.matches('.link-card[data-card-markdown]')
+    ? [...vis.children].indexOf(line) : null;
+  h.stack.push({ html, sel: visSelOffsets(vis), afterCard });
   if (h.stack.length > 200) h.stack.shift(); h.i = h.stack.length - 1;
 }
 function histSoon(vis) { const h = visHist(vis); if (h.applying) return; clearTimeout(h.t); h.t = setTimeout(() => histRecord(vis), 700); }
 function histStep(vis, d) {
   if (S.editing?.live) return liveUndo(S.editing, d);   // совместная правка: отменяются только свои правки
-  const h = visHist(vis); histRecord(vis);
+  const h = visHist(vis);
+  const conversion = vis._linkEditor?.savedLinkUndo;
+  if (!(d < 0 && conversion?.snapshot === h.stack[h.i] && conversion.body === htmlToMd(vis))) histRecord(vis);
   const j = h.i + d; if (j < 0 || j >= h.stack.length) return;
   // the caret goes where the change happened: for undo, where it was after the step being undone
   const sel = d < 0 ? h.stack[h.i].sel || h.stack[j].sel : h.stack[j].sel;
   h.i = j; h.applying = true;
   vis.innerHTML = h.stack[j].html;
-  vis.focus(); visSetOffsets(vis, sel);
+  if (vis._linkEditor?.linkCardJobs?.size) prepareEditorLinkCards(vis);
+  vis.focus();
+  const line = vis.children[h.stack[j].afterCard];
+  if (line) caretAfter(line, 0);
+  else visSetOffsets(vis, sel);
   vis.dispatchEvent(new Event('input', { bubbles: true }));
   h.applying = false;
 }
@@ -23348,6 +24908,9 @@ function openSpaceSection(id) {
   selectSection(id); $('#lib').classList.remove('reading');
   ([...document.querySelectorAll(`[data-sec="${CSS.escape(id)}"]`)].find(el => el.matches('button') && el.getClientRects().length) || $('#home-up:not([hidden])') || $('#m-lib'))?.focus({preventScroll: true});
 }
+function withSkippedImages(message, result) {
+  return result.skippedImages ? message + '. ' + tt('sp.images.skipped', {n: result.skippedImages}) : message;
+}
 async function spaceCopy(sp, {status, active, done, render, focus}) {
   if (spaceCopying.has(sp.id)) return;
   const nav = navKey(navNow()), editor = S.editing, uid = S.uid;
@@ -23368,7 +24931,7 @@ async function spaceCopy(sp, {status, active, done, render, focus}) {
   if (S.uid !== uid) { spaceCopying.delete(sp.id); return; }
   store.set('spCopy.' + uid + '.' + sp.id, result.root);
   for (let i = 0; i < 40 && !S.sections.has(result.root); i++) await new Promise(resolve => setTimeout(resolve, 250));
-  const message = tt('sp.copied', {title: result.title, n: result.notes});
+  const message = withSkippedImages(tt('sp.copied', {title: result.title, n: result.notes}), result);
   spaceCopying.delete(sp.id); spaceCopyMessage.set(sp.id, message); render(); renderSpaceBar();
   if (active() && foreground() === layer && nav === navKey(navNow()) && editor === S.editing && S.sections.has(result.root)) {
     done?.(); openSpaceSection(result.root); toast(message);
@@ -23444,7 +25007,7 @@ function moveToSpace(id, sec, folder) {
     e.target.disabled = true; $('#move-status').textContent = tt('spm.moving');
     try {
       const r = folder ? await window.NOTES_SPACES.moveFolder(id, sec) : await window.NOTES_SPACES.moveNote(id, sec); close();
-      toast(tt('spm.done', { title }));
+      toast(withSkippedImages(tt('spm.done', { title }), r));
       if (folder) { if (S.section === id || subtree(id).has(S.section)) { S.section = sec; store.set('section', sec); } rerender(); return; }
       for (let i = 0; i < 40 && !S.notes.has(r.key); i++) await new Promise(res => setTimeout(res, 250));
       if (S.noteId === id || !S.notes.has(S.noteId)) { S.noteId = S.notes.has(r.key) ? r.key : null; store.set('note', S.noteId); S.flash = r.key; }
@@ -23570,9 +25133,16 @@ window.addEventListener('notes-spaces', ({ detail: { items, previous = [] } }) =
       S.editing = null;
     }
     if (revokedSpaceForSection(S.notes.get(S.history?.id)?.section)) S.history.close?.();
+    const lostMedia = [];
     for (const notes of [S.notes, S.trash]) for (const [id, note] of notes) {
-      if (revokedSpaceForSection(note.section)) notes.delete(id);
+      if (revokedSpaceForSection(note.section)) {
+        lostMedia.push(id);
+        notes.delete(id);
+        plainCache.delete(id);
+        linkRowSummaries.delete(note.body);
+      }
     }
+    if (lostMedia.length) void window.NOTES_CARD_MEDIA?.forget(S.uid, lostMedia);
     for (const id of revokedSections.keys()) S.sections.delete(id);
     if (lostView || lostSelection) {
       if (lostView || S.article) closeStage();
@@ -26451,7 +28021,7 @@ async function openClip(linkOnly = false) {
     const plan = await window.NOTES_PLAN({requestKey: null}).catch(() => null);
     if (!plan) return 'unavailable';
     return S.uid === uid && !!(plan.enabled && plan.pro);
-  }, linkOnly).catch(() => null);
+  }, linkOnly, linkCardMarkdown).catch(() => null);
   if (S.uid !== uid) return;
   if (clip?.planUnavailable) {
     const dialog = actionDialog({id: 'clip-plan-unavailable', titleId: 'clip-plan-title', title: tt('clip.planRetry'),
@@ -26968,6 +28538,10 @@ async function boot() {
   }
   S.db = db;
   try { S.uid = user ? await user.id() : null; } catch { S.uid = null; }
+  window.NOTES_CARD_MEDIA?.start((id, path) => {
+    const note = S.notes.get(id) || S.trash.get(id);
+    return !!note && (!path || noteCardMedia(note).has(path));
+  });
   restoreTrainingFilters();
   restoreTrainingWrites();
   restoreNoteSyncConflicts();
@@ -27035,6 +28609,19 @@ async function boot() {
     }
     const H = S.history;
     const changed = H && versionSnapshot(S.notes.get(H.id) || S.trash.get(H.id)) !== versionSnapshot(act.get(H.id) || tr.get(H.id));
+    if (window.NOTES_CARD_MEDIA_ACCOUNT?.()) {
+      const removed = [];
+      for (const notes of [S.notes, S.trash]) for (const [id, prev] of notes) {
+        const next = act.get(id) || tr.get(id);
+        if (!next) removed.push(id);
+        else if (prev.body !== next.body && prev.body?.includes('<!--rn-card ')) {
+          const retained = noteCardMedia(next);
+          const gone = [...noteCardMedia(prev)].filter(path => !retained.has(path));
+          if (gone.length) void window.NOTES_CARD_MEDIA.forgetPaths(S.uid, id, gone);
+        }
+      }
+      if (removed.length) void window.NOTES_CARD_MEDIA.forget(S.uid, removed);
+    }
     S.notes = act; S.trash = tr;
     if (S.reminderView === 'list') {
       for (const row of reminderRows.querySelectorAll('[data-reminder-note]')) {
