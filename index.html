@@ -9104,7 +9104,7 @@ window.addEventListener('online', () => {
 });
 window.addEventListener('notes-sync', e => { if (!e.detail?.offline && !e.detail?.stale) voiceQueueSoon(); });
 
-function voiceDuration(audio, type) {
+function voiceDuration(audio, type, signal) {
   return new Promise(resolve => {
     let timer;
     function done() {
@@ -9112,6 +9112,7 @@ function voiceDuration(audio, type) {
       audio.removeEventListener('loadedmetadata', metadata);
       audio.removeEventListener('seeked', rewind);
       audio.removeEventListener('error', done);
+      signal?.removeEventListener('abort', done);
       resolve();
     }
     function rewind() { try { audio.currentTime = 0; } finally { done(); } }
@@ -9125,6 +9126,8 @@ function voiceDuration(audio, type) {
         timer = setTimeout(rewind, 800);
       } catch { done(); }
     }
+    if (signal?.aborted) { done(); return; }
+    signal?.addEventListener('abort', done, { once: true });
     audio.addEventListener('loadedmetadata', metadata, { once: true });
     audio.addEventListener('error', done, { once: true });
     timer = setTimeout(done, 1500);
@@ -9141,47 +9144,57 @@ function voicePlayer(path, label) {
   status.className = 'hint';
   status.setAttribute('role', 'status');
   button.onclick = async () => {
-    const uid = S.uid;
-    button.disabled = true;
-    status.textContent = tt('voice.loading');
-    try {
-      const blob = await voiceBlob(path, uid);
-      if (uid !== S.uid || !block.isConnected) return;
-      voicePlaying?.();
-      const url = URL.createObjectURL(blob);
-      const audio = document.createElement('audio');
-      audio.controls = true;
-      audio.setAttribute('aria-label', label || tt('voice.label'));
-      const dispose = () => {
-        observer.disconnect();
-        URL.revokeObjectURL(url);
+    voicePlaying?.();
+    const uid = S.uid, library = block.closest('#lib');
+    const lifetime = new AbortController();
+    let audio, url;
+    const current = () => voicePlaying === dispose && S.uid === uid && block.isConnected &&
+      !block.closest('[hidden]') && (!library || !isPhone() || library.classList.contains('reading'));
+    const stopWhenHidden = () => { if (!current()) dispose(); };
+    const observer = new MutationObserver(stopWhenHidden);
+    function dispose(message = '') {
+      if (lifetime.signal.aborted) return;
+      observer.disconnect();
+      lifetime.abort();
+      if (audio) {
         audio.pause();
         audio.removeAttribute('src');
         audio.load();
         audio.remove();
-        button.hidden = false;
-        if (voicePlaying === dispose) voicePlaying = null;
-      };
-      const observer = new MutationObserver(() => { if (!block.isConnected) dispose(); });
-      voicePlaying = dispose;
-      observer.observe(document.body, { childList: true, subtree: true });
-      audio.onerror = () => { dispose(); status.textContent = tt('voice.unavailable'); };
-      const duration = voiceDuration(audio, blob.type);
+      }
+      if (url) URL.revokeObjectURL(url);
+      button.hidden = button.disabled = false;
+      status.textContent = message;
+      if (voicePlaying === dispose) voicePlaying = null;
+    }
+    voicePlaying = dispose;
+    observer.observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['hidden']});
+    if (library) observer.observe(library, {attributes:true, attributeFilter:['class', 'hidden']});
+    window.addEventListener('resize', stopWhenHidden, {signal:lifetime.signal});
+    button.disabled = true;
+    status.textContent = tt('voice.loading');
+    try {
+      const blob = await voiceBlob(path, uid);
+      if (!current()) { dispose(); return; }
+      url = URL.createObjectURL(blob);
+      audio = document.createElement('audio');
+      audio.controls = true;
+      audio.setAttribute('aria-label', label || tt('voice.label'));
+      audio.addEventListener('error', () => dispose(tt('voice.unavailable')), {signal:lifetime.signal});
+      const duration = voiceDuration(audio, blob.type, lifetime.signal);
       audio.src = url;
       button.hidden = true;
       status.textContent = '';
       block.prepend(audio);
       await duration;
-      if (voicePlaying === dispose) {
-        try { await audio.play(); }
-        catch (error) {
-          if (voicePlaying !== dispose) return;
-          if (error?.name === 'NotAllowedError') status.textContent = tt('voice.play.manual');
-          else { dispose(); status.textContent = tt('voice.unavailable'); }
-        }
+      if (!current()) { dispose(); return; }
+      try { await audio.play(); }
+      catch (error) {
+        if (!current() || error?.name === 'AbortError') return;
+        if (error?.name === 'NotAllowedError') status.textContent = tt('voice.play.manual');
+        else dispose(tt('voice.unavailable'));
       }
-    } catch { status.textContent = tt('voice.unavailable'); }
-    finally { button.disabled = false; }
+    } catch { dispose(current() ? tt('voice.unavailable') : ''); }
   };
   block.append(button, status);
   return block;
@@ -20591,6 +20604,7 @@ function liveRenderedOffsets(md, plain, offsets) {
   chunks.push(md.slice(interior[interior.length - 1]));
   template.innerHTML = renderMd(chunks.join(marker));
   visTidy(template.content);
+  prepVisTasks(template.content);
   const parts = template.content.textContent.split(marker);
   if (parts.length !== chunks.length || parts.join('') !== plain) return null;
   const projected = new Map([[0, 0], [md.length, plain.length]]);
@@ -21224,10 +21238,14 @@ function editPersonalTemplate(D, id, template, uid, heading, back, saveTemplate,
     wireEditorBody(box, E);
     const vis = box.querySelector('#ed-prev'), md = box.querySelector('#ed-body');
     dateField = md || vis;
-    box.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => {
+    box.querySelectorAll('[data-tab]').forEach(button => button.onclick = event => {
+      if (md) E.draft.body = md.value;
+      const previous = editorModeSelection(E, md, vis);
       E.tab = button.dataset.tab; store.set('edTab', E.tab);
       showBody();
-      focusEditorModeControl(form);
+      const focusVisual = E.tab === 'prev' && event.detail !== 0;
+      restoreEditorModeSelection(form, E.draft.body, previous, focusVisual);
+      if (!focusVisual) focusEditorModeControl(form);
     });
   }
   showBody();
@@ -22060,6 +22078,49 @@ function focusEditorModeControl(box) {
   const toggle = box.querySelector('#ed-mode-toggle');
   const control = toggle?.getClientRects().length ? toggle : box.querySelector('#ed-mode-tabs [aria-pressed="true"]');
   control?.focus({preventScroll: true});
+}
+function editorModeSelection(E, markdown, visual) {
+  if (E.pane !== 'vis' && markdown) {
+    return {source:[markdown.selectionStart, markdown.selectionEnd], direction:markdown.selectionDirection};
+  }
+  if (!visual) return null;
+  saveSel();
+  if (!savedRange || !visual.contains(savedRange.startContainer) || !visual.contains(savedRange.endContainer)) return null;
+  const selection = getSelection();
+  return {
+    rendered:visRangeOffsets(visual, savedRange),
+    plain:visual.textContent,
+    source:liveVisualInputOffsets(visual, savedRange, E.draft.body),
+    direction:!savedRange.collapsed && selection.anchorNode === savedRange.endContainer &&
+      selection.anchorOffset === savedRange.endOffset ? 'backward' : 'forward',
+  };
+}
+
+function restoreEditorModeSelection(box, body, previous, focusVisual) {
+  const markdown = box.querySelector('#ed-body'), visual = box.querySelector('#ed-prev');
+  if (focusVisual) visual?.focus({preventScroll:true});
+  if (!previous) return;
+  if (markdown && previous.source) markdown.setSelectionRange(...previous.source, previous.direction);
+  if (!visual) return;
+  const offsets = previous.rendered && previous.plain === visual.textContent ? previous.rendered
+    : previous.source && liveRenderedOffsets(body, visual.textContent, previous.source);
+  if (!offsets) return;
+  const range = visRangeFromOffsets(visual, offsets);
+  savedRange = range;
+  lastVisPos = visPosOf(visual, range);
+  const apply = () => {
+    const selection = getSelection(), backward = previous.direction === 'backward';
+    selection.setBaseAndExtent(backward ? range.endContainer : range.startContainer,
+      backward ? range.endOffset : range.startOffset, backward ? range.startContainer : range.endContainer,
+      backward ? range.startOffset : range.endOffset);
+  };
+  if (focusVisual) apply();
+  else {
+    // Tab восстанавливает диапазон, а нажатие в тексте выбирает новое место.
+    const restoreOnFocus = event => { if (event.relatedTarget?.closest('.ed-mode-menu')) apply(); };
+    visual.addEventListener('focus', restoreOnFocus, {once:true});
+    visual.addEventListener('pointerdown', () => visual.removeEventListener('focus', restoreOnFocus), {once:true});
+  }
 }
 function prepareEditorLinkCards(vis) {
   for (const card of vis.querySelectorAll('.link-card[data-card-markdown]')) {
@@ -24155,6 +24216,7 @@ function renderEditor(box) {
   };
   box.querySelectorAll('#ed-mode-tabs [data-tab]').forEach(button => button.onclick = event => {
     sync();
+    const previous = editorModeSelection(E, ta, vis);
     if (vis && !E.live && (!ta || htmlToMd(vis) === ta.value)) {
       histRecord(vis);
       E.visualUndo = {body: d.body, history: visHist(vis)};
@@ -24163,6 +24225,7 @@ function renderEditor(box) {
     E.focusBody = E.tab !== 'prev';
     store.set('edTab', E.tab);
     renderReader();
+    restoreEditorModeSelection(box, d.body, previous, E.tab === 'prev' && event.detail !== 0);
     // Клавиатурный выбор оставляет фокус у переключателя, не вызывая экранную клавиатуру.
     if (E.tab === 'prev' && event.detail === 0) focusEditorModeControl(box);
   });
