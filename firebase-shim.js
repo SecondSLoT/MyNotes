@@ -89,14 +89,26 @@
   /* Нет связи с Firestore: заметки — из кэша на устройстве. Firestore сам отдаёт их из кэша (fromCache), пока сервер не ответит;
      коротко — так бывает при каждом открытии, поэтому «Нет связи» — если не ответил за 4 с (или браузер сказал, что сети нет). */
   userReady.then(function () {
-    var stale = false, t = 0, cached = false;
-    function emit(v) { if (v === stale) return; stale = v; try { window.dispatchEvent(new CustomEvent('notes-sync', { detail: { stale: v } })); } catch (e) {} }
-    try {
-      fs.collection('notes').onSnapshot({ includeMetadataChanges: true }, function (s) {
-        cached = !!(s.metadata && s.metadata.fromCache); clearTimeout(t);
-        if (cached) t = setTimeout(function () { emit(true); }, 4000); else emit(false);
-      }, function () {});
-    } catch (e) {}
+    var stale = false, t = 0, cached = false, known = false, stop;
+    function emit(v, hasSnapshot) {
+      const confirmed = known || !!hasSnapshot;
+      if (v === stale && confirmed === known) return;
+      stale = v; known = confirmed;
+      window.dispatchEvent(new CustomEvent('notes-sync', {detail:{stale, hasNotesSnapshot:known}}));
+    }
+    function watchMetadata() {
+      if (typeof stop === 'function') stop();
+      clearTimeout(t);
+      try {
+        stop = fs.collection('notes').onSnapshot({ includeMetadataChanges: true }, function (s) {
+          cached = !!(s.metadata && s.metadata.fromCache); clearTimeout(t);
+          if (cached) t = setTimeout(function () { emit(true, s.docs.length > 0); }, 4000);
+          else emit(false, true);
+        }, function () { emit(true); });
+      } catch (e) { emit(true); }
+    }
+    window.NOTES_SYNC_REFRESH = watchMetadata;
+    watchMetadata();
     window.addEventListener('offline', function () { emit(true); });
     window.addEventListener('online', function () { if (!cached) emit(false); });
   });
