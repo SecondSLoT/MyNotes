@@ -22089,6 +22089,7 @@ function editorModeSelection(E, markdown, visual) {
   const selection = getSelection();
   return {
     rendered:visRangeOffsets(visual, savedRange),
+    renderedSides:visRangeSides(savedRange),
     plain:visual.textContent,
     source:liveVisualInputOffsets(visual, savedRange, E.draft.body),
     direction:!savedRange.collapsed && selection.anchorNode === savedRange.endContainer &&
@@ -22102,10 +22103,13 @@ function restoreEditorModeSelection(box, body, previous, focusVisual) {
   if (!previous) return;
   if (markdown && previous.source) markdown.setSelectionRange(...previous.source, previous.direction);
   if (!visual) return;
-  const offsets = previous.rendered && previous.plain === visual.textContent ? previous.rendered
+  const fromVisual = previous.rendered && previous.plain === visual.textContent;
+  const offsets = fromVisual ? previous.rendered
     : previous.source && liveRenderedOffsets(body, visual.textContent, previous.source);
   if (!offsets) return;
-  const range = visRangeFromOffsets(visual, offsets);
+  // На стыке блоков начало выделения принадлежит следующему тексту, конец — предыдущему.
+  const sides = fromVisual ? previous.renderedSides : [offsets[0] < offsets[1], false];
+  const range = visRangeFromOffsets(visual, offsets, sides);
   savedRange = range;
   lastVisPos = visPosOf(visual, range);
   const apply = () => {
