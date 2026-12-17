@@ -5414,7 +5414,7 @@ button.home-train {
 .lib-folder:has(> [data-secmore]) .folder-cue { margin-inline-start:var(--library-target); }
 .lib-folder > [data-secmore] { position:absolute; inset-inline-end:28px; inset-block-start:50%; transform:translateY(-50%); }
 @media (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) {
-  .lib-folder:not(:hover,:focus-within) > [data-secmore]:not([aria-expanded=true]) { opacity:0; pointer-events:none; }
+  .lib-folder:not(:hover,:has(> :focus-visible)) > [data-secmore]:not([aria-expanded=true]) { opacity:0; pointer-events:none; }
 }
 @media (hover:hover) {
   :is(.lib-tool,.lib-nav button,.lib-parent,.lib-directory):enabled:hover:not([aria-pressed=true]),
