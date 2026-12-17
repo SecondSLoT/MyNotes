@@ -370,6 +370,7 @@ window.STR = {
   'help.title': 'Как всё устроено',
   'library.show': 'Показать разделы',
   'library.hide': 'Свернуть разделы',
+  'library.overview': 'Все заметки раздела',
   'library.actions': 'Действия с разделом «{section}»',
   'list.new': '+ Заметка',
   'list.all': 'Все заметки',
@@ -792,6 +793,7 @@ window.STR = {
   'sec.sub.new': 'Новый подраздел',
   'library.children': 'Подразделы',
   'sec.move': 'Переместить в…',
+  'sec.moved': 'Раздел перемещён',
   'sec.del': 'Удалить раздел',
   'tags.rename.label': 'Новое имя тега',
 
@@ -1280,7 +1282,6 @@ window.STR = {
   'look.trainbar.help': 'На главной плашка появляется только когда на сегодня есть что тренировать; внутри раздела, добавленного в тренировку, она показывает его прогресс',
   'tile.move.to': 'Переместить в «{title}»',
   'tile.move.up': 'Переместить на верхний уровень',
-  'tile.nest': 'Вложить в «{title}»',
   'home.up': 'На уровень выше',
   'home.empty': 'Здесь пока пусто',
   'home.folders': 'Разделы',
@@ -3548,15 +3549,9 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .sec.virt .ico{flex:none;width:18px;height:18px;display:grid;place-items:center;color:var(--faint)}
 .sec.virt .ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sec.virt[aria-current="true"] .ico{color:var(--accent)}
-.tile-up-zone{display:none;position:sticky;top:0;z-index:3;padding:10px;background:var(--surface);color:var(--accent);border:1px dashed var(--accent);border-radius:var(--rad-m)}
-.drag-section-tile .tile-up-zone{display:block}
-.tile-up-zone.drop-target,.folder-row[data-nest-hint]{outline:2px solid var(--accent)}
-.folder-row[data-nest-hint]::after{pointer-events:none;content:attr(data-nest-hint);position:absolute;inset:auto 0 0;padding:5px;background:var(--accent);color:var(--accent-ink);overflow-wrap:anywhere}
-.lib-folder .drop-before::before,.lib-folder .drop-after::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--accent);pointer-events:none}
-.lib-folder .drop-after::before{top:auto;bottom:0}
 .sec.drop-before{box-shadow:inset 0 3px 0 -1px var(--accent);border-radius:0}
 .sec.drop-after{box-shadow:inset 0 -3px 0 -1px var(--accent);border-radius:0}
-.sec.drop-target,.rail h4.drop-target,.folder-row.drop-target,.hl.drop-target{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--accent-soft)}
+.sec.drop-target,.rail h4.drop-target,.hl.drop-target{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--accent-soft)}
 .rail .trash-row{margin-top:auto;padding-top:10px}
 .item .star{color:var(--star);margin-right:4px}
 .item[draggable="true"]{cursor:pointer}
@@ -4846,9 +4841,6 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
 .stage-bar .stage-play { grid-area: 1 / 3; }
 .stage-bar .btn.primary.stage-play {
   --stage-play-size: 46px;
-  background: var(--accent-soft);
-  background: light-dark(var(--accent-soft), color-mix(in srgb, var(--accent) 15%, var(--library-paper)));
-  color: var(--accent);
   border: 0;
   inline-size: var(--stage-play-size);
   block-size: var(--stage-play-size);
@@ -5327,6 +5319,8 @@ button.home-train {
 .note-split > .btn.primary:active:not(:disabled) { transform:none; }
 .note-actions { display:flex; gap:10px; align-items:center; min-inline-size:0; }
 .note-actions > .note-split { flex:1; }
+/* Общий предел для подписи и стрелки. Микрофон и мобильная панель независимы. */
+.note-actions:not(.lib-dock > *) > .note-split { max-inline-size:min(100%,320px); }
 .note-actions > .btn.quick-voice {
   position:relative; flex:none; display:grid; place-items:center;
   inline-size:var(--library-target); block-size:var(--library-target); padding:0;
@@ -5402,9 +5396,28 @@ button.home-train {
 .lib-add [data-icon="add"] { background:var(--library-selection); border-radius:50%; padding:6px; width:32px; height:32px; }
 .lib-folder { position:relative; min-inline-size:0; border-radius:var(--library-panel-radius); }
 .library-ui .lib-folder .folder-row {
-  padding:8px; gap:10px; border:0; min-height:62px; border-radius:inherit;
+  position:relative; padding:8px; gap:10px; border:0; min-height:62px; border-radius:inherit;
   font-size:var(--library-row-size); background:none;
 }
+/* Перенос разделов. Строка остаётся на месте до подтверждения. */
+.lib-folder .folder-row[data-drag-source] {
+  color:var(--muted); background:var(--library-paper); box-shadow:var(--library-lift);
+}
+.lib-folder:has([data-drag-source],[data-nest-ready]) > [data-secmore] { opacity:0; }
+.tile-up-zone {
+  display:none; position:sticky; top:0; z-index:3; padding:10px; text-align:center;
+  background:var(--surface); color:var(--accent); border:1px dashed var(--accent);
+  border-radius:var(--library-panel-radius); overflow-wrap:anywhere;
+}
+.drag-section-tile .tile-up-zone { display:block; }
+.tile-up-zone.drop-target, .library-ui .lib-folder .folder-row.drop-target {
+  outline:2px dashed var(--accent); outline-offset:-2px; background:var(--accent-soft);
+}
+.lib-folder .drop-before::before, .lib-folder .drop-after::before {
+  content:''; position:absolute; inset:0 6px auto; height:3px; border-radius:var(--rad-pill);
+  background:var(--accent); pointer-events:none;
+}
+.lib-folder .drop-after::before { top:auto; bottom:0; }
 .lib-folder .lib-info { flex:1; display:grid; gap:3px; min-inline-size:0; }
 .lib-folder .tl-name { min-inline-size:0; overflow-wrap:anywhere; font-weight:550; }
 .lib-folder .tl-name > span { display:inline-flex; vertical-align:middle; margin-inline-start:5px; }
@@ -5422,6 +5435,20 @@ button.home-train {
 }
 .lib-folder:has(> [aria-expanded=true]), .lib-folder:has(> [aria-current=true]) { background:var(--library-selection); }
 .lib-folder .folder-row[aria-current=true] :is(.fico,.tl-name,.folder-cue) { color:var(--accent); }
+
+.library-ui .lib-folder .lib-overview { min-height:var(--library-target); }
+.lib-overview small, .lib-section-group small { flex:none; color:var(--muted); font-weight:400; }
+.lib-section-group {
+  display:flex; align-items:center; gap:8px; width:100%; min-height:var(--library-target);
+  border:0; border-radius:var(--library-control-radius); background:transparent;
+  padding:6px 12px; color:var(--muted); font:550 .875rem/1.35 var(--f-body);
+  box-sizing:border-box; text-align:start; overflow-wrap:anywhere;
+}
+.lib-section-group span { flex:1; min-width:0; }
+.lib-section-group svg { flex:none; }
+button.lib-section-group { cursor:pointer; }
+button.lib-section-group:hover { color:var(--ink); background:var(--library-selection); }
+button.lib-section-group:focus-visible { outline:2px solid var(--library-focus); outline-offset:-2px; }
 
 /* Общая поверхность списка и строки. Поиск сохраняет фрагменты с подсветкой. */
 .lib-results {
@@ -5454,8 +5481,17 @@ button.home-train {
 .note-tools {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:4px;
 }
-.note-tools .lib-tool:is([data-note-tool="edit"],[data-note-tool="done"]) {
-  color:var(--accent-ink); background:var(--accent); margin-inline-start:4px;
+.note-tools .lib-tool:is([data-note-tool="edit"],[data-note-tool="done"]) { margin-inline-start:4px; }
+.note-tools .lib-tool[data-note-tool="done"] { color:var(--accent-ink); background:var(--accent); }
+.stage-bar .btn.primary.stage-play, .note-tools .lib-tool[data-note-tool="edit"] {
+  background:var(--accent-soft);
+  background:light-dark(var(--accent-soft), color-mix(in srgb, var(--accent) 15%, var(--library-paper)));
+  color:var(--accent);
+}
+@media (hover:hover) {
+  .note-tools .lib-tool[data-note-tool="edit"]:enabled:hover {
+    background:color-mix(in srgb,var(--accent) 21%,var(--library-paper));
+  }
 }
 .note-tools .lib-tool:disabled { opacity:.45; cursor:default; }
 .picture-tools {
@@ -6669,8 +6705,8 @@ body.secs-open #lib .rail.lib-window {
 #folder-prefix { margin:0 6px; }
 #folder-prefix:not(:empty) { margin-bottom:8px; }
 #folder-prefix .home-top { padding-inline:0; }
+.touch-section-drag .tile-up-slot { position:sticky; top:0; z-index:3; height:0; }
 #lib .list { border:0; }
-#lib .lib-folder .folder-row { position:relative; }
 @media(min-width:1101px){
   #lib .list { margin-block:10px; }
   .list-head .lib-heading { flex-basis:100%; }
@@ -10040,6 +10076,23 @@ function libraryGroup({title, back = false, addTo, compact = false}) {
   return `<div class="lib-group">${up}${add}</div>`;
 }
 
+// Обзор выбирает содержимое текущей ветки. У него нет меню папки и переноса.
+function libraryOverview({id, count, current = false}) {
+  const key = esc(id).replaceAll('"', '&quot;');
+  return `<div class="lib-folder"><button type="button" class="action-row folder-row lib-overview"
+    data-library-overview="${key}" aria-current="${current}">${uiIcon('notes',21,'fico')}
+    <span class="lib-info"><span class="tl-name">${tt('library.overview')}</span></span>
+    <small aria-label="${tt('notes.n',{n:Number(count)})}">${Number(count)}</small></button></div>`;
+}
+
+function librarySectionGroup({id, title, count, own = false}) {
+  const label = own ? tt('list.group.own') : title;
+  const content = `<span>${esc(label)}</span><small aria-label="${tt('notes.n',{n:Number(count)})}">${Number(count)}</small>`;
+  if (own) return `<div class="lib-section-group">${content}</div>`;
+  return `<button type="button" class="lib-section-group" data-library-group="${esc(id).replaceAll('"', '&quot;')}">
+    ${uiIcon('folder',18)}${content}${uiIcon('next',16)}</button>`;
+}
+
 function libraryFolderItem({id, title, count, current = false, editable = false, draggable = false,
                             menuOpen = false, due = 0, progress, shared = ''}) {
   const key = esc(id).replaceAll('"', '&quot;');
@@ -11609,7 +11662,7 @@ function openStage(soft) {   // soft — переход к соседней за
   const readerInset = reader.querySelector('.mbar')?.offsetHeight || 0;
   const anchor = soft ? null : stageReadingPoint(md, reader, readerInset);
   const match = soft ? null : readerSearchAnchor();
-  if (!soft) STAGE.session = { fullscreen: false };
+  if (!soft) STAGE.session = { fullscreen: false, positions: new Map(), turned: false, root: !!history.state?.root };
   // размер шрифта: по умолчанию один на все заметки — последний выбранный (stage.fsAll); галочка «свой у каждой заметки» (settings.stagePerNote) — как раньше.
   // Свой размер у заметки запоминаем всегда: включил галочку — прежние размеры на месте (12.11)
   const sizes = store.get('stage.fs', {}) || {}, canScroll = plusOn(), perNote = !!S.settings?.stagePerNote;
@@ -11658,8 +11711,12 @@ function openStage(soft) {   // soft — переход к соседней за
   };
   setFs(); showSpeed();
   Object.assign(STAGE, { on: true, ov, sc, bar, setBar, match, raf: 0, pos: 0, last: 0, playing: false });
+  const saved = soft && STAGE.session.positions.get(n.id);
   const currentMatch = match?.match && text.querySelector('mark.cur');
-  if (currentMatch) {
+  if (saved) {
+    if (saved.width === sc.clientWidth && saved.size === STAGE_FS[fi]) sc.scrollTop = saved.top;
+    else if (saved.top) scrollStagePoint(text, sc, saved.point, 0, 1);
+  } else if (currentMatch) {
     revealFoldedContent(currentMatch);
     sc.scrollTop += currentMatch.getBoundingClientRect().top - sc.getBoundingClientRect().top;
   } else if (anchor && (anchor.index > 0 || anchor.visibleFromTop)) {
@@ -11761,7 +11818,10 @@ function stageGo(d) {
   if (!STAGE.on || !S.notes.has(id)) return;
   const bar = !STAGE.bar.hidden, playing = STAGE.playing;
   const focused = document.activeElement?.dataset.st;
-  const outgoing = STAGE.sc, top = outgoing.scrollTop;
+  const outgoing = STAGE.sc, top = outgoing.scrollTop, text = outgoing.querySelector('.stage-text');
+  STAGE.session.positions.set(S.noteId, {top, width: outgoing.clientWidth,
+    size: parseFloat(text.style.getPropertyValue('--stage-fs')), point: stageReadingPoint(text, outgoing, 0, 1)});
+  STAGE.session.turned = true;
   closeStage(true); openNote(id, d > 0 ? 'next' : 'prev'); openStage({ bar });
   if (STAGE.on && !matchMedia('(prefers-reduced-motion: reduce)').matches) animateStageTurn(outgoing, top, d);
   if (playing && plusOn()) STAGE.play?.(true);
@@ -11795,18 +11855,24 @@ async function stageWake() {
     lock.addEventListener?.('release', () => { if (session.lock === lock) session.lock = null; });
   } catch {} finally { session.requesting = false; }
 }
-function closeStage(soft) {
+function closeStage(soft, fromHistory = false) {
   if (!STAGE.on) return;
   clearTimeout(STAGE.edgeClick);
   cancelAnimationFrame(STAGE.raf); STAGE.on = false; STAGE.playing = false;
   const sc = STAGE.sc;
-  const point = soft || sc.scrollTop === STAGE.initialScroll ? null
+  const turned = STAGE.session.turned;
+  const point = soft || (!turned && sc.scrollTop === STAGE.initialScroll) ? null
     : stageReadingPoint(STAGE.ov.querySelector('.stage-text'), sc, 0, 1);
   if (!soft) {
     const session = STAGE.session;
     STAGE.session = null;
     session?.lock?.release()?.catch(() => {});
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (turned && !fromHistory && NAV.ready) {
+      const state = history.state, nav = navNow();
+      if (state?.guard) NAV.stageAfterGuard = nav;
+      else history.replaceState({...state, nav}, '');
+    }
   }
   STAGE.ov?.remove(); STAGE.ov = null; document.body.classList.remove('stage-on');
   const md = $('#md');
@@ -11816,6 +11882,7 @@ function closeStage(soft) {
     if (STAGE.match?.local && !$('#findbar')) openFind(STAGE.match);
     if (point) scrollStagePoint(md, reader, point, reader.querySelector('.mbar')?.offsetHeight || 0);
     $('#stage-in')?.focus({ preventScroll: true });
+    if (NAV.stageAfterGuard) guardCheck();
   }
 }
 document.addEventListener('fullscreenchange', () => {
@@ -12392,15 +12459,16 @@ $('#rail').addEventListener('click', e => {
 });
 /* ---------- drag & drop: notes and folders onto the rail (desktop) ---------- */
 let dragFolder = null, dragNote = null;
+let folderContext, touchFolderDrag, folderPrefixDeferred;
 let tileHover = null, tileHoverTimer = 0;
 function resetTileHover() {
   clearTimeout(tileHoverTimer);
-  tileHover?.removeAttribute('data-nest-hint');
+  tileHover?.removeAttribute('data-nest-ready');
   tileHover = null;
 }
 function endNativeDrag() {
   dragFolder = dragNote = null;
-  document.body.classList.remove('drag-section-tile');
+  document.body.classList.remove('drag-section-tile', 'touch-section-drag');
   resetTileHover(); clearDrop();
   if (railRenderDeferred) {
     railRenderDeferred = false;
@@ -12410,7 +12478,7 @@ function endNativeDrag() {
 function tileUpZone(ctx) {
   if (!ctx) return '';
   const parent = parentOf(ctx);
-  return `<div class="tile-up-zone" data-tile-up="${esc(parent || '')}">↑ ${esc(parent ? tt('tile.move.to', {title: S.sections.get(parent)?.title}) : tt('tile.move.up'))}</div>`;
+  return `<div class="tile-up-slot"><div class="tile-up-zone" data-tile-up="${esc(parent || '')}">↑ ${esc(parent ? tt('tile.move.to', {title: S.sections.get(parent)?.title}) : tt('tile.move.up'))}</div></div>`;
 }
 // Resolve grid gaps against the actual row and column, including incomplete last rows.
 function gridHit(e) {
@@ -12426,6 +12494,22 @@ function gridHit(e) {
   }
   return best;
 }
+function tileFolderTarget(target, cell, y, id) {
+  const up = target.closest('[data-tile-up]');
+  if (up && document.body.classList.contains('drag-section-tile')) {
+    const to = up.dataset.tileUp || null;
+    if (parentOf(id) !== to && canEditIn(spaceOfSection(to))) return {el: up, to, tileMove: true};
+    return null;
+  }
+  if (!cell?.matches('.folder-row[data-sec]')) return null;
+  const to = cell.dataset.sec;
+  if (to === id || ancestors(to).includes(id)) return null;
+  const rect = cell.getBoundingClientRect(), fraction = (y - rect.top) / rect.height;
+  const where = fraction < .28 ? 'before' : fraction > .72 ? 'after' : 'into';
+  const parent = where === 'into' ? to : parentOf(to);
+  if (!canEditIn(spaceOfSection(parent)) || (where !== 'into' && alphaKids(parent))) return null;
+  return {el: cell, to, where, tileMove: true};
+}
 const clearDrop = () => document.querySelectorAll('.drop-target,.drop-before,.drop-after').forEach(x => x.classList.remove('drop-target', 'drop-before', 'drop-after'));
 document.addEventListener('dragstart', e => {
   const it = e.target.closest?.('#items .item[draggable="true"]');
@@ -12438,8 +12522,7 @@ function dropTarget(e) {
   const types = [...(e.dataTransfer?.types || [])];
   const isNote = types.includes('text/x-note'), isFolder = types.includes('text/x-folder');
   if (!isNote && !isFolder) return null;
-  const up = e.target.closest('[data-tile-up]');
-  if (up && dragFolder && document.body.classList.contains('drag-section-tile')) return {el: up, to: up.dataset.tileUp || null, tileMove: true};
+  if (dragFolder && e.target.closest('[data-tile-up]')) return tileFolderTarget(e.target, null, e.clientY, dragFolder);
   const row = isNote && dragNote && canReorder() && e.target.closest('#items .row-item[data-id]');
   if (row) {
     const source = S.notes.get(dragNote), target = S.notes.get(row.dataset.id);
@@ -12448,15 +12531,7 @@ function dropTarget(e) {
     return {el: row, noteTarget: target.id, where: e.clientY < rect.top + rect.height / 2 ? 'before' : 'after'};
   }
   const cell = gridHit(e);
-  if (cell?.matches('.folder-row[data-sec]') && dragFolder) {
-    const id = cell.dataset.sec;
-    if (subtree(dragFolder).has(id)) return null;
-    const rect = cell.getBoundingClientRect();
-    const y = (e.clientY - rect.top) / rect.height;
-    const where = y < .28 ? 'before' : y > .72 ? 'after' : 'into';
-    if (where !== 'into' && alphaKids(parentOf(id))) return null;
-    return {el: cell, to: id, where, tileMove: true};
-  }
+  if (cell && dragFolder) return tileFolderTarget(e.target, cell, e.clientY, dragFolder);
   const root = e.target.closest('#rail [data-drop-root]');
   if (root) return isFolder ? { el: root, to: null } : null;
   // Кнопка меню и сама папка образуют одну цель для переноса.
@@ -12474,20 +12549,51 @@ function dropTarget(e) {
   if (dragFolder && where === 'into' && subtree(dragFolder).has(id)) return null;
   return { el: b, to: id, where };
 }
-const dropOver = e => { const t = dropTarget(e); clearDrop();
-  if (t?.where === 'into' && t.tileMove) {
-    if (tileHover !== t.el) {
-      resetTileHover(); tileHover = t.el;
-      tileHoverTimer = setTimeout(() => { t.el.dataset.nestHint = tt('tile.nest', {title: S.sections.get(t.to)?.title}); t.el.classList.add('drop-target'); }, 330);
+function showFolderDrop(target) {
+  clearDrop();
+  if (target?.where === 'into' && target.tileMove) {
+    if (tileHover !== target.el) {
+      resetTileHover(); tileHover = target.el;
+      tileHoverTimer = setTimeout(() => {
+        target.el.dataset.nestReady = '';
+        target.el.classList.add('drop-target');
+      }, 330);
     }
-    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
-    if (!tileHover.hasAttribute('data-nest-hint')) return;
+    if (!tileHover.hasAttribute('data-nest-ready')) return;
   } else resetTileHover();
-  if (!t) return;
-  e.preventDefault(); e.dataTransfer.dropEffect = 'move'; t.el.classList.add(t.where === 'before' ? 'drop-before' : t.where === 'after' ? 'drop-after' : 'drop-target'); };
+  target?.el.classList.add(target.where === 'before' ? 'drop-before' : target.where === 'after' ? 'drop-after' : 'drop-target');
+}
+function readyFolderDrop(target) {
+  return target && (!target.tileMove || target.where !== 'into' || target.el.hasAttribute('data-nest-ready'));
+}
+async function commitFolderDrop(id, target, undoReorder = false) {
+  if (target.where !== 'before' && target.where !== 'after') return moveFolder(id, target.to, target.tileMove);
+  const was = S.sections.get(id);
+  if (!was) return;
+  const previous = {parent: was.parent || null, order: was.order ?? 0};
+  const siblings = kids(previous.parent), index = siblings.findIndex(section => section.id === id);
+  const next = siblings[index + 1]?.id, prev = siblings[index - 1]?.id;
+  const ok = await placeFolder(id, target.to, target.where);
+  if (undoReorder && ok) {
+    const current = S.sections.get(id), savedParent = current?.parent, savedOrder = current?.order;
+    toast(tt('sec.moved'), {label: tt('btn.undo'), fn: async () => {
+      const current = S.sections.get(id);
+      if (!current || current.parent !== savedParent || current.order !== savedOrder ||
+          (previous.parent && (!S.sections.has(previous.parent) || subtree(id).has(previous.parent)))) return;
+      if (next && S.sections.has(next) && parentOf(next) === previous.parent) await placeFolder(id, next, 'before');
+      else if (prev && S.sections.has(prev) && parentOf(prev) === previous.parent) await placeFolder(id, prev, 'after');
+      else await saveSectionFields(new Map([[id, previous]]), null, true);
+    }});
+  }
+}
+const dropOver = e => {
+  const target = dropTarget(e);
+  showFolderDrop(target);
+  if (target) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+};
 const dropDone = e => {
   const t = dropTarget(e);
-  const ready = t && (!t.tileMove || t.where !== 'into' || t.el.hasAttribute('data-nest-hint'));
+  const ready = readyFolderDrop(t);
   endNativeDrag(); if (!ready) return; e.preventDefault();
   const noteId = e.dataTransfer.getData('text/x-note'), folderId = e.dataTransfer.getData('text/x-folder');
   if (noteId && t.noteTarget) {
@@ -12495,11 +12601,15 @@ const dropDone = e => {
     placeAt(noteId, peers.findIndex(n => n.id === t.noteTarget) + Number(t.where === 'after')); return;
   }
   if (noteId) { if (t.to === 'trash') trashNotes([noteId]); else if (t.to === 'fav') { if (!isPinned(S.notes.get(noteId))) togglePin(noteId); } else moveToSection(noteId, t.to); }
-  else if (folderId) { if (t.where === 'before' || t.where === 'after') placeFolder(folderId, t.to, t.where); else moveFolder(folderId, t.to, t.tileMove); }
+  else if (folderId) void commitFolderDrop(folderId, t);
 };
 for (const box of [$('#rail'), $('#items')]) {
   box.addEventListener('dragover', dropOver);
-  box.addEventListener('dragleave', e => { if (tileHover && !tileHover.contains(e.relatedTarget)) resetTileHover(); if (!box.contains(e.relatedTarget)) clearDrop(); });
+  box.addEventListener('dragleave', e => {
+    const next = e.relatedTarget || document.elementFromPoint(e.clientX, e.clientY);
+    if (tileHover && !tileHover.contains(next)) resetTileHover();
+    if (!box.contains(next)) clearDrop();
+  });
   box.addEventListener('drop', dropDone);
 }
 // put a folder right before/after another one (same parent as that one)
@@ -12807,7 +12917,7 @@ function renderRailTiles() {
     ${tileUpZone(groupId)}${group}<div class="library-folders">${list.map(x => secTileHtml(x, rq)).join('')}</div></div>`;
   if (html === railTileMarkup && ctx === railTileContext) return;
   // Keep the native drag source and target connected until the pointer is released.
-  if (dragFolder || dragNote) { railRenderDeferred = true; return; }
+  if (dragFolder || dragNote || touchFolderDrag?.scroller.id === 'rail') { railRenderDeferred = true; return; }
   const rail = $('#rail'), top = rail.scrollTop, sameLevel = ctx === railTileContext;
   const focused = document.activeElement?.closest('#rail button[data-sec], #rail button[data-hl], #rail [data-secmore]');
   railTileMarkup = html; railTileContext = ctx;
@@ -12879,7 +12989,7 @@ function libraryItemsPrefix(terms) {
   const top = root ? trainBarHtml(rq.due.length + rq.fresh.length, answeredToday()) + homeLinksHtml() : '';
   const group = subs.length || addTo !== undefined
     ? libraryGroup({title:tt(sid ? 'library.children' : 'home.folders'), addTo}) : '';
-  return (top ? `<div class="home-top in-items">${top}</div>` : '') + group +
+  return (top ? `<div class="home-top in-items">${top}</div>` : '') + tileUpZone(sid) + group +
     (subs.length ? `<div class="library-folders">${subs.map(section => secTileHtml(section, rq)).join('')}</div>` : '');
 }
 function renderLibraryHeading(title, terms) {
@@ -12908,28 +13018,120 @@ function renderLibraryHeading(title, terms) {
   const slot = $('#folder-add');
   if (slot.dataset.markup !== add) { slot.innerHTML = add; slot.dataset.markup = add; }
 }
-let pressedFolder, folderHold, folderContext;
 const itemList = $('#items');
 const folderContainer = $('#lib');
-folderContainer.addEventListener('pointerdown', e => {
-  folderContext = null;
-  const folder = e.target.closest('.lib-folder')?.querySelector('[data-sec]');
-  if (!folder || e.target.closest('[data-secmore]') || e.button !== 0 || !S.canWrite ||
-      !canEditIn(spaceOfSection(folder.dataset.sec))) return;
-  pressedFolder = {x: e.clientX, y: e.clientY};
-  folderHold = setTimeout(() => {
-    if (!folder.isConnected) return;
-    folderContext = folder.dataset.sec;
-    openSecMenu(folder.dataset.sec, folder.closest('.lib-folder').querySelector('[data-secmore]') || folder);
+function folderControl(target) {
+  const row = target.closest('.lib-folder')?.querySelector('[data-sec]');
+  return row && S.canWrite && S.sections.has(row.dataset.sec) && canEditIn(spaceOfSection(row.dataset.sec)) ? row : null;
+}
+function touchFolderTarget(drag) {
+  const {x, y, scroller, row} = drag, box = scroller.getBoundingClientRect();
+  if (x < box.left || x >= box.right || y < box.top || y >= box.bottom) return null;
+  const aim = Math.max(box.top + 1, y - 32);
+  const target = document.elementFromPoint(x, aim);
+  if (!target || !scroller.contains(target)) return null;
+  const targetUp = target.closest('[data-tile-up]');
+  if (!targetUp && !target.closest('.lib-folder, .library-folders')) return null;
+  const cell = targetUp ? null : gridHit({target, clientX: x, clientY: aim});
+  return tileFolderTarget(target, cell, aim, row.dataset.sec);
+}
+function refreshTouchFolderSource(drag) {
+  if (drag.section !== S.section || drag.owner !== S.uid) return false;
+  if (!drag.row.isConnected) {
+    const row = drag.scroller.querySelector(`.folder-row[data-sec="${CSS.escape(drag.id)}"]`);
+    if (!row) return false;
+    drag.row = row;
+    if (drag.active) row.dataset.dragSource = '';
+  }
+  return drag.row.getClientRects().length && folderControl(drag.row);
+}
+function tickTouchFolderDrag() {
+  const drag = touchFolderDrag;
+  if (!drag?.active) return;
+  const {scroller, y, x} = drag;
+  if (!refreshTouchFolderSource(drag)) {
+    finishTouchFolderDrag();
+    return;
+  }
+  if (drag.moved) {
+    const box = scroller.getBoundingClientRect();
+    if (x >= box.left && x < box.right && y >= box.top && y < box.bottom) {
+      const edge = 56;
+      scroller.scrollTop += (Math.max(0, edge - (box.bottom - y)) - Math.max(0, edge - (y - box.top))) / 4;
+    }
+    const target = touchFolderTarget(drag);
+    if (target?.el !== drag.target?.el || target?.where !== drag.target?.where) {
+      drag.target = target;
+      showFolderDrop(target);
+    }
+  }
+  drag.frame = requestAnimationFrame(tickTouchFolderDrag);
+}
+function finishTouchFolderDrag(drop = false) {
+  const drag = touchFolderDrag;
+  if (!drag) return;
+  touchFolderDrag = null;
+  clearTimeout(drag.hold);
+  if (folderPrefixDeferred) {
+    folderPrefixDeferred = false;
+    requestAnimationFrame(renderList);
+  }
+  if (!drag.active) {
+    if (railRenderDeferred && !dragFolder && !dragNote) endNativeDrag();
+    return;
+  }
+  cancelAnimationFrame(drag.frame);
+  const target = drop && drag.moved && refreshTouchFolderSource(drag) && touchFolderTarget(drag);
+  const ready = readyFolderDrop(target);
+  drag.row.removeAttribute('data-drag-source');
+  endNativeDrag();
+  if (ready) void commitFolderDrop(drag.id, target, true);
+  else if (drag.section === S.section && drag.owner === S.uid) drag.scroller.scrollTop = drag.top;
+}
+folderContainer.addEventListener('pointerdown', () => { folderContext = null; });
+document.addEventListener('touchstart', e => {
+  if (touchFolderDrag) { finishTouchFolderDrag(); return; }
+  const row = folderControl(e.target);
+  if (!row || e.touches.length !== 1 || e.target.closest('[data-secmore]') || dragFolder || dragNote) return;
+  const scroller = row.closest('#rail, #items');
+  if (!scroller) return;
+  const {identifier, clientX: x, clientY: y} = e.touches[0];
+  const drag = {identifier, row, id: row.dataset.sec, scroller, x, y, startX: x, startY: y, section: S.section, owner: S.uid};
+  touchFolderDrag = drag;
+  drag.hold = setTimeout(() => {
+    if (!refreshTouchFolderSource(drag)) {
+      finishTouchFolderDrag();
+      return;
+    }
+    drag.active = true; drag.top = scroller.scrollTop;
+    dragFolder = drag.id;
+    drag.row.dataset.dragSource = '';
+    document.body.classList.add('drag-section-tile', 'touch-section-drag');
+    tickTouchFolderDrag();
   }, 500);
-});
-folderContainer.addEventListener('pointermove', e => {
-  if (pressedFolder && Math.hypot(e.clientX - pressedFolder.x, e.clientY - pressedFolder.y) > 10) clearTimeout(folderHold);
-});
-for (const type of ['pointerup', 'pointercancel', 'pointerleave']) folderContainer.addEventListener(type, () => {
-  clearTimeout(folderHold);
-  pressedFolder = null;
-});
+}, {passive: true});
+document.addEventListener('touchmove', e => {
+  const drag = touchFolderDrag;
+  if (!drag) return;
+  const touch = [...e.touches].find(item => item.identifier === drag.identifier);
+  if (!touch || e.touches.length !== 1) { finishTouchFolderDrag(); return; }
+  drag.x = touch.clientX; drag.y = touch.clientY;
+  drag.moved ||= Math.hypot(drag.x - drag.startX, drag.y - drag.startY) > 10;
+  if (drag.active) {
+    if (e.cancelable) e.preventDefault();
+    else finishTouchFolderDrag();
+  } else if (drag.moved) finishTouchFolderDrag();
+}, {passive: false});
+document.addEventListener('touchend', e => {
+  const drag = touchFolderDrag;
+  const touch = drag && [...e.changedTouches].find(item => item.identifier === drag.identifier);
+  if (!touch) return;
+  drag.x = touch.clientX; drag.y = touch.clientY;
+  if (drag.active && e.cancelable) e.preventDefault();
+  finishTouchFolderDrag(true);
+}, {passive: false});
+document.addEventListener('touchcancel', () => finishTouchFolderDrag(), {passive: true});
+window.addEventListener('blur', () => finishTouchFolderDrag());
 itemList.addEventListener('click', e => {
   const action = e.target.closest('[data-hl]');
   if (action) { selectSection(action.dataset.hl); return; }
@@ -12946,13 +13148,12 @@ itemList.addEventListener('click', e => {
   }
 });
 folderContainer.addEventListener('contextmenu', e => {
-  const folder = e.target.closest('.lib-folder')?.querySelector('[data-sec]');
-  if (!folder || !S.canWrite || !canEditIn(spaceOfSection(folder.dataset.sec))) return;
+  const row = folderControl(e.target);
+  if (!row) return;
   e.preventDefault();
-  clearTimeout(folderHold);
-  if (folderContext === folder.dataset.sec) return;
-  folderContext = folder.dataset.sec;
-  openSecMenu(folder.dataset.sec, folder.closest('.lib-folder').querySelector('[data-secmore]') || folder);
+  if (touchFolderDrag || e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents) return;
+  folderContext = row.dataset.sec;
+  openSecMenu(row.dataset.sec, row.closest('.lib-folder').querySelector('[data-secmore]') || row);
 });
 
 function renderList() {
@@ -12973,7 +13174,10 @@ function renderList() {
   const section = S.section;
   renderLibraryHeading(title, terms);
   const prefix = libraryItemsPrefix(terms);
-  if (prefix !== folderMarkup) {
+  if (prefix !== folderMarkup && touchFolderDrag?.scroller === itemList && touchFolderDrag.section === section) {
+    // Replacing a pressed row would detach the browser's touch-event target.
+    folderPrefixDeferred = true;
+  } else if (prefix !== folderMarkup) {
     folderMarkup = prefix;
     const focused = document.activeElement?.closest('#folder-prefix [data-sec], #folder-prefix [data-secmore]');
     $('#folder-prefix').innerHTML = prefix;
@@ -31668,7 +31872,7 @@ function histSync() {
   if (NAV.queued) return; NAV.queued = true;
   queueMicrotask(() => {   // still coalesces "open folder + open note" into one step
     NAV.queued = false;
-    if (NAV.popping || history.state?.pushReminder || closingReminderHistory) return;
+    if (NAV.popping || STAGE.session || history.state?.pushReminder || closingReminderHistory) return;
     const st = navNow(), cur = history.state?.nav;
     if (!cur) { history.replaceState({ nav: st }, ''); return; }
     if (navKey(cur) !== navKey(st)) history.pushState({ nav: st }, '');
@@ -31709,7 +31913,7 @@ function guardCheck() {
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (S.loaded?.notes) navStart(); }, { capture: true, passive: true }));
 new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'), { attributes: true, attributeFilter: ['class'] });
 // something "on top" (menu, help, editor, selection) is closed by back instead of leaving the note
-function closeTopLayer() {
+function closeTopLayer(fromHistory = false) {
   const study = $('#study-plan-dialog[open]');
   if (study) { study.querySelector('[data-study-close]').click(); return true; }
   const preview = $('#share-preview[open]');
@@ -31722,7 +31926,7 @@ function closeTopLayer() {
   if (S.mode === 'prog' && $('#note-signout-no')?.getClientRects().length) { $('#note-signout-no').click(); return true; }
   if (voiceSession) { voiceSession.discard(); return true; }
   if (leaveFeedback) { leaveFeedback(); return true; }
-  if (STAGE.on && !$('#plan-ov:not([hidden])')) { closeStage(); return true; }
+  if (STAGE.on && !$('#plan-ov:not([hidden])')) { closeStage(false, fromHistory); return true; }
   if (S.menu?.export) { backFromExport(); return true; }
   if (S.menu) { closeMenu(true); return true; }
   // окна «Тариф», «Поделиться», «Перенести…», приглашение, история, обратная связь — по своей кнопке закрытия
@@ -31741,6 +31945,11 @@ function closeTopLayer() {
   return false;
 }
 window.addEventListener('popstate', e => {
+  if (NAV.stageAfterGuard) {
+    history.replaceState({...e.state, nav: NAV.stageAfterGuard}, '');
+    NAV.stageAfterGuard = null;
+    return;
+  }
   if (closingReminderHistory) { closingReminderHistory = false; return; }
   if (reminderDialog.open) {
     const confirmation = $('#push-series-cancel[open]');
@@ -31793,7 +32002,12 @@ window.addEventListener('popstate', e => {
   NAV.ready = true;
   const here = navNow();
   // защитная запись — только если окно было открыто на самой первой записи
-  if (closeTopLayer()) { history.pushState(e.state?.root && navKey(e.state.nav) === navKey(here) ? { nav: here, guard: true } : { nav: here }, ''); return; }
+  const stageGuard = STAGE.on && STAGE.session.root && e.state?.root;
+  if (closeTopLayer(true)) {
+    if (stageGuard && !STAGE.on) history.replaceState({...e.state, nav: here}, '');
+    else history.pushState(e.state?.root && navKey(e.state.nav) === navKey(here) ? { nav: here, guard: true } : { nav: here }, '');
+    return;
+  }
   if (e.state?.nav) restoreHistoryEntry(e.state.nav);
   const version = e.state?.versionView;
   if (version?.owner === S.uid) openHistory(version.note, document.activeElement, version);
