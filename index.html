@@ -1085,10 +1085,17 @@ window.STR = {
   'tr.resume.continue': 'Продолжить',
   'tr.today': 'Повторение на сегодня',
   'tr.today.help': 'Карточки, у которых подошёл срок, плюс порция новых. Оценка «знаю» отодвигает карточку дальше и дальше — насколько, зависит от того, как легко она тебе даётся',
-  'tr.due': 'к повторению: <b>{n}</b>',
-  'tr.fresh': 'новых сегодня: <b>{n}</b> из {of}',
-  'tr.fresh.total': '(всего не изучено: {n})',
+  'tr.due': 'К повторению: <b>{n}</b>',
+  'tr.fresh': 'Новых сегодня: <b>{n}</b> из {of}',
+  'tr.fresh.total': 'Ещё не изучено: {n}',
   'tr.eta': '≈ {n} {n|минута|минуты|минут}',
+  'tr.progress': 'Карточек пройдено',
+  'tr.side.hide': 'Скрыть статистику',
+  'tr.side.show': 'Показать статистику',
+  'tr.run': '{n} подряд',
+  'tr.run.label': '{n} {n|ответ|ответа|ответов} «Знаю» подряд с первой попытки',
+  'tr.side.active': 'Было занятие',
+  'tr.side.inactive': 'Без занятий',
   'tr.side.week': 'Неделя',
   'tr.side.secs': 'Сегодня по разделам',
   'tr.side.recall': 'ответов «знаю» за месяц',
@@ -1136,6 +1143,8 @@ window.STR = {
   'tr.edit': 'Править',
   'tr.show.q': 'Показать вопрос',
   'tr.show.a': 'Показать ответ',
+  'tr.exact.yours': 'Твой ответ',
+  'tr.exact.right': 'Правильный ответ',
   'tr.exact.input': 'Ввести ответ',
   'tr.exact.check': 'Проверить',
   'tr.exact.retry': 'Попробовать снова',
@@ -1148,7 +1157,7 @@ window.STR = {
   'tr.g2': 'С трудом',
   'tr.g3': 'Знаю',
   'tr.grade.label': 'Оценка ответа',
-  'tr.grade.keys': 'Оценивать можно клавишами 1, 2, 3',
+  'tr.grade.keys': 'Оценивай с клавиатуры',
   'tr.cloze.title': 'Вспомни, что здесь',
   'tr.pill.rev': '⇄ обратная',
   'tr.pill.cloze': 'пропуск',
@@ -1159,17 +1168,17 @@ window.STR = {
   'store.failed': 'Не получилось сохранить. Попробуй ещё раз',
 
   // ===== Тренировка: итог, статистика, прогресс
-  'tr.sum': '{label}: итог',
-  'tr.sum.n': 'Пройдено {n} {n|карточка|карточки|карточек}',
-  'tr.sum.none': 'Сессия завершена без ответов',
-  'tr.s.g1': 'не знал',
-  'tr.s.g2': 'плавал',
-  'tr.s.g3': 'знал',
-  'tr.s.missed': 'Не знал',
+  'tr.sum': 'Тренировка завершена',
+  'tr.sum.study': 'Задание на сегодня выполнено',
+  'tr.sum.review': 'Повторение завершено',
+  'tr.sum.early': 'Занятие завершено досрочно',
+  'tr.sum.repeats': 'Остались повторы',
+  'tr.sum.empty': 'В занятии не осталось карточек',
+  'tr.sum.none': 'Занятие завершено без ответов',
+  'tr.sum.n': '{n|Пройдена|Пройдено|Пройдено} {n} {n|карточка|карточки|карточек} из {total}',
   'tr.s.removed': 'Убрано из тренировки',
   'tr.s.back': 'возвращена',
-  'tr.s.shaky': 'Плавал',
-  'tr.s.again': 'Прогнать ещё раз то, что не знал ({n})',
+  'tr.s.again': 'Повторить сложные ({n})',
   'tr.s.mistakes': 'Работа над ошибками',
   'st.title': 'Статистика',
   'st.teaser': 'Прогноз нагрузки на месяц по дням, календарь занятий и серия дней подряд, сколько знакомых карточек ты помнишь, самые трудные карточки',
@@ -1335,7 +1344,7 @@ window.STR = {
   'study.stop': 'Завершить план',
   'study.edit': 'Настроить план',
   'study.heading': 'Подготовка к {date}',
-  'study.start': 'Заняться по плану · {n}',
+  'study.start': 'Начать по плану · {n} {n|карточка|карточки|карточек}',
   'study.table': 'Нагрузка по дням',
   'study.date': 'Дата',
   'study.fresh': 'Новые',
@@ -3839,13 +3848,10 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .study-plan-form .study-plan-sections input{margin:0}
 .practice-options{display:grid;grid-template-columns:minmax(0,1fr);gap:1.125rem}
 .practice-setting{display:grid;justify-items:start;gap:.45rem;min-inline-size:0}
-.practice-start{display:grid;gap:.5rem}
-.practice-start p{margin:0}
 @media(min-width:761px){
   .practice-options{grid-template-columns:repeat(2,minmax(0,1fr))}
   .practice-options > :not(.practice-setting){grid-column:1/-1}
 }
-@media(max-width:760px){.practice-start .btn,#study-plan-open,#study-start{width:100%}}
 
 .study-plan-table{width:100%;margin-top:8px;border-collapse:collapse;font:13px var(--f-body);text-align:left}
 #study-summary,[data-study-status]{white-space:pre-line;overflow-wrap:anywhere}
@@ -4713,13 +4719,218 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
 .library-ui .practice-sheet :is(.hint,.lbl), .library-ui .settings-stack :is(.hint,.lbl) { color:var(--muted); }
 .library-ui .practice-sheet .hint { font-size:var(--library-caption-size); line-height:1.45; }
 .library-ui .practice-sheet .btn.big { padding-inline:min(4cqi,16px); }
-/* Когда исчезает метка «Новая», введённый ответ остаётся на прежней высоте. */
-.practice-sheet > .eyebrow { min-block-size:20px; }
-.library-ui .practice-sheet :is(.eyebrow,.practice-tools) + .practice-heading { margin-block-start: 1rem; }
+/* Объём и условия занятия рядом с действием. На узком листе читаются сверху вниз. */
+.practice-sheet:has(> .practice-launch, > .practice-options) > .practice-heading {
+  display:flex; align-items:center; gap:4px;
+}
+/* За краем значка ещё 12 px зоны нажатия. Оставляем их внутри строки. */
+.practice-sheet .practice-heading .help-q { flex:none; margin-inline-end:12px; }
+.practice-launch .split .hint { display:block; }
+.practice-launch { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; gap:16px; }
+.practice-launch > div:not(.today) { display:grid; gap:8px; min-inline-size:0; }
+.practice-launch p { margin:0; }
+.practice-launch .btn { inline-size:100%; min-inline-size:0; }
+@container practice (min-width:42rem) {
+  .practice-launch { grid-template-columns:minmax(0,1fr) 18rem; gap:24px; }
+}
+.practice-progress { display:flex; gap:10px; align-items:center; flex:1; min-inline-size:0; }
+.practice-progress .track { flex:1; block-size:7px; background:var(--line); border-radius:var(--rad-pill); overflow:hidden; }
+.practice-progress .track i { display:block; block-size:100%; inline-size:var(--w); background:var(--accent); border-radius:inherit; }
+.practice-progress .count { white-space:nowrap; color:var(--muted); font-variant-numeric:tabular-nums; }
+body.in-session:has(.practice-deck) .top > #streak { display:none; }
+.practice-run:empty { position:absolute; }
+@container session (min-width:360px) {
+  .practice-deck .sbar :is(.practice-run > span,.streak:not([hidden])) {
+    min-inline-size:100px; justify-content:center;
+  }
+}
+.practice-deck .practice-run:not(:empty) + .streak { display:none; }
+.practice-run > span {
+  display:inline-flex; align-items:center; gap:3px; white-space:nowrap; font:650 13px/1.2 var(--f-body);
+  padding:6px 9px; color:var(--good); background:color-mix(in srgb,var(--good) 12%,var(--raised)); border-radius:var(--rad-pill);
+}
+.practice-deck .sbar .btn { border-radius:var(--rad-pill); background:var(--library-paper); border-color:transparent; }
+.practice-deck .sbar .btn:hover { background:var(--library-selection); }
+.practice-deck .practice-toggle svg { transform:scaleX(-1); }
+.practice-deck .practice-toggle[aria-expanded=true] { color:var(--accent); background:var(--library-selection); }
+.practice-deck .s-box { border:0; border-radius:var(--library-panel-radius); background:var(--library-paper); }
+.practice-deck .wk i { display:grid; place-items:center; color:var(--accent-ink); border-radius:var(--rad-m); }
+.practice-deck .wk .now i { box-shadow:0 0 0 2px var(--raised),0 0 0 4px var(--accent); }
+.practice-deck .wk .now.on i { background:var(--accent); }
+@media (min-width:1100px) {
+  .session.with-aside.practice-deck:has(.practice-toggle[aria-expanded=false]) {
+    grid-template-columns:minmax(0,1fr); max-width:820px;
+  }
+  .session.with-aside.practice-deck:has(.practice-toggle[aria-expanded=false]) > .s-aside { display:none; }
+}
+@media (max-width:1099px) {
+  .library-ui .practice-deck .practice-toggle { display:none; }
+}
+@container session (max-width:440px) {
+  .practice-deck .sbar { gap:8px; }
+  .practice-deck .practice-progress { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; text-align:center; }
+  .practice-deck .practice-progress .track { grid-row:2; height:5px; }
+  .practice-deck .sbar .count { font:600 12px/1.2 var(--f-body); }
+  .practice-deck .sbar .streak { font-size:12px; gap:2px; }
+  .practice-deck .practice-run > span { font-size:12px; padding:5px; }
+}
+
+/* Тренировка. Подложки показывают, сколько ещё карточек осталось. */
+.practice-deck .practice-sheet {
+  position:relative; isolation:isolate;
+  --stack-edge:color-mix(in srgb,var(--accent) 7%,var(--raised));
+}
+.practice-deck:not([data-stack="0"]) .practice-sheet { margin-block-end:14px; }
+.practice-deck:not([data-stack="0"]) .practice-sheet::after {
+  content:""; position:absolute; inset:100% 14px auto; height:8px;
+  border-radius:0 0 var(--rad-2xl) var(--rad-2xl); background:var(--stack-edge);
+  pointer-events:none;
+}
+.practice-deck[data-stack="2"] .practice-sheet::before {
+  content:""; position:absolute; inset:calc(100% + 8px) 28px auto; height:6px;
+  border-radius:0 0 var(--rad-xl) var(--rad-xl);
+  background:color-mix(in srgb,var(--accent) 12%,var(--raised)); pointer-events:none;
+}
+.practice-header > .eyebrow { flex:1; min-inline-size:0; min-block-size:20px; }
+.practice-header .practice-section { min-inline-size:0; overflow-wrap:anywhere; }
+.practice-deck .practice-sheet .q { margin-block-end:0; }
+.practice-deck .practice-sheet > .reveal, .exact-question .btn.reveal {
+  display:flex; align-items:center; justify-content:center; gap:6px; margin-inline:auto;
+  width:min(100%,340px); border-radius:var(--rad-pill);
+}
+/* Поля и повторная попытка имеют общие края и на широком листе. */
+.exact-question { display:flex; flex-direction:column; gap:8px; margin:16px 0 0; min-width:0; width:min(100%,32rem); }
+.exact-question .btn.reveal { flex:none; margin-block:0; width:100%; min-height:44px; }
+.exact-input-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; scroll-margin-block:8px; }
+.exact-question .exact-input-row .btn { min-height:44px; border-radius:var(--rad-pill); max-width:48cqi; overflow-wrap:anywhere; }
+.exact-question :is(.field label,.field .lbl,#exact-status) {
+  display:flex; align-items:center; gap:5px; color:var(--muted);
+  font:600 .8125rem/1.25 var(--f-body); text-transform:none; letter-spacing:normal;
+}
+.exact-question .field :is(input,.exact-typed,.exact-expected) {
+  margin:0; padding:10px 12px; border:1px solid var(--line); border-radius:var(--rad-2xl);
+  min-height:44px; min-width:0; font:400 max(16px,1rem)/1.35 var(--f-body);
+  color:var(--ink); white-space:break-spaces; overflow-wrap:anywhere; box-sizing:border-box;
+}
+.exact-comparison { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; overflow:auto; overscroll-behavior:contain; }
+.exact-hit { --tone:var(--good); --fill:var(--good-soft); }
+.exact-miss { --tone:var(--again); --fill:var(--again-soft); }
+.exact-question :is(.exact-hit,.exact-miss) :is(.lbl,#exact-status,u) {
+  color:color-mix(in srgb,var(--tone) 74%,var(--ink));
+}
+.exact-question .field #exact-input.exact-correct { background:var(--fill); border-color:transparent; }
+/* Подпись и ответ образуют одно поле. Фон остаётся неподвижным при ошибке. */
+.exact-question.exact-result { margin-top:11px; }
+.exact-comparison .field {
+  background:var(--fill); border-radius:var(--rad-2xl); padding-block-start:10px; gap:0;
+}
+.exact-comparison .field .lbl { padding-inline:13px; }
+.exact-comparison .field :is(.exact-typed,.exact-expected) {
+  background:transparent; border-color:transparent;
+}
+.exact-question u { font-weight:700; text-decoration-thickness:2px; text-underline-offset:3px; }
+.exact-miss .exact-typed > span { display:block; }
+
+/* Независимо от длины текста команды остаются за пределами прокрутки. */
+.practice-column { display:flex; flex-direction:column; gap:inherit; min-width:0; min-height:0; }
+.session.practice-deck {
+  display:grid; grid-template-rows:auto minmax(0,1fr); align-items:start;
+  box-sizing:border-box; padding-bottom:max(12px,env(safe-area-inset-bottom));
+}
+.session.practice-deck:not(:has(.tag-input)) { height:100%; }
+.practice-deck:not(:has(.tag-input)) .practice-column { max-height:100%; }
+.practice-deck :is(.sbar,.grades,.grade-hint,.practice-sheet > .reveal) { flex:none; }
+.practice-column > .grades { position:static; }
+.practice-deck .practice-sheet:not(:has(.tag-input)) {
+  display:flex; flex-direction:column; min-height:0;
+}
+.practice-deck .practice-sheet:not(:has(.tag-input)) .practice-prompt {
+  overflow:auto; overscroll-behavior:contain; min-height:0; scrollbar-width:thin;
+}
+.practice-deck .practice-prompt :focus-visible { outline-offset:-2px; }
+.practice-deck .practice-prompt img { max-inline-size:100%; height:auto; }
+@media (min-width:1100px) {
+  .session.with-aside.practice-deck:not(:has(.tag-input)) > .s-aside {
+    grid-row:1 / 3; position:static; max-height:100%; overflow:auto;
+  }
+}
+.practice-deck .exact-question { flex:none; }
+.practice-deck .exact-question.exact-result { flex:0 1 auto; min-height:128px; }
+.practice-deck .practice-sheet:has(.exact-question) .practice-prompt { min-height:48px; }
+@media (max-height:500px) and (max-width:1099px) {
+  body.in-session .app:has(.practice-deck) > :is(.top,#library-dock) { display:none; }
+}
+@container session (max-height:525px) {
+  .session.practice-deck .practice-sheet:not(:has(.exact-question)) { padding:8px 12px; }
+  .practice-deck .practice-sheet > .reveal { margin-top:8px; }
+  .practice-deck .grade-hint { display:none; }
+}
+
+/* Ограничение высоты берём у реальной области тренировки после изменения visualViewport. */
+#train:has(> .practice-deck) { container:session / size; }
+@media (max-width:760px), (pointer:coarse) {
+  body.viewport-reduced:has(#train:not([hidden]) .exact-question) .app > :is(.top,#library-dock) { display:none; }
+  body.kb:has(#train:not([hidden]) .exact-question) .app {
+    height:var(--vvh,100%); transform:translateY(var(--vvt,0px));
+  }
+}
+@container session (max-width:960px) {
+  .session.practice-deck { padding:12px; gap:10px; }
+  .practice-deck .sbar .btn { font-size:min(var(--library-row-size),6.5cqi,max(19px,6cqh)); padding:6px 10px; }
+  .practice-deck .exact-question .btn {
+    font-size:min(var(--library-row-size),6.9cqi,max(19px,6cqh)); padding:6px 9px;
+  }
+  .practice-deck .exact-question :is(.field label,.field .lbl,#exact-status) {
+    font-size:min(.8125rem,6cqi,max(16px,5cqh));
+  }
+  .practice-deck .practice-sheet:has(.exact-question) { padding:14px; }
+}
+@container session (max-width:960px) and (max-height:525px) {
+  .session.practice-deck { padding:6px 10px 9px; gap:6px; }
+  .practice-deck .practice-sheet:has(.exact-question) { padding:10px 12px; }
+  .library-ui .practice-deck .practice-sheet .practice-prompt .practice-heading { margin-block:6px 0; }
+  .practice-deck .practice-prompt .tagrow { margin-block-start:5px; }
+  .practice-deck .practice-prompt .practice-tools { margin-block-start:0; }
+  .practice-deck .exact-question { margin-top:8px; }
+  @media (max-width:760px), (pointer:coarse) {
+    body.viewport-reduced .practice-deck .practice-sheet:has(.exact-question) .practice-prompt > :is(.practice-header,.tagrow:not(:has(input))) {
+      display:none!important; /* у .eyebrow принудительное display:flex */
+    }
+    body.viewport-reduced .practice-deck .practice-sheet:has(.exact-question) .practice-prompt { min-height:28px; padding-bottom:3px; }
+  }
+}
+@container session (max-width:960px) and (max-height:465px) {
+  .practice-deck .exact-comparison .field { padding-block-start:4px; }
+  .practice-deck .exact-comparison .field :is(.exact-typed,.exact-expected) { padding-block:2px 6px; min-height:32px; }
+  .practice-deck .practice-sheet:has(.exact-question) { padding-block:7px; }
+}
+@container session (max-width:960px) and (max-height:395px) {
+  .library-ui .practice-deck .practice-sheet:has(.exact-question) .practice-prompt .q { margin:0; font-size:min(1.1rem,7.4cqi,max(18px,6.3cqh)); }
+  .practice-deck .practice-sheet:has(.exact-question) { margin-bottom:0; }
+  .practice-deck .practice-sheet:has(.exact-question)::before,
+  .practice-deck .practice-sheet:has(.exact-question)::after { display:none; }
+  .practice-deck form.exact-question .field { gap:7px; }
+  .practice-deck .exact-question .field input { font-size:min(max(16px,1rem),8.4cqi); }
+  .practice-deck .exact-comparison .field :is(.exact-typed,.exact-expected) {
+    font-size:min(1rem,7.4cqi,max(16px,6.3cqh));
+  }
+}
+
+@container session (max-width:960px) and (max-height:295px) {
+  .practice-deck .exact-comparison { gap:4px; }
+  .practice-deck .exact-comparison .field { padding-block-start:3px; }
+  .practice-deck .exact-comparison .field :is(.exact-typed,.exact-expected) { min-height:24px; padding-block:0; }
+  .practice-deck .exact-question.exact-result { min-height:110px; gap:4px; }
+}
+.library-ui .practice-sheet .practice-header + .practice-heading { margin-block-start: 1rem; }
 .practice-tools {
   display:flex; align-items:center; justify-content:space-between; gap:8px; margin-block-start:8px;
 }
 .practice-tools .lib-tool { color:var(--accent); background:var(--library-selection); }
+.practice-header { display:flex; align-items:center; gap:6px; }
+.practice-header .practice-tools { flex:none; margin:0 0 0 auto; gap:4px; }
+.practice-header .practice-tools .lib-tool { background:transparent; color:var(--muted); }
+.practice-header .practice-tools .lib-tool:hover { background:var(--library-selection); color:var(--accent); }
 .practice-tools .btn { margin-inline-start:auto; min-inline-size:0; font-size:var(--library-caption-size); }
 .practice-tools .btn:enabled:hover { color:var(--again); }
 .library-ui .practice-sheet .ans:not(.rev-q) {
@@ -4738,38 +4949,105 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
 
 /* Оценка после раскрытия карточки. Непрозрачный фон закрывает прокручиваемый ответ. */
 .grades {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(2 * var(--library-step));
-  position: sticky;
-  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;
+  position:sticky; bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  container-type:inline-size;
 }
 .grades .grade {
-  position: relative;
-  min-inline-size: 0;
-  min-block-size: var(--library-target);
-  padding: .75rem .4rem;
-  border: 1px solid transparent;
-  border-radius: var(--library-control-radius);
-  font: 600 var(--library-row-size)/1.3 var(--f-body);
-  overflow-wrap: anywhere;
-  text-align: center;
-  background: linear-gradient(var(--grade-tint),var(--grade-tint)),var(--bg);
-  color: var(--grade-ink);
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  min-inline-size:0; min-block-size:52px; border:0; border-radius:var(--rad-pill);
+  padding:8px 6px; cursor:pointer; font:600 1rem/1.25 var(--f-body);
+  overflow-wrap:anywhere; text-align:center;
+  background:linear-gradient(var(--grade-tint),var(--grade-tint)),var(--bg);
+  color:color-mix(in srgb,var(--grade-ink) 74%,var(--ink));
 }
-.grade.g1 { --grade-tint: var(--again-soft); --grade-ink: var(--again); }
-.grade.g2 { --grade-tint: var(--hard-soft); --grade-ink: var(--hard); }
-.grade.g3 { --grade-tint: var(--good-soft); --grade-ink: var(--good); }
-.grade:hover { border-color: currentColor; }
-.grade:focus-visible { outline: 2px solid var(--library-focus); outline-offset: -2px; }
-.grade kbd {
-  position: absolute;
-  inset-block-start: 4px;
-  inset-inline-start: 5px;
-  font: 10px/1 var(--f-mono);
+/* Итоги колоды. Заголовок с кольцом, затем оценки в порядке кнопок. */
+.wrap.practice-wrap { max-width:790px; }
+.practice-result { container:result / inline-size; min-inline-size:0; }
+.result-head { display:flex; align-items:center; gap:clamp(12px,4cqi,26px); }
+.result-head > div:last-child { min-inline-size:0; }
+.result-mode,.result-count { color:var(--muted); font-size:var(--library-caption-size); line-height:1.45; }
+.result-mode { font-weight:550; }
+.library-ui .practice-result .result-head .practice-heading {
+  margin:4px 0; font:650 min(1.875rem,6.8cqi)/1.16 var(--f-body); letter-spacing:-.03em;
 }
-@media (hover: none), (max-width: 760px) {
-  .grade kbd { display: none; }
+.practice-result .result-head:has(.practice-heading:focus-visible) {
+  outline:2px solid var(--accent); outline-offset:6px; border-radius:var(--rad-xl);
+}
+.practice-result .result-head:has(.practice-heading:focus-visible) .practice-heading { outline:none; }
+.result-mark {
+  flex:none; display:grid; place-items:center; inline-size:clamp(60px,22cqi,104px);
+  aspect-ratio:1; color:var(--accent); background:var(--accent-soft); border-radius:50%;
+}
+.result-mark .practice-ring { width:100%; --rw:6; --kt:var(--accent); }
+.result-mark .pr-in svg { width:40%; height:40%; transform:none; }
+.practice-result[data-complete=true] .result-mark { color:var(--good); background:var(--good-soft); }
+.practice-result[data-complete=true] .practice-ring { --kt:var(--good); }
+.practice-result .practice-run:not(:empty) { display:flex; justify-content:center; margin-bottom:8px; }
+.practice-result .result-head { margin-bottom:18px; }
+.practice-report > h4 { margin:0; font:600 1rem/1.3 var(--f-body); letter-spacing:-.01em; }
+.practice-result .summary-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; gap:clamp(6px,2cqi,12px); }
+.practice-result .stat {
+  display:flex; flex-direction:column-reverse; justify-content:center; align-items:center; gap:6px;
+  padding:15px 3px; border-radius:var(--rad-2xl); text-align:center;
+  background:linear-gradient(var(--grade-tint),var(--grade-tint)),var(--bg);
+  color:color-mix(in srgb,var(--grade-ink) 70%,var(--ink));
+}
+.practice-result dt { font:550 .875rem/1.3 var(--f-body); }
+.practice-result dd { display:flex; align-items:center; justify-content:center; gap:6px; margin:0; }
+.practice-result b { font:650 1.5rem/1.1 var(--f-body); font-variant-numeric:tabular-nums; }
+.result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-block:20px 0; }
+.result-actions > .btn { flex:1 1 9rem; max-width:22rem; }
+.practice-report > :is(h4,.train-date) { margin-top:24px; }
+.practice-report #training-write-status:not([hidden]) { margin-top:14px; }
+.practice-report .missed { list-style:none; margin:6px 0 0; padding:0; }
+.practice-report .action-row { min-block-size:44px; justify-content:space-between; }
+.practice-report .action-row svg { flex:none; color:var(--muted); }
+.practice-report .excluded li { flex-wrap:wrap; }
+.practice-report .excluded .nm { flex-basis:9rem; }
+@container result (width < 23rem) {
+  .practice-result .result-head { margin-bottom:12px; }
+  .practice-result .stat { gap:4px; padding-block:11px; }
+  .practice-result dt { font-size:.8125rem; }
+  .practice-result b { font-size:1.25rem; }
+}
+@container result (width < 16rem) {
+  .result-head { flex-direction:column; text-align:center; }
+  .library-ui .practice-result .result-head .practice-heading { font-size:min(1.5rem,10cqi); }
+  .practice-result .summary-grid { grid-template-columns:minmax(0,1fr); }
+  .practice-result .stat { flex-direction:row; justify-content:space-between; padding-inline:10px; }
+  .practice-result dd svg { display:none; }
+}
+@container practice (width < 26rem) {
+  .result-actions { flex-direction:column; gap:8px; margin-top:14px; }
+  .result-actions > .btn { flex:none; max-width:none; }
+}
+
+.grade svg { flex:none; }
+.grade.g1, .practice-result .stat.g1 { --grade-tint:var(--again-soft); --grade-ink:var(--again); }
+.grade.g2, .practice-result .stat.g2 { --grade-tint:var(--hard-soft); --grade-ink:var(--hard); }
+.grade.g3, .practice-result .stat.g3 { --grade-tint:var(--good-soft); --grade-ink:var(--good); }
+@container (max-width: 24rem) {
+  .grades .grade { flex-direction:column; gap:3px; font-size:.875rem; padding:7px 3px; }
+}
+@container (max-width: 16rem) {
+  .grades .grade { grid-column:1 / -1; flex-direction:row; gap:7px; }
+}
+.grades[tabindex="-1"]:focus { outline:none; }
+.grade:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+.grade-hint { margin:0; color:var(--muted); font:400 .8125rem/1.5 var(--f-body); text-align:center; }
+.grade-hint kbd {
+  display:inline-block; padding:0 6px; font:500 .8rem/1.5 var(--f-body);
+  background:var(--raised); border:1px solid var(--line); border-bottom-width:2px; border-radius:var(--rad-s);
+}
+@media (hover:none), (max-width:760px) { .grade-hint { display:none; } }
+@media (hover:hover) {
+  .grade:hover { background:linear-gradient(color-mix(in srgb,var(--grade-ink) 14%,var(--grade-tint)) 0 100%),var(--bg); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .grade { transition:transform 130ms ease; }
+  @media (hover:hover) { .grade:hover { transform:translateY(-2px); } }
+  .grade:active, .grade.pressed { transform:scale(.97); }
 }
 
 /* Термин и число остаются вместе при переносе показателей на следующую строку. */
@@ -6014,7 +6292,7 @@ img[data-card-media]:not([src]){visibility:hidden}
 .panel{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:20px}
 .panel h3{font:600 17px/1.3 var(--f-display);margin:0 0 4px}
 .panel .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
-.today{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.today{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
 .bignum{font:600 54px/1 var(--f-display);color:var(--kt);font-variant-numeric:tabular-nums}
 .today .split{min-width:0;overflow-wrap:anywhere;color:var(--muted);font-size:.875rem;display:flex;flex-direction:column;gap:2px}
 .today .split b{color:var(--ink);font-weight:600}
@@ -6074,31 +6352,12 @@ img[data-card-media]:not([src]){visibility:hidden}
 @media (max-width:760px){body:not(.mode-lib) .search{display:none}}
 
 .reveal{width:100%;margin-top:24px}
-.exact-question,.exact-result{margin-top:18px}
-.exact-question .reveal{margin-top:14px}
-.exact-input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;scroll-margin-block:8px}
-.exact-input-row input{min-width:0}
-.exact-input-row .btn{min-height:44px;white-space:nowrap}
-.exact-question .field #exact-input,.exact-result .field .exact-typed{min-height:44px}
 .exact-result p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}
-.exact-result .exact-typed{overflow-wrap:anywhere;white-space:break-spaces}
-.exact-result .exact-expected{margin:8px 11px 0}
-.exact-result .exact-typed u{font-weight:inherit}
-.exact-question [role="status"]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.exact-question .field .exact-correct{color:var(--good);border-color:var(--good);font-weight:700}
-.exact-diff-typed{color:var(--again)}
-.exact-diff-expected{color:var(--good)}
-.exact-result u{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
 .grade-hint{text-align:center;margin:0}
 @media (hover:none){.grade-hint .keys,.key-hint{display:none}}
 .g1{background:var(--again-soft);color:var(--again)}
 .g2{background:var(--hard-soft);color:var(--hard)}
 .g3{background:var(--good-soft);color:var(--good)}
-.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.stat{border-radius:var(--rad-xl);padding:14px;display:flex;flex-direction:column;gap:2px}
-.stat b{font:600 28px/1 var(--f-display);font-variant-numeric:tabular-nums}
-.missed{display:flex;flex-direction:column;gap:4px;margin:6px 0 16px;padding:0;list-style:none}
-.missed button{border:0;background:none;color:var(--accent);text-align:left;padding:2px 0}
 
 .page-title{font:600 22px/1.2 var(--f-display);margin:4px 2px 2px}
 .prog-row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 180px;gap:14px;align-items:center;padding-block:10px}
@@ -6282,7 +6541,6 @@ details.panel summary:not(.disclosure) span{font:400 14px var(--f-body);color:va
     .today{grid-template-columns:minmax(0,1fr)}
     .today .today-ring{justify-self:center}
   }
-  .today .btn{grid-column:1/-1}
   .grid2{grid-template-columns:1fr}
   .prog-row{grid-template-columns:1fr auto}
   .prog-row .stack{grid-column:1/-1;grid-row:2}
@@ -6336,11 +6594,7 @@ html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 :root[data-skin="play"] .panel h3,:root[data-skin="play"] .card .q{font-weight:700}
 :root[data-skin="play"] .track{height:14px;border-radius:7px}
 :root[data-skin="play"] .track i{border-radius:7px;box-shadow:inset 0 -4px 0 var(--edge)}
-:root[data-skin="play"] .grade{border-width:2px;border-radius:var(--rad-2xl);font-weight:800}
 :root[data-skin="play"] .btn.big{border-radius:var(--rad-2xl)}
-:root[data-skin="play"] .grade:active{transform:translateY(1px)}
-:root[data-skin="play"] .grade.g3{background:var(--good);color:var(--accent-ink);border-color:var(--good)}
-:root[data-skin="play"] .grade.g1,:root[data-skin="play"] .grade.g2{border-color:currentColor}
 .sdot{display:none}
 /* главная с плитками (телефон, settings.home = 'tiles') */
 .home-top{padding:12px 12px 0;display:flex;flex-direction:column;gap:12px}
@@ -9954,12 +10208,163 @@ function sectionColorGrid(selected) {
   ).join('')}</div>`;
 }
 
-function practiceTools({canEdit, canDrop}) {
-  if (!canEdit && !canDrop) return '';
+// Запускается только при действии с карточкой. Отрисовка и запись оценки не ждут анимацию.
+function practiceMotion(element, action, grade = 2) {
+  if (!element?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const direction = grade === 1 ? -1 : grade === 3 ? 1 : 0;
+  let frames, duration;
+  switch (action) {
+    case 'next':
+      frames = [
+        { opacity:.58, transform:`translate(${-direction * 8}px, ${direction ? 4 : 8}px) scale(.985)` },
+        { opacity:1, transform:'none' }
+      ];
+      duration = 170;
+      break;
+    case 'answer':
+      frames = [{ opacity:.25, transform:'translateY(5px)' }, { opacity:1, transform:'none' }];
+      duration = 145;
+      break;
+    case 'miss':
+      frames = [0,-3,3,-2,0].map(x => ({ transform:`translateX(${x}px)` }));
+      duration = 240;
+      break;
+    case 'hit':
+      frames = { transform:['scale(.78)','scale(1.12)','scale(1)'] };
+      duration = 210;
+      break;
+    default: return;
+  }
+  element.animate(frames, { id:'practice-' + action, duration, easing:action === 'miss' ? 'linear' : 'ease-out' });
+}
+
+function practiceFeedback(root) {
+  const miss = root.querySelector('.exact-miss .exact-typed > span');
+  if (miss) practiceMotion(miss, 'miss');
+  else practiceMotion(root.querySelector('#exact-status svg'), 'hit');
+}
+
+// В статистику дня входят все занятия. Эта отметка относится только к текущей колоде.
+// В Map каждая карточка занимает одну позицию, повтор после ошибки не даёт нового успеха.
+function practiceMilestone(root, results) {
+  let n = 0;
+  for (const grade of results.values()) n = grade === 3 ? n + 1 : 0;
+  if (n !== 5 && n !== 10) return;
+  const slot = root.querySelector('.practice-run');
+  if (!slot) return;
+  const badge = document.createElement('span');
+  badge.title = tt('tr.run.label', {n});
+  badge.innerHTML = uiIcon('check',16) + '<span aria-hidden="true">' + tt('tr.run',{n}) +
+    '</span><span class="visually-hidden">' + badge.title + '</span>';
+  slot.replaceChildren(badge);
+  practiceMotion(badge.querySelector('svg'), 'hit');
+  setTimeout(() => badge.remove(), 1600);
+}
+
+function practiceProgress(answered, total) {
+  return `<div class="practice-progress"><div class="track" role="progressbar" aria-label="${tt('tr.progress')}"
+    aria-valuemin="0" aria-valuenow="${answered}" aria-valuemax="${total}"><i style="--w:${Math.round(100 * answered / total)}%"></i></div>
+    <span class="count">${Math.min(answered + 1, total)} / ${total}</span></div>`;
+}
+
+function practiceStatsToggle(expanded) {
+  const title = tt(expanded ? 'tr.side.hide' : 'tr.side.show');
+  return `<button class="btn icon-btn practice-toggle" type="button" aria-controls="practice-stats"
+    aria-expanded="${expanded}" aria-label="${title}" title="${title}">${uiIcon('panel')}</button>`;
+}
+
+function practiceGradeItems() {
+  return [[tt('tr.g1'), 'refresh'], [tt('tr.g2'), 'clock'], [tt('tr.g3'), 'check']];
+}
+
+// Карточка может уже иметь оценку и при этом ждать обязательного повтора.
+// Доля отвеченных карточек и факт окончания очереди — разные показатели.
+function practiceSummary({results, total, finished, kind, label}) {
+  const n = results.size, grades = [0, 0, 0];
+  for (const grade of results.values()) grades[grade - 1]++;
+  const complete = finished && n > 0 && n === total;
+  const title = tt(!total ? 'tr.sum.empty' : !n ? 'tr.sum.none' : !complete
+    ? n === total ? 'tr.sum.repeats' : 'tr.sum.early'
+    : kind === 'study' ? 'tr.sum.study' : kind === 'review' ? 'tr.sum.review' : 'tr.sum');
+  const mark = complete ? 'check' : total ? 'pause' : 'cards';
+  const ring = total ? ringHtml(n / total, uiIcon(mark, 34), 'practice-ring') : uiIcon(mark, 36);
+  const items = practiceGradeItems();
+  return `<div class="practice-result" data-complete="${complete}">
+    <div class="result-head">
+      <div class="result-mark" aria-hidden="true">${ring}</div>
+      <div>
+        ${kind === 'review' && complete ? '' : `<div class="result-mode">${esc(label)}</div>`}
+        <h3 id="train-summary-title" class="practice-heading" tabindex="-1">${title}</h3>
+        ${n ? `<div class="result-count">${tt('tr.sum.n', {n, total})}</div>` : ''}
+      </div>
+    </div>
+    ${n ? `<span class="practice-run" role="status"></span>
+      <dl class="summary-grid">
+        ${items.map(([name, icon], i) => `<div class="stat g${i + 1}"><dt>${name}</dt><dd>${uiIcon(icon, 18)}<b>${grades[i]}</b></dd></div>`).join('')}
+      </dl>` : ''}
+  </div>`;
+}
+
+function practiceFinishMotion(root) {
+  const mark = root.querySelector('.practice-result[data-complete=true] .pr-in svg');
+  if (mark) practiceMotion(mark, 'hit');
+}
+
+function practiceGrades({hint = true} = {}) {
+  const grades = practiceGradeItems();
+  return `<div class="grades" role="group" aria-label="${tt('tr.grade.label')}">
+    ${grades.map(([label, icon], i) => `<button type="button" class="grade g${i+1}" data-g="${i+1}"
+      aria-keyshortcuts="${i+1}" title="${tt('tr.key', {n:i+1})}">${uiIcon(icon,19)}<span>${label}</span></button>`).join('')}
+  </div>${hint ? `<p class="grade-hint hint"><span class="keys">${tt('tr.grade.keys')} <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></p>` : ''}`;
+}
+
+// result.diff содержит только экранированные фрагменты из exactAnswerDiff.
+function practiceExact({value = '', maxLength, result, retry = false}) {
+  if (result?.diff) return `<div class="exact-question exact-result" aria-live="polite">
+    <div class="exact-comparison" tabindex="0">
+      <div class="field exact-miss">
+        <span class="lbl">${uiIcon('close', 16)}${tt('tr.exact.yours')}</span>
+        <div class="exact-typed"><span>${result.diff.typed}</span></div>
+      </div>
+      <div class="field exact-hit">
+        <span class="lbl">${uiIcon('check', 16)}${tt('tr.exact.right')}</span>
+        <p class="exact-expected">${result.diff.expected}</p>
+      </div>
+    </div>
+    <button class="btn primary big reveal" id="exact-retry" type="button">${tt('tr.exact.retry')}</button>
+  </div>`;
+  const ok = result?.match;
+  return `<form class="exact-question" id="exact-question">
+    <div class="field${ok ? ' exact-hit' : ''}">
+      <label for="exact-input">${ok ? `<span id="exact-status" role="status">${uiIcon('check', 16)}${tt('tr.exact.correct')}</span>` : tt('tr.exact.input')}</label>
+      <div class="${ok ? '' : 'exact-input-row'}">
+        <input id="exact-input" maxlength="${maxLength}" value="${esc(value).replaceAll('"','&quot;')}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" ${ok ? 'class="exact-correct" readonly' : ''}>
+        ${ok ? '' : `<button class="btn primary" id="exact-check" type="submit" ${value.trim() ? '' : 'disabled'}>${tt('tr.exact.check')}</button>`}
+      </div>
+    </div>
+    ${ok || retry ? '' : `<button class="btn big reveal" id="reveal" type="button">${tt('tr.show.a')}</button>`}
+  </form>`;
+}
+
+function practiceTools({canEdit, canDrop, canTag = false, menu = false}) {
+  if (!canEdit && !canDrop && !(menu && canTag)) return '';
   return `<div class="practice-tools">
     ${canEdit ? `<button type="button" class="lib-tool" id="t-edit-btn" aria-label="${tt('tr.edit')}" title="${tt('tr.edit.title')}">${uiIcon('edit')}</button>` : ''}
-    ${canDrop ? `<button type="button" class="btn" id="drop-card" title="${tt('tr.drop.title')}">${tt('bulk.ref.on')}</button>` : ''}
+    ${menu && (canDrop || canTag) ? `<button type="button" class="lib-tool" id="practice-more" aria-label="${tt('list.more')}" aria-haspopup="dialog">${uiIcon('more')}</button>`
+      : canDrop ? `<button type="button" class="btn" id="drop-card" title="${tt('tr.drop.title')}">${tt('bulk.ref.on')}</button>` : ''}
   </div>`;
+}
+
+function practiceActions({canTag, canDrop}) {
+  if (!canTag && !canDrop) return null;
+  return actionDialog({
+    titleId:'practice-actions-title', title:tt('list.more'),
+    description:`<div class="action-list">
+      ${canTag ? `<button value="tag">${uiIcon('tag')}${tt('tag.add.label')}</button>` : ''}
+      ${canDrop ? `<button value="drop" title="${tt('tr.drop.title')}">${uiIcon('close')}${tt('bulk.ref.on')}</button>` : ''}
+    </div>`,
+    actions:`<button class="btn" value="cancel">${tt('btn.cancel')}</button>`
+  });
 }
 
 const menuIcon = (svg, filled = false) => `<span class="ico action-menu-icon${filled ? ' is-filled' : ''}" aria-hidden="true">${svg}</span>`;
@@ -11918,6 +12323,10 @@ if (window.NOTES_FLAVOR === 'public') document.body.classList.add('flavor-public
 const softBreaks = t => esc(t).replace(/[A-Za-z0-9_.]{16,}/g, w => w.replace(/([a-z0-9])([A-Z])/g, '$1<wbr>$2').replace(/\./g, '.<wbr>'));
 function sessionClass() { document.body.classList.toggle('in-session', S.mode === 'train' && !!S.train && !S.train.done); }
 function setMode(m) {
+  if (S.mode === 'train' && m !== 'train') {
+    practiceActionMenu?.dialog.close('cancel');
+    if (S.tagEdit?.ctx === 'train') S.tagEdit = null;
+  }
   if (m !== 'lib' && S.secSheet) closeSecSheet(false);
   if (m !== 'lib' && S.reminderView) setReminderView(null);
   const openingSettings = m === 'prog' && S.mode !== 'prog';
@@ -16240,9 +16649,10 @@ function tagRowHtml(id, ctx) {
   const canEdit = S.canWrite && canEditIn(spaceOfNote(n));
   const editing = S.tagEdit && S.tagEdit.id === id && S.tagEdit.ctx === ctx;
   const chip = t => tagChipHtml(t, { filter: ctx === 'reader', remove: canEdit });
-  return `<div class="tagrow" data-tagrow="${esc(id)}" data-ctx="${ctx}">${(n.tags || []).map(chip).join('')}${canEdit ? (editing
+  const hidden = ctx === 'train' && !n.tags?.length && !(canEdit && editing);
+  return `<div class="tagrow" data-tagrow="${esc(id)}" data-ctx="${ctx}"${hidden ? ' hidden' : ''}>${(n.tags || []).map(chip).join('')}${canEdit ? (editing
     ? `<span class="tag-input-wrap"><input class="tag-input" data-tag-input value="${esc(S.tagEdit.value || '')}" placeholder="${tt('tag.input')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${tt('tag.add.label')}"><span class="tag-sugg" role="listbox"></span></span>`
-    : `<button class="tag-add" data-tag-open>${tt('tag.add')}</button>`) : ''}</div>`;
+    : ctx === 'train' ? '' : `<button class="tag-add" data-tag-open>${tt('tag.add')}</button>`) : ''}</div>`;
 }
 function tagSuggestions(id, value) {
   const n = S.notes.get(id); const have = new Set(n?.tags || []);
@@ -16287,15 +16697,23 @@ async function restoreTags(tag, positions) {
   toast(batchResult(msg, failed));
 }
 function rerenderTagRow(row) { const id = row.dataset.tagrow, ctx = row.dataset.ctx; row.outerHTML = tagRowHtml(id, ctx); restoreTagEdit(); }
+function closeTagEdit(row, restoreFocus = false) {
+  const edit = S.tagEdit;
+  S.tagEdit = null;
+  if (row.isConnected) rerenderTagRow(row);
+  if (restoreFocus && edit?.ctx === 'train' && edit.isCurrent()) $('#practice-more')?.focus({preventScroll: true});
+}
 async function commitTag(row, value, close = false) {
-  const edit = S.tagEdit; if (!edit) return;
+  const edit = S.tagEdit;
+  if (!edit || edit.id !== row.dataset.tagrow || edit.ctx !== row.dataset.ctx) return;
+  if (edit.isCurrent && (!edit.isCurrent() || !practicePermissions(S.notes.get(edit.id)).canTag)) {
+    closeTagEdit(row);
+    return;
+  }
   const id = row.dataset.tagrow, tag = normTag(value);
   edit.value = close ? value : '';
   edit.active = -1;
-  if (close) {
-    S.tagEdit = null;
-    if (row.isConnected) rerenderTagRow(row);
-  }
+  if (close) closeTagEdit(row);
   if (!tag) return;
   if (!close && row.isConnected) rerenderTagRow(row);
   const { failed } = await setTagForMany([id], tag, true);
@@ -16332,10 +16750,10 @@ document.addEventListener('keydown', async e => {
   if (e.key === 'Enter' || e.key === ',') {
     e.preventDefault();
     const pick = E.active >= 0 && sug[E.active] ? sug[E.active].t : inp.value;
-    if (pick.trim()) await commitTag(row, pick); else if (e.key === 'Enter') { S.tagEdit = null; rerenderTagRow(row); }
+    if (pick.trim()) await commitTag(row, pick); else if (e.key === 'Enter') closeTagEdit(row, true);
     return;
   }
-  if (e.key === 'Escape') { e.preventDefault(); S.tagEdit = null; rerenderTagRow(row); return; }
+  if (e.key === 'Escape') { e.preventDefault(); closeTagEdit(row, true); return; }
   if (e.key === 'Backspace' && !inp.value) { const n = S.notes.get(row.dataset.tagrow); const last = (n.tags || []).slice(-1)[0]; if (last) { e.preventDefault(); await removeTagWithUndo(n.id, last, row); } }
 }, true);
 document.addEventListener('focusout', e => {
@@ -29304,19 +29722,23 @@ function openStudyPlan() {
 }
 function studyPanel(plan, result, hasMaterial) {
   const title = tt('study.open'), label = tt(plan ? 'study.edit' : 'study.create');
-  const action = `<div class="bar"><button class="btn" type="button" id="study-plan-open">${label}${proMark('Pro', plusOn())}</button></div>`;
   const next = result?.rows.find(row => row.date > today() && row.fresh + row.reviews > 0);
   const nextStep = !plan ? '' : !result ? tt('study.expired') : result.todayIds.length ? ''
     : next ? tt(result.rows.some(row => row.date === today()) ? 'study.next.done' : 'study.next.rest', {date: studyDate(next.date)})
     : tt(result.total > 0 && result.ready === result.total ? 'study.next.ready' : 'study.next.none');
   return `<section class="panel practice-sheet" aria-labelledby="study-panel-title"><h3 class="practice-heading" id="study-panel-title">${title}</h3>
-    ${plan ? `<p class="sub">${tt('study.heading', {date: studyDate(plan.end)})}</p>
-    ${result?.todayIds.length ? `<div class="bar"><button class="btn primary" type="button" id="study-start">${tt('study.start', {n: result.todayIds.length})}</button></div>`
-      : nextStep ? `<p class="sub">${nextStep}</p>` : ''}
-    <p class="sub" id="study-summary">${esc(studySummary(result, plan.count))}</p>` : `<p class="sub">${tt('study.intro')}</p>`}
+    <div class="practice-launch">
+      <div>${plan ? `<p>${tt('study.heading', {date: studyDate(plan.end)})}</p>
+        ${nextStep ? `<p>${nextStep}</p>` : ''}
+        <p class="hint" id="study-summary">${esc(studySummary(result, plan.count))}</p>` : `<p class="hint">${tt('study.intro')}</p>`}</div>
+      <div>
+        ${result?.todayIds.length ? `<button class="btn primary big" type="button" id="study-start">${tt('study.start', {n: result.todayIds.length})}</button>` : ''}
+        <button class="btn" type="button" id="study-plan-open">${label}${proMark('Pro', plusOn())}</button>
+      </div>
+    </div>
     ${!plan && !hasMaterial ? `<div class="empty-state compact start"><p>${tt('study.no.material')}</p>
       ${S.canWrite ? `<button id="study-material" class="btn" type="button">${tt(hasTrainingSection() || !S.sections.size ? 'tr.empty.create' : 'tr.empty.sections')}</button>` : ''}</div>` : ''}
-    ${action}</section>`;
+    </section>`;
 }
 function returnToTraining() {
   setMode('train');
@@ -29419,9 +29841,11 @@ function renderTrain() {
     <section class="panel practice-sheet" aria-labelledby="train-choice">
       ${(h => `<h3 class="practice-heading" id="train-choice" tabindex="-1">${tt('tr.today')}${h[0]}</h3>${h[1]}`)(help(tt('tr.today.help')))}
       ${S.studyNotice ? `<p id="study-session-notice" class="sub" role="status" tabindex="-1">${esc(S.studyNotice)}</p>` : ''}
-      <div class="today">
-        ${(a => ringHtml(a + total ? a / (a + total) : 0, `<div class="bignum">${total}</div>`, 'today-ring'))(answeredToday())}
-        <div class="split"><span>${tt('tr.due', { n: rq.due.length })}</span><span>${tt('tr.fresh', { n: rq.fresh.length, of: savedTrainingSetting('newPerDay') ?? 10 })} <span class="hint">${tt('tr.fresh.total', { n: rq.freshTotal })}</span></span>${total ? `<span class="eta" id="eta">${tt('tr.eta', { n: etaMin(total) })}</span>` : ''}</div>
+      <div class="practice-launch">
+        <div class="today">
+          ${(a => ringHtml(a + total ? a / (a + total) : 0, `<div class="bignum">${total}</div>`, 'today-ring'))(answeredToday())}
+          <div class="split"><span>${tt('tr.due', { n: rq.due.length })}</span><span>${tt('tr.fresh', { n: rq.fresh.length, of: savedTrainingSetting('newPerDay') ?? 10 })} <span class="hint">${tt('tr.fresh.total', { n: rq.freshTotal })}</span></span>${total ? `<span class="eta" id="eta">${tt('tr.eta', { n: etaMin(total) })}</span>` : ''}</div>
+        </div>
         <button class="btn primary big" id="start-review" ${total ? '' : 'disabled'}>${tt(total ? 'tr.start' : sectionCounts.size ? 'tr.done' : 'tr.no.material')}</button>
       </div>
 
@@ -29452,8 +29876,8 @@ function renderTrain() {
         <div class="practice-setting"><span class="lbl">${tt('tr.limit')}</span><div class="seg switcher" id="o-limit" role="group" aria-label="${tt('tr.limit')}">
           ${[[5, '5'], [10, '10'], [15, '15'], [25, '25'], [0, tt('chips.all')]].map(([k, l]) => `<button data-l="${k}" aria-pressed="${o.limit === k}">${l}</button>`).join('')}</div></div>
         ${o.tags.length && !pool ? `<p class="hint">${tt('tr.tags.empty')} <button class="btn" id="o-tags-clear">${tt('tr.tags.clear')}</button></p>` : ''}
-        <div class="practice-start"><p class="hint" id="train-pool-count">${tt('tr.pool.count', {n: pool, selected: selectedCount})}</p>
-        <p class="hint">${tt('tr.free.schedule')}</p>
+        <div class="practice-launch"><div><p class="hint" id="train-pool-count">${tt('tr.pool.count', {n: pool, selected: selectedCount})}</p>
+        <p class="hint">${tt('tr.free.schedule')}</p></div>
         <div><button class="btn primary big" id="start-free" ${pool ? '' : 'disabled'}>${tt('tr.free.start', {n: selectedCount})}</button></div></div>
       </div>
     </section>
@@ -29495,9 +29919,11 @@ function renderTrain() {
   if (focusedControl) (root.querySelector(focusedControl) || (filter ? $('#o-secs [data-s=""]') : null))?.focus({preventScroll: true});
 }
 const trainingSessionKey = 'aw.trainingSession.v1';
-let trainingRestore;
+let trainingRestore, practiceActionMenu;
 try { trainingRestore = JSON.parse(sessionStorage.getItem(trainingSessionKey)); } catch {}
 function clearTraining() {
+  practiceActionMenu?.dialog.close('cancel');
+  if (S.tagEdit?.ctx === 'train') S.tagEdit = null;
   clearTimeout(S.train?.exactAdvance);
   S.train = null;
   trainingRestore = null;
@@ -29591,10 +30017,15 @@ function recall30() {
 function sessionAside() {
   const t = today(), wk = tt('date.weekdays').split(' '), dow = (new Date(t + 'T12:00').getDay() + 6) % 7, days = {};
   for (const m of S.srsLog.values()) Object.assign(days, m.days || {});
-  const week = wk.map((w, i) => { const d = addDays(t, i - dow); return `<div class="${days[d]?.n ? 'on' : ''}${d === t ? ' now' : ''}">${w}<i></i></div>`; }).join('');
+  const week = wk.map((w, i) => {
+    const d = addDays(t, i - dow), active = !!days[d]?.n;
+    return `<div class="${active ? 'on' : ''}${d === t ? ' now' : ''}"${d === t ? ' aria-current="date"' : ''}>
+      ${w}<span class="visually-hidden"> ${tt(active ? 'tr.side.active' : 'tr.side.inactive')}</span>
+      <i>${active ? uiIcon('check', 16) : ''}</i></div>`;
+  }).join('');
   const secs = todayBySection().slice(0, 6).map(x => `<div class="ss-row"${scAttr(x.id)}><div class="nm-w"><div class="nm">${esc(S.sections.get(x.id)?.title || '')}</div><div class="bar"><i style="--w:${Math.round(100 * x.done / Math.max(1, x.total))}%"></i></div></div><span class="n">${x.done}/${x.total}</span></div>`).join('');
   const rc = plusOn() ? recall30() : null;
-  return `<aside class="s-aside">
+  return `<aside id="practice-stats" class="s-aside">
     <div class="s-box"><h4>${tt('tr.side.week')}</h4><div class="wk">${week}</div></div>
     ${secs ? `<div class="s-box"><h4>${tt('tr.side.secs')}</h4>${secs}</div>` : ''}
     ${rc != null ? `<div class="s-box s-recall"><b>${rc}%</b><span>${tt('tr.side.recall')}</span></div>` : ''}
@@ -29612,8 +30043,19 @@ function studySessionCard(session, id, plan) {
   if (plan.sections.length && ![note.section, ...ancestors(note.section)].some(s => plan.sections.includes(s))) return false;
   return session.results.has(id) || S.srs.get(id)?.answeredOn !== session.studyDate;
 }
+function practicePermissions(note, reverse = false) {
+  const canTag = !!note && S.canWrite && canEditIn(spaceOfNote(note));
+  return {canEdit: canTag && !reverse, canTag, canDrop: canTag && trainable(note) && canManageTraining(note)};
+}
+function closeStalePracticeActions() {
+  const menu = practiceActionMenu;
+  if (menu && !menu.isCurrent()) menu.dialog.close('cancel');
+  const tag = S.tagEdit;
+  if (tag?.ctx === 'train' && (!tag.isCurrent() || !practicePermissions(S.notes.get(tag.id)).canTag)) S.tagEdit = null;
+}
 function renderSession(root) {
   const T = S.train;
+  closeStalePracticeActions();
   clearTimeout(T.exactAdvance);
   if (T.kind === 'study') {
     const plan = activeStudySession(T);
@@ -29650,41 +30092,38 @@ function renderSession(root) {
   saveTraining();
   const exact = !cz && !rev ? trainingExactAnswer(n) : null;
   const result = T.exactResult;
-  const stk = streakNow();
-  root.innerHTML = `<div class="session with-aside">
-    <div class="sbar"><button class="btn" id="s-end">${tt('tr.end')}</button><div class="track"><i style="--w:${Math.round(100 * answered / T.total)}%"></i></div><span class="count">${Math.min(answered + 1, T.total)} / ${T.total}</span><span class="streak" id="session-streak" title="${tt('streak.title', { n: stk })}"${stk ? '' : ' hidden'}>${FLAME_ICO}<b>${stk}</b></span></div>
-    ${sessionAside()}
-    <div class="card practice-sheet"${scAttr(n.section)}>
-      <div class="eyebrow" >${esc(S.sections.get(n.section)?.title || '')} ${missedExact ? '' : cz || rev ? cardPill(id) : srsPill(id)}${T.results.get(id) === 1 && !missedExact ? `<span class="pill u-again" >${tt('tr.again')}</span>` : ''}</div>
-      ${practiceTools({canEdit: S.canWrite && !rev, canDrop: S.canWrite && canManageTraining(n)})}
-      ${rev ? `<p class="hint rev-hint">${tt('tr.rev.hint')}</p><div class="ans md rev-q" id="ans">${renderMd(n.body)}</div>${T.shown ? `<div class="q rev-a practice-heading">${softBreaks(n.title)}</div>` : ''}`
-        : `<div class="q practice-heading">${softBreaks(n.title)}</div>`}
-      ${S.canWrite ? tagRowHtml(n.id, 'train') : ''}
-      ${cz ? `<div class="ans md cloze-card${T.shown ? ' shown' : ''}" id="ans">${renderMd(n.body)}</div>` : ''}
-      ${result?.diff ? `<div class="exact-question exact-result" aria-live="polite">
-        <div class="field">
-          <span class="lbl">${tt('tr.exact.input')}</span>
-          <div class="exact-typed">${result.diff.typed}</div>
-        </div>
-        <p class="exact-expected">${result.diff.expected}</p>
-        <button class="btn primary big reveal" id="exact-retry" type="button">${tt('tr.exact.retry')}</button>
-      </div>` : (result?.match || exact && !T.shown) ? `
-      <form class="exact-question" id="exact-question">
-        <div class="field"><label for="exact-input">${tt('tr.exact.input')}</label>
-          <div class="${result?.match ? '' : 'exact-input-row'}">
-            <input id="exact-input" maxlength="${EXACT_MAX_LENGTH}" value="${esc(T.exactInput)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" ${result?.match ? 'class="exact-correct" readonly aria-describedby="exact-status"' : ''}>
-            ${result?.match ? '' : `<button class="btn primary" id="exact-check" type="submit" ${T.exactInput.trim() ? '' : 'disabled'}>${tt('tr.exact.check')}</button>`}
-          </div>
-        </div>
-        ${result?.match ? `<span id="exact-status" role="status">${tt('tr.exact.correct')}</span>` : missedExact ? '' : `<button class="btn big reveal" id="reveal" type="button">${tt('tr.show.a')}</button>`}
-      </form>` : T.shown ? `${exact ? exactAnswerHtml(n.exactAnswer) : ''}${cz || rev || (exact && !(n.body || '').trim()) ? '' : `<div class="ans md" id="ans">${renderMd(n.body)}</div>`}`
-        : `<button class="btn primary big reveal" id="reveal">${tt(rev ? 'tr.show.q' : 'tr.show.a')} <span class="hint key-hint u-dim" >· ${tt('tr.space')}</span></button>`}
+  const stk = streakNow(), permissions = practicePermissions(n, rev);
+  root.dataset.practicePermissions = JSON.stringify(permissions);
+  root.innerHTML = `<div class="session with-aside practice-deck" data-stack="${Math.min(2, T.queue.length - attempt - 1)}">
+    <div class="sbar">
+      <button class="btn" id="s-end">${tt('tr.end')}</button>
+      ${practiceProgress(answered, T.total)}
+      <span class="practice-run" role="status"></span>
+      <span class="streak" id="session-streak" title="${tt('streak.title', { n: stk })}"${stk ? '' : ' hidden'}>${FLAME_ICO}<b>${stk}</b><span>${tt('streak.days', {n:stk})}</span></span>
+      ${practiceStatsToggle(!store.get('practiceStatsHidden', false))}
     </div>
-    ${T.shown && !result ? `<div class="grades" role="group" aria-label="${tt('tr.grade.label')}">
-      <button class="grade g1" data-g="1" title="${tt('tr.key', { n: 1 })}"><kbd>1</kbd>${tt('tr.g1')}</button>
-      <button class="grade g2" data-g="2" title="${tt('tr.key', { n: 2 })}"><kbd>2</kbd>${tt('tr.g2')}</button>
-      <button class="grade g3" data-g="3" title="${tt('tr.key', { n: 3 })}"><kbd>3</kbd>${tt('tr.g3')}</button></div>
-    <p class="hint grade-hint"><span class="keys">${tt('tr.grade.keys')}</span></p>` : ''}
+    ${sessionAside()}
+    <div class="practice-column">
+      <div class="card practice-sheet"${scAttr(n.section)}>
+        <div class="practice-prompt">
+          <div class="practice-header">
+            <div class="eyebrow"><span class="practice-section">${softBreaks(S.sections.get(n.section)?.title || '')}</span> ${missedExact ? '' : cz || rev ? cardPill(id) : srsPill(id)}${T.results.get(id) === 1 && !missedExact ? `<span class="pill u-again">${tt('tr.again')}</span>` : ''}</div>
+            ${showingSuccess ? '' : practiceTools({...permissions, menu: true})}
+          </div>
+          ${rev ? `<p class="hint rev-hint">${tt('tr.rev.hint')}</p><div class="ans md rev-q" id="ans">${renderMd(n.body)}</div>${T.shown ? `<div class="q rev-a practice-heading">${softBreaks(n.title)}</div>` : ''}`
+            : `<div class="q practice-heading">${softBreaks(n.title)}</div>`}
+          ${tagRowHtml(n.id, 'train')}
+          ${cz ? `<div class="ans md cloze-card${T.shown ? ' shown' : ''}" id="ans">${renderMd(n.body)}</div>` : ''}
+          ${T.shown && !result && exact ? exactAnswerHtml(n.exactAnswer) : ''}
+          ${T.shown && !result && !cz && !rev && (!exact || (n.body || '').trim()) ? `<div class="ans md" id="ans">${renderMd(n.body)}</div>` : ''}
+        </div>
+        ${result || (exact && !T.shown) ? practiceExact({
+          value:T.exactInput, maxLength:EXACT_MAX_LENGTH, result, retry:missedExact
+        }) : T.shown ? ''
+          : `<button class="btn primary big reveal" id="reveal">${tt(rev ? 'tr.show.q' : 'tr.show.a')} <span class="hint key-hint u-dim" >· ${tt('tr.space')}</span></button>`}
+      </div>
+      ${T.shown && !result ? practiceGrades({hint:store.get('practiceKeyUses', 0) < 3}) : ''}
+    </div>
   </div>`;
   if ((T.shown || cz || rev) && $('#ans')) enhance($('#ans'));
   // пропуск: до ответа — «[…]» на месте нужного куска (остальные пропуски видны), после — он подсвечен
@@ -29692,9 +30131,20 @@ function renderSession(root) {
     if (sp.dataset.c !== clozeHash(cz)) { sp.classList.add('other'); continue; }
     if (T.shown) sp.classList.add('hit'); else { sp.textContent = '[…]'; sp.classList.add('gap'); sp.title = tt('tr.cloze.title'); }
   }
+  const toggle = root.querySelector('.practice-toggle');
+  toggle.onclick = () => {
+    const hide = toggle.getAttribute('aria-expanded') === 'true';
+    store.set('practiceStatsHidden', hide);
+    toggle.setAttribute('aria-expanded', String(!hide));
+    toggle.title = tt(hide ? 'tr.side.show' : 'tr.side.hide');
+    toggle.setAttribute('aria-label', toggle.title);
+  };
   $('#s-end').onclick = () => { T.done = true; renderSession(root); focusTraining(); };
-  wireTrainEdit(root, n);
-  const isCurrent = () => S.mode === 'train' && S.train === T && !T.dropPending && !T.done && T.i === attempt && T.queue[attempt] === id;
+  wireTrainEdit(permissions.canEdit);
+  const owner = S.uid;
+  const isCurrent = () => S.uid === owner && S.mode === 'train' && S.train === T && !T.dropPending && !T.done && T.i === attempt && T.queue[attempt] === id;
+  const more = root.querySelector('#practice-more');
+  if (more) more.onclick = () => openPracticeActions(id, isCurrent);
   const reveal = (check = false) => {
     if (!isCurrent() || T.shown) return;
     if (T.kind === 'study' && !activeStudySession(T)) { renderSession(root); return; }
@@ -29709,6 +30159,19 @@ function renderSession(root) {
       }
     } else if (exact && missedExact) return;
     T.shown = true; renderSession(root);
+    if (check) {
+      practiceFeedback(root);
+      if (!missedExact && T.exactResult.match) practiceMilestone(root, T.results);
+    } else {
+      const answer = root.querySelector('.rev-a, .cloze.hit, .practice-prompt > .exact-result, .practice-prompt > #ans:not(.rev-q,.cloze-card)');
+      const prompt = root.querySelector('.practice-prompt');
+      if (answer && prompt) {
+        const bounds = prompt.getBoundingClientRect(), box = answer.getBoundingClientRect();
+        // При длинном вопросе сразу видна первая строка ответа, при пропуске — само слово.
+        if (box.top + Math.min(box.height, 64) > bounds.bottom) prompt.scrollTop += box.top - bounds.top - 8;
+        practiceMotion(answer, 'answer');
+      }
+    }
     const next = $('#exact-retry') || $('#exact-status') || $('#train .grades');
     if (next) { next.tabIndex = next.matches('button') ? 0 : -1; next.focus({ preventScroll: true }); }
   };
@@ -29741,13 +30204,12 @@ function renderSession(root) {
     $('#exact-input')?.focus({ preventScroll: true });
   };
   root.querySelectorAll('[data-g]').forEach(b => b.onclick = () => gradeCurrent(+b.dataset.g));
-  $('#drop-card') && ($('#drop-card').onclick = () => dropCurrent());
   restoreTagEdit();
   root.scrollTop = 0;
 }
 function startTrainEdit(trigger = document.activeElement) {
   const T = S.train; if (!T || T.done || T.exactResult?.match || !S.canWrite || S.editing) return;
-  const id = T.queue[T.i], n = noteOfCard(id); if (!n) return;
+  const id = T.queue[T.i], n = noteOfCard(id); if (!practicePermissions(n, isReverse(id)).canEdit) return;
   if ($('#reader #ed')) $('#reader .doc').innerHTML = ''; // the editor lives in the overlay now; no duplicate ids
   startEdit(n.id, null, false, {session: T, attempt: T.i, id, trigger});
 }
@@ -29768,14 +30230,49 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.defaultPrevented || !S.editing?.overlay || S.menu || document.activeElement?.closest?.('#ed')) return;
   e.preventDefault(); $('#edit-overlay #ed')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
 });
-function wireTrainEdit(root, n) {
-  const edit = $('#t-edit-btn');
-  if (edit) edit.onclick = () => startTrainEdit(edit);
-  $('#ans') && S.canWrite && ($('#ans').ondblclick = e => { if (!e.target.closest('a, input, button')) { getSelection().removeAllRanges(); startTrainEdit(); } });
+function wireTrainEdit(canEdit) {
+  if (!canEdit) return;
+  const edit = $('#t-edit-btn'), answer = $('#ans');
+  if (!edit) return;
+  edit.onclick = () => startTrainEdit(edit);
+  if (answer) answer.ondblclick = e => { if (!e.target.closest('a, input, button')) { getSelection().removeAllRanges(); startTrainEdit(); } };
+}
+function openPracticeActions(id, isAttemptCurrent) {
+  const isCurrent = () => {
+    const note = noteOfCard(id);
+    return isAttemptCurrent() && !S.editing && !!note && cardsOf(note).includes(id);
+  };
+  if (practiceActionMenu || !isCurrent()) return;
+  const permissions = practicePermissions(noteOfCard(id), isReverse(id));
+  const dialog = practiceActions(permissions);
+  if (!dialog) return;
+  dialog.id = 'practice-actions';
+  dialog.returnValue = 'cancel';
+  practiceActionMenu = {dialog, isCurrent};
+  dialog.addEventListener('close', () => {
+    const action = dialog.returnValue;
+    dialog.remove();
+    practiceActionMenu = null;
+    if (!isCurrent()) return;
+    const note = noteOfCard(id), current = practicePermissions(note, isReverse(id));
+    if (action === 'tag' && permissions.canTag && current.canTag) {
+      const row = $('#train .tagrow[data-ctx="train"]');
+      if (row?.dataset.tagrow !== note.id) return;
+      S.tagEdit = {id: note.id, ctx: 'train', value: '', active: -1, isCurrent};
+      rerenderTagRow(row);
+    } else if (action === 'drop' && permissions.canDrop && current.canDrop) void dropCurrent();
+    else {
+      const more = $('#practice-more');
+      if (more) more.focus({preventScroll: true});
+      else focusTraining();
+    }
+  }, {once: true});
+  document.body.appendChild(dialog);
+  dialog.showModal();
 }
 async function dropCurrent() {
-  const T = S.train, id = T?.queue[T.i], button = $('#drop-card');
-  if (!id || T.dropPending) return;
+  const T = S.train, id = T?.queue[T.i], button = $('#practice-more');
+  if (!id || T.dropPending || !practicePermissions(noteOfCard(id), isReverse(id)).canDrop) return;
   const nid = baseId(id), cursor = T.i;
   T.dropPending = true;
   if (button) button.disabled = true;
@@ -29783,7 +30280,9 @@ async function dropCurrent() {
   T.dropPending = false;
   if (S.train !== T || T.i !== cursor) return;
   if (!ok) {
-    if (button?.isConnected) { button.disabled = false; button.focus(); }
+    const more = $('#practice-more');
+    if (more) { more.disabled = false; more.focus({preventScroll: true}); }
+    else focusTraining();
     return;
   }
   const rest = [...new Set(T.queue.filter((x, k) => k >= cursor && baseId(x) === nid))];
@@ -29928,17 +30427,25 @@ async function flushTrainingWrites() {
   }
 }
 window.addEventListener('online', flushTrainingWrites);
-function gradeCurrent(g) {
+function gradeCurrent(g, keyboard = false) {
   const T = S.train;
   if (!T || T.dropPending || T.done || !T.shown) return;
   if (T.kind === 'study' && !activeStudySession(T)) { renderSession($('#train')); return; }
   const id = T.queue[T.i]; if (!id) return;
+  if (keyboard) {
+    const uses = store.get('practiceKeyUses', 0);
+    if (uses < 3) store.set('practiceKeyUses', uses + 1);
+  }
+  const firstHit = g === 3 && !T.results.has(id);
   if (!T.exactMisses.has(id)) recordSessionGrade(T, id, g);
-  advanceTrainingCard(T);
+  advanceTrainingCard(T, g);
+  if (firstHit) practiceMilestone($('#train'), T.results);
 }
-function advanceTrainingCard(T) {
+function advanceTrainingCard(T, grade) {
   T.i++; T.shown = false;
   renderSession($('#train')); focusTraining();
+  if (T.done) practiceFinishMotion($('#train'));
+  else practiceMotion($('#train .practice-deck .practice-sheet'), 'next', grade);
 }
 function recordSessionGrade(T, id, g) {
   T.results.set(id, T.results.has(id) ? Math.min(T.results.get(id), g) : g);
@@ -29955,37 +30462,56 @@ function recordSessionGrade(T, id, g) {
   rememberTrainingWrites();
   flushTrainingWrites();
 }
+const trainingCardAvailable = id => cardsOf(noteOfCard(id)).includes(id);
+function trainingRetryIds(results) {
+  const ids = [];
+  for (const [id, grade] of results) {
+    if ((grade === 1 || grade === 2) && trainingCardAvailable(id)) ids.push(id);
+  }
+  return ids;
+}
 function refreshScheduleChanges() {
   const box = $('#train-schedule-changes');
   if (!box || !S.train?.done) return;
   const changes = Object.entries(S.train.scheduleChanges || {}).filter(([id, date]) =>
-    noteOfCard(id) && S.srs.get(id)?.due === date && !trainingWrites.some(entry => entry.card === id));
+    trainingCardAvailable(id) && S.srs.get(id)?.due === date && !trainingWrites.some(entry => entry.card === id));
   box.hidden = !changes.length;
   box.querySelector('ul').innerHTML = changes.map(([id, date]) => `<li>${esc(cardTitle(id))} · ${studyDate(date)}</li>`).join('');
 }
 function renderSummary(root) {
-  const T = S.train; const c = { 1: 0, 2: 0, 3: 0 };
-  for (const g of T.results.values()) c[g]++;
-  const missed = [...T.results.entries()].filter(([, g]) => g === 1).map(([id]) => id).filter(id => noteOfCard(id));
-  const shaky = [...T.results.entries()].filter(([, g]) => g === 2).map(([id]) => id).filter(id => noteOfCard(id));
-  root.innerHTML = `<div class="wrap"><section class="panel practice-sheet" aria-labelledby="train-summary-title">
-    <h3 class="practice-heading" id="train-summary-title" tabindex="-1">${tt('tr.sum', { label: esc(T.label) })}</h3>
-    <p class="sub">${T.results.size ? tt('tr.sum.n', { n: T.results.size }) : tt('tr.sum.none')}</p>
-    ${trainingWriteStatus()}
-    <div class="summary-grid">
-      <div class="stat g1"><b>${c[1]}</b>${tt('tr.s.g1')}</div><div class="stat g2"><b>${c[2]}</b>${tt('tr.s.g2')}</div><div class="stat g3"><b>${c[3]}</b>${tt('tr.s.g3')}</div>
+  const T = S.train;
+  const retryIds = trainingRetryIds(T.results);
+  const missed = retryIds.filter(id => T.results.get(id) === 1);
+  const shaky = retryIds.filter(id => T.results.get(id) === 2);
+  const removed = (T.removed || []).filter(id => S.notes.has(id));
+  const finished = T.i >= T.queue.length || (T.i === T.queue.length - 1 && T.exactResult?.match === true && T.qIndex === T.i);
+  const count = retryIds.length;
+  const retryFirst = finished && count > 0;
+  const list = (ids, title) => !ids.length ? '' : `<h4>${title}</h4>
+    <ul class="missed">${ids.map(id => `<li><button type="button" class="action-row" data-open="${esc(baseId(id))}" data-training-card="${esc(id)}"><span>${esc(cardTitle(id))}</span>${uiIcon('next', 18)}</button></li>`).join('')}</ul>`;
+  root.innerHTML = `<div class="wrap practice-wrap"><section class="panel practice-sheet practice-report" aria-labelledby="train-summary-title">
+    ${practiceSummary({results:T.results, total:T.total, finished, kind:T.kind, label:T.label})}
+    <div class="result-actions">
+      ${count ? `<button class="btn${retryFirst ? ' primary' : ''}" id="again">${tt('tr.s.again', {n:count})}</button>` : ''}
+      <button class="btn${retryFirst ? '' : ' primary'}" id="done">${tt('btn.done')}</button>
     </div>
-    ${missed.length ? `<div class="lbl">${tt('tr.s.missed')}</div><ul class="missed">${missed.map(id => `<li><button data-open="${esc(baseId(id))}" data-training-card="${esc(id)}">${esc(cardTitle(id))}</button></li>`).join('')}</ul>` : ''}
-    ${(T.removed || []).length ? `<div class="lbl">${tt('tr.s.removed')}</div><ul class="excluded">${T.removed.filter(id => S.notes.has(id)).map(id => `<li><span class="nm">${esc(S.notes.get(id).title)}</span>${S.notes.get(id).ref ? `<button class="btn" data-unref="${esc(id)}">${tt('btn.undo')}</button>` : `<span class="hint">${tt('tr.s.back')}</span>`}</li>`).join('')}</ul>` : ''}
-    ${shaky.length ? `<div class="lbl">${tt('tr.s.shaky')}</div><ul class="missed">${shaky.map(id => `<li><button data-open="${esc(baseId(id))}" data-training-card="${esc(id)}">${esc(cardTitle(id))}</button></li>`).join('')}</ul>` : ''}
+    ${trainingWriteStatus()}
+    ${list(missed, tt('tr.g1'))}
+    ${list(shaky, tt('tr.g2'))}
+    ${removed.length ? `<h4>${tt('tr.s.removed')}</h4><ul class="excluded">${removed.map(id => `<li><span class="nm">${esc(S.notes.get(id).title)}</span>${S.notes.get(id).ref ? `<button class="btn" data-unref="${esc(id)}">${tt('btn.undo')}</button>` : `<span class="hint">${tt('tr.s.back')}</span>`}</li>`).join('')}</ul>` : ''}
     <details class="train-date" id="train-schedule-changes" hidden><summary>${tt('tr.schedule.changed')}</summary><ul></ul></details>
-    <div class="bar">
-      ${missed.length + shaky.length ? `<button class="btn primary" id="again">${tt('tr.s.again', { n: missed.length + shaky.length })}</button>` : ''}
-      <button class="btn" id="done">${tt('btn.done')}</button></div>
   </section></div>`;
   refreshTrainingWriteStatus();
   refreshScheduleChanges();
-  $('#again') && ($('#again').onclick = () => startSession(shuffle(missed.concat(shaky)), 'free', tt('tr.s.mistakes')));
+  const again = root.querySelector('#again');
+  if (again) again.onclick = () => {
+    const ids = trainingRetryIds(T.results);
+    if (ids.length) startSession(shuffle(ids), 'free', tt('tr.s.mistakes'));
+    else {
+      renderSummary(root);
+      root.querySelector('#done').focus({preventScroll: true});
+    }
+  };
   $('#done').onclick = () => { clearTraining(); sessionClass(); renderTrain(); focusTraining(); };
   root.querySelectorAll('[data-unref]').forEach(b => b.onclick = async () => { const id = b.dataset.unref;
     if (b.disabled) return;
@@ -30016,11 +30542,11 @@ document.addEventListener('keydown', e => {
     else if (S.section !== 'trash' && S.noteId && S.notes.has(S.noteId)) { e.preventDefault(); trashNotes([S.noteId]); }
   }
   if (S.mode === 'lib' && !typing && S.hitNav && !S.editing && (e.key === ']' || e.key === '[' || e.key === 'F3')) { e.preventDefault(); S.hitNav(e.key === '[' || (e.key === 'F3' && e.shiftKey) ? -1 : 1); }
-  if (S.mode === 'train' && (e.defaultPrevented || S.menu || $('.help-overlay:not([hidden]), dialog[open]'))) return;
+  if (S.mode === 'train' && (e.defaultPrevented || S.menu || S.tagEdit?.ctx === 'train' || $('.help-overlay:not([hidden]), dialog[open]'))) return;
   if (S.mode === 'train' && S.train && !S.train.done && !typing && !S.editing && (e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') && !e.ctrlKey && !e.metaKey && !e.altKey && S.canWrite) { e.preventDefault(); startTrainEdit(); return; }   // не текст интерфейса
   if (S.mode === 'train' && S.train && !S.train.done && !typing && !S.editing && !e.isComposing && !e.repeat) {
     if ((e.key === ' ' || e.key === 'Enter') && !S.train.shown && !e.target.closest?.('button, summary, a')) { e.preventDefault(); ($('#exact-check:enabled') || $('#reveal'))?.click(); }
-    else if (S.train.shown && !S.train.exactResult && ['1', '2', '3'].includes(e.key)) { e.preventDefault(); gradeCurrent(+e.key); }
+    else if (S.train.shown && !S.train.exactResult && ['1', '2', '3'].includes(e.key)) { e.preventDefault(); gradeCurrent(+e.key, true); }
   }
 });
 
@@ -30886,6 +31412,7 @@ function updateBadge() {
     if (inSession) {
       inSession.hidden = !st;
       inSession.querySelector('b').textContent = st;
+      inSession.querySelector('span').textContent = days.textContent;
       inSession.title = sk.title;
     }
   }
@@ -30896,7 +31423,9 @@ const srsCol = () => S.db.doc(`data/users/${S.uid}/srs`).collection('cards');
 // Заметку правят или удаляют на другом устройстве, пока идёт сессия: карточка на экране обновляется (показанный ответ остаётся показанным),
 // удалённая — пропускается с подсказкой. Пока человек сам правит карточку или вводит тег — экран не трогаем.
 function refreshSession() {
-  const T = S.train; if (!T || T.done || T.dropPending || S.editing || S.tagEdit) return;
+  closeStalePracticeActions();
+  const T = S.train; if (!T || T.done || T.dropPending || S.editing) return;
+  if (S.tagEdit) return;
   const id = T.queue[T.i]; if (id == null) return;
   const n = noteOfCard(id);
   if (!n) { toast(tt('tr.gone')); renderSession($('#train')); return; }
@@ -30905,7 +31434,8 @@ function refreshSession() {
     if (!plan || !studySessionCard(T, id, plan)) { renderSession($('#train')); return; }
   }
   if (answeredElsewhere(id)) { renderSession($('#train')); return; }
-  if (T.sig !== sessionSignature(n)) renderSession($('#train'));
+  const root = $('#train');
+  if (T.sig !== sessionSignature(n) || root.dataset.practicePermissions !== JSON.stringify(practicePermissions(n, isReverse(id)))) renderSession(root);
 }
 let rerenderT, directNotePending = window.NOTES_GUEST_DIRECT_NOTE;
 let clipperPending = window.NOTES_CLIPPER?.pending();
@@ -31885,7 +32415,7 @@ function navStart() {
 }
 // «назад» в самой первой записи истории уходит с сайта, даже когда открыто окно: пока что-то открыто, ставим позади него защитную запись
 // (back закрывает окно и возвращает запись); закрыли окно кнопкой — защитную молча убираем
-const layerOpen = () => !!($('#trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
+const layerOpen = () => !!($('#practice-actions[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
 // Chrome умеет закрывать окна жестом «назад» без записей истории — CloseWatcher: нет анимации возврата, окно закрывается сразу;
 // без него (Safari, Firefox, старый Chrome) остаётся защитная запись
 function cwSync(open) {
@@ -31914,6 +32444,7 @@ function guardCheck() {
 new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'), { attributes: true, attributeFilter: ['class'] });
 // something "on top" (menu, help, editor, selection) is closed by back instead of leaving the note
 function closeTopLayer(fromHistory = false) {
+  if (practiceActionMenu?.dialog.open) { practiceActionMenu.dialog.close('cancel'); return true; }
   const study = $('#study-plan-dialog[open]');
   if (study) { study.querySelector('[data-study-close]').click(); return true; }
   const preview = $('#share-preview[open]');
