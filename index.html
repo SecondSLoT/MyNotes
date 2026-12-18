@@ -20596,9 +20596,9 @@ function liveTextMarker(text) {
   while (text.includes(marker)) marker += 'x';
   return marker;
 }
-function liveRenderedOffsets(md, plain, offsets) {
+function liveRenderedProjection(md, plain, offsets) {
   const interior = [...new Set(offsets.filter(at => at > 0 && at < md.length))];
-  if (!interior.length) return offsets.map(at => at ? plain.length : 0);
+  if (!interior.length) return {offsets: offsets.map(at => at ? plain.length : 0)};
   const marker = liveTextMarker(md + plain), template = document.createElement('template');
   const chunks = interior.map((end, i) => md.slice(interior[i - 1] ?? 0, end));
   chunks.push(md.slice(interior[interior.length - 1]));
@@ -20610,7 +20610,26 @@ function liveRenderedOffsets(md, plain, offsets) {
   const projected = new Map([[0, 0], [md.length, plain.length]]);
   let pos = 0;
   interior.forEach((offset, i) => { pos += parts[i].length; projected.set(offset, pos); });
-  return offsets.map(offset => projected.get(offset));
+  return {offsets: offsets.map(offset => projected.get(offset)), marked: template.content, marker};
+}
+function liveRenderedOffsets(md, plain, offsets) {
+  return liveRenderedProjection(md, plain, offsets)?.offsets ?? null;
+}
+function renderedCaretBeforeText({marked, marker}) {
+  if (!marked) return false;
+  const walker = document.createTreeWalker(marked, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.data.includes(marker)) continue;
+    if (!node.data.startsWith(marker)) return false;
+    if (node.length > marker.length) return true;
+    // Перед элементом форматирования метка может оказаться в отдельном текстовом узле.
+    const blockSelector = 'p, li, td, th, blockquote, pre, h1, h2, h3, h4, h5, h6';
+    const block = node.parentElement?.closest(blockSelector);
+    const nextBlock = walker.nextNode()?.parentElement?.closest(blockSelector);
+    return !!block && block === nextBlock;
+  }
+  return false;
 }
 function liveProjectedOps(from, to, oldPlain, plain, ops) {
   // Отмечаем границы операций в обеих версиях. Разметка может менять их видимую длину.
@@ -22104,11 +22123,11 @@ function restoreEditorModeSelection(box, body, previous, focusVisual) {
   if (markdown && previous.source) markdown.setSelectionRange(...previous.source, previous.direction);
   if (!visual) return;
   const fromVisual = previous.rendered && previous.plain === visual.textContent;
-  const offsets = fromVisual ? previous.rendered
-    : previous.source && liveRenderedOffsets(body, visual.textContent, previous.source);
+  const projection = !fromVisual && previous.source && liveRenderedProjection(body, visual.textContent, previous.source);
+  const offsets = fromVisual ? previous.rendered : projection?.offsets;
   if (!offsets) return;
-  // На стыке блоков начало выделения принадлежит следующему тексту, конец — предыдущему.
-  const sides = fromVisual ? previous.renderedSides : [offsets[0] < offsets[1], false];
+  // Начало выделения берём со стороны следующего текста. Для курсора сторону задаёт метка в разметке.
+  const sides = fromVisual ? previous.renderedSides : [offsets[0] < offsets[1] || renderedCaretBeforeText(projection), false];
   const range = visRangeFromOffsets(visual, offsets, sides);
   savedRange = range;
   lastVisPos = visPosOf(visual, range);
