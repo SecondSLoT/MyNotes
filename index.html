@@ -96,6 +96,11 @@ window.STR = {
   'login.loading': 'Загружаем способы входа…',
   'login.via': 'Войти через {name}',
   'login.continue.via': 'Продолжить через {name}',
+  'login.first': 'При первом входе создадим бесплатный аккаунт',
+  'login.switch.title': 'Войти через {next}?',
+  'login.switch.last': 'Раньше здесь входили через {last}',
+  'login.switch.risk': 'Если Яндекс ID и VK ID не связаны в ReteNote, откроется другой аккаунт. При первом входе через {next} создадим новый',
+  'login.switch.back': 'Вернуться к выбору',
   'login.about': 'О ReteNote',
   'login.or.mail': 'или по почте',
   'login.email': 'Почта',
@@ -113,13 +118,15 @@ window.STR = {
   'guest.nostore': 'Без входа не получится: этот браузер не даёт хранить заметки на устройстве',
   'guest.img': 'Изображение пока хранится на этом устройстве — в аккаунт загрузится после входа',
   'guest.dlg.h': 'Заметка сохранена на этом устройстве',
-  'guest.dlg.1': 'Ты работаешь без входа, поэтому заметки лежат только в этом браузере. Они пропадут, если очистить данные сайта, и не появятся на других устройствах',
-  'guest.dlg.2': 'Войди через Яндекс ID или VK ID — заметки перенесутся в аккаунт, будут храниться на сервере и открываться на любом устройстве. Это бесплатно',
+  'guest.dlg.1': 'Без входа заметки доступны только в этом браузере. Если очистить данные сайта, записи пропадут',
+  'guest.dlg.2': 'Войди через Яндекс ID или VK ID, чтобы сохранить заметки в аккаунте и открывать их на других устройствах. Это бесплатно',
   'guest.in': 'Войти и сохранить в аккаунте',
   'notepad.name': 'Онлайн-блокнот',
   'notepad.title': 'Онлайн-блокнот без регистрации — ReteNote',
   'notepad.description': 'Бесплатный онлайн-блокнот без регистрации и рекламы. Создавай заметки и списки дел прямо в браузере. После входа синхронизируй записи между устройствами',
-  'notepad.storage': 'Без входа заметки хранятся только в этом браузере',
+  'notepad.storage': 'Только в этом браузере',
+  'guest.empty': 'Начни с первой заметки',
+  'guest.local': 'Без входа заметки сохраняются только в этом браузере',
   'guest.stay': 'Продолжить без входа',
   'guest.in.short': 'Войти',
   'guest.bar.first': 'Твоя первая заметка готова!',
@@ -991,6 +998,7 @@ window.STR = {
   'tb.ol': 'Нумерованный список ({mod}+Shift+7)',
   'tb.block': 'Блок кода Kotlin ({mod}+Shift+C)',
   'tb.links': 'Ссылки',
+  'tb.unlink': 'Убрать ссылку ({mod}+K)',
   'tb.link': 'Внешняя ссылка ({mod}+K)',
   'tb.cloze.line': 'Выдели текст в пределах одной строки, чтобы сделать пропуск',
   'tb.cloze': 'Пропуск для тренировки {{…}}: в тренировке этот кусок будет скрыт',
@@ -3509,11 +3517,35 @@ a{color:var(--accent)}
 .brand b{color:var(--accent);font-weight:600}
 .brand-home{color:inherit;text-decoration:none}
 .editor-home{display:none}
-#notepad-intro{margin-top:4px;display:flex;align-items:baseline;gap:8px}
-#notepad-intro summary{cursor:pointer}
-.editor-head h1.eyebrow{margin:0}
-#notepad-intro p{margin:4px 0 0}
-#notepad-intro button{color:var(--accent);text-decoration:underline;background:none;border:0;cursor:pointer}
+/* Публичный блокнот. У пояснения и входа независимые области нажатия. */
+.editor-head h1.eyebrow{margin:0;color:var(--ink)!important;font:700 1.125rem/1.25 var(--f-body)!important;text-transform:none!important;letter-spacing:normal!important}
+.editor-head:has(h1) .editor-home{flex:none;white-space:nowrap;min-height:44px;align-content:center}
+#notepad-intro{
+  container-type:inline-size;display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 8px;margin-block-start:6px;
+  padding:4px 6px 4px 12px;border-radius:var(--rad-2xl);background:var(--library-rail)
+}
+#notepad-intro details{flex:1 1 9rem;min-width:0;color:var(--muted);font:500 .875rem/1.4 var(--f-body)}
+#notepad-intro summary{padding-inline-end:4px;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:var(--library-target)}
+#notepad-intro summary::-webkit-details-marker{display:none}
+#notepad-intro summary::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#notepad-intro details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+/* Подпись и вход переносятся самим flex. Пояснение под ними занимает всю ширину плашки. */
+#notepad-intro p{width:100cqi;margin:0 0 8px;font-weight:400}
+#notepad-intro button{
+  margin-inline-start:auto;flex:none;white-space:nowrap;min-height:var(--library-target);padding:0 16px;
+  border-radius:var(--rad-pill);border:0;background:var(--library-selection);color:var(--accent);font:600 .875rem/1.4 var(--f-body);cursor:pointer
+}
+#notepad-intro button:hover{background:var(--accent);color:var(--accent-ink)}
+#notepad-intro + #ed{margin-block-start:6px;gap:8px}
+#notepad-intro + #ed #ed-title.note-heading{margin-block-end:0}
+.guest-empty{display:grid;justify-items:center;gap:10px;text-wrap:balance}
+.guest-empty strong{font:600 1.125rem/1.3 var(--f-body);color:var(--ink)}
+.guest-empty svg{color:var(--accent)}
+.guest-first-hint{display:none}
+@media (max-width:760px){
+  .guest-first-hint{display:block;color:var(--muted);margin:12px auto 0;font:400 .875rem/1.45 var(--f-body);text-wrap:balance}
+  #guest-ov .form-actions .btn{width:100%}
+}
 @media (max-width:760px), (max-height:500px) and (pointer:coarse){
   .editor-home{display:inline;margin-inline-start:auto;text-align:end;font-size:13px}
 }
@@ -4487,6 +4519,26 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
 .gate p { margin: 0; color: var(--muted); }
 .gate a { color: var(--accent); text-underline-offset: .18em; }
 .gate .btn.big { min-height: 48px; font-size: 1rem; font-weight: 600; }
+/* Вход. Смена способа не запускает переход до явного выбора. */
+.gate-login .btn.big { border-radius:var(--rad-pill); }
+.gate-login .gate-first { margin-block:-.25rem; color:var(--ink); }
+.gate-login .gate-methods .btn.big:not(.primary),
+.gate-login #gate-guest.btn.big {
+  background:var(--library-rail); border-color:transparent; color:var(--ink);
+}
+.gate-login #gate-guest.btn.big:hover,
+.gate-login .gate-methods .btn.big:not(.primary):hover { background:var(--library-selection); }
+.gate-switch {
+  box-sizing:border-box; width:min(26rem, calc(100% - 24px)); max-width:none; max-height:calc(100dvh - 32px);
+  margin:auto; padding:clamp(18px, 5vw, 28px); border:0; border-radius:var(--library-sheet-radius);
+  background:var(--library-paper); color:var(--ink); box-shadow:var(--library-sheet-shadow);
+  text-align:start; font:inherit; overflow-wrap:anywhere; overscroll-behavior:contain;
+}
+.gate-switch::backdrop { background:rgb(13 27 42 / .36); }
+.gate-switch h2 { margin:0; font:600 1.25rem/1.3 var(--f-body); }
+.gate-switch p { margin-block-start:.75rem; text-wrap:pretty; }
+.gate-switch p:last-of-type { color:var(--ink); }
+.gate-switch form { margin-block-start:1.25rem; }
 .gate .btn.link-like { min-block-size: var(--library-target); }
 .gate .gate-brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 .gate-brand h1 { font-size: 1.625rem; letter-spacing: -.025em; }
@@ -4938,6 +4990,9 @@ body.in-session:has(.practice-deck) .top > #streak { display:none; }
   min-height:44px; min-width:0; font:400 max(16px,1rem)/1.35 var(--f-body);
   color:var(--ink); white-space:break-spaces; overflow-wrap:anywhere; box-sizing:border-box;
 }
+.exact-question .field input.exact-wrong { color:var(--again); border-color:var(--again); outline:none; box-shadow:none; }
+.exact-hit .exact-input-row { grid-template-columns:minmax(0,1fr); }
+.exact-question .exact-feedback input.exact-correct:focus { outline:none; box-shadow:none; caret-color:transparent; }
 .exact-comparison { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; overflow:auto; overscroll-behavior:contain; }
 .exact-hit { --tone:var(--good); --fill:var(--good-soft); }
 .exact-miss { --tone:var(--again); --fill:var(--again-soft); }
@@ -6663,11 +6718,17 @@ button.editor-note-path:focus-visible { outline:2px solid var(--library-focus); 
 .md pre code{background:none;padding:0;font-size:13px;white-space:pre}
 .code-wrap{position:relative}.code-wrap pre{padding-right:46px}
 .heading-fold-hidden{display:none!important}
-.heading-fold{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-inline-end:.25em;padding:0;width:28px;height:28px;border:0;border-radius:var(--rad-s);background:transparent;color:var(--muted);cursor:pointer}
+/* Повторяем условие addHeadingFolds. Пустое место вместо стрелки сохраняет начало строки. */
+#reader .ed-panes:not(.split) .visual :is(
+  h1:has(+ :not(h1)),h2:has(+ :not(h1,h2)),h3:has(+ :not(h1,h2,h3)),
+  h4:has(+ :not(h1,h2,h3,h4)),h5:has(+ :not(h1,h2,h3,h4,h5)),h6:has(+ :not(h1,h2,h3,h4,h5,h6))
+)::before{content:"";display:inline-block;vertical-align:middle;width:var(--fold-size);height:var(--fold-size);margin-inline-end:.25em}
+.md{--fold-size:28px}
+.heading-fold{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-inline-end:.25em;padding:0;width:var(--fold-size,28px);height:var(--fold-size,28px);border:0;border-radius:var(--rad-s);background:transparent;color:var(--muted);cursor:pointer}
 .heading-fold .chev{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .heading-fold[aria-expanded="true"] .chev{transform:rotate(90deg)}
 .heading-fold:hover,.heading-fold:focus-visible{color:var(--accent);background:var(--accent-soft)}
-@media (pointer:coarse){.heading-fold{width:40px;height:40px}}
+@media (pointer:coarse){.md,.heading-fold{--fold-size:40px}}
 .code-copy{position:absolute;top:7px;right:7px;display:flex;align-items:center;gap:5px;height:28px;min-width:28px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--muted);font:500 12px var(--f-body);cursor:pointer;opacity:0;transition:opacity .15s,color .15s}
 .code-copy svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
 /* скопировано — та же кнопка того же размера, значок меняется на галочку, без текста (12.11) */
@@ -6692,10 +6753,13 @@ button.editor-note-path:focus-visible { outline:2px solid var(--library-focus); 
 
 /* A task can start with a checkbox or with a paragraph containing one. */
 .md li:has(> input[type=checkbox], > p:first-child > input[type=checkbox]){list-style:none;color:var(--ink)}
-.md :is(ul,ol):has(> li):not(:has(> li:not(:has(> input[type=checkbox], > p:first-child > input[type=checkbox])))){padding-inline-start:.3em}
+/* Одинаковая колонка для настоящего флажка и флажка визуального редактора. */
+#md li:has(> input[type=checkbox], > p:first-child > input[type=checkbox]),.visual li.task{list-style:none;position:relative;padding-left:1.55em;min-height:1.55em}
+#md :is(li > input[type=checkbox], li > p:first-child > input[type=checkbox]){position:absolute;left:0;top:.28em;font-size:inherit;width:.95em;height:.95em;margin:0}
 .md :is(li > input[type=checkbox], li > p:first-child > input[type=checkbox]){margin:0 .5em 0 0;accent-color:var(--accent);vertical-align:-1px}
-.md li:has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked){color:var(--muted)}
-.md li:has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked) > :is(ul,ol){color:var(--ink)}
+.md li:is(.task[data-checked="true"], :has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked)){color:var(--muted);text-decoration:line-through}
+/* Отдельный контекст останавливает зачёркивание перед вложенными пунктами. */
+.md li:is(.task[data-checked="true"], :has(> input[type=checkbox]:checked, > p:first-child > input[type=checkbox]:checked)) > :is(ul,ol){color:var(--ink);display:inline-block;vertical-align:top;box-sizing:border-box;width:100%}
 .md .cloze{background:var(--accent-soft);border-radius:var(--rad-xs,4px);padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .tc-red{color:var(--tc-red)}.tc-orange{color:var(--tc-orange)}.tc-green{color:var(--tc-green)}.tc-blue{color:var(--tc-blue)}.tc-purple{color:var(--tc-purple)}.tc-gray{color:var(--tc-gray)}
 .hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--hl-kw)}
@@ -6891,8 +6955,6 @@ img[data-card-media]:not([src]){visibility:hidden}
 #md li:has(> input[type=checkbox]:enabled, > p:first-child > input[type=checkbox]:enabled){cursor:pointer}
 #md li :is(a,ul,ol,pre,table){cursor:auto}
 #md li a[href]{cursor:pointer}
-.visual ul:has(> li.task),.visual ol:has(> li.task){padding-left:.3em}
-.visual li.task{list-style:none;position:relative;padding-left:1.55em}
 .visual li{min-height:1.55em}
 .visual :is(td,th):empty::before{content:"\00a0"}
 .visual li.task::before{content:'';position:absolute;left:0;top:.28em;width:.95em;height:.95em;border:1.5px solid var(--muted);border-radius:3px;background:var(--raised);box-sizing:border-box;cursor:pointer}
@@ -6903,6 +6965,9 @@ img[data-card-media]:not([src]){visibility:hidden}
 .preview.visual:empty::before{content:attr(data-empty);color:var(--muted)}
 .preview.visual a{cursor:text}
 .ed-panes:not(.split) .preview.visual{position:static;max-height:none}
+/* В чтении и в одноколоночном редакторе остаётся одна и та же ширина текста. */
+#reader .ed-panes:not(.split) :is(.preview.visual,#ed-body){border-inline:0;padding-inline:0;border-color:transparent;box-shadow:none;background:transparent}
+
 .link-bar .link-address{flex:1 1 190px}
 .link-bar label{font-size:13px;color:var(--muted)}
 .link-bar .link-tip{flex:1 1 100%;font-size:12.5px;line-height:1.4;color:var(--muted)}
@@ -6969,7 +7034,8 @@ img[data-card-media]:not([src]){visibility:hidden}
 .card{background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-2xl);padding:clamp(18px,4vw,32px)}
 .card .q{font:600 clamp(19px,2.6vw,24px)/1.3 var(--f-display);margin:10px 0 0;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
 .item .t,.art-note h2{overflow-wrap:anywhere}
-.title-input{display:block;width:100%;font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit;background:var(--bg);border:1px solid var(--accent);border-radius:var(--rad-m);padding:0 6px;margin:-1px -7px;resize:none;overflow:hidden;box-sizing:content-box}
+.title-input{display:block;width:100%;font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit;background:transparent;border:0;padding:0;margin:0;resize:none;overflow:hidden;box-sizing:border-box}
+#title-input:focus{outline:none;box-shadow:none;caret-color:var(--accent)}
 @media (max-width:760px){body:not(.mode-lib) .search{display:none}}
 
 .reveal{width:100%;margin-top:24px}
@@ -10950,10 +11016,17 @@ function practiceDeparture(sheet, grade) {
   else remove();
 }
 
+function practiceMistake(input, showComparison) {
+  input.readOnly = true;
+  input.classList.add('exact-wrong');
+  const animation = practiceMotion(input, 'miss');
+  const finish = () => { if (input.isConnected) showComparison(); };
+  if (animation) animation.finished.then(finish, finish);
+  else finish();
+}
+
 function practiceFeedback(root) {
-  const miss = root.querySelector('.exact-miss .exact-typed > span');
-  if (miss) practiceMotion(miss, 'miss');
-  else practiceMotion(root.querySelector('#exact-status svg'), 'hit');
+  practiceMotion(root.querySelector('#exact-status svg'), 'hit');
 }
 
 // В статистику дня входят все занятия. Эта отметка относится только к текущей колоде.
@@ -11048,7 +11121,7 @@ function practiceExact({value = '', maxLength, result, retry = false}) {
   </div>`;
   const ok = result?.match;
   const input = `<input id="exact-input" maxlength="${maxLength}" value="${esc(value).replaceAll('"','&quot;')}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" ${ok ? 'class="exact-correct" aria-labelledby="exact-status" readonly' : ''}>`;
-  const field = ok ? practiceAnswerField(tt('tr.exact.correct'), input, {status:true})
+  const field = ok ? practiceAnswerField(tt('tr.exact.correct'), '<div class="exact-input-row">' + input + '</div>', {status:true})
     : `<div class="field">
       <label for="exact-input">${tt('tr.exact.input')}</label>
       <div class="exact-input-row">
@@ -11413,36 +11486,39 @@ function bindSettingsNavigation(root, {current, onChoose, canSwipe = () => true,
     if (button.dataset.category !== active) onChoose(button.dataset.category, 'click');
   }, {signal});
 
+  // В приложении #prog занимает и пустую область под короткой карточкой.
+  // Встроенные примеры не должны перехватывать жесты на остальной странице.
+  const swipeArea = scroller === document.scrollingElement ? root : scroller;
   const touch = {passive:true, signal};
   function blocked() {
     return !mobile.matches || !canSwipe() || !!String(getSelection()) ||
       [...document.querySelectorAll('dialog[open], [aria-modal="true"]')].some(node => node.getClientRects().length) ||
       document.activeElement?.matches('textarea,select,input:not([type=checkbox]),[contenteditable=true]');
   }
-  root.addEventListener('touchstart', event => {
+  swipeArea.addEventListener('touchstart', event => {
     start = null;
     if (event.touches.length !== 1 || blocked() ||
         event.target.closest('button,a,input,select,textarea,summary,[contenteditable],[role=switch],.switcher,pre,table')) return;
     const {clientX:x,clientY:y} = event.touches[0];
     if (x < 24 || x > innerWidth - 24) return;
-    for (let node = event.target; node && node !== root; node = node.parentElement) {
+    for (let node = event.target; node && node !== swipeArea; node = node.parentElement) {
       if (node.scrollWidth > node.clientWidth && /auto|scroll/.test(getComputedStyle(node).overflowX)) return;
     }
     start = {x, y, time:event.timeStamp, top:scroller.scrollTop};
   }, touch);
-  root.addEventListener('touchmove', event => {
+  swipeArea.addEventListener('touchmove', event => {
     if (!start || event.timeStamp < start.time) return;
     const p = event.touches[0];
     if (event.touches.length !== 1 || Math.abs(p.clientY-start.y) > Math.max(10,Math.abs(p.clientX-start.x))) start = null;
   }, touch);
-  root.addEventListener('touchcancel', () => { start = null; }, touch);
-  root.addEventListener('touchend', event => {
+  swipeArea.addEventListener('touchcancel', () => { start = null; }, touch);
+  swipeArea.addEventListener('touchend', event => {
     const from = start;
     start = null;
-    if (!from || blocked() || event.touches.length || event.timeStamp-from.time > 700 ||
+    if (!from || blocked() || event.touches.length || event.timeStamp-from.time > 900 ||
         Math.abs(scroller.scrollTop-from.top) > 4) return;
     const p = event.changedTouches[0], dx = p.clientX-from.x, dy = p.clientY-from.y;
-    if (Math.abs(dx) < 70 || Math.abs(dx) < 2*Math.abs(dy)) return;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < 1.5*Math.abs(dy)) return;
     const direction = dx < 0 ? 1 : -1;
     const id = order[order.indexOf(active)+direction];
     if (id) onChoose(id, 'swipe', direction);
@@ -12133,7 +12209,7 @@ function editorTagField({id, tags = [], suggestions = [], onChange}) {
 }
 
 // Передаём настоящие кнопки форматирования в слот, не копируя их в два меню.
-function editorMore({id, current, onMode, keepOpen}) {
+function editorMore({id, current, onMode, keepOpen, isBodyField}) {
   const root = document.createElement('div');
   root.className = 'editor-more';
   root.innerHTML = `<button class="lib-tool" type="button" aria-expanded="false" aria-label="${tt('ed.more')}">${uiIcon('more')}</button>
@@ -12174,7 +12250,10 @@ function editorMore({id, current, onMode, keepOpen}) {
   };
   // Не прокручивать закреплённую панель при нативном фокусе между нажатием и кликом.
   trigger.onpointerdown = event => event.preventDefault();
-  trigger.onclick = () => {
+  const closeOnFocusOut = event => {
+    if (!root.contains(event.relatedTarget) && !keepOpen?.(event.relatedTarget)) close();
+  };
+  trigger.onclick = event => {
     if (!panel.hidden) return close();
     trigger.setAttribute('aria-expanded','true');
     panel.hidden = false;
@@ -12187,7 +12266,22 @@ function editorMore({id, current, onMode, keepOpen}) {
     }, {...options, capture:true});
     reposition();
     panel.scrollTop = 0;
-    trigger.focus({preventScroll:true});
+    const active = document.activeElement;
+    const touch = event.detail > 0 && (event.pointerType === 'touch' ||
+      (!event.pointerType && matchMedia('(pointer:coarse)').matches));
+    if (touch && isBodyField?.(active)) {
+      // Перевод фокуса на кнопку закрывает экранную клавиатуру и меняет прокрутку.
+      active.addEventListener('focusout', closeOnFocusOut, options);
+      document.addEventListener('pointerdown', e => {
+        if (!root.contains(e.target) && !keepOpen?.(e.target)) close();
+      }, {...options, capture:true});
+      active.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || e.isComposing) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        close();
+      }, {signal:watching.signal, capture:true});
+    } else trigger.focus({preventScroll:true});
   };
   root.onkeydown = event => {
     if (event.key !== 'Escape' || panel.hidden) return;
@@ -12199,7 +12293,7 @@ function editorMore({id, current, onMode, keepOpen}) {
     // Клик по кнопке панели не должен увести фокус до того, как выполнится команда.
     if (e.target.closest('button')) e.preventDefault();
   };
-  root.onfocusout = e => { if (!root.contains(e.relatedTarget) && !keepOpen?.(e.relatedTarget)) close(); };
+  root.onfocusout = closeOnFocusOut;
   const modes = panel.querySelectorAll('[data-tab]');
   for (const option of modes) option.onclick = event => {
     for (const button of modes) button.setAttribute('aria-pressed',String(button === option));
@@ -12210,10 +12304,10 @@ function editorMore({id, current, onMode, keepOpen}) {
 }
 
 // Панель и «Ещё» делят одни и те же кнопки. Группу переносим только целиком.
-function editorFormatBar({id, current, onMode, actions, keepOpen}) {
+function editorFormatBar({id, current, onMode, actions, keepOpen, isBodyField}) {
   const bar = document.createElement('div');
   bar.className = 'editor-format';
-  const more = editorMore({id,current,onMode,keepOpen});
+  const more = editorMore({id,current,onMode,keepOpen,isBodyField});
   bar.append(more.root);
   const buttons = new Map(actions.map(button => [button.dataset.md, button]));
   function group(name, keys) {
@@ -15146,7 +15240,8 @@ function renderRailTiles() {
 }
 const firstNoteAction = () => window.NOTES_FLAVOR === 'public' && S.canWrite && S.loaded.settings &&
   S.loaded.sections && !S.guestBusy && (S.section === 'all' || S.section === ROOT_FOLDERS) && !S.tag && !S.notes.size && !S.sections.size && !S.trash.size;
-const firstNoteHtml = () => `<div class="empty-state"><div class="note-split"><button class="btn primary" type="button" data-first-note>${tt('onb.first')}</button><button class="btn primary tpl-arrow" type="button" data-first-template aria-label="${tt('daily.actions')}" title="${tt('daily.actions')}" aria-haspopup="dialog">${CH_R}</button></div></div>`;
+const firstNoteHtml = () => `<div class="empty-state"><div class="note-split"><button class="btn primary" type="button" data-first-note>${tt('onb.first')}</button><button class="btn primary tpl-arrow" type="button" data-first-template aria-label="${tt('daily.actions')}" title="${tt('daily.actions')}" aria-haspopup="dialog">${CH_R}</button></div>
+  ${window.NOTES_GUEST ? `<span class="guest-first-hint">${tt('guest.local')}</span>` : ''}</div>`;
 $('#items').addEventListener('click', e => {
   if (e.target.closest('[data-first-note]'))
     newNote(false, null, null, null, null, null, null, {bodyFirst:true});
@@ -21296,7 +21391,12 @@ function renderReader(scrollTop) {
   if (S.article) { renderArticle(box, scrollTop); return; }
   if (!S.notes.has(S.noteId) && S.trash.has(S.noteId)) { renderTrashed(box, S.trash.get(S.noteId)); return; }
   const n = S.notes.get(S.noteId);
-  if (!n) { box.innerHTML = S.loaded.notes ? `<div class="empty-state">${tt('reader.empty')}</div>` : ''; return; }
+  if (!n) {
+    if (window.NOTES_GUEST && S.loaded.notes && !S.notes.size && !S.trash.size) {
+      box.innerHTML = `<div class="empty-state guest-empty">${uiIcon('notes', 36)}<strong>${tt('guest.empty')}</strong>${tt('guest.local')}</div>`;
+    } else box.innerHTML = S.loaded.notes ? `<div class="empty-state">${tt('reader.empty')}</div>` : '';
+    return;
+  }
   // В узком WebKit :focus может не увидеть совпадение, хотя оно остаётся activeElement.
   const active = document.activeElement;
   const pinFocused = active?.id === 'pin' && box.contains(active) && box.dataset.readingNote === n.id;
@@ -21315,6 +21415,7 @@ function renderReader(scrollTop) {
     }
     if (focused || matchAnchor) A = {
       ...(focused ? { block: blockIndexOf(previousBody, focused), focus: true,
+        heading: focused.dataset.headingId,
         viewY: focused.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top }
         : matchAnchor.block != null ? matchAnchor : readerAnchor()),
       matchAnchor,
@@ -21384,7 +21485,8 @@ function renderReader(scrollTop) {
   wireChecklist(md, n);
   if (A) {
     const block = match?.block >= 0 ? match.block : A.block;
-    const el = md.children[Math.min(block, md.children.length - 1)];
+    const heading = A.heading && md.querySelector('[data-heading-id="' + CSS.escape(A.heading) + '"]');
+    const el = heading || md.children[Math.min(block, md.children.length - 1)];
     if (el) {
       revealFoldedContent(el);
       let target = el;
@@ -21417,10 +21519,24 @@ function renderReader(scrollTop) {
       if (e.target.closest('a, input, button, img, .voice-player') || taskTextCheckbox(e.target)) return;
       const md = $('#md'); const c = caretFromPoint(e.clientX, e.clientY); if (!c || !md.contains(c.node)) return;
       const bi = blockIndexOf(md, c.node); if (bi < 0) return;
-      const el = md.children[bi]; const text = textOffsetIn(el, c.node, c.offset);
-      const snip = el.textContent.slice(Math.max(0, text - 16), text);
+      const markdown = editorTab() === 'edit' && !!n.body?.trim();
+      const body = markdown ? n.body.replace(/\r\n?/g, '\n') : '';
+      // Marked разворачивает табуляцию и выносит определения ссылок из блоков.
+      // В этих случаях проверяем позицию на исходной заметке целиком.
+      const whole = markdown && /^(?: *\t| {0,3}\[[^\n]+\]:)/m.test(body);
+      const point = readerEditorPoint(md.children[bi], c, whole);
+      let source = null;
+      if (markdown) {
+        const part = whole ? {raw: body, start: 0} : blockOffsets(body)[bi];
+        const offset = part && readerMarkdownCaret(point, part.raw);
+        // Не переносим ввод на маркер списка или другой фрагмент при неоднозначной позиции.
+        if (offset == null) return;
+        source = {body, offset: part.start + offset};
+      }
       getSelection().removeAllRanges();
-      editHere(n.id, { block: bi, text, snip, vis: true, viewY: Math.max(0, el.getBoundingClientRect().top - $('#reader').getBoundingClientRect().top) });
+      const caret = visualCaretRect(md, c.node, c.offset);
+      const viewY = (caret?.top ?? e.clientY) - $('#reader').getBoundingClientRect().top;
+      editHere(n.id, { block: bi, text: point.text, next: point.next, source, vis: true, viewY });
     };
     $('#dr-cont') && ($('#dr-cont').onclick = () => startEdit(n.id, readerAnchor(), true));
   }
@@ -21723,8 +21839,7 @@ function scrollToHeading(fragment) {
   if (!target) { toast(tt('heading.missing')); return; }
   revealFoldedContent(target, true);
   scrollToY(target, ($('#reader .reader-command-bar, #reader .mbar')?.offsetHeight || 0) + 12);
-  target.tabIndex = -1;
-  target.focus({preventScroll: true});
+  focusReadingPoint(target);
 }
 function backFromHeading(fromHistory = false) {
   const visit = S.headingVisit;
@@ -22050,6 +22165,87 @@ function caretFromPoint(x, y) {
   if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); return r ? { node: r.startContainer, offset: r.startOffset } : null; }
   return null;
 }
+// Чтение сохраняет разделители Marked между li, tr, абзацами цитаты и пробелы
+// у флажков. Переносим точку в копию и применяем ту же очистку, что и в редакторе.
+function readerEditorPoint(block, caret, whole) {
+  const parent = whole ? block.parentElement : block;
+  const root = whole ? parent.cloneNode(true) : document.createDocumentFragment();
+  if (!whole) root.append(block.cloneNode(true));
+  const at = textOffsetIn(parent, caret.node, caret.offset);
+  const next = caret.offset === 0;
+  const range = visRangeFromOffsets(root, [at, at], [next]);
+  visTidy(root);
+  prepVisTasks(root);
+  const text = textOffsetIn(root, range.startContainer, range.startOffset);
+  return {root, range, text, next};
+}
+function readerMarkdownCaret({root: block, range, text: visibleOffset}, raw) {
+  const node = range.startContainer, offset = range.startOffset;
+  const direct = liveVisualInputOffsets(block, range, raw.trimEnd())?.[0];
+  if (direct != null || node.nodeType !== Node.TEXT_NODE) return direct;
+
+  // Продолжение строки кода или цитаты может иметь отступ только в исходнике.
+  const start = offset && Math.max(offset - 12, node.data.lastIndexOf('\n', offset - 1) + 1);
+  const context = node.data.slice(start, offset) + node.data.slice(offset, offset + 12).split('\n')[0];
+  if (!context.trim()) return null;
+  const plain = block.textContent;
+  const inside = offset - start;
+  const check = (searchable, sourceOffset) => {
+    const positions = [];
+    let occurrence = 0;
+    for (let at = searchable.indexOf(context); at >= 0; at = searchable.indexOf(context, at + 1)) {
+      const position = sourceOffset(at + inside);
+      if (position != null) positions.push(position);
+    }
+    if (!positions.length) return null;
+    for (let at = plain.indexOf(context); at >= 0 && at < visibleOffset - inside;
+        at = plain.indexOf(context, at + 1)) occurrence++;
+    const matches = pos => pos != null && liveRenderedOffsets(raw, plain, [pos])?.[0] === visibleOffset;
+    const candidate = positions[Math.min(occurrence, positions.length - 1)];
+    if (matches(candidate)) return candidate;
+    if (positions.length === 1) return null;
+
+    // В адресах и атрибутах тоже встречается этот текст. Пронумеруем совпадения
+    // за один рендер, затем независимо проверим найденную точку на исходнике.
+    const marker = liveTextMarker(raw + plain);
+    const chunks = positions.map((at, i) => raw.slice(positions[i - 1] ?? 0, at) + marker + i + marker);
+    chunks.push(raw.slice(positions.at(-1)));
+    const parts = renderedEditorFragment(chunks.join('')).textContent.split(marker);
+    let at = parts[0].length;
+    for (let i = 1; i + 1 < parts.length && at <= visibleOffset; i += 2) {
+      const pos = positions[Number(parts[i])];
+      if (at === visibleOffset && matches(pos)) return pos;
+      at += parts[i + 1].length;
+    }
+    return null;
+  };
+  const literal = check(raw, at => at);
+  if (literal != null) return literal;
+
+  // Декодируем только для поиска. Кандидат сверяем с отрисовкой исходного Markdown.
+  const decoder = document.createElement('textarea'), spans = [];
+  let delta = 0;
+  const decoded = raw.replace(/&(?:#[xX][0-9a-fA-F]+|#\d+|[A-Za-z][A-Za-z0-9]*);|\\[!-/:-@[-\x60{-~]/g, (source, at) => {
+    const from = at - delta;
+    let value = source.slice(1);
+    if (source[0] === '&') {
+      decoder.innerHTML = source;
+      value = decoder.value;
+    }
+    if (value !== source) {
+      delta += source.length - value.length;
+      spans.push({from, to:from + value.length, delta});
+    }
+    return value;
+  });
+  if (!spans.length) return null;
+  let span = 0;
+  return check(decoded, at => {
+    while (span < spans.length && at >= spans[span].to) span++;
+    if (span < spans.length && at > spans[span].from) return null;
+    return at + (spans[span - 1]?.delta ?? 0);
+  });
+}
 // Choose a visible line, including when a single paragraph spans several screens.
 function readerAnchor() {
   const md = $('#md'), reader = $('#reader');
@@ -22070,11 +22266,6 @@ function readerAnchor() {
   return { block: Math.max(0, blocks.length - 1), text: blocks.at(-1)?.textContent.length || 0, viewY: 80 };
 }
 function scrollToY(el, viewY) { const box = $('#reader'); box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - viewY; }
-function placeCaretInText(el, chars) {
-  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, left = chars, last = null;
-  while ((n = w.nextNode())) { last = n; if (left <= n.nodeValue.length) { const r = document.createRange(); r.setStart(n, left); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return; } left -= n.nodeValue.length; }
-  const r = document.createRange(); if (last) r.setStart(last, last.nodeValue.length); else r.setStart(el, 0); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-}
 function caretY(ta, pos) { // pixel offset of a textarea position (mirror element)
   const cs = getComputedStyle(ta); const m = document.createElement('div');
   for (const k of ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'paddingTop', 'paddingLeft', 'paddingRight', 'borderTopWidth', 'borderLeftWidth', 'boxSizing', 'tabSize']) m.style[k] = cs[k];
@@ -22188,25 +22379,38 @@ function focusEditorField(field) {
   field?.focus({preventScroll: isPhone()});
   if (isPhone()) queueEditorCaret();
 }
+function alignEditorAnchor(field, caretTop, A) {
+  const reader = $('#reader'), top = reader.getBoundingClientRect().top;
+  const viewY = A.vis ? A.viewY : Math.max(A.viewY ?? 80, 110);
+  const target = reader.scrollTop + caretTop - top - viewY;
+  if (A.vis && !isPhone() && !field.closest('.ed-panes.split') && target > reader.scrollHeight - reader.clientHeight) {
+    // На высоком экране короткую заметку иначе некуда прокрутить на высоту панели.
+    const doc = field.closest('.doc');
+    const end = doc.getBoundingClientRect().bottom - top + reader.scrollTop;
+    field.closest('#ed').style.marginBottom = Math.ceil(target + reader.clientHeight - end) + 'px';
+  }
+  reader.scrollTop = target;
+}
 function applyEditAnchor(E) {
   const A = E.anchor; E.anchor = null; if (!A) return;
   const vis = $('#ed-prev'), ta = $('#ed-body');
   if (vis && (A.vis || !ta || (A.preferVisible && E.pane === 'vis'))) {
     const el = vis.children[Math.min(A.block, vis.children.length - 1)];
     if (!el) { vis.focus(); return; }
-    vis.focus({ preventScroll: true }); E.pane = 'vis'; placeCaretInText(el, A.text || 0);
-    const selection = getSelection();
+    vis.focus({ preventScroll: true }); E.pane = 'vis';
+    const selection = getSelection(), at = A.text || 0;
+    const range = visRangeFromOffsets(el, [at, at], [A.next]);
+    selection.removeAllRanges(); selection.addRange(range);
     const caret = visualCaretRect(vis, selection.anchorNode, selection.anchorOffset);
-    if (caret) {
-      const reader = $('#reader'), top = reader.getBoundingClientRect().top;
-      reader.scrollTop += caret.top - top - Math.max(A.viewY ?? 80, 110);
-    }
+    if (caret) alignEditorAnchor(vis, caret.top, A);
     keepEditorCaretVisible(false, true);
     return;
   }
   if (!ta) return;
-  const offs = blockOffsets(ta.value); const b = offs[Math.min(A.block, offs.length - 1)];
-  let pos = 0;
+  if (A.source && A.source.body !== ta.value) return;
+  const offs = A.source ? [] : blockOffsets(ta.value);
+  const b = offs[A.block] ?? offs.at(-1);
+  let pos = A.source?.offset ?? 0;
   if (b) {
     let at = -1;
     if (A.match) {
@@ -22225,11 +22429,12 @@ function applyEditAnchor(E) {
         if (found >= 0) { at = found + length; break; }
       }
     }
+    if (at < 0 && A.vis) at = Math.min(A.text, b.raw.length);
     pos = b.start + Math.max(0, at);
   }
   ta.focus({ preventScroll: true }); ta.setSelectionRange(pos, pos); E.pane = 'md';
   if (isPhone() || A.match) keepEditorCaretVisible(true);
-  else { const box = $('#reader'); box.scrollTop += ta.getBoundingClientRect().top + caretY(ta, pos) - box.getBoundingClientRect().top - Math.max(A.viewY ?? 80, 110); }
+  else alignEditorAnchor(ta, ta.getBoundingClientRect().top + caretY(ta, pos), A);
 }
 // from the editor back to reading: remember which block the caret was in
 function editorAnchor(E) {
@@ -22431,21 +22636,26 @@ function liveTextMarker(text) {
   while (text.includes(marker)) marker += 'x';
   return marker;
 }
+function renderedEditorFragment(md) {
+  const template = document.createElement('template');
+  template.innerHTML = renderMd(md);
+  visTidy(template.content);
+  prepVisTasks(template.content);
+  return template.content;
+}
 function liveRenderedProjection(md, plain, offsets) {
   const interior = [...new Set(offsets.filter(at => at > 0 && at < md.length))];
   if (!interior.length) return {offsets: offsets.map(at => at ? plain.length : 0)};
-  const marker = liveTextMarker(md + plain), template = document.createElement('template');
+  const marker = liveTextMarker(md + plain);
   const chunks = interior.map((end, i) => md.slice(interior[i - 1] ?? 0, end));
   chunks.push(md.slice(interior[interior.length - 1]));
-  template.innerHTML = renderMd(chunks.join(marker));
-  visTidy(template.content);
-  prepVisTasks(template.content);
-  const parts = template.content.textContent.split(marker);
+  const marked = renderedEditorFragment(chunks.join(marker));
+  const parts = marked.textContent.split(marker);
   if (parts.length !== chunks.length || parts.join('') !== plain) return null;
   const projected = new Map([[0, 0], [md.length, plain.length]]);
   let pos = 0;
   interior.forEach((offset, i) => { pos += parts[i].length; projected.set(offset, pos); });
-  return {offsets: offsets.map(offset => projected.get(offset)), marked: template.content, marker};
+  return {offsets: offsets.map(offset => projected.get(offset)), marked, marker};
 }
 function liveRenderedOffsets(md, plain, offsets) {
   return liveRenderedProjection(md, plain, offsets)?.offsets ?? null;
@@ -25170,7 +25380,13 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
       }
       const li = visCaretLiStart(vis); if (!li) return;
       e.preventDefault();
-      if (!deleteMiddleBullet(vis, li)) visUnlist(vis, li);
+      if (deleteMiddleBullet(vis, li)) return;
+      // При снятии маркера Chromium может оставить голый span со стилем фона.
+      // Простой пункт превращаем в абзац тем же способом, что и на панели.
+      if (li.parentElement.parentElement === vis && ![...li.children].some(el => BLOCK_TAGS.has(el.tagName))) {
+        histRecord(vis);
+        visListOff(vis, [li], {collapse: true});
+      } else visUnlist(vis, li);
     });
     vis.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') { e.preventDefault(); histStep(vis, e.inputType === 'historyUndo' ? -1 : 1); } });
     vis.addEventListener('input', e => visAutoFormat(e, vis));
@@ -25238,7 +25454,10 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
       }
       if (cut && cutAnchoredHeading(vis, e.clipboardData)) { e.preventDefault(); return; }
       const im = vis.querySelector('img.vsel');
-      if (!im) { copyVisFormatting(vis, e, cut); return; }
+      if (!im) {
+        if (!copyVisListItem(vis, e, cut)) copyVisFormatting(vis, e, cut);
+        return;
+      }
       e.preventDefault(); const dt = e.clipboardData, c = imgData(im);
       dt.setData('application/x-rn-img', JSON.stringify(c.d)); dt.setData('text/plain', c.text); S.imgBuf = c;
       if (cut) imgDrop(vis, im);
@@ -25263,9 +25482,10 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
           vis.dispatchEvent(new Event('input', { bubbles: true })); return;
         } catch {}
       }
-      const fragment = e.clipboardData?.getData('application/x-retenote-markdown');
+      const listItem = e.clipboardData?.getData('application/x-retenote-list-item');
+      const fragment = listItem || e.clipboardData?.getData('application/x-retenote-markdown');
       if (fragment && !closestIn(vis, 'pre')) {
-        e.preventDefault(); insertVisMarkdown(vis, fragment); return;
+        e.preventDefault(); insertVisMarkdown(vis, fragment, !!listItem); return;
       }
       hintDocumentDrop(e, e.clipboardData);
       const f = imageFiles(e.clipboardData);
@@ -25385,10 +25605,10 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     }
     if (b.dataset.md === 'headings' || b.dataset.md === 'links') {
       const active = E.pane === 'vis' && vis ? visFormatState(vis) : ta ? mdFormatState(ta) : new Set();
-      const keepHeadingSelection = b === headingsButton && E.pane === 'vis' && vis;
-      if (keepHeadingSelection) saveSel();
+      const keepSelection = E.pane === 'vis' && vis;
+      if (keepSelection) saveSel();
       openEditorMenu(b, active, e.detail === 0, E.pane === 'vis', act => {
-        if (keepHeadingSelection) {
+        if (keepSelection) {
           vis.focus({preventScroll: true});
           restoreSel();
         }
@@ -25472,6 +25692,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   const actions = [...tb.querySelectorAll('button[data-md]')];
   const format = editorFormatBar({
     id: E.template ? 'tpl-editor-extras' : 'note-editor-extras', current:E.tab, onMode, actions,
+    isBodyField: target => target === vis || target === ta,
     keepOpen: target => !!target?.closest('.color-pop, .pick-sheet, #plan-ov, #plan-terms, #voice-overlay')
   });
   tb.replaceChildren(format.bar);
@@ -27087,6 +27308,65 @@ function cutAnchoredHeading(vis, clipboard) {
   return true;
 }
 
+function visListContent(root) {
+  return !!root.textContent.replace(/[\u200b\s]/g, '') || !!root.querySelector('img, ul, ol, table, hr, [contenteditable=false]');
+}
+function visListEdge(item, node, offset, end = false) {
+  if (!item.contains(node)) return node === item.parentNode && node.childNodes[offset - Number(end)] === item;
+  const rest = document.createRange();
+  rest.selectNodeContents(item);
+  if (end) rest.setStart(node, offset); else rest.setEnd(node, offset);
+  return !visListContent(rest.cloneContents());
+}
+function selectedVisListItem(vis, range) {
+  const {startContainer, startOffset, endContainer, endOffset} = range;
+  const start = startContainer.nodeType === 1 ? startContainer : startContainer.parentElement;
+  const item = start?.matches('ul, ol') ? start.childNodes[startOffset] : start?.closest('li');
+  if (!item?.matches?.('ul > li, ol > li') || !vis.contains(item) || !visListEdge(item, startContainer, startOffset)) return null;
+  const next = item.nextElementSibling;
+  return visListEdge(item, endContainer, endOffset, true) ||
+    (next && visListEdge(next, endContainer, endOffset)) ? item : null;
+}
+function copyVisListItem(vis, event, cut) {
+  const selection = getSelection(), clipboard = event.clipboardData;
+  if (!clipboard || selection.isCollapsed || !selection.rangeCount) return false;
+  const item = selectedVisListItem(vis, selection.getRangeAt(0));
+  if (!item) return false;
+  const list = item.parentElement, source = list.cloneNode(false);
+  source.append(item.cloneNode(true));
+  const box = document.createElement('div');
+  box.append(source);
+  const md = htmlToMd(box);
+  box.innerHTML = renderMd(md);
+  const exportedList = box.firstElementChild;
+  if (!exportedList?.matches('ul, ol')) return false;
+  exportedList.dataset.rnListItem = '';
+  // WebKit может убрать относительный src из HTML-буфера между разными адресами.
+  for (const img of exportedList.querySelectorAll('img[src]')) img.dataset.rnImageSrc = img.getAttribute('src');
+  clipboard.setData('text/html', box.innerHTML);
+  clipboard.setData('text/plain', selection.toString());
+  clipboard.setData('application/x-retenote-list-item', md);
+  event.preventDefault();
+  if (cut) {
+    histRecord(vis);
+    const next = item.nextElementSibling, previous = item.previousElementSibling;
+    if (next || previous) {
+      item.remove();
+      caretAfter(next || previous, next ? 0 : previous.childNodes.length);
+    } else if (list.parentElement === vis) {
+      const paragraph = document.createElement('p');
+      paragraph.append(document.createElement('br'));
+      list.replaceWith(paragraph);
+      caretAfter(paragraph, 0);
+    } else {
+      const parent = list.parentElement, offset = [...parent.childNodes].indexOf(list);
+      list.remove();
+      caretAfter(parent, offset);
+    }
+    vis.dispatchEvent(new Event('input', {bubbles:true}));
+  }
+  return true;
+}
 // A browser may omit CSS classes, generated checkboxes and the enclosing
 // paragraph from its native HTML clipboard fragment. Preserve those semantics.
 function copyVisFormatting(vis, event, cut) {
@@ -27120,11 +27400,26 @@ function copyVisFormatting(vis, event, cut) {
 }
 function visPasteRich(vis, cd, plain) {
   const html = cd?.getData('text/html') || '';
-  if (!html || !window.DOMPurify || html.length > 3e6) return false;
-  const box = document.createElement('div');
-  box.innerHTML = DOMPurify.sanitize(html, { ALLOWED_TAGS: ['p', 'div', 'br', 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'a', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
-    'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'span', 'hr', 'input'], ALLOWED_ATTR: ['href', 'style', 'align', 'start', 'class', 'type', 'checked'] });
-  if (!box.textContent.trim()) return false;
+  if (!html || !window.DOMPurify || DOMPurify.isSupported === false || html.length > 3e6) return false;
+  const box = DOMPurify.sanitize(html, {
+    RETURN_DOM_FRAGMENT:true,
+    ALLOWED_TAGS: ['p', 'div', 'br', 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'a', 'ul', 'ol', 'li',
+      'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'pre', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'span', 'hr', 'input', 'img'],
+    ALLOWED_ATTR: ['href', 'style', 'align', 'start', 'class', 'type', 'checked', 'src', 'alt', 'width']
+  });
+  const first = box.firstElementChild;
+  const copiedItem = first?.matches('ul[data-rn-list-item], ol[data-rn-list-item]') &&
+    first.firstElementChild?.matches('li:only-child') ? first.firstElementChild : null;
+  // Остальной HTML сохраняет прежние правила импорта. Адрес из метаданных пункта
+  // проверяем как src, прежде чем передать его сериализации Markdown.
+  for (const img of box.querySelectorAll('img')) {
+    if (!copiedItem?.contains(img)) { img.remove(); continue; }
+    img.removeAttribute('data-src');
+    const original = img.dataset.rnImageSrc?.trim();
+    if (original && DOMPurify.isValidAttribute('img', 'src', original)) img.dataset.src = original;
+    else if (!img.getAttribute('src')) img.remove();
+  }
+  if (!box.textContent.trim() && !box.querySelector('img')) return false;
   const pastedHeadings = box.querySelectorAll('[data-heading-id]');
   if (pastedHeadings.length) {
     const occupied = new Set([...vis.querySelectorAll('[data-heading-id]')].map(h => h.dataset.headingId));
@@ -27158,9 +27453,23 @@ function visPasteRich(vis, cd, plain) {
   box.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
   const md = htmlToMd(box);
   if (!md.trim()) return false;
-  return insertVisMarkdown(vis, md);
+  return insertVisMarkdown(vis, md, !!copiedItem);
 }
-function insertVisMarkdown(vis, md) {
+function pasteVisListItem(vis, list, range) {
+  const item = list?.firstElementChild;
+  const target = range.collapsed ? closestIn(vis, 'li') : selectedVisListItem(vis, range);
+  if (!item?.matches('li:only-child') || !target || target.parentElement.tagName !== list.tagName ||
+      item.classList.contains('task') !== target.classList.contains('task')) return false;
+  if (range.collapsed && !target.contains(range.startContainer) && range.startContainer !== target.parentElement) return false;
+  // Переносим пункт целиком на уровень места вставки, сохраняя возможные собственные подпункты.
+  if (!range.collapsed || !visListContent(target)) target.replaceWith(item);
+  else if (visListEdge(target, range.startContainer, range.startOffset)) target.before(item);
+  else target.after(item);
+  caretAfter(item, item.childNodes.length);
+  vis.dispatchEvent(new Event('input', {bubbles:true}));
+  return true;
+}
+function insertVisMarkdown(vis, md, wholeListItem = false) {
   const tmp = document.createElement('div'); tmp.innerHTML = renderMd(md); enhance(tmp, null, true);
   prepVisTasks(tmp); visTidy(tmp);
   for (const card of tmp.querySelectorAll('.link-card[data-card-markdown]')) {
@@ -27171,6 +27480,8 @@ function insertVisMarkdown(vis, md) {
   }
   const structural = tmp.querySelector('li.task,[data-note-align],.link-card[data-card-markdown]');
   const selection = getSelection();
+  if (wholeListItem && selection.rangeCount && tmp.childElementCount === 1 &&
+      pasteVisListItem(vis, tmp.firstElementChild, selection.getRangeAt(0))) return true;
   const last = tmp.lastElementChild;
   const empty = structural && !vis.textContent.trim() && !vis.querySelector('img,table,hr');
   if (empty) {
@@ -27527,7 +27838,7 @@ function visWrapQuote(vis, blocks, keepSelection) {
 }
 
 // пункты списка → обычные абзацы, каждый своим абзацем; список делится вокруг них, нумерация хвоста продолжается
-function visListOff(vis, lis) {
+function visListOff(vis, lis, {collapse = false} = {}) {
   const sel = getSelection(), first = [];
   for (const li of lis) {
     const list = li.parentElement; if (!list || !/^(UL|OL)$/.test(list.tagName) || list.parentElement !== vis) continue;
@@ -27542,7 +27853,12 @@ function visListOff(vis, lis) {
     if (!list.children.length) list.remove();
     first.push(p);
   }
-  if (first.length) { const r = document.createRange(); r.setStart(first[0], 0); const l = first[first.length - 1]; r.setEnd(l, l.childNodes.length); sel.removeAllRanges(); sel.addRange(r); }
+  if (first.length) {
+    const r = document.createRange();
+    r.setStart(first[0], 0);
+    if (!collapse) r.setEnd(first.at(-1), first.at(-1).childNodes.length);
+    sel.removeAllRanges(); sel.addRange(r);
+  }
   vis.dispatchEvent(new Event('input', { bubbles: true }));
 }
 // Chrome кладёт новый список внутрь абзаца (<p><ul>…</ul></p>, так не бывает) — дальше «отжать» список, заголовок и т. п. спотыкались (12.11)
@@ -27950,9 +28266,9 @@ function visRangeFromOffsets(vis, o, [startNext, endNext] = []) {
   else if (!n) r.collapse(true);
   return r;
 }
-function visSetOffsets(vis, o) {
+function visSetOffsets(vis, o, sides) {
   if (!o) return;
-  const sl = getSelection(); sl.removeAllRanges(); sl.addRange(visRangeFromOffsets(vis, o));
+  const sl = getSelection(); sl.removeAllRanges(); sl.addRange(visRangeFromOffsets(vis, o, sides));
 }
 function visualHistoryHtml(vis) {
   if (vis.querySelector('[data-link-refresh], .editor-link-offer, img[data-card-media], [data-link-title-context][hidden]')) {
@@ -27988,7 +28304,8 @@ function histRecord(vis) {   // save the current state if it changed since the l
   const afterCard = selection.isCollapsed && selection.anchorOffset === 0 &&
     line?.parentNode === vis && line.matches?.('p') && line.previousElementSibling?.matches('.link-card[data-card-markdown]')
     ? [...vis.children].indexOf(line) : null;
-  h.stack.push({ html, sel: visSelOffsets(vis), afterCard });
+  const sides = selection.rangeCount ? visRangeSides(selection.getRangeAt(0)) : undefined;
+  h.stack.push({ html, sel: visSelOffsets(vis), sides, afterCard });
   if (h.stack.length > 200) h.stack.shift(); h.i = h.stack.length - 1;
 }
 function histSoon(vis) { const h = visHist(vis); if (h.applying) return; clearTimeout(h.t); h.t = setTimeout(() => histRecord(vis), 700); }
@@ -27999,7 +28316,7 @@ function histStep(vis, d) {
   if (!(d < 0 && conversion?.snapshot === h.stack[h.i] && conversion.body === htmlToMd(vis))) histRecord(vis);
   const j = h.i + d; if (j < 0 || j >= h.stack.length) return;
   // the caret goes where the change happened: for undo, where it was after the step being undone
-  const sel = d < 0 ? h.stack[h.i].sel || h.stack[j].sel : h.stack[j].sel;
+  const point = d < 0 && h.stack[h.i].sel ? h.stack[h.i] : h.stack[j];
   h.i = j; h.applying = true;
   vis.innerHTML = h.stack[j].html;
   if (vis._linkEditor?.linkCardJobs?.size) prepareEditorLinkCards(vis);
@@ -28007,7 +28324,7 @@ function histStep(vis, d) {
   vis.focus();
   const line = vis.children[h.stack[j].afterCard];
   if (line) caretAfter(line, 0);
-  else visSetOffsets(vis, sel);
+  else visSetOffsets(vis, point.sel, point.sides);
   vis.dispatchEvent(new Event('input', { bubbles: true }));
   h.applying = false;
 }
@@ -28243,7 +28560,7 @@ function openEditorMenu(btn, active, keyboard, visual, apply) {
       ['align-left', tt('tb.align-left')], ['align-center', tt('tb.align-center')],
       ['align-right', tt('tb.align-right')], ['align-justify', tt('tb.align-justify')],
     ]
-    : [['link', tt('tb.link', { mod: MOD })], ['note', visual ? tt('tb.note.visual') : tt('tb.note')]];
+    : [['link', tt(visual && (active.has('link') || active.has('note')) ? 'tb.unlink' : 'tb.link', { mod: MOD })], ['note', visual ? tt('tb.note.visual') : tt('tb.note')]];
   pop.innerHTML = options.map(([act, label]) => `<button type="button" data-editor-action="${act}" ${radio ? `role="menuitemradio" aria-checked="${active.has(act)}"` : `role="menuitem"`} ${headings ? `data-heading="${act}"` : alignment ? '' : `data-link-action="${act}"`}>${toolbarLabel(label)}</button>`).join('');
   placeTablePop(pop, btn);
   if (keyboard) (pop.querySelector('[aria-checked="true"]') || pop.firstElementChild).focus({preventScroll: true});
@@ -32039,6 +32356,41 @@ function closeStalePracticeActions() {
   const tag = S.tagEdit;
   if (tag?.ctx === 'train' && (!tag.isCurrent() || !practicePermissions(S.notes.get(tag.id)).canTag)) S.tagEdit = null;
 }
+// Повторный focus() после таймера не возвращает экранную клавиатуру на iOS.
+// Между точными ответами обновляем только соседей поля и атрибуты его контейнеров.
+function paintPracticeSession(root, html, keepKeyboard) {
+  const input = root.querySelector('#exact-input');
+  if (!keepKeyboard || !input || document.activeElement !== input) {
+    root.innerHTML = html;
+    return;
+  }
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const next = template.content.querySelector('#exact-input');
+  const path = [];
+  let old = input, fresh = next;
+  while (old !== root && fresh && old.tagName === fresh.tagName) {
+    path.push([old, fresh]);
+    old = old.parentNode;
+    fresh = fresh.parentNode;
+  }
+  if (old !== root || fresh !== template.content) { root.innerHTML = html; return; }
+  // Нативный readonly тоже закрывает клавиатуру. На время «Верно» блокируем ввод обработчиками.
+  if (next.readOnly) {
+    next.readOnly = false;
+    next.setAttribute('aria-readonly', 'true');
+  }
+  if (input.value !== next.value) input.value = next.value;
+  for (const [node, source] of path) {
+    for (const name of node.getAttributeNames()) if (!source.hasAttribute(name)) node.removeAttribute(name);
+    for (const {name, value} of source.attributes) if (node.getAttribute(name) !== value) node.setAttribute(name, value);
+    while (node.previousSibling) node.previousSibling.remove();
+    while (node.nextSibling) node.nextSibling.remove();
+    while (source.previousSibling) node.before(source.parentNode.firstChild);
+    while (source.nextSibling) node.after(source.parentNode.lastChild);
+  }
+}
+
 function renderSession(root) {
   const T = S.train;
   closeStalePracticeActions();
@@ -32087,7 +32439,7 @@ function renderSession(root) {
   const result = T.exactResult;
   const stk = streakNow(), permissions = practicePermissions(n, rev);
   root.dataset.practicePermissions = JSON.stringify(permissions);
-  root.innerHTML = `<div class="session with-aside practice-deck" data-stack="${Math.min(2, T.queue.length - attempt - 1)}">
+  const html = `<div class="session with-aside practice-deck" data-stack="${Math.min(2, T.queue.length - attempt - 1)}">
     <div class="sbar">
       <button class="btn" id="s-end">${tt('tr.end')}</button>
       ${practiceProgress(answered, T.total)}
@@ -32118,6 +32470,10 @@ function renderSession(root) {
       ${T.shown && !result ? practiceGrades({hint:store.get('practiceKeyUses', 0) < 3}) : ''}
     </div>
   </div>`;
+  const nextId = T.queue[attempt + 1];
+  const nextNote = nextId && noteOfCard(nextId);
+  const continueTyping = result?.match && nextNote && !isReverse(nextId) && !clozeOfCard(nextId) && trainingExactAnswer(nextNote);
+  paintPracticeSession(root, html, continueTyping || (exact && !T.shown));
   if ((T.shown || cz || rev) && $('#ans')) enhance($('#ans'));
   // пропуск: до ответа — «[…]» на месте нужного куска (остальные пропуски видны), после — он подсвечен
   if (cz && $('#ans')) for (const sp of $('#ans').querySelectorAll('span.cloze')) {
@@ -32151,7 +32507,18 @@ function renderSession(root) {
         recordSessionGrade(T, id, match ? 3 : 1);
       }
     } else if (exact && missedExact) return;
-    T.shown = true; renderSession(root);
+    T.shown = true;
+    if (check && !T.exactResult.match) {
+      const miss = T.exactResult;
+      saveTraining();
+      practiceMistake(input, () => {
+        if (!isCurrent() || T.exactResult !== miss) return;
+        renderSession(root);
+        $('#exact-retry')?.focus({preventScroll:true});
+      });
+      return;
+    }
+    renderSession(root);
     if (check) {
       practiceFeedback(root);
       if (!missedExact && T.exactResult.match) practiceMilestone(root, T.results);
@@ -32165,7 +32532,8 @@ function renderSession(root) {
         practiceMotion(answer, 'answer');
       }
     }
-    const next = $('#exact-retry') || $('#exact-status') || $('#train .grades');
+    if (input && document.activeElement === input) return;
+    const next = $('#exact-status') || $('#train .grades');
     if (next) { next.tabIndex = next.matches('button') ? 0 : -1; next.focus({ preventScroll: true }); }
   };
   const exactForm = $('#exact-question');
@@ -32181,11 +32549,15 @@ function renderSession(root) {
     const tools = sheet.querySelector('.practice-header .practice-tools');
     if (tools) { tools.inert = true; tools.setAttribute('data-practice-space',''); }
     exactForm.onsubmit = e => e.preventDefault();
+    input.onbeforeinput = e => e.preventDefault();
+    input.oninput = () => { input.value = T.exactInput; };
     T.exactAdvance = setTimeout(() => {
       if (!isCurrent() || T.exactResult !== result) return;
       advanceTrainingCard(T);
     }, Math.max(0, result.advanceAt - Date.now()));
   } else if (exactForm) {
+    input.onbeforeinput = null;
+    checkAnswer.onpointerdown = e => { if (document.activeElement === input) e.preventDefault(); };
     input.oninput = () => {
       T.exactInput = input.value;
       saveTraining();
@@ -32444,8 +32816,12 @@ function gradeCurrent(g, keyboard = false) {
 }
 function advanceTrainingCard(T, grade) {
   if (T.i + 1 < T.queue.length) practiceDeparture($('#train .practice-deck .practice-sheet'), grade);
+  const fromExact = T.exactResult?.match;
   T.i++; T.shown = false;
-  renderSession($('#train')); focusTraining();
+  renderSession($('#train'));
+  const input = fromExact && $('#train #exact-input');
+  if (input) input.focus({preventScroll:true});
+  else focusTraining();
   if (T.done) practiceFinishMotion($('#train'));
   else practiceMotion($('#train .practice-deck .practice-sheet'), 'next', grade);
 }
