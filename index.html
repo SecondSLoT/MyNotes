@@ -326,7 +326,6 @@ window.STR = {
   'voice.retry': 'Повторить загрузку · {name}',
   'voice.pause': 'Пауза · {name}',
   'voice.play': 'Воспроизвести · {name}',
-  'voice.loading': 'Загружаем запись…',
   'voice.unavailable': 'Запись недоступна. Проверь соединение и попробуй снова',
   'voice.help': '<b>Диктофон (Pro).</b> Микрофон рядом с «+ Заметка» создаёт заметку с записью после сохранения. Микрофон в редакторе добавляет запись в открытую личную заметку',
 
@@ -1094,7 +1093,6 @@ window.STR = {
   'sync.edit.copy': '{title} (моя версия)',
   'sync.conflict.kept': 'Заметку «{title}» ты удалил, но за это время её изменили на другом устройстве — она осталась, с той правкой',
   'tr.tags.empty': 'В выбранных разделах нет карточек с этими тегами',
-  'tr.tags.clear': 'Снять теги',
   'tr.resume.ask': 'Продолжить текущую тренировку?',
   'tr.resume.new': 'Начать новую',
   'tr.resume.continue': 'Продолжить',
@@ -1113,17 +1111,18 @@ window.STR = {
   'tr.side.inactive': 'Без занятий',
   'tr.side.week': 'Неделя',
   'tr.side.secs': 'Сегодня по разделам',
-  'tr.side.recall': 'ответов «знаю» за месяц',
-  'tr.ahead': 'дальше: завтра — <b>{tomorrow}</b>, за неделю — <b>{week}</b>',
+  'tr.side.recall': 'ответов «Знаю» за 30 дней',
+  'tr.ahead': 'Дальше · завтра — <b>{tomorrow}</b>, за неделю — <b>{week}</b>',
   'tr.start': 'Начать повторение',
-  'tr.done': 'На сегодня всё',
+  'tr.done': 'На сегодня всё!',
   'tr.anon': 'Прогресс сохраняется только для вошедших пользователей: сейчас оценки не запомнятся',
   'tr.no.material': 'Пока нет карточек',
   'tr.empty.help': 'Создай заметку в учебном разделе или включи тренировку в меню любого раздела с заметками',
   'tr.empty.create': 'Создать карточку',
   'tr.card.section.info': 'Создадим раздел «{name}» и откроем редактор карточки',
   'tr.empty.sections': 'Открыть раздел',
-  'tr.filter.removed': 'Недоступные разделы убраны из подборки. Чтобы вернуть раздел, включи в нём тренировку и выбери его снова',
+  'tr.filter.removed': 'Некоторые разделы недоступны. Нажми «Настроить» и проверь выбор',
+  'tr.filter.confirm': 'Некоторые разделы недоступны. Проверь выбор и нажми «Применить»',
   'tr.tags.any': 'Подойдёт любой из выбранных тегов',
   'tr.pool.count': 'Подходит {n} · в тренировку войдёт {selected}',
   'tr.free.schedule': 'После оценки дата повторения пересчитывается. Досрочный ответ «Знаю» сохраняет прежнюю дату',
@@ -1139,6 +1138,8 @@ window.STR = {
   'tr.write.failed': 'Не удалось сохранить весь результат. Оценок для повтора: {n}',
   'tr.write.saving': 'Сохраняем оценки: {n}',
   'tr.write.offline': 'Ожидают синхронизации: {n} {n|оценка|оценки|оценок}',
+  'tr.setup': 'Настроить',
+  'tr.apply': 'Применить',
   'tr.free': 'Свободная тренировка',
   'tr.free.help': 'Прогнать выбранные темы без оглядки на расписание, например перед собесом. Ошибки и «плаваю» тоже попадут в расписание',
   'tr.order': 'Порядок',
@@ -1194,24 +1195,37 @@ window.STR = {
   'tr.s.back': 'возвращена',
   'tr.s.again': 'Повторить сложные ({n})',
   'tr.s.mistakes': 'Работа над ошибками',
-  'st.title': 'Статистика',
-  'st.teaser': 'Прогноз нагрузки на месяц по дням, календарь занятий и серия дней подряд, сколько знакомых карточек ты помнишь, самые трудные карточки',
+  'ins.title': 'Мой прогресс',
+  'ins.loadFailed': 'Не удалось обновить прогресс',
+  'ins.overview': 'Обзор',
+  'ins.sections': 'По разделам',
+  'ins.hard': 'Сложные',
+  'ins.mastered': 'Выучено {n} из {total}',
+  'ins.started': 'Начато {n} из {total}',
+  'ins.less': 'Меньше ответов',
+  'ins.more': 'Больше',
+  'ins.youKnow': '«Знаю» за 30 дней',
+  'ins.sample': '{n} из {min} повторений',
+  'ins.recallHelp': 'Доля ответов «Знаю» среди повторений за последние 30 дней. Процент появится после {min} ответов по знакомым карточкам',
+  'ins.forecast': 'К повторению',
+  'ins.period': 'Период прогноза',
+  'ins.span': '{n} дней',
+  'ins.today': 'Сегодня',
+  'ins.overdue': 'Сегодня учтены и просроченные карточки',
+  'ins.calendar': 'Дни занятий',
+  'ins.prev': 'Предыдущий месяц',
+  'ins.next': 'Следующий месяц',
+  'ins.mistakes': '{n} {n|ошибка|ошибки|ошибок}',
+  'ins.difficult': 'Высокая сложность',
+  'ins.none': 'Сложных карточек пока нет',
+  'ins.hardTitle': 'Сложные карточки',
+  'ins.noStart': 'Сейчас нет доступных карточек для повтора',
+  'ins.teaser': 'Прогноз повторений, календарь занятий и сложные карточки',
   'date.weekdays': 'пн вт ср чт пт сб вс',
-  'st.today': 'Сегодня (вместе с просроченными)',
-  'st.tomorrow': 'Завтра',
   'st.answers': '{n} {n|ответ|ответа|ответов}',
-  'st.idle': 'не занимался',
   'st.streak': 'Серия занятий',
-  'st.recall': 'знакомых карточек помнишь',
-  'st.answers30': '{n} {n|ответ|ответа|ответов} за 30 дней',
   'st.n30': 'Ответы за 30 дней',
-  'st.lapses': 'ошибок: {n}',
-  'st.hard1': 'трудная',
-  'pr.stack': 'новые {n} · изучаются {learn} · знаю {know} · уверенно {solid}',
-  'pr.cards': '{n} карт.',
   'pr.due': '{n} к повтору',
-  'pr.mastered.percent': 'Выучено {n}%',
-  'pr.title': 'Прогресс',
   'pr.help': '«Знаю» — карточка с интервалом от недели, «уверенно» — от трёх недель. Заметки вне тренировки и вопросы без ответа не считаются',
   'pr.none': 'Пока нет карточек для тренировки',
   'pr.ex.help': 'Заметки, которые ты убрал из ротации. Они остаются в заметках, их можно вернуть в любой момент',
@@ -1222,22 +1236,11 @@ window.STR = {
   'tr.save.failed': 'Оценка не сохранилась: нет связи с хранилищем',
   'tr.restore.plan': 'Не удалось проверить тариф. Тренировка сохранена, попробуй снова',
   'st.more': 'Подробнее о Pro',
-  'st.fc': 'Сколько карточек будет каждый день — ближайшие 30 дней',
-  'st.fc.dates': 'Повторы по датам',
-  'st.cal.dates': 'Ответы по датам',
-  'st.date': 'Дата',
   'st.due.count': '{n} {n|повтор|повтора|повторов}',
-  'st.cal': 'Занятия за 4 месяца',
-  'st.hard': 'Трудные карточки',
-  'pr.c.all': 'карточек в тренировке',
-  'pr.c.started': 'уже начато',
-  'pr.c.know': 'знаю и уверенно',
-  'pr.c.due': 'к повторению сегодня',
   'pr.l.solid': 'уверенно',
   'pr.l.know': 'знаю',
   'pr.l.learn': 'изучаются',
   'pr.l.new': 'новые',
-  'st.fc.label': 'Прогноз повторений на 30 дней',
   'st.cal.label': 'Календарь занятий',
 
   // ===== Настройки: тренировка, оформление, редактор, обратная связь
@@ -3847,13 +3850,6 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .study-plan-sections label{min-height:var(--library-target)}
 .study-plan-form .study-plan-sections label{align-items:center}
 .study-plan-form .study-plan-sections input{margin:0}
-.practice-options{display:grid;grid-template-columns:minmax(0,1fr);gap:1.125rem}
-.practice-setting{display:grid;justify-items:start;gap:.45rem;min-inline-size:0}
-@media(min-width:761px){
-  .practice-options{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .practice-options > :not(.practice-setting){grid-column:1/-1}
-}
-
 .study-plan-table{width:100%;margin-top:8px;border-collapse:collapse;font:13px var(--f-body);text-align:left}
 #study-summary,[data-study-status]{white-space:pre-line;overflow-wrap:anywhere}
 .study-plan-table :is(th,td){padding:4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
@@ -4718,10 +4714,10 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
   overflow-wrap: anywhere;
 }
 .library-ui .practice-sheet :is(.hint,.lbl), .library-ui .settings-stack :is(.hint,.lbl) { color:var(--muted); }
-.library-ui .practice-sheet .hint { font-size:var(--library-caption-size); line-height:1.45; }
+.library-ui .practice-sheet .hint, .settings-stack .hint { font-size:var(--library-caption-size); line-height:1.45; }
 .library-ui .practice-sheet .btn.big { padding-inline:min(4cqi,16px); }
 /* Объём и условия занятия рядом с действием. На узком листе читаются сверху вниз. */
-.practice-sheet:has(> .practice-launch, > .practice-options) > .practice-heading {
+.practice-sheet:has(> .practice-launch) > .practice-heading {
   display:flex; align-items:center; gap:4px;
 }
 /* За краем значка ещё 12 px зоны нажатия. Оставляем их внутри строки. */
@@ -4734,6 +4730,127 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
 @container practice (min-width:42rem) {
   .practice-launch { grid-template-columns:minmax(0,1fr) 18rem; gap:24px; }
 }
+/* «Воздух». В центре внимания — ближайшее занятие. */
+.library-ui .practice-today {
+  background:linear-gradient(112deg,var(--library-paper) 38%,color-mix(in srgb,var(--accent) 10%,var(--library-paper)));
+}
+.library-ui .practice-today .practice-heading { margin-bottom:12px; }
+.practice-today .today {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px clamp(12px,3cqi,26px);
+}
+.practice-today .today-ring { --rs:clamp(74px,24cqi,108px); --kt:var(--accent); --rw:8; }
+.practice-today .today-ring .bignum {
+  color:var(--accent); font:650 min(2.2rem,calc(var(--rs) * 1.1 / max(3,var(--digits))))/1 var(--f-body); font-variant-numeric:tabular-nums;
+}
+.practice-today .today .split {
+  display:grid; gap:4px; min-width:0; color:var(--muted); font:450 1rem/1.35 var(--f-body); flex:1 1 10rem;
+}
+.practice-today .split b { color:var(--ink); font-weight:600; }
+.practice-today .split strong { font-size:1.35rem; letter-spacing:-.02em; color:var(--accent); }
+.practice-today .eta { display:flex; align-items:center; gap:6px; font-size:.9375rem; color:var(--accent); font-weight:550; }
+.practice-today .eta svg { flex:none; }
+.practice-today .practice-forecast { display:flex; flex-wrap:wrap; gap:4px 20px; justify-content:space-between; }
+.practice-today .today-action { justify-items:center; }
+.today-art { display:none; position:relative; width:184px; height:92px; color:var(--accent); }
+.today-art i {
+  position:absolute; inset:12px 0 auto; margin:auto; width:58px; height:72px; border-radius:12px;
+  background:color-mix(in srgb,var(--accent) 25%,var(--library-paper)); transform:translateX(-22px) rotate(-23deg);
+  box-shadow:0 6px 12px color-mix(in srgb,var(--accent) 15%,transparent);
+}
+.today-art i:nth-child(2) { transform:translateX(21px) rotate(21deg); background:color-mix(in srgb,var(--accent) 54%,var(--library-paper)); }
+.today-art i:nth-child(3) { display:grid; place-items:center; background:var(--library-paper); transform:translateY(-5px) rotate(-4deg); }
+.today-art > svg { position:absolute; width:100%; inset:0; }
+@container practice (min-width:42rem) {
+  .practice-today .today-art { display:block; }
+  .practice-today .today-action { margin-top:-40px; }
+}
+@container practice (max-width:18rem) {
+  .practice-today .today .split { flex-basis:8rem; font-size:.9375rem; }
+}
+.practice-today:has(#start-review:disabled) .today { display:block; }
+@container practice (max-width:41.999rem) {
+  .practice-today .today-action:has(#start-review:disabled) { display:none; }
+  .practice-today .practice-launch:has(#start-review:disabled) { gap:0; }
+}
+.library-ui .practice-choice .practice-heading {
+  display:flex; align-items:center; gap:10px; font-size:1.25rem; margin-bottom:12px;
+}
+.practice-choice .practice-heading > svg { color:var(--accent); flex:none; }
+@container practice (max-width:15rem) {
+  .library-ui .practice-choice .practice-heading { font-size:min(1.25rem,12cqi); }
+  .practice-choice .practice-heading > svg { display:none; }
+}
+.practice-choice .practice-launch { align-items:start; }
+.practice-choice .practice-launch > div:has(.btn) { align-self:end; }
+.practice-choice .btn { min-height:44px; }
+
+.practice-pair {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));
+  gap:18px; align-items:stretch;
+}
+.practice-pair .practice-choice { display:flex; flex-direction:column; margin:0; }
+.practice-pair .practice-launch { flex:1; align-content:space-between; }
+.practice-choice .practice-launch, .practice-branch { font-size:1rem; line-height:1.4; }
+.practice-topics { font-weight:600; }
+.practice-choice .practice-launch p, .practice-branch label > span, .practice-field .filter-choice { overflow-wrap:anywhere; }
+.practice-choice [data-practice-setup] { display:inline-flex; justify-content:center; align-items:center; gap:8px; }
+.practice-branch label:has(:disabled) { cursor:default; }
+.practice-branch:has(input:checked) + .practice-branch:has(input:checked) { margin-top:2px; }
+.library-ui .practice-choice .btn.practice-quick { color:var(--accent); background:var(--library-selection); }
+dialog.lib-window.practice-picker { inline-size:min(540px,100% - 32px); }
+.practice-picker .lib-scroll-body { padding-inline:14px; margin-bottom:0; }
+.practice-branch {
+  display:grid; grid-template-columns:44px minmax(0,1fr); align-items:center;
+  padding-inline-start:calc(var(--level,0) * min(4cqi,20px)); border-radius:14px;
+}
+.practice-branch:has(input:checked:not(:disabled)) { background:var(--library-selection); color:var(--accent); }
+.practice-branch label {
+  grid-column:2; display:flex; align-items:center; gap:10px; min-height:44px;
+  padding-inline-end:12px; cursor:pointer;
+}
+.practice-branch input { width:18px; height:18px; margin:0; flex:none; accent-color:var(--accent); }
+.practice-branch small { margin-inline-start:auto; flex:none; white-space:nowrap; }
+.practice-picker small, .practice-picker [data-unavailable] { color:var(--muted); font-size:.875rem; }
+.practice-field { margin:18px 0; }
+.practice-field h3 { font:600 1rem/1.35 var(--f-body); margin:0 0 8px; }
+.practice-field [data-picker-tags] { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+.practice-field .switcher { box-sizing:border-box; width:100%; }
+.practice-field .switcher > button, .practice-field .filter-choice { min-height:44px; font-size:.9375rem; }
+.practice-field .switcher > button { padding-inline:5px; }
+.practice-field .switcher:has([data-field="order"]) > button { flex:1 1 0; }
+.practice-picker footer {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px; flex:none;
+  padding:12px 20px max(16px,env(safe-area-inset-bottom)); box-shadow:0 -4px 18px rgb(0 0 0 / .05);
+}
+.practice-picker footer span { flex:1 1 10rem; font-size:.875rem; color:var(--muted); }
+.practice-picker footer .btn { flex:1 1 auto; min-height:44px; }
+@container lib-window (max-width:15rem) {
+  .practice-branch { padding-inline-start:calc(var(--level,0) * 6px); }
+  .practice-branch label { gap:8px; padding:6px; }
+  .practice-branch label > span { min-width:0; }
+}
+@container lib-window (max-width:22rem) {
+  .practice-field .switcher:has([data-field="order"]) { display:grid; }
+}
+@media (max-width:680px) {
+  .practice-picker .practice-field { margin:10px 0; }
+  .practice-picker footer { padding-block-start:8px; }
+  dialog.lib-window.practice-picker {
+    margin:auto auto 0; inline-size:100%; max-block-size:94dvh;
+    border-end-start-radius:0; border-end-end-radius:0;
+  }
+}
+
+@media (max-height:28rem), (max-width:22rem) {
+  .practice-picker footer span { line-height:1.25; }
+  .practice-picker .lib-scroll-body { scroll-padding-bottom:16px; }
+}
+@media (max-height:28rem) {
+  dialog.lib-window.practice-picker { overflow:auto; display:block; }
+  dialog.lib-window.practice-picker:not([open]) { display:none; }
+  .practice-picker .lib-scroll-body { overflow:visible; }
+}
+
 .practice-progress { display:flex; gap:10px; align-items:center; flex:1; min-inline-size:0; }
 .practice-progress .track { flex:1; block-size:7px; background:var(--line); border-radius:var(--rad-pill); overflow:hidden; }
 .practice-progress .track i { display:block; block-size:100%; inline-size:var(--w); background:var(--accent); border-radius:inherit; }
@@ -5214,6 +5331,20 @@ body.in-session:has(.practice-deck) .top > #streak { display:none; }
 .schedule-summary { display: grid; gap: .25rem; padding: .75rem 1rem; border-inline-start: 3px solid var(--accent); background: var(--surface); border-radius: var(--library-control-radius); }
 .schedule-summary b { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 
+.answer-options, .answer-options .answer-field { margin-block:8px; }
+.answer-options > summary.disclosure.compact { font-size:.875rem; }
+.answer-check {
+  display:flex; align-items:flex-start; gap:8px; font:400 .875rem/1.45 var(--f-body);
+  overflow-wrap:anywhere; color:var(--muted);
+}
+.answer-check input { flex:none; font:inherit; width:1.1em; height:1.1em; margin:.175em 0 0; accent-color:var(--accent); }
+.answer-field > label {
+  font:550 .875rem/1.4 var(--f-body); text-transform:none; letter-spacing:normal; color:var(--ink);
+}
+.answer-field :is(input,textarea) { min-height:0; font:400 1rem/1.45 var(--f-body); color:var(--ink); }
+.answer-field .hint { font:400 var(--library-caption-size)/1.45 var(--f-body); color:var(--muted); }
+
+.settings-stack .switcher > button { font-size:.875rem; }
 .library-ui .settings-stack { max-inline-size: 52rem; gap: 1rem; overflow-wrap: anywhere; }
 
 .library-ui .settings-stack > .panel { min-inline-size: 0; padding: clamp(16px, 3vw, 1.75rem); }
@@ -6351,6 +6482,131 @@ button.editor-note-path:focus-visible { outline:2px solid var(--library-focus); 
   .editor-extras .switcher { flex-direction:column; }
 }
 
+/* «Воздух» · Мой прогресс */
+.insights { font:1rem/1.4 var(--f-body); font-variant-numeric:tabular-nums; }
+.insights :is(.ins-row,.ins-readout,.ins-offer) {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; justify-content:space-between;
+}
+.library-ui .insights .ins-head h3, .insights h4 { margin:0; }
+.insights h4 { font:600 1.125rem/1.3 var(--f-body); letter-spacing:-.02em; }
+.insights .switcher > button { font-size:.875rem; min-block-size:40px; padding-inline:14px; }
+.insights [data-ins-panel] { margin-top:22px; }
+.ins-summary { background:var(--surface); padding:clamp(14px,3cqi,24px); border-radius:var(--rad-2xl); }
+.insights .ins-line { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-size:.9375rem; }
+.ins-line strong { font-size:2.25rem; line-height:1.1; color:var(--accent); letter-spacing:-.04em; }
+.ins-due { margin-inline-start:auto; font-size:.875rem; color:var(--kt); font-weight:600; }
+.ins-meter { display:flex; gap:2px; height:10px; margin-block:12px; border-radius:var(--rad-pill); overflow:hidden; }
+.ins-summary .ins-meter { height:14px; margin-block:16px; }
+.ins-solid { background:var(--accent); }
+.ins-know { background:color-mix(in srgb,var(--accent) 53%,var(--raised)); }
+.ins-learn { background:color-mix(in srgb,var(--hard) 80%,var(--raised)); }
+.ins-new { background:var(--line); }
+.ins-key { display:flex; flex-wrap:wrap; gap:8px 24px; padding:0; margin:0; list-style:none; color:var(--muted); font-size:.875rem; }
+.ins-key li { display:flex; align-items:center; gap:6px; }
+.ins-key i { flex:none; width:10px; height:10px; border-radius:50%; }
+.ins-key b { color:var(--ink); }
+.ins-detail,.insights small,.ins-facts span { color:var(--muted); font-size:.875rem; }
+.ins-detail { margin-top:10px; }
+.ins-facts { margin-block:24px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.ins-facts > div { display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-content:start; }
+.ins-facts svg { grid-row:1/3; align-self:center; color:var(--accent); background:var(--library-selection); width:44px; height:44px; padding:10px; border-radius:50%; }
+.ins-facts > div:first-child svg { color:var(--kt); background:var(--kt-soft); }
+.ins-facts b { font-size:1.5rem; letter-spacing:-.025em; }
+.ins-facts small { grid-column:2; }
+.ins-plots { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; margin-top:24px; }
+.ins-plots > div { display:flex; flex-direction:column; gap:12px; }
+.ins-plots .ins-row { min-height:46px; }
+.ins-bars { position:relative; flex:1; min-height:164px; --step:calc(100% / var(--count)); }
+.ins-bars > div { position:absolute; inset:0; display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); }
+.ins-bars [data-index] { display:flex; flex-direction:column; align-items:center; justify-content:end; gap:6px; color:var(--muted); font-size:.875rem; }
+.ins-bars i { width:56%; max-width:32px; border-radius:var(--rad-l); height:max(var(--floor),calc((100% - 3.5em) * var(--level) / 100)); background:color-mix(in srgb,var(--accent) 35%,var(--raised)); }
+.ins-bars .is-chosen, .ins-bars .is-chosen small { color:var(--accent); font-weight:600; }
+.ins-bars .is-chosen i { background:var(--accent); }
+.ins-bars.ins-long i { width:78%; }
+.ins-long small { min-height:1.4em; font-size:.75rem; white-space:nowrap; }
+.ins-long [data-index]:first-child small { align-self:start; }
+.ins-bars input[type=range] { appearance:none; cursor:pointer; position:absolute; inset:0; width:100%; height:100%; padding:0; margin:0; background:transparent; border:0; }
+.ins-bars input::-webkit-slider-thumb { appearance:none; width:var(--step); height:1px; background:transparent; }
+.ins-bars input::-moz-range-thumb { width:var(--step); height:1px; background:transparent; border:0; }
+.ins-bars input[type=range]:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:var(--rad-m); }
+.ins-readout { padding:10px 12px; border-radius:var(--rad-xl); background:var(--library-selection); color:var(--accent); font-size:.9375rem; }
+.ins-month { display:flex; align-items:center; gap:4px; font-size:.9375rem; }
+.ins-month span { text-transform:capitalize; }
+.ins-month button,.ins-dates button,.ins-note { cursor:pointer; font:inherit; border:0; color:inherit; background:none; padding:0; }
+.ins-month button { flex:none; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; }
+.ins-month button:disabled { opacity:.35; cursor:default; }
+.ins-month button:enabled:hover,.ins-note:hover { background:var(--surface); }
+.ins-dates { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; gap:5px; font-size:.875rem; }
+.ins-dates button, .ins-dates span { display:grid; place-items:center; min-height:32px; border-radius:var(--rad-m); }
+.ins-dates span { color:var(--faint); }
+.ins-dates button { background:var(--surface); }
+.ins-calendar [data-level="1"] { background:var(--library-selection); }
+.ins-calendar [data-level="2"] { background:color-mix(in srgb,var(--accent) 32%,var(--raised)); }
+.ins-calendar [data-level="3"] { background:color-mix(in srgb,var(--accent) 80%,var(--ink)); color:var(--accent-ink); }
+.ins-calendar [data-level="4"] { background:var(--accent); color:var(--accent-ink); font-weight:700; }
+.ins-dates button:is(:hover,[aria-pressed=true]) { outline:2px solid var(--accent); outline-offset:1px; }
+.ins-dates button:focus-visible { outline:3px solid var(--ink); outline-offset:1px; }
+.ins-calendar .ins-readout { margin-top:auto; }
+.ins-scale { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.ins-scale i { width:13px; height:13px; border-radius:var(--rad-xs); }
+.ins-scale i:first-child { margin-left:4px; }
+.ins-scale i:last-child { margin-right:4px; }
+.insights .ins-offer { margin-top:20px; font-size:.9375rem; color:var(--muted); }
+.ins-offer > span { flex:1 1 16rem; }
+.ins-section { padding-block:12px; }
+.ins-section summary { cursor:pointer; list-style:none; }
+.ins-section summary::-webkit-details-marker { display:none; }
+.ins-section summary > span { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center; font-weight:600; margin-bottom:6px; }
+.ins-section summary svg { transform:rotate(-90deg); }
+.ins-section[open] summary svg { transform:none; }
+.ins-section .ins-line strong { font-size:1rem; letter-spacing:0; }
+.ins-section .ins-line { font-size:.875rem; color:var(--muted); }
+.ins-note { display:grid; align-items:center; gap:4px 12px; width:100%; grid-template-columns:minmax(0,1fr) auto auto; text-align:start; padding:14px 8px; border-radius:var(--rad-xl); }
+.ins-note small { display:block; margin-top:3px; }
+.ins-note > span:nth-child(2) { color:var(--kt); font-size:.875rem; }
+.insights .btn.practice-quick { display:inline-flex; gap:6px; justify-content:center; align-items:center; background:var(--library-selection); color:var(--accent); min-height:44px; }
+.insights [data-ins-panel] > p { margin-block:12px; }
+@container practice (max-width:45rem) {
+  .ins-plots { grid-template-columns:minmax(0,1fr); }
+  .ins-facts > div { display:flex; flex-direction:column; }
+  .ins-facts svg { display:none; }
+  .ins-key { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap:8px 12px; }
+  .ins-note { grid-template-columns:minmax(0,1fr) auto; }
+  .ins-note svg { grid-column:2; grid-row:1/3; }
+  .ins-note > span:nth-child(2) { grid-row:2; }
+}
+@container practice (max-width:32rem) {
+  .ins-head .switcher { width:100%; }
+  .insights .switcher > button { padding-inline:8px; }
+  .ins-summary .ins-due { margin-inline-start:0; }
+  .ins-facts { display:flex; flex-direction:column; gap:12px; }
+  .ins-facts > div { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:0 10px; }
+  .ins-facts svg { display:block; grid-row:1; width:36px; height:36px; padding:8px; }
+  .ins-facts b { grid-column:3; grid-row:1; font-size:1.25rem; }
+  .ins-facts small { grid-column:2/-1; }
+  .ins-month { flex:1; justify-content:space-between; }
+  .ins-dates { gap:4px; }
+  .ins-dates button,.ins-dates span { min-height:38px; }
+}
+@container practice (max-width:20rem) {
+  .ins-month { flex-basis:100%; }
+  .insights .switcher > button { padding-inline:5px; }
+  .ins-head .switcher > button { font-size:.8125rem; }
+  .ins-facts > div { gap:0 6px; }
+  .ins-facts svg { width:32px; height:32px; padding:6px; }
+}
+@container practice (max-width:16rem) {
+  .ins-dates, .ins-dates small, .ins-bars small, .ins-bars [data-index] { font-size:min(.875rem,6cqi); }
+  .ins-facts > div { display:flex; gap:2px; align-items:start; }
+  .ins-facts svg { display:none; }
+  .ins-head .switcher > button { flex-basis:100%; }
+  .ins-month { font-size:min(.9375rem,7cqi); }
+}
+@media (forced-colors:active) {
+  .ins-bars i,.ins-meter i,.ins-key i { background:CanvasText; }
+  .ins-bars .is-chosen i { background:Highlight; }
+}
+
 
 
 .del-account{margin-top:14px}
@@ -6511,8 +6767,6 @@ blockquote[data-callout]>:last-child{margin-bottom:0}
 @keyframes ed-saving{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ed-save-busy::before{animation:none}}
 @media (max-width:380px){#ed > .bar button.ed-save,#ed > .bar #ed-cancel{padding-inline:8px;font-size:14px}}
-.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}
-.check input{margin-top:4px}
 .preview{border:1px solid var(--line);border-radius:var(--rad-m);padding:14px 16px;background:var(--raised);min-height:200px;min-width:0;overflow-wrap:anywhere}
 .ed-tools{position:sticky;top:0;z-index:3;min-width:0}
 .ed-tools:has(.editor-more > button[aria-expanded=true]){z-index:12}
@@ -6532,8 +6786,8 @@ body.focus-edit > .app{box-sizing:border-box;padding-top:env(safe-area-inset-top
   #reader > .doc:has(> .editor-head){padding-top:16px}
   .editor-head{display:flex;align-items:center;gap:10px}
   .editor-head .eyebrow{color:var(--ink)!important;font:700 18px/1.25 var(--f-body)!important;letter-spacing:normal!important;text-transform:none!important}
-  #ed .field label,#ed .lbl{font:600 13px/1.3 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-  #ed .field input,#ed .field select,#ed-prev{font:400 16px/1.5 var(--f-body)}
+  #ed .field:not(.answer-field) label,#ed .lbl{font:600 13px/1.3 var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  #ed .field:not(.answer-field) input,#ed .field select,#ed-prev{font:400 16px/1.5 var(--f-body)}
   #ed > .field:has(> .ed-tools){row-gap:8px}
   #ed .tb i{font-family:inherit;font-size:inherit}
 }
@@ -6634,9 +6888,6 @@ img[data-card-media]:not([src]){visibility:hidden}
 .ed-panes.split{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
 .ed-panes.split .preview{position:sticky;top:48px;max-height:calc(100vh - 140px);overflow:auto}
 .field textarea#ed-body{overflow:hidden}
-#ed-exact{margin:8px 0}
-#ed-exact .field{margin:8px 0}
-#ed-exact textarea{min-height:0;font:inherit}
 #md li:has(> input[type=checkbox]:enabled, > p:first-child > input[type=checkbox]:enabled){cursor:pointer}
 #md li :is(a,ul,ol,pre,table){cursor:auto}
 #md li a[href]{cursor:pointer}
@@ -6679,10 +6930,7 @@ img[data-card-media]:not([src]){visibility:hidden}
 .panel{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:20px}
 .panel h3{font:600 17px/1.3 var(--f-display);margin:0 0 4px}
 .panel .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
-.today{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
 .bignum{font:600 54px/1 var(--f-display);color:var(--kt);font-variant-numeric:tabular-nums}
-.today .split{min-width:0;overflow-wrap:anywhere;color:var(--muted);font-size:.875rem;display:flex;flex-direction:column;gap:2px}
-.today .split b{color:var(--ink);font-weight:600}
 .train-plus.locked{opacity:.75}
 .fb-mine{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .fb-item,.fb-hidden-item{border:1px solid var(--line);border-radius:var(--rad-l);padding:10px 12px;margin-top:10px;background:var(--bg);position:relative}
@@ -6710,21 +6958,6 @@ img[data-card-media]:not([src]){visibility:hidden}
 .sec-limits summary.disclosure.compact,.sec-limits .disclosure-meta{font-size:.875rem}
 .sec-limit-children{display:grid;gap:8px;padding-block:4px 8px}
 .sec-limits details:not([open])>.sec-limit-children{display:none}
-/* статистика тренировки */
-.stats .lbl{margin:12px 0 6px}
-.fc{display:flex;align-items:flex-end;gap:2px;height:96px;padding-bottom:18px;position:relative}
-.fc-bar{flex:1;height:100%;display:flex;align-items:flex-end;position:relative;min-width:0}
-.fc-bar i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0;min-height:1px;opacity:.85}
-.fc-bar:first-child i{background:var(--kt, var(--accent));opacity:1}
-.fc-bar:hover i{opacity:1}
-.fc-bar span{position:absolute;top:100%;left:0;margin-top:3px;font-size:11px;color:var(--faint);white-space:nowrap}
-.fc-bar:nth-last-child(-n+2) span{left:auto;right:0}
-.cal{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;overflow-x:auto;padding-bottom:2px}
-.cal i{border-radius:2px;background:var(--line)}
-.cal i.l1{background:color-mix(in srgb,var(--accent) 30%,var(--line))}.cal i.l2{background:color-mix(in srgb,var(--accent) 55%,var(--line))}
-.cal i.l3{background:color-mix(in srgb,var(--accent) 80%,var(--line))}.cal i.l4{background:var(--accent)}
-.hard-list li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.stats .pro{font:600 11px/1 var(--f-body);background:var(--accent-soft);color:var(--accent);border-radius:var(--rad-pill);padding:3px 7px;vertical-align:middle}
 .opts{display:flex;flex-direction:column;gap:14px}
 .opt-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
@@ -6748,16 +6981,6 @@ img[data-card-media]:not([src]){visibility:hidden}
 .g3{background:var(--good-soft);color:var(--good)}
 
 .page-title{font:600 22px/1.2 var(--f-display);margin:4px 2px 2px}
-.prog-row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 180px;gap:14px;align-items:center;padding-block:10px}
-.prog-row .nm{font-weight:500;min-width:0;overflow-wrap:anywhere}
-.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
-.stack i{display:block;height:100%}
-.s-new{background:var(--line-strong)} .s-learn{background:var(--hard)} .s-know{background:var(--accent)} .s-solid{background:var(--kt)}
-.prog-row .nums{font:12px var(--f-mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
-.prog-row .nums .due{display:block;color:var(--kt)}   /* «N к повтору» — второй строкой: в одну строку подпись вылезала за край карточки */
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .notice{padding:12px 14px;border-radius:var(--rad-l);background:var(--hard-soft);color:var(--hard);font-size:14px}
 .stage{position:fixed;inset:0;z-index:38;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:clip}
 .stage-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 35vh max(16px,env(safe-area-inset-left,0px));-webkit-tap-highlight-color:transparent}
@@ -6769,8 +6992,6 @@ img[data-card-media]:not([src]){visibility:hidden}
 .stage > :is(.stage-bar,.stage-reveal){position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 .stage > .stage-bar{left:50%;transform:translateX(-50%);max-width:calc(100% - 14px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
 .stage > .stage-reveal{right:max(12px,env(safe-area-inset-right,0px))}
-#o-order{justify-self:stretch}
-#o-order > button{flex:1 1 min-content;min-inline-size:min-content;overflow-wrap:normal}
 .stage-tip{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:7px 14px;border-radius:var(--rad-2xl);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;pointer-events:none;transition:opacity .4s}
 .stage-tip.gone{opacity:0}
 body.stage-on{overflow:hidden}
@@ -6924,14 +7145,7 @@ details.panel summary:not(.disclosure) span{font:400 14px var(--f-body);color:va
   .mnav .chev{width:18px;height:18px}
   .mnav button:disabled{opacity:.35}
   .mpos{font:12px var(--f-mono);color:var(--faint);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
-  .today{grid-template-columns:auto minmax(0,1fr);gap:14px}
-  @container practice (width < 16rem) {
-    .today{grid-template-columns:minmax(0,1fr)}
-    .today .today-ring{justify-self:center}
-  }
   .grid2{grid-template-columns:1fr}
-  .prog-row{grid-template-columns:1fr auto}
-  .prog-row .stack{grid-column:1/-1;grid-row:2}
   .brand span.long{display:none}
 }
 .modes svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -6957,7 +7171,7 @@ html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 .ctl-gh{border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-m);padding:7px 9px;width:100%;font:inherit}
 .imp-box{margin-top:12px;background:var(--accent-soft);color:var(--ink)}.imp-box.imp-conflict{border:1px solid var(--again)}
 .color-pop:not(.action-list) button{background:var(--c)}
-.track i,.stack i{width:var(--w)}.fc-bar i{height:var(--h)}
+.track i{width:var(--w)}
 
 .peer-block{top:var(--y);height:var(--h)}
 /* ===== Стиль «Игровой» (settings.skin = play → :root[data-skin="play"]; classic — без атрибута). Только токены и оформление, разметка та же. docs/skins.md ===== */
@@ -7846,12 +8060,21 @@ const cardsOfIds = ids => ids.flatMap(id => cardsOf(S.notes.get(id)));
 const LEARNED_DAYS = 30;
 const cardLearn = c => { const s = S.srs.get(c); return s && s.introduced ? Math.min(1, (s.ivl || 0) / LEARNED_DAYS) : 0; };
 function noteLearn(n) { const cs = cardsOf(n); return cs.length ? cs.reduce((a, c) => a + cardLearn(c), 0) / cs.length : 0; }
-/* раздел с подразделами: заметок, карточек, выучено (интервал ≥ 30 дн), ждут сегодня (к повторению и новые на сегодня — как в тренировке) */
+function addNoteProgress(totals, note) {
+  const ids = revokedSpaceForSection(note.section) ? [] : cardsOf(note);
+  totals.cards += ids.length;
+  for (const id of ids) if (cardLearn(id) === 1) totals.learned++;
+  return ids;
+}
+/* раздел с подразделами: заметок, карточек, выучено, ждут сегодня (к повторению и новые на сегодня) */
 function secStats(sid, rq) {
   const sub = subtree(sid), out = { notes: 0, cards: 0, learned: 0, today: 0, pct: 0 };
-  for (const n of S.notes.values()) if (sub.has(n.section)) { out.notes++; for (const c of cardsOf(n)) { out.cards++; const s = S.srs.get(c); if (s?.introduced && s.ivl >= LEARNED_DAYS) out.learned++; } }
+  for (const note of S.notes.values()) if (sub.has(note.section)) {
+    out.notes++;
+    addNoteProgress(out, note);
+  }
   rq = rq || reviewQueue(); for (const c of rq.due.concat(rq.fresh)) { const n = noteOfCard(c); if (n && sub.has(n.section)) out.today++; }
-  out.pct = out.cards ? out.learned / out.cards : 0;
+  out.pct = learnedFraction(out.learned, out.cards);
   return out;
 }
 
@@ -10548,6 +10771,7 @@ const UI_ICONS = {
   larger: '<path d="M2.5 18 8 5l5.5 13m-9-4h7M16 12h6m-3-3v6"/>',
   check: '<path d="M4.5 12.5 10 18l10-12"/>',
   alert: '<path d="m12 3 9 17H3Zm0 6v5m0 3v.2"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5 2.5 2.5 5-5"/>',
   clock: '<path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-9-5v5l3 2"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   alarm: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 1.5M4 5l3-2m10 0 3 2M7 19l-2 2m12-2 2 2"/>',
@@ -11347,6 +11571,454 @@ function ringHtml(p, inner, cls = '') {
   const r = 42, c = 2 * Math.PI * r, v = Math.max(0, Math.min(1, +p || 0));
   return `<div class="pring ${cls}" data-p="${Math.round(v * 100)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="pr-track" cx="50" cy="50" r="${r}"/>${v > 0 ? `<circle class="pr-arc" cx="50" cy="50" r="${r}" stroke-dasharray="${(c * v).toFixed(1)} ${c.toFixed(1)}"/>` : ''}</svg><div class="pr-in">${inner}</div></div>`;
 }
+
+// Главная тренировки «Воздух». Очередь и прогноз рассчитывает приложение.
+function practiceToday({due, fresh, limit, remaining, answered, minutes, ahead, hasCards, help = ['', ''], notice = '', extra = ''}) {
+  const count = due + fresh;
+  const complete = !count && hasCards;
+  const label = tt(count ? 'tr.start' : complete ? 'tr.done' : 'tr.no.material');
+  const progress = answered ? answered / (answered + count) : 0;
+  const ring = ringHtml(progress, `<b class="bignum" style="--digits:${String(count).length}">${count}</b>`, 'today-ring');
+  return `<section class="panel practice-sheet practice-today" aria-labelledby="train-choice">
+    <h3 class="practice-heading" id="train-choice" tabindex="-1">${tt('tr.today')}${help[0]}</h3>${help[1]}
+    ${notice ? `<p id="study-session-notice" class="sub" role="status" tabindex="-1">${esc(notice)}</p>` : ''}
+    <div class="practice-launch">
+      <div class="today">
+        ${count ? ring : ''}
+        <div class="split">
+          ${count ? `<span>${tt('tr.due', {n:due})}</span>
+            <span>${tt('tr.fresh', {n:fresh, of:limit})}</span>
+            <span class="eta" id="eta">${uiIcon('clock',16)}${tt('tr.eta', {n:minutes})}</span>`
+            : `<strong>${label}</strong>`}
+        </div>
+      </div>
+      <div class="today-action">
+        <div class="today-art" aria-hidden="true">
+          <i></i><i></i><i>${uiIcon(complete ? 'check' : 'cards',36)}</i>
+          <svg viewBox="0 0 200 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+            <path d="M22 51q9 0 9-10 0 10 9 10-9 0-9 10 0-10-9-10ZM164 22h12m-6-6v12"/>
+            <circle cx="181" cy="59" r="3"/><circle cx="46" cy="20" r="2"/>
+          </svg>
+        </div>
+        <button type="button" class="btn primary big" id="start-review" ${count ? '' : 'disabled hidden'}>${label}</button>
+      </div>
+    </div>
+    <div class="practice-forecast"><span id="ahead">${tt('tr.ahead', ahead)}</span>
+      ${remaining ? `<span>${tt('tr.fresh.total', {n:remaining})}</span>` : ''}</div>
+    ${extra}
+  </section>`;
+}
+
+function practicePlan({date, nextStep, summary, count, badge = '', extra = ''}) {
+  return `<section class="panel practice-sheet practice-choice" aria-labelledby="study-panel-title">
+    <h3 class="practice-heading" id="study-panel-title">${uiIcon('calendar',22)}${tt('study.open')}</h3>
+    <div class="practice-launch">
+      <div>${date ? `<p>${tt('study.heading', {date})}</p>
+        ${nextStep ? `<p>${esc(nextStep)}</p>` : ''}
+        <p class="hint" id="study-summary">${esc(summary)}</p>` : `<p class="hint">${tt('study.intro')}</p>`}</div>
+      <div>
+        ${count ? `<button class="btn primary big" type="button" id="study-start">${tt('study.start', {n:count})}</button>` : ''}
+        <button class="btn" type="button" id="study-plan-open">${tt(date ? 'study.edit' : 'study.create')}${badge}</button>
+      </div>
+    </div>${extra}
+  </section>`;
+}
+
+const learnedFraction = (learned, cards) => cards ? learned / cards : 0;
+
+// «Мой прогресс». Состояние вида принадлежит вызывающему экрану, данные — снимок одной сборки.
+function practiceInsights({rows, stats, offerPro = false, view = {}, learnedHint = '', onStart, onOpen, onPro}) {
+  const box = document.createElement('section');
+  box.className = 'panel practice-sheet insights';
+  box.setAttribute('aria-labelledby', 'practice-progress-title');
+  const tabs = [['overview',tt('ins.overview')],['sections',tt('ins.sections')]];
+  if (stats) tabs.push(['hard',tt('ins.hard')]);
+  const stages = [['solid',tt('pr.l.solid')],['know',tt('pr.l.know')],['learn',tt('pr.l.learn')],['new',tt('pr.l.new')]];
+  const totals = {cards:0,learned:0,solid:0,know:0,learn:0,new:0,due:0};
+  for (const row of rows) for (const key of Object.keys(totals)) totals[key] += row[key];
+  const total = totals.cards;
+  const legend = row => `<ul class="ins-key">${stages.map(([k,label]) =>
+    `<li><i class="ins-${k}"></i>${label} <b>${row[k]}</b></li>`).join('')}</ul>`;
+  function distribution(row, summary) {
+    const total = row.cards;
+    const percent = Math.round(100 * learnedFraction(row.learned, total));
+    return `<div class="ins-line"><strong>${percent}%</strong>
+      <span>${tt('ins.mastered',{n:row.learned,total})}</span>
+      ${row.due ? `<span class="ins-due">${tt('pr.due',{n:row.due})}</span>` : ''}</div>
+      <div class="ins-meter" aria-hidden="true">${stages.map(([k]) => row[k]
+        ? `<i class="ins-${k}" style="flex:${row[k]}"></i>` : '').join('')}</div>
+      ${summary ? legend(row) : ''}`;
+  }
+  function overview() {
+    const [button,hint] = help([learnedHint, tt('pr.help')].filter(Boolean).join('. '));
+    return `${total ?
+      `<div class="ins-summary">${distribution(totals,true)}
+        <div class="ins-detail">${tt('ins.started',{n:total-totals.new,total})} ${button}</div>${hint}</div>`
+      : `<p class="hint">${tt('pr.none')}</p>`}
+      ${stats ? practiceTrend(stats) : offerPro ? `<div class="ins-offer"><span>${proMark('Pro')} ${tt('ins.teaser')}</span>
+        <button type="button" class="btn" id="stats-pro">${tt('st.more')}</button></div>` : ''}`;
+  }
+  function sections() {
+    return rows.map(row => {
+      const id = row.id ?? row.path;
+      const key = esc(id).replaceAll('"','&quot;'), group = row.branch || row;
+      return `<details class="ins-section" data-ins-section="${key}"${view.expanded?.includes(id) ? ' open' : ''}>
+      <summary><span><span>${esc(row.path)}</span> ${uiIcon('expand',16)}</span>${distribution(group,false)}</summary>
+      ${legend(group)}${learnedHint ? `<p class="hint">${esc(learnedHint)}</p>` : ''}</details>`;
+    }).join('') || `<p class="hint">${tt('pr.none')}</p>`;
+  }
+  function difficult() {
+    const available = stats.hard.filter(item => item.available);
+    return `<div class="ins-row"><h4 id="train-hard-title" tabindex="-1">${tt('ins.hardTitle')}</h4>
+      ${available.length ? `<button type="button" class="btn practice-quick" data-ins-start>
+        ${uiIcon('play',18)}${tt('tr.free.start',{n:available.length})}</button>` : ''}</div>
+      ${available.length ? `<p class="hint">${tt('tr.free.schedule')}</p>` :
+        `<p class="hint">${tt(stats.hard.length ? 'ins.noStart' : 'ins.none')}</p>`}
+      ${stats.hard.map((item,i) => `<button class="ins-note" type="button" data-ins-note="${i}">
+        <span><b>${esc(item.title)}</b><small>${esc(item.path)}</small></span>
+        <span>${item.lapses ? tt('ins.mistakes',{n:item.lapses}) : tt('ins.difficult')}</span>${uiIcon('next',18)}</button>`).join('')}`;
+  }
+  box.innerHTML = `<div class="ins-row ins-head">
+      <h3 class="practice-heading" id="practice-progress-title" tabindex="-1">${tt('ins.title')}</h3>
+      <div class="switcher" role="group" aria-label="${tt('ins.title')}">${tabs.map(([key,label]) =>
+        `<button type="button" data-ins-tab="${key}">${label}</button>`).join('')}</div></div>
+    <div data-ins-panel></div>`;
+  const panel = box.querySelector('[data-ins-panel]');
+  const choices = box.querySelectorAll('[data-ins-tab]');
+  function select(key) {
+    view.tab = key;
+    for (const b of choices) b.setAttribute('aria-pressed',String(b.dataset.insTab === key));
+    panel.innerHTML = key === 'overview' ? overview() : key === 'sections' ? sections() : difficult();
+    if (key === 'overview' && stats) wirePracticeTrend(panel,stats,view);
+    panel.querySelectorAll('[data-ins-section]').forEach(section => {
+      section.ontoggle = () => {
+        if (section.isConnected) view.expanded = [...panel.querySelectorAll('[data-ins-section][open]')].map(el => el.dataset.insSection);
+      };
+    });
+    panel.querySelector('#stats-pro')?.addEventListener('click',onPro);
+    panel.querySelector('[data-ins-start]')?.addEventListener('click',() =>
+      onStart(stats.hard.filter(item => item.available).map(item => item.id)));
+    panel.querySelectorAll('[data-ins-note]').forEach(b => {
+      const item = stats.hard[Number(b.dataset.insNote)];
+      b.dataset.trainingCard = item.id;
+      b.dataset.open = item.noteId;
+      b.onclick = () => onOpen(b);
+    });
+  }
+  for (const b of choices) b.onclick = () => { if (view.tab !== b.dataset.insTab) select(b.dataset.insTab); };
+  select(tabs.some(([key]) => key === view.tab) ? view.tab : 'overview');
+  return box;
+}
+
+const PRACTICE_RECALL_MIN = 10;
+function practiceRecall({rn,recall}) {
+  if (rn >= PRACTICE_RECALL_MIN) return {value:recall+'%',sample:''};
+  return {value:'—',sample:tt('ins.sample',{n:rn,min:PRACTICE_RECALL_MIN})};
+}
+
+function practiceTrend({rn,recall,n30,streak}) {
+  const [button,hint] = help(tt('ins.recallHelp',{min:PRACTICE_RECALL_MIN}));
+  const {value,sample} = practiceRecall({rn,recall});
+  return `<div class="ins-facts">
+      <div>${uiIcon('streak',24)}<b>${streak} ${tt('streak.days',{n:streak})}</b><span>${tt('st.streak')}</span></div>
+      <div>${uiIcon('cards',24)}<b>${n30}</b><span>${tt('st.n30')}</span></div>
+      <div>${uiIcon('check',24)}<b>${value}</b><span>${tt('ins.youKnow')} ${button}</span>
+        ${sample ? `<small>${sample}</small>` : ''}</div>
+    </div>${hint}
+    <div class="ins-plots">
+      <div class="ins-chart">
+        <div class="ins-row"><h4>${tt('ins.forecast')}</h4>
+          <div class="switcher" role="group" aria-label="${tt('ins.period')}">
+            ${[7,30].map(n => `<button type="button" data-ins-days="${n}">${tt('ins.span',{n})}</button>`).join('')}
+          </div></div>
+        <div class="ins-bars"><div aria-hidden="true"></div>
+          <input type="range" min="0" step="1" aria-label="${tt('ins.forecast')}"></div>
+        <div class="ins-readout" data-ins-due></div>
+        <small>${tt('ins.overdue')}</small>
+      </div>
+      <div class="ins-calendar">
+        <div class="ins-row"><h4>${tt('ins.calendar')}</h4>
+          <div class="ins-month"><button type="button" data-shift="-1" aria-label="${tt('ins.prev')}">${uiIcon('back',18)}</button>
+          <span></span><button type="button" data-shift="1" aria-label="${tt('ins.next')}">${uiIcon('next',18)}</button></div>
+        </div>
+        <div class="ins-dates" role="group" aria-label="${tt('st.cal.label')}"></div>
+        <div class="ins-readout" data-ins-answers role="status"></div>
+        <small class="ins-scale" aria-hidden="true">${tt('ins.less')}
+          <i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i>${tt('ins.more')}</small>
+      </div>
+    </div>`;
+}
+
+// Даты приходят как местные календарные дни YYYY-MM-DD. Арифметика без перехода на летнее время.
+function wirePracticeTrend(root,{ahead,days},view) {
+  const today = ahead[0].d, week = tt('date.weekdays').split(' ');
+  const date = d => new Date(d+'T00:00:00Z');
+  const iso = d => d.toISOString().slice(0,10);
+  const dayIndex = d => (date(d).getUTCDay()+6)%7;
+  const offset = (d,n) => iso(new Date(+date(d)+86400000*n));
+  const format = (d,opts) => date(d).toLocaleDateString('ru-RU',{timeZone:'UTC',...opts});
+  const short = d => format(d,{day:'numeric', month:'long'});
+  const label = d => d === today ? tt('ins.today')+', '+short(d) : short(d);
+  const bars = root.querySelector('.ins-bars > div'), slider = root.querySelector('.ins-bars input');
+  const periods = root.querySelectorAll('[data-ins-days]');
+  function pick(i) {
+    view.forecast = ahead[i].d;
+    slider.value = i;
+    for (const bar of bars.children) bar.classList.toggle('is-chosen',Number(bar.dataset.index) === i);
+    const count = tt('st.due.count',{n:ahead[i].n});
+    slider.setAttribute('aria-valuetext',label(view.forecast)+', '+count);
+    root.querySelector('[data-ins-due]').innerHTML = `<span>${label(view.forecast)}</span><b>${count}</b>`;
+  }
+  function period(n) {
+    view.period = n;
+    for (const b of periods) b.setAttribute('aria-pressed',String(Number(b.dataset.insDays) === n));
+    const data = ahead.slice(0,n), high = Math.max(1,...data.map(x => x.n));
+    slider.max = data.length-1;
+    bars.parentNode.style.setProperty('--count',data.length);
+    bars.parentNode.classList.toggle('ins-long',n === 30);
+    bars.innerHTML = data.map(({d,n:count},i) => `<div data-index="${i}">
+      <span>${n === 7 ? count : ''}</span>
+      <i style="--level:${100*count/high};--floor:${count ? 6 : 2}px"></i>
+      <small>${n === 7 ? week[dayIndex(d)] : i%7 ? '' : d.slice(-2)}</small></div>`).join('');
+    pick(Math.max(0,data.findIndex(x => x.d === view.forecast)));
+  }
+  slider.oninput = () => pick(slider.valueAsNumber);
+  for (const b of periods) b.onclick = () => period(Number(b.dataset.insDays));
+  period(view.period === 30 ? 30 : 7);
+
+  const first = offset(today,-(17*7+dayIndex(today)));
+  const grid = root.querySelector('.ins-dates'), nav = root.querySelectorAll('[data-shift]');
+  function choose(d,focus) {
+    if (d < first || d > today) return;
+    view.day = d;
+    const month = d.slice(0,7), start = month+'-01';
+    const monthName = format(d,{month:'long'})+' '+d.slice(0,4);
+    root.querySelector('.ins-month span').textContent = monthName;
+    nav[0].disabled = month === first.slice(0,7);
+    nav[1].disabled = month === today.slice(0,7);
+    const cells = week.map(w => `<small aria-hidden="true">${w}</small>`);
+    for (let j=0; j<dayIndex(start); j++) cells.push('<span></span>');
+    for (let x=start; x.slice(0,7) === month; x=offset(x,1)) {
+      const n = days[x]?.n || 0, number = Number(x.slice(-2));
+      cells.push(x < first || x > today ? `<span>${number}</span>` :
+        `<button type="button" data-day="${x}" tabindex="${x === d ? 0 : -1}" aria-pressed="${x === d}"
+          aria-label="${label(x)}, ${tt('st.answers',{n})}" data-level="${!n ? 0 : n < 10 ? 1 : n < 25 ? 2 : n < 50 ? 3 : 4}">${number}</button>`);
+    }
+    grid.innerHTML = cells.join('');
+    root.querySelector('[data-ins-answers]').innerHTML = `<span>${label(d)}</span><b>${tt('st.answers',{n:days[d]?.n || 0})}</b>`;
+    if (focus) grid.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  }
+  grid.onclick = e => { if (e.target.dataset.day) choose(e.target.dataset.day,true); };
+  grid.onkeydown = e => {
+    const delta = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+    if (delta) { e.preventDefault(); choose(offset(view.day,delta),true); }
+  };
+  for (const b of nav) b.onclick = () => {
+    const month = date(view.day.slice(0,7)+'-01');
+    month.setUTCMonth(month.getUTCMonth()+Number(b.dataset.shift));
+    const d = iso(month);
+    choose(d < first ? first : d,false);
+    if (b.disabled) grid.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  };
+  choose(view.day >= first && view.day <= today ? view.day : today,false);
+}
+
+function practiceOrders() {
+  return {seq:tt('tr.order.seq'), shuffle:tt('tr.order.shuffle'), weak:tt('tr.order.weak')};
+}
+
+// Карточка использует сохранённый выбор. Подсчёт карточек остаётся у приложения.
+function practiceFree({selection, pool, removed = false, help = ['', '']}) {
+  const {sections, tags, order, limit} = selection;
+  const count = limit ? Math.min(pool, limit) : pool;
+  const titles = sections.length ? sections : [tt('chips.tree')];
+  const topics = titles.slice(0, 2).join(', ') + (titles.length > 2 ? ' +' + (titles.length - 2) : '');
+  const labels = tags.map(tag => '#' + tag);
+  return `<section class="panel practice-sheet practice-choice" aria-labelledby="practice-free-title">
+    <h3 class="practice-heading" id="practice-free-title">${uiIcon('cards',22)}${tt('tr.free')}${help[0]}</h3>${help[1]}
+    <div class="practice-launch">
+      <div>
+        ${removed && !sections.length ? '' : `<p class="practice-topics">${esc(topics)}</p>`}
+        <p class="hint">${esc([...labels, practiceOrders()[order]].join(' · '))}</p>
+        ${removed ? `<p id="train-filter-removed" role="status">${tt('tr.filter.removed')}</p>` : ''}
+        ${!pool && !removed ? `<p role="status">${tt(tags.length ? 'tr.tags.empty' : 'tr.no.material')}</p>` : ''}
+        <p class="hint">${tt('tr.free.schedule')}</p>
+      </div>
+      <div>
+        <button class="btn practice-quick" type="button" id="start-free" ${!count || removed ? 'disabled' : ''}>${tt('tr.free.start',{n:count})}</button>
+        <button class="btn" type="button" data-practice-setup aria-haspopup="dialog">${uiIcon('settings',18)}${tt('tr.setup')}</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+// Пустой массив в сохранённых настройках означает «Все». В черновике допускается пустой выбор.
+function practicePicker({sections, selection, measure, apply, validate, removed = false}) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'lib-window lib-scroll-frame library-ui practice-picker';
+  dialog.setAttribute('aria-labelledby','practice-picker-title');
+  const chosen = new Set(selection.sections);
+  const draft = {...selection, sections:sections.filter(item => chosen.has(item.id)
+    && !item.ancestors.some(id => chosen.has(id))).map(item => item.id), tags:[...selection.tags]};
+  let all = !removed && !draft.sections.length;
+  const collapsed = new Set();
+  const options = (field, title, values) => `<div class="practice-field">
+    <h3>${title}</h3><div class="switcher" role="group" aria-label="${title}">
+      ${values.map(([value, name]) => `<button type="button" data-field="${field}" value="${value}"
+        aria-pressed="${value === draft[field]}">${name}</button>`).join('')}
+    </div></div>`;
+  dialog.innerHTML = libraryWindowHead({titleId:'practice-picker-title', title:tt('tr.free'), search:true}) + `
+    <div class="lib-scroll-body">
+      ${removed ? `<p data-unavailable>${tt('tr.filter.confirm')}</p>` : ''}
+      <div data-branches role="group" aria-label="${tt('rail.label')}"></div>
+      <div class="practice-field" data-tag-group>
+        <h3>${tt('tags.title')}</h3><div data-picker-tags></div>
+        <small>${tt('tr.tags.any')}</small>
+      </div>
+      ${options('order',tt('tr.order'),Object.entries(practiceOrders()))}
+      ${options('limit',tt('tr.limit'),[5,10,15,25,0].map(n => [n,n || tt('chips.all')]))}
+    </div>
+    <footer><span role="status"></span><button type="button" class="btn primary" data-apply>${tt('tr.apply')}</button></footer>`;
+  const find = selector => dialog.querySelector(selector);
+  const search = find('input[type=search]');
+  const tree = find('[data-branches]');
+  const save = find('[data-apply]');
+  const body = find('.lib-scroll-body');
+  const tagGroup = find('[data-tag-group]');
+  const tagList = find('[data-picker-tags]');
+  const status = find('footer [role=status]');
+  let branchMarkup, tagMarkup;
+  let parents = new Set(sections.flatMap(item => item.ancestors));
+  const attr = value => esc(value).replaceAll('"','&quot;');
+  function branches() {
+    const query = search.value.trim().toLocaleLowerCase('ru');
+    const rows = sections.map((item, index) => {
+      const {id,title,ancestors,count,path} = item;
+      if (query ? !path.toLocaleLowerCase('ru').includes(query) : ancestors.some(parent => collapsed.has(parent))) return '';
+      const nested = !query && parents.has(id);
+      const depth = query ? 0 : Math.min(ancestors.length, 4);
+      return `<div class="practice-branch" style="--level:${depth}">
+        ${nested ? `<button class="lib-tool" type="button" data-branch="${index}" value="${attr(id)}" aria-expanded="${!collapsed.has(id)}"
+          aria-label="${attr(title)}">${uiIcon(collapsed.has(id) ? 'next' : 'expand',18)}</button>` : ''}
+        <label><input type="checkbox" data-section="${index}" value="${attr(id)}">
+          <span>${esc(query ? path : title)}</span><small>${count}</small></label>
+      </div>`;
+    }).join('');
+    const markup = (query ? '' : `<div class="practice-branch"><label><input type="checkbox" data-all><span>${tt('chips.tree')}</span></label></div>`) +
+      (rows || `<p class="hint">${tt('pick.none')}</p>`);
+    if (branchMarkup !== markup) {
+      branchMarkup = markup;
+      tree.innerHTML = markup;
+    }
+    reflectSelection();
+  }
+  function reflectSelection() {
+    const selectAll = find('[data-all]');
+    if (selectAll) selectAll.checked = all;
+    for (const box of tree.querySelectorAll('[data-section]')) {
+      const item = sections[box.dataset.section];
+      box.disabled = item.ancestors.some(id => draft.sections.includes(id));
+      box.checked = box.disabled || draft.sections.includes(item.id);
+    }
+  }
+  function refresh() {
+    const empty = !all && !draft.sections.length;
+    const {pool, tags} = empty ? {pool:0,tags:[]} : measure(draft);
+    const available = new Set([...draft.tags, ...tags]);
+    tagGroup.hidden = !available.size;
+    const markup = [...available].sort((a,b) => a.localeCompare(b,'ru')).map(tag =>
+      `<button type="button" class="filter-choice" data-picker-tag="${attr(tag)}" aria-pressed="${draft.tags.includes(tag)}">#${esc(tag)}</button>`).join('');
+    if (tagMarkup !== markup) {
+      tagMarkup = markup;
+      tagList.innerHTML = markup;
+    }
+    const selected = draft.limit ? Math.min(draft.limit, pool) : pool;
+    const message = empty ? tt('study.pick.sections') :
+      pool ? tt('tr.pool.count',{n:pool, selected}) : tt(draft.tags.length ? 'tr.tags.empty' : 'tr.no.material');
+    if (status.textContent !== message) status.textContent = message;
+    save.disabled = !selected;
+  }
+  dialog.updateSections = next => {
+    const active = dialog.contains(document.activeElement) ? document.activeElement : null;
+    const scroll = body.scrollTop, outerScroll = dialog.scrollTop;
+    const available = new Set(next.map(item => item.id));
+    const remaining = draft.sections.filter(id => available.has(id));
+    const lost = remaining.length !== draft.sections.length;
+    sections = next;
+    parents = new Set(sections.flatMap(item => item.ancestors));
+    draft.sections = remaining;
+    if (lost && !find('[data-unavailable]')) {
+      const warning = document.createElement('p');
+      warning.textContent = tt('tr.filter.confirm');
+      warning.setAttribute('data-unavailable','');
+      tree.before(warning);
+    }
+    branches();
+    refresh();
+    if (dialog.open && active && (active.disabled || !active.isConnected)) {
+      let target;
+      if (active.hasAttribute('data-picker-tag')) target = find(`[data-picker-tag="${CSS.escape(active.dataset.pickerTag)}"]`);
+      else if (active.matches('[data-branch], [data-section]')) {
+        const role = active.hasAttribute('data-branch') ? 'data-branch' : 'data-section';
+        target = find(`[${role}][value="${CSS.escape(active.value)}"]`);
+      } else if (active.hasAttribute('data-all')) target = find('[data-all]');
+      // Удалённый элемент больше нельзя сфокусировать. Кнопка закрытия
+      // возвращает управление диалогу, не открывая клавиатуру на телефоне.
+      (target && !target.disabled ? target : find('[data-window-close]')).focus({preventScroll:true});
+    }
+    body.scrollTop = scroll;
+    dialog.scrollTop = outerScroll;
+  };
+  search.oninput = branches;
+  tree.onchange = event => {
+    const box = event.target;
+    all = box.hasAttribute('data-all') && box.checked;
+    if (box.hasAttribute('data-all')) draft.sections = [];
+    else {
+      const item = sections[box.dataset.section];
+      if (box.checked) {
+        const descendants = new Set(sections.filter(row => row.ancestors.includes(item.id)).map(row => row.id));
+        draft.sections = draft.sections.filter(id => !descendants.has(id)).concat(item.id);
+      } else draft.sections = draft.sections.filter(id => id !== item.id);
+    }
+    reflectSelection();
+    refresh();
+  };
+  dialog.onclick = event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const {branch,field,pickerTag} = button.dataset;
+    if (branch !== undefined) {
+      const {id} = sections[branch];
+      if (collapsed.has(id)) collapsed.delete(id); else collapsed.add(id);
+      branches();
+      find(`[data-branch="${branch}"]`).focus({preventScroll:true});
+    } else if (pickerTag !== undefined) {
+      draft.tags = draft.tags.includes(pickerTag) ? draft.tags.filter(tag => tag !== pickerTag) : [...draft.tags,pickerTag];
+      refresh();
+      (find(`[data-picker-tag="${CSS.escape(pickerTag)}"]`) || search).focus({preventScroll:true});
+    } else if (field) {
+      draft[field] = field === 'limit' ? Number(button.value) : button.value;
+      for (const option of button.parentElement.children) option.setAttribute('aria-pressed',String(option === button));
+      refresh();
+    } else if (button === save) {
+      if (validate && !validate(draft)) return;
+      dialog.close();
+      apply(draft);
+    } else if (button.hasAttribute('data-window-close')) dialog.close();
+  };
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.isComposing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    dialog.close();
+  });
+  dialog.onclose = () => dialog.remove();
+  branches();
+  refresh();
+  return dialog;
+}
+
 
 function trainingShortcut(total, answered, minutes) {
   const count = `<b aria-hidden="true">${esc(total)}</b>`;
@@ -13435,6 +14107,7 @@ function sessionClass() { document.body.classList.toggle('in-session', S.mode ==
 function setMode(m, settingsCategory) {
   if (S.mode === 'train' && m !== 'train') {
     practiceActionMenu?.dialog.close('cancel');
+    practicePickerDialog?.close();
     if (S.tagEdit?.ctx === 'train') S.tagEdit = null;
   }
   if (m !== 'lib' && S.secSheet) closeSecSheet(false);
@@ -25296,18 +25969,18 @@ function renderEditor(box) {
         ? `<textarea class="note-heading" id="ed-title" rows="1" enterkeyhint="next"${E.live ? ' required' : ''}>${esc(d.title)}</textarea>`
         : `<input id="ed-title"${E.live ? ' required' : ''} value="${esc(d.title)}">`}</div>
       <div data-editor-tags></div>
-      <label class="check" id="ed-ref-wrap" hidden><input type="checkbox" id="ed-ref" ${d.ref ? 'checked' : ''}><span>${tt('ed.ref')}</span></label>
-      <details id="ed-exact" hidden ${E.exactOpen ? 'open' : ''}>
+      <label class="answer-check" id="ed-ref-wrap" hidden><input type="checkbox" id="ed-ref" ${d.ref ? 'checked' : ''}><span>${tt('ed.ref')}</span></label>
+      <details class="answer-options" id="ed-exact" hidden ${E.exactOpen ? 'open' : ''}>
         <summary class="disclosure compact">${tt('ed.exact')}</summary>
-        <div class="field" id="ed-exact-auto-preview" hidden>
+        <div class="field answer-field" id="ed-exact-auto-preview" hidden>
           <label for="ed-exact-auto-value">${tt('ed.exact.auto')}</label>
           <input id="ed-exact-auto-value" readonly>
         </div>
-        <label class="check"><input type="checkbox" id="ed-exact-no-auto" ${d.exactAnswer?.auto === false ? 'checked' : ''}><span>${tt('ed.exact.noauto')}</span></label>
-        <div class="field"><label for="ed-exact-values">${tt('ed.exact.values')}</label>
+        <label class="answer-check"><input type="checkbox" id="ed-exact-no-auto" ${d.exactAnswer?.auto === false ? 'checked' : ''}><span>${tt('ed.exact.noauto')}</span></label>
+        <div class="field answer-field"><label for="ed-exact-values">${tt('ed.exact.values')}</label>
           <textarea id="ed-exact-values" rows="2" maxlength="${EXACT_MAX_ANSWERS * (EXACT_MAX_LENGTH + 1)}" spellcheck="false" aria-describedby="ed-exact-hint">${esc(d.exactAnswer?.answers.join('\n') || '')}</textarea>
           <span class="hint" id="ed-exact-hint">${tt('ed.exact.hint', { n: EXACT_MAX_ANSWERS, length: EXACT_MAX_LENGTH })}</span></div>
-        <label class="check"><input type="checkbox" id="ed-exact-strict" ${d.exactAnswer?.strict ? 'checked' : ''}><span>${tt('ed.exact.strict')}</span></label>
+        <label class="answer-check"><input type="checkbox" id="ed-exact-strict" ${d.exactAnswer?.strict ? 'checked' : ''}><span>${tt('ed.exact.strict')}</span></label>
       </details>
       <div class="field">
         ${editorBodyHtml(E)}
@@ -30552,11 +31225,12 @@ window.addEventListener('notes-sync', e => {
   if (d.uid && S.uid && d.uid !== S.uid) return;
   if (d.notes) noteSyncItems = d.notes;
   if (d.hasNotesSnapshot) SYNC.hasNotesSnapshot = true;
-  const staleBefore = SYNC.stale;
+  const staleBefore = SYNC.stale, offlineBefore = SYNC.offline;
   for (const key of ['offline','pending','stale','held']) {
     if (key in d) SYNC[key] = d[key];
   }
   if (S.secSheet && staleBefore !== SYNC.stale && !S.loaded.sections) renderRail();
+  if (S.mode === 'train' && !S.train && (staleBefore !== SYNC.stale || offlineBefore !== SYNC.offline)) rerender();
   for (const {copy, original} of (d.conflicts || []).filter(t => t.copy && t.original)) saveNoteSyncConflict(copy,original);
   renderNoteSync();
   for (const t of d.conflicts || []) {
@@ -30619,10 +31293,10 @@ function trainingNotes(sections, list = sortedNotes().filter(trainable)) {
   const allow = new Set(sections.flatMap(id => [...subtree(id)]));
   return list.filter(n => allow.has(n.section));
 }
-function freePool(o) {
-  let list = trainingNotes(o.sections);
+function freePool(o, notes) {
+  let list = trainingNotes(o.sections, notes);
   if (o.tags.length) list = list.filter(n => (n.tags || []).some(t => o.tags.includes(t)));
-  let ids = list.flatMap(cardsOf);
+  let ids = [...new Set(list.flatMap(cardsOf))];
   if (o.order === 'shuffle') ids = shuffle(ids);
   if (o.order === 'weak') ids = ids.map(id => [id, weakness(id) + Math.random() * 0.3]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
   return o.limit ? ids.slice(0, o.limit) : ids;
@@ -31009,24 +31683,16 @@ function openStudyPlan() {
   dateInput.focus({preventScroll: true});
 }
 function studyPanel(plan, result, hasMaterial) {
-  const title = tt('study.open'), label = tt(plan ? 'study.edit' : 'study.create');
   const next = result?.rows.find(row => row.date > today() && row.fresh + row.reviews > 0);
   const nextStep = !plan ? '' : !result ? tt('study.expired') : result.todayIds.length ? ''
     : next ? tt(result.rows.some(row => row.date === today()) ? 'study.next.done' : 'study.next.rest', {date: studyDate(next.date)})
     : tt(result.total > 0 && result.ready === result.total ? 'study.next.ready' : 'study.next.none');
-  return `<section class="panel practice-sheet" aria-labelledby="study-panel-title"><h3 class="practice-heading" id="study-panel-title">${title}</h3>
-    <div class="practice-launch">
-      <div>${plan ? `<p>${tt('study.heading', {date: studyDate(plan.end)})}</p>
-        ${nextStep ? `<p>${nextStep}</p>` : ''}
-        <p class="hint" id="study-summary">${esc(studySummary(result, plan.count))}</p>` : `<p class="hint">${tt('study.intro')}</p>`}</div>
-      <div>
-        ${result?.todayIds.length ? `<button class="btn primary big" type="button" id="study-start">${tt('study.start', {n: result.todayIds.length})}</button>` : ''}
-        <button class="btn" type="button" id="study-plan-open">${label}${proMark('Pro', plusOn())}</button>
-      </div>
-    </div>
-    ${!plan && !hasMaterial ? `<div class="empty-state compact start"><p>${tt('study.no.material')}</p>
-      ${S.canWrite ? `<button id="study-material" class="btn" type="button">${tt(hasTrainingSection() || !S.sections.size ? 'tr.empty.create' : 'tr.empty.sections')}</button>` : ''}</div>` : ''}
-    </section>`;
+  return practicePlan({
+    date:plan && studyDate(plan.end), nextStep, summary:plan && studySummary(result, plan.count),
+    count:result?.todayIds.length, badge:proMark('Pro', plusOn()),
+    extra:`${!plan && !hasMaterial ? `<div class="empty-state compact start"><p>${tt('study.no.material')}</p>
+      ${S.canWrite ? `<button id="study-material" class="btn" type="button">${tt(hasTrainingSection() || !S.sections.size ? 'tr.empty.create' : 'tr.empty.sections')}</button>` : ''}</div>` : ''}`
+  });
 }
 function returnToTraining() {
   setMode('train');
@@ -31057,6 +31723,66 @@ function openTrainingMaterial(event) {
   const anchor = [...document.querySelectorAll(selector)].find(el => el.getClientRects().length);
   if (anchor) openSecMenu(section.id, anchor);
 }
+function practiceSections() {
+  const notes = trainingNotes([]);
+  const counts = new Map();
+  for (const note of notes) {
+    const n = cardsOf(note).length;
+    if (!n) continue;
+    for (const id of [note.section, ...ancestors(note.section)]) counts.set(id, (counts.get(id) || 0) + n);
+  }
+  const sections = sectionsSorted().filter(s => counts.has(s.id)).map(s => ({
+    id:s.id, title:s.title, ancestors:ancestors(s.id), path:secPath(s.id), count:counts.get(s.id)
+  }));
+  return {notes, counts, sections};
+}
+function measurePractice(selection, notes) {
+  const selected = new Set(selection.tags), tags = new Set(), cards = new Set();
+  for (const note of trainingNotes(selection.sections, notes)) {
+    const noteTags = note.tags || [];
+    noteTags.forEach(tag => tags.add(tag));
+    if (!selected.size || noteTags.some(tag => selected.has(tag))) cardsOf(note).forEach(id => cards.add(id));
+  }
+  return {pool:cards.size, tags:[...tags]};
+}
+let practicePickerDialog, refreshPracticePicker, closingPracticeHistory = false;
+function openPracticePicker(selection, choices, removed) {
+  if (practicePickerDialog || closingPracticeHistory) return;
+  const key = trainingFiltersKey();
+  const dialog = practicePicker({
+    sections:choices.sections, selection, removed,
+    measure:draft => measurePractice(draft, choices.notes),
+    validate:draft => {
+      if (key !== trainingFiltersKey() || S.mode !== 'train') return false;
+      const latest = practiceSections();
+      const lost = draft.sections.some(id => !latest.counts.has(id));
+      if (lost || !measurePractice(draft, latest.notes).pool) {
+        refreshPracticePicker(latest);
+        return false;
+      }
+      return true;
+    },
+    apply:draft => {
+      S.trainOpts = draft;
+      store.set(key, draft);
+      renderTrain();
+    }
+  });
+  practicePickerDialog = dialog;
+  refreshPracticePicker = latest => {
+    choices = latest;
+    dialog.updateSections(choices.sections);
+  };
+  dialog.addEventListener('close', () => {
+    practicePickerDialog = null;
+    refreshPracticePicker = null;
+    if (history.state?.practicePicker) { closingPracticeHistory = true; history.back(); }
+    $('#train [data-practice-setup]')?.focus({preventScroll:true});
+  });
+  document.body.append(dialog);
+  history.pushState({nav:navNow(), practicePicker:true}, '');
+  dialog.showModal();
+}
 function renderTrain() {
   const root = $('#train');
   if (trainingRestore && S.loaded.notes && S.loaded.sections && S.loaded.trainPlan && (!S.uid || S.loaded.srs) &&
@@ -31081,31 +31807,23 @@ function renderTrain() {
   const study = plusOn() ? savedStudyPlan() : null;
   const forecast = study && calculateStudyPlan(study);
   const rq = reviewQueue(); const total = rq.due.length + rq.fresh.length;
-  const o = S.trainOpts, trainNotes = trainingNotes([]);
-  const sectionCounts = new Map(), nameCounts = new Map();
-  for (const note of trainNotes) {
-    const n = cardsOf(note).length;
-    for (const id of [note.section, ...ancestors(note.section)]) sectionCounts.set(id, (sectionCounts.get(id) || 0) + n);
+  const choices = practiceSections();
+  if (practicePickerDialog?.open) refreshPracticePicker(choices);
+  const saved = S.trainOpts;
+  const selection = {...saved, sections: saved.sections.filter(id => choices.counts.has(id))};
+  const removed = selection.sections.length !== saved.sections.length;
+  const pool = removed && !selection.sections.length ? 0 : measurePractice(selection, choices.notes).pool;
+  const selectedCount = selection.limit ? Math.min(selection.limit, pool) : pool;
+  const hasCards = choices.counts.size > 0;
+  const titles = new Set(), repeatedTitles = new Set();
+  for (const section of choices.sections) {
+    if (titles.has(section.title)) repeatedTitles.add(section.title);
+    titles.add(section.title);
   }
-  for (const [id, n] of sectionCounts) if (n) {
-    const name = S.sections.get(id)?.title;
-    nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
-  }
-  const available = o.sections.filter(id => sectionCounts.get(id));
-  if (available.length !== o.sections.length) {
-    S.trainFilterRemoved = true;
-    o.sections = available;
-    store.set(trainingFiltersKey(), o);
-  }
-  let pool = 0;
-  const counts = new Map(o.tags.map(tag => [tag, 0])), selectedTags = new Set(o.tags);
-  for (const note of trainingNotes(o.sections, trainNotes)) {
-    const cards = cardsOf(note).length, tags = new Set(note.tags || []);
-    if (!selectedTags.size || [...tags].some(tag => selectedTags.has(tag))) pool += cards;
-    for (const tag of tags) counts.set(tag, (counts.get(tag) || 0) + cards);
-  }
-  const selectedCount = o.limit ? Math.min(o.limit, pool) : pool;
-  const tags = [...counts].sort(([a], [b]) => a.localeCompare(b, 'ru'));
+  const summarySections = selection.sections.map(id => {
+    const title = S.sections.get(id)?.title;
+    return repeatedTitles.has(title) ? secPath(id) : title;
+  });
   const showNewExample = canShowTrainIntro() && !hasTrainingSection() && !S.sections.has(TRAINING_EXAMPLE_SECTION);
   const intro = !!S.creatingTrainingExample || (S.canWrite && S.uid && (unfinishedTrainingExample() || showNewExample));
   const settings = currentSettingsSession();
@@ -31114,11 +31832,12 @@ function renderTrain() {
     dismissing ? tt('tr.settings.saving') : settings.dismissIntroFailed ? tt('tr.example.dismiss.failed') :
     S.trainingExampleFailed ? tt('tr.example.failed') : '';
   const focused = document.activeElement;
-  const filter = ['s', 't', 'o', 'l'].find(key => Object.prototype.hasOwnProperty.call(focused.dataset, key));
   const focusedControl = root.contains(focused) && (focused.id ? '#' + CSS.escape(focused.id) :
-    filter ? `[data-${filter}="${CSS.escape(focused.dataset[filter])}"]` : null);
+    focused.matches('[data-practice-setup]') ? '[data-practice-setup]' : null);
   const materialFocused = document.activeElement?.id === 'train-material';
-  const openedDates = [...root.querySelectorAll('details.train-date[open]')].map(panel => panel.id);
+  const insightsFocus = trainingInsightsFocus(root, focused);
+  const insightsReturn = S.trainInsightsReturn;
+  S.trainInsightsReturn = null;
   root.innerHTML = `<div class="wrap">
     ${intro ? `<div class="ann-bar train-intro"><div class="backup-bar">
       <p>${tt('onb.train.hint')}</p>
@@ -31126,53 +31845,35 @@ function renderTrain() {
       <button class="btn primary" id="train-example" type="button" ${S.creatingTrainingExample || dismissing ? 'disabled' : ''}>${tt(unfinishedTrainingExample() || S.trainingExampleFailed ? 'tr.example.finish' : 'onb.train.create')}</button>
       <button class="ann-x" id="train-intro-close" type="button" aria-label="${tt(S.creatingTrainingExample ? 'tr.example.no.start.label' : 'onb.train.close')}"${S.creatingTrainingExample && !S.creatingTrainingExample.start || !S.creatingTrainingExample && unfinishedTrainingExample() ? ' hidden' : ''}${dismissing ? ' disabled' : ''}>×</button>
     </div></div>` : ''}
-    <section class="panel practice-sheet" aria-labelledby="train-choice">
-      ${(h => `<h3 class="practice-heading" id="train-choice" tabindex="-1">${tt('tr.today')}${h[0]}</h3>${h[1]}`)(help(tt('tr.today.help')))}
-      ${S.studyNotice ? `<p id="study-session-notice" class="sub" role="status" tabindex="-1">${esc(S.studyNotice)}</p>` : ''}
-      <div class="practice-launch">
-        <div class="today">
-          ${(a => ringHtml(a + total ? a / (a + total) : 0, `<div class="bignum">${total}</div>`, 'today-ring'))(answeredToday())}
-          <div class="split"><span>${tt('tr.due', { n: rq.due.length })}</span><span>${tt('tr.fresh', { n: rq.fresh.length, of: savedTrainingSetting('newPerDay') ?? 10 })} <span class="hint">${tt('tr.fresh.total', { n: rq.freshTotal })}</span></span>${total ? `<span class="eta" id="eta">${tt('tr.eta', { n: etaMin(total) })}</span>` : ''}</div>
-        </div>
-        <button class="btn primary big" id="start-review" ${total ? '' : 'disabled'}>${tt(total ? 'tr.start' : sectionCounts.size ? 'tr.done' : 'tr.no.material')}</button>
-      </div>
-
-      <div id="ahead" class="practice-forecast">${tt('tr.ahead', dueAhead())}</div>
-      ${!sectionCounts.size && !intro && S.canWrite ? `<div class="empty-state compact start">
+    ${practiceToday({
+      due:rq.due.length, fresh:rq.fresh.length, remaining:rq.freshTotal,
+      limit:savedTrainingSetting('newPerDay') ?? 10, answered:answeredToday(),
+      minutes:total ? etaMin(total) : 0, ahead:dueAhead(), hasCards,
+      help:help(tt('tr.today.help')), notice:S.studyNotice,
+      extra:`${!hasCards && !intro && S.canWrite ? `<div class="empty-state compact start">
         <p>${tt('tr.empty.help')}</p><button id="train-material" class="btn" type="button">${tt(hasTrainingSection() || !S.sections.size ? 'tr.empty.create' : 'tr.empty.sections')}</button>
       </div>` : ''}
       ${trainingWriteStatus()}
-      ${!S.uid ? `<p class="notice u-m14-0" >${tt('tr.anon')}</p>` : ''}
-    </section>
-    ${S.uid && S.loaded.settings && S.loaded.srs && S.loaded.sections && (plusOn() || planOn()) ? studyPanel(study, forecast, sectionCounts.size > 0) : ''}
-    <section class="panel practice-sheet" aria-labelledby="practice-free-title">
-      ${(h => `<h3 class="practice-heading" id="practice-free-title">${tt('tr.free')}${h[0]}</h3>${h[1]}`)(help(tt('tr.free.help')))}
-      <div class="practice-options">
-        <div><div class="lbl u-mb8" >${tt('rail.label')}</div>
-          ${S.trainFilterRemoved ? `<p class="hint" id="train-filter-removed">${tt('tr.filter.removed')}</p>` : ''}
-          <div class="opt-row" id="o-secs">
-          <button class="filter-choice" data-s="" aria-pressed="${!o.sections.length}">${tt('chips.all')}</button>
-          ${sectionsSorted().map(s => {
-            const count = sectionCounts.get(s.id);
-            const name = nameCounts.get(s.title) > 1 ? secPath(s.id) : s.title;
-            return count ? `<button class="filter-choice" data-s="${esc(s.id)}" aria-pressed="${o.sections.includes(s.id)}">${esc(name)} <span class="tag">${count}</span></button>` : '';
-          }).join('')}
-        </div></div>
-        ${tags.length ? `<div><div class="lbl u-mb8" >${tt('tags.title')}</div><p class="hint">${tt('tr.tags.any')}</p><div class="opt-row" id="o-tags">${tags.map(([t, c]) => `<button class="filter-choice" data-t="${esc(t)}" aria-pressed="${o.tags.includes(t)}">#${esc(t)} <span class="tag">${c}</span></button>`).join('')}</div></div>` : ''}
-        <div class="practice-setting"><span class="lbl">${tt('tr.order')}</span><div class="seg switcher" id="o-order" role="group" aria-label="${tt('tr.order')}">
-          ${[['seq', tt('tr.order.seq')], ['shuffle', tt('tr.order.shuffle')], ['weak', tt('tr.order.weak')]].map(([k, l]) => `<button data-o="${k}" aria-pressed="${o.order === k}">${l}</button>`).join('')}</div></div>
-        <div class="practice-setting"><span class="lbl">${tt('tr.limit')}</span><div class="seg switcher" id="o-limit" role="group" aria-label="${tt('tr.limit')}">
-          ${[[5, '5'], [10, '10'], [15, '15'], [25, '25'], [0, tt('chips.all')]].map(([k, l]) => `<button data-l="${k}" aria-pressed="${o.limit === k}">${l}</button>`).join('')}</div></div>
-        ${o.tags.length && !pool ? `<p class="hint">${tt('tr.tags.empty')} <button class="btn" id="o-tags-clear">${tt('tr.tags.clear')}</button></p>` : ''}
-        <div class="practice-launch"><div><p class="hint" id="train-pool-count">${tt('tr.pool.count', {n: pool, selected: selectedCount})}</p>
-        <p class="hint">${tt('tr.free.schedule')}</p></div>
-        <div><button class="btn primary big" id="start-free" ${pool ? '' : 'disabled'}>${tt('tr.free.start', {n: selectedCount})}</button></div></div>
-      </div>
-    </section>
-    ${statsHtml()}${progressHtml()}</div>`;
-  wireProgress(root); wireStats(root); refreshTrainingWriteStatus();
-  for (const id of openedDates) { const panel = document.getElementById(id); if (panel) panel.open = true; }
-  const countText = [$('#train-pool-count').textContent, $('#train-filter-removed')?.textContent].filter(Boolean).join('. ');
+      ${!S.uid ? `<p class="notice u-m14-0" >${tt('tr.anon')}</p>` : ''}`
+    })}
+    <div class="practice-pair">
+      ${S.uid && S.loaded.settings && S.loaded.srs && S.loaded.sections && (plusOn() || planOn()) ? studyPanel(study, forecast, hasCards) : ''}
+      ${hasCards || removed ? practiceFree({selection:{...selection, sections:summarySections},
+        pool, removed, help:help(tt('tr.free.help'))}) : ''}
+    </div>
+    ${excludedTrainingHtml()}</div>`;
+  const insights = renderTrainingInsights(choices.notes);
+  root.querySelector('.practice-pair').after(insights);
+  wireProgress(root); refreshTrainingWriteStatus();
+  if (insightsReturn) {
+    window.scrollTo(0, insightsReturn.top);
+    root.scrollTop = insightsReturn.panelTop;
+    (insights.querySelector('[data-ins-start]') || insights.querySelector('#train-hard-title') || insights.querySelector('#practice-progress-title'))?.focus({preventScroll:true});
+  } else if (insightsFocus) {
+    (insights.querySelector(insightsFocus + ':not(:disabled)') || insights.querySelector('#practice-progress-title'))?.focus({preventScroll:true});
+  }
+  const countText = [tt('tr.pool.count', {n:pool, selected:selectedCount}),
+    removed ? tt('tr.filter.removed') : ''].filter(Boolean).join('. ');
   const announcer = $('#train-selection-status');
   if (announcer.textContent !== countText) announcer.textContent = countText;
   $('#train-material')?.addEventListener('click', openTrainingMaterial);
@@ -31187,24 +31888,15 @@ function renderTrain() {
     if (ids?.length) startSession(ids, 'study', tt('study.open')); else renderTrain();
   });
   $('#start-review').onclick = () => startSession(shuffle(rq.due).concat(rq.fresh), 'review', tt('tr.review'));
-  const save = button => {
-    const selector = ['s', 't', 'o', 'l'].find(key => Object.prototype.hasOwnProperty.call(button.dataset, key));
-    S.trainFilterRemoved = false;
-    store.set(trainingFiltersKey(), S.trainOpts);
-    renderTrain();
-    if (selector) (root.querySelector(`[data-${selector}="${CSS.escape(button.dataset[selector])}"]`) ||
-      root.querySelector('#o-secs [data-s=""]'))?.focus({ preventScroll: true });
-  };
-  root.querySelector('#o-tags-clear')?.addEventListener('click', event => {
-    o.tags = []; save(event.currentTarget);
-    (root.querySelector('#o-tags button') || root.querySelector('#start-free:enabled'))?.focus({ preventScroll: true });
+  root.querySelector('[data-practice-setup]')?.addEventListener('click', () => openPracticePicker(selection, choices, removed));
+  $('#start-free')?.addEventListener('click', () => {
+    const current = S.trainOpts;
+    const available = practiceSections();
+    if (current.sections.some(id => !available.counts.has(id))) { renderTrain(); return; }
+    const ids = freePool(current, available.notes);
+    if (ids.length) startSession(ids, 'free', tt('tr.free')); else renderTrain();
   });
-  root.querySelectorAll('#o-secs [data-s]').forEach(b => b.onclick = () => { const v = b.dataset.s; o.sections = !v ? [] : o.sections.includes(v) ? o.sections.filter(x => x !== v) : o.sections.concat(v); save(b); });
-  root.querySelectorAll('#o-tags [data-t]').forEach(b => b.onclick = () => { const v = b.dataset.t; o.tags = o.tags.includes(v) ? o.tags.filter(x => x !== v) : o.tags.concat(v); save(b); });
-  root.querySelectorAll('#o-order [data-o]').forEach(b => b.onclick = () => { o.order = b.dataset.o; save(b); });
-  root.querySelectorAll('#o-limit [data-l]').forEach(b => b.onclick = () => { o.limit = +b.dataset.l; save(b); });
-  $('#start-free').onclick = () => startSession(freePool(o), 'free', tt('tr.free'));
-  if (focusedControl) (root.querySelector(focusedControl) || (filter ? $('#o-secs [data-s=""]') : null))?.focus({preventScroll: true});
+  if (focusedControl && !insightsReturn && !insightsFocus) (root.querySelector(focusedControl) || root.querySelector('[data-practice-setup]'))?.focus({preventScroll:true});
 }
 const trainingSessionKey = 'aw.trainingSession.v1';
 let trainingRestore, practiceActionMenu;
@@ -31278,10 +31970,10 @@ function startNoteTraining(note, anchor) {
   document.body.append(dialog);
   dialog.showModal();
 }
-function startSession(ids, kind, label) {
+function startSession(ids, kind, label, insightsReturn) {
   if (!ids.length) return;
   trainingRestore = null; S.studyNotice = '';
-  S.train = { ...(kind === 'study' ? { studyDate: today() } : {}), queue: ids.slice(), i: 0, kind, label, shown: false, results: new Map(), exactMisses: new Set(), done: false, total: ids.length };
+  S.train = { ...(kind === 'study' ? { studyDate: today() } : {}), insightsReturn, queue: ids.slice(), i: 0, kind, label, shown: false, results: new Map(), exactMisses: new Set(), done: false, total: ids.length };
   setMode('train'); focusTraining();
 }
 // карточку «на сегодня» уже оценили на другом устройстве, пока шла эта сессия (срок ушёл за сегодня, а мы её ещё не отвечали) — повторно не спрашиваем
@@ -31296,10 +31988,16 @@ function todayBySection() {
   return [...m.values()].sort((a, b) => b.total - a.total || b.done - a.done);
 }
 /* доля «знаю» среди знакомых карточек за 30 дней — из журнала (статистика, «тренировка плюс») */
-function recall30() {
-  const t = today(); let rn = 0, r3 = 0;
-  for (const m of S.srsLog.values()) for (const [d, x] of Object.entries(m.days || {})) if (daysBetween(d, t) < 30) { rn += x.rn || 0; r3 += x.r3 || 0; }
-  return rn ? Math.round(r3 * 100 / rn) : null;
+function trainingMonth(days, t) {
+  let rn = 0, r3 = 0, n30 = 0;
+  for (let i = 0; i < 30; i++) {
+    const day = days[addDays(t, -i)];
+    if (!day) continue;
+    rn += day.rn || 0;
+    r3 += day.r3 || 0;
+    n30 += day.n || 0;
+  }
+  return {rn, n30, recall:rn ? Math.round(r3 * 100 / rn) : null};
 }
 /* боковая колонка тренировки (видна на широком экране): неделя занятий, сегодня по разделам, доля «знаю» */
 function sessionAside() {
@@ -31312,11 +32010,11 @@ function sessionAside() {
       <i>${active ? uiIcon('check', 16) : ''}</i></div>`;
   }).join('');
   const secs = todayBySection().slice(0, 6).map(x => `<div class="ss-row"${scAttr(x.id)}><div class="nm-w"><div class="nm">${esc(S.sections.get(x.id)?.title || '')}</div><div class="bar"><i style="--w:${Math.round(100 * x.done / Math.max(1, x.total))}%"></i></div></div><span class="n">${x.done}/${x.total}</span></div>`).join('');
-  const rc = plusOn() ? recall30() : null;
+  const rc = plusOn() ? practiceRecall(trainingMonth(days, t)) : null;
   return `<aside id="practice-stats" class="s-aside">
     <div class="s-box"><h4>${tt('tr.side.week')}</h4><div class="wk">${week}</div></div>
     ${secs ? `<div class="s-box"><h4>${tt('tr.side.secs')}</h4>${secs}</div>` : ''}
-    ${rc != null ? `<div class="s-box s-recall"><b>${rc}%</b><span>${tt('tr.side.recall')}</span></div>` : ''}
+    ${rc && !rc.sample ? `<div class="s-box s-recall"><b>${rc.value}</b><span>${tt('tr.side.recall')}</span></div>` : ''}
   </aside>`;
 }
 const sessionSignature = n => n.title + '\u0001' + n.body + '\u0001' + exactKey(n.exactAnswer);
@@ -31810,13 +32508,22 @@ function renderSummary(root) {
   const again = root.querySelector('#again');
   if (again) again.onclick = () => {
     const ids = trainingRetryIds(T.results);
-    if (ids.length) startSession(shuffle(ids), 'free', tt('tr.s.mistakes'));
+    if (ids.length) startSession(shuffle(ids), 'free', tt('tr.s.mistakes'), T.insightsReturn);
     else {
       renderSummary(root);
       root.querySelector('#done').focus({preventScroll: true});
     }
   };
-  $('#done').onclick = () => { clearTraining(); sessionClass(); renderTrain(); focusTraining(); };
+  $('#done').onclick = () => {
+    const back = T.insightsReturn;
+    clearTraining(); sessionClass();
+    if (back && plusOn()) {
+      currentTrainingInsights().tab = 'hard';
+      S.trainInsightsReturn = back;
+    }
+    renderTrain();
+    if (!back || !plusOn()) focusTraining();
+  };
   root.querySelectorAll('[data-unref]').forEach(b => b.onclick = async () => { const id = b.dataset.unref;
     if (b.disabled) return;
     b.disabled = true;
@@ -31864,61 +32571,134 @@ function streakNow() {
   return streak;
 }
 function answeredToday() { const t = today(); let n = 0; for (const m of S.srsLog.values()) n += m.days?.[t]?.n || 0; return n; }
-function trainStats() {
+function trainStats(notes) {
   const t = today(), ahead = Array.from({ length: 30 }, (_, i) => ({ d: addDays(t, i), n: 0 }));
   const hard = [];
-  for (const n of S.notes.values()) for (const c of cardsOf(n)) {
-    const s = S.srs.get(c); if (!s || !s.introduced || !s.due) continue;
-    const k = Math.max(0, daysBetween(t, s.due)); if (k < 30) ahead[k].n++;   // просроченные — на сегодня
-    const d = typeof s.d === 'number' ? s.d : null;
-    if ((s.lapses || 0) > 0 || (d != null && d >= 7)) hard.push({ id: c, d: d || 0, lapses: s.lapses || 0 });
+  for (const note of notes) {
+    if (revokedSpaceForSection(note.section)) continue;
+    for (const id of cardsOf(note)) {
+      const record = S.srs.get(id);
+      if (!record?.introduced || !record.due) continue;
+      const k = Math.max(0, daysBetween(t, record.due));
+      if (k < 30) ahead[k].n++;
+      const d = typeof record.d === 'number' ? record.d : 0, lapses = record.lapses || 0;
+      if (lapses || d >= 7) hard.push({id, noteId:note.id, d, lapses});
+    }
   }
   hard.sort((a, b) => b.lapses - a.lapses || b.d - a.d);
+  const cards = hard.slice(0, 10).map(card => {
+    const note = S.notes.get(card.noteId);
+    return {...card, title:cardTitle(card.id), path:secPath(note.section), available:cardsOf(note).includes(card.id)};
+  });
   const days = {}; for (const m of S.srsLog.values()) Object.assign(days, m.days || {});
-  const streak = streakNow();
-  let rn = 0, r3 = 0, n30 = 0; for (let i = 0; i < 30; i++) { const x = days[addDays(t, -i)]; if (x) { rn += x.rn || 0; r3 += x.r3 || 0; n30 += x.n || 0; } }
-  return { ahead, hard: hard.slice(0, 10), days, streak, recall: rn ? Math.round(r3 * 100 / rn) : null, rn, n30 };
+  return {ahead, hard:cards, days, streak:streakNow(), ...trainingMonth(days, t)};
 }
-const trainingStatsDates = new Map();
-function trainingDatePicker(kind, entries, todayDate) {
-  const id = 'train-' + kind + '-dates', chosen = trainingStatsDates.get(id) || todayDate;
-  return `<details class="train-date" id="${id}">
-    <summary id="${id}-toggle">${tt(kind === 'forecast' ? 'st.fc.dates' : 'st.cal.dates')}</summary>
-    <label class="field"><span>${tt('st.date')}</span><span class="select-wrap"><select id="${id}-choice">
-      ${entries.map(([date, value]) => `<option value="${date}" ${date === chosen ? 'selected' : ''}>${studyDate(date)} · ${value}</option>`).join('')}
-    </select>${uiIcon('expand')}</span></label>
-  </details>`;
+function emptyProgressRow() {
+  return {cards:0, learned:0, solid:0, know:0, learn:0, new:0, due:0};
 }
-function statsHtml() {
-  if (!plusOn()) return planOn() ? `<section class="panel practice-sheet stats-teaser"><h3 class="practice-heading">${tt('st.title')} ${proMark('Pro')}</h3>
-    <p class="sub">${tt('st.teaser')}</p>
-    <div class="bar"><button class="btn" type="button" id="stats-pro">${tt('st.more')}</button></div></section>` : '';
-  const st = trainStats(), t = today(), max = Math.max(1, ...st.ahead.map(x => x.n));
-  const wk = tt('date.weekdays').split(' '), dow = d => (new Date(d + 'T12:00').getDay() + 6) % 7;
-  const bars = st.ahead.map((x, i) => `<div class="fc-bar" title="${i === 0 ? tt('st.today') : i === 1 ? tt('st.tomorrow') : x.d.split('-').reverse().slice(0, 2).join('.') + ', ' + wk[dow(x.d)]}: ${x.n}"><i style="--h:${Math.round(x.n / max * 100)}%"></i>${i % 7 === 0 ? `<span>${i === 0 ? tt('ivl.today') : x.d.split('-').reverse().slice(0, 2).join('.')}</span>` : ''}</div>`).join('');
-  // календарь: 18 недель, столбик — неделя (пн…вс)
-  const start = addDays(t, -(17 * 7 + dow(t))), cells = [], calendarDates = [], lv = n => !n ? 0 : n < 10 ? 1 : n < 25 ? 2 : n < 50 ? 3 : 4;
-  for (let d = start; d <= t; d = addDays(d, 1)) { const n = st.days[d]?.n || 0; calendarDates.unshift([d, tt('st.answers', {n})]); cells.push(`<i class="l${lv(n)}" title="${d.split('-').reverse().join('.')}: ${n ? tt('st.answers', { n }) : tt('st.idle')}"></i>`); }
-  return `<section class="panel practice-sheet stats" aria-labelledby="train-stats-title">
-    <h3 class="practice-heading" id="train-stats-title" tabindex="-1">${tt('st.title')}</h3>
-    <dl class="practice-metrics">
-      <div><dt>${tt('st.streak')}</dt><dd>${st.streak} ${tt('streak.days', {n: st.streak})}</dd></div>
-      <div><dt>${tt('st.recall')}${st.rn ? ` <span class="hint">(${tt('st.answers30', { n: st.rn })})</span>` : ''}</dt><dd>${st.recall == null ? '—' : st.recall + '%'}</dd></div>
-      <div><dt>${tt('st.n30')}</dt><dd>${st.n30}</dd></div>
-    </dl>
-    <div class="lbl">${tt('st.fc')}</div>
-    <div class="fc" role="img" aria-label="${tt('st.fc.label')}">${bars}</div>
-    ${trainingDatePicker('forecast', st.ahead.map(({d, n}) => [d, tt('st.due.count', {n})]), t)}
-    <div class="lbl">${tt('st.cal')}</div>
-    <div class="cal" role="img" aria-label="${tt('st.cal.label')}">${cells.join('')}</div>
-    ${trainingDatePicker('calendar', calendarDates, t)}
-    ${st.hard.length ? `<div class="lbl" id="train-hard-title" tabindex="-1">${tt('st.hard')}</div><ul class="missed hard-list">${st.hard.map(h => `<li><button data-open="${esc(baseId(h.id))}" data-training-card="${esc(h.id)}">${esc(cardTitle(h.id))}</button><span class="hint">${h.lapses ? tt('st.lapses', { n: h.lapses }) : ''}${h.lapses && h.d >= 7 ? ' · ' : ''}${h.d >= 7 ? tt('st.hard1') : ''}</span></li>`).join('')}</ul>` : ''}
-  </section>`;
+function progressRows(notes) {
+  const direct = new Map(), branches = new Map();
+  for (const note of notes) {
+    let own = direct.get(note.section);
+    if (!own) direct.set(note.section, own = emptyProgressRow());
+    for (const id of addNoteProgress(own, note)) {
+      own[cardStage(id)]++;
+      if (isDue(id)) own.due++;
+    }
+  }
+  // Дерево каждой строки включает потомков, обзор суммирует только собственные карточки.
+  const folders = tree().list, path = [];
+  for (const {s:{id}, depth} of folders) {
+    path.length = depth;
+    path.push(id);
+    const own = direct.get(id);
+    if (!own?.cards) continue;
+    for (const section of path) {
+      let branch = branches.get(section);
+      if (!branch) branches.set(section, branch = emptyProgressRow());
+      for (const key of Object.keys(own)) branch[key] += own[key];
+    }
+  }
+  return folders.filter(({s:{id}}) => branches.has(id) && isTrainFolder(id)).map(({s:{id}}) => ({
+    id, path:secPath(id), ...(direct.get(id) || emptyProgressRow()), branch:branches.get(id)
+  }));
+}
+let trainingInsights;
+function currentTrainingInsights() {
+  if (!trainingInsights || trainingInsights.uid !== S.uid || trainingInsights.db !== S.db)
+    trainingInsights = {uid:S.uid, db:S.db, view:{}};
+  return trainingInsights.view;
+}
+function trainingInsightsReady() {
+  const data = S.insightSources;
+  return plusOn() && (!S.uid || data?.cards?.ready && data?.log?.ready);
+}
+function renderTrainingInsights(notes) {
+  const view = currentTrainingInsights(), plus = plusOn();
+  const sources = S.insightSources || {};
+  const ready = !S.uid || sources.cards?.ready;
+  const full = trainingInsightsReady();
+  if (!plus) {
+    delete view.period; delete view.forecast; delete view.day;
+    if (view.tab === 'hard') view.tab = 'overview';
+  }
+  const sourcesNeeded = plus ? [sources.cards, sources.log] : [sources.cards];
+  const message = sourcesNeeded.some(source => source?.error) ? tt('ins.loadFailed') :
+    sourcesNeeded.some(source => source?.local) || SYNC.offline || SYNC.stale || !navigator.onLine ? tt('sync.localLabel') :
+    !ready || plus && !full ? tt('loading') : '';
+  let box;
+  if (!ready) {
+    box = document.createElement('section');
+    box.className = 'panel practice-sheet';
+    box.innerHTML = `<h3 class="practice-heading" id="practice-progress-title" tabindex="-1">${tt('ins.title')}</h3>`;
+  } else {
+    box = practiceInsights({
+      rows:progressRows(notes), stats:full ? trainStats(notes) : null, offerPro:!plus && planOn(), view,
+      learnedHint:tt('learn.hint', {days:LEARNED_DAYS}),
+      onOpen:button => {
+        const note = S.notes.get(button.dataset.open);
+        if (trainingInsightsReady() && note && !revokedSpaceForSection(note.section)) openTrainingNote(button);
+        else renderTrain();
+      },
+      onStart:shown => {
+        const ids = trainingInsightsReady() ? trainStats(trainingNotes([])).hard.filter(card => card.available).map(card => card.id) : [];
+        if (ids.length !== shown.length || ids.some((id, i) => id !== shown[i])) { renderTrain(); return; }
+        if (ids.length) startSession(ids, 'free', tt('ins.hardTitle'), {top:window.scrollY, panelTop:$('#train').scrollTop});
+      },
+      onPro:() => showPlanDialog('plus', null, {resume: () => {
+        if (S.mode !== 'train' || S.train) return;
+        view.tab = 'overview';
+        renderTrain();
+        $('#practice-progress-title')?.focus();
+      }})
+    });
+  }
+  if (message) {
+    const notice = document.createElement('p');
+    notice.className = 'hint state-copy';
+    notice.setAttribute('role','status');
+    notice.textContent = message;
+    (box.querySelector('.ins-head') || box.querySelector('#practice-progress-title')).after(notice);
+  }
+  return box;
+}
+function trainingInsightsFocus(root, active) {
+  if (!root.contains(active) || !active.closest('.insights')) return null;
+  if (active.id) return '#' + CSS.escape(active.id);
+  if (active.matches('.ins-bars input')) return '.ins-bars input';
+  const section = active.closest('[data-ins-section]');
+  if (section) return `[data-ins-section="${CSS.escape(section.dataset.insSection)}"] summary`;
+  for (const key of ['ins-tab', 'ins-days', 'day', 'shift', 'training-card', 'ins-start']) {
+    const value = active.getAttribute('data-' + key);
+    if (value !== null) return `[data-${key}="${CSS.escape(value)}"]`;
+  }
+  return null;
 }
 function openTrainingNote(button) {
   navStart();
   const buttons = [...$('#train').querySelectorAll('[data-training-card]')];
-  const saved = {uid: S.uid, card: button.dataset.trainingCard, index: buttons.indexOf(button), top: window.scrollY, panelTop: $('#train').scrollTop, summary: !!S.train?.done};
+  const saved = {uid: S.uid, card: button.dataset.trainingCard, index: buttons.indexOf(button), top: window.scrollY, panelTop: $('#train').scrollTop,
+    summary: !!S.train?.done, view: button.closest('.insights') ? {...currentTrainingInsights()} : null};
   history.replaceState({...history.state, trainNote: saved}, '');
   S.trainNoteId = button.dataset.open;
   setMode('lib');
@@ -31927,9 +32707,10 @@ function openTrainingNote(button) {
 function restoreTrainingNote(saved) {
   if (!saved || saved.uid !== S.uid) return;
   S.trainNoteId = null;
+  if (saved.view && plusOn()) { Object.assign(currentTrainingInsights(), saved.view); renderTrain(); }
   const buttons = [...$('#train').querySelectorAll('[data-training-card]')];
   const target = buttons.find(button => button.dataset.trainingCard === saved.card) ||
-    buttons[Math.min(saved.index, buttons.length - 1)] || $(saved.summary ? '#train-summary-title' : '#train-hard-title') || $('#train-choice');
+    buttons[Math.min(saved.index, buttons.length - 1)] || $(saved.summary ? '#train-summary-title' : '#train-hard-title') || $('#practice-progress-title') || $('#train-choice');
   window.scrollTo(0, saved.top);
   $('#train').scrollTop = saved.panelTop || 0;
   target?.focus({preventScroll: true});
@@ -31938,49 +32719,13 @@ function restoreTrainingNote(saved) {
     if (rect.top < 0 || rect.bottom > innerHeight) target.scrollIntoView({block: 'nearest'});
   }
 }
-function wireStats(root) {
-  root.querySelectorAll('.train-date select').forEach(select => select.onchange = () => trainingStatsDates.set(select.closest('details').id, select.value));
-  root.querySelector('#stats-pro')?.addEventListener('click', () => showPlanDialog('plus', null, {resume: () => {
-    if (S.mode !== 'train' || S.train) return;
-    renderTrain();
-    $('#train-stats-title')?.focus();
-  }}));
-  root.querySelectorAll('.stats [data-open]').forEach(b => b.onclick = () => openTrainingNote(b));
-}
-
-/* ---------- training statistics (shown under «Тренировка») ---------- */
-function progressHtml() {
-  const tot = { new: 0, learn: 0, know: 0, solid: 0 }; let dueAll = 0;
-  const rows = sectionsSorted().map(s => {
-    const c = { new: 0, learn: 0, know: 0, solid: 0 }; let due = 0, all = 0;
-    for (const n of S.notes.values()) if (n.section === s.id) for (const cid of cardsOf(n)) { const st = cardStage(cid); if (!st) continue; c[st]++; all++; if (isDue(cid)) due++; }
-    for (const k in c) tot[k] += c[k]; dueAll += due;
-    if (!all) return '';
-    const w = k => (100 * c[k] / all).toFixed(1) + '%';
-    const pct = Math.round(100 * (c.know + c.solid) / all);
-    return `<div class="prog-row"><div class="nm">${esc(s.title)}</div>
-      <div class="stack" title="${tt('pr.stack', { n: c.new, learn: c.learn, know: c.know, solid: c.solid })}"><i class="s-solid" style="--w:${w('solid')}"></i><i class="s-know" style="--w:${w('know')}"></i><i class="s-learn" style="--w:${w('learn')}"></i></div>
-      <div class="nums">${tt('pr.mastered.percent', {n: pct})} · ${tt('pr.cards', { n: all })}${due ? `<span class="due">${tt('pr.due', { n: due })}</span>` : ''}</div></div>`;
-  }).join('');
-  const allT = tot.new + tot.learn + tot.know + tot.solid;
-  return `
-    <section class="panel practice-sheet" aria-labelledby="practice-progress-title">
-      ${(h => `<h3 class="practice-heading" id="practice-progress-title">${tt('pr.title')}${h[0]}</h3>${h[1]}`)(help(tt('pr.help')))}
-      <dl class="practice-metrics">
-        <div><dt>${tt('pr.c.all')}</dt><dd>${allT}</dd></div>
-        <div><dt>${tt('pr.c.started')}</dt><dd>${tot.learn + tot.know + tot.solid}</dd></div>
-        <div><dt>${tt('pr.c.know')}</dt><dd>${tot.know + tot.solid}</dd></div>
-        <div><dt>${tt('pr.c.due')}</dt><dd class="u-kt">${dueAll}</dd></div>
-      </dl>
-      <div class="legend u-mb10" ><span><i class="s-solid"></i>${tt('pr.l.solid')}</span><span><i class="s-know"></i>${tt('pr.l.know')}</span><span><i class="s-learn"></i>${tt('pr.l.learn')}</span><span><i class="s-new"></i>${tt('pr.l.new')}</span></div>
-      ${rows || `<div class="empty-state">${tt('pr.none')}</div>`}
-    </section>
-    ${(() => { const ex = sortedNotes().filter(n => n.ref && hasTrainingAnswer(n)), H = help(tt('pr.ex.help')); return `<details class="panel" id="ex-panel" ${S.exOpen ? 'open' : ''}>
+function excludedTrainingHtml() {
+  const ex = sortedNotes().filter(n => n.ref && hasTrainingAnswer(n)), H = help(tt('pr.ex.help'));
+  return `<details class="panel" id="ex-panel" ${S.exOpen ? 'open' : ''}>
       <summary>${tt('pr.ex')}${H[0]} <span>· ${tt('cards.n', { n: ex.length })}</span></summary>
       ${H[1]}
       ${ex.length ? `<ul class="excluded">${ex.map(n => `<li><span class="nm">${esc(n.title)}<small>${esc(secPath(n.section))}</small></span>${S.canWrite && canManageTraining(n) ? `<button class="btn" data-unref="${esc(n.id)}">${tt('btn.undo')}</button>` : ''}</li>`).join('')}</ul>` : `<div class="empty-state">${tt('pr.ex.none')}</div>`}
-    </details>`; })()}
-  `;
+    </details>`;
 }
 function wireProgress(root) {
   const ep = root.querySelector('#ex-panel'); if (ep) ep.ontoggle = e => { S.exOpen = e.target.open; };
@@ -33730,19 +34475,33 @@ async function boot() {
   watchTrashBranches(db, S.uid);
   watchBackup();
   if (S.uid) {
-    srsCol().onSnapshot(snap => {
+    const sources = S.insightSources = {};
+    const snapshot = (key, snap) => {
+      const local = !!snap.metadata?.fromCache;
+      sources[key] = {local, ready:!local || snap.docs.length > 0 || sources[key]?.ready};
+    };
+    const failed = (key, error) => {
+      const denied = error?.code === 'permission-denied' || error?.status === 403;
+      sources[key] = {error:true, ready:!denied && sources[key]?.ready};
+      rerender();
+    };
+    const watchProgress = (col, next, error) => window.firebase?.firestore ?
+      col.onSnapshot({includeMetadataChanges:true}, next, error) : col.onSnapshot(next, error);
+    watchProgress(srsCol(), snap => {
+      snapshot('cards', snap);
       S.srs = new Map(snap.docs.map(d => [d.id, d.data()]));
       for (const [id, before] of progressWrites) {
         if (before) S.srs.set(id, before); else S.srs.delete(id);
       }
       S.loaded.srs = true; rerender();
     },
-      () => { S.loaded.srs = true; if (trainingRestore) rerender(); });
-    logCol().onSnapshot(snap => {
+      error => { S.loaded.srs = true; failed('cards', error); });
+    watchProgress(logCol(), snap => {
+      snapshot('log', snap);
       S.srsLogRaw = new Map(snap.docs.map(d => [d.id, d.data()]));
       if (trainingWrites[0]?.log) S.srsLogRaw.set(trainingWrites[0].log.id, trainingWrites[0].log.prior);
       if (!S.loaded.trainingLog) { S.loaded.trainingLog = true; flushTrainingWrites(); }
-      rebuildLog(); pruneLog(); if (S.mode === 'train' && !S.train) renderTrain(); }, () => {});
+      rebuildLog(); pruneLog(); if (S.mode === 'train' && !S.train) renderTrain(); }, error => failed('log', error));
     const settingsUid = S.uid;
     db.doc(`data/users/${settingsUid}/settings`).onSnapshot(d => {
       if (S.uid !== settingsUid || S.db !== db) return;
@@ -33814,7 +34573,7 @@ function cwSync(open) {
 function guardCheck() {
   if (!NAV.ready || NAV.popping) return;
   const hs = history.state, open = layerOpen();
-  if (hs?.studyPlan || closeStudyHistory || hs?.pushReminder || closingReminderHistory) return;
+  if (hs?.practicePicker || closingPracticeHistory || hs?.studyPlan || closeStudyHistory || hs?.pushReminder || closingReminderHistory) return;
   // Переход по истории Chromium может обойти CloseWatcher. Для форм и заготовок
   // шаблонов на первой странице добавляем защитную запись.
   if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#editor-folder-picker[open], #tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov, #prog .settings-sheet[open]')) return;
@@ -33826,6 +34585,7 @@ function guardCheck() {
 new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'), { attributes: true, attributeFilter: ['class'] });
 // something "on top" (menu, help, editor, selection) is closed by back instead of leaving the note
 function closeTopLayer(fromHistory = false) {
+  if (practicePickerDialog?.open) { practicePickerDialog.close(); return true; }
   const settingsSheet = $('#prog .settings-sheet[open]');
   if (settingsSheet) { settingsSheet.close(); $('#prog .settings-picker').focus({preventScroll:true}); return true; }
   const folder = $('#editor-folder-picker[open]');
@@ -33879,6 +34639,12 @@ window.addEventListener('popstate', e => {
     return;
   }
   if (e.state?.pushReminder) return;
+  if (closingPracticeHistory) { closingPracticeHistory = false; return; }
+  if (practicePickerDialog?.open) { practicePickerDialog.close(); return; }
+  if (e.state?.practicePicker) {
+    history.replaceState({nav:e.state.nav}, '');
+    return;
+  }
   if (closeStudyHistory) { closeStudyHistory = false; return; }
   const study = $('#study-plan-dialog[open]');
   if (study) {
