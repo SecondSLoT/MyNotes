@@ -852,7 +852,6 @@ window.STR = {
   'art.open.note': 'Открыть заметку «{title}»',
   'art.edit.note': 'Править заметку «{title}»',
   'art.open.title': 'Открыть заметку отдельно',
-  'art.open': 'Открыть',
   'art.edit': 'Править',
   'art.noanswer': 'Ответа пока нет',
   'art.end': 'Конец раздела · {n} {n|заметка|заметки|заметок}',
@@ -876,8 +875,9 @@ window.STR = {
   'reader.linkback': 'Вернуться к заметке, из которой пришёл по ссылке',
   'draft.has': 'Есть несохранённые правки от {time}',
   'draft.continue': 'Продолжить редактирование',
-  'art.close': 'закрыть статью ✕',
+  'art.close': 'Закрыть статью',
   'note.title.label': 'Название заметки',
+  'reader.trash': 'Переместить заметку в корзину',
   'reader.prev': 'Предыдущая заметка в списке',
   'reader.next': 'Следующая заметка в списке',
 
@@ -3736,20 +3736,34 @@ body:has(#tpl-editor) .menu{z-index:45}
 .icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
 .icon-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
 .list-head .icon-btn span{display:none}
-.art-toc{margin:4px 0 26px;border:1px solid var(--line);border-radius:var(--rad-l);background:var(--raised)}
-.art-toc summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14px}
-.art-toc ol{margin:0;padding:4px 14px 12px 36px;columns:2 260px;column-gap:28px;font-size:14px}
-.art-toc li{break-inside:avoid;margin:3px 0}
-.art-toc a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-.art-toc a:hover{color:var(--accent);text-decoration:underline}
-.art-note{padding-top:22px;margin-top:26px;border-top:2px solid var(--line);scroll-margin-top:12px}
-.art-note:first-of-type{border-top:0;margin-top:0;padding-top:0}
-.art-head{margin-bottom:12px}
-.art-head .flow-title{text-wrap:balance}
-.art-head h2 .num{color:var(--faint);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums}
-.art-head .art-acts{align-items:center}
-@media (max-width:760px), (pointer:coarse){.art-acts .btn{min-height:44px}}
-.art-end{margin-top:40px;padding-top:16px;border-top:2px solid var(--line);color:var(--faint);font-size:14px;text-align:center}
+/* Статья остаётся единым листом. Номера связывают заголовки с оглавлением. */
+.art-bar{display:flex;align-items:center;gap:8px;color:var(--muted);font:520 .875rem/1.3 var(--f-body)}
+.art-bar #art-close{margin-inline-start:auto}
+#reader .art-title{margin:8px 0 20px;font:620 var(--library-title-size)/1.23 var(--f-body);letter-spacing:-.04em;overflow-wrap:anywhere}
+.art-toc{margin-block:0 28px;background:var(--library-rail);border-radius:18px;padding:4px}
+.art-toc summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:44px;list-style:none;border-radius:14px;font:580 .9375rem/1.4 var(--f-body)}
+.art-toc summary::-webkit-details-marker{display:none}
+.art-toc summary svg{color:var(--accent);flex:none}
+.art-toc summary [data-icon=next]{margin-inline-start:auto;transform:rotate(90deg)}
+.art-toc[open] summary [data-icon=next]{transform:rotate(-90deg)}
+.art-toc ol{margin:0;padding:0 12px 8px 40px;columns:2 260px;column-gap:40px;font:480 .9375rem/1.45 var(--f-body)}
+.art-toc li{break-inside:avoid}
+.art-toc li::marker{font-variant-numeric:tabular-nums;color:var(--accent)}
+.art-toc a{display:block;padding:8px;border-radius:12px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.art-toc :is(a,summary):hover{background:var(--library-selection);color:var(--accent)}
+.art-note + .art-note{margin-top:36px}
+.art-head.flow-head{gap:4px 12px;align-items:center;margin-bottom:12px}
+.art-head.flow-head h2.flow-title{display:flex;align-items:baseline;gap:10px;flex:1 1 auto;min-width:min(100%,11rem);max-width:100%;font:620 clamp(1.25rem,2vw,1.625rem)/1.3 var(--f-body);letter-spacing:-.025em;text-wrap:balance}
+.art-head .art-name{min-width:0;overflow-wrap:break-word}
+.art-head .num{box-sizing:border-box;flex:none;min-width:30px;padding:5px 8px;background:var(--library-selection);color:var(--accent);border-radius:var(--rad-pill);text-align:center;font:600 .875rem/1.3 var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:normal}
+.art-head .art-acts{flex:0 1 auto;align-items:center;gap:4px;margin-inline-start:auto}
+.art-acts [data-art-edit]{color:var(--accent);background:var(--library-selection)}
+.art-end{margin:36px auto 0;width:fit-content;padding:8px 16px;border-radius:var(--rad-pill);background:var(--library-rail);color:var(--muted);font:500 .875rem/1.4 var(--f-body);text-align:center}
+@media (max-width:760px), (pointer:coarse){
+  .art-toc a{min-height:44px;padding-block:11px}
+  .art-head.flow-head h2.flow-title{flex-basis:min-content}
+  .art-head .art-acts .lib-tool{min-height:44px;min-width:44px}
+}
 .chips-row{display:none;gap:6px;overflow-x:auto;padding-block:10px;padding-inline:16px;border-bottom:1px solid var(--line);scrollbar-width:none}
 .chip{border:1px solid var(--line);background:var(--raised);border-radius:var(--rad-pill);padding:4px 11px;white-space:nowrap;color:var(--muted);font-size:13px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -7571,6 +7585,10 @@ body.secs-open #lib .rail.lib-window {
 #lib #reader-frame > #reader.lib-scroll-body { margin:8px 0; padding:0; }
 #lib #reader-frame:not(.note-sheet) > #reader { margin:0; }
 #reader:focus-visible { outline:2px solid var(--library-focus); outline-offset:-2px; }
+/* Фокус после закрытия редактора хранит место чтения. Ссылки и элементы управления сохраняют свой индикатор. */
+#md > :is(p,ul,ol,blockquote,pre,table,div)[data-reading-focus][tabindex="-1"]:focus-visible { outline:none; }
+#reader-trash { display:none; }
+#reader-trash-dialog .trash-note-title { overflow-wrap:anywhere; }
 #reader .note-heading { font:620 var(--library-title-size)/1.23 var(--f-body); letter-spacing:-.04em; }
 #lib .note-head { background:transparent; color:var(--ink); margin:0; padding:0; }
 #lib .reader-command-bar {
@@ -7601,6 +7619,12 @@ body.secs-open #lib .rail.lib-window {
   #lib .trash-tile .tl-acts { display:grid; grid-template-columns:minmax(0,1fr); }
   #lib #reader-frame.note-sheet { margin:8px; }
   #lib #reader-frame.note-sheet #reader > .doc { padding-inline:clamp(12px,4vw,20px); }
+  #lib .art-bar { position:sticky; top:0; z-index:4; background:var(--library-paper); }
+  #lib .art-bar .mbar { position:static; margin:0; padding:0; border:0; }
+  #reader-trash { display:inline-flex; margin-inline-start:auto; }
+  #lib .reader-command-bar .mbar { gap:4px; }
+  #lib .reader-command-bar .mnav { min-width:0; gap:4px; }
+  #lib .reader-command-bar .mpos { min-width:0; padding-inline:4px; font:500 .8125rem/1.35 var(--f-body); font-variant-numeric:tabular-nums; color:var(--muted); }
   #lib .note-sheet .mbar { margin-inline:0; padding-inline:0; background:var(--library-paper); }
 }
 /* Компоновка. Высота нижней панели входит в поток вместе с системным отступом. */
@@ -19820,7 +19844,13 @@ const artSig = (all, title) => plusOn() + '|' + S.artLimit + '|' + all.map(n => 
 function artNoteHtml(n, i) {
   const readOnly = !canEditIn(spaceOfNote(n));
   return `<section class="art-note" id="art-${esc(n.id)}" data-id="${esc(n.id)}">
-      <header class="art-head flow-head"><h2 class="flow-title" tabindex="-1"><span class="num" aria-hidden="true">${i + 1}.</span>${esc(noteTitle(n))}</h2><div class="art-acts flow-head-actions"><button class="btn" data-art-open="${esc(n.id)}" aria-label="${tt('art.open.note', { title: esc(noteTitle(n)) })}" title="${tt('art.open.title')}">${tt('art.open')}</button>${readOnly ? `<span class="hint">${tt('sp.reader.read.only')}</span>` : S.canWrite ? `<button class="btn" data-art-edit="${esc(n.id)}" aria-label="${tt('art.edit.note', { title: esc(noteTitle(n)) })}">${tt('art.edit')}</button>` : ''}</div></header>
+      <header class="art-head flow-head">
+        <h2 class="flow-title" tabindex="-1"><span class="num" aria-hidden="true">${i + 1}</span><span class="art-name">${esc(noteTitle(n))}</span></h2>
+        <div class="art-acts flow-head-actions">
+          <button type="button" class="lib-tool" data-art-open="${esc(n.id)}" aria-label="${tt('art.open.note', { title: esc(noteTitle(n)) })}" title="${tt('art.open.title')}">${uiIcon('external')}</button>
+          ${readOnly ? `<span class="hint">${tt('sp.reader.read.only')}</span>` : S.canWrite ? `<button type="button" class="lib-tool" title="${tt('art.edit')}" data-art-edit="${esc(n.id)}" aria-label="${tt('art.edit.note', { title: esc(noteTitle(n)) })}">${uiIcon('edit')}</button>` : ''}
+        </div>
+      </header>
       <div class="md">${(n.body || '').trim() ? renderMd(n.body) : `<p class="hint">${tt('art.noanswer')}</p>`}</div>
     </section>`;
 }
@@ -19835,7 +19865,7 @@ function artWire(root, terms) {
     }
     if (terms) revealFoldedContent(markTerms(md, terms));
   });
-  if (terms) root.querySelectorAll('.art-head h2').forEach(el => markTerms(el, terms));
+  if (terms) root.querySelectorAll('.art-head .art-name').forEach(el => markTerms(el, terms));
   root.querySelectorAll('.art-head h2').forEach(title => title.onkeydown = e => {
     if (e.key !== 'Escape') return;
     const link = $('#reader').querySelector(`[data-art-jump="${CSS.escape(title.closest('.art-note').dataset.id)}"]`);
@@ -19885,10 +19915,13 @@ function renderArticle(box, scrollTop) {
   if (!scrollTop && box.dataset.artSig === sig) return; // nothing changed, keep the reader as it is
   box.dataset.artSig = sig;
   box.innerHTML = `
-    <div class="mbar"${scAttr(S.section)}>${readerBackButton()}<span class="mnav"><span class="mpos">${tt('notes.n', { n: all.length })}</span></span></div>
-    <div class="eyebrow"><span>${tt('list.readall.label')}</span><button class="sec-link" id="art-close">${tt('art.close')}</button></div>
-    <h1>${esc(title)}</h1>
-    ${all.length ? `<details class="art-toc" ${(S.artTocOpen ?? (all.length <= 40 && !isPhone())) ? 'open' : ''}><summary>${tt('art.toc', { n: all.length })}</summary><ol>${all.map(n => `<li><a href="#art-${esc(n.id)}" data-art-jump="${esc(n.id)}">${esc(noteTitle(n))}</a></li>`).join('')}</ol></details>` : `<div class="empty-state">${tt('art.empty')}</div>`}
+    <div class="art-bar">
+      <div class="mbar"${scAttr(S.section)}>${readerBackButton()}</div>
+      ${uiIcon('readAll')}${tt('list.readall.label')}
+      <button type="button" class="lib-tool" id="art-close" aria-label="${tt('art.close')}" title="${tt('art.close')}">${uiIcon('close')}</button>
+    </div>
+    <h1 class="art-title">${esc(title)}</h1>
+    ${all.length ? `<details class="art-toc" ${(S.artTocOpen ?? (all.length <= 40 && !isPhone())) ? 'open' : ''}><summary>${uiIcon('bullets')}${tt('art.toc', { n: all.length })}${uiIcon('next', 18)}</summary><ol>${all.map(n => `<li><a href="#art-${esc(n.id)}" data-art-jump="${esc(n.id)}">${esc(noteTitle(n))}</a></li>`).join('')}</ol></details>` : `<div class="empty-state">${tt('art.empty')}</div>`}
     ${list.map((n, i) => artNoteHtml(n, i)).join('')}
     ${artTail(list.length, all.length)}`;
   artWire(box, terms);
@@ -20599,6 +20632,10 @@ reminderRows.onclick = event => {
   const id = button.dataset.reminderNote;
   if (!reminderAvailable(S.notes.get(id))) { void loadReminderList(true, true); return; }
   reminderSelected = {id, index: [...reminderRows.querySelectorAll('button')].indexOf(button)};
+  const state = history.state;
+  if (state?.nav?.reminderView === 'list' && state.nav.owner === S.uid) {
+    history.replaceState({...state, nav: {...state.nav, reminderSelected}}, '');
+  }
   setReminderView('note');
   openNote(id, null, true);
   $('#reader #back')?.focus({preventScroll: true});
@@ -21324,6 +21361,42 @@ function focusReadingPoint(target = $('#md mark.cur') || $('#reader .note-title'
   target.dataset.readingFocus = '';
   target.focus({ preventScroll: true });
 }
+function confirmReaderTrash(n) {
+  const uid = S.uid, linked = hasLinksToNotes([n.id]), index = readerListPosition?.index || 0;
+  const dialog = actionDialog({
+    id: 'reader-trash-dialog', titleId: 'reader-trash-title', title: tt('ed.del.ask'),
+    description: `<p class="trash-note-title">${esc(noteTitle(n))}</p>${linked ? `<p class="hint">${tt('link.trash.warn')}</p>` : ''}`,
+    actions: `<button class="btn" value="cancel" autofocus>${tt('btn.cancel')}</button>
+      <button class="btn danger" value="trash">${tt('bulk.del')}</button>`
+  });
+  dialog.addEventListener('keydown', e => e.stopPropagation());
+  dialog.addEventListener('close', async () => {
+    dialog.remove();
+    if (dialog.returnValue !== 'trash' || S.uid !== uid || !S.canWrite || S.mode !== 'lib' ||
+        S.editing || S.article || S.noteId !== n.id || !S.notes.has(n.id)) return;
+    const done = await trashNotes([n.id], true, linked);
+    if (!done.has(n.id) || uid !== S.uid || S.mode !== 'lib' || S.noteId || S.editing || S.article) return;
+    const reminders = S.reminderView === 'note';
+    const state = history.state;
+    if (reminders && state?.nav?.reminderView === 'note' &&
+        state.nav.reminderSelected?.id === n.id && state.nav.n === n.id && state.nav.owner === uid) {
+      // Список уже есть в истории перед заметкой. Возвращаемся к нему через popstate.
+      history.replaceState({...state, trashedReminderNote: true}, '');
+      history.back();
+      return;
+    }
+    // Заменяем страницу удалённой заметки до синхронизации истории при выходе из чтения.
+    if (reminders) showReminderList(true);
+    if (state?.nav?.n === n.id && state.nav.owner === uid)
+      history.replaceState({...state, nav: navNow()}, '');
+    if (reminders) return;
+    renderList();
+    focusListNote(n.id, index);
+  }, {once: true});
+  document.body.append(dialog);
+  dialog.showModal();
+  guardCheck();
+}
 function returnFromNote(id) {
   if (S.reminderView === 'note' && history.state?.nav?.reminderView === 'note') { history.back(); return; }
   if (S.trainNoteId === id && history.state?.nav?.m === 'lib') { history.back(); return; }
@@ -21446,10 +21519,12 @@ function renderReader(scrollTop) {
   if ((n.body || '').trim()) actions.push('find', 'stage');
   if (canEdit) actions.push('edit');
   const toolIds = {drill:'drill', history:'note-history-open', reminder:'push-reminder-open',
-    find:'find-in', stage:'stage-in', edit:'edit'};
+    find:'find-in', stage:'stage-in', edit:'edit', trash:'reader-trash'};
   box.innerHTML = `
     <div class="reader-command-bar">
-    <div class="mbar${clipOriginal ? ' clip-original-back' : ''}"${scAttr(S.section)}>${readerBackButton()}<span class="mnav"${clipOriginal ? ' hidden' : ''}><button class="btn icon-btn" type="button" id="prev-note" aria-label="${tt('reader.prev')}" ${nbr.prev ? '' : 'disabled'}>${CH_L}</button><span class="mpos">${nbr.pos}</span><button class="btn icon-btn" type="button" id="next-note" aria-label="${tt('reader.next')}" ${nbr.next ? '' : 'disabled'}>${CH_R}</button></span></div>
+    <div class="mbar${clipOriginal ? ' clip-original-back' : ''}"${scAttr(S.section)}>${readerBackButton()}<span class="mnav"${clipOriginal ? ' hidden' : ''}><button class="btn icon-btn" type="button" id="prev-note" aria-label="${tt('reader.prev')}" ${nbr.prev ? '' : 'disabled'}>${CH_L}</button><span class="mpos">${nbr.pos}</span><button class="btn icon-btn" type="button" id="next-note" aria-label="${tt('reader.next')}" ${nbr.next ? '' : 'disabled'}>${CH_R}</button></span>
+      ${canEdit && !clipOriginal ? noteTool('trash', 'trash', tt('reader.trash'), 'aria-haspopup="dialog"') : ''}
+    </div>
     <div class="eyebrow"><button class="sec-link" id="sec-link" title="${tt('list.goto.title')}">${esc(secPath(n.section))}</button>${S.linkBack && S.notes.has(S.linkBack) ? `<button class="link-back" id="link-back" title="${tt('reader.linkback')}">← ${esc(S.notes.get(S.linkBack).title.slice(0, 40))}</button>` : ''}</div>
     ${actions.length ? readerTools(actions, MOD) : ''}
     </div>
@@ -21464,6 +21539,7 @@ function renderReader(scrollTop) {
     <div class="md" id="md">${(n.body || '').trim() ? renderMd(n.body, n.id, n.title) : exactAnswerHtml(n.exactAnswer) || `<p class="hint">${tt('reader.noanswer')}</p>`}</div>`;
   for (const button of box.querySelectorAll('.reader-command-bar [data-note-tool]'))
     button.id = toolIds[button.dataset.noteTool];
+  if ($('#reader-trash')) $('#reader-trash').onclick = () => confirmReaderTrash(n);
   insertNoteCover(box.querySelector('.note-heading'), n);
   if ($('#note-history-open')) $('#note-history-open').onclick = event => openHistory(n.id, event.currentTarget);
   if ($('#push-reminder-open')) $('#push-reminder-open').onclick = event => openReminder(n, event.currentTarget);
@@ -34216,7 +34292,7 @@ window.addEventListener('notes-sync', event => {
 function rerender(delay = 40) {
   clearTimeout(rerenderT);
   rerenderT = setTimeout(() => {
-    if (NAV.pending && S.loaded.notes && S.loaded.sections) {
+    if (NAV.pending && S.loaded.notes && S.loaded.sections && (!NAV.pending.reminderView || S.loaded.trainPlan)) {
       const target = NAV.pending;
       NAV.pending = null;
       restoreHistoryEntry(target);
@@ -34717,7 +34793,7 @@ async function boot() {
     document.addEventListener('visibilitychange', refreshShareTargets);
     setInterval(refreshShareTargets, 60000);
   }
-  brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; payReturn(); restorePaymentOrigin(); if (trainingRestore || S.mode === 'train') rerender(); });
+  brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; payReturn(); restorePaymentOrigin(); if (trainingRestore || S.mode === 'train' || NAV.pending?.reminderView) rerender(); });
   setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
   const sectionsCollection = db.collection('sections');
   const sectionsOwner = S.uid;
@@ -34899,7 +34975,7 @@ async function boot() {
 }
 
 /* ---------- browser history: the phone's back gesture walks back through opened notes ---------- */
-var NAV = { ready: false, popping: false, t: 0, reloadHeading: history.state?.nav?.fragment ? history.state.nav : null, reloadArticle: history.state?.nav?.article ? history.state.nav : null };
+var NAV = { ready: false, popping: false, t: 0, pending: history.state?.nav?.reminderView ? history.state.nav : null, reloadHeading: history.state?.nav?.fragment ? history.state.nav : null, reloadArticle: history.state?.nav?.article ? history.state.nav : null };
 const isPhone = () => window.matchMedia('(max-width:760px)').matches;
 function navNow() {
   const visit = S.mode === 'lib' && S.headingVisit;
@@ -34907,7 +34983,7 @@ function navNow() {
   const reading = isPhone() && $('#lib').classList.contains('reading') && !(S.editing && !S.editing.id);
   return {m: S.mode, s: S.section, n: S.noteId || null, r: reading, owner: S.uid, ...(S.tag ? {tag: S.tag} : {}),
     ...(S.mode === 'prog' ? {settings:currentSettingsSession().category || 'look-panel'} : {}),
-    ...(S.mode === 'lib' && S.reminderView ? {reminderView: S.reminderView} : {}),
+    ...(S.mode === 'lib' && S.reminderView ? {reminderView: S.reminderView, reminderOrigin} : {}),
     ...(S.mode === 'lib' && S.article ? {article: true, q: S.q, here: S.searchHere, position: $('#reader').scrollTop} : {}),
     ...(visit ? {fragment: visit.fragment, visit} : {})};
 }
@@ -34921,18 +34997,24 @@ function histSync() {
     NAV.queued = false;
     if (NAV.popping || STAGE.session || history.state?.pushReminder || closingReminderHistory) return;
     const st = navNow(), cur = history.state?.nav;
+    // Удаление снимает класс чтения до возврата в список напоминаний.
+    if (st.reminderView === 'note' && !st.n && cur?.reminderView === 'note') return;
     if (!cur) { history.replaceState({ nav: st }, ''); return; }
+    if (cur.reminderView === 'list' && cur.owner === st.owner &&
+        st.reminderView === 'note' && cur.reminderSelected?.id === st.n) {
+      st.reminderSelected = cur.reminderSelected;
+    }
     if (navKey(cur) !== navKey(st)) history.pushState({ nav: st }, '');
   });
 }
 function navStart() {
-  if (NAV.ready || NAV.reloadHeading || NAV.reloadArticle) return; NAV.ready = true;
+  if (NAV.ready || NAV.pending || NAV.reloadHeading || NAV.reloadArticle) return; NAV.ready = true;
   const had = history.state;   // после обновления страницы запись и её признак «первая» уже есть
   history.replaceState({ nav: navNow(), root: had?.nav ? !!had.root : true }, '');
 }
 // «назад» в самой первой записи истории уходит с сайта, даже когда открыто окно: пока что-то открыто, ставим позади него защитную запись
 // (back закрывает окно и возвращает запись); закрыли окно кнопкой — защитную молча убираем
-const layerOpen = () => !!($('#practice-actions[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #prog .settings-sheet[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
+const layerOpen = () => !!($('#practice-actions[open], #reader-trash-dialog[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #prog .settings-sheet[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
 // Chrome умеет закрывать окна жестом «назад» без записей истории — CloseWatcher: нет анимации возврата, окно закрывается сразу;
 // без него (Safari, Firefox, старый Chrome) остаётся защитная запись
 function cwSync(open) {
@@ -34952,7 +35034,7 @@ function guardCheck() {
   if (hs?.practicePicker || closingPracticeHistory || hs?.studyPlan || closeStudyHistory || hs?.pushReminder || closingReminderHistory) return;
   // Переход по истории Chromium может обойти CloseWatcher. Для форм и заготовок
   // шаблонов на первой странице добавляем защитную запись.
-  if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#editor-folder-picker[open], #tpl-editor, #tpl-save-note, #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov, #prog .settings-sheet[open]')) return;
+  if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#editor-folder-picker[open], #tpl-editor, #tpl-save-note, #reader-trash-dialog[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov, #prog .settings-sheet[open]')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
@@ -34971,7 +35053,7 @@ function closeTopLayer(fromHistory = false) {
   if (study) { study.querySelector('[data-study-close]').click(); return true; }
   const preview = $('#share-preview[open]');
   if (preview) { $('#share-preview-back').click(); return true; }
-  const confirmDialog = $('#trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open]');
+  const confirmDialog = $('#reader-trash-dialog[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open]');
   if (confirmDialog) { confirmDialog.close('cancel'); return true; }
   const cover = $('.cover-sheet[open]');
   if (cover) { cover.querySelector('.flow-close').click(); return true; }
@@ -35053,7 +35135,7 @@ window.addEventListener('popstate', e => {
     restoreClipDraft();
     return;
   }
-  if (!S.loaded.notes || !S.loaded.sections) {
+  if (!S.loaded.notes || !S.loaded.sections || (e.state?.nav?.reminderView && !S.loaded.trainPlan)) {
     // Жест уже изменил запись браузера. Применим последнюю цель, когда будут известны её раздел и заметка.
     NAV.reloadHeading = null;
     NAV.pending = e.state?.nav;
@@ -35069,7 +35151,14 @@ window.addEventListener('popstate', e => {
     else history.pushState(e.state?.root && navKey(e.state.nav) === navKey(here) ? { nav: here, guard: true } : { nav: here }, '');
     return;
   }
-  if (e.state?.nav) restoreHistoryEntry(e.state.nav);
+  const target = e.state?.nav;
+  // «Вперёд» после удаления оставляет открытым список, пока заметка в корзине.
+  if (e.state?.trashedReminderNote && target?.owner === S.uid &&
+      here.reminderView === 'list' && !S.notes.has(target.n)) {
+    history.back();
+    return;
+  }
+  if (target) restoreHistoryEntry(target);
   const version = e.state?.versionView;
   if (version?.owner === S.uid) openHistory(version.note, document.activeElement, version);
 });
@@ -35081,7 +35170,9 @@ function restoreHistoryEntry(st) {
     if (st.owner && st.owner !== S.uid) return;
     if (st.m !== S.mode) setMode(st.m, st.settings);
     else if (st.m === 'prog') selectSettingsCategory(st.settings || 'look-panel');
-    if (st.m === 'lib' && st.owner === S.uid && remindersAllowed()) {
+    if (st.m === 'lib' && st.owner === S.uid && st.reminderView && remindersAllowed()) {
+      reminderOrigin = st.reminderOrigin?.uid === S.uid ? st.reminderOrigin : null;
+      if (st.reminderSelected) reminderSelected = st.reminderSelected;
       if (st.reminderView === 'list') { showReminderList(true); return; }
       if (st.reminderView === 'note' && reminderAvailable(S.notes.get(st.n))) {
         setReminderView('note'); openNote(st.n, null, true);
