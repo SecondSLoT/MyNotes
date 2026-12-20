@@ -10588,7 +10588,7 @@ const UI_ICONS_16 = {
 
 // Размер области нажатия задаёт кнопка. Все знаки получают цвет от текста команды.
 function uiIcon(name, size = 20, className = '') {
-  const compact = Object.hasOwn(UI_ICONS_16, name);
+  const compact = Object.prototype.hasOwnProperty.call(UI_ICONS_16, name);
   const grid = compact ? 16 : 24;
   const stroke = compact ? 1.5 : size <= 16 ? 2 : 1.75;
   const shape = compact ? UI_ICONS_16[name] : UI_ICONS[name];
@@ -15627,7 +15627,7 @@ function localBackup() {
   const data = Object.fromEntries(BACKUP_FIELDS.filter(key => saved[key]).map(key => [key, saved[key]]));
   // Старый браузер знает дату, но не метку устройства и не время выбора интервала.
   if (!data.copy && backupValidDate(saved.last)) data.copy = { date: saved.last, at: Date.parse(saved.last) };
-  if (!data.schedule && Object.hasOwn(BACKUP_EVERY, saved.every)) data.schedule = { every: saved.every, at: 0 };
+  if (!data.schedule && Object.prototype.hasOwnProperty.call(BACKUP_EVERY, saved.every)) data.schedule = { every: saved.every, at: 0 };
   if (!data.pause && backupValidDate(saved.snooze))
     data.pause = { until: saved.snooze, at: Date.parse(addDays(saved.snooze, -7)) };
   return data;
@@ -15653,7 +15653,7 @@ function backupConf() {
   return {
     revision: schedule?.revision || 0,
     copy: backupValidDate(copy?.date) ? copy : null,
-    every: Object.hasOwn(BACKUP_EVERY, schedule?.every) ? schedule.every : 'month',
+    every: Object.prototype.hasOwnProperty.call(BACKUP_EVERY, schedule?.every) ? schedule.every : 'month',
     snooze: backupValidDate(pause?.until) && pause.at >= (copy?.at ?? 0) &&
       (schedule?.revision ? pause.revision === schedule.revision : pause.at >= (schedule?.at ?? 0)) ? pause.until : '',
   };
@@ -15677,7 +15677,7 @@ function paintBackupSettings() {
   if (S.mode === 'prog') renderProg();
 }
 async function setBackupSchedule(every, origin = 'data') {
-  if (S.backupSchedule?.busy || !Object.hasOwn(BACKUP_EVERY, every)) return false;
+  if (S.backupSchedule?.busy || !Object.prototype.hasOwnProperty.call(BACKUP_EVERY, every)) return false;
   const uid = S.uid, state = S.backupSchedule = { every, origin, busy: true };
   paintBackupSettings();
   try {
@@ -15751,7 +15751,7 @@ function backupDate(copy) {
   const date = new Date(y, m - 1, d).toLocaleDateString('ru-RU', {
     day: 'numeric', month: 'long', year: y === new Date().getFullYear() ? undefined : 'numeric',
   });
-  return Object.hasOwn(BACKUP_DEVICES, copy.device) ? tt('backup.date.device', { date, device: BACKUP_DEVICES[copy.device] }) : date;
+  return Object.prototype.hasOwnProperty.call(BACKUP_DEVICES, copy.device) ? tt('backup.date.device', { date, device: BACKUP_DEVICES[copy.device] }) : date;
 }
 /* zip без библиотек: сжатие — CompressionStream браузера (изображения и так сжаты — их кладём как есть) */
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -18460,7 +18460,7 @@ async function setFolderTrain(id, val) {
   const f = S.sections.get(id); if (!f) return;
   const data = id === TRAINING_EXAMPLE_SECTION ? {train: val, examplePending: false} : {train: val};
   const before = {train: f.train};
-  if (Object.hasOwn(data, 'examplePending')) before.examplePending = f.examplePending;
+  if (Object.prototype.hasOwnProperty.call(data, 'examplePending')) before.examplePending = f.examplePending;
   Object.assign(f, data); rerender(); updateBadge();
   const ok = await write(() => S.db.collection('sections').doc(id).update(data), tt(val ? 'sec.train.on' : 'sec.train.off', {section: f.title}));
   if (!ok) {
@@ -21219,8 +21219,8 @@ function dropDraft(id) {
 function draftDiffers(id, d) {
   const n = id ? S.notes.get(id) : null;
   if (!n) return !!(d.title || d.body || d.exactAnswer || d.cover);
-  if (Object.hasOwn(d, 'cover') && coverKey(d.cover) !== coverKey(n.cover)) return true;
-  return d.title !== n.title || d.body !== (n.body || '') || d.section !== n.section || (d.tags || []).join(' ') !== (n.tags || []).join(' ') || !!d.ref !== !!n.ref || (Object.hasOwn(d, 'exactAnswer') && exactKey(d.exactAnswer) !== exactKey(n.exactAnswer));
+  if (Object.prototype.hasOwnProperty.call(d, 'cover') && coverKey(d.cover) !== coverKey(n.cover)) return true;
+  return d.title !== n.title || d.body !== (n.body || '') || d.section !== n.section || (d.tags || []).join(' ') !== (n.tags || []).join(' ') || !!d.ref !== !!n.ref || (Object.prototype.hasOwnProperty.call(d, 'exactAnswer') && exactKey(d.exactAnswer) !== exactKey(n.exactAnswer));
 }
 function templateUntouched(editor) {
   const {draft, templateSeed: seed} = editor;
@@ -21232,14 +21232,14 @@ function templateUntouched(editor) {
     draft.section === seed.section && tags(draft.tags) === tags(seed.tags) &&
     !!draft.ref === !!seed.ref && exactKey(draft.exactAnswer) === exactKey(seed.exactAnswer) && coverKey(draft.cover) === coverKey(seed.cover);
 }
-const draftExact = (draft, note) => exactAnswerConfig(Object.hasOwn(draft, 'exactAnswer') ? draft.exactAnswer : note?.exactAnswer);
+const draftExact = (draft, note) => exactAnswerConfig(Object.prototype.hasOwnProperty.call(draft, 'exactAnswer') ? draft.exactAnswer : note?.exactAnswer);
 function applyEditorDraft(editor, draft, note) {
   const section = typeof draft.section === 'string' && (editor.restoredDraft || !draft.section || S.sections.has(draft.section))
     ? draft.section : editor.draft.section;
   if (draft.allowUnfiled === true || !section) editor.allowUnfiled = true;
   Object.assign(editor.draft, { title: draft.title, section,
     tags: draft.tags || [], ref: !!draft.ref, body: draft.body, exactAnswer: draftExact(draft, note),
-    cover: noteCoverConfig(Object.hasOwn(draft, 'cover') ? draft.cover : note?.cover) });
+    cover: noteCoverConfig(Object.prototype.hasOwnProperty.call(draft, 'cover') ? draft.cover : note?.cover) });
   if (!editor.id && draft.templateId) {
     editor.fromTemplate = true;
     editor.templateId = draft.templateId;
@@ -22678,10 +22678,10 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
   const skeleton = `<span class="tpl-skeleton" aria-hidden="true"></span>`;
   function launch(id, template) {
     if (!S.plan?.pro) return;
-    if (newNote(false, null, {...template, templateId: id, templateSource: Object.hasOwn(builtinTemplates, id) ? id : 'personal', anchor})) D.close(false);
+    if (newNote(false, null, {...template, templateId: id, templateSource: Object.prototype.hasOwnProperty.call(builtinTemplates, id) ? id : 'personal', anchor})) D.close(false);
   }
   function launchButton(id, label, descriptionId) {
-    const attr = Object.hasOwn(builtinTemplates, id) ? 'data-tpl-ready' : 'data-tpl-open';
+    const attr = Object.prototype.hasOwnProperty.call(builtinTemplates, id) ? 'data-tpl-ready' : 'data-tpl-open';
     return `<button class="action-row" type="button" ${attr}="${esc(id)}"${descriptionId ? ` aria-describedby="${descriptionId}"` : ''}>${esc(label)}</button>`;
   }
   function pinButton(id, label) {
@@ -22954,7 +22954,7 @@ function openTemplates(anchor, resume, protectedKey, returnToNote) {
         if (templates === listed) return;
         templates = listed;
         if (S.plan?.pro) {
-          const exists = id => Object.hasOwn(builtinTemplates, id) || templates.some(t => t.id === id);
+          const exists = id => Object.prototype.hasOwnProperty.call(builtinTemplates, id) || templates.some(t => t.id === id);
           if (source === 'server') {
             if (pinned && !exists(pinned)) { pinned = null; store.set(pinKey, null); }
             recent = recent.filter(exists);
@@ -26173,7 +26173,7 @@ function mdBlocks(parent, alignInline = false) {
     if (n.tagName === 'OL') delimiter = delimiter === '.' ? ')' : '.';
     else if (n.nodeType === 1 || n.textContent.trim()) delimiter = ')';
     if (n.matches?.('.editor-link-offer')) continue;
-    if (n.nodeType === 1 && n.hasAttribute('data-callout-label') && Object.hasOwn(CALLOUTS, parent.dataset?.callout)) continue;
+    if (n.nodeType === 1 && n.hasAttribute('data-callout-label') && Object.prototype.hasOwnProperty.call(CALLOUTS, parent.dataset?.callout)) continue;
     if (n.nodeType === 1 && BLOCK_TAGS.has(n.tagName)) { flush(); const b = mdBlock(n, delimiter); if (b && b.trim()) out.push(b); }
     else buf.push(n);
   }
@@ -26199,7 +26199,7 @@ function mdBlock(el, delimiter = '.') {
   if (tag === 'UL' || tag === 'OL') return mdList(el, delimiter);
   if (tag === 'BLOCKQUOTE') {
     const body = mdBlocks(el).join('\n\n');
-    return [Object.hasOwn(CALLOUTS, el.dataset.callout) ? '> [!' + el.dataset.callout + ']' : '',
+    return [Object.prototype.hasOwnProperty.call(CALLOUTS, el.dataset.callout) ? '> [!' + el.dataset.callout + ']' : '',
       ...body.split('\n').map(line => line ? '> ' + line : '>')].filter(Boolean).join('\n');
   }
   if (tag === 'HR') return '---';
@@ -26418,7 +26418,7 @@ function visPasteRich(vis, cd, plain) {
     }
   }
   for (const quote of box.querySelectorAll('blockquote[data-callout]')) {
-    if (Object.hasOwn(CALLOUTS, quote.dataset.callout)) quote.querySelector(':scope > [data-callout-label]')?.remove();
+    if (Object.prototype.hasOwnProperty.call(CALLOUTS, quote.dataset.callout)) quote.querySelector(':scope > [data-callout-label]')?.remove();
   }
   const st = el => (el.getAttribute('style') || '').toLowerCase();
   if (!box.querySelector('pre') && [...box.querySelectorAll('div, span')].some(el => /white-space\s*:\s*pre/.test(st(el))) && /\n/.test(plain)) {
@@ -30138,7 +30138,7 @@ function wireDebugPanel() {
     b.dataset.dbgAct === 'remind' ? tt('dbg.mail.sent') : tt('dbg.done', {what: b.textContent}), '[data-dbg-act="' + b.dataset.dbgAct + '"]'));
   p.querySelector('.dbg-lim').oninput = e => {
     const field = e.target;
-    if (Object.hasOwn(debugLimits, field.id)) { field.setCustomValidity(''); debugDraft.set(field.id, field.value); }
+    if (Object.prototype.hasOwnProperty.call(debugLimits, field.id)) { field.setCustomValidity(''); debugDraft.set(field.id, field.value); }
   };
   $('#dbg-lim-go').onclick = () => {
     const body = putLimits();
@@ -31071,7 +31071,7 @@ function renderTrain() {
     dismissing ? tt('tr.settings.saving') : settings.dismissIntroFailed ? tt('tr.example.dismiss.failed') :
     S.trainingExampleFailed ? tt('tr.example.failed') : '';
   const focused = document.activeElement;
-  const filter = ['s', 't', 'o', 'l'].find(key => Object.hasOwn(focused.dataset, key));
+  const filter = ['s', 't', 'o', 'l'].find(key => Object.prototype.hasOwnProperty.call(focused.dataset, key));
   const focusedControl = root.contains(focused) && (focused.id ? '#' + CSS.escape(focused.id) :
     filter ? `[data-${filter}="${CSS.escape(focused.dataset[filter])}"]` : null);
   const materialFocused = document.activeElement?.id === 'train-material';
@@ -31145,7 +31145,7 @@ function renderTrain() {
   });
   $('#start-review').onclick = () => startSession(shuffle(rq.due).concat(rq.fresh), 'review', tt('tr.review'));
   const save = button => {
-    const selector = ['s', 't', 'o', 'l'].find(key => Object.hasOwn(button.dataset, key));
+    const selector = ['s', 't', 'o', 'l'].find(key => Object.prototype.hasOwnProperty.call(button.dataset, key));
     S.trainFilterRemoved = false;
     store.set(trainingFiltersKey(), S.trainOpts);
     renderTrain();
@@ -33710,7 +33710,7 @@ async function boot() {
         const patch = currentSettingsSession().writing;
         for (const key of Object.keys(patch || {})) {
           if (!d.metadata?.hasPendingWrites && next[key] !== patch[key]) continue;
-          if (Object.hasOwn(S.settings, key)) next[key] = S.settings[key];
+          if (Object.prototype.hasOwnProperty.call(S.settings, key)) next[key] = S.settings[key];
           else delete next[key];
         }
         S.settings = next;
