@@ -8083,7 +8083,7 @@ function menuFolderButtons(act, cur, exclude, attr = 'data-sec') {
   for (const { s } of options) counts.set(s.title, (counts.get(s.title) || 0) + 1);
   return options.map(({ s, depth }) => {
     const name = counts.get(s.title) > 1 ? secPath(s.id) : s.title;
-    return `<button data-act="${act}" ${attr}="${esc(s.id)}" role="menuitem" class="u-pl" style="--pl:${10 + depth * 14}px" ${s.id === cur ? 'disabled' : ''}><span class="ico" aria-hidden="true">${s.id === cur ? '✓' : ''}</span>${esc(name)}</button>`;
+    return `<button data-act="${act}" ${attr}="${esc(s.id)}" role="menuitem" class="u-pl" style="--pl:${10 + depth * 14}px" ${s.id === cur ? 'disabled aria-current="true"' : ''}><span class="ico" aria-hidden="true">${s.id === cur ? '✓' : ''}</span>${esc(name)}</button>`;
   }).join('');
 }
 async function migrateTree() {
@@ -18549,6 +18549,15 @@ function renderMenu() {
   let left = Math.min(a.right - w, window.innerWidth - w - 8); left = Math.max(8, left);
   let top = a.bottom + 4; if (top + h > window.innerHeight - 8) top = Math.max(8, a.top - h - 4);
   menuEl.style.left = left + 'px'; menuEl.style.top = top + 'px';
+  if (M.move) {
+    const list = menuEl.querySelector('.menu-scroll'), current = list.querySelector('[aria-current=true]');
+    if (current) {
+      (current.nextElementSibling || current.previousElementSibling || menuEl.querySelector('[data-act=move-back]'))
+        .focus({preventScroll:true});
+      scrollWithin(list, current);
+      return;
+    }
+  }
   menuEl.querySelector('button:enabled')?.focus();
 }
 menuEl.addEventListener('submit', async e => {
@@ -20332,6 +20341,7 @@ if (window.visualViewport) {
     if (kb) { root.style.setProperty('--vvh', vv.height + 'px'); root.style.setProperty('--vvt', (vv.pageTop || 0) + 'px'); }
     else { root.style.removeProperty('--vvh'); root.style.removeProperty('--vvt'); }
     menuAboveKb();
+    if (geometryChanged) restoreBackgroundEditorScroll();
     if (reduced && (keyboardOpened || geometryChanged)) {
       queueEditorCaret(keyboardOpened);
       if (document.activeElement?.id === 'exact-input') {
@@ -21400,13 +21410,46 @@ function caretY(ta, pos) { // pixel offset of a textarea position (mirror elemen
   document.body.appendChild(m); const y = mk.offsetTop; m.remove(); return y;
 }
 let editorCaretFrame = 0, alignEditorCaret = false;
+function restoreBackgroundEditorScroll() {
+  const saved = S.editing?.backgroundScroll;
+  if (!saved || saved.frame || document.hidden) return;
+  saved.frame = requestAnimationFrame(() => {
+    saved.frame = 0;
+    if (S.editing?.backgroundScroll !== saved || document.hidden) return;
+    const form = saved.box.querySelector('#ed');
+    if (!form?.getClientRects().length) return;
+    for (const field of form.querySelectorAll('#ed-body, #ed-prev')) {
+      if (saved.fields.has(field.id)) field.scrollTop = saved.fields.get(field.id);
+    }
+    saved.box.scrollTop = saved.top;
+  });
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { restoreBackgroundEditorScroll(); return; }
+  const editor = S.editing;
+  if (!editor) return;
+  delete editor.backgroundScroll;
+  if (!isPhone()) return;
+  const form = $('#ed'), box = form?.closest('#reader, #edit-overlay');
+  if (!box || !form.getClientRects().length) return;
+  // При возврате клавиатура и фокус восстанавливаются отдельно. До первого действия держим место чтения.
+  const fields = new Map([...form.querySelectorAll('#ed-body, #ed-prev')].map(field => [field.id, field.scrollTop]));
+  editor.backgroundScroll = {box, top:box.scrollTop, fields, frame:0};
+});
+window.addEventListener('focus', restoreBackgroundEditorScroll);
+for (const event of ['pointerdown', 'keydown', 'beforeinput', 'wheel']) {
+  document.addEventListener(event, () => {
+    if (S.editing?.backgroundScroll) delete S.editing.backgroundScroll;
+  }, {capture:true, passive:true});
+}
 function queueEditorCaret(alignTop = false) {
+  if (S.editing?.backgroundScroll) return;
   alignEditorCaret ||= alignTop;
   if (editorCaretFrame) return;
   editorCaretFrame = requestAnimationFrame(() => {
     editorCaretFrame = 0;
     const align = alignEditorCaret; alignEditorCaret = false;
-    keepEditorCaretVisible(align);
+    if (!S.editing?.backgroundScroll) keepEditorCaretVisible(align);
   });
 }
 function visualCaretRect(field, node, offset) {
