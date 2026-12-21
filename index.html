@@ -6142,7 +6142,6 @@ button.home-train {
   font-size:var(--library-caption-size); border-radius:var(--library-panel-radius);
 }
 .lib-quick .ico { color:var(--accent); }
-.lib-quick .n { position:absolute; inset-inline-start:100%; top:-3px; font-size:.6875rem; color:var(--muted); }
 .lib-quick .hl[aria-current="true"], .lib-quick .hl:hover, .home-links .switcher .hl[aria-pressed=false]:hover {
   background:var(--library-selection); color:var(--accent);
 }
@@ -6154,8 +6153,6 @@ button.home-train {
   .home-links .switcher .ico { display:none; }
   .lib-quick { grid-template-columns:1fr; }
   .lib-quick .hl { flex-direction:row; justify-content:start; padding-inline:10px; }
-  .lib-quick .n { position:static; }
-  .lib-quick .ico { display:flex; gap:3px; }
 }
 
 .lib-group, .lib-context, .lib-heading, .lib-tools {
@@ -7357,8 +7354,6 @@ img[data-card-media]:not([src]){visibility:hidden}
 .card{background:var(--raised);border:1px solid var(--line);border-radius:var(--rad-2xl);padding:clamp(18px,4vw,32px)}
 .card .q{font:600 clamp(19px,2.6vw,24px)/1.3 var(--f-display);margin:10px 0 0;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
 .item .t,.art-note h2{overflow-wrap:anywhere}
-.title-input{display:block;width:100%;font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit;background:transparent;border:0;padding:0;margin:0;resize:none;overflow:hidden;box-sizing:border-box}
-#title-input:focus{outline:none;box-shadow:none;caret-color:var(--accent)}
 @media (max-width:760px){body:not(.mode-lib) .search{display:none}}
 
 .reveal{width:100%;margin-top:24px}
@@ -7879,6 +7874,7 @@ body.secs-open #lib .rail.lib-window {
 #lib #reader-frame:not(.note-sheet) > #reader { margin:0; }
 #reader:focus-visible { outline:2px solid var(--library-focus); outline-offset:-2px; }
 /* Фокус после закрытия редактора хранит место чтения. Ссылки и элементы управления сохраняют свой индикатор. */
+#reader .note-title[data-reading-focus][tabindex="-1"]:focus-visible,
 #md > :is(p,ul,ol,blockquote,pre,table,div)[data-reading-focus][tabindex="-1"]:focus-visible { outline:none; }
 #reader-trash { display:none; }
 #reader-trash-dialog .trash-note-title { overflow-wrap:anywhere; }
@@ -11712,13 +11708,12 @@ function createLibraryMotion() {
   };
 }
 
-function libraryHomeLinks({current, home = 'all', trash = 0}) {
+function libraryHomeLinks({current, home = 'all'}) {
   const view = current === 'all' || current === '/folders' ? current : home;
   const link = (id, icon, key, tab = false) => {
     const pressed = tab ? ` aria-pressed="${view === id}"` : '';
-    const count = id === 'trash' && trash ? `<span class="n">${Number(trash)}</span>` : '';
     return `<button type="button" class="hl" data-hl="${id}" aria-current="${current === id}"${pressed}>
-      <span class="ico">${uiIcon(icon,tab ? 18 : 20)}${count}</span><span class="hl-t">${tt(key)}</span></button>`;
+      <span class="ico">${uiIcon(icon,tab ? 18 : 20)}</span><span class="hl-t">${tt(key)}</span></button>`;
   };
   return `<div class="home-links">
     <div class="switcher" role="group" aria-label="${tt('library.home.view')}">
@@ -15969,7 +15964,7 @@ function folderDestination(id) {
 }
 // Быстрые переходы на уровне библиотеки.
 function homeLinksHtml() {
-  return libraryHomeLinks({current:S.section, home:libraryHome(), trash:trashSize()});
+  return libraryHomeLinks({current:S.section, home:libraryHome()});
 }
 function railCtx() {
   if (!S.sections.has(S.section)) return null;
@@ -20583,42 +20578,6 @@ $('#items').addEventListener('dblclick', e => {
   const n = S.notes.get(b.dataset.id); if (!n) return;
   getSelection().removeAllRanges(); S.renaming = { id: n.id, draft: n.title || '', fresh: true }; renderList();
 });
-// двойной клик по заголовку открытой заметки — поле с названием прямо в заголовке: Enter или клик мимо — сохранить, Esc — отмена
-function editTitleInReader(id) {
-  const n = S.notes.get(id); const h1 = $('#reader h1'); if (!n || !h1 || S.editing || $('#title-input')) return;
-  h1.innerHTML = `<textarea id="title-input" class="title-input" rows="1" autocomplete="off" enterkeyhint="done" aria-label="${tt('note.title.label')}">${esc(n.title || '')}</textarea>`;
-  const ta = $('#title-input'); const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
-  fit(); ta.oninput = fit; ta.focus(); ta.select();
-  let done = false;
-  const finish = async save => {
-    if (done) return;
-    const title = ta.value.replace(/\s*\n\s*/g, ' ').trim();
-    if (save && !title) {
-      ta.setAttribute('aria-invalid', 'true');
-      ta.title = tt('rename.required'); toast(ta.title);
-      return;
-    }
-    done = true;
-    if (!save || title === n.title) { renderReader(); focusReadingPoint(); return; }
-    ta.readOnly = true;
-    const patch = { title, updated: new Date().toISOString() };
-    const candidate = searchEditCandidate(id);
-    const ok = await write(() => S.db.collection('notes').doc(id).update(patch), tt('note.renamed'));
-    if (!ok && ta.isConnected) { done = false; ta.readOnly = false; ta.focus(); return; }
-    if (ok && S.notes.has(id)) {
-      Object.assign(S.notes.get(id), patch);
-      showSearchEditFeedback(candidate);
-    }
-    renderList();
-    if (S.noteId === id && !S.editing) { renderReader(); focusReadingPoint(); }
-  };
-  ta.onkeydown = e => {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); }
-    else if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); finish(true); }
-  };
-  ta.onblur = () => finish(true);
-  ta.addEventListener('input', () => ta.removeAttribute('aria-invalid'));
-}
 $('#items').addEventListener('input', e => { if (e.target.id === 'rename-input' && S.renaming) S.renaming.draft = e.target.value.replace(/\s*\n\s*/g, ' '); });
 $('#items').addEventListener('submit', e => { e.preventDefault(); saveRename(); });
 $('#items').addEventListener('keydown', e => {
@@ -22486,11 +22445,20 @@ function renderReader(scrollTop) {
   else setupHits(box, match?.query === S.q ? match : null);
   $('#pin') && ($('#pin').onclick = e => togglePin(n.id, e.currentTarget));
   if (pinFocused) $('#pin')?.focus({ preventScroll: true });
-  if (canEdit) box.querySelector('h1').ondblclick = e => { if (e.target.closest('button, textarea')) return; getSelection().removeAllRanges(); editTitleInReader(n.id); };
+  if (canEdit) box.querySelector('h1').ondblclick = e => {
+    if (e.target.closest('button, a') || S.editing || !S.canWrite) return;
+    getSelection().removeAllRanges();
+    startEdit(n.id);
+    const title = box.querySelector('#ed-title');
+    if (title) { title.focus({preventScroll:true}); title.select(); }
+  };
   $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
   { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks action-list'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button class="action-row" type="button" data-bl="${esc(x.id)}"><span>${esc(x.title)} <small>${esc(secPath(x.section))}</small></span></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id, undefined, b); }; } }
   wireChecklist(md, n);
-  if (A) {
+  if (A?.noteTitle) {
+    box.scrollTop = 0;
+    focusReadingPoint(box.querySelector('.note-title'));
+  } else if (A) {
     const block = match?.block >= 0 ? match.block : A.block;
     const heading = A.heading && md.querySelector('[data-heading-id="' + CSS.escape(A.heading) + '"]');
     const el = heading || md.children[Math.min(block, md.children.length - 1)];
@@ -23445,6 +23413,7 @@ function applyEditAnchor(E) {
 }
 // from the editor back to reading: remember which block the caret was in
 function editorAnchor(E) {
+  if (E.id && !E.matchAnchor && document.activeElement?.id === 'ed-title') return {noteTitle:true};
   const vis = $('#ed-prev'), ta = $('#ed-body'), box = $('#reader');
   if (E.pane === 'vis' && vis) {
     const sel = getSelection();
@@ -27273,7 +27242,7 @@ function renderEditor(box) {
     fitNoteHeading(titleField);
     titleField.addEventListener('input', () => fitNoteHeading(titleField));
     titleField.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' || event.isComposing) return;
+      if (event.key !== 'Enter' || event.isComposing || event.ctrlKey || event.metaKey) return;
       event.preventDefault();
       focusEditorField(ta || vis);
     });
@@ -31583,7 +31552,7 @@ function shareBadgeAnchor(id, root) {
 function renderShareBadges() {
   renderList();
   const title = $('#reader .note-head .note-title'), note = S.notes.get(S.noteId);
-  if (!title || !note || S.editing || $('#title-input')) return;
+  if (!title || !note || S.editing) return;
   const badge = title.querySelector('[data-share-note]');
   const focused = badge && document.activeElement === badge;
   const label = noteShareLabel(note);
@@ -35273,7 +35242,7 @@ function rerender(delay = 40) {
       returnToClipDraft();
     }
     S.editing?.refreshClipDuplicate?.();
-    if (S.mode === 'lib') { renderRail(); renderList(); if (!S.editing && !$('#title-input')) renderReader(); }
+    if (S.mode === 'lib') { renderRail(); renderList(); if (!S.editing) renderReader(); }
     else if (S.mode === 'train') { if (!S.train) renderTrain(); else refreshSession(); }
     else if (S.mode === 'prog') renderProg();
     if (NAV.reloadArticle && S.loaded.notes && S.loaded.sections) {
