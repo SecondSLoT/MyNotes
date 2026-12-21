@@ -850,7 +850,7 @@ window.STR = {
   'sec.del.withsubs': 'Удалить вместе с подразделами',
   'sec.del.hasnotes': 'В разделе {n} {n|заметка|заметки|заметок}. Сначала перенеси их в другой раздел через «⋮ → Перенести в раздел» или удали',
   'sec.del.empty': 'Удалить пустой раздел «{section}»?',
-  'sec.train.in': 'Тренируется в составе «{section}»',
+  'sec.train.excluded.in': 'Убрано из тренировки вместе с «{section}»',
   'sec.both.saved.free': 'Для «{section}» режим сохранён и снова будет действовать с Pro',
   'sec.both.saved': 'сохранено',
   'sec.both.in': 'В обе стороны — в составе «{section}»',
@@ -2372,7 +2372,7 @@ window.STR = {
   'help.edit.8': '<b>Файлы.</b> Вставь изображение из буфера, перетащи его или выбери кнопкой. Оно сожмётся и загрузится на сервер. В Pro скрепка прикрепляет PDF и документы Word, Excel и PowerPoint',
   'help.edit.9': '<b>Изображения.</b> Подключи GitHub в «Настройках» ⚙ → «Изображения» — тогда изображение можно вставить из буфера, перетащить файлом или выбрать кнопкой: оно загрузится в папку <code>img</code> твоего репозитория. Неиспользуемые файлы находятся там же — «Найти неиспользуемые»',
   'help.train': 'Тренировка',
-  'help.train.1': 'Если что-то нужно выучить — термины, слова, билеты, — включи тренировку для раздела: «Тренировать заметки раздела» в его меню. Заголовок заметки станет вопросом, текст — ответом',
+  'help.train.1': 'Если что-то нужно выучить — термины, слова, билеты, — включи тренировку для раздела: «Тренировать заметки раздела» в его меню. Заголовок заметки станет вопросом, текст — ответом. Подраздел можно целиком убрать из тренировки через его меню',
   'help.train.2': 'Во вкладке «Тренировка» видно, что пора повторить и сколько доступно новых карточек. Интервалы считает FSRS, дневной лимит меняется в настройках',
   'help.train.3': 'Вспомни ответ, открой его и оцени себя. <b>Знаю</b> — карточка вернётся позже, <b>С трудом</b> — раньше, <b>Не знаю</b> — в конце занятия и завтра',
   'help.train.6': '<b>В ReteNote Pro</b> доступны пропуски <b>[…]</b> в тексте, обратные карточки через «Спрашивать в обе стороны», подробная статистика, настройки интервалов и лимиты новых карточек по разделам',
@@ -8223,7 +8223,7 @@ body.secs-open #lib .rail.lib-window {
         </ul></section>
       <section id="h-train"><h3>Тренировка</h3>
         <ul>
-          <li>Если что-то нужно выучить — термины, слова, билеты, — включи тренировку для раздела: «Тренировать заметки раздела» в его меню. Заголовок заметки станет вопросом, текст — ответом</li>
+          <li>Если что-то нужно выучить — термины, слова, билеты, — включи тренировку для раздела: «Тренировать заметки раздела» в его меню. Заголовок заметки станет вопросом, текст — ответом. Подраздел можно целиком убрать из тренировки через его меню</li>
           <li>Во вкладке «Тренировка» видно, что пора повторить и сколько доступно новых карточек. Интервалы считает FSRS, дневной лимит меняется в настройках</li>
           <li>Вспомни ответ, открой его и оцени себя. <b>Знаю</b> — карточка вернётся позже, <b>С трудом</b> — раньше, <b>Не знаю</b> — в конце занятия и завтра</li>
           <li><b>Точный ответ.</b> Короткий ответ может подставиться из текста карточки. Свои варианты можно задать в редакторе, а во время занятия — ввести ответ и сразу проверить его</li>
@@ -8661,8 +8661,19 @@ function subtree(id) {
   return out;
 }
 function ancestors(id) { const out = []; let p = parentOf(id); while (p && !out.includes(p)) { out.push(p); p = parentOf(p); } return out; }
-function isTrainFolder(id) { if (!id || !S.sections.has(id)) return false; if (S.sections.get(id).train) return true; return ancestors(id).some(a => S.sections.get(a)?.train); }
-function trainOwner(id) { if (S.sections.get(id)?.train) return id; return ancestors(id).find(a => S.sections.get(a)?.train) || null; }
+function sectionTraining(id) {
+  let owner = null, folder = S.sections.get(id);
+  const seen = new Set();
+  while (folder && !seen.has(id)) {
+    if (folder.trainExcluded) return {owner: null, excluded: id};
+    if (folder.train) owner ||= id;
+    seen.add(id);
+    id = parentOf(id);
+    folder = S.sections.get(id);
+  }
+  return {owner, excluded: null};
+}
+const isTrainFolder = id => !!sectionTraining(id).owner;
 function secPath(id, sep = ' › ') { return [...ancestors(id).reverse(), id].map(x => S.sections.get(x)?.title || '').join(sep); }
 function folderOptions(sel, exclude, include) {
   return tree().list.filter(e => (!exclude || !exclude.has(e.s.id)) && (!include || include.has(e.s.id)))
@@ -8836,7 +8847,7 @@ async function restoreSections(back, uid) {
         return;
       }
       const v = { title: g.title || '', order: g.order ?? 0, parent: S.sections.has(g.parent) ? g.parent : null };
-      for (const k of ['train', 'both', 'newLimit', 'sort', 'subSort', 'color']) if (g[k] != null) v[k] = g[k];
+      for (const k of ['train', 'trainExcluded', 'both', 'newLimit', 'sort', 'subSort', 'color']) if (g[k] != null) v[k] = g[k];
       await ref.set(v);
       if (uid === S.uid && !S.sections.has(id)) S.sections.set(id, { id, ...v });
     });
@@ -15246,7 +15257,7 @@ function renderRail() {
     }
     rows.push(directoryRow({id:s.id, title:s.title, path:search ? secPath(s.id) : '', depth:search ? 0 : depth,
       current:S.section === s.id, expanded:!search && children.has(s.id) ? !sheet.folded.has(s.id) : undefined,
-      training:s.train, count:c.get(s.id) || 0, due:d.get(s.id) || 0, shared:folderShareLabel(s.id), actions, color:folderColor(s.id)}));
+      training:s.train && isTrainFolder(s.id), count:c.get(s.id) || 0, due:d.get(s.id) || 0, shared:folderShareLabel(s.id), actions, color:folderColor(s.id)}));
   }
   if (sectionUnavailable) rows.push(`<div class="state-panel state-error">
     <p class="state-copy" role="status">${tt('tree.load.failed')}</p>
@@ -17025,7 +17036,7 @@ function backupSettingsDiffer(settings) {
     !(key === 'trainIntroDone' && S.settings?.trainIntroDone) && backupValueKey(value) !== backupValueKey(S.settings?.[key]));
 }
 function backupSectionKey(section) {
-  return backupValueKey([section.title || '', section.parent || '', section.order ?? 0, !!section.train,
+  return backupValueKey([section.title || '', section.parent || '', section.order ?? 0, !!section.train, !!section.trainExcluded,
     !!section.both, section.newLimit ?? null, section.sort || 'manual', section.subSort || 'manual', section.color || null]);
 }
 function zipLinkKey(d, body) {
@@ -17136,7 +17147,7 @@ function importConfirmBody(d, X, head, conflicts) {
     const cur = S.sections.get(sc.id);
     const place = (cur.parent || '') !== (sc.parent || '') ? tt('imp.sec.parent', { title: esc(sc.parent ? archivePath(sc.parent) : tt('imp.sec.root')) }) : '';
     const order = (cur.order ?? 0) !== (sc.order ?? 0) || (cur.sort || 'manual') !== (sc.sort || 'manual') || (cur.subSort || 'manual') !== (sc.subSort || 'manual') ? tt('imp.diff.order') : '';
-    const train = !!cur.train !== !!sc.train || !!cur.both !== !!sc.both || (cur.newLimit ?? null) !== (sc.newLimit ?? null)
+    const train = !!cur.train !== !!sc.train || !!cur.trainExcluded !== !!sc.trainExcluded || !!cur.both !== !!sc.both || (cur.newLimit ?? null) !== (sc.newLimit ?? null)
       ? tt('imp.diff.train') + (sc.newLimit != null ? ` (${esc(sc.newLimit)})` : '') : '';
     return `«${esc(cur.title)}» → «${esc(sc.title)}»${[place, order, train].filter(Boolean).map(label => ` · ${label}`).join('')}`;
   }).join(', ') }));
@@ -18576,11 +18587,12 @@ async function importRun(d, X, mode, say, opts = {}) {
     // imported: true — лимит разделов Free при импорте не действует (решение 23.10: «разделов не жалко»)
     await inChunks(secs, sc => {
       const path = 'sections/' + sc.id, ref = S.db.doc(path), value = strip(sc);
-      if (!safe) return S.sections.has(sc.id) ? ref.update(value) : ref.set({...value, imported: true});
+      if (!safe) return S.sections.has(sc.id)
+        ? ref.update({...value, trainExcluded: !!sc.trainExcluded}) : ref.set({...value, imported: true});
       const prev = accepted.get(path);
       if (!prev) return writeImport(path, {...value, imported: true});
       const next = {...prev, ...value};
-      for (const key of ['parent', 'train', 'both', 'newLimit', 'sort', 'subSort', 'color']) if (sc[key] === undefined) delete next[key];
+      for (const key of ['parent', 'train', 'trainExcluded', 'both', 'newLimit', 'sort', 'subSort', 'color']) if (sc[key] === undefined) delete next[key];
       return writeImport(path, next);
     }, sc => 'sections/' + sc.id);
     await inChunks(notes, n => {
@@ -19987,14 +19999,22 @@ function renderSecMenu() {
         <div class="ask-row"><button data-act="sec-back">${tt('btn.ok')}</button><button class="danger" data-act="sec-del-all">${tt('sec.del.withnotes')}</button></div>`
       : `<div class="ask">${tt('sec.del.empty', { section: esc(sec.title) })} ${tt(space ? 'sec.del.shared.branch' : 'sec.del.branch.trash', { n: TRASH_DAYS })}</div><div class="ask-row"><button class="yes" data-act="sec-del-yes">${tt('btn.delete')}</button><button data-act="sec-back">${tt('btn.cancel')}</button></div>`;
   } else {
-    const owner = trainOwner(sec.id);
-    const trainBtn = !canManageSectionTraining(space) ? '' : owner && owner !== sec.id
-      ? `<button role="menuitem" disabled>${menuIcon(uiIcon('cards'))}${tt('sec.train.in', { section: esc(S.sections.get(owner).title) })}</button>`
-      : `<button data-act="sec-train" role="menuitem" aria-checked="${!!sec.train}">${menuIcon(sec.train ? uiIcon('checkboxOn') : uiIcon('checkbox'))}${tt('sec.train')}</button>`;
+    const training = sectionTraining(sec.id);
+    const inheritedExclusion = training.excluded && training.excluded !== sec.id;
+    const branchAction = !!parentOf(sec.id) && !!training.owner;
+    const trainLabel = inheritedExclusion
+      ? tt('sec.train.excluded.in', {section: esc(S.sections.get(training.excluded).title)})
+      : training.excluded ? tt('bulk.ref.off') : branchAction ? tt('bulk.ref.on') : tt('sec.train');
+    const trainIcon = inheritedExclusion || branchAction ? 'exclude'
+      : training.excluded ? 'relearn' : training.owner ? 'checkboxOn' : 'checkbox';
+    const trainRole = inheritedExclusion || training.excluded || branchAction
+      ? 'role="menuitem"' : `role="menuitemcheckbox" aria-checked="${!!training.owner}"`;
+    const trainBtn = !canManageSectionTraining(space) ? '' :
+      `<button data-act="sec-train" ${trainRole} ${inheritedExclusion || pendingSectionFields.has(sec.id) ? 'disabled' : ''}>${menuIcon(uiIcon(trainIcon))}${trainLabel}</button>`;
     // «в обе стороны» (тренировка плюс): для раздела, который тренируется (сам или в составе); у предка уже включено — показываем это
     const bothOwner = [sec.id, ...ancestors(sec.id)].find(sectionBoth);
     const lockedBoth = bothOwner && !plusOn() ? tt('sec.both.saved.free', {section: esc(S.sections.get(bothOwner).title)}) : tt('sec.both.title');
-    const bothBtn = !canManageSectionTraining(space) || !isTrainFolder(sec.id) || !(plusOn() || planOn()) ? ''
+    const bothBtn = !canManageSectionTraining(space) || !training.owner || !(plusOn() || planOn()) ? ''
       : plusOn() && bothOwner && bothOwner !== sec.id ? `<button role="menuitem" disabled>${menuIcon(uiIcon('reverse'))}${tt('sec.both.in', { section: esc(S.sections.get(bothOwner).title) })}</button>`
       : `<button data-act="sec-both" role="menuitem" ${sectionBothPending.has(sec.id) ? 'disabled' : ''} aria-checked="${plusOn() && sectionBoth(sec.id)}" title="${lockedBoth}">${menuIcon(plusOn() && sectionBoth(sec.id) ? uiIcon('checkboxOn') : uiIcon('checkbox'))}${tt('sec.both')}${bothOwner && !plusOn() ? ' · ' + tt('sec.both.saved') : ''}${sectionBothPending.has(sec.id) ? ' · ' + tt('loading') : proMark('Pro', plusOn())}</button>`;
     menuEl.innerHTML = `<div class="ask u-muted" >${esc(sec.title)} · ${count}</div>
@@ -20115,17 +20135,23 @@ async function setFolderBoth(id, val) {
     else { renderMenu(); menuEl.querySelector('[data-act="sec-both"]')?.focus(); }
   }
 }
-async function setFolderTrain(id, val) {
-  const f = S.sections.get(id); if (!f) return;
-  const data = id === TRAINING_EXAMPLE_SECTION ? {train: val, examplePending: false} : {train: val};
-  const before = {train: f.train};
-  if (Object.prototype.hasOwnProperty.call(data, 'examplePending')) before.examplePending = f.examplePending;
-  Object.assign(f, data); rerender(); updateBadge();
-  const ok = await write(() => S.db.collection('sections').doc(id).update(data), tt(val ? 'sec.train.on' : 'sec.train.off', {section: f.title}));
-  if (!ok) {
-    Object.assign(S.sections.get(id) || f, before);
-    rerender(); updateBadge();
+async function toggleFolderTraining(id) {
+  const folder = S.sections.get(id);
+  if (!folder || !canManageSectionTraining(spaceOfSection(id))) return;
+  const {owner, excluded} = sectionTraining(id), parent = parentOf(id);
+  if (excluded && excluded !== id) return;
+  let data;
+  if (excluded) {
+    data = {trainExcluded: false};
+    if (!folder.train && !isTrainFolder(parent)) data.train = true;
+  } else if (parent && owner) {
+    data = {trainExcluded: true};
+  } else {
+    data = {train: !owner};
   }
+  if (id === TRAINING_EXAMPLE_SECTION) data.examplePending = false;
+  const message = excluded || data.train ? 'sec.train.on' : 'sec.train.off';
+  await saveSectionFields(new Map([[id, data]]), tt(message, {section: folder.title}), true);
 }
 function renderMenu() {
   const M = S.menu; if (!M) return;
@@ -20362,7 +20388,7 @@ menuEl.addEventListener('click', async e => {
     else if (act === 'sec-move') { S.menu.mode = 'moveTo'; renderMenu(); }
     else if (act === 'sec-move-to') { closeMenu(); moveFolder(id, b.dataset.to || null); }
     else if (act === 'sec-share') { const anchor = S.menu.anchor; closeMenu(); openShare('section', id, anchor); }
-    else if (act === 'sec-train') { closeMenu(); setFolderTrain(id, !S.sections.get(id)?.train); }
+    else if (act === 'sec-train') { closeMenu(true); void toggleFolderTraining(id); }
     else if (act === 'sec-both') {
       if (plusOn()) setFolderBoth(id, !sectionBoth(id));
       else {
@@ -23303,14 +23329,17 @@ function visualCaretRect(field, node, offset) {
   const top = node === field && !block && field.lastElementChild ? field.lastElementChild.getBoundingClientRect().bottom : rect.top + (parseFloat(style.paddingTop) || 0);
   return { top, bottom: top + line };
 }
+function editorActionsRect(box) {
+  const bar = box.querySelector('#ed > .bar');
+  return (bar && getComputedStyle(bar).display === 'contents' ? bar.querySelector('.editor-float') : bar)?.getBoundingClientRect();
+}
 function keepEditorCaretVisible(alignTop = false, includeDesktop = false) {
   if (!S.editing || (!includeDesktop && !isPhone() && !S.editing.focusMode)) return;
   const field = document.activeElement, box = field?.closest('#reader, #edit-overlay');
   if (!box || !field.matches('#ed-prev, #ed-body')) return;
   const vv = window.visualViewport, bounds = box.getBoundingClientRect();
   const toolbar = box.querySelector('.ed-tools')?.getBoundingClientRect();
-  const bar = box.querySelector('#ed > .bar');
-  const actions = (bar && getComputedStyle(bar).display === 'contents' ? bar.querySelector('.editor-float') : bar)?.getBoundingClientRect();
+  const actions = editorActionsRect(box);
   const visibleTop = Math.max(bounds.top, vv?.offsetTop || 0);
   const top = visibleTop + (toolbar?.height || 0) + 6;
   const visibleBottom = Math.min(bounds.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
@@ -26173,6 +26202,12 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     }
     delete E.visualUndo;
     visHist(vis);
+    vis.addEventListener('beforeinput', e => {
+      const history = visHist(vis);
+      if (history.applying || history.pendingRange || !/^(insert|delete)/.test(e.inputType)) return;
+      // Начало группы ввода относится к тексту до правки.
+      history.pendingBefore = histPosition(vis, histRange());
+    }, {capture: true});
     vis.addEventListener('click', event => {
       const card = event.target.closest('.link-retry')?.closest('.link-card[data-card-markdown]');
       const token = card && storedLinkCard(card);
@@ -26314,12 +26349,37 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     // Backspace в начале пункта списка (маркер или квадратик чек-листа) убирает только маркер: пункт становится обычной строкой, курсор остаётся в её начале.
     // Склеивает с предыдущей строкой уже следующий Backspace (браузер сразу склеивал, и курсор «перепрыгивал» наверх)
     vis.addEventListener('beforeinput', e => {
-      if (e.inputType !== 'deleteContentBackward' || e.defaultPrevented || !e.cancelable) return;
+      const backward = e.inputType === 'deleteContentBackward';
+      if ((!backward && e.inputType !== 'deleteContentForward') || e.defaultPrevented || !e.cancelable) return;
       const selection = getSelection();
       if (!selection.isCollapsed && selection.rangeCount) {
-        const range = selection.getRangeAt(0);
-        const itemOf = node => (node.nodeType === 1 ? node : node.parentElement)?.closest('li');
-        const first = itemOf(range.startContainer), last = itemOf(range.endContainer);
+        let range = selection.getRangeAt(0);
+        const itemOf = (node, offset, end) => {
+          if (node.matches?.('ul')) {
+            for (let i = end ? offset - 1 : offset; i >= 0 && i < node.childNodes.length; i += end ? -1 : 1) {
+              const child = node.childNodes[i];
+              if (child.nodeType === 1) return child.matches('li') ? child : null;
+            }
+            return null;
+          }
+          return (node.nodeType === 1 ? node : node.parentElement)?.closest('li');
+        };
+        const first = itemOf(range.startContainer, range.startOffset, false);
+        const last = itemOf(range.endContainer, range.endOffset, true);
+        if (first && last && first !== last && first.parentElement === last.parentElement &&
+            first.parentElement.matches('ul') && vis.contains(first.parentElement) &&
+            !first.classList.contains('task') && !last.classList.contains('task')) {
+          e.preventDefault();
+          histRecord(vis);
+          range = range.cloneRange();
+          if (!first.contains(range.startContainer)) range.setStart(first, 0);
+          if (!last.contains(range.endContainer)) range.setEnd(last, last.childNodes.length);
+          visJoinSelectedListItems(range, first, last);
+          vis.dispatchEvent(new Event('input', {bubbles: true}));
+          return;
+        }
+        if (!backward || (first && !first.contains(range.startContainer)) ||
+            (last && !last.contains(range.endContainer))) return;
         if (first === last && first?.classList.contains('task')) {
           e.preventDefault();
           histRecord(vis);
@@ -26341,7 +26401,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
                 !(first.classList.contains('task') || last.classList.contains('task'))) return;
             e.preventDefault();
             histRecord(vis);
-            visJoinSelectedTasks(range, first, last);
+            visJoinSelectedListItems(range, first, last);
           } else {
             e.preventDefault();
             histRecord(vis);
@@ -26354,7 +26414,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
         }
         return;
       }
-      const li = visCaretLiStart(vis); if (!li) return;
+      const li = backward && visCaretLiStart(vis); if (!li) return;
       e.preventDefault();
       if (deleteMiddleBullet(vis, li)) return;
       // При снятии маркера Chromium может оставить голый span со стилем фона.
@@ -26366,11 +26426,11 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     });
     vis.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo' || e.inputType === 'historyRedo') { e.preventDefault(); histStep(vis, e.inputType === 'historyUndo' ? -1 : 1); } });
     vis.addEventListener('input', e => visAutoFormat(e, vis));
-    vis.addEventListener('input', () => histSoon(vis));
     // пустые пункты списка не схлопываются: у пункта без текста всегда есть <br>
     vis.addEventListener('input', () => {
       vis.querySelectorAll('li').forEach(li => { if (!li.querySelector('br, img, ul, ol') && !li.textContent.replace(/[\u200b\s]/g, '')) { const sl = getSelection(); const here = sl.anchorNode && li.contains(sl.anchorNode); li.innerHTML = '<br>'; if (here) caretAfter(li, 0); } });
     });
+    vis.addEventListener('input', () => histSoon(vis));
     // Тап по маркеру ставит курсор, но click на общем UL/OL после протягивания не должен снимать выделение.
     vis.addEventListener('click', e => {
       if (!getSelection().isCollapsed) return;
@@ -26443,6 +26503,8 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     vis.addEventListener('drop', e => { hintDocumentDrop(e, e.dataTransfer); const f = imageFiles(e.dataTransfer); if (!f.length) return; e.preventDefault(); if (!uploadReady()) { noGhHint(); return; } E.pane = 'vis'; vis.focus(); saveSel(); insertUploads(f, null, true); });
     vis.addEventListener('paste', e => {
       histRecord(vis);
+      // Наш обработчик вставляет из буфера сам, без браузерного beforeinput.
+      visHist(vis).pendingBefore = histPosition(vis, histRange());
       const rn = e.clipboardData?.getData('application/x-rn-img') || (S.imgBuf && (e.clipboardData?.getData('text/plain') || '').trim() === S.imgBuf.text ? JSON.stringify(S.imgBuf.d) : '');   // на телефоне системное «Вставить» отдаёт только текст — узнаём по нему
       if (rn) {
         try {
@@ -27394,6 +27456,7 @@ function renderEditor(box) {
   };
   const finishEditor = click => {
     if (E.saving) return;
+    vis?._h?.revealing?.finish(true);
     form.querySelector('#img-grip')?.applyCrop();
     if (E.reloadedDraft && !E.id) { leaveReloadedDraft(); return; }
     sync();
@@ -27480,6 +27543,7 @@ function renderEditor(box) {
     const anchor = clickExit?.anchor || saveAnchor || (E.id ? editorAnchor(E) || E.matchAnchor : null);
     const focusAfterClick = !!clickExit;
     saveAnchor = clickExit = null;
+    vis?._h?.revealing?.finish(true);
     form.querySelector('#img-grip')?.applyCrop();
     sync();
     if (sectionUnavailable()) {
@@ -28611,8 +28675,8 @@ function closestIn(vis, sel) {
   }
   if (n && n.nodeType !== 1) n = n.parentElement; const hit = n?.closest(sel); return hit && vis.contains(hit) ? hit : null; }
 function exec(cmd, val) { try { return document.execCommand(cmd, false, val); } catch { return false; } }
-// Удаляем выделение, соединяем остатки строк и оставляем курсор внутри задачи.
-function visJoinSelectedTasks(range, first, last) {
+// Удаляем выделение, соединяем остатки строк и оставляем курсор внутри пункта.
+function visJoinSelectedListItems(range, first, last) {
   const paragraphAt = (node, item) => {
     const paragraph = (node.nodeType === 1 ? node : node.parentElement)?.closest('p');
     return paragraph?.parentNode === item ? paragraph : null;
@@ -28775,6 +28839,7 @@ function visUnquote(vis) {
 // Кнопка панели не должна двигать страницу: после execCommand браузер сам «показывает курсор» и прокручивает (у пустого пункта списка — куда попало),
 // а при открытии клавиатуры прокручивает ещё раз — страница прыгала. Короткое время после нажатия держим прежнюю прокрутку, если курсор и так на виду
 function visActionKeep(act, vis) {
+  if (act === 'undo' || act === 'redo') return visAction(act, vis);
   const box = vis.closest('.tpl-list') || $('#reader'), top = box.scrollTop;
   visAction(act, vis);
   const until = Date.now() + 800;
@@ -29251,10 +29316,6 @@ function caretAfter(node, off) { const r = document.createRange(); r.setStart(no
 /* ---------- visual editor: own undo history ----------
    The browser's undo can't see changes made straight in the DOM (colour, markdown shortcuts, lists, code blocks),
    so the visual editor keeps its own: snapshots of the content + caret, typing grouped by pauses. */
-function visSelOffsets(vis) {
-  const s = getSelection();
-  return visRangeOffsets(vis, s.rangeCount ? s.getRangeAt(0) : null);
-}
 function visRangeOffsets(vis, r) {
   if (!r || !vis.contains(r.startContainer) || !vis.contains(r.endContainer)) return null;
   return [textOffsetIn(vis, r.startContainer, r.startOffset), textOffsetIn(vis, r.endContainer, r.endOffset)];
@@ -29305,41 +29366,103 @@ function visHist(vis) {
   if (!vis._h) vis._h = { stack: [{ html: visualHistoryHtml(vis), sel: null }], i: 0, t: 0, applying: false };
   return vis._h;
 }
-function histRecord(vis) {   // save the current state if it changed since the last snapshot
+function histRange() {
+  const selection = getSelection();
+  return selection.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
+}
+function histPosition(vis, range) {
+  const sel = visRangeOffsets(vis, range);
+  if (!sel) return null;
+  // Текстовое смещение пустого абзаца совпадает с концом защищённой карточки.
+  const line = range.startContainer;
+  const afterCard = range.collapsed && range.startOffset === 0 &&
+    line.parentNode === vis && line.matches?.('p') && line.previousElementSibling?.matches('.link-card[data-card-markdown]')
+    ? [...vis.children].indexOf(line) : null;
+  return {sel, sides: visRangeSides(range), afterCard};
+}
+function histRecord(vis) {
   const h = visHist(vis); clearTimeout(h.t);
   if (h.applying) return;
   const html = visualHistoryHtml(vis);
+  const range = h.pendingRange || histRange();
+  const before = h.pendingBefore;
+  h.pendingRange = null;
+  h.pendingBefore = null;
   if (html === h.stack[h.i].html) return;
   h.stack.length = h.i + 1;
-  const selection = getSelection();
-  const line = selection.anchorNode;
-  // Текстовое смещение пустого абзаца совпадает с концом защищённой карточки.
-  const afterCard = selection.isCollapsed && selection.anchorOffset === 0 &&
-    line?.parentNode === vis && line.matches?.('p') && line.previousElementSibling?.matches('.link-card[data-card-markdown]')
-    ? [...vis.children].indexOf(line) : null;
-  const sides = selection.rangeCount ? visRangeSides(selection.getRangeAt(0)) : undefined;
-  h.stack.push({ html, sel: visSelOffsets(vis), sides, afterCard });
+  h.stack.push({html, ...histPosition(vis, range), before});
   if (h.stack.length > 200) h.stack.shift(); h.i = h.stack.length - 1;
 }
-function histSoon(vis) { const h = visHist(vis); if (h.applying) return; clearTimeout(h.t); h.t = setTimeout(() => histRecord(vis), 700); }
-function histStep(vis, d) {
+function histSoon(vis) {
+  const h = visHist(vis); if (h.applying) return;
+  // Клик между вводом и записью шага не меняет место правки.
+  h.pendingRange = histRange();
+  clearTimeout(h.t); h.t = setTimeout(() => histRecord(vis), 700);
+}
+function scrollEditorHistory(field, caretRect) {
+  const host = field.closest('#reader, #edit-overlay, .tpl-sheet');
+  if (!host) return false;
+  const viewport = window.visualViewport;
+  const top = viewport?.offsetTop || 0, bottom = viewport ? top + viewport.height : innerHeight;
+  let moved = false;
+  for (const box of [field, host]) {
+    if (box.scrollHeight <= box.clientHeight) continue;
+    const bounds = box.getBoundingClientRect();
+    const toolbar = box === host && host.querySelector('.ed-tools')?.getBoundingClientRect();
+    const footer = box === host && editorActionsRect(host);
+    const first = Math.max(bounds.top, toolbar?.bottom || 0, top) + 8;
+    const last = Math.min(bounds.bottom, footer?.height && footer.bottom > first ? footer.top : Infinity, bottom) - 8;
+    const rect = caretRect();
+    if (!rect || last <= first || (rect.top >= first && rect.bottom <= last)) continue;
+    const before = box.scrollTop;
+    box.scrollTop += (rect.top + rect.bottom - first - last) / 2;
+    moved ||= box.scrollTop !== before;
+  }
+  return moved;
+}
+function histStep(vis, d, reveal = true) {
   if (S.editing?.live) return liveUndo(S.editing, d);   // совместная правка: отменяются только свои правки
   const h = visHist(vis);
+  if (h.revealing) { h.revealing.steps.push(d); return; }
   const conversion = vis._linkEditor?.savedLinkUndo;
   if (!(d < 0 && conversion?.snapshot === h.stack[h.i] && conversion.body === htmlToMd(vis))) histRecord(vis);
   const j = h.i + d; if (j < 0 || j >= h.stack.length) return;
-  // the caret goes where the change happened: for undo, where it was after the step being undone
-  const point = d < 0 && h.stack[h.i].sel ? h.stack[h.i] : h.stack[j];
-  h.i = j; h.applying = true;
-  vis.innerHTML = h.stack[j].html;
-  if (vis._linkEditor?.linkCardJobs?.size) prepareEditorLinkCards(vis);
-  else updateEditorLinkTitle(vis);
-  vis.focus();
-  const line = vis.children[h.stack[j].afterCard];
-  if (line) caretAfter(line, 0);
-  else visSetOffsets(vis, point.sel, point.sides);
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
-  h.applying = false;
+  const from = h.stack[h.i], to = h.stack[j];
+  // Курсор идёт туда, где случилось изменение, даже если пользователь уже ушёл в другое место заметки.
+  const point = d < 0 && from.sel ? from : to;
+  const before = d < 0 ? from.before : null;
+  const restoredPoint = before || point;
+  const apply = () => {
+    h.i = j; h.applying = true;
+    vis.innerHTML = to.html;
+    if (vis._linkEditor?.linkCardJobs?.size) prepareEditorLinkCards(vis);
+    else updateEditorLinkTitle(vis);
+    vis.focus({preventScroll: true});
+    const line = vis.children[(before || to).afterCard];
+    if (line) caretAfter(line, 0);
+    else visSetOffsets(vis, restoredPoint.sel, restoredPoint.sides);
+    vis.dispatchEvent(new Event('input', { bubbles: true }));
+    h.applying = false;
+    keepEditorCaretVisible(false, true);
+  };
+  if (!reveal || !point.sel) return apply();
+  const range = visRangeFromOffsets(vis, point.sel, point.sides);
+  const moved = scrollEditorHistory(vis, () => visualCaretRect(vis, range.startContainer, range.startOffset));
+  if (!moved) return apply();
+  const steps = [];
+  const html = visualHistoryHtml(vis), active = document.activeElement, editor = S.editing;
+  const pending = h.revealing = {steps, finish};
+  function finish(saving = false) {
+    if (h.revealing !== pending) return;
+    h.revealing = null;
+    if (!vis.isConnected || !vis.getClientRects().length || S.editing !== editor ||
+        (!saving && document.activeElement !== active) ||
+        h.stack[h.i] !== from || visualHistoryHtml(vis) !== html) return;
+    apply();
+    for (const dir of steps) histStep(vis, dir, !saving);
+  }
+  // После прокрутки ненадолго оставляем на экране прежний текст, чтобы была видна сама отмена.
+  requestAnimationFrame(() => setTimeout(finish, 120));
 }
 
 /* ---------- text colour: a fixed set, stored as <span class="tc-red">…</span> inside the markdown ---------- */
@@ -32643,7 +32766,7 @@ function avgAnswerSec() {
   return n >= 10 ? sec / n : ETA_DEFAULT_SEC;
 }
 const etaMin = cards => Math.max(1, Math.round(cards * avgAnswerSec() / 60));
-const hasTrainingSection = () => [...S.sections.values()].some(s => s.train);
+const hasTrainingSection = () => [...S.sections.values()].some(s => s.train && isTrainFolder(s.id));
 const canShowTrainIntro = () => window.NOTES_FLAVOR === 'public' && S.canWrite && S.uid &&
   S.loaded.settings && S.loaded.sections && !S.guestBusy && !savedTrainingSetting('trainIntroDone');
 function syncTrainIntro() {
@@ -33426,6 +33549,10 @@ function renderSession(root) {
       T.i++; T.shown = false;
       if (!T.results.has(cid)) T.total = Math.max(T.results.size, T.total - 1);
     }
+  }
+  while (!T.done && T.i < T.queue.length && sectionTraining(noteOfCard(T.queue[T.i])?.section).excluded) {
+    if (!T.results.has(T.queue[T.i])) T.total = Math.max(T.results.size, T.total - 1);
+    T.i++; T.shown = false;
   }
   if (T.done || T.i >= T.queue.length) { T.done = true; saveTraining(); sessionClass(); renderSummary(root); return; }
   sessionClass();
@@ -34947,7 +35074,7 @@ function refreshSession() {
     const plan = activeStudySession(T);
     if (!plan || !studySessionCard(T, id, plan)) { renderSession($('#train')); return; }
   }
-  if (answeredElsewhere(id)) { renderSession($('#train')); return; }
+  if (answeredElsewhere(id) || sectionTraining(n.section).excluded) { renderSession($('#train')); return; }
   const root = $('#train');
   if (T.sig !== sessionSignature(n) || root.dataset.practicePermissions !== JSON.stringify(practicePermissions(n, isReverse(id)))) renderSession(root);
 }
@@ -35750,7 +35877,7 @@ async function boot() {
   function readSections(snap) {
     if (S.db !== db || S.uid !== sectionsOwner) return;
     for (const root of window.NOTES_SPACES?.revokedRoots?.() || []) revokedSections.set(root, root);
-    const sections = new Map(snap.docs.map(d => { const v = d.data(); return [d.id, { id: d.id, title: v.title, order: v.order ?? 0, parent: v.parent, train: v.train, both: v.both, newLimit: v.newLimit, sort: v.sort, subSort: v.subSort, color: v.color }]; }));
+    const sections = new Map(snap.docs.map(d => { const v = d.data(); return [d.id, { id: d.id, title: v.title, order: v.order ?? 0, parent: v.parent, train: v.train, trainExcluded: v.trainExcluded, both: v.both, newLimit: v.newLimit, sort: v.sort, subSort: v.subSort, color: v.color }]; }));
     for (const id of sections.keys()) {
       const revoked = revokedSpaceForSection(id, sections);
       if (revoked) revokedSections.set(id, revoked);
