@@ -628,7 +628,8 @@ window.STR = {
   'sec.sub.alpha': 'Подразделы — по алфавиту',
   'sec.sub.manual': 'Подразделы — в ручном порядке',
   'sec.fav': 'Избранное',
-  'recent.scope': 'Изменения заметок и открытия на этом устройстве',
+  'recent.scope': 'Здесь отображается до 30 заметок, которые ты недавно изменял или открывал. История открытий хранится отдельно на каждом устройстве.',
+  'recent.help': 'Как составляется список недавних заметок',
   'sec.recent': 'Недавние',
   'sec.trash': 'Корзина',
   'sort.manual': 'Вручную',
@@ -6996,6 +6997,26 @@ button.editor-note-path:focus-visible { outline:2px solid var(--library-focus); 
   .boot-list > i:first-child { width:30%; height:16px; margin-bottom:58px; }
   .boot-list { padding:18px 12px; background:transparent; box-shadow:none; }
 }
+/* Одна волна на колонку. Подстрока наследует положение блика основной строки. */
+@media (prefers-reduced-motion:no-preference) {
+  .boot-list { container-type:inline-size; }
+  .boot-list > i {
+    position:relative; box-shadow:none;
+    background-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--muted) 12%,transparent),transparent);
+    background-size:clamp(160px,62cqw,360px) 100%; background-repeat:no-repeat;
+    background-position:-360px 0;
+    animation:boot-wave 2.2s linear infinite;
+    animation-delay:calc((sibling-index() - 1) * 28ms);
+  }
+  .boot-list > i:not(:first-child)::after {
+    content:""; position:absolute; inset:25px 2px auto; height:calc(100% - 4px);
+    border-radius:inherit; background:inherit;
+  }
+}
+@keyframes boot-wave {
+  from { background-position:clamp(-360px,-62cqw,-160px) 0; }
+  80%,to { background-position:100cqw 0; }
+}
 .folder-icon { display:inline-flex; flex:none; }
 .folder-icon[data-sc] .fico, .library-ui .lib-folder[data-sc]:not(.drop-target) .folder-row:not(.drop-target) .fico {
   color:color-mix(in srgb,var(--sc) 76%,var(--ink)); fill:currentColor; fill-opacity:.24;
@@ -8101,8 +8122,14 @@ body.secs-open #lib .rail.lib-window {
 #rail-head { padding:10px 10px 0; }
 #rail-head .lib-directory { flex:1; padding-inline:6px; }
 #library-path { flex:1 1 7rem; min-width:0; }
+#library-path .lib-group:has(#recent-help) { justify-content:flex-start; gap:0; }
+#library-path .lib-parent:has(+ #recent-help) { flex:0 1 auto; }
+#recent-help { flex:none; margin-inline:12px; vertical-align:middle; }
 #library-path .lib-group { color:var(--ink); font-size:1.0625rem; }
 #library-context { margin:6px 10px; }
+@media (max-width:350px) {
+  #library-context:has(#recent-help) .lib-directory { padding-inline:8px; gap:4px; }
+}
 #library-context:empty, #folder-add:empty, #library-dock:empty,
 .list-actions:empty, .list-actions:not(:has(button:not([hidden]))) { display:none; }
 .list-head { padding-block-end:8px; display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
@@ -8261,7 +8288,7 @@ body.secs-open #lib .rail.lib-window {
         <p class="state-copy" id="push-device-hint-detail" role="status" tabindex="-1" hidden></p>
       </div>
       <div class="tagbar" id="tagbar" hidden></div>
-    <p class="hint u-m8-0" id="recent-scope" hidden>Изменения заметок и открытия на этом устройстве</p>
+      <p class="help-t" id="recent-scope" hidden>Здесь отображается до 30 заметок, которые ты недавно изменял или открывал. История открытий хранится отдельно на каждом устройстве.</p>
       <div class="scopebar" id="scopebar" hidden></div>
       <div class="bulkbar" id="bulkbar" hidden></div>
       <span class="visually-hidden" id="search-empty-status" role="status"></span>
@@ -11644,9 +11671,11 @@ function toggleHelp(event) {
     if (e.key === 'Escape' && !e.isComposing) {
       e.preventDefault(); e.stopPropagation(); closeHelp(true);
     }
-    if (e.key === 'Tab' && !e.shiftKey && document.activeElement === state.button) {
+    // WebKitGTK может передать Shift+Tab как Unidentified с code=Tab.
+    const tab = e.key === 'Tab' || (e.key === 'Unidentified' && e.code === 'Tab');
+    if (tab && !e.shiftKey && document.activeElement === state.button) {
       e.preventDefault(); card.querySelector('button').focus({preventScroll:true});
-    } else if (e.key === 'Tab' && e.shiftKey && document.activeElement === card.querySelector('button')) {
+    } else if (tab && e.shiftKey && document.activeElement === card.querySelector('button')) {
       e.preventDefault(); state.button.focus({preventScroll:true});
     }
   }, {capture:true, signal});
@@ -16593,6 +16622,7 @@ const fitRailWidth = makeResizer($('#rail-resizer'), () => $('.rail-column'), '-
 const fitListWidth = makeResizer($('#list-resizer'), () => $('#lib .list'), '--list-w', 'listW', listMin,
   () => Math.min(760, columnsBudget() - (panelFolded ? 0 : Math.max(railMin, $('.rail-column').offsetWidth))), 360);
 WIDE.addEventListener('change', () => {
+  const recentHelp = document.activeElement?.id === 'recent-help' ? document.activeElement : null;
   saveLibraryScroll(!deskTiles());
   placeLibraryPanels(); fitRailWidth(); fitListWidth(); renderRail(); renderList();
   if (!S.q && !S.tag) restoreLibraryScroll();
@@ -16609,6 +16639,7 @@ WIDE.addEventListener('change', () => {
       refreshSelectionCard?.();
     }
   }
+  if (recentHelp?.isConnected) recentHelp.focus({preventScroll:true});
 });
 $('#rail').addEventListener('dblclick', e => {
   const b = e.target.closest('.lib-branch > [data-sec]');
@@ -16974,6 +17005,7 @@ function renderLibraryHeading(title, terms) {
   const up = !terms && S.section !== 'all' && S.section !== ROOT_FOLDERS;
   const caption = $('.list-caption');
   const markup = wide ? '' : libraryGroup({title:label, back:up});
+  const recentHelp = $('#recent-help');
   if (path.dataset.markup !== markup) {
     path.innerHTML = markup;
     path.dataset.markup = markup;
@@ -16985,6 +17017,16 @@ function renderLibraryHeading(title, terms) {
     caption.removeAttribute('id');
     caption.textContent = tt(folders ? 'ed.sec.none' : 'nav.lib');
   } else caption.textContent = label;
+  const recentHost = wide ? caption.parentElement : path.querySelector('.lib-group');
+  if (S.section !== 'recent' || terms) recentHelp?.remove();
+  else if (!recentHelp) {
+    recentHost.insertAdjacentHTML('beforeend', `<button id="recent-help" type="button" class="help-q"
+      data-help-source="recent-scope" data-help-title="${tt('sec.recent')}" aria-controls="recent-scope"
+      aria-expanded="false" aria-label="${tt('recent.help')}" title="${tt('recent.help')}">i</button>`);
+  } else if (recentHelp.parentElement !== recentHost) {
+    recentHost.append(recentHelp);
+    if (activeHelp?.button === recentHelp) positionHelp(activeHelp);
+  }
   heading.id = 'list-title';
   heading.tabIndex = -1;
   heading.querySelector('.shr')?.remove();
@@ -17150,7 +17192,6 @@ function renderList() {
   const emptyStatus = $('#search-empty-status');
   if (emptyStatus.textContent !== emptySearch) emptyStatus.textContent = emptySearch;
   renderScopeBar(cl);
-  $('#recent-scope').hidden = S.section !== 'recent' || !!terms;
   const section = S.section;
   renderLibraryHeading(title, terms);
   const prefix = libraryItemsPrefix(terms);
