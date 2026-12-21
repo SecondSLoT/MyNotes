@@ -15,13 +15,14 @@
       overlay.querySelector('button').onclick = signIn;
     }
     overlay.hidden = false;
+    window.NOTES_BOOT?.gate(true);
     overlay.querySelector('h1').textContent = title;
     overlay.querySelector('p').textContent = text;
     overlay.querySelector('button').hidden = !withButton;
     renderLoginState();
   }
   function gateError(msg) { if (overlay) overlay.querySelector('small').textContent = window.withoutFinalPeriod(msg || ''); }
-  function hideGate() { if (overlay) overlay.hidden = true; }
+  function hideGate() { if (overlay) overlay.hidden = true; window.NOTES_BOOT?.gate(false); }
 
   if (!window.firebase || !cfg.firebase || !cfg.firebase.apiKey || /ВСТАВЬ/.test(cfg.firebase.apiKey)) {
     document.addEventListener('DOMContentLoaded', function () {
