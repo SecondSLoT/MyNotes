@@ -39,6 +39,11 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== self.location.origin || u.pathname.includes('/api/') || adminPath(u.pathname)) return;
   const nav = r.mode === 'navigate', fixed = u.searchParams.has('v');
+  // На лендинге v выбирает вариант страницы, а не версию файла.
+  if (SHELL && nav && (u.pathname === '/' || u.pathname === '/index.html')) {
+    e.respondWith(fetch(r).catch(() => Response.redirect(new URL('/app/', u), 302)));
+    return;
+  }
   const appNav = SHELL && nav && (u.pathname === '/app/' || u.pathname === '/app/index.html');
   const cached = () => appNav ? caches.match('/app/', { cacheName: SHELL.name }) : caches.match(r, { ignoreSearch: nav });
   const fromNet = () => {
