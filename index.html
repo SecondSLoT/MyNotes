@@ -5136,14 +5136,17 @@ form.exact-question > .field { min-width:0; }
   .library-ui form.exact-question > .btn {
     min-inline-size:0; padding-inline:6px; font-size:min(var(--library-row-size),5.2cqi);
   }
-  body.viewport-reduced .session.practice-deck .practice-column:has(form.exact-question):not(:has(.tag-input)) {
-    align-self:stretch;
+  body.viewport-reduced #train:has(form.exact-question):not(:has(.practice-compact-hit)) { max-block-size:var(--practice-limit,none); }
+  /* Двигаем к клавиатуре всю карточку. Свободное место остаётся за её пределами. */
+  body.viewport-reduced .practice-deck .practice-column:has(form.exact-question):not(:has(.tag-input)),
+  .practice-deck .practice-column:has(.practice-compact-hit) {
+    align-self:end;
   }
   .session.practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(form.exact-question):not(:has(.tag-input)) {
-    flex-grow:1;
     margin-block-end:0;
   }
-  body.viewport-reduced .practice-sheet:has(form.exact-question) .practice-prompt { flex-grow:1; }
+  .practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(form.exact-question)::before,
+  .practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(form.exact-question)::after { display:none; }
 }
 .exact-question :is(.field label,.field .lbl) {
   display:flex; align-items:center; gap:5px; color:var(--muted);
@@ -5205,7 +5208,8 @@ form.exact-question > .field { min-width:0; }
 .practice-deck .exact-question.exact-result { flex:0 1 auto; min-height:128px; }
 .practice-deck .practice-sheet:has(.exact-question) .practice-prompt { min-height:48px; }
 @media (max-height:500px) and (max-width:1099px) {
-  body.in-session .app:has(.practice-deck) > :is(.top,#library-dock) { display:none; }
+  body.in-session .app:has(.practice-deck) > #library-dock,
+  body.in-session .app:has(.practice-deck):not(:has(form.exact-question)) > .top { display:none; }
 }
 @container session (max-height:525px) {
   .session.practice-deck .practice-sheet:not(:has(.exact-question)) { padding:8px 12px; }
@@ -5216,8 +5220,11 @@ form.exact-question > .field { min-width:0; }
 /* Ограничение высоты берём у реальной области тренировки после изменения visualViewport. */
 #train:has(> .practice-deck) { container:session / size; }
 @media (max-width:760px), (pointer:coarse) {
-  body:has(#train:not([hidden]) .practice-compact-hit) .app > :is(.top,#library-dock),
-  body.viewport-reduced:has(#train:not([hidden]) .exact-question) .app > :is(.top,#library-dock) { display:none; }
+  body:has(#train:not([hidden]) .practice-compact-hit) .app > #library-dock,
+  body.viewport-reduced:has(#train:not([hidden]) .exact-question) .app > #library-dock,
+  body:has(#train:not([hidden]) .practice-hide-brand) .app > .top,
+  body.viewport-reduced:has(#train:not([hidden]) .exact-result) .app > .top,
+  body.viewport-reduced.practice-tight:has(#train:not([hidden]) #exact-check) .app > .top { display:none; }
   body.kb:has(#train:not([hidden]) .exact-question) .app {
     height:var(--vvh,100%); transform:translateY(var(--vvt,0px));
   }
@@ -5235,24 +5242,36 @@ form.exact-question > .field { min-width:0; }
 }
 @container session (max-width:960px) and (max-height:525px) {
   .session.practice-deck { padding:6px 10px 9px; gap:6px; }
-  .practice-deck .practice-sheet:has(.exact-question) { padding:10px 12px; }
-  .library-ui .practice-deck .practice-sheet .practice-prompt .practice-heading { margin-block:6px 0; }
+  .practice-deck .practice-sheet:has(.exact-result) { padding:10px 12px; }
+  .library-ui .practice-deck .practice-sheet:has(.exact-result) .practice-prompt .practice-heading { margin-block:6px 0; }
   .practice-deck .practice-prompt .tagrow { margin-block-start:5px; }
   .practice-deck .practice-prompt .practice-tools { margin-block-start:0; }
-  .practice-deck .exact-question { margin-top:8px; }
+  .practice-deck .exact-result { margin-top:8px; }
   @media (max-width:760px), (pointer:coarse) {
-    .practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(.exact-question) .practice-prompt > :is(.practice-header,.tagrow:not(:has(input))) {
+    .practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(.exact-result) .practice-prompt > :is(.practice-header,.tagrow:not(:has(input))) {
       display:none!important; /* у .eyebrow принудительное display:flex */
     }
-    .practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(.exact-question) .practice-prompt { min-height:28px; padding-bottom:3px; align-content:safe center; }
+    .practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(.exact-result) .practice-prompt { min-height:28px; padding-bottom:3px; align-content:safe center; }
   }
+}
+@container session (max-width:960px) and (min-height:321px) and (max-height:525px) {
+  .session.practice-deck:has(form.exact-question) { padding:12px 12px 8px; gap:10px; }
 }
 @container session (max-width:960px) and (max-height:465px) {
   .practice-deck .exact-question { --answer-inset:4px; }
   .practice-deck .exact-comparison .field :is(.exact-typed,.exact-expected) { padding-block:2px 6px; min-height:32px; }
-  .practice-deck .practice-sheet:has(.exact-question) { padding-block:7px; }
+  .practice-deck .practice-sheet:has(.exact-result) { padding-block:7px; }
 }
-@container session (max-width:960px) and (max-height:395px) {
+@container session (max-width:960px) and (max-height:320px) {
+  .practice-deck .practice-sheet:has(form.exact-question) { padding:7px 12px; }
+  .practice-deck form.exact-question { margin-top:8px; }
+  .practice-deck .practice-header { margin-bottom:5px; }
+  @media (max-width:760px), (pointer:coarse) {
+    .practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(form.exact-question) .practice-prompt :is(.practice-tools,.tagrow:not(:has(input))) {
+      display:none!important;
+    }
+    .practice-deck .practice-sheet:is(body.viewport-reduced *,.practice-compact-hit):has(form.exact-question) .practice-prompt { min-height:28px; padding-bottom:3px; }
+  }
   .library-ui .practice-deck .practice-sheet:has(.exact-question) .practice-prompt .q { margin:0; font-size:min(1.1rem,7.4cqi,max(18px,6.3cqh)); }
   .practice-deck .practice-sheet:has(.exact-question) { margin-bottom:0; }
   .practice-deck .practice-sheet:has(.exact-question)::before,
@@ -23007,6 +23026,59 @@ function renderTrashed(box, n) {
    page to reach the caret and push the toolbar off-screen; pin the app to the visible area instead */
 if (window.visualViewport) {
   const vv = window.visualViewport, root = document.documentElement;
+  // Android присылает промежуточные высоты. До конца движения клавиатуры не
+  // сдвигаем карточку ниже её прежнего положения, но сразу даём ей уйти вверх.
+  let practiceResize, settleHeight;
+  function fitPractice(reduced, opening) {
+    const train = $('#train');
+    clearTimeout(practiceResize);
+    practiceResize = null;
+    const mobile = reduced && isPhone();
+    const tight = mobile && vv.height < 390;
+    const column = train.hidden ? null : train.querySelector('.practice-column');
+    const sheet = mobile && column?.querySelector('.practice-sheet:has(#exact-check)');
+    const settling = column?.getAnimations?.().find(a => a.id === 'practice-settle');
+    settling?.cancel();
+    // Пока показано «Верно», запоминаем высоту для следующего вопроса.
+    // У текущей карточки своя раскладка до вылета.
+    if (!sheet) {
+      train.style.removeProperty('--practice-limit');
+      document.body.classList.toggle('practice-tight', tight);
+      return;
+    }
+    if (!train.style.getPropertyValue('--practice-limit')) {
+      // Если клавиатура продолжила движение, возвращаем ограничение, с которого
+      // началась анимация. Промежуточный кадр не должен задавать новую высоту.
+      let limit = settling ? settleHeight : train.clientHeight;
+      if (opening) {
+        const lastEdge = sheet.getBoundingClientRect().bottom - $('.app').getBoundingClientRect().top;
+        limit = Math.max(321, lastEdge + 8 - (tight ? 0 : $('.top').offsetHeight));
+      }
+      train.style.setProperty('--practice-limit', limit + 'px');
+    }
+    if (opening || tight) document.body.classList.toggle('practice-tight', tight);
+    // При закрытии высота растёт с остановками. Не опускаем карточку к
+    // промежуточному краю даже после паузы. Полный экран снимет ограничение
+    // в ветке !sheet, а при продолжении ввода подстроимся под новую клавиатуру.
+    if (!opening && vv.height > previousHeight) return;
+    // Поднимаем поле сразу за счёт доступной высоты. Движение вниз
+    // начинаем только после остановки экранной клавиатуры.
+    practiceResize = setTimeout(() => {
+      practiceResize = null;
+      const from = column.getBoundingClientRect().top;
+      settleHeight = train.clientHeight;
+      document.body.classList.toggle('practice-tight', tight);
+      train.style.removeProperty('--practice-limit');
+      if (!column.isConnected || !column.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const shift = from - column.getBoundingClientRect().top;
+      if (shift < -1) column.animate([{translate:'0 ' + shift + 'px'}, {translate:'0 0'}],
+        {duration:140, easing:'ease-out', id:'practice-settle'});
+    }, 300);
+  }
+  $('#train').addEventListener('input', event => {
+    if (event.target.id === 'exact-input' && keyboardReduced && !practiceResize &&
+        event.currentTarget.style.getPropertyValue('--practice-limit')) fitPractice(true, false);
+  });
   let expandedHeight = vv.height, previousWidth = vv.width, previousTop = vv.pageTop, previousHeight = vv.height, keyboardReduced = false;
   const fit = () => {
     const kb = vv.scale < 1.05 && window.innerHeight - vv.height > 80;
@@ -23016,6 +23088,7 @@ if (window.visualViewport) {
     const reduced = vv.scale < 1.05 && (kb || expandedHeight - vv.height > 80);
     const keyboardOpened = reduced && !keyboardReduced;
     const geometryChanged = previousHeight !== vv.height || previousTop !== vv.pageTop;
+    if (previousHeight !== vv.height || reduced !== keyboardReduced) fitPractice(reduced, keyboardOpened);
     previousHeight = vv.height; previousTop = vv.pageTop;
     keyboardReduced = reduced;
     document.body.classList.toggle('kb', kb);
@@ -35381,8 +35454,15 @@ function renderSession(root) {
   if (confirmedSheet) confirmedSheet.getAnimations?.().find(a => a.id === 'practice-next')?.finish();
   const confirmedHeight = confirmedSheet && confirmedSheet.getBoundingClientRect().height;
   const promptScroll = confirmedSheet && confirmedSheet.querySelector('.practice-prompt').scrollTop;
-  const compactPrompt = confirmedSheet && !confirmedSheet.querySelector('.practice-header').offsetHeight;
+  const compactPrompt = confirmedSheet && document.body.classList.contains('viewport-reduced') && isPhone();
+  const hideBrand = compactPrompt && !$('.top').offsetHeight;
   const compactHeight = compactPrompt && root.clientHeight;
+  // Ограничение относится только к текущему вводу. «Верно» использует
+  // сохранённую высоту, следующая карточка — всю доступную область.
+  if (root.style.getPropertyValue('--practice-limit')) {
+    root.style.removeProperty('--practice-limit');
+    document.body.classList.toggle('practice-tight', isPhone() && window.visualViewport.height < 390);
+  }
   const answered = T.results.size - Number(missedExact ? T.queue.indexOf(id) === T.i : !!showingSuccess);
   const sig = sessionSignature(n), attempt = T.i;
   if (T.qId !== id || T.qIndex !== attempt) {
@@ -35503,6 +35583,7 @@ function renderSession(root) {
     if (compactHeight) {
       root.style.setProperty('--practice-hit-height', compactHeight + 'px');
       sheet.classList.add('practice-compact-hit');
+      sheet.classList.toggle('practice-hide-brand', hideBrand);
     }
     if (promptScroll) sheet.querySelector('.practice-prompt').scrollTop = promptScroll;
     const tools = sheet.querySelector('.practice-header .practice-tools');
@@ -35512,7 +35593,8 @@ function renderSession(root) {
     input.oninput = () => { input.value = T.exactInput; };
     T.exactAdvance = setTimeout(() => {
       if (!isCurrent() || T.exactResult !== result) return;
-      advanceTrainingCard(T);
+      // Повторный ввод исправляет ответ, но оценка карточки остаётся прежней.
+      advanceTrainingCard(T, T.results.get(id));
     }, Math.max(0, result.advanceAt - Date.now()));
   } else if (exactForm) {
     input.onbeforeinput = null;
