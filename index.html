@@ -5202,7 +5202,7 @@ body.in-session:has(.practice-deck) .top > #streak { display:none; }
   display:flex; align-items:center; justify-content:center; gap:6px; margin-inline:auto;
   width:min(100%,340px); border-radius:var(--rad-pill);
 }
-/* Точный ответ с независимым рядом действий. Место для подсказки есть до проверки. */
+/* Место для подсказки входит в высоту листа с первого кадра. */
 .exact-inline { display:grid; gap:6px; min-inline-size:0; margin:0; }
 .exact-entry { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; position:relative; }
 .exact-entry input {
@@ -5218,14 +5218,25 @@ body.in-session:has(.practice-deck) .top > #streak { display:none; }
   position:absolute; inset-inline-end:12px; display:flex; align-items:center; gap:4px;
   color:var(--good); font-weight:600; font-size:.875rem;
 }
-.exact-correction {
-  display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap;
-  padding:8px 13px; min-block-size:40px; box-sizing:border-box; border-radius:var(--rad-xl);
-  color:color-mix(in srgb,var(--good) 78%,var(--ink)); overflow-wrap:anywhere;
+/* Варианты лежат в одной ячейке. Резерв даёт самый высокий из них,
+   с учётом переносов и размера текста. Результат не влияет на высоту. */
+.exact-slot {
+  position:relative; display:grid; min-width:0; overflow-wrap:anywhere;
+  min-block-size:40px; max-block-size:60px; overflow:clip;
 }
-.exact-correction:not(:empty) { background:var(--good-soft); }
-.exact-correction span { font-size:.8125rem; }
-.exact-correction strong { font-size:1rem; line-height:1.35; font-weight:550; }
+.exact-slot .exact-measure, .exact-correction strong {
+  display:block; box-sizing:border-box; padding:8px 14px; min-block-size:40px;
+  font-size:1rem; line-height:1.35; font-weight:550;
+}
+.exact-measure { grid-area:1/1; visibility:hidden; overflow:clip; }
+.exact-measure::before { content:attr(data-answer); }
+.exact-correction {
+  position:absolute; inset:0; overflow:auto; overscroll-behavior:contain;
+  border-radius:var(--rad-xl); scrollbar-width:thin;
+  color:color-mix(in srgb,var(--good) 78%,var(--ink));
+}
+.exact-correction:focus-visible { outline-offset:-2px; }
+.exact-correction strong { background:var(--good-soft); border-radius:inherit; }
 .exact-correction u { text-underline-offset:3px; text-decoration-thickness:2px; }
 .exact-actions { display:flex; gap:8px; width:min(100%,32rem); margin-inline:auto; }
 .exact-actions .btn {
@@ -5237,7 +5248,6 @@ body.in-session:has(.practice-deck) .top > #streak { display:none; }
 .exact-actions .btn:disabled { opacity:.55; cursor:default; }
 @media (max-width:380px) {
   .exact-actions .btn { font-size:.875rem; padding-inline:6px; }
-  .exact-correction { padding-inline:8px; gap:3px 6px; }
 }
 
 /* Поля и повторная попытка имеют общие края и на широком листе. */
@@ -7412,7 +7422,6 @@ html[data-startup] #startup-shell, html[data-startup] #startup-live { visibility
 
 /* Ряд точного ответа занимает своё место у нижней границы видимой области. */
 .practice-exact-deck .exact-inline { flex:none; }
-.practice-exact-deck .exact-correction { block-size:40px; overflow:auto; overscroll-behavior:contain; }
 .practice-exact-deck .exact-actions { flex:none; min-block-size:44px; }
 @media (max-width:760px), (pointer:coarse) {
   body.in-session .app:has(#train:not([hidden]) .practice-exact-deck) > :is(.top,#library-dock) { display:none; }
@@ -7425,7 +7434,7 @@ html[data-startup] #startup-shell, html[data-startup] #startup-live { visibility
   }
   .practice-exact-deck .sbar .btn { font-size:var(--library-row-size); }
   .practice-exact-deck .practice-column { height:100%; align-self:stretch; }
-  .library-ui .practice-exact-deck .practice-sheet { padding:6px 12px; }
+  .library-ui .practice-exact-deck .practice-sheet { padding:6px 12px 12px; }
   .practice-exact-deck[data-stack] .practice-sheet { margin-block-end:0; }
   .practice-exact-deck[data-stack] .practice-sheet::before,
   .practice-exact-deck[data-stack] .practice-sheet::after { display:none; }
@@ -12217,7 +12226,8 @@ function practiceInlineFeedback(form, actions, result, current = () => form.isCo
   }
   const reveal = () => {
     if (!current()) return;
-    correction.innerHTML = `<span>${tt('tr.exact.right')}</span><strong class="exact-expected">${result.diff.expected}</strong>`;
+    correction.innerHTML = `<span class="visually-hidden">${tt('tr.exact.right')} </span><strong class="exact-expected">${result.diff.expected}</strong>`;
+    correction.tabIndex = 0;
     practiceMotion(correction, 'answer');
     actions.innerHTML = `<button type="button" id="exact-retry" class="btn primary">${tt('tr.exact.retry')}</button>`;
     actions.inert = false;
@@ -12227,7 +12237,7 @@ function practiceInlineFeedback(form, actions, result, current = () => form.isCo
   else reveal();
 }
 
-function practiceExact({value = '', maxLength, result, detached = false, retry = false, revealLabel = tt('tr.show.a')}) {
+function practiceExact({value = '', maxLength, result, detached = false, answers = [], retry = false, revealLabel = tt('tr.show.a')}) {
   if (result?.diff) return `<div class="exact-question exact-result" aria-live="polite">
     <div class="exact-comparison" tabindex="0">
       ${practiceAnswerField(tt('tr.exact.yours'), `<div class="exact-typed"><span>${result.diff.typed}</span></div>`, {miss:true})}
@@ -12246,7 +12256,10 @@ function practiceExact({value = '', maxLength, result, detached = false, retry =
       ${input}
       <span role="status" id="exact-status"></span>
     </label>
-    <div class="exact-correction" role="status" aria-atomic="true" id="exact-correction"></div>
+    <div class="exact-slot">
+      ${answers.map(answer => `<span class="exact-measure" aria-hidden="true" data-answer="${esc(answer).replaceAll('"','&quot;')}"></span>`).join('')}
+      <div class="exact-correction" role="status" aria-atomic="true" id="exact-correction"></div>
+    </div>
   </form>`;
   const field = ok ? practiceAnswerField(tt('tr.exact.correct'), '<div class="exact-input-row">' + input + '</div>', {status:true})
     : `<div class="field">
@@ -35878,7 +35891,7 @@ function saveTraining() {
   const T = S.train;
   try {
     if (!T) { sessionStorage.removeItem(trainingSessionKey); return; }
-    const { exactAdvance, sig, results, exactMisses, exactResult, ...state } = T;
+    const { exactAdvance, exactPills, sig, results, exactMisses, exactResult, ...state } = T;
     sessionStorage.setItem(trainingSessionKey, JSON.stringify({
       uid: S.uid, state, results: [...results], exactMisses: [...exactMisses],
       result: exactResult && { match: exactResult.match, advanceAt: exactResult.advanceAt },
@@ -36073,7 +36086,7 @@ function renderSession(root) {
   const sig = sessionSignature(n), attempt = T.i;
   if (T.qId !== id || T.qIndex !== attempt) {
     T.qId = id; T.qIndex = attempt; T.qAt = Date.now();
-    T.exactInput = ''; T.exactResult = null;
+    T.exactInput = ''; T.exactResult = null; T.exactPills = null;
   } else if (T.exactResult?.diff && T.sig !== sig) {
     T.shown = false; T.exactResult = null;
   }
@@ -36082,6 +36095,10 @@ function renderSession(root) {
   const exact = !cz ? trainingExactAnswer(n, id) : null;
   const result = T.exactResult;
   const typing = !!(result || (exact && !T.shown));
+  const pills = missedExact ? '' : (cz || rev ? cardPill(id) : srsPill(id)) +
+    (T.results.get(id) === 1 ? `<span class="pill u-again">${tt('tr.again')}</span>` : '');
+  // Метки могут переноситься на другую строку. Сохраняем их на время точного ввода.
+  const headerPills = typing ? (T.exactPills ??= pills) : pills;
   const stk = streakNow(), permissions = practicePermissions(n, rev);
   root.dataset.practicePermissions = JSON.stringify(permissions);
   const html = `<div class="session with-aside practice-deck${typing ? ' practice-exact-deck' : ''}" data-stack="${Math.min(2, T.queue.length - attempt - 1)}">
@@ -36097,7 +36114,7 @@ function renderSession(root) {
       <div class="card practice-sheet">
         <div class="practice-prompt"${typing ? ' tabindex="0"' : ''}>
           <div class="practice-header">
-            <div class="eyebrow"><span class="practice-section">${softBreaks(S.sections.get(n.section)?.title || '')}</span> ${missedExact ? '' : cz || rev ? cardPill(id) : srsPill(id)}${T.results.get(id) === 1 && !missedExact ? `<span class="pill u-again">${tt('tr.again')}</span>` : ''}</div>
+            <div class="eyebrow"><span class="practice-section">${softBreaks(S.sections.get(n.section)?.title || '')}</span> ${headerPills}</div>
             ${practiceTools({...permissions, menu: true})}
           </div>
           ${rev ? `<p class="hint rev-hint">${tt('tr.rev.hint')}</p><div class="ans md rev-q" id="ans">${renderMd(n.body)}</div>${T.shown && !result ? `<div class="q rev-a practice-heading">${softBreaks(n.title)}</div>` : ''}`
@@ -36108,7 +36125,7 @@ function renderSession(root) {
           ${T.shown && !result && !cz && !rev && (!exact || (n.body || '').trim()) ? `<div class="ans md" id="ans">${renderMd(n.body)}</div>` : ''}
         </div>
         ${typing ? practiceExact({
-          value:T.exactInput, maxLength:EXACT_MAX_LENGTH, detached:true
+          value:T.exactInput, maxLength:EXACT_MAX_LENGTH, detached:true, answers:exact?.answers
         }) : T.shown ? ''
           : `<button class="btn primary big reveal" id="reveal">${tt(rev ? 'tr.show.q' : 'tr.show.a')} <span class="hint key-hint u-dim" >· ${tt('tr.space')}</span></button>`}
       </div>
