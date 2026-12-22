@@ -5451,10 +5451,7 @@ form.exact-question > .field { min-width:0; }
 .library-ui .practice-result .result-head .practice-heading {
   margin:4px 0; font:650 min(1.875rem,6.8cqi)/1.16 var(--f-body); letter-spacing:-.03em;
 }
-.practice-result .result-head:has(.practice-heading:focus-visible) {
-  outline:2px solid var(--accent); outline-offset:6px; border-radius:var(--rad-xl);
-}
-.practice-result .result-head:has(.practice-heading:focus-visible) .practice-heading { outline:none; }
+.practice-result #train-summary-title:focus { outline:none; }
 .result-mark {
   flex:none; display:grid; place-items:center; inline-size:clamp(60px,22cqi,104px);
   aspect-ratio:1; color:var(--accent); background:var(--accent-soft); border-radius:50%;
@@ -5815,7 +5812,7 @@ form.exact-question > .field { min-width:0; }
   border:1px solid var(--line-strong); border-radius:var(--library-control-radius); font:inherit; padding:6px 8px;
 }
 @media (max-width:850px) {
-  .settings-space { display:block; }
+  .settings-space { display:block; overflow-x:clip; }
   .settings-rail { display:none; }
   .settings-heading { position:sticky; top:0; background:var(--bg); padding:8px 6px 4px; z-index:2; }
   .settings-heading h2 { color:var(--muted); font:500 .875rem/1.4 var(--f-body); letter-spacing:normal; }
@@ -7130,6 +7127,7 @@ button.editor-note-path:focus-visible { outline:2px solid var(--library-focus); 
 .ins-calendar [data-level="4"] { background:var(--accent); color:var(--accent-ink); font-weight:700; }
 .ins-dates button:is(:hover,[aria-pressed=true]) { outline:2px solid var(--accent); outline-offset:1px; }
 .ins-dates button:focus-visible { outline:3px solid var(--ink); outline-offset:1px; }
+.ins-calendar { touch-action:pan-y pinch-zoom; }
 .ins-calendar .ins-readout { margin-top:auto; }
 .ins-scale { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
 .ins-scale i { width:13px; height:13px; border-radius:var(--rad-xs); }
@@ -13410,13 +13408,45 @@ function wirePracticeTrend(root,{ahead,days},view) {
     const delta = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
     if (delta) { e.preventDefault(); choose(offset(view.day,delta),true); }
   };
-  for (const b of nav) b.onclick = () => {
+  function shiftMonth(direction) {
+    const button = nav[direction < 0 ? 0 : 1];
+    if (button.disabled) return;
+    const restoreDayFocus = grid.contains(document.activeElement);
     const month = date(view.day.slice(0,7)+'-01');
-    month.setUTCMonth(month.getUTCMonth()+Number(b.dataset.shift));
+    month.setUTCMonth(month.getUTCMonth()+direction);
     const d = iso(month);
-    choose(d < first ? first : d,false);
-    if (b.disabled) grid.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-  };
+    choose(d < first ? first : d, restoreDayFocus);
+    if (button.disabled && document.activeElement === button) {
+      grid.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    }
+  }
+  for (const b of nav) b.onclick = () => shiftMonth(Number(b.dataset.shift));
+
+  const calendar = grid.closest('.ins-calendar');
+  let touchStart;
+  calendar.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  calendar.addEventListener('touchmove', event => {
+    if (!touchStart) return;
+    const point = event.touches[0];
+    if (event.touches.length !== 1 ||
+        Math.abs(point.clientY-touchStart.clientY) > Math.max(10, Math.abs(point.clientX-touchStart.clientX))) {
+      touchStart = null;
+    }
+  }, {passive:true});
+  calendar.addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
+  calendar.addEventListener('touchend', event => {
+    const start = touchStart;
+    touchStart = null;
+    if (!start || event.touches.length) return;
+    const point = event.changedTouches[0];
+    const dx = point.clientX-start.clientX, dy = point.clientY-start.clientY;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < 1.5*Math.abs(dy)) return;
+    // Горизонтальный жест не должен нажимать день под пальцем.
+    if (event.cancelable) event.preventDefault();
+    shiftMonth(dx < 0 ? 1 : -1);
+  }, {passive:false});
   choose(view.day >= first && view.day <= today ? view.day : today,false);
 }
 
