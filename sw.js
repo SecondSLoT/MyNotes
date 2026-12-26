@@ -41,6 +41,16 @@ self.addEventListener('fetch', e => {
   const nav = r.mode === 'navigate', fixed = u.searchParams.has('v');
   // На лендинге v выбирает вариант страницы, а не версию файла.
   if (SHELL && nav && (u.pathname === '/' || u.pathname === '/index.html')) {
+    // Справка открывает лендинг явно. При восстановлении вкладки без сети
+    // оставляем этот адрес и показываем ранее загруженную страницу.
+    if (u.pathname === '/' && u.search === '?home') {
+      e.respondWith(fetch(r).then(async res => {
+        if (res.ok && res.type === 'basic' && !res.redirected)
+          await keep(r, res.clone()).catch(() => {});
+        return res;
+      }, async () => (await caches.match(r, { cacheName: CACHE })) || Response.error()));
+      return;
+    }
     e.respondWith(fetch(r).catch(() => Response.redirect(new URL('/app/', u), 302)));
     return;
   }

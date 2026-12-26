@@ -155,6 +155,9 @@ window.STR = {
   'login.switch.last': 'Раньше здесь входили через {last}',
   'login.switch.risk': 'Если Яндекс ID и VK ID не связаны в ReteNote, откроется другой аккаунт. При первом входе через {next} создадим новый',
   'login.switch.back': 'Вернуться к выбору',
+  'login.documents': 'Документы',
+  'login.contacts': 'Контакты',
+  'login.other.yandex': 'Другой аккаунт Яндекса',
   'login.about': 'О ReteNote',
   'login.or.mail': 'или по почте',
   'login.email': 'Почта',
@@ -534,8 +537,8 @@ window.STR = {
   'tree.expand': 'Развернуть',
   'tree.collapse': 'Свернуть',
   'tree.due.n': 'Ждут сегодня: {n}',
-  'sec.hero.sub': '{n} {n|заметка|заметки|заметок} · выучено {learned} из {cards}',
-  'sec.hero.today': '{n} {n|ждёт|ждут|ждут} сегодня',
+  'sec.hero.sub': 'Выучено {learned} из {cards}',
+  'sec.hero.today': 'Сегодня {n}',
   'learn.hint': 'Выучено — карточки, которые повторяются раз в {days} дней и реже',
   'learn.note': 'Выучено на {n}%',
   'tree.train': 'Тренировка включена для всего раздела',
@@ -836,6 +839,7 @@ window.STR = {
   'sec.move.to': 'Переместить «{section}» в…',
   'sec.del.ask': 'Удалить раздел «{section}»',
   'sec.del.subs': ' с подразделами ({n})',
+  'sec.del.changed': 'Раздел изменился. Проверь его перед удалением',
   'sec.del.notes.pending': 'Дождись синхронизации корзины и повтори удаление раздела',
   'sec.del.notes': ' и {n} {n|заметку|заметки|заметок}',
   'sec.del.trash': 'Заметки попадут в корзину — их можно вернуть в течение {n} дней',
@@ -922,8 +926,10 @@ window.STR = {
   'heading.copy': 'Скопировать ссылку на заголовок',
   'heading.copied': 'Ссылка на заголовок скопирована',
   'link.purge.warn': 'В других заметках останутся ссылки на удалённые записи',
+  'link.trash.ask': 'Переместить в корзину?',
   'link.trash.warn': 'После переноса в корзину перестанут открываться ссылки из других заметок. Продолжить?',
-  'link.heading.warn': 'На удаляемый заголовок ведёт ссылка. После удаления по ней откроется только сама заметка. Продолжить?',
+  'link.heading.ask': 'Удалить заголовок?',
+  'link.heading.warn': 'На удаляемый заголовок ведёт ссылка. После удаления по ней откроется только сама заметка.',
   'heading.missing': 'Заголовок не найден',
   'heading.retry': 'Не удалось сохранить ссылку. Попробуй ещё раз',
   'reader.linkback': 'Вернуться к заметке, из которой пришёл по ссылке',
@@ -1116,7 +1122,9 @@ window.STR = {
   'img.heic': 'формат HEIC не поддерживается — сохрани как JPEG или PNG',
   'img.svg': 'формат SVG не поддерживается — сохрани как PNG',
   'img.broken': 'файл повреждён или это не изображение',
-  'img.original.big': '«{name}» больше {mb} МБ. Загрузить со сжатием?',
+  'img.compress': 'Загрузить со сжатием',
+  'img.compress.ask': 'Загрузить со сжатием?',
+  'img.original.big': '«{name}» больше {mb} МБ.',
   'img.original.pro': 'Оригиналы изображений доступны в Pro',
   'img.original.pending': 'Оригиналы пока хранятся только на этом устройстве. Для их загрузки нужен Pro',
   'img.big': 'больше {mb} МБ даже после сжатия',
@@ -1394,7 +1402,9 @@ window.STR = {
   'print.continue': 'Продолжить к печати',
   'look.oled': 'Чёрный фон в тёмной теме',
   'look.oled.help': 'На OLED-экранах такой фон помогает экономить заряд',
-  'look.change.ask': '«{theme}» — тема из Pro: без Pro вернуть её не получится. Сменить тему?',
+  'look.change': 'Сменить тему',
+  'look.change.ask': 'Сменить тему?',
+  'look.change.info': '«{theme}» — тема из Pro. Без Pro вернуть её не получится.',
   'set.unsaved': 'Не сохранено',
   'study.create': 'Создать план подготовки',
   'study.intro': 'Распредели карточки до нужной даты',
@@ -1460,7 +1470,8 @@ window.STR = {
   'push.devices.browser': 'Браузер',
   'push.device.removed': 'Этот браузер отключён в другом сеансе. Можно подключить его снова',
   'push.test.pause': 'Следующий тест через {n} {n|секунду|секунды|секунд}',
-  'push.last.confirm': 'Это последний подключённый браузер. Запланированные напоминания не придут, если до их срока не подключить браузер. Отключить?',
+  'push.last.confirm': 'Отключить последний браузер?',
+  'push.last.info': 'Запланированные напоминания не придут, если до их срока не подключить браузер.',
   'push.device.first': 'Включи уведомления хотя бы на одном устройстве, чтобы сохранить напоминание',
   'push.save.wait': 'Сохраняем напоминание…',
   'push.cancel.wait': 'Отменяем напоминание…',
@@ -2278,7 +2289,6 @@ window.STR = {
   'fb.restore.failed': 'Не удалось вернуть обращение',
   'fb.dlg': 'Обратная связь',
   'fb.dlg.kind': 'Тип сообщения',
-  'fb.dlg.hint': 'Вместе с текстом уйдут: экран приложения, размер экрана и браузер. Содержимое заметок не отправляется',
   'fb.send': 'Отправить',
   'fb.shot.add': 'Приложить скриншот',
   'fb.shot.del': 'Убрать скриншот {n}',
@@ -2376,11 +2386,14 @@ window.STR = {
   'example.md': '**Интервальное повторение** — способ запоминать надолго: материал повторяют через растущие промежутки времени — через день, через три, через неделю…\n\nПовторение приходится как раз на момент, когда знание начинает забываться, поэтому оно закрепляется лучше, чем при зубрёжке подряд.\n\n*Это пример карточки: заголовок — вопрос, этот текст — ответ. Удали её, когда добавишь свои.*',
   'onb.mine': 'Мои заметки',
   'onb.first': 'Создать заметку',
-  'onb.train.hint': 'Создадим учебный раздел с двумя готовыми карточками. После ответа карточки появятся в расписании повторений',
+  'onb.train.hint': 'Создадим учебный раздел с тремя готовыми карточками. После ответа карточки появятся в расписании повторений',
   'onb.train.create': 'Создать пример',
   'onb.train.close': 'Закрыть подсказку о тренировке',
   'onb.recall': 'Что сделать перед тем, как открыть ответ?',
   'onb.recall.answer': 'Попробуй вспомнить ответ самостоятельно. Затем открой его и оцени, насколько хорошо удалось вспомнить',
+  'onb.exact': 'Через сколько повторяют материал в первый раз в этом примере?',
+  'onb.exact.answer': 'Через один день',
+  'onb.exact.body': 'Первый интервал в примере — один день. Затем интервалы между повторениями растут.',
   'onb.demo': 'Пример тренировки',
   'onb.example': 'Что такое интервальное повторение?',
 
@@ -2423,7 +2436,7 @@ window.STR = {
   'help.train.exact': '<b>Точный ответ</b>В редакторе открой «Точный ответ» и запиши допустимые варианты по одному на строку. Первая ошибка засчитывается как «Не знаю», даже если потом ответишь верно',
   'help.train.plan': '<b>План подготовки<span class="only-public"> · Pro</span></b>Укажи дату и дни занятий. План распределит карточки и пересчитает нагрузку после пропуска',
   'help.prog.account': '<b>После входа</b>В настройках аккаунта открой «Активные сеансы», чтобы проверить входы или выйти на другом устройстве',
-  'help.prog.install': '<b>Установить приложение</b>На iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой». На Android и компьютере открой меню браузера',
+  'help.prog.install': '<b>Установить приложение</b>Открой «Настройки» → «Приложение» и нажми «Установить приложение». Если кнопки нет, на Android и компьютере открой меню браузера и выбери «Установить приложение». На iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой».',
   'help.prog.push': '<b>Напоминания</b>Задай время в личной заметке. В «Настройки» → «Уведомления» подключи браузер и проверь расписание',
   'help.toc.back': 'К темам',
   'help.keys.finish': 'сохранить и закрыть редактор',
@@ -3345,7 +3358,7 @@ window.STR = {
   'lp.air.notes.91': 'Что будет с заметками без регистрации?',
   'lp.air.notes.92': 'Они останутся в этом браузере. Если очистить данные сайта, записи можно потерять. Чтобы перенести их в аккаунт, войди через Яндекс ID или VK ID в том же браузере. В новый аккаунт заметки перенесутся автоматически. Если в нём уже есть записи, ReteNote предложит выбрать, переносить ли гостевые заметки.',
   'lp.air.notes.93': 'Как установить ReteNote на телефон?',
-  'lp.air.notes.94': 'На Android выбери «Установить приложение» в меню Chrome. На iPhone открой сайт в Safari, нажми «Поделиться» и выбери «На экран Домой».',
+  'lp.air.notes.94': 'В ReteNote открой «Настройки» → «Приложение» и нажми «Установить приложение». Если кнопки нет, на Android выбери «Установить приложение» в меню Chrome, а на iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой».',
   'lp.air.notes.95': 'Как работать с длинными заметками?',
   'lp.air.notes.96': 'Введи пару слов в поиск. В списке появятся фрагменты заметок с подсветкой совпадений. Сворачивай главы, добавляй таблицы и ссылки на другие заметки. Пиши в визуальном режиме или в Markdown.',
   'lp.air.notes.97': 'Да, на обоих тарифах. Загрузи файл ENEX и проверь, что перенесётся. Поддерживаются текст, теги, даты, изображения и документы PDF, DOC, DOCX, XLSX и PPTX до 10 МБ на файл. Для импорта нужно достаточно места в аккаунте.',
@@ -3721,7 +3734,14 @@ a{color:var(--accent)}
 .search{flex:1;min-width:200px;max-width:520px;margin-left:auto;position:relative}
 .search input{box-sizing:border-box;padding-inline-end:28px}
 .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:11px var(--f-mono);color:var(--faint);border:1px solid var(--line);border-radius:var(--rad-xs);padding:1px 5px}
-#reminders-open{order:1;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+#reminders-open{
+  display:inline-flex;align-items:center;gap:6px;min-height:var(--library-target);
+  border:0;border-radius:var(--rad-pill);background:var(--library-paper);color:var(--ink)
+}
+#reminders-open:focus-visible{outline:2px solid var(--library-focus);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  #reminders-open:enabled:hover{background:var(--library-selection);color:var(--accent)}
+}
 #reminders-open[hidden],body:not(.mode-lib) #reminders-open,body.reminders-list #reminders-open,body.reminders-note #reminders-open{display:none}
 #reminders-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .reminders-list #lib,body:is(.reminders-list,.reminders-note) :is(#search-box,#search-btn){display:none}
@@ -3860,6 +3880,8 @@ body.resizing-rail{cursor:col-resize;user-select:none}
 .help-sheet.tpl-sheet{max-width:34rem}
 @media(min-width:761px){.help-sheet.tpl-sheet{margin-top:min(8vh,80px)}}
 .tpl-sheet h2,.tpl-sheet p{margin:0}
+.tpl-heading:has([data-tpl-back]:not([hidden])){cursor:pointer;align-items:center}
+.tpl-heading .flow-head-actions{cursor:auto}
 .tpl-sheet [role=status]:empty{display:none}
 .tpl-sheet form,.tpl-list{display:grid;gap:8px;min-height:0}
 .tpl-list{overflow:auto}
@@ -4033,7 +4055,25 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .push-pilot-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:8px}
 
 .top.lib-sync-bar { min-block-size:var(--library-target); }
-.top > .lib-sync-slot { inline-size:clamp(44px,13vw,182px); }
+.top > .lib-sync-slot:empty { display:none; }
+.top > .lib-sync-slot { inline-size:44px; order:1; }
+.top > .streak { order:2; }
+.top > #reminders-open { order:3; }
+.top > #search-btn { order:4; }
+@media (min-width:761px){
+  .top > .modes { margin-inline-end:auto; }
+  .top > .search { order:4; margin:0; min-width:140px; }
+}
+@media (min-width:761px) and (max-width:1280px){
+  .top { column-gap:10px; }
+  .top > .streak { margin-inline-end:4px; }
+  #reminders-open { justify-content:center; min-width:44px; padding:0; background:var(--accent-soft); color:var(--accent); }
+  #reminders-open span,.top .st-days { display:none; }
+}
+@media (min-width:761px) and (max-width:1000px){
+  .top .lib-nav .ml { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .top .lib-nav > button { padding-inline:8px; }
+}
 #note-sync-description { margin-block:0 12px; }
 #notes-load-status .state-copy { margin-block:0 8px; }
 #items:has(#notes-load-status:not([hidden])) > #results { display:none; }
@@ -4082,7 +4122,7 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 /* На узком экране и рядом со значком общего доступа дата остаётся под текстом. */
 @media(min-width:351px){
   @supports selector(:has(*)){
-    .row-item:not(.has-share) .note-row > .meta{display:contents}
+    .row-item:not(.has-share,.trash-entry) .note-row > .meta{display:contents}
     .row-item:not(.has-share) .note-row .when{grid-area:1 / 2;align-self:start}
     .row-item:not(.has-share) .note-row .note-labels{grid-column:1}
     .lib-results .row-item:not(.has-share) .note-row:has(.when) > :is(.note-cover-image,.link-thumb){
@@ -4183,13 +4223,13 @@ button.tchip-t:hover{text-decoration:underline}
 .menu .danger,.menu .danger .ico{color:var(--again)}
 .menu .ask{padding:8px 10px 4px;font-size:13px;color:var(--again);line-height:1.4}
 .menu .ask-row{display:flex;gap:6px;padding:4px 6px 6px}
-.menu .ask-row button{justify-content:center;text-align:center;border-color:var(--line-strong)}
+.menu .ask-row button{justify-content:center;text-align:center;border:0;border-radius:var(--library-action-radius);background:var(--library-paper)}
 .menu-form{display:flex;flex-direction:column;gap:4px;min-width:240px}
 .menu-form input{min-width:0;min-height:44px;box-sizing:border-box;margin:2px 8px 4px;border:1px solid var(--accent);background:var(--bg);border-radius:var(--rad-m);padding:7px 9px;font:inherit;color:var(--ink)}
-.menu .ask-row .yes-ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.menu .ask-row .yes-ok{background:var(--accent);color:var(--accent-ink)}
 .chip-add{font-weight:600;min-width:34px}
 #chips .chip{-webkit-touch-callout:none;user-select:none}
-.menu .ask-row .yes{background:var(--again);border-color:var(--again);color:var(--raised)}
+@media (hover:hover) and (pointer:fine){.menu .ask-row button:enabled:hover{filter:brightness(.95)}}
 mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 .pill{font:500 11px/1.6 var(--f-mono);border-radius:5px;padding:0 6px;background:var(--surface);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .pill.new{color:var(--muted);border-style:dashed}   /* «новая» — пунктиром, а не бледным цветом: faint на светлой плитке давал контраст 2,5–3 (12.11) */
@@ -4419,6 +4459,7 @@ dialog.action-confirm-sheet {
 .action-confirm-sheet:not([open]) { display: none; }
 .action-confirm-sheet::backdrop { background: rgba(0,0,0,.45); }
 .action-confirm-sheet h2 { margin: 0 0 14px; overflow-wrap: anywhere; }
+.action-confirm-sheet .hint { overflow-wrap:anywhere; color:var(--muted); }
 
 /* Строки меню и списков выбора. Семантику и фокус при переходах задаёт экран. */
 .action-row, .action-list :where(button:not(.btn, .home-up)) {
@@ -4775,10 +4816,22 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
 .gate-ann b { display: block; }
 .gate-ann > div + div { margin-block-start: .625rem; }
 .gate-documents {
-  display: flex; flex: none; flex-wrap: wrap; justify-content: center; gap: 0 1rem;
+  display: flex; flex: none; flex-wrap: wrap; justify-content: center; gap: 0 clamp(8px,3vw,16px);
   width: min(100%, 46rem); font-size: var(--library-caption-size); text-align: center;
 }
-.gate-documents a {
+.gate-documents details { display:contents; }
+.gate-documents details > div {
+  display:flex; flex:1 0 100%; min-width:0; justify-content:center; flex-wrap:wrap; column-gap:1rem;
+}
+.gate-documents summary { cursor:pointer; gap:6px; list-style:none; }
+.gate-documents summary::-webkit-details-marker { display:none; }
+.gate-documents summary::after {
+  content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+.gate-documents details[open] summary::after { transform:translateY(2px) rotate(225deg); }
+.gate-documents a, .gate-documents summary {
+  max-width:100%; overflow-wrap:anywhere;
   display: inline-flex; align-items: center; min-height: var(--library-target); color: var(--muted);
 }
 .gate-documents .gate-about { font-weight: 600; color: var(--accent); }
@@ -4804,14 +4857,30 @@ html:has(body > .gate:not([hidden])), body:has(> .gate:not([hidden])) { overflow
   white-space: normal;
 }
 /* Текстовые команды на листах. Поля и кнопки выбора сохраняют собственную форму. */
-:is(.practice-sheet,.settings-stack,.reading-sheet,.choice-sheet) .btn:where(:not(.icon-btn,.flow-nav,.link-like,.danger-link)) {
+:is(.practice-sheet,.settings-stack,.reading-sheet,.choice-sheet,.rename-form,.bulkbar,.gate-switch) .btn:where(:not(.icon-btn,.flow-nav,.link-like,.danger-link)) {
   border-radius:var(--library-action-radius);
 }
-:is(.practice-sheet,.settings-stack,.reading-sheet,.choice-sheet) .btn:where(:not(.primary,.icon-btn,.flow-nav,.link-like,.danger,.danger-link,[aria-pressed])) {
+:is(.practice-sheet,.settings-stack,.reading-sheet,.choice-sheet,.rename-form,.bulkbar,.gate-switch) .btn:where(:not(.primary,.icon-btn,.flow-nav,.link-like,.danger,.danger-link,[aria-pressed])) {
   color:var(--ink); background:var(--library-rail); border-color:transparent;
 }
-:is(.practice-sheet,.settings-stack,.reading-sheet,.choice-sheet) .btn:where(:not(.primary,.icon-btn,.flow-nav,.link-like,.danger,.danger-link,[aria-pressed])):enabled:hover {
+:is(.practice-sheet,.settings-stack,.reading-sheet,.choice-sheet,.rename-form,.bulkbar,.gate-switch) .btn:where(:not(.primary,.icon-btn,.flow-nav,.link-like,.danger,.danger-link,[aria-pressed])):enabled:hover {
   background:var(--library-selection);
+}
+/* Подтверждения и команды с риском потери данных, включая вложенные формы. */
+.menu .ask-row :is(.yes,.danger),
+:is(.choice-sheet,.settings-stack,.practice-sheet,.reading-sheet,.bulkbar) .btn.danger:where(:not(.icon-btn,.trash-danger)) {
+  border:0;
+  background:var(--again-soft);
+  color:color-mix(in srgb,var(--again) 75%,var(--ink));
+}
+/* Внутри окрашенного предупреждения кнопка должна отделяться от фона. */
+.confirm-panel.danger .btn.danger {
+  background:var(--library-paper);
+}
+@media (hover:hover) and (pointer:fine) {
+  :is(.choice-sheet,.settings-stack,.practice-sheet,.reading-sheet,.bulkbar) .btn.danger:enabled:hover {
+    background:color-mix(in srgb,var(--again) 9%,var(--again-soft));
+  }
 }
 .library-ui .btn.icon-btn {
   display: inline-grid;
@@ -7199,6 +7268,41 @@ button.editor-note-path:focus-visible { outline:2px solid var(--library-focus); 
 @media (any-pointer:coarse), (forced-colors:active) {
   .note-heading .pin-btn[aria-pressed] { opacity:1 !important; }
 }
+/* В мобильной заметке сохраняем зону нажатия даже у стрелок без подложки. */
+@media (max-width:760px) {
+  #lib .reader-command-bar .mbar { border:0; background:transparent; padding-inline:0; }
+  #lib :is(.mbar,.editor-head) :is(#back,#prev-note,#next-note) {
+    border:0; border-radius:50%; width:44px; height:44px; padding:0;
+    background:transparent; box-shadow:none; color:var(--ink);
+  }
+  #lib :is(.mbar,.editor-head) #back { background:var(--library-rail); }
+  #lib :is(.mbar,.editor-head) :is(#back,#prev-note,#next-note):enabled:is(:hover,:active) {
+    background:var(--accent-soft); color:var(--accent);
+  }
+  body.editing:has(#ed .editor-float) {
+    --editor-clearance:calc(88px + env(safe-area-inset-bottom,0px));
+  }
+  body.editing #ed:has(.editor-float) { padding-bottom:var(--editor-clearance); }
+  body.editing:has(#ed .editor-float) #toast { bottom:var(--editor-clearance); }
+  #ed > .bar:has(> .editor-float) {
+    gap:6px; padding:16px clamp(8px,calc(10vw - 24px),16px) calc(12px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(transparent,var(--raised) 20%);
+  }
+  #ed > .bar .editor-float {
+    display:flex; align-items:center; gap:4px; padding:5px; background:var(--raised);
+    border-radius:var(--rad-pill); box-shadow:var(--sh-pop); pointer-events:auto;
+  }
+  #ed > .bar .editor-float .btn {
+    border:0; box-shadow:none; border-radius:var(--rad-pill); min-height:44px; padding:8px 14px;
+  }
+  #ed > .bar #ed-cancel:not(:hover,:active) { background:transparent; }
+  #ed > .bar .editor-float ~ #ed-del {
+    flex:none; width:44px; height:44px; display:grid; place-items:center;
+    padding:0!important; border:0; border-radius:50%; background:var(--raised);
+  }
+  #ed > .bar .editor-float ~ #ed-del .ed-del-t { display:none; }
+  #ed > .bar .editor-float ~ #ed-del .ed-del-i { display:block; }
+}
 .editor-float { display:contents; }
 @media (min-width:761px) {
   body:not(.focus-edit) .editor > .bar:has(> .editor-float) { display:contents; }
@@ -7400,6 +7504,14 @@ html[data-startup] #startup-shell, html[data-startup] #startup-live { visibility
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px;
   border-radius:var(--library-panel-radius);
 }
+.lib-results .trash-entry { margin-block-end:9px; background:var(--library-paper); }
+.lib-results .trash-branch { padding-block:4px; overflow-wrap:anywhere; }
+.lib-results .trash-entry .note-row:not([aria-current=true],[aria-pressed=true]) { background:transparent; }
+.lib-results .trash-entry .meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+.lib-results .trash-entry .pill {
+  max-width:100%; overflow:hidden; text-overflow:ellipsis; border:0; border-radius:var(--rad-pill);
+  background:var(--library-rail); padding:3px 8px;
+}
 .trash-entry > [role=status] { grid-column:1 / -1; padding-inline:12px; }
 .trash-actions { display:flex; gap:4px; padding-inline-end:6px; }
 .trash-actions .lib-tool, .btn:is(.trash-restore,.trash-danger) {
@@ -7412,6 +7524,15 @@ html[data-startup] #startup-shell, html[data-startup] #startup-live { visibility
   color:color-mix(in srgb,var(--again) 86%,var(--ink)); background:var(--again-soft);
 }
 @media (hover:hover) and (pointer:fine) and (min-width:761px) {
+  .lib-results .trash-entry:has(.note-row) { grid-template-columns:minmax(0,1fr); }
+  .lib-results .trash-entry .note-row { grid-area:1/1; padding:12px 14px 5px; }
+  .lib-results .trash-entry:has(.trash-actions) .note-row .meta {
+    min-block-size:var(--library-target); margin:0;
+    padding-inline-end:calc(2 * var(--library-target) + 10px);
+  }
+  .lib-results .trash-entry .note-row ~ .trash-actions {
+    grid-area:1/1; place-self:end; margin-block-end:5px; z-index:1;
+  }
   .trash-entry:not(:hover,:focus-within) .trash-actions { opacity:0; }
   .trash-actions .lib-tool:enabled:hover, .btn:is(.trash-restore,.trash-danger):enabled:hover {
     box-shadow:inset 0 0 0 1px currentColor;
@@ -7894,19 +8015,36 @@ body.sheet-open{overflow:hidden}
 .fb-sheet .field label,.fb-rating legend{font:500 var(--library-row-size)/1.4 var(--f-body);letter-spacing:normal;color:var(--ink);text-transform:none;padding:0}
 .fb-sheet #fb-shot-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
 .fb-sheet #fb-shot-add svg{flex:none}
-.fb-sheet #fb-text{min-height:clamp(96px,16dvh,160px);font:1rem/1.5 var(--f-body);border-color:var(--line-strong)}
+/* Высота одинакова для всех вкладок. В отзыве помещаются обе подписи,
+   звёзды, два ряда текста с отступами, вложения и промежутки. */
+.fb-compose{
+  --message-min:max(80px, 4rem + 2px);
+  --shot-size:52px;
+  --compose-gap:10px;
+  --review-height:calc(2.8 * var(--library-row-size) + var(--library-target) + var(--message-min)
+    + var(--shot-size) + 2px + 2 * var(--compose-gap) + 5px);
+  display:flex;flex-direction:column;gap:var(--compose-gap);
+  height:max(var(--review-height),clamp(256px,31dvh,310px));
+}
+.fb-compose .field{flex:1;min-height:0}
+.fb-compose #fb-shots{flex:none;flex-wrap:nowrap;overflow-x:auto}
+.fb-compose .fb-shot{flex:none}
+.fb-sheet #fb-text{flex:1;min-height:var(--message-min);font:1rem/1.5 var(--f-body);border-color:var(--line-strong)}
 .fb-shots{display:flex;flex-wrap:wrap;gap:8px}
 .fb-shots:empty{display:none}
 .fb-shot{position:relative;display:block;width:72px;height:72px;border-radius:var(--rad-m);overflow:hidden;border:1px solid var(--line-strong);background:var(--bg)}
 .fb-shot-link{display:block;width:100%;height:100%}.fb-shot-link:focus-visible{outline-offset:-3px}.fb-shot img{width:100%;height:100%;object-fit:cover;display:block}
 .fb-sheet .fb-shot{display:flex;width:auto;height:auto;align-items:center}
-.fb-sheet .fb-shot-link{width:52px;height:52px}
-.fb-shot button{width:44px;height:52px;display:grid;place-items:center;border:0;padding:0;background:var(--raised);color:var(--ink);cursor:pointer}
+.fb-sheet .fb-shot-link{width:var(--shot-size);height:var(--shot-size)}
+.fb-shot button{width:44px;height:var(--shot-size,52px);display:grid;place-items:center;border:0;padding:0;background:var(--raised);color:var(--ink);cursor:pointer}
 .fb-shot button:hover{background:var(--again-soft);color:var(--again)}
 .fb-shot button:focus-visible{outline-offset:-3px}
 .fb-item .fb-shots{margin-top:6px}
 .fb-rating{padding:0;margin:0;border:0;min-width:0}
-.fb-rating-options{display:flex;flex-wrap:wrap}
+.fb-rating-options{display:flex;align-items:center}
+.fb-rating-options #fb-rating-clear{margin-inline-start:auto;color:var(--muted);background:var(--library-rail);border-radius:50%}
+@media(max-width:760px),(pointer:coarse){#fb-shot-hint{display:none}}
+@media(max-width:340px){#fb-ov{padding-inline:10px}}
 .fb-rating-option{position:relative}
 .fb-rating-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .fb-rating-option span{display:grid;place-items:center;width:44px;height:44px;color:var(--muted);border-radius:var(--rad-m)}
@@ -7986,18 +8124,35 @@ details.panel summary:not(.disclosure) span{font:400 14px var(--f-body);color:va
 #search-btn[aria-expanded="true"]{color:var(--accent);background:var(--accent-soft)}
 #search-btn[aria-expanded="false"] .search-close-icon,#search-btn[aria-expanded="true"] .search-open-icon{display:none}
 @media (max-width:760px){
-  .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:10px 0}
-  .top > :is(.brand,.brand-home){grid-area:1/1}
-  .top > .streak{grid-area:1/3}
-  .top > .lib-sync-slot{grid-area:1/4;inline-size:44px;margin-inline-start:8px}
-  .top > .lib-sync-slot:not(:empty){margin-inline-start:10px}
-  #search-btn{display:grid;grid-area:1/5;margin-inline-start:8px}
-  #reminders-open{grid-area:1/3;justify-content:center;min-width:44px;padding:0;background:var(--accent-soft);color:var(--accent)}
+  .top{flex-wrap:nowrap;gap:8px;min-height:56px}
+  .top > :is(.brand,.brand-home){margin-inline-end:auto;min-width:0}
+  .top .brand > span:first-of-type{overflow:hidden;text-overflow:ellipsis}
+  .top > .streak{margin-inline-end:6px}
+  #search-btn{display:grid;flex:none}
+  #reminders-open{justify-content:center;min-width:44px;padding:0;background:var(--accent-soft);color:var(--accent)}
+  @container sync-bar (max-width:352px){
+    .top:has(.lib-sync-slot:not(:empty)):has(.streak:not([hidden])) .brand > span:not(.brand-pro){display:none}
+  }
+  @container sync-bar (max-width:300px){
+    .top:has(.streak:not([hidden])):has(#reminders-open:not([hidden])) .brand > span:not(.brand-pro){display:none}
+  }
+  /* Между полем и крестиком у пустого слота нет ширины и дополнительного зазора. */
+  .mode-lib:is(.sq-open,.sq-closing) .top > .lib-sync-slot:empty{
+    display:flex;inline-size:0;min-inline-size:0;margin-inline-start:-8px
+  }
+  .sq-closing #q::placeholder,.sq-enter #q::placeholder{opacity:0}
+  @media (prefers-reduced-motion:no-preference){
+    .mode-lib.sq-open .top > .lib-sync-slot{
+      min-inline-size:0;transition:inline-size 150ms ease-out,margin-inline-start 150ms ease-out
+    }
+    .mode-lib.sq-open .top > .lib-sync-slot:not(:empty) .lib-sync{animation:sync-enter 150ms ease-out}
+    @keyframes sync-enter{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+    .sq-open:not(.sq-enter) #q::placeholder{transition:opacity 80ms ease-out}
+  }
   #reminders-open span,.mode-lib:is(.sq-open,.sq-closing) #reminders-open{display:none}
-  .top:has(#reminders-open:not([hidden])) > .streak{grid-area:1/2;justify-self:end}
   #push-panel .push-pilot-actions > .btn{width:100%;justify-content:center}
   body:not(.mode-lib) #search-btn{visibility:hidden;pointer-events:none}
-  .search{grid-area:1/2/2/4;min-width:0;max-width:none;margin:0 0 0 8px;display:none}
+  .search{min-width:0;max-width:none;margin:0;display:none}
   .mode-lib:is(.sq-open,.sq-closing) .top :is(.brand > span,.streak){display:none}
   .mode-lib:is(.sq-open,.sq-closing) .search{display:block;background:transparent;box-shadow:none;outline:0}
   .search input{display:block;min-height:36px;height:36px;background:var(--library-paper);border-radius:var(--rad-pill);box-shadow:var(--library-lift);margin-inline-start:auto;min-width:0;padding:4px 10px;font-size:max(16px,1em)}
@@ -8143,15 +8298,16 @@ html[data-boot] #lib{display:none}html[data-boot] #search-box{visibility:hidden}
 body.desk-tiles #items{container-type:inline-size}
 body.desk-tiles .home{padding-bottom:16px}
 .tile[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
-.sec-hero{display:flex;align-items:center;gap:14px;margin:12px 12px 4px;padding:14px 16px;border-radius:var(--rad-xl);background:var(--raised);border:1px solid var(--line)}
+.sec-hero{display:flex;align-items:center;gap:12px;margin:8px 0 18px;padding:14px 16px;border-radius:var(--library-panel-radius);background:var(--accent-soft)}
+.sec-hero .pr-track{stroke:var(--library-paper)}
 .sec-hero[hidden]{display:none}
-.sec-hero .pring{--rs:56px}
+.sec-hero .pring{--rs:48px}
 .sec-hero .pr-in b{font:700 13px var(--f-display)}
 .sec-hero[data-sc] .pring{--kt:var(--sc)}
 .sh-t{min-width:0}
-.sh-name{font:600 19px/1.2 var(--f-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-name{font:600 17px/1.2 var(--f-body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sh-sub{color:var(--muted);font-size:13px;margin-top:4px}
-.sh-sub b{color:var(--kt);font-weight:700}
+.sh-sub b{color:var(--accent);font-weight:700}
 @media (max-width:760px){
   #sec-hero{gap:10px;padding:8px 12px}
   #sec-hero .pring{--rs:40px}
@@ -8181,13 +8337,12 @@ body.desk-tiles .home{padding-bottom:16px}
 .touch-hint{display:none}
 @media (hover:none) and (pointer:coarse){.search kbd{display:none}}   /* «/» — горячая клавиша поиска, без клавиатуры не нужна */
 @media (max-width:760px),(hover:none) and (pointer:coarse){.touch-hint{display:inline}}
-/* огонёк серии дней — в обоих стилях (в «Игровом» плашкой); на телефоне справа в строке с названием, на компьютере — в конце шапки, с «N дней» */
+/* огонёк серии дней — в обоих стилях (в «Игровом» плашкой); между статусом сети и уведомлениями */
 .streak[hidden]{display:none}
 .streak:not([hidden]){display:inline-flex;align-items:center;gap:4px;color:var(--hard);font:700 14px/1 var(--f-body);white-space:nowrap}
 .streak svg{width:16px;height:16px;flex:none;fill:var(--flame)}
 .streak .st-days{font-weight:600}
-@media (min-width:761px){.top .streak{order:9}}
-@media (max-width:760px){.top .streak{margin-left:auto}.streak .st-days{display:none}}
+@media (max-width:760px){.streak .st-days{display:none}}
 /* боковая колонка тренировки (компьютер): неделя, сегодня по разделам, доля «знаю» */
 .s-aside{display:none}
 @media (min-width:1100px){
@@ -8451,6 +8606,12 @@ body.secs-open #lib .rail.lib-window {
   body:not(.reminders-note,.focus-edit) #lib.panel-folded:not(.wide-edit) { grid-template-columns:var(--list-w,360px) minmax(0,1fr); }
   .panel-folded .rail-column { display:contents; }
   .panel-folded #rail-head, .panel-folded #rail-resizer, body:not(.secs-open) .panel-folded #rail { display:none; }
+  #lib:has(> .rail-column[data-panel-exit]) { overflow-x:clip; }
+  .panel-folded .rail-column[data-panel-exit] {
+    display:flex; position:absolute; inset:var(--panel-top) auto 0 0;
+    width:var(--rail-w,230px);
+  }
+  body:not(.secs-open) .panel-folded .rail-column[data-panel-exit] #rail { display:flex; }
   .panel-folded #list-resizer { left:calc(var(--list-w,360px) - 4px); }
   .panel-folded .lib-heading .lib-directory { padding-inline:10px; }
 }
@@ -8763,7 +8924,7 @@ body.secs-open #lib .rail.lib-window {
           <li class="help-account"><span data-ui-icon="cloudOff"></span><b>Локальная копия</b>Уже загруженные заметки можно читать и править без связи. Нажми на облако в шапке, чтобы узнать состояние синхронизации</li>
           <li class="only-public"><span data-ui-icon="people"></span><b>После входа</b>В настройках аккаунта открой «Активные сеансы», чтобы проверить входы или выйти на другом устройстве</li>
           <li id="help-push-pilot" hidden><span data-ui-icon="alarm"></span><b>Напоминания</b>Задай время в личной заметке. В «Настройки» → «Уведомления» подключи браузер и проверь расписание</li>
-          <li class="only-public"><span data-ui-icon="import"></span><b>Установить приложение</b>На iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой». На Android и компьютере открой меню браузера</li>
+          <li class="only-public"><span data-ui-icon="import"></span><b>Установить приложение</b>Открой «Настройки» → «Приложение» и нажми «Установить приложение». Если кнопки нет, на Android и компьютере открой меню браузера и выбери «Установить приложение». На iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой».</li>
         </ul></section>
       <section id="h-keys"><h3>Горячие клавиши</h3>
         <table class="keys-table"><tbody>
@@ -9434,7 +9595,12 @@ async function trashNotes(ids, undoable = true, linksConfirmed = false, folderPa
   const ro = ids.filter(id => !canEditIn(spaceOfNote(S.notes.get(id))));
   if (ro.length) { roRefuse(spaceOfNote(S.notes.get(ro[0]))); ids = ids.filter(id => !ro.includes(id)); }
   const targets = ids.filter(id => S.notes.has(id) && !trashingNotes.has(id));
-  if (!targets.length || (!linksConfirmed && !confirmTrashLinks(targets))) return new Set();
+  if (!targets.length) return new Set();
+  if (!linksConfirmed && hasLinksToNotes(targets)) {
+    if (!await askTrashLinks()) return new Set();
+    // Пока открыт диалог, права и состав заметок могли измениться.
+    return trashNotes(targets, undoable, true, folderPaths, branch);
+  }
   const deleted = branch?.deleted || new Date().toISOString();
   const changes = new Map(targets.map(id => [id, { deleted, gone: folderPaths.get(id) || null, trashBranch: folderPaths.has(id) ? branch?.id || null : null }]));
   targets.forEach(id => trashingNotes.add(id));
@@ -10330,7 +10496,10 @@ async function prepareImageUpload(file, selected, fileId, {onQuota, notify = toa
   if (file.type !== type) file = new File([file], file.name, {type});
   let original = IMAGE_ORIGINALS_ENABLED && selected && imageOriginalsPro() && !!S.settings.imageOriginals && originalImageType(type);
   if (original && file.size > ORIGINAL_IMG_MAX_BYTES) {
-    if (!confirm(tt('img.original.big', {name: file.name, mb: ORIGINAL_IMG_MAX_BYTES / 1048576}))) return null;
+    const editor = S.editing;
+    if (!await askAction(tt('img.compress.ask'), tt('img.compress'), {
+      info: tt('img.original.big', {name: file.name, mb: ORIGINAL_IMG_MAX_BYTES / 1048576})
+    }) || S.editing !== editor || editor?.revoked) return null;
     original = false;
   }
   notify(tt('img.loading'));
@@ -11006,7 +11175,8 @@ function openVoice(anchor, editor = null) {
   }
   async function discard() {
     if (busy) return;
-    if ((started || rec.blob?.size) && !window.confirm(tt('voice.discard'))) return;
+    if ((started || rec.blob?.size) && !await askAction(tt('voice.discard'), tt('btn.delete'), {danger:true})) return;
+    if (!current() || busy) return;
     close();
     await writes;
     await voiceDelete(uid, rec.path);
@@ -12038,7 +12208,7 @@ function practiceMotion(element, action, grade = 2) {
       duration = 240;
       break;
     case 'answer':
-      frames = [{ opacity:.25, transform:'translateY(5px)' }, { opacity:1, transform:'none' }];
+      frames = [{ opacity:.25, transform:'translateY(-5px)' }, { opacity:1, transform:'none' }];
       duration = 145;
       break;
     case 'miss':
@@ -12565,6 +12735,55 @@ function libraryFeedback(target, action) {
     reveal:[[{opacity:.72}, {}], 110]
   }[action];
   target.animate(frames, {id:'feedback-' + action, duration, easing:'ease-out'});
+}
+
+// Сетка и позиция чтения сразу конечные. Сдвигаем только визуальный слой.
+function createPanelMotion(rail, columns) {
+  let running = [];
+  let observedPreference;
+  function onPreferenceChange(event) {
+    if (event.matches) stop();
+  }
+  function stop() {
+    for (const effect of running) effect.cancel();
+    running = [];
+    if (rail.hasAttribute('data-panel-exit')) rail.inert = false;
+    rail.removeAttribute('data-panel-exit');
+    rail.style.removeProperty('--panel-top');
+    observedPreference?.removeEventListener('change', onPreferenceChange);
+    observedPreference = null;
+  }
+  function prepare(fold) {
+    const left = columns.map(el => el.getBoundingClientRect().left);
+    const active = running[0]?.playState === 'running';
+    const style = active && getComputedStyle(rail);
+    const current = active && {translate:style.translate, opacity:style.opacity};
+    stop();
+    if (!rail.animate) return () => {};
+    const top = rail.querySelector('#rail').offsetTop;
+    return () => {
+      // WebKit может ещё не обновить ранее созданный медиазапрос.
+      const preference = matchMedia('(prefers-reduced-motion: reduce)');
+      if (preference.matches) return;
+      if (fold) {
+        rail.style.setProperty('--panel-top', top + 'px');
+        rail.setAttribute('data-panel-exit', '');
+        rail.inert = true;
+      }
+      const timing = {id:fold ? 'panel-fold' : 'panel-expand', duration:190, easing:'cubic-bezier(.2,0,0,1)'};
+      const hidden = {translate:'-100% 0', opacity:0};
+      const visible = {translate:'0 0', opacity:1};
+      const slide = rail.animate([current || (fold ? visible : hidden), fold ? hidden : visible], timing);
+      running = [slide, ...columns.map((el, i) => {
+        const dx = left[i] - el.getBoundingClientRect().left;
+        return el.animate([{translate:dx + 'px 0'}, {translate:'0 0'}], timing);
+      })];
+      observedPreference = preference;
+      preference.addEventListener('change', onPreferenceChange);
+      slide.onfinish = slide.oncancel = () => { if (running[0] === slide) stop(); };
+    };
+  }
+  return {prepare, stop};
 }
 
 // Один экземпляр на библиотеку. Движение начинается после смены содержимого.
@@ -14503,6 +14722,20 @@ function setHelpCompact(card, compact) {
   button.setAttribute('aria-expanded', String(!compact));
   button.setAttribute('aria-label', tt(compact ? 'tree.expand' : 'tree.collapse'));
 }
+
+// В ReteNote подвал открывается из адаптера авторизации и из витрины.
+window.loginFooter = function ({showConsent}) {
+  return `<a class="gate-about" href="/?home">${tt('login.about')}</a>
+    <a href="/contacts.html" target="_blank" rel="noopener" aria-label="${tt('land.foot.contacts')}">${tt('login.contacts')}</a>
+    <details>
+      <summary>${tt('login.documents')}</summary>
+      <div>
+        <a href="/privacy.html" target="_blank" rel="noopener">${tt('login.privacy')}</a>
+        <a href="/offer.html" target="_blank" rel="noopener">${tt('land.foot.offer')}</a>
+        ${showConsent ? '' : `<a href="/consent.html" target="_blank" rel="noopener">${tt('land.foot.consent')}</a>`}
+      </div>
+    </details>`;
+};
 
 /* Общий выбор обычного текста для формы и отправщика. */
 function pushPreview(markdown, title, marked) {
@@ -16599,6 +16832,7 @@ function sheetAnchor(sheet) {
   };
 }
 placeLibraryPanels();
+const panelMotion = createPanelMotion($('.rail-column'), [$('#lib .list'), $('#reader-frame'), $('#list-resizer')]);
 $('#lib').addEventListener('click', e => {
   const up = e.target.closest('[data-library-up]');
   if (up) {
@@ -16608,6 +16842,7 @@ $('#lib').addEventListener('click', e => {
   }
   if (!e.target.closest('[data-panel-toggle]')) return;
   const rail = $('#rail'), reader = $('#reader'), items = $('#items');
+  const animate = panelMotion.prepare(!panelFolded);
   const restore = sheetPosition(reader), top = items.scrollTop;
   if (!panelFolded) railScroll.set(railCtx(), rail.scrollTop);
   panelFolded = !panelFolded;
@@ -16619,7 +16854,7 @@ $('#lib').addEventListener('click', e => {
   S.editing?.ui?.grow();
   restore();
   items.scrollTop = top;
-  libraryFeedback(rail, panelFolded ? null : 'reveal');
+  animate();
   $('[data-panel-toggle]').focus({preventScroll:true});
 });
 $('#help-close-slot').outerHTML = flowButton('close', 'id="help-close"');
@@ -16753,6 +16988,7 @@ function directoryBackground() {
 }
 function openSecSheet(trigger = document.activeElement) {
   if (S.secSheet) return;
+  panelMotion.stop();
   const rail = $('#rail'), folded = new Set(collapsed);
   const seen = new Set();
   for (let parent = parentOf(S.section); parent && !seen.has(parent); parent = parentOf(parent)) {
@@ -16953,9 +17189,14 @@ function dropTarget(e) {
     const rect = row.getBoundingClientRect();
     return {el: row, noteTarget: target.id, where: e.clientY < rect.top + rect.height / 2 ? 'before' : 'after'};
   }
-  // В обзоре перетаскивание заметок меняет порядок только внутри их папки.
-  if (isNote && dragNote && libraryOverviewActive() && !S.q) return null;
   const cell = gridHit(e);
+  if (isNote && dragNote && libraryOverviewActive() && !S.q) {
+    // Перенос из обзора в дерево отделён от перестановки заметок в списке.
+    const folder = cell?.closest('#rail .folder-row[data-sec]'), to = folder?.dataset.sec;
+    const source = S.notes.get(dragNote);
+    return source && source.section !== to && S.sections.has(to) && canEditIn(spaceOfSection(to))
+      ? {el: folder, to} : null;
+  }
   if (cell && dragFolder) return tileFolderTarget(e.target, cell, e.clientY, dragFolder);
   const root = e.target.closest('#rail [data-drop-root]');
   if (root) return isFolder ? { el: root, to: null } : null;
@@ -16986,6 +17227,15 @@ function showFolderDrop(target) {
     }
     if (!tileHover.hasAttribute('data-nest-ready')) return;
   } else resetTileHover();
+  // Две зоны одной щели привязываем к началу следующего раздела.
+  // Саму цель не меняем: вложение, порядок и отмена используют исходную строку.
+  if (target?.where === 'after' && target.el.matches('.folder-row')) {
+    const next = target.el.parentElement.nextElementSibling?.querySelector(':scope > .folder-row[data-sec]');
+    if (next && parentOf(next.dataset.sec) === parentOf(target.to)) {
+      next.classList.add('drop-before');
+      return;
+    }
+  }
   target?.el.classList.add(target.where === 'before' ? 'drop-before' : target.where === 'after' ? 'drop-after' : 'drop-target');
 }
 function readyFolderDrop(target) {
@@ -17133,6 +17383,7 @@ const fitRailWidth = makeResizer($('#rail-resizer'), () => $('.rail-column'), '-
 const fitListWidth = makeResizer($('#list-resizer'), () => $('#lib .list'), '--list-w', 'listW', listMin,
   () => Math.min(760, columnsBudget() - (panelFolded ? 0 : Math.max(railMin, $('.rail-column').offsetWidth))), 360);
 WIDE.addEventListener('change', () => {
+  panelMotion.stop();
   const recentHelp = document.activeElement?.id === 'recent-help' ? document.activeElement : null;
   saveLibraryScroll(!deskTiles());
   placeLibraryPanels(); fitRailWidth(); fitListWidth(); renderRail(); renderList();
@@ -17350,8 +17601,8 @@ function renderSecHero(terms) {
   const sid = S.section, on = trainBarOn() && !terms && S.sections.has(sid) && isTrainFolder(sid);
   h.hidden = !on; if (!on) { h.innerHTML = ''; return; }
   const st = secStats(sid);
-  h.innerHTML = `${ringHtml(st.pct, `<b>${Math.round(st.pct * 100)}%</b>`, 'sm')}<div class="sh-t"><div class="sh-name">${esc(S.sections.get(sid).title)}</div>`
-    + `<div class="sh-sub">${tt('sec.hero.sub', { n: st.notes, learned: st.learned, cards: st.cards })}${st.today ? ` · <b>${tt('sec.hero.today', { n: st.today })}</b>` : ''}</div></div>`;
+  h.innerHTML = `${ringHtml(st.pct, `<b>${Math.round(st.pct * 100)}%</b>`, 'sm')}<div class="sh-t"><div class="sh-name">${tt('nav.train')}</div>`
+    + `<div class="sh-sub">${tt('sec.hero.sub', { learned: st.learned, cards: st.cards })}${st.today ? ` · <b>${tt('sec.hero.today', { n: st.today })}</b>` : ''}</div></div>`;
   h.title = tt('learn.hint', { days: LEARNED_DAYS });
 }
 // One navigation model. The wide layout also has a folder rail.
@@ -21526,18 +21777,33 @@ function renderSecMenu() {
 }
 // Сохраняем структуру личной ветки перед удалением. У заметок остаются отдельные пути для восстановления по одной.
 const deletingFolders = new Set();
-async function deleteFolderWithNotes(id) {
+async function deleteFolderWithNotes(id, menu) {
   if (!S.sections.has(id) || deletingFolders.has(id)) return;
   deletingFolders.add(id);
-  try { await moveFolderToTrash(id); }
+  try { await moveFolderToTrash(id, menu); }
   finally { deletingFolders.delete(id); }
 }
-async function moveFolderToTrash(id) {
-  const uid = S.uid;
+async function moveFolderToTrash(id, menu) {
+  const uid = S.uid, db = S.db;
   const parent = parentOf(id);
   const sub = subtree(id);
   const ids = [...S.notes.values()].filter(n => sub.has(n.section)).map(n => n.id);
-  if (!confirmTrashLinks(ids)) return;
+  if (hasLinksToNotes(ids)) {
+    if (!await askTrashLinks()) {
+      if (uid === S.uid && db === S.db && S.mode === 'lib') {
+        (sectionMenuAnchor(menu) || $('#list-title'))?.focus({preventScroll:true});
+      }
+      return;
+    }
+    if (!S.sections.has(id) || !canEditIn(spaceOfSection(id))) return;
+    const current = subtree(id);
+    const notes = new Set([...S.notes.values()].filter(n => current.has(n.section)).map(n => n.id));
+    if (parentOf(id) !== parent || current.size !== sub.size || [...sub].some(sid => !current.has(sid)) ||
+        notes.size !== ids.length || ids.some(nid => !notes.has(nid))) {
+      toast(tt('sec.del.changed'));
+      return;
+    }
+  }
   const spaces = spacesList(), shared = !!spaceOfSection(id, spaces), folderPaths = new Map(), T = tree();
   const depth = sid => (T.list[T.idx.get(sid)]?.depth ?? 0);
   const parentFirst = [...sub].sort((a, b) => depth(a) - depth(b));
@@ -21877,7 +22143,11 @@ menuEl.addEventListener('click', async e => {
     else if (act === 'sec-train') { closeMenu(true); void toggleFolderTraining(id); }
     else if (act === 'sec-subsort') { closeMenu(); setSubSort(id, S.sections.get(id)?.subSort === 'title' ? 'manual' : 'title'); }
     else if (act === 'sec-del-all') { S.menu.mode = 'confirmDelAll'; renderMenu(); }
-    else if (act === 'sec-del-all-yes' || act === 'sec-del-yes') { closeMenu(); deleteFolderWithNotes(id); }
+    else if (act === 'sec-del-all-yes' || act === 'sec-del-yes') {
+      const menu = S.menu;
+      closeMenu();
+      void deleteFolderWithNotes(id, menu);
+    }
     return;
   }
   if (act === 'relearn') { closeMenu(); relearn([id]); return; }
@@ -22111,7 +22381,7 @@ let qT, searchAnimation;
 function cancelSearchAnimation() {
   searchAnimation?.cancel();
   searchAnimation = null;
-  document.body.classList.remove('sq-closing');
+  document.body.classList.remove('sq-closing', 'sq-enter');
   $('#search-box').inert = false;
 }
 function applySearchQuery(value) {
@@ -22131,6 +22401,9 @@ function setSearchOpen(on) {
   const label = tt(on ? 'search.close' : 'search.label');
   const animate = isPhone() && box.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
     document.body.classList.contains('sq-open') !== on;
+  const collapsed = 'inset(-8px -8px -8px 100% round 28px)';
+  const expanded = 'inset(-8px -8px -8px -8px round 28px)';
+  const clipPath = searchAnimation ? getComputedStyle(box).clipPath : on ? collapsed : expanded;
   const opacity = searchAnimation ? getComputedStyle(box).opacity : on ? 0 : 1;
   cancelSearchAnimation();
   document.body.classList.toggle('sq-open', on);
@@ -22147,8 +22420,9 @@ function setSearchOpen(on) {
   }
   if (!animate) return;
   box.inert = !on;
-  searchAnimation = box.animate([{opacity}, {opacity:on ? 1 : 0}],
-    {id:'search-field', duration:on ? 110 : 90, easing:'ease-out'});
+  document.body.classList.toggle('sq-enter', on);
+  searchAnimation = box.animate([{opacity, clipPath}, {opacity:on ? 1 : 0, clipPath:on ? expanded : collapsed}],
+    {id:'search-field', duration:on ? 180 : 130, easing:'ease-out'});
   searchAnimation.onfinish = event => { if (event.target === searchAnimation) cancelSearchAnimation(); };
 }
 $('#search-btn').addEventListener('click', () => setSearchOpen(!document.body.classList.contains('sq-open')));
@@ -22799,7 +23073,8 @@ function wirePushPanel(root) {
       } else {
         const payload = id ? { id } : { endpoint: P.subscription?.endpoint, ...(testId ? {testId} : {}) };
         let result = await window.NOTES_PUSH.device(action, { ...payload, protectLast: true });
-        if (result.confirmation && S.uid === uid && confirm(tt('push.last.confirm'))) {
+        if (result.confirmation && current() && await askAction(tt('push.last.confirm'), tt('push.disable'),
+            {danger:true, info:tt('push.last.info')}) && current()) {
           result = await window.NOTES_PUSH.device(action, payload);
         }
         if (S.uid !== uid) return;
@@ -24037,7 +24312,11 @@ function renderReader(scrollTop) {
   $('#edit') && ($('#edit').onclick = () => editHere(n.id));
   if ($('#find-in')) {
     $('#find-in').title = tt('find.title.key', {mod:MOD});
-    $('#find-in').onclick = () => openFind();
+    $('#find-in').onclick = () => {
+      const close = $('#findbar [data-f="x"]');
+      if (close) close.click();
+      else openFind();
+    };
   }
   $('#stage-in') && ($('#stage-in').onclick = () => openStage());
   $('#unref') && ($('#unref').onclick = () => setRef(n.id, false));
@@ -24240,16 +24519,40 @@ function hasLinksToNotes(ids) {
   const removed = new Set(ids);
   return hasIncomingLink(id => removed.has(id), removed);
 }
-function confirmTrashLinks(ids, message = tt('link.trash.warn')) {
-  return !hasLinksToNotes(ids) || confirm(message);
+function askAction(title, action, {info = '', danger = false} = {}) {
+  if ($('#action-question')) return Promise.resolve(false);
+  const uid = S.uid, db = S.db;
+  const dialog = actionDialog({
+    id: 'action-question', titleId: 'action-question-title', title: esc(title),
+    description: info ? `<p class="hint" id="action-question-info">${esc(info)}</p>` : '',
+    actions: `<button class="btn" value="cancel" autofocus>${tt('btn.cancel')}</button>
+      <button class="btn ${danger ? 'danger' : 'primary'}" value="accept">${esc(action)}</button>`
+  });
+  if (info) dialog.setAttribute('aria-describedby', 'action-question-info');
+  return new Promise(resolve => {
+    dialog.onkeydown = event => {
+      event.stopPropagation();
+      if (event.key === 'Escape') { event.preventDefault(); dialog.close('cancel'); }
+    };
+    dialog.onclose = () => {
+      dialog.remove();
+      resolve(dialog.returnValue === 'accept' && uid === S.uid && db === S.db);
+      setTimeout(guardCheck, 0);
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+    guardCheck();
+  });
 }
-function confirmHeadingRemoval(id, before, after) {
-  if (!before?.includes(' {#rn-') || before === after) return true;
+const askTrashLinks = () => askAction(tt('link.trash.ask'), tt('bulk.del'), {danger:true, info:tt('link.trash.warn')});
+const askHeadingRemoval = () => askAction(tt('link.heading.ask'), tt('btn.continue'), {danger:true, info:tt('link.heading.warn')});
+function removesLinkedHeading(id, before, after) {
+  if (!before?.includes(' {#rn-') || before === after) return false;
   const ids = body => markdownHeadings(body).map(title => headingMarker.exec(title)?.[1]).filter(Boolean);
   const remaining = new Set(ids(after));
   const removed = new Set(ids(before).filter(key => !remaining.has(key)));
-  return !removed.size || !hasIncomingLink((target, href) => target === id && removed.has(href.split('#').pop()),
-    null, id, after) || confirm(tt('link.heading.warn'));
+  return removed.size > 0 && hasIncomingLink((target, href) => target === id && removed.has(href.split('#').pop()),
+    null, id, after);
 }
 
 const backlinkCache = new WeakMap();
@@ -25321,25 +25624,42 @@ function liveTrackInput(E, field, el, visual = false) {
   };
 }
 // своя правка текста (из textarea или «Визуально») — в свою историю отмены: подряд набранное (меньше 1 с) — один шаг
-function liveOwn(E) {
+async function liveOwn(E) {
   const L = E.L; if (!L) return;
   const now = Date.now(), nb = E.draft.body; L.typedAt = now;
   if (nb === L.last) return;
-  if (!confirmHeadingRemoval(E.id, L.last, nb)) {
-    L.c.edit('body', nb, L.last); liveSetBody(E, nb, L.last, Math.min(nb.length, L.last.length)); return;
+  if (removesLinkedHeading(E.id, L.last, nb)) {
+    // Не отправляем удаление соавторам до ответа. После ответа учитываем их новые правки.
+    const before = L.last, caret = $('#ed-body')?.selectionStart ?? nb.length;
+    L.c.edit('body', nb, before);
+    liveSetBody(E, nb, before, Math.min(caret, before.length));
+    if (!await askHeadingRemoval() || S.editing !== E || E.L !== L || L.done || E.revoked) return;
+    const cur = E.draft.body, next = RNCollab.merge(before, cur, nb);
+    L.c.edit('body', cur, next);
+    rememberLiveEdit(L, next, Date.now());
+    liveSetBody(E, cur, next, RNCollab.mapIndex(nb, next, caret));
+    if (L.state === 'ok') { L.state = 'saving'; liveStatus(E); }
+    return;
   }
+  rememberLiveEdit(L, nb, now);
+  if (L.state === 'ok') { L.state = 'saving'; liveStatus(E); }
+}
+function rememberLiveEdit(L, nb, now) {
   const top = L.undo[L.undo.length - 1];
   if (top && now - L.undoAt < 1000) top.after = nb; else { L.undo.push({ before: L.last, after: nb }); if (L.undo.length > 50) L.undo.shift(); }
   L.redo = []; L.undoAt = now; L.last = nb;
-  if (L.state === 'ok') { L.state = 'saving'; liveStatus(E); }
 }
 // отменить / повторить свою правку поверх того, что успели сделать другие
-function liveUndo(E, dir) {
-  const L = E.L, st = dir < 0 ? L.undo : L.redo, e = st.pop(); if (!e) return;
-
-  const cur = E.draft.body, from = dir < 0 ? e.after : e.before, to = dir < 0 ? e.before : e.after;
-  const next = RNCollab.merge(from, cur, to);
-  if (!confirmHeadingRemoval(E.id, cur, next)) { st.push(e); return; }
+async function liveUndo(E, dir) {
+  const L = E.L, st = dir < 0 ? L.undo : L.redo, e = st.at(-1); if (!e) return;
+  const merged = () => dir < 0 ? RNCollab.merge(e.after, E.draft.body, e.before) : RNCollab.merge(e.before, E.draft.body, e.after);
+  let next = merged();
+  if (removesLinkedHeading(E.id, E.draft.body, next)) {
+    if (!await askHeadingRemoval() || S.editing !== E || E.L !== L || L.done || E.revoked || st.at(-1) !== e) return;
+    next = merged();
+  }
+  const cur = E.draft.body;
+  st.pop();
   (dir < 0 ? L.redo : L.undo).push(e); L.undoAt = 0;
   // курсор — туда, где изменение
   let p = 0; while (p < cur.length && p < next.length && cur[p] === next[p]) p++;
@@ -25585,6 +25905,9 @@ function templateSheet(title, anchor) {
   const close = (focus = true) => { if (root.dataset.pending) return; list.querySelector('#tpl-editor')?._format?.destroy(); root.remove(); if (focus) (anchor?.isConnected ? anchor : anchor?.id ? document.getElementById(anchor.id) : null)?.focus({ preventScroll: true }); };
   const sheet = root.firstElementChild, back = root.querySelector('[data-tpl-back]');
   const dismiss = root.querySelector('[data-tpl-close]');
+  back.parentElement.onclick = e => {
+    if (!back.hidden && !e.target.closest('button,.flow-head-actions')) back.click();
+  };
   dismiss.onclick = () => close();
   const h2 = root.querySelector('h2'), footer = root.querySelector('.tpl-footer');
   const all = root.querySelector('[data-tpl-all]');
@@ -26462,7 +26785,9 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
   if (roRefuse(spaceOfSection(sec))) return;
   S.editing = { id: null, draft: { title: '', section: sec, tags: [], ref: false, body: '' }, tab: direct ? store.get('edTab', 'prev') : editorTab() };
   if (clip) {
-    Object.assign(S.editing.draft, clip.draft, { section: S.sections.has(clip.draft.section) ? clip.draft.section : '' });
+    const section = clip.draft.section ?? defaultNoteSection();
+    Object.assign(S.editing.draft, clip.draft, { section: S.sections.has(section) ? section : '' });
+    S.editing.allowUnfiled = true;
     S.editing.clipId = clip.ticket;
     S.editing.clipAssets = clip.assets || {};
     S.editing.clipImageLinks = clip.imageLinks || {};
@@ -29337,7 +29662,13 @@ function renderEditor(box) {
       if (E.leaving) openNote(E.leaving.id, E.leaving.dir);
       return;
     }
-    if (prev && !confirmHeadingRemoval(id, prev.body, d.body)) { E.leaving = null; return; }
+    if (prev && removesLinkedHeading(id, prev.body, d.body)) {
+      if (!await askHeadingRemoval() || S.editing !== E || E.revoked || S.notes.get(id) !== prev) {
+        E.leaving = null;
+        requestAnimationFrame(() => { if (S.editing === E) form.querySelector('.ed-save')?.focus({preventScroll:true}); });
+        return;
+      }
+    }
     // пока правил, заметку удалили на другом устройстве (она уже в корзине): сохранение возвращает её с нашей правкой —
     // правка важнее удаления (как и без интернета), но говорим об этом: там удаление молча отменится (03.11, находка 39)
     let was = prev;
@@ -32810,7 +33141,7 @@ function guestBackup(docs) {
   return d;
 }
 const ONB_NOTES = ['welcome', 'example-card'], ONB_SECS = ['start', 'train-demo'];
-const SAMPLE_NOTES = [...ONB_NOTES, 'training-example-intervals', 'training-example-recall'];
+const SAMPLE_NOTES = [...ONB_NOTES, 'training-example-intervals', 'training-example-recall', 'training-example-exact'];
 function guestDropOnboarding(d) {
   const drop = new Set(d.notes.filter(n => ONB_NOTES.includes(n.id) && n.updated === n.created).map(n => n.id));
   d.notes = d.notes.filter(n => !drop.has(n.id));
@@ -35286,6 +35617,7 @@ async function createTrainingExample() {
   const cards = [
     ['training-example-intervals', tt('onb.example'), tt('example.md')],
     ['training-example-recall', tt('onb.recall'), tt('onb.recall.answer')],
+    ['training-example-exact', tt('onb.exact'), tt('onb.exact.body'), {answers: [tt('onb.exact.answer')], strict: false}],
   ];
   const added = cards.filter(([id]) => !S.notes.has(id) && !S.trash.has(id));
   const existing = S.sections.get(section);
@@ -35305,7 +35637,8 @@ async function createTrainingExample() {
     if (!existing && !await write(() => folder.set(data), null)) return;
     if (uid !== S.uid) return;
     const now = new Date().toISOString();
-    const notes = added.map(([id, title, body]) => ({id, section, title, body, tags: [], ref: false,
+    const notes = added.map(([id, title, body, exactAnswer]) => ({id, section, title, body, tags: [], ref: false,
+      ...(exactAnswer ? {exactAnswer} : {}),
       order: cards.findIndex(c => c[0] === id), created: now, updated: now}));
     for (const {id, ...note} of notes) {
       if (!await write(() => S.db.collection('notes').doc(id).set(note), null)) {
@@ -37193,7 +37526,7 @@ function appearanceValue(key) {
 function appearanceNeedsPro(key, value) {
   return key === 'theme' && THEMES.some(t => t[0] === value && t[2]) || key === 'oled' && value;
 }
-function chooseAppearance(intent) {
+async function chooseAppearance(intent) {
   const {key, value, origin} = intent;
   const current = appearanceValue(key);
   const requests = currentSettingsSession().appearance;
@@ -37212,7 +37545,8 @@ function chooseAppearance(intent) {
   }
   if (key === 'theme' && current !== value && !proOn()) {
     const selected = THEMES.find(t => t[0] === current && t[2]);
-    if (selected && !confirm(tt('look.change.ask', {theme: selected[1]}))) return;
+    if (selected && (!await askAction(tt('look.change.ask'), tt('look.change'), {info:tt('look.change.info', {theme: selected[1]})}) ||
+        requests !== currentSettingsSession().appearance || appearanceValue(key) !== current)) return;
   }
   return saveAppearance(intent);
 }
@@ -38308,19 +38642,28 @@ function openFeedback(kind = 'bug', trigger) {
   ov.innerHTML = `<div class="help-sheet fb-sheet library-ui choice-sheet" role="dialog" aria-modal="true" aria-labelledby="fb-title">
     <header class="flow-head"><h2 class="flow-title" id="fb-title">${tt('fb.dlg')}</h2></header>
     <div class="seg switcher" role="group" aria-label="${tt('fb.dlg.kind')}">${Object.entries(FB_KIND).map(([k, {label}]) => `<button type="button" data-k="${k}">${label}</button>`).join('')}</div>
-    <fieldset id="fb-rating" class="fb-rating" aria-describedby="fb-status" hidden><legend>${tt('fb.rating')}</legend>
-      <div class="fb-rating-options">${fbScores.map(n => `<label class="fb-rating-option"><input type="radio" name="fb-rating" value="${n}" aria-label="${tt('fb.rating.result', {n})}"><span aria-hidden="true">${uiIcon('star')}</span></label>`).join('')}</div>
-      <button class="btn small" type="button" id="fb-rating-clear" hidden>${tt('fb.rating.clear')}</button>
-    </fieldset>
-    <div class="field"><label for="fb-text">${tt('fb.message')}</label>
-      <textarea class="field-control" id="fb-text" maxlength="5000" aria-describedby="fb-status${window.NOTES_UPLOAD ? ' fb-shot-hint' : ''}"></textarea></div>
-    ${window.NOTES_UPLOAD ? `<p class="hint" id="fb-shot-hint">${tt('fb.shot.paste')}</p>` : ''}
-    ${window.NOTES_UPLOAD ? `<div class="fb-shots" id="fb-shots"></div><div><button class="btn" type="button" id="fb-shot-add">${uiIcon('attach', 18)}${tt('fb.shot.add')}</button></div>` : ''}
-    <p class="hint">${tt('fb.dlg.hint')}</p>
+    <div class="fb-compose">
+      <fieldset id="fb-rating" class="fb-rating" aria-describedby="fb-status" hidden><legend>${tt('fb.rating')}</legend>
+        <div class="fb-rating-options">${fbScores.map(n => `<label class="fb-rating-option"><input type="radio" name="fb-rating" value="${n}" aria-label="${tt('fb.rating.result', {n})}"><span aria-hidden="true">${uiIcon('star')}</span></label>`).join('')}
+          <button class="lib-tool" type="button" id="fb-rating-clear" aria-label="${tt('fb.rating.clear')}" title="${tt('fb.rating.clear')}" hidden>${uiIcon('close',18)}</button>
+        </div>
+      </fieldset>
+      <div class="field"><label for="fb-text">${tt('fb.message')}</label>
+        <textarea class="field-control" id="fb-text" maxlength="5000" aria-describedby="fb-status"></textarea></div>
+      ${window.NOTES_UPLOAD ? '<div class="fb-shots" id="fb-shots"></div>' : ''}
+    </div>
+    ${window.NOTES_UPLOAD ? `<p class="hint" id="fb-shot-hint">${tt('fb.shot.paste')}</p>
+    <div><button class="btn" type="button" id="fb-shot-add">${uiIcon('attach', 18)}${tt('fb.shot.add')}</button></div>` : ''}
     <p class="hint form-feedback" id="fb-status" role="status" tabindex="-1"></p>
     <div class="form-actions"><button class="btn" type="button" id="fb-cancel">${tt('btn.cancel')}</button><button class="btn primary" type="button" id="fb-send">${tt('fb.send')}</button></div>
   </div>`;
   const ta = $('#fb-text'), send = $('#fb-send'), cancel = $('#fb-cancel'), ratingField = $('#fb-rating');
+  const sheet = ov.querySelector('.fb-sheet');
+  const hidePasteHint = $('#fb-shot-hint') && matchMedia('(max-width:760px),(pointer:coarse)');
+  const syncPasteHint = () => ta.setAttribute('aria-describedby',
+    hidePasteHint && !hidePasteHint.matches ? 'fb-status fb-shot-hint' : 'fb-status');
+  syncPasteHint();
+  hidePasteHint?.addEventListener('change', syncPasteHint);
   const clearRating = $('#fb-rating-clear');
   const ratingValue = () => Number(ratingField.querySelector('input:checked')?.value || 0);
   let emptyError = false;
@@ -38341,7 +38684,7 @@ function openFeedback(kind = 'bug', trigger) {
   let shots = [], attempt;
   const keepDraft = () => {
     const rating = ratingValue();
-    if (ta.value || shots.length || rating) feedbackDrafts.set(kind, {text: ta.value, shots, rating, attempt});
+    if (ta.value || shots.length || rating) feedbackDrafts.set(kind, {text: ta.value, scrollTop: ta.scrollTop, shots, rating, attempt});
     else feedbackDrafts.delete(kind);
   };
   const drawShots = () => {
@@ -38366,11 +38709,10 @@ function openFeedback(kind = 'bug', trigger) {
       (remain[Math.min(i, remain.length - 1)] || $('#fb-shot-add'))?.focus({preventScroll: true});
     };
     ta.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].filter(x => /^image\//.test(x.type)); if (f.length) { e.preventDefault(); addShots(f); } });
-    const sheet = ov.querySelector('.fb-sheet');
     sheet.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
     sheet.addEventListener('drop', e => { const f = e.dataTransfer?.files; if (f?.length) { e.preventDefault(); addShots(f); } });
   }
-  const setKind = k => {
+  const setKind = (k, restoreScroll = true) => {
     kind = k;
     const draft = feedbackDrafts.get(k);
     ta.value = draft?.text || '';
@@ -38385,19 +38727,47 @@ function openFeedback(kind = 'bug', trigger) {
     ta.removeAttribute('aria-invalid');
     $('#fb-status').textContent = '';
     drawShots();
+    if (restoreScroll) ta.scrollTop = draft?.scrollTop || 0;
   };
-  setKind(kind);
+  setKind(kind, false);
   ov.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
     if (b.dataset.k === kind) return;
     keepDraft();
     setKind(b.dataset.k);
   });
+  // Вкладки используют общий путь смены черновика для жеста и нажатия.
+  let swipe;
+  sheet.addEventListener('touchstart', e => {
+    swipe = null;
+    if (send.disabled || e.touches.length !== 1 || e.target.closest('#fb-shots') ||
+        String(getSelection()) || (e.target === ta && ta.selectionStart !== ta.selectionEnd)) return;
+    const point = e.touches[0];
+    swipe = {x:point.clientX, y:point.clientY, time:e.timeStamp, top:ov.scrollTop, textTop:ta.scrollTop};
+  }, {passive:true});
+  sheet.addEventListener('touchmove', e => {
+    if (!swipe) return;
+    const p = e.touches[0];
+    if (e.touches.length !== 1 || Math.abs(p.clientY - swipe.y) > Math.max(10, Math.abs(p.clientX - swipe.x))) swipe = null;
+  }, {passive:true});
+  sheet.addEventListener('touchcancel', () => { swipe = null; });
+  sheet.addEventListener('touchend', e => {
+    const start = swipe;
+    swipe = null;
+    if (!start || send.disabled || e.touches.length || e.timeStamp - start.time > 900 ||
+        Math.abs(ov.scrollTop - start.top) > 4 || Math.abs(ta.scrollTop - start.textTop) > 4) return;
+    const p = e.changedTouches[0], dx = p.clientX - start.x;
+    if (Math.abs(dx) < Math.max(36, 1.5 * Math.abs(p.clientY - start.y))) return;
+    if (e.cancelable) e.preventDefault();
+    const tabs = [...sheet.querySelectorAll('[data-k]')];
+    tabs[tabs.findIndex(b => b.dataset.k === kind) + (dx < 0 ? 1 : -1)]?.click();
+  }, {passive:false});
   const close = preserveDraft => {
     if (preserveDraft) keepDraft();
     else {
       feedbackDrafts.delete(kind);
       shots.forEach(s => URL.revokeObjectURL(s.url));
     }
+    hidePasteHint?.removeEventListener('change', syncPasteHint);
     leaveFeedback = null;
     ov.hidden = true;
     ov.innerHTML = '';
@@ -38765,7 +39135,7 @@ function navStart() {
 }
 // «назад» в самой первой записи истории уходит с сайта, даже когда открыто окно: пока что-то открыто, ставим позади него защитную запись
 // (back закрывает окно и возвращает запись); закрыли окно кнопкой — защитную молча убираем
-const layerOpen = () => !!($('#practice-actions[open], #reader-trash-dialog[open], #editor-command-dialog[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #prog .settings-sheet[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
+const layerOpen = () => !!($('#practice-actions[open], #action-question[open], #reader-trash-dialog[open], #editor-command-dialog[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #prog .settings-sheet[open]') || noteSyncDialog.open || STAGE.on || S.menu || document.body.classList.contains('secs-open') || document.querySelector('.help-overlay:not([hidden])') || S.editing || S.select);
 // Chrome умеет закрывать окна жестом «назад» без записей истории — CloseWatcher: нет анимации возврата, окно закрывается сразу;
 // без него (Safari, Firefox, старый Chrome) остаётся защитная запись
 function cwSync(open) {
@@ -38785,7 +39155,7 @@ function guardCheck() {
   if (hs?.practicePicker || closingPracticeHistory || hs?.studyPlan || closeStudyHistory || hs?.pushReminder || closingReminderHistory) return;
   // Переход по истории Chromium может обойти CloseWatcher. Для форм и заготовок
   // шаблонов на первой странице добавляем защитную запись.
-  if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#editor-folder-picker[open], #tpl-editor, #tpl-save-note, #reader-trash-dialog[open], #editor-command-dialog[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov, #prog .settings-sheet[open]')) return;
+  if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#editor-folder-picker[open], #tpl-editor, #tpl-save-note, #action-question[open], #reader-trash-dialog[open], #editor-command-dialog[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov, #prog .settings-sheet[open]')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
   else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
 }
@@ -38794,6 +39164,8 @@ function guardCheck() {
 new MutationObserver(() => { syncEditingClass(); histSync(); }).observe($('#lib'), { attributes: true, attributeFilter: ['class'] });
 // something "on top" (menu, help, editor, selection) is closed by back instead of leaving the note
 function closeTopLayer(fromHistory = false) {
+  const question = $('#action-question[open]');
+  if (question) { question.close('cancel'); return true; }
   if (practicePickerDialog?.open) { practicePickerDialog.close(); return true; }
   const settingsSheet = $('#prog .settings-sheet[open]');
   if (settingsSheet) { settingsSheet.querySelector('[data-window-close]').click(); $('#prog .settings-picker').focus({preventScroll:true}); return true; }
