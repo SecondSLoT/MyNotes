@@ -929,7 +929,7 @@ window.STR = {
   'link.trash.ask': 'Переместить в корзину?',
   'link.trash.warn': 'После переноса в корзину перестанут открываться ссылки из других заметок. Продолжить?',
   'link.heading.ask': 'Удалить заголовок?',
-  'link.heading.warn': 'На удаляемый заголовок ведёт ссылка. После удаления по ней откроется только сама заметка.',
+  'link.heading.warn': 'На удаляемый заголовок ведёт ссылка. После удаления по ней откроется только сама заметка',
   'heading.missing': 'Заголовок не найден',
   'heading.retry': 'Не удалось сохранить ссылку. Попробуй ещё раз',
   'reader.linkback': 'Вернуться к заметке, из которой пришёл по ссылке',
@@ -1124,7 +1124,7 @@ window.STR = {
   'img.broken': 'файл повреждён или это не изображение',
   'img.compress': 'Загрузить со сжатием',
   'img.compress.ask': 'Загрузить со сжатием?',
-  'img.original.big': '«{name}» больше {mb} МБ.',
+  'img.original.big': '«{name}» больше {mb} МБ',
   'img.original.pro': 'Оригиналы изображений доступны в Pro',
   'img.original.pending': 'Оригиналы пока хранятся только на этом устройстве. Для их загрузки нужен Pro',
   'img.big': 'больше {mb} МБ даже после сжатия',
@@ -1404,7 +1404,7 @@ window.STR = {
   'look.oled.help': 'На OLED-экранах такой фон помогает экономить заряд',
   'look.change': 'Сменить тему',
   'look.change.ask': 'Сменить тему?',
-  'look.change.info': '«{theme}» — тема из Pro. Без Pro вернуть её не получится.',
+  'look.change.info': '«{theme}» — тема из Pro. Без Pro вернуть её не получится',
   'set.unsaved': 'Не сохранено',
   'study.create': 'Создать план подготовки',
   'study.intro': 'Распредели карточки до нужной даты',
@@ -1471,7 +1471,7 @@ window.STR = {
   'push.device.removed': 'Этот браузер отключён в другом сеансе. Можно подключить его снова',
   'push.test.pause': 'Следующий тест через {n} {n|секунду|секунды|секунд}',
   'push.last.confirm': 'Отключить последний браузер?',
-  'push.last.info': 'Запланированные напоминания не придут, если до их срока не подключить браузер.',
+  'push.last.info': 'Запланированные напоминания не придут, если до их срока не подключить браузер',
   'push.device.first': 'Включи уведомления хотя бы на одном устройстве, чтобы сохранить напоминание',
   'push.save.wait': 'Сохраняем напоминание…',
   'push.cancel.wait': 'Отменяем напоминание…',
@@ -2393,7 +2393,7 @@ window.STR = {
   'onb.recall.answer': 'Попробуй вспомнить ответ самостоятельно. Затем открой его и оцени, насколько хорошо удалось вспомнить',
   'onb.exact': 'Через сколько повторяют материал в первый раз в этом примере?',
   'onb.exact.answer': 'Через один день',
-  'onb.exact.body': 'Первый интервал в примере — один день. Затем интервалы между повторениями растут.',
+  'onb.exact.body': 'Первый интервал в примере — один день. Затем интервалы между повторениями растут',
   'onb.demo': 'Пример тренировки',
   'onb.example': 'Что такое интервальное повторение?',
 
@@ -2436,7 +2436,7 @@ window.STR = {
   'help.train.exact': '<b>Точный ответ</b>В редакторе открой «Точный ответ» и запиши допустимые варианты по одному на строку. Первая ошибка засчитывается как «Не знаю», даже если потом ответишь верно',
   'help.train.plan': '<b>План подготовки<span class="only-public"> · Pro</span></b>Укажи дату и дни занятий. План распределит карточки и пересчитает нагрузку после пропуска',
   'help.prog.account': '<b>После входа</b>В настройках аккаунта открой «Активные сеансы», чтобы проверить входы или выйти на другом устройстве',
-  'help.prog.install': '<b>Установить приложение</b>Открой «Настройки» → «Приложение» и нажми «Установить приложение». Если кнопки нет, на Android и компьютере открой меню браузера и выбери «Установить приложение». На iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой».',
+  'help.prog.install': '<b>Установить приложение</b>Открой «Настройки» → «Приложение» и нажми «Установить приложение». Если кнопки нет, на Android и компьютере открой меню браузера и выбери «Установить приложение». На iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой»',
   'help.prog.push': '<b>Напоминания</b>Задай время в личной заметке. В «Настройки» → «Уведомления» подключи браузер и проверь расписание',
   'help.toc.back': 'К темам',
   'help.keys.finish': 'сохранить и закрыть редактор',
@@ -4062,16 +4062,44 @@ button:has(>.chev){display:inline-grid;place-items:center;padding-block:0}
 .top > #search-btn { order:4; }
 @media (min-width:761px){
   .top > .modes { margin-inline-end:auto; }
+  /* На телефоне остаётся значок. На ПК используем варианты счётчика и подписи из UI kit. */
+  .top > .lib-sync-slot:has(.lib-sync-count) { inline-size:96px; }
+  @container sync-bar (min-width:82rem) {
+    .top > .lib-sync-slot:not(:empty) { inline-size:182px; }
+  }
+  /* При нехватке места оставляем знак бренда и доступные названия кнопок. */
+  @container sync-bar (width < 50rem) {
+    .top:has(.guest-storage:not([hidden]),.lib-sync-slot:not(:empty)) > :is(.brand,.brand-home) { min-inline-size:0; }
+    .top:has(.guest-storage:not([hidden]),.lib-sync-slot:not(:empty)) .brand > span:not(.brand-pro) { display:none; }
+  }
+  @container sync-bar (width < 45rem) {
+    .top.lib-sync-bar > :is(.brand,.brand-home) { min-inline-size:0; }
+    .top > .lib-sync-slot:has(.lib-sync-count) { inline-size:44px; }
+    .top .lib-nav .ml { position:absolute; clip-path:inset(50%); inline-size:1px; min-inline-size:0; block-size:1px; overflow:hidden; white-space:nowrap; }
+  }
+  @container sync-bar (width < 58rem) {
+    .top:has(.lib-sync-slot:not(:empty),.streak:not([hidden]),#reminders-open:not([hidden])) .lib-nav .ml {
+      position:absolute; clip-path:inset(50%); inline-size:1px; min-inline-size:0; block-size:1px; overflow:hidden; white-space:nowrap;
+    }
+  }
   .top > .search { order:4; margin:0; min-width:140px; }
+  .top > .search input:placeholder-shown { text-overflow:ellipsis; }
 }
 @media (min-width:761px) and (max-width:1280px){
   .top { column-gap:10px; }
   .top > .streak { margin-inline-end:4px; }
-  #reminders-open { justify-content:center; min-width:44px; padding:0; background:var(--accent-soft); color:var(--accent); }
-  #reminders-open span,.top .st-days { display:none; }
+}
+@media (min-width:761px){
+  @container sync-bar (width <= 78rem) {
+    #reminders-open { justify-content:center; min-width:44px; padding:0; background:var(--accent-soft); color:var(--accent); }
+    #reminders-open span,.top .st-days { display:none; }
+  }
+  @container sync-bar (width < 88rem) {
+    .top:has(.lib-sync-slot:not(:empty)) #reminders-open { justify-content:center; min-width:44px; padding:0; background:var(--accent-soft); color:var(--accent); }
+    .top:has(.lib-sync-slot:not(:empty)) :is(#reminders-open span,.st-days) { display:none; }
+  }
 }
 @media (min-width:761px) and (max-width:1000px){
-  .top .lib-nav .ml { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
   .top .lib-nav > button { padding-inline:8px; }
 }
 #note-sync-description { margin-block:0 12px; }
@@ -7418,6 +7446,11 @@ html[data-startup=login] .app-startup .boot-list i:nth-child(n+5) { display:none
 @media (min-width:761px) {
   /* Зарезервировать место под логотип до подстановки фирменного шрифта. */
   .top > :is(.brand,.brand-home) { min-inline-size:7.5rem; }
+  /* Подписи не сдвигают поиск при смене системного шрифта на фирменный. */
+  .top :where(#m-lib) .ml { min-inline-size:4.5em; }
+  .top :where(#m-train) .ml { min-inline-size:6.5em; }
+  .top :where(#m-prog) .ml { min-inline-size:6em; }
+  .top :where(#help-btn) .ml { min-inline-size:4.5em; }
   /* Заглушки занимают место элементов рабочей шапки и используют её раскладку. */
   html[data-startup=library] .app-startup .boot-nav { visibility:hidden; }
   html[data-startup=library]:not([data-startup-gate]) .top { z-index:13; }
@@ -7990,6 +8023,14 @@ img[data-card-media]:not([src]){visibility:hidden}
 .stage-tip.gone{opacity:0}
 body.stage-on{overflow:hidden}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;line-height:1.4;width:max-content;max-width:min(560px,calc(100vw - 24px));box-sizing:border-box;text-align:center;z-index:20;opacity:0;pointer-events:none}
+/* Оставляем доступными и действие уведомления, и создание карточки из выделения. */
+@media (min-width:761px){
+  /* Нижние отступы листа и области прокрутки до закреплённой кнопки. */
+  #toast { --reader-inset:calc(14px + 8px); }
+}
+body:has(#reader #selection-card:not([hidden])):not(.editing) #toast{
+  bottom:calc(var(--selection-height,44px) + var(--reader-inset,0px) + 22px + env(safe-area-inset-bottom,0px))
+}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:no-preference){.toast.on{transition:opacity 110ms ease-out}}
 .toast:empty{transition:none}
@@ -8924,7 +8965,7 @@ body.secs-open #lib .rail.lib-window {
           <li class="help-account"><span data-ui-icon="cloudOff"></span><b>Локальная копия</b>Уже загруженные заметки можно читать и править без связи. Нажми на облако в шапке, чтобы узнать состояние синхронизации</li>
           <li class="only-public"><span data-ui-icon="people"></span><b>После входа</b>В настройках аккаунта открой «Активные сеансы», чтобы проверить входы или выйти на другом устройстве</li>
           <li id="help-push-pilot" hidden><span data-ui-icon="alarm"></span><b>Напоминания</b>Задай время в личной заметке. В «Настройки» → «Уведомления» подключи браузер и проверь расписание</li>
-          <li class="only-public"><span data-ui-icon="import"></span><b>Установить приложение</b>Открой «Настройки» → «Приложение» и нажми «Установить приложение». Если кнопки нет, на Android и компьютере открой меню браузера и выбери «Установить приложение». На iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой».</li>
+          <li class="only-public"><span data-ui-icon="import"></span><b>Установить приложение</b>Открой «Настройки» → «Приложение» и нажми «Установить приложение». Если кнопки нет, на Android и компьютере открой меню браузера и выбери «Установить приложение». На iPhone открой сайт в Safari и выбери «Поделиться» → «На экран Домой»</li>
         </ul></section>
       <section id="h-keys"><h3>Горячие клавиши</h3>
         <table class="keys-table"><tbody>
@@ -23965,6 +24006,10 @@ function offerMaterialCard(note) {
   dock.innerHTML = `<button class="btn primary" type="button" id="selection-card" hidden>${tt('tpl.card')}</button>`;
   md.closest('.doc').prepend(dock);
   const button = dock.firstElementChild;
+  // При переносе подписи и изменении масштаба учитываем реальную высоту кнопки.
+  new ResizeObserver(() => {
+    if (button.offsetHeight) $('#toast').style.setProperty('--selection-height', button.offsetHeight + 'px');
+  }).observe(button);
   let range, pressed = false, releaseTimer;
   function refresh() {
     const selection = getSelection();
@@ -25105,6 +25150,9 @@ function queueEditorCaret(alignTop = false) {
 }
 function visualCaretRect(field, node, offset) {
   if (!node || !field.contains(node)) return null;
+  // WebKit can report a stale selection offset after the visual DOM changes.
+  const limit = node instanceof CharacterData ? node.length : node.childNodes.length;
+  if (offset < 0 || offset > limit) return null;
   const range = document.createRange(); range.setStart(node, offset); range.collapse(true);
   const caret = range.getBoundingClientRect();
   if (caret.height) return caret;
@@ -27820,6 +27868,7 @@ function focusClipComment(E, ta, vis, focus = true) {
 }
 function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   const d = E.draft, ta = box.querySelector('#ed-body'), vis = box.querySelector('#ed-prev');
+  box._visualActionListener?.abort();
   E.pane = ta ? 'md' : 'vis';
   E.linkCardView = vis;
   pruneEditorLinkJobs(E);
@@ -28112,21 +28161,46 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
       const link = e.target.closest('a.vis-file'); if (!link) return;
       e.preventDefault(); selectVisFile(vis, link); openVisFileMenu(vis, link);
     });
+    let picturePress = null;
+    const endPicturePress = () => {
+      picturePress?.abort();
+      picturePress = null;
+    };
     vis.addEventListener('focusin', e => {
       if (e.target === vis) return;
       vis._pictureTabResume = null;
+      // Pointer focus can precede click. Changing the toolbar then can move the
+      // picture out from under the pointer while the user is still pressing it.
+      if (picturePress) return;
       if (e.target.matches('img[tabindex]:not(.link-card img)')) {
         if (!e.target.classList.contains('vsel')) visImgSel(vis, e.target, false);
       } else if (vis.querySelector('img.vsel')) visImgSel(vis, null);
     });
     let pressedImageTail = null, picturePointerAt = -Infinity;
     vis.addEventListener('pointerdown', e => {
+      endPicturePress();
       vis._pictureTabResume = null;
-      picturePointerAt = e.target.matches('img:not(.link-card img)') ? performance.now() : -Infinity;
+      const picture = e.isPrimary && e.button === 0 && e.target.matches('img:not(.link-card img)') ? e.target : null;
+      picturePointerAt = picture ? performance.now() : -Infinity;
+      if (picture) {
+        picturePress = new AbortController();
+        const options = {capture: true, signal: picturePress.signal};
+        window.addEventListener('pointerup', up => {
+          if (up.pointerId === e.pointerId && up.target !== picture) endPicturePress();
+        }, options);
+        window.addEventListener('pointercancel', cancel => {
+          if (cancel.pointerId === e.pointerId) endPicturePress();
+        }, options);
+        window.addEventListener('keydown', endPicturePress, options);
+        window.addEventListener('dragstart', endPicturePress, options);
+        window.addEventListener('blur', endPicturePress, {signal: picturePress.signal});
+        window.addEventListener('pointerdown', endPicturePress, options);
+      }
       const tail = visImageTail(vis);
       pressedImageTail = tail && (tail.contains(e.target) || e.target === vis) && e.clientY >= tail.previousElementSibling.getBoundingClientRect().bottom ? tail : null;
     });
     vis.addEventListener('click', e => {
+      endPicturePress();
       const tail = pressedImageTail; pressedImageTail = null;
       picturePointerAt = -Infinity;
       if (e.detail && tail?.isConnected && (e.target === vis || tail.contains(e.target))) caretAfter(tail, 0);
@@ -28300,12 +28374,53 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
       E.pane = 'vis';
       restoreEditorCardCaret(vis);
     });
+    const normalizeOnBlur = () => {
+      if (visDirty && vis.isConnected && document.activeElement !== vis) renderVis();
+    };
+    let actionPress, deferredVisualBlur = false;
+    const editorForm = vis.closest('form');
+    const actionListener = box._visualActionListener = new AbortController();
+    actionListener.signal.addEventListener('abort', () => actionPress?.abort(), {once: true});
+    editorForm.addEventListener('pointerdown', event => {
+      const button = event.target.closest('button');
+      if (!event.isPrimary || event.button !== 0 || !button || button.disabled || vis.contains(button)) return;
+      if (document.activeElement !== vis && !actionPress && !deferredVisualBlur) return;
+      actionPress?.abort();
+      const press = actionPress = new AbortController();
+      const listeners = {capture: true, signal: press.signal};
+      const finish = () => {
+        press.abort();
+        actionPress = null;
+        // Let click and its default action complete before changing the layout.
+        setTimeout(() => {
+          if (actionPress || !deferredVisualBlur) return;
+          deferredVisualBlur = false;
+          normalizeOnBlur();
+        }, 0);
+      };
+      window.addEventListener('click', finish, listeners);
+      window.addEventListener('pointerup', up => {
+        if (up.pointerId === event.pointerId && !button.contains(up.target)) finish();
+      }, listeners);
+      window.addEventListener('pointercancel', cancel => {
+        if (cancel.pointerId === event.pointerId) finish();
+      }, listeners);
+      window.addEventListener('contextmenu', finish, listeners);
+      window.addEventListener('keydown', finish, listeners);
+      window.addEventListener('blur', finish, {signal: press.signal});
+      window.addEventListener('pointerdown', next => {
+        const target = next.target.closest?.('button');
+        if (!target || target.disabled || !editorForm.contains(target) || vis.contains(target)) finish();
+      }, listeners);
+    }, {capture: true, signal: actionListener.signal});
     vis.addEventListener('blur', e => {
       // On touch the picture tap can briefly clear focus before dispatching click.
       if (vis._fileClipboard || (!e.relatedTarget && performance.now() - picturePointerAt < 500)) return;
       if (e.relatedTarget && (e.relatedTarget.closest('[data-callout-label], .link-card, .link-actions, .editor-link-offer, .editor-saved-link-menu, #editor-command-dialog, #link-bar, .ed-tools, #ed-prev img[tabindex], .color-pop, .pick-sheet, [data-tpl-date]') || menuEl.contains(e.relatedTarget))) return;
       if (S.menu?.kind === 'pick') return;
-      if (visDirty) { visDirty = false; renderVis(); }
+      // Rebuilding the visual DOM during a press can move the action under the pointer.
+      deferredVisualBlur = !!actionPress && visDirty;
+      if (!actionPress) normalizeOnBlur();
     });
     vis.addEventListener('keydown', e => { if (!e.defaultPrevented) visKeydown(e, vis); });
     // изображение в «Визуально»: перетаскивание мышью переносит (а не копирует), копировать и вырезать — Ctrl+C / Ctrl+X у выделенного изображения (08.11)
