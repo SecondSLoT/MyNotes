@@ -9004,7 +9004,7 @@ body.secs-open #lib .rail.lib-window {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<script src="firebase-shim.js?v=14231831bb"></script>
+<script src="firebase-shim.js?v=a196f9d0c4"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -9030,8 +9030,22 @@ const store = {
 };
 
 /* ---------- state ---------- */
+// Даже при быстром возврате к тому же uid старая очередь и предпросмотр уже недействительны.
+let activeDb = null, activeUid = null, settingsSession;
+function invalidateSettingsSession() {
+  const previous = settingsSession;
+  settingsSession = null;
+  previous?.lifetime.abort();
+  S.dataPanel = null;
+  S.srsLogRaw = new Map();
+  S.srsLog = new Map();
+}
 const S = {
-  db: null, uid: null, canWrite: true,
+  get db() { return activeDb; },
+  set db(value) { if (value !== activeDb) { activeDb = value; invalidateSettingsSession(); } },
+  get uid() { return activeUid; },
+  set uid(value) { if (value !== activeUid) { activeUid = value; invalidateSettingsSession(); } },
+  canWrite: true,
   sections: new Map(), notes: new Map(), trash: new Map(), trashBranches: new Map(), srs: new Map(), srsLog: new Map(), srsLogRaw: new Map(), settings: { newPerDay: 10 },
   loaded: { sections: false, notes: false, settings: false },
   searchHere: store.get('searchHere', false),
@@ -9522,16 +9536,21 @@ function menuFolderButtons(act, cur, exclude, attr = 'data-sec') {
 }
 async function migrateTree() {
   // one-time: old flat sections become children of an «Android-шпаргалка» folder with training on
-  if (S.migratingTree || !S.canWrite || !S.db || window.NOTES_FLAVOR === 'public') return;
+  const session = currentSettingsSession();
+  if (session.migratingTree || !S.canWrite || !S.db || window.NOTES_FLAVOR === 'public') return;
   const secs = [...S.sections.values()];
   if (!secs.length || S.sections.has('cheatsheet') || secs.some(x => x.parent !== undefined || x.train !== undefined)) return;
-  S.migratingTree = true;
+  session.migratingTree = true;
   try {
-    await S.db.collection('sections').doc('cheatsheet').set({ title: tt('my.cheatsheet'), order: 0, parent: null, train: true });
-    for (const x of secs) await S.db.collection('sections').doc(x.id).update({ parent: 'cheatsheet' });
-    toast(tt('my.cheatsheet.moved'));
-  } catch { toast(tt('my.cheatsheet.failed')); }
-  S.migratingTree = false;
+    const sections = session.db.collection('sections');
+    await sections.doc('cheatsheet').set({ title: tt('my.cheatsheet'), order: 0, parent: null, train: true });
+    for (const x of secs) {
+      if (session.signal.aborted) return;
+      await sections.doc(x.id).update({ parent: 'cheatsheet' });
+    }
+    if (!session.signal.aborted) toast(tt('my.cheatsheet.moved'));
+  } catch { if (!session.signal.aborted) toast(tt('my.cheatsheet.failed')); }
+  finally { session.migratingTree = false; }
 }
 
 const FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -9988,9 +10007,8 @@ function autoPurge() {
   if (old.length) purgeNotes(old, true);
 }
 const daysLeft = n => Math.max(0, TRASH_DAYS - Math.floor((Date.now() - Date.parse(n.deleted)) / 864e5));
-function watchTrashBranches(db, uid) {
-  db.collection(`data/users/${uid}`).onSnapshot(snap => {
-    if (uid !== S.uid) return;
+function watchTrashBranches(session) {
+  watchSession(session, session.db.collection(`data/users/${session.uid}`), snap => {
     const branches = new Map();
     for (const doc of snap.docs) {
       if (!doc.id.startsWith(trashBranchPrefix)) continue;
@@ -19003,8 +19021,9 @@ function backupConf() {
 function publishBackup(data) {
   if (!backupAccount() || !S.canWrite || !Object.keys(data).length) return;
   const { schedule, ...other } = data;
-  S.db.doc(`data/users/${S.uid}/${backupDeviceId()}`)
-    .set(schedule?.revision ? other : data).catch(e => toast(tt('err.failed', { why: e?.message || e })));
+  const {db, uid, guard} = currentSettingsSession();
+  db.doc(`data/users/${uid}/${backupDeviceId()}`)
+    .set(schedule?.revision ? other : data).catch(guard(e => toast(tt('err.failed', { why: e?.message || e }))));
 }
 function backupSet(key, value) {
   const local = localBackup(), data = mergeBackup([backupDevices?.get(backupDeviceId()) || {}, local]);
@@ -19020,7 +19039,7 @@ function paintBackupSettings() {
 }
 async function setBackupSchedule(every, origin = 'data') {
   if (S.backupSchedule?.busy || !Object.prototype.hasOwnProperty.call(BACKUP_EVERY, every)) return false;
-  const uid = S.uid, state = S.backupSchedule = { every, origin, busy: true };
+  const {signal} = currentSettingsSession(), state = S.backupSchedule = { every, origin, busy: true };
   paintBackupSettings();
   try {
     let schedule;
@@ -19030,6 +19049,7 @@ async function setBackupSchedule(every, origin = 'data') {
         const ref = S.db.doc(backupSchedulePath());
         const update = async tx => {
           const previous = (await tx.get(ref)).data()?.schedule;
+          if (signal.aborted) return;
           const schedule = { every, revision: (previous?.revision || 0) + 1, at: 0 };
           await tx.set(ref, { schedule });
           return schedule;
@@ -19038,7 +19058,7 @@ async function setBackupSchedule(every, origin = 'data') {
           await update({ get: ref => ref.get(), set: (ref, value) => ref.set(value) });
       }
     } else schedule = { every, revision: backupConf().revision + 1, at: 0 };
-    if (S.uid !== uid || S.backupSchedule !== state) return false;
+    if (signal.aborted || S.backupSchedule !== state) return false;
     const local = localBackup();
     if (!(local.schedule?.revision > schedule.revision)) store.set(backupKey(), {...local, schedule});
     S.backupSchedule = null;
@@ -19046,7 +19066,7 @@ async function setBackupSchedule(every, origin = 'data') {
     if (origin === 'data' && S.mode === 'prog') $('#backup-every')?.focus({preventScroll: true});
     return backupConf().every === every;
   } catch {
-    if (S.uid === uid && S.backupSchedule === state) {
+    if (!signal.aborted && S.backupSchedule === state) {
       state.busy = false;
       paintBackupSettings();
       $(origin === 'bar' ? '#backup-bar-schedule-retry' : '#backup-schedule-retry')?.focus({preventScroll: true});
@@ -19061,9 +19081,9 @@ function backupScheduleStatus(origin) {
   return `<p class="hint" role="status">${tt(B.busy ? 'backup.interval.saving' : 'backup.interval.failed')}</p>
     ${B.busy ? '' : `<button class="btn small" type="button" id="${id}">${tt('backup.interval.retry')}</button>`}`;
 }
-function watchBackup() {
+function watchBackup(session) {
   if (!backupAccount()) return;
-  S.db.collection(`data/users/${S.uid}`).onSnapshot(snap => {
+  watchSession(session, session.db.collection(`data/users/${session.uid}`), snap => {
     const previous = JSON.stringify(backupConf());
     const first = !backupDevices;
     backupDevices = new Map(snap.docs.filter(d => /^backup-[a-z0-9]+$/.test(d.id)).map(d => [d.id, d.data()]));
@@ -19483,9 +19503,9 @@ function renderAnnBar() {
     focus.focus({preventScroll: true});
   }
 }
-function annWatch() {
+function annWatch(session) {
   if (!window.NOTES_ANNOUNCE_CLOSE || guestOn()) return;
-  annCollection().onSnapshot(snap => {
+  watchSession(session, annCollection(), snap => {
     annMarks.clear();
     for (const doc of snap.docs) if (doc.id.startsWith('ann-')) annMarks.set(doc.id.slice(4), doc.data().until);
     renderAnnBar();
@@ -19494,12 +19514,13 @@ function annWatch() {
 async function annClose(id) {
   const item = annVisible().find(i => i.id === id && i.closable);
   if (!item || annPending.has(id)) return;
+  const {signal} = currentSettingsSession();
   annPending.add(id); annFailed.delete(id); renderAnnBar();
   try {
     await annCollection().doc('ann-' + id).set({until: item.until});
-    window.NOTES_ANNOUNCE_CLOSE?.(id);
-  } catch { annMarks.delete(id); annFailed.add(id); }
-  finally { annPending.delete(id); renderAnnBar(); }
+    if (!signal.aborted) window.NOTES_ANNOUNCE_CLOSE?.(id);
+  } catch { if (!signal.aborted) { annMarks.delete(id); annFailed.add(id); } }
+  finally { if (!signal.aborted) { annPending.delete(id); renderAnnBar(); } }
 }
 window.addEventListener('notes-sync', event => {
   for (const id of event.detail?.refusedAnnouncements || []) {
@@ -19515,20 +19536,24 @@ function annSchedule() {
 async function annLoad(force = false) {
   if (!window.NOTES_ANNOUNCE || !S.uid || annLoading || !navigator.onLine || document.hidden) return;
   if (!force && Date.now() < S.annNext) { annSchedule(); return; }
+  const {signal} = currentSettingsSession();
   clearTimeout(annPoll); annLoading = true;
   try {
     const d = await window.NOTES_ANNOUNCE();
+    if (signal.aborted) return;
     S.ann = d;
     annFetchFailed = false;
     const untilNext = d.nextAt ? Math.max(100, d.nextAt - annNow()) : ANN_EVERY;
     S.annNext = Date.now() + Math.min(ANN_EVERY, untilNext);
     for (const [id, until] of annMarks) if (until <= annNow()) annCollection().doc('ann-' + id).delete().catch(() => {});
-  } catch { annFetchFailed = true; S.annNext = Date.now() + 30000; }
+  } catch { if (!signal.aborted) { annFetchFailed = true; S.annNext = Date.now() + 30000; } }
   finally {
-    annLoading = false;
-    if (annChanged) S.annNext = 0;
-    annChanged = false;
-    renderAnnBar(); annSchedule();
+    if (!signal.aborted) {
+      annLoading = false;
+      if (annChanged) S.annNext = 0;
+      annChanged = false;
+      renderAnnBar(); annSchedule();
+    }
   }
 }
 function refreshAnnouncements() {
@@ -20213,9 +20238,13 @@ function enexProgressHtml(D) {
 }
 // загрузка данных в аккаунт — копия, Evernote, заметки, созданные без входа (guestMove): mode keep — что уже есть, не трогаем; say(текст) — ход работы.
 // Возвращает { ok, skipped — сколько заметок не влезло в лимит Free, added, text }
-async function importRun(d, X, mode, say, opts = {}) {
+async function importRun(d, X, mode, report, opts = {}) {
+  const session = currentSettingsSession(), {db, uid} = session;
+  const currentSession = () => session === settingsSession;
+  const cancelled = {ok: false, cancelled: true};
+  const say = message => { if (currentSession()) report(message); };
   const keep = mode === 'keep';
-  const safe = !d.guest && !!S.uid && !guestOn();
+  const safe = !d.guest && !!uid && !guestOn();
   const retry = opts.retry, accepted = new Map(), written = new Set(), failures = new Map();
   const allow = (path, id) => !retry || retry.has(path + '/' + id);
   const own = space => !space || space.role === 'owner';
@@ -20236,7 +20265,7 @@ async function importRun(d, X, mode, say, opts = {}) {
       secs = secs.filter(sc => S.sections.has(sc.id) || need.has(sc.id));
     } }
   const srs = Object.entries(d.srs || {}).filter(([id, v]) => allow('srs', id) && (S.notes.has(baseId(id)) || S.trash.has(baseId(id)) || notes.some(n => n.id === baseId(id))) && (!S.srs.has(id) || (!keep && JSON.stringify(S.srs.get(id)) !== JSON.stringify(v))));
-  const settings = !retry && S.uid && (opts.useSettings || opts.fresh) && backupSettingsDiffer(d.settings) ? d.settings : null;
+  const settings = !retry && uid && (opts.useSettings || opts.fresh) && backupSettingsDiffer(d.settings) ? d.settings : null;
   const conflicts = new Map(X.notes.map(note => [note.id, note]));
   const restored = notes.filter(n => !n.deleted && conflicts.get(n.id)?.site.deleted).length;
   say(tt(d.guest ? 'guest.imp.running' : 'imp.running'));
@@ -20264,10 +20293,13 @@ async function importRun(d, X, mode, say, opts = {}) {
   }
   if (safe) {
     const paths = [...secs.map(sc => 'sections/' + sc.id), ...notes.map(n => 'notes/' + n.id), ...(d.repairs || []).map(n => 'notes/' + n.id), ...[...zipRepairs.keys()].map(id => 'notes/' + id)];
-    for (let i = 0; i < paths.length; i += 50) await Promise.all(paths.slice(i, i + 50).map(async path => {
-      const snap = await S.db.doc(path).get();
-      accepted.set(path, snap.data() ?? null);
-    }));
+    for (let i = 0; i < paths.length; i += 50) {
+      await Promise.all(paths.slice(i, i + 50).map(async path => {
+        const snap = await db.doc(path).get();
+        accepted.set(path, snap.data() ?? null);
+      }));
+      if (!currentSession()) return cancelled;
+    }
     if (X.stamp !== importDiff(d).stamp) return {changed: true};
   }
   const referenced = new Set(repairs.flatMap(repair => [...repair.hashes]));
@@ -20284,9 +20316,10 @@ async function importRun(d, X, mode, say, opts = {}) {
   const enexDocuments = new Set(fromEn && enexDocumentsAllowed() ? need.filter(hash => imgs[hash].ext) : []);
 
   let upOk = 0, upFail = 0, upLater = 0, k = 0;
-  const url = {}, omittedNotes = new Map(), uid = S.uid;
+  const url = {}, omittedNotes = new Map();
   if (need.length) {
     for (const h of need) {
+      if (!currentSession()) return cancelled;
       if (enexDocuments.has(h)) continue;
       const m = imgs[h];
       if (m.saved) { url[h] = m.saved; continue; }
@@ -20298,9 +20331,10 @@ async function importRun(d, X, mode, say, opts = {}) {
         try {
           const raw = new File([m.bytes], m.name || 'image', { type: ext ? ATTACHMENT_MIME[ext] : m.mime });
           b = fromEn && !ext ? await compressImage(raw) : raw;   // из копии — уже сжатые, как были
+          if (!currentSession()) return cancelled;
           if (audio) {
             const path = voicePath(voiceId(), audio);
-            await window.NOTES_VOICE.upload(path, b, S.uid);
+            await window.NOTES_VOICE.upload(path, b, uid);
             url[h] = path;
           } else if (ext) url[h] = await uploadAttachment(b, ext);
           else if (window.NOTES_UPLOAD) url[h] = await window.NOTES_UPLOAD(b, newImgPath(b).slice(4), {
@@ -20314,15 +20348,21 @@ async function importRun(d, X, mode, say, opts = {}) {
               url[h] = m.orig;
             } else url[h] = await uploadBlob(b);
           }
+          if (!currentSession()) return cancelled;
           if (!ext && !audio) localImages[url[h]] = URL.createObjectURL(b);
           if (d.zip) {
             m.saved = url[h]; d.fileHashes[url[h]] = h; d.availableFiles.add(url[h]);
           }
           upOk++;
         } catch (err) {
+          if (!currentSession()) return cancelled;
           // без входа загружать некуда: изображение ждёт на устройстве (как вставленное без связи) и загрузится после входа — пока хватает места
           const key = !ext && !audio && b && err?.guest && planUsed('bytes') + b.size <= planLimit('bytes') ? 'uploading-' + Math.random().toString(36).slice(2, 10) : null;
-          if (key && await imgqPut(key, { blob: b, uid: S.uid || '', at: Date.now() })) { url[h] = key; localImages[key] = URL.createObjectURL(b); upLater++; if (S.plan?.usage) S.plan.usage.bytes += b.size; }
+          if (key && await imgqPut(key, { blob: b, uid: uid || '', at: Date.now() })) {
+            if (!currentSession()) return cancelled;
+            url[h] = key; localImages[key] = URL.createObjectURL(b); upLater++;
+            if (S.plan?.usage) S.plan.usage.bytes += b.size;
+          }
           else { url[h] = null; upFail++; }
         }
       } else { url[h] = null; upFail++; }
@@ -20356,29 +20396,34 @@ async function importRun(d, X, mode, say, opts = {}) {
   try {
     // по 50 записей за раз: хранилище может отправить их одной пачкой
     const inChunks = async (items, fn, key) => {
-      for (let i = 0; i < items.length; i += 50) await Promise.all(items.slice(i, i + 50).map(async item => {
-        const path = key?.(item);
-        try { await fn(item); if (path) written.add(path); tick(); }
-        catch (err) {
-          if (!safe || !path) throw err;
-          failures.set(path, err);
-        }
-      }));
+      for (let i = 0; i < items.length; i += 50) {
+        if (!currentSession()) return;
+        await Promise.all(items.slice(i, i + 50).map(async item => {
+          const path = key?.(item);
+          try { await fn(item); if (path) written.add(path); tick(); }
+          catch (err) {
+            if (!safe || !path) throw err;
+            failures.set(path, err);
+          }
+        }));
+      }
     };
     async function writeImport(path, value) {
-      if (S.uid !== uid) throw new Error('conflict');
-      const expected = accepted.get(path), ref = S.db.doc(path);
+      if (!currentSession()) throw new Error('conflict');
+      const expected = accepted.get(path), ref = db.doc(path);
       if (window.NOTES_IMPORT_WRITE) return window.NOTES_IMPORT_WRITE(path, expected, value);
-      if (S.db.runTransaction) return S.db.runTransaction(async tx => {
+      if (db.runTransaction) return db.runTransaction(async tx => {
         if (backupValueKey((await tx.get(ref)).data() ?? null) !== backupValueKey(expected)) throw new Error('conflict');
+        if (!currentSession()) throw new Error('conflict');
         tx.set(ref, value);
       });
       if (backupValueKey((await ref.get()).data() ?? null) !== backupValueKey(expected)) throw new Error('conflict');
+      if (!currentSession()) throw new Error('conflict');
       return ref.set(value);
     }
     // imported: true — лимит разделов Free при импорте не действует (решение 23.10: «разделов не жалко»)
     await inChunks(secs, sc => {
-      const path = 'sections/' + sc.id, ref = S.db.doc(path), value = strip(sc);
+      const path = 'sections/' + sc.id, ref = db.doc(path), value = strip(sc);
       if (!safe) return S.sections.has(sc.id)
         ? ref.update({...value, trainExcluded: !!sc.trainExcluded}) : ref.set({...value, imported: true});
       const prev = accepted.get(path);
@@ -20390,7 +20435,7 @@ async function importRun(d, X, mode, say, opts = {}) {
     await inChunks(notes, n => {
       if (safe && failures.has('sections/' + n.section)) throw new Error('section');
       const path = 'notes/' + n.id;
-      return safe ? writeImport(path, strip(n)) : S.db.doc(path).set(strip(n));
+      return safe ? writeImport(path, strip(n)) : db.doc(path).set(strip(n));
     }, n => 'notes/' + n.id);
     await inChunks([...zipRepairs], async ([id, missing]) => {
       const path = 'notes/' + id, expected = accepted.get(path);
@@ -20412,12 +20457,12 @@ async function importRun(d, X, mode, say, opts = {}) {
       for (const match of note.body.matchAll(ENEX_DOCUMENT_MISSING)) addTarget(match[2], note);
     }
     await inChunks(repairs.filter(repair => [...repair.hashes].some(hash => !enexDocuments.has(hash))), async repair => {
-      if (S.uid !== uid) return;
+      if (!currentSession()) return;
       const current = S.notes.get(repair.id);
       if (!current || !canEditIn(spaceOfNote(current))) return;
-      const ref = S.db.collection('notes').doc(repair.id);
+      const ref = db.collection('notes').doc(repair.id);
       const latest = (await ref.get()).data();
-      if (!latest || latest.deleted || S.uid !== uid) return;
+      if (!latest || latest.deleted || !currentSession()) return;
       const body = replaceEnexMissing(latest.body || '', repair.source, imgs, (all, hash) => {
         if (!repair.hashes.has(hash) || enexDocuments.has(hash)) return all;
         if (url[hash]) return `![](${url[hash]})`;
@@ -20441,7 +20486,7 @@ async function importRun(d, X, mode, say, opts = {}) {
       const m = imgs[hash], ids = [...targets.keys()];
       let hasFile = false, attached = false, failed = false;
       say(tt('imp.attachments', {n: ++k, total: need.length}));
-      for (let i = 0; i < ids.length && S.uid === uid; i += 16) {
+      for (let i = 0; i < ids.length && currentSession(); i += 16) {
         const batch = ids.slice(i, i + 16);
         let linked;
         try {
@@ -20467,13 +20512,19 @@ async function importRun(d, X, mode, say, opts = {}) {
       if (attached) upOk++;
       if (failed) upFail++;
     }
-    if (enexTargets.size && S.uid === uid) await window.NOTES_SYNC_REFRESH?.().catch(() => {});
-    if (S.uid) {
+    if (enexTargets.size && currentSession()) await window.NOTES_SYNC_REFRESH?.().catch(() => {});
+    if (!currentSession()) return cancelled;
+    if (uid) {
       await inChunks(srs, ([id, v]) => { if (safe && failures.has('notes/' + baseId(id))) throw new Error('note'); return srsCol().doc(id).set(v); }, ([id]) => 'srs/' + id);
+      if (!currentSession()) return cancelled;
       if (settings) {
         const next = {...settings};
         if (S.settings.trainIntroDone) next.trainIntroDone = true;
-        await S.db.doc(`data/users/${S.uid}/settings`).set(next, {mergeFields: Object.keys(next)});
+        // Применяем подтверждённую запись к текущему экрану до сообщения об импорте.
+        let error;
+        const saved = await saveSettings(next, '', {notify: message => { error = message; }});
+        if (!currentSession()) return cancelled;
+        if (!saved) throw new Error(error || tt('store.failed'));
       }
       // журнал ответов (статистика, серия дней): берём только дни, которых здесь ещё нет, — повторная загрузка и загрузка в тот же аккаунт ничего не задваивают
       for (const [m, x] of Object.entries(d.log || {})) {
@@ -20482,7 +20533,9 @@ async function importRun(d, X, mode, say, opts = {}) {
         for (const [day, v] of Object.entries(x?.days || {})) if (/^\d{4}-\d\d-\d\d$/.test(day) && !have[day] && v && typeof v === 'object') add[day] = v;
         if (!Object.keys(add).length) continue;
         const id = m + '_imp', next = { days: Object.assign({}, S.srsLogRaw.get(id)?.days, add) };
-        S.srsLogRaw.set(id, next); rebuildLog(); await logCol().doc(id).set(next);
+        await db.doc(`data/users/${uid}/srs`).collection('log').doc(id).set(next);
+        if (!currentSession()) return cancelled;
+        S.srsLogRaw.set(id, next); rebuildLog();
       }
     }
     const savedNotes = notes.filter(n => written.has('notes/' + n.id));
@@ -20529,7 +20582,12 @@ async function importRun(d, X, mode, say, opts = {}) {
     const needsReview = [...failures.values()].some(error => error?.status === 409 || error?.message === 'conflict');
     return { ok: true, skipped, skippedTitles, upLater, added, text, needsReview, omissions: [...omittedNotes.values()],
       retry: safe && (failures.size || upFail) ? new Set(failures.keys()) : null, restoredSection: d.withoutSection && (savedSections.some(sc => sc.id === 'restored') || S.sections.has('restored')) ? 'restored' : '' };
-  } catch (err) { const text = tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }); say(text); return { ok: false, text }; }
+  } catch (err) {
+    if (!currentSession()) return cancelled;
+    const text = tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err });
+    say(text);
+    return { ok: false, text };
+  }
 }
 function pickMarkdown(section) {
   if (!S.canWrite || unfinishedTemplateDraft() || planBlocks('notes')) return;
@@ -20561,6 +20619,8 @@ function exportMarkdown(note) {
 }
 function wireDataPanel() {
   const p = $('#data-panel'); if (!p) return;
+  const session = currentSettingsSession();
+  const currentSession = () => session === settingsSession;
   $('#md-import').onclick = () => pickMarkdown('');
   $('#data-export').onclick = () => saveBackup('data');
   wireBackupJob(p, 'data');
@@ -20590,6 +20650,7 @@ function wireDataPanel() {
     input.onchange = () => enexImport(input.files, input, trigger);
   }
   const showDataState = (state, focus) => {
+    if (!currentSession()) return;
     const progressFocused = document.activeElement?.id === 'data-import-status';
     S.dataPanel = state;
     if (S.mode !== 'prog') return;
@@ -20604,7 +20665,7 @@ function wireDataPanel() {
   upload.onclick = () => input.click();
   input.oncancel = () => { if (S.mode === 'prog') $('#data-load')?.focus(); };
   input.onchange = async () => {
-    const file = input.files[0]; if (!file || S.dataPanel?.busy) return;
+    const file = input.files[0]; if (!currentSession() || !file || S.dataPanel?.busy) return;
     if (/\.enex$/i.test(file.name)) return enexImport(input.files, input, 'data-load');
     input.value = '';
     const zipped = /\.zip$/i.test(file.name) || /zip/.test(file.type);
@@ -20667,7 +20728,7 @@ function wireDataPanel() {
   });
   const runImport = async mode => {
     const state = S.dataPanel;
-    if (!state || state.busy || state.trialBusy) return;
+    if (!currentSession() || !state || state.busy || state.trialBusy) return;
     const { pending, lastFile, useSettings, trigger = 'data-load', retry } = state;
     const file = pending || lastFile;
     if (!file) return;
@@ -20677,13 +20738,13 @@ function wireDataPanel() {
     if (evernote) mode = d.notes.some(n => S.notes.has(n.id)) ? 'replace' : 'keep';
     const verify = !d.guest && (!evernote || mode === 'replace');
     const before = evernote ? importDiff(d).stamp : state.diff?.stamp;
-    const uid = S.uid;
     const preview = (status, diff = importDiff(d)) => showDataState({...state, pending: file, diff, status}, 'data-import-preview');
     showDataState({status: tt(verify ? 'imp.check' : 'imp.running'), busy: true}, 'data-import-status');
     let r;
     try {
-      if (verify && !await freshBackupLibrary().catch(() => false)) { preview(tt('imp.check.failed')); return; }
-      if (S.uid !== uid) return;
+      const verified = !verify || await freshBackupLibrary().catch(() => false);
+      if (!currentSession()) return;
+      if (!verified) { preview(tt('imp.check.failed')); return; }
       d = select();
       if (evernote && mode === 'replace') {
         const changed = d.revisions.filter(({source, current}) =>
@@ -20697,14 +20758,14 @@ function wireDataPanel() {
       if (verify && mode !== 'keep' && (!retry || retry.size) && before !== current.stamp) { preview(tt('imp.changed'), current); return; }
       r = await importRun(d, current, mode, status => showDataState({ status, busy: true }), { useSettings, retry });
     } catch (err) {
-      if (S.uid === uid) preview(tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }));
+      if (currentSession()) preview(tt(d.guest ? 'guest.imp.r.failed' : 'imp.r.failed', { why: err?.message || err }));
       return;
     }
-    if (S.uid !== uid) return;
+    if (!currentSession() || r.cancelled) return;
     if (r.changed) { preview(tt('imp.changed')); return; }
     if (r.needsReview) {
       await freshBackupLibrary().catch(() => false);
-      if (S.uid !== uid) return;
+      if (!currentSession()) return;
       showDataState({ ...state, pending: file, diff: importDiff(d), retry: evernote ? null : r.retry,
         status: r.text + '. ' + tt('imp.changed'), restoredSection: r.restoredSection }, 'data-import-preview');
       return;
@@ -24986,8 +25047,10 @@ function applyEditorDraft(editor, draft, note) {
   if (editor.id && draft.recoveryBase) editor.base = draft.recoveryBase;
 }
 let draftCaptureStopped = false;
-window.NOTES_STOP_DRAFT_CAPTURE = () => {
+window.NOTES_STOP_DRAFT_CAPTURE = ({keepDrafts = false} = {}) => {
   draftCaptureStopped = true;
+  invalidateSettingsSession();
+  if (keepDrafts) return;
   try { sessionStorage.removeItem(reloadDraftStorage); } catch {}
   for (const id of invitedDraftIds()) clearInvitedDraft(id);
 };
@@ -25051,6 +25114,7 @@ function dropEditorDraft(E) {
 // выход и удаление аккаунта (зовут shim'ы): на устройстве не остаётся текста заметок и следов аккаунта — черновики, открытая заметка,
 // недавние, выбранный раздел; вид (тема) и прочее про устройство — остаются
 window.NOTES_LOCAL_CLEAR = function (keepNoteWrites) {
+  // При выходе shim очищает сеанс раньше, чем браузер успеет перезагрузить документ.
   window.NOTES_STOP_DRAFT_CAPTURE();
   clipOriginal = clipIndex = null;
   setDebugNotice();
@@ -25943,16 +26007,19 @@ async function liveFlush(E) {
   // не может разобрать pending второго запроса или изменить редактор.
   L.flight = null;
   for (let i = 0; i < 2; i++) {
+    if (E.access?.signal.aborted) return false;
     const tagsDirty = JSON.stringify(d.tags) !== L.sentTags;
     const req = L.c.request(liveCur(E), tagsDirty ? d.tags : null);
     if (req.tags) L.sentTags = JSON.stringify(req.tags);
     E.access?.checkpoint?.();
     try {
       const res = await liveRequest(E, Object.assign({}, req, {done:true}));
+      if (E.access?.signal.aborted) return false;
       if (res.off) break;
       liveApply(E, res, req);
       if (!L.c.dirty(liveCur(E)) && JSON.stringify(d.tags) === L.sentTags && (!E.access || res.saved)) return true;
     } catch (e) {
+      if (E.access?.signal.aborted) return false;
       if (E.access && accessGone(e)) { E.access.denied = true; return false; }
       if (e.status === 404) return false;
       if (req.tags) L.sentTags = '';
@@ -32914,7 +32981,7 @@ const planUsed = kind => kind === 'notes' ? ownCount(S.notes) : kind === 'sectio
 let planLoadId = 0, planExpiryTimer;
 async function loadPlan() {
   if (!window.NOTES_PLAN) return;
-  const loadId = ++planLoadId;
+  const {signal} = currentSettingsSession(), loadId = ++planLoadId;
   S.planAt = Date.now();
   let plan;
   if (planExpired()) {
@@ -32924,13 +32991,13 @@ async function loadPlan() {
   }
   try { plan = await window.NOTES_PLAN(); }
   catch {
-    if (loadId === planLoadId && planExpired()) {
+    if (!signal.aborted && loadId === planLoadId && planExpired()) {
       S.planSync = 'failed'; renderPlanBar();
       if (S.mode === 'prog') renderProg();
     }
     return;
   }
-  if (loadId !== planLoadId) return;
+  if (signal.aborted || loadId !== planLoadId) return;
   S.planSync = '';
   applyPlan(plan);
   return true;
@@ -33419,18 +33486,25 @@ async function guestDrafts(to) {
   return out.sort((a, b) => b.ts - a.ts);
 }
 async function guestFinish(moved) {
-  S.guestDrafts = await guestDrafts(moved ? S.uid : null);
-  await imgqAdopt(moved ? S.uid : null);
+  const session = currentSettingsSession(), to = moved ? session.uid : null;
+  const drafts = await guestDrafts(to);
+  if (session !== settingsSession) return;
+  S.guestDrafts = drafts;
+  await imgqAdopt(to);
+  if (session !== settingsSession) return;
   try { await window.NOTES_GUEST_DONE?.(); } catch {}
+  if (session !== settingsSession) return;
   S.guestLeft = null; renderGuestBar();
   if (moved) imgqSoon(500);
 }
 function guestAfterImport(r) { if (r.ok && !r.skipped) guestFinish(true); else renderGuestBar(); }
 async function guestCheck() {
   if (!window.NOTES_GUEST_DATA || guestOn()) return;
+  const session = currentSettingsSession();
   try {
     const docs = await window.NOTES_GUEST_DATA();
-    while (!(S.loaded.notes && S.loaded.sections && S.loaded.settings)) await new Promise(r => setTimeout(r, 50));
+    while (session === settingsSession && !(S.loaded.notes && S.loaded.sections && S.loaded.settings)) await new Promise(r => setTimeout(r, 50));
+    if (session !== settingsSession) return;
     const d = guestBackup(docs || []);
     if (!d.notes.length || guestTrivial(d)) {
       const guestDaily = Object.keys(localStorage).some(k => {
@@ -33448,10 +33522,14 @@ async function guestCheck() {
     }
     // новый аккаунт: человек зарегистрировался, чтобы сохранить эти заметки, — переносим сразу, вместе с настройками и прогрессом тренировки
     if (window.NOTES_PLAN && !S.plan) await loadPlan();
+    if (session !== settingsSession) return;
     toast(tt('guest.moving'));
     const r = await importRun(d, importDiff(d), 'keep', () => {}, { fresh: true });
+    if (session !== settingsSession || r.cancelled) return;
     if (r.ok && !r.skipped) {
-      await guestFinish(true); S.onboarded = true;
+      await guestFinish(true);
+      if (session !== settingsSession) return;
+      S.onboarded = true;
       window.NOTES_SIGNUP?.('guest');   // новый человек — цель «регистрация», как при обычном первом входе, и «регистрация после режима без входа»
       toast(tt('guest.moved', { n: d.notes.filter(n => !n.deleted).length }));
       if (S.mode === 'lib') renderLib();
@@ -33460,7 +33538,7 @@ async function guestCheck() {
       if (dr && S.mode === 'lib' && !S.editing) { if (!dr.id || dr.id.startsWith('new~')) $('#new-note').click(); else if (S.notes.has(dr.id)) openNote(dr.id); }
     } else { S.guestLeft = { d }; renderGuestBar(); if (!r.ok) toast(r.text); }
   } catch (e) { console.warn('guest move', e); }
-  finally { S.guestBusy = false; rerender(); }
+  finally { if (session === settingsSession) { S.guestBusy = false; rerender(); } }
 }
 
 /* ---------- общие разделы (Pro владельца, под переключателем тарифов): участники читают или правят ---------- */
@@ -33537,7 +33615,7 @@ function wireCollab(sp, state, root, redraw, current, close, anchor) {
   };
   const click = (id, action) => { const button = root.querySelector(id); if (button) button.onclick = action; };
   const run = async (fn, msg, selector, done, waiting = tt('sp.saving')) => {
-    if (state.pending) return;
+    if (!current() || state.pending) return;
     state.pending = true; state.status = waiting; redraw(); focus('#sp-status');
     let result;
     try { result = await fn(); }
@@ -33578,7 +33656,7 @@ function wireCollab(sp, state, root, redraw, current, close, anchor) {
   root.querySelectorAll('[data-sp-copy]').forEach(b => b.onclick = () => copyInvite(b.dataset.spCopy));
   root.querySelectorAll('[data-sp-revoke]').forEach(b => b.onclick = () => run(() => api.revoke(sp.id, b.dataset.spRevoke), tt('sp.inv.revoked'), '#sp-invite'));
   async function changeRole(id, next) {
-    const uid = S.uid;
+    if (!current()) return;
     const change = state.roles.get(id) || {};
     change.next = next;
     state.roles.set(id, change);
@@ -33589,7 +33667,8 @@ function wireCollab(sp, state, root, redraw, current, close, anchor) {
       const sent = change.next;
       try { await api.setRole(sp.id, id, sent); change.error = false; }
       catch { change.error = true; }
-      if (sent === change.next || S.uid !== uid) break;
+      if (!current()) return;
+      if (sent === change.next) break;
     }
     change.pending = false;
     if (!change.error) state.roles.delete(id);
@@ -33790,12 +33869,13 @@ function restoreReceivedHistory(state) {
 function trackReceivedDialog(dialog, detail) {
   dialog.addEventListener('close', () => {
     const entry = history.state?.receivedAccess;
-    if (!dialog.receivedLeaving && entry?.owner === S.uid && (!detail || entry.target))
+    if (!dialog.ownerSignal.aborted && !dialog.receivedLeaving && entry?.owner === S.uid && (!detail || entry.target))
       history.go(!detail && entry.target ? -2 : -1);
   });
 }
 
-function accessDialog(id, title, trigger, pane, dismiss = 'close') {
+function accessDialog(id, title, trigger, pane, dismiss = 'close', parent = currentSettingsSession().signal) {
+  if (draftCaptureStopped || parent.aborted) return null;
   const previous = document.getElementById(id);
   if (previous?.open) return null;
   const dialog = document.createElement('dialog');
@@ -33823,10 +33903,18 @@ function accessDialog(id, title, trigger, pane, dismiss = 'close') {
     dialog.scrollTop = scroll;
     focus?.focus?.({preventScroll:true});
   };
-  dialog.addEventListener('close', () => {
-    if (pane && !pane.querySelector('.access-pane[open]')) pane.classList.remove('access-pane-parent');
+  dialog.ownerSignal = parent;
+  // Удаляем диалог синхронно без нативного возврата фокуса в прежний сеанс.
+  // close при смене ширины — промежуточное событие, его отсекает switching.
+  dialog.view = sessionView(() => {
     if (pane) receivedWide.removeEventListener('change', resize);
     dialog.remove();
+    dialog.removeAttribute('open');
+    if (pane && !pane.querySelector('.access-pane[open]')) pane.classList.remove('access-pane-parent');
+  }, parent);
+  dialog.addEventListener('close', () => {
+    dialog.view.abort();
+    if (parent.aborted) return;
     const collection = $('#received-notes[open]');
     const row = dialog.receivedTarget && collection?.querySelector('[data-open-received="' + dialog.receivedTarget.id + '"]');
     if (!S.editing && !$('#received-note[open]'))
@@ -33844,12 +33932,13 @@ function accessDialog(id, title, trigger, pane, dismiss = 'close') {
 function refreshReceived() {
   const api = accessApi(), uid = S.uid;
   if (!api || !uid || document.hidden || receivedNotes.pending) return;
-  receivedNotes.pending = api.request('received-note-presence').then(({present}) => {
-    if (uid === S.uid && present !== receivedNotes.present) {
+  const {guard} = currentSettingsSession();
+  receivedNotes.pending = api.request('received-note-presence').then(guard(({present}) => {
+    if (present !== receivedNotes.present) {
       receivedNotes.present = present;
       renderList(); renderRail();
     }
-  }).catch(() => {}).finally(() => { receivedNotes.pending = null; });
+  })).catch(() => {}).finally(guard(() => { receivedNotes.pending = null; }));
 }
 document.addEventListener('click', event => {
   const trigger = event.target.closest('[data-received-notes]');
@@ -33865,12 +33954,15 @@ function openReceivedCollection(trigger, push = true) {
   if (!dialog) return;
   if (push) receivedHistory(null);
   trackReceivedDialog(dialog, false);
-  dialog.addEventListener('close', () => closeReceivedView($('#received-note[open]')));
+  dialog.addEventListener('close', () => {
+    if (!dialog.ownerSignal.aborted && !$('#received-notes[open]')) closeReceivedView($('#received-note[open]'));
+  });
   const body = dialog.querySelector('[data-access-content]');
   const choices = {all:tt('note.access.all'), notes:tt('note.access.notes'), sections:tt('note.access.sections')};
   const paths = {public:'received-notes', invite:'note-access'};
   const pages = {public:{items:[], next:''}, invite:{items:[], next:''}};
-  const current = () => dialog.open && S.uid === uid;
+  const {signal} = dialog.view;
+  const current = () => dialog.open && !signal.aborted;
   const filter = Object.keys(choices).map(key =>
     `<button type="button" data-received-filter="${key}">${choices[key]}</button>`).join('');
   body.innerHTML = `<div class="switcher" role="group" aria-label="${tt('note.access.collection')}">${filter}</div>
@@ -33973,6 +34065,7 @@ function openReceivedCollection(trigger, push = true) {
         if (!pages.public.items.length && pages.public.next) {
           pages.public.next = '';
           await update(['public']);
+          if (!current()) return;
         }
         refreshReceived();
         if (!pages.public.items.length && !pages.invite.items.length && !invitedSections().length && !pages.invite.next) dialog.close();
@@ -33982,7 +34075,6 @@ function openReceivedCollection(trigger, push = true) {
       }
     }
   });
-  const lifetime = new AbortController();
   const refresh = () => {
     if (!current() || document.hidden || Date.now() - refreshed < 1000) return;
     refreshed = Date.now();
@@ -33991,10 +34083,9 @@ function openReceivedCollection(trigger, push = true) {
     if (sources.length) void update(sources);
   };
   let refreshed = Date.now();
-  window.addEventListener('focus', refresh, {signal:lifetime.signal});
-  window.addEventListener('online', refresh, {signal:lifetime.signal});
-  document.addEventListener('visibilitychange', refresh, {signal:lifetime.signal});
-  dialog.addEventListener('close', () => lifetime.abort(), {once:true});
+  window.addEventListener('focus', refresh, {signal});
+  window.addEventListener('online', refresh, {signal});
+  document.addEventListener('visibilitychange', refresh, {signal});
   void update(['public', 'invite']);
 }
 
@@ -34025,7 +34116,11 @@ function checkpointInvitedEdit(E, client = E.L.c) {
   } catch { return false; }
 }
 async function recoverInvitedDrafts() {
-  for (const id of invitedDraftIds()) await recoverInvitedDraft(id);
+  const {signal} = currentSettingsSession();
+  for (const id of invitedDraftIds()) {
+    if (signal.aborted) return;
+    await recoverInvitedDraft(id);
+  }
 }
 function recoverInvitedDraft(id) {
   if (invitedDraftRecoveries.has(id)) return invitedDraftRecoveries.get(id);
@@ -34040,9 +34135,10 @@ function recoverInvitedDraft(id) {
     clearInvitedDraft(id);
     return Promise.resolve(true);
   }
-  const current = () => S.uid === uid && !draftCaptureStopped;
+  const {signal} = currentSettingsSession();
+  const current = () => !signal.aborted && !draftCaptureStopped;
   const E = {id, draft, L:{c:Object.assign(new RNCollab.Client(client.id, client.base), client), sentTags, undo:[], redo:[]},
-    access:{
+    access:{signal,
       sync(body) {
         if (!current()) return Promise.reject(new Error('Account changed'));
         return syncInvitedEdit(id, body);
@@ -34060,20 +34156,22 @@ function recoverInvitedDraft(id) {
       label:tt('btn.retry'), fn:() => recoverInvitedDraft(id)
     }));
     return false;
-  }).finally(() => { invitedDraftRecoveries.delete(id); });
+  }).finally(() => { if (invitedDraftRecoveries.get(id) === attempt) invitedDraftRecoveries.delete(id); });
   invitedDraftRecoveries.set(id, attempt);
   return attempt;
 }
 
 let dismissNoteAccessOpenError;
 async function startNoteAccessEdit(id, trigger, onFinish, readVersion) {
-  const api = accessApi(), uid = S.uid;
-  if (!api || S.editing || !S.canWrite || !window.RNCollab) return;
+  const dialog = trigger.closest('dialog');
+  const {signal} = currentSettingsSession();
+  const canStart = () => !signal.aborted && !draftCaptureStopped && dialog?.open &&
+    !dialog.view.signal.aborted && trigger.isConnected && S.canWrite && !S.editing;
+  if (!accessApi() || !canStart() || !window.RNCollab) return;
   dismissNoteAccessOpenError?.();
   dismissNoteAccessOpenError = null;
-  const sync = body => syncInvitedEdit(id, body);
+  const sync = body => signal.aborted ? Promise.reject(new Error('Account changed')) : syncInvitedEdit(id, body);
   const client = 'w' + crypto.randomUUID().slice(0, 20);
-  const canStart = () => uid === S.uid && S.canWrite && !S.editing && trigger.isConnected;
   let joined = false, started = false;
   trigger.disabled = true;
   try {
@@ -34091,11 +34189,10 @@ async function startNoteAccessEdit(id, trigger, onFinish, readVersion) {
     const base = editBase(initial);
     if (S.mode !== 'lib') setMode('lib');
     const previousReading = $('#lib').classList.contains('reading');
-    const dialog = trigger.closest('dialog');
     const editorHistory = dialog?.id === 'received-note' ? history.state : null;
     let returnToCollection = false;
     const protectExit = event => {
-      if (S.editing !== edit || S.uid !== uid || draftCaptureStopped) return;
+      if (S.editing !== edit || signal.aborted || draftCaptureStopped) return;
       edit.sync?.();
       const {c, sentTags} = edit.L;
       if (!c.dirty(liveCur(edit)) && sentTags === JSON.stringify(edit.draft.tags)) return;
@@ -34105,7 +34202,8 @@ async function startNoteAccessEdit(id, trigger, onFinish, readVersion) {
       event.returnValue = '';
     };
     const edit = {id, draft:{...base, tags:[...base.tags]}, base, tab:editorTab(), focusBody:true,
-      access:{sync, back:editorHistory ? () => {
+      access:{signal, sync, back:editorHistory ? () => {
+        if (signal.aborted || S.editing !== edit) return;
         // Пока «Готово» сохраняет правки, оставляем редактор на его шаге истории.
         // При ошибке можно повторить возврат, не потеряв введённое.
         history.pushState(editorHistory, '');
@@ -34113,8 +34211,8 @@ async function startNoteAccessEdit(id, trigger, onFinish, readVersion) {
         edit.finishFromClick?.();
       } : null, finish() {
         window.removeEventListener('beforeunload', protectExit);
-        if (S.editing !== edit) return;
-        if (S.uid !== uid) { S.editing = null; renderReader(); return; }
+        signal.removeEventListener('abort', retireEdit);
+        if (signal.aborted || S.editing !== edit) return;
         clearInvitedDraft(id);
         S.editing = null;
         $('#lib').classList.toggle('reading', previousReading);
@@ -34123,6 +34221,19 @@ async function startNoteAccessEdit(id, trigger, onFinish, readVersion) {
         else onFinish();
       }}
     };
+    // Правка после открытия живёт отдельно от закрытого диалога. При
+    // выходе не отправляем завершающую операцию уже от другого владельца.
+    function retireEdit() {
+      window.removeEventListener('beforeunload', protectExit);
+      clearTimeout(edit.L.t);
+      edit.L.done = true; edit.L.flight = null;
+      if (S.editing !== edit) return;
+      S.editing = null;
+      $('#ed')?._format?.destroy();
+      $('#reader .doc')?.replaceChildren();
+      $('#lib').classList.toggle('reading', previousReading);
+      syncEditingClass();
+    }
     S.editing = edit;
     $('#lib').classList.add('reading');
     closeReceivedView(dialog);
@@ -34133,16 +34244,16 @@ async function startNoteAccessEdit(id, trigger, onFinish, readVersion) {
     liveStart(edit, initial, client);
     edit.L.c.rev = initial.rev;
     started = true;
+    signal.addEventListener('abort', retireEdit, {once:true});
     window.addEventListener('beforeunload', protectExit);
     renderReader(true);
   } catch (error) {
-    if (uid === S.uid && trigger.isConnected) {
+    if (canStart()) {
       dismissNoteAccessOpenError = toast(tt(accessGone(error) ? 'note.access.closed' : 'share.reader.load.failed'));
     }
   } finally {
-    if (joined && !started && uid === S.uid) void sync({client, done:true}).catch(() => {});
-    trigger.disabled = false;
-    if (!started && canStart()) trigger.focus({preventScroll:true});
+    if (joined && !started && !signal.aborted) void sync({client, done:true}).catch(() => {});
+    if (!started && canStart()) { trigger.disabled = false; trigger.focus({preventScroll:true}); }
   }
 }
 
@@ -34165,13 +34276,13 @@ function openReceivedNote(path, id, trigger, publicId, push = true) {
   controls.classList.add('received-reader-controls');
   const body = dialog.querySelector('[data-access-content]');
   body.className = 'shared-reader';
-  const lifetime = new AbortController();
-  const current = () => dialog.open && S.uid === uid && !lifetime.signal.aborted;
+  const {signal} = dialog.view;
+  const current = () => dialog.open && !signal.aborted;
   const unavailable = () => $('#received-notes[open]')?.dispatchEvent(
     new CustomEvent('received-unavailable', {detail:{id:target.id, path:target.path}}));
   const read = async () => {
     let value;
-    try { value = await api.request(target.path + '/' + target.id, 'GET', undefined, lifetime.signal); }
+    try { value = await api.request(target.path + '/' + target.id, 'GET', undefined, signal); }
     catch (error) {
       if (!current() || !accessGone(error) || target.path !== 'note-access' || !/^[a-z0-9]{15}$/.test(publicId || '')) throw error;
       // Сначала скрываем содержимое приглашения. Затем проверяем независимую сохранённую ссылку.
@@ -34181,15 +34292,18 @@ function openReceivedNote(path, id, trigger, publicId, push = true) {
       unavailable();
       Object.assign(target, {path:'received-notes', id:publicId, publicId:''});
       receivedHistory(target, true);
-      value = await api.request(target.path + '/' + target.id, 'GET', undefined, lifetime.signal);
+      value = await api.request(target.path + '/' + target.id, 'GET', undefined, signal);
     }
+    if (!current()) return;
     if (value.notes) return value;
     return {kind:'note', title:value.title, notes:[value], sections:[]};
   };
   let snapshot, checked, checking = false;
   const show = mountSharedReader(body, '#' + id, {
-    signal:lifetime.signal, assetRequest:api.asset, readPreview:async () => {
-      snapshot = checked || await read(); checked = null; return snapshot;
+    signal, assetRequest:api.asset, readPreview:async () => {
+      const result = checked || await read();
+      if (current()) { snapshot = result; checked = null; }
+      return result;
     },
     onTitle:(_title, label) => { if (label) heading.textContent = label; },
     onRendered:({note}) => {
@@ -34232,10 +34346,10 @@ function openReceivedNote(path, id, trigger, publicId, push = true) {
     } finally { checking = false; }
   }
   const timer = setInterval(revalidate, 10000);
-  document.addEventListener('visibilitychange', revalidate, {signal:lifetime.signal});
-  window.addEventListener('focus', revalidate, {signal:lifetime.signal});
-  window.addEventListener('online', revalidate, {signal:lifetime.signal});
-  dialog.addEventListener('close', () => { lifetime.abort(); clearInterval(timer); }, {once:true});
+  document.addEventListener('visibilitychange', revalidate, {signal});
+  window.addEventListener('focus', revalidate, {signal});
+  window.addEventListener('online', revalidate, {signal});
+  signal.addEventListener('abort', () => clearInterval(timer), {once:true});
 }
 
 function openOwnAccessNote(id) {
@@ -34244,21 +34358,21 @@ function openOwnAccessNote(id) {
     setMode('lib'); openNote(id); return true;
   };
   if (tryOpen()) return;
-  const uid = S.uid, began = Date.now();
+  const {signal} = currentSettingsSession(), began = Date.now();
   const timer = setInterval(() => {
-    if (uid !== S.uid || tryOpen() || Date.now() - began > 5000) clearInterval(timer);
+    if (signal.aborted || tryOpen() || Date.now() - began > 5000) clearInterval(timer);
   }, 100);
 }
 
-function wireNoteAccessManager(trigger, noteId) {
-  const api = accessApi(), uid = S.uid;
+function wireNoteAccessManager(trigger, noteId, parent) {
+  const api = accessApi();
   const rid = api?.rid(noteId);
   if (!rid) return;
-  const dialog = accessDialog('note-access-owner', tt('note.access.invite.manage'), trigger);
+  const dialog = accessDialog('note-access-owner', tt('note.access.invite.manage'), trigger, null, 'close', parent);
   if (!dialog) return;
   const body = dialog.querySelector('[data-access-content]');
   const path = 'note-access/' + encodeURIComponent(rid);
-  const current = () => dialog.open && S.uid === uid;
+  const current = () => dialog.open && !dialog.view.signal.aborted;
   const links = new Map();
   let role = 'edit', invites = [], members = [], next = null, pending = false;
   function draw(error = '', copied = '') {
@@ -34282,12 +34396,13 @@ function wireNoteAccessManager(trigger, noteId) {
   }
   async function load(after = '') {
     const response = await api.request(path + '/manage?after=' + encodeURIComponent(after));
+    if (!current()) return;
     members = response.members;
     invites = after ? [...invites, ...response.invites] : response.invites;
     next = response.next;
   }
   async function run(task, focus = '[data-create-invite]') {
-    if (pending) return;
+    if (!current() || pending) return;
     pending = true; draw();
     let error = '', info = '';
     try { info = await task() || ''; }
@@ -34301,15 +34416,17 @@ function wireNoteAccessManager(trigger, noteId) {
   }
   body.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (!button || pending) return;
+    if (!current() || !button || pending) return;
     const {inviteRole, createInvite, moreInvites, spCopy, spRevoke, removeMember, useLive} = button.dataset;
     if (inviteRole) { role = inviteRole; draw(); body.querySelector(`[data-invite-role="${role}"]`).focus(); }
     else if (createInvite !== undefined) run(async () => {
       const invite = await api.request(path + '/invites', 'POST', {role});
+      if (!current()) return;
       links.set(invite.id, location.origin + '/app/#rn-invite=' + encodeURIComponent(invite.token));
       invites = [invite, ...invites];
       const message = await copy(invite.id);
       if (message === tt('share.copy.failed')) setTimeout(() => {
+        if (!current()) return;
         const field = body.querySelector('[data-sp-copy="' + CSS.escape(invite.id) + '"]')?.previousElementSibling;
         field?.focus(); field?.select();
       });
@@ -34319,11 +34436,13 @@ function wireNoteAccessManager(trigger, noteId) {
     else if (spCopy) run(() => copy(spCopy));
     else if (spRevoke) run(async () => {
       await api.request(path + '/invites/' + encodeURIComponent(spRevoke), 'DELETE');
+      if (!current()) return;
       invites = invites.filter(invite => invite.id !== spRevoke); links.delete(spRevoke);
     });
     else if (moreInvites !== undefined) run(() => load(next));
     else if (removeMember) run(async () => {
       await api.request(path + '/members/' + encodeURIComponent(removeMember), 'DELETE');
+      if (!current()) return;
       members = members.filter(member => member.id !== removeMember);
     });
   });
@@ -34332,6 +34451,7 @@ function wireNoteAccessManager(trigger, noteId) {
     const selected = event.target.value;
     if (member) run(async () => {
       await api.request(path + '/members/' + encodeURIComponent(member), 'PATCH', {role:selected});
+      if (!current()) return;
       members = members.map(item => item.id === member ? {...item, role:selected} : item);
     }, '[data-sp-role="' + CSS.escape(member) + '"]');
   });
@@ -34354,12 +34474,13 @@ function checkNoteAccessEntry() {
   const dialog = accessDialog('note-access-entry', title);
   if (!dialog) return;
   const body = dialog.querySelector('[data-access-content]');
-  const current = () => dialog.open && S.uid === uid;
+  const {signal} = currentSettingsSession();
+  const current = () => dialog.open && !signal.aborted;
   const checkPath = receive ? 'received-note-handoff/check' : 'note-invite/preview';
   const acceptPath = receive ? 'received-note-handoff/finish' : 'note-invite/accept';
   const input = receive ? {id:value} : {token:value};
   dialog.addEventListener('close', () => {
-    if (JSON.stringify(api.entry()) !== JSON.stringify(entry)) return;
+    if (signal.aborted || JSON.stringify(api.entry()) !== JSON.stringify(entry)) return;
     api.entry(true);
     if (receive) location.replace('/api/retenote/received-note-handoff/return?id=' + encodeURIComponent(value));
   });
@@ -34405,12 +34526,12 @@ function checkNoteAccessEntry() {
 
 // Приглашение хранится между экраном входа и ответом сервера.
 async function joinCheck() {
-  const token = window.NOTES_PENDING_JOIN?.(), api = window.NOTES_SPACES, uid = S.uid;
+  const token = window.NOTES_PENDING_JOIN?.(), api = window.NOTES_SPACES, {uid, signal} = currentSettingsSession();
   if (!token || !api || !uid || $('#join-ov:not([hidden])')) return;
   let ov = $('#join-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'join-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
   let submitting = false, attempted = false, info;
-  const current = () => !ov.hidden && S.uid === uid && ov.onclick === onBackground;
+  const current = () => !ov.hidden && !signal.aborted && ov.onclick === onBackground;
   const close = () => {
     if (!current() || submitting) return;
     ov.hidden = true; ov.innerHTML = '';
@@ -34460,7 +34581,7 @@ async function joinCheck() {
     if ($('#join-yes')) $('#join-yes').onclick = open ? () => showSection(info.root) : accept;
   }
   async function accept() {
-    if (submitting) return;
+    if (!current() || submitting) return;
     submitting = true; attempted = true; drawInfo(tt('join.wait'));
     try { const space = await api.join(token); if (current()) await showSection(space.root); }
     catch (error) {
@@ -34477,6 +34598,7 @@ async function joinCheck() {
     }
   }
   async function load() {
+    if (!current()) return;
     render({status: tt('join.loading'), focus: '#join-status'});
     try { info = await api.joinInfo(token); if (current()) drawInfo(); }
     catch (error) { if (current()) failed(error); }
@@ -34582,8 +34704,8 @@ window.addEventListener('notes-spaces', ({ detail: { items, previous = [] } }) =
   renderSpaceBar();
 });
 /* ---------- ссылка на чтение (ReteNote, бесплатно): заметка или раздел с подразделами, без входа ---------- */
-function openSharePreview({token, key, trigger, readPreview, onUnavailable}) {
-  if ($('#share-preview')) return;
+function openSharePreview({token, key, trigger, readPreview, onUnavailable, parent}) {
+  if (parent.aborted || $('#share-preview')) return;
   const dialog = document.createElement('dialog');
   dialog.id = 'share-preview';
   dialog.setAttribute('aria-label', tt('share.preview'));
@@ -34594,7 +34716,7 @@ function openSharePreview({token, key, trigger, readPreview, onUnavailable}) {
   brand.classList.add('flow-title');
   dialog.querySelectorAll('footer a').forEach(link => { link.target = '_blank'; link.rel = 'noopener noreferrer'; });
   bar.append(brand);
-  const controller = new AbortController();
+  const controller = sessionView(() => dialog.remove(), parent);
   const back = bar.querySelector('button');
   let returning = false;
   function returnToShare() {
@@ -34610,7 +34732,7 @@ function openSharePreview({token, key, trigger, readPreview, onUnavailable}) {
   });
   dialog.addEventListener('close', () => {
     controller.abort();
-    dialog.remove();
+    if (parent.aborted) return;
     ($('#share-preview-open') || $('#share-retry-state') || $('#share-done') || trigger).focus({preventScroll: true});
   }, {once: true});
   document.body.append(dialog);
@@ -34677,18 +34799,18 @@ function setShareTarget(kind, id, active) {
 }
 async function refreshShareTargets() {
   if (!S.uid || !window.NOTES_SHARE?.targets || shareTargetsPending || document.hidden || !navigator.onLine) return;
-  const uid = S.uid, version = shareTargetsVersion;
+  const {signal} = currentSettingsSession(), version = shareTargetsVersion;
   shareTargetsPending = true;
   try {
     const [note, section] = await Promise.all(['note', 'section'].map(kind => window.NOTES_SHARE.targets(kind)));
-    if (S.uid !== uid || version !== shareTargetsVersion) return;
+    if (signal.aborted || version !== shareTargetsVersion) return;
     const changed = Object.entries({note, section}).some(([kind, ids]) => ids.size !== shareTargets[kind].size ||
       [...ids].some(id => !shareTargets[kind].has(id)));
     if (changed) { shareTargets = {note, section}; renderShareBadges(); }
   } catch { /* Keep the last confirmed state while the connection recovers. */ }
   finally {
-    shareTargetsPending = false;
-    if (S.uid === uid) {
+    if (!signal.aborted) {
+      shareTargetsPending = false;
       if (version !== shareTargetsVersion) refreshShareTargets();
       else $('#share-ov')?.refreshShare?.();
     }
@@ -34699,13 +34821,21 @@ $('#reader').addEventListener('click', event => {
   if (badge) openShare('note', badge.dataset.shareNote, badge);
 });
 async function openShare(kind, id, anchor) {
-  S.shareSection = kind === 'section' ? id : null;
+  if (draftCaptureStopped) return;
   const item = kind === 'note' ? (S.notes.get(id)) : S.sections.get(id); if (!item || !window.NOTES_SHARE) return;
   let ov = $('#share-ov');
   if (!ov) { ov = document.createElement('div'); ov.id = 'share-ov'; ov.className = 'help-overlay'; document.body.appendChild(ov); }
-  const uid = S.uid;
+  ov.view?.abort();
+  S.shareSection = kind === 'section' ? id : null;
+  const {signal} = currentSettingsSession();
+  const view = ov.view = sessionView(() => {
+    clearInterval(spacePoll);
+    ov.hidden = true; ov.replaceChildren();
+    ov.updateCollab = ov.refreshShare = ov.onclick = ov.onkeydown = ov.view = null;
+    S.shareSection = null;
+  });
   const badgeRoot = anchor?.dataset.shareNote ? (anchor.closest('#items') || $('#reader')) : null;
-  const current = () => !ov.hidden && ov.onclick === onBackground && S.uid === uid;
+  const current = () => !view.signal.aborted && !ov.hidden && ov.view === view;
   const onBackground = e => { if (e.target === ov) close(); };
   const spacePoll = kind === 'section' ? setInterval(() => {
     if (!current()) { clearInterval(spacePoll); return; }
@@ -34713,10 +34843,7 @@ async function openShare(kind, id, anchor) {
   }, 5000) : 0;
   const close = () => {
     if (!current()) return;
-    clearInterval(spacePoll);
-    ov.hidden = true; ov.innerHTML = '';
-    ov.updateCollab = ov.refreshShare = null;
-    S.shareSection = null;
+    view.abort();
     const noteId = anchor?.dataset.more;
     const target = anchor?.isConnected ? anchor : badgeRoot ? shareBadgeAnchor(anchor.dataset.shareNote, badgeRoot) : noteId
       ? $(`#items [data-more="${CSS.escape(noteId)}"]`)
@@ -34796,16 +34923,21 @@ async function openShare(kind, id, anchor) {
     }
     if (kind === 'section') drawCollab();
     const noteAccess = ov.querySelector('#manage-note-access');
-    if (noteAccess) noteAccess.onclick = () => wireNoteAccessManager(noteAccess, id);
+    if (noteAccess) noteAccess.onclick = () => { if (current()) wireNoteAccessManager(noteAccess, id, view.signal); };
     if (isForeign) return;
     if (!loaded) { $('#share-retry-state')?.addEventListener('click', () => refreshShare()); return; }
     $('#share-on').onchange = async e => {
+      if (!current()) return;
       shareEdit++;
       busy = true; const on = e.target.checked; draw(tt(on ? 'share.turning.on' : 'share.turning.off'));
       try {
-        share = (on ? await window.NOTES_SHARE.on(kind, id) : await window.NOTES_SHARE.off(kind, id)).share;
-        if (S.uid === uid) setShareTarget(kind, id, !!share);
-        if (!current()) return;
+        const result = on ? await window.NOTES_SHARE.on(kind, id) : await window.NOTES_SHARE.off(kind, id);
+        if (!current()) {
+          if (!signal.aborted) refreshShareTargets();
+          return;
+        }
+        share = result.share;
+        setShareTarget(kind, id, !!share);
         busy = false; draw(on ? '' : tt('share.off')); $('#share-on')?.focus({ preventScroll: true });
         if (on) copy(false);
       }
@@ -34813,23 +34945,25 @@ async function openShare(kind, id, anchor) {
       finally { flushShareRefresh(); }
     };
     const copy = async (selectOnFailure) => {
+      if (!current() || busy) return;
+      const edit = shareEdit;
       try {
         if (selectOnFailure) {
           const original = share?.token;
           let latest;
           try { latest = await window.NOTES_SHARE.get(kind, id); }
-          catch { if (current()) { loaded = false; draw(tt('share.status.failed')); $('#share-retry-state')?.focus(); } return; }
-          if (!current() || share?.token !== original) return;
+          catch { if (current() && edit === shareEdit) { loaded = false; draw(tt('share.status.failed')); $('#share-retry-state')?.focus(); } return; }
+          if (!current() || edit !== shareEdit || share?.token !== original) return;
           if (latest.share?.token !== original) {
             share = latest.share; sections = latest.sections || [];
             setShareTarget(kind, id, !!share); draw(tt('share.status.changed')); $('#share-on')?.focus(); return;
           }
         }
         await navigator.clipboard.writeText(url());
-        if (current()) toast(tt('share.copied'));
+        if (current() && edit === shareEdit) toast(tt('share.copied'));
       }
       catch {
-        if (current() && selectOnFailure) {
+        if (current() && edit === shareEdit && selectOnFailure) {
           $('#share-status').textContent = tt('share.copy.failed');
           $('#share-url')?.select();
         }
@@ -34840,7 +34974,7 @@ async function openShare(kind, id, anchor) {
     if (preview) {
       preview.dataset.previewKey = previewEntry();
       preview.onclick = () => openSharePreview({
-        token: share?.token || 'preview', key: previewEntry(), trigger: preview,
+        token: share?.token || 'preview', key: previewEntry(), trigger: preview, parent:view.signal,
         readPreview: !share && window.NOTES_SHARE.preview ? signal => window.NOTES_SHARE.preview(kind, id, signal) : undefined,
         onUnavailable: () => { if (share && current()) refreshShare(); },
       });
@@ -34884,7 +35018,7 @@ async function openShare(kind, id, anchor) {
       share = response.share; sections = linked; busy = false; loaded = true; draw('', background);
       if (!background && !$('#share-preview[open]')) $('#share-on')?.focus({preventScroll: true});
     } catch (error) {
-      if (!background && current()) {
+      if (!background && current() && shareEdit === edit) {
         busy = false; draw(tt('err.failed', {why: error?.message || error}));
         if (!$('#share-preview[open]')) $('#share-retry-state')?.focus({preventScroll: true});
       }
@@ -34980,6 +35114,8 @@ function showHistoryError(container, error, retry, focus) {
 }
 function openHistory(noteId, anchor = document.activeElement, returnView) {
   const n = S.notes.get(noteId) || S.trash.get(noteId); if (!n || !window.NOTES_VERSIONS) return;
+  if (draftCaptureStopped) return;
+  S.history?.close(false);
   let ov = $('#ver-ov');
   if (!ov) {
     ov = document.createElement('div'); ov.id = 'ver-ov'; ov.className = 'help-overlay';
@@ -34987,8 +35123,14 @@ function openHistory(noteId, anchor = document.activeElement, returnView) {
     document.body.appendChild(ov);
   }
   const H = S.history = { id: noteId, items: null, sel: null, tab: returnView?.tab || 'diff', data: null, requested: null };
+  H.view = sessionView(() => {
+    H.data = H.items = H.lastFocus = null;
+    ov.hidden = true; ov.replaceChildren();
+    ov.onclick = ov.onkeydown = S.history = null;
+  });
   const close = (refocus = true) => {
-    ov.hidden = true; ov.innerHTML = ''; S.history = null;
+    if (H.view.signal.aborted) return;
+    H.view.abort();
     if (!refocus) return;
     const target = anchor?.getClientRects().length && anchor !== document.body ? anchor
       : anchor?.matches('[data-more]') ? $(`#items [data-more="${CSS.escape(noteId)}"]`)
@@ -35023,9 +35165,10 @@ function openHistory(noteId, anchor = document.activeElement, returnView) {
   loadHistory(H, returnView?.version, returnView?.scroll);
 }
 async function loadHistory(H, desired, viewTop) {
+  if (H.view.signal.aborted) return;
   const request = H.listRequest = {};
   const list = $('#ver-ov .ver-list');
-  const current = () => S.history === H && request === H.listRequest;
+  const current = () => !H.view.signal.aborted && S.history === H && request === H.listRequest;
   list.setAttribute('aria-busy', 'true');
   try {
     const items = await window.NOTES_VERSIONS(H.id);
@@ -35105,6 +35248,7 @@ function versionListTime(items, version) {
 async function pickVersion(id, top) {
   const H = S.history, ov = $('#ver-ov'); if (!H || !ov) return;
   const request = H.request = {};
+  const current = () => !H.view.signal.aborted && S.history === H && H.sel === id && H.request === request;
   H.sel = H.lastVersion = id; H.data = null;
   ov.querySelectorAll('.ver-list [data-ver]').forEach(row => row.setAttribute('aria-current', row.dataset.ver === id));
   const view = ov.querySelector('.ver-view'); ov.querySelector('.ver-sheet').classList.add('show-view');
@@ -35124,12 +35268,12 @@ async function pickVersion(id, top) {
   try { data = await window.NOTES_VERSION(id); }
   catch (e) {
     const focused = document.activeElement;
-    if (S.history === H && H.sel === id && H.request === request) {
+    if (current()) {
       showHistoryError(view, e, () => pickVersion(id, top), focused === loading || (narrowHistory.matches && focused === $('#ver-back')));
     }
     return;
   }
-  if (S.history !== H || H.sel !== id || H.request !== request) return;
+  if (!current()) return;
   const focusVersion = document.activeElement === loading;
   H.data = data;
   renderVersion();
@@ -35177,33 +35321,48 @@ function renderVersion() {
     try { enhance(md, null); } catch {}
   }
   view.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { H.tab = b.dataset.tab; renderVersion(); });
-  $('#ver-copy').onclick = async () => { try { await navigator.clipboard.writeText(d.body || ''); toast(tt('ver.copied')); } catch { toast(tt('ver.copy.failed')); } };
+  const selected = () => !H.view.signal.aborted && H.data === v;
+  $('#ver-copy').onclick = async () => {
+    if (!selected()) return;
+    try { await navigator.clipboard.writeText(d.body || ''); if (selected()) toast(tt('ver.copied')); }
+    catch { if (selected()) toast(tt('ver.copy.failed')); }
+  };
   const restore = $('#ver-restore');
   if (restore) restore.onclick = async () => {
-    if (pendingVersionRestores.has(H.id) || !S.notes.has(H.id) || !canEditIn(spaceOfNote(S.notes.get(H.id)))) return;
-    const operation = { time: versionListTime(H.items, v), owner: S.uid };
+    if (!selected() || pendingVersionRestores.has(H.id) || !S.notes.has(H.id) || !canEditIn(spaceOfNote(S.notes.get(H.id)))) return;
+    // Запись переживает закрытие окна, чтобы повторное открытие показывало
+    // её ход. Через границу сеанса не переносим ни результат, ни блокировку.
+    const {signal, guard} = currentSettingsSession();
+    const operation = { time: versionListTime(H.items, v) };
+    const forget = () => { if (pendingVersionRestores.get(H.id) === operation) pendingVersionRestores.delete(H.id); };
+    signal.addEventListener('abort', forget, {once:true});
     pendingVersionRestores.set(H.id, operation);
     renderVersion();
     let failure;
     try { await window.NOTES_VERSION_RESTORE(v.id); }
     catch (err) { failure = err; }
-    finally { pendingVersionRestores.delete(H.id); }
-    if (S.uid !== operation.owner) return;
+    finally { signal.removeEventListener('abort', forget); forget(); }
+    if (signal.aborted) return;
     const historyOfNote = S.history?.id === H.id;
-    if (failure) {
+    // Не перехватываем фокус другой версии или заново открытого окна.
+    if (!selected()) {
       if (historyOfNote) {
         renderVersion();
-        $('#ver-restore:not([disabled])')?.focus({preventScroll: true});
+        if (!failure) loadHistory(S.history);
       }
+      return;
+    }
+    if (failure) {
+      renderVersion();
+      $('#ver-restore:not([disabled])')?.focus({preventScroll: true});
       toast(tt('err.failed', { why: failure?.message || failure }));
       return;
     }
-    if (S.history === H) H.close(false);
-    else if (historyOfNote) { renderVersion(); loadHistory(S.history); }
+    H.close(false);
     const current = S.noteId === H.id && (!isPhone() || $('#lib').classList.contains('reading'));
     if (current && !S.history) focusReadingPoint();
     toast(tt('ver.restored.note', { title: noteTitle(n) }),
-      current ? undefined : { label: tt('trash.open.restored'), fn: () => openRestoredNote(H.id) });
+      current ? undefined : { label: tt('trash.open.restored'), fn: guard(() => openRestoredNote(H.id)) });
   };
 }
 /* «Отладка» — только для тестировщика (users.tester в админке): свои переключатели тарифов и смена своего Pro */
@@ -35662,19 +35821,23 @@ $('#note-sync-retry').onclick = event => {
 };
 async function retryNotesLoad() {
   if (notesRefreshPending) return;
+  const {signal} = currentSettingsSession();
   notesRefreshPending = true;
   for (const button of notesRefreshButtons) button.setAttribute('aria-disabled', 'true');
   renderNoteSync();
   try {
     if (SYNC.notesError) retryNotesWatch?.();
     const refreshed = await window.NOTES_SYNC_REFRESH?.();
+    if (signal.aborted) return;
     notesRefreshFailed = refreshed === false || !navigator.onLine || SYNC.stale || SYNC.notesError;
   } catch {
-    notesRefreshFailed = true;
+    if (!signal.aborted) notesRefreshFailed = true;
   } finally {
-    notesRefreshPending = false;
-    for (const button of notesRefreshButtons) button.removeAttribute('aria-disabled');
-    renderNoteSync();
+    if (!signal.aborted) {
+      notesRefreshPending = false;
+      for (const button of notesRefreshButtons) button.removeAttribute('aria-disabled');
+      renderNoteSync();
+    }
   }
 }
 $('#notes-load-retry').onclick = retryNotesLoad;
@@ -35725,11 +35888,12 @@ window.addEventListener('notes-sync', e => {
 });
 window.addEventListener('offline', renderNoteSync);
 window.addEventListener('online', renderNoteSync);
-async function write(fn, okMsg, notify = toast) {
+async function write(fn, okMsg, notify = toast, session) {
   write.err = null;
   if (!S.db) { notify(tt('store.none')); return false; }
   try { await fn(); if (okMsg) notify(okMsg); return true; }
   catch (e) {
+    if (session && session !== settingsSession) return false;
     write.err = e;
     if (e?.code === 'note-stage') { notify(e.message); return false; }
     if (e && e.code === 'limit') { showPlanDialog((e.limit || '').replace('limit_', ''), e.message); return false; }
@@ -37390,11 +37554,43 @@ function wireProgress(root) {
 }
 
 /* ---------- settings ---------- */
-let settingsSession;
 function currentSettingsSession() {
-  if (!settingsSession || settingsSession.uid !== S.uid || settingsSession.db !== S.db)
-    settingsSession = {uid: S.uid, db: S.db, tail: Promise.resolve(), appearance: new Map(), training: new Map(), sectionLimits: new Map(), openLimitBranches: new Set()};
+  if (!settingsSession) {
+    const lifetime = new AbortController(), {signal} = lifetime;
+    const guard = fn => (...args) => { if (!signal.aborted) return fn(...args); };
+    settingsSession = {uid: S.uid, db: S.db, lifetime, signal, guard, tail: Promise.resolve(),
+      appearance: new Map(), training: new Map(), sectionLimits: new Map(), openLimitBranches: new Set()};
+  }
   return settingsSession;
+}
+// Окно живёт до первого из двух событий: закрытия или завершения сеанса.
+// Вложенные окна наследуют срок жизни родителя. Нельзя полагаться на reload:
+// уже полученный ответ может прийти даже после отмены сетевого запроса.
+function sessionView(dispose, parent = currentSettingsSession().signal) {
+  const view = new AbortController();
+  parent.addEventListener('abort', () => view.abort(), {signal:view.signal});
+  view.signal.addEventListener('abort', dispose, {once:true});
+  return view;
+}
+// Отписка не отзывает уже поставленный в очередь вызов. При повторном подключении
+// прежний слушатель недействителен даже в пределах того же сеанса.
+function watchSession(session, ref, next, error, options) {
+  const {signal, guard} = session;
+  if (signal.aborted) return;
+  let live = true;
+  const deliver = fn => guard(value => { if (live) fn(value); });
+  const callbacks = [deliver(next)];
+  if (error) callbacks.push(deliver(error));
+  const unsubscribe = options ? ref.onSnapshot(options, ...callbacks) : ref.onSnapshot(...callbacks);
+  function stop() {
+    if (!live) return;
+    live = false;
+    signal.removeEventListener('abort', stop);
+    unsubscribe?.();
+  }
+  if (signal.aborted) stop();
+  else signal.addEventListener('abort', stop);
+  return stop;
 }
 function saveSettings(patch, msg = tt('set.saved'), {notify, shouldSave = () => true} = {}) {
   const session = currentSettingsSession();
@@ -37402,7 +37598,7 @@ function saveSettings(patch, msg = tt('set.saved'), {notify, shouldSave = () => 
   const task = session.tail.then(async () => {
     if (!db || !uid || session !== currentSettingsSession() || !shouldSave()) return null;
     session.writing = patch;
-    const saved = await write(() => db.doc(`data/users/${uid}/settings`).set(patch, {mergeFields: Object.keys(patch)}), '', notify);
+    const saved = await write(() => db.doc(`data/users/${uid}/settings`).set(patch, {mergeFields: Object.keys(patch)}), '', notify, session);
     session.writing = null;
     if (session !== currentSettingsSession()) return null;
     if (saved) {
@@ -38554,7 +38750,9 @@ window.addEventListener('notes-sync', event => {
 });
 function rerender(delay = 40) {
   clearTimeout(rerenderT);
+  const {signal} = currentSettingsSession();
   rerenderT = setTimeout(() => {
+    if (signal.aborted) return;
     // Снимаем блокировку до восстановления фокуса. Браузер покажет
     // результат после завершения синхронного рендера в этой же задаче.
     if (S.loaded.sections && S.loaded.notes && (S.loaded.settings || !S.uid)) window.NOTES_BOOT?.ready();
@@ -38644,14 +38842,14 @@ async function fbCheck(force) {
   if (!window.NOTES_FEEDBACK_MINE || !S.uid || fbLoading) return;
   if (!force && S.fbAt && Date.now() - S.fbAt < (fbLoadError ? 30000 : 30 * 60e3)) return;
   fbLoading = true; fbLoadError = false; S.fbAt = Date.now(); fbRedraw();
-  const was = S.fb?.unseen || 0, revision = fbRevision, uid = S.uid;
+  const was = S.fb?.unseen || 0, revision = fbRevision, {signal} = currentSettingsSession();
   try {
     const history = await window.NOTES_FEEDBACK_MINE(fbLimit);
-    if (revision !== fbRevision || S.uid !== uid) return;
+    if (revision !== fbRevision || signal.aborted) return;
     S.fb = history; fbDot();
     if (S.fb.unseen > was) toast(S.fb.unseen === 1 ? tt('fb.reply.one') : tt('fb.reply.n', {n: S.fb.unseen}), {label: tt('fb.read'), fn: openFbMine});
-  } catch { fbLoadError = true; }
-  finally { fbLoading = false; fbRedraw(); }
+  } catch { if (!signal.aborted) fbLoadError = true; }
+  finally { if (!signal.aborted) { fbLoading = false; fbRedraw(); } }
 }
 function fbDot() { $('#m-prog')?.classList.toggle('has-dot', !!S.fb?.unseen); }
 function fbHistoryStatus() {
@@ -39078,65 +39276,80 @@ async function boot() {
   if (S.mode !== 'lib') setMode(S.mode); else renderLib();   // reopened on settings/training (BOOT_MODE): "Загружаю…" there until data arrives
 
   libraryScroll.clear(); railScroll.clear();
-  const [db, user] = await Promise.all([window.claude?.use?.('db') ?? null, window.claude?.use?.('user') ?? null]);
+  const opening = currentSettingsSession();
+  let db, user;
+  try { [db, user] = await Promise.all([window.claude?.use?.('db') ?? null, window.claude?.use?.('user') ?? null]); }
+  catch (error) { if (!opening.signal.aborted) throw error; return; }
+  if (opening.signal.aborted) return;
   if (!db) { window.NOTES_BOOT?.fail(); return; }
+  let uid = null;
+  try { if (user) uid = await user.id(); } catch {}
+  if (opening.signal.aborted) return;
   S.db = db;
-  try { S.uid = user ? await user.id() : null; } catch { S.uid = null; }
+  S.uid = uid;
+  const session = currentSettingsSession(), {signal, guard} = session;
+  window.NOTES_WATCH_SYNC?.(signal, guard(invalidateSettingsSession));
   migrateStageFonts(previousNav);
   window.NOTES_BOOT?.screen(window.NOTES_GUEST_DIRECT_NOTE ? 'editor' : 'library');
-  window.NOTES_CARD_MEDIA?.start((id, path) => {
+  window.NOTES_CARD_MEDIA?.start(guard((id, path) => {
     const note = S.notes.get(id) || S.trash.get(id);
     return !!note && (!path || noteCardMedia(note).has(path));
-  });
+  }));
   restoreTrainingFilters();
   restoreTrainingWrites();
   restoreNoteSyncConflicts();
   renderNoteSync();
   renderSessionNotice();
   if (trainingRestore && trainingRestore.uid !== S.uid) clearTraining();
-  try { const cw = user ? await user.can('data.write') : null; if (cw === false) S.canWrite = false; } catch {}
+  let canWrite;
+  try { canWrite = user ? await user.can('data.write') : null; } catch {}
+  if (signal.aborted) return;
+  if (canWrite === false) S.canWrite = false;
   if (!S.canWrite) $('#new-note').hidden = true;
   document.body.classList.toggle('is-guest', guestOn());
   S.guestBusy = !guestOn() && !!window.NOTES_GUEST_DATA; guestCheck();   // на устройстве есть заметки, созданные без входа, — перенести в аккаунт
   fbCheck(true);   // ответы разработчика на свои сообщения (ReteNote)
-  annWatch(); annLoad();
+  annWatch(session); annLoad();
   if (window.NOTES_SHARE?.targets) {
     refreshShareTargets();
     window.addEventListener('notes-share-targets', () => {
       shareTargetsVersion++;
       refreshShareTargets();
-    });
-    window.addEventListener('focus', refreshShareTargets);
-    window.addEventListener('online', refreshShareTargets);
-    document.addEventListener('visibilitychange', refreshShareTargets);
-    setInterval(refreshShareTargets, 60000);
+    }, {signal});
+    window.addEventListener('focus', refreshShareTargets, {signal});
+    window.addEventListener('online', refreshShareTargets, {signal});
+    document.addEventListener('visibilitychange', refreshShareTargets, {signal});
+    const timer = setInterval(guard(refreshShareTargets), 60000);
+    signal.addEventListener('abort', () => clearInterval(timer));
   }
-  brandPro(); loadPlan().finally(() => { S.loaded.trainPlan = true; syncReviewMembership(); payReturn(); restorePaymentOrigin(); if (trainingRestore || S.mode === 'train' || NAV.pending?.reminderView) rerender(); });
+  brandPro(); loadPlan().finally(guard(() => {
+    S.loaded.trainPlan = true; syncReviewMembership(); payReturn(); restorePaymentOrigin();
+    if (trainingRestore || S.mode === 'train' || NAV.pending?.reminderView) rerender();
+  }));
   if (accessApi() && S.uid) {
     refreshReceived();
-    window.addEventListener('focus', refreshReceived);
-    window.addEventListener('online', refreshReceived);
-    window.addEventListener('online', recoverInvitedDrafts);
-    setInterval(refreshReceived, 60000);
+    window.addEventListener('focus', refreshReceived, {signal});
+    window.addEventListener('online', refreshReceived, {signal});
+    window.addEventListener('online', recoverInvitedDrafts, {signal});
+    const timer = setInterval(guard(refreshReceived), 60000);
+    signal.addEventListener('abort', () => clearInterval(timer));
     void recoverInvitedDrafts();
     checkNoteAccessEntry();
   }
-  setTimeout(joinCheck, 600);   // пришёл по приглашению в общий раздел
+  setTimeout(guard(joinCheck), 600);   // пришёл по приглашению в общий раздел
   const sectionsCollection = db.collection('sections');
-  const sectionsOwner = S.uid;
   let stopSections;
-  retrySections = () => {
+  retrySections = guard(() => {
     stopSections?.();
     sectionLoadError = false;
     renderRail();
-    stopSections = sectionsCollection.onSnapshot(readSections, () => {
+    stopSections = watchSession(session, sectionsCollection, readSections, () => {
       sectionLoadError = true;
       if (!S.loaded.sections) window.NOTES_BOOT?.fail();
       renderRail();
     });
-  };
+  });
   function readSections(snap) {
-    if (S.db !== db || S.uid !== sectionsOwner) return;
     for (const root of window.NOTES_SPACES?.revokedRoots?.() || []) revokedSections.set(root, root);
     const sections = new Map(snap.docs.map(d => { const v = d.data(); return [d.id, { id: d.id, title: v.title, order: v.order ?? 0, parent: v.parent, train: v.train, trainExcluded: v.trainExcluded, both: v.both, newLimit: v.newLimit, sort: v.sort, subSort: v.subSort, color: v.color }]; }));
     for (const id of sections.keys()) {
@@ -39176,9 +39389,10 @@ async function boot() {
   const notesCollection = db.collection('notes');
   let notesRetryDelay = 5000, notesRetryTimer = 0, stopNotesWatch;
   function watchNotes() {
+    if (signal.aborted) return;
     clearTimeout(notesRetryTimer); notesRetryTimer = 0;
     stopNotesWatch?.();
-    const stop = stopNotesWatch = notesCollection.onSnapshot(readNotes, () => {
+    const stop = stopNotesWatch = watchSession(session, notesCollection, readNotes, () => {
       SYNC.notesError = true;
       if (!S.loaded.notes) window.NOTES_BOOT?.fail();
       renderNoteSync();
@@ -39254,11 +39468,22 @@ async function boot() {
     renderNoteSync();
     rerender(first ? 0 : 40); autoPurge(); renderSpaceBar(); imgqSoon(300);
   }
-  window.addEventListener('online', () => { if (notesRetryTimer) watchNotes(); });
+  window.addEventListener('online', () => { if (notesRetryTimer) watchNotes(); }, {signal});
+  signal.addEventListener('abort', () => {
+    clearTimeout(notesRetryTimer);
+    clearTimeout(annPoll); clearTimeout(annExpiry); clearTimeout(planExpiryTimer);
+    backupDevices = undefined;
+    S.backupJob = S.backupSchedule = null;
+    annLoading = annChanged = fbLoading = shareTargetsPending = notesRefreshPending = false;
+    for (const button of notesRefreshButtons) button.removeAttribute('aria-disabled');
+    receivedNotes.pending = null;
+    invitedDraftRecoveries.clear();
+    annMarks.clear(); annFailed.clear(); annPending.clear();
+  });
   retryNotesWatch = watchNotes;
   watchNotes();
-  watchTrashBranches(db, S.uid);
-  watchBackup();
+  watchTrashBranches(session);
+  watchBackup(session);
   if (S.uid) {
     const sources = S.insightSources = {};
     const snapshot = (key, snap) => {
@@ -39270,8 +39495,8 @@ async function boot() {
       sources[key] = {error:true, ready:!denied && sources[key]?.ready};
       rerender();
     };
-    const watchProgress = (col, next, error) => window.firebase?.firestore ?
-      col.onSnapshot({includeMetadataChanges:true}, next, error) : col.onSnapshot(next, error);
+    const watchProgress = (col, next, error) => watchSession(session, col, next, error,
+      window.firebase?.firestore ? {includeMetadataChanges:true} : undefined);
     watchProgress(srsCol(), snap => {
       snapshot('cards', snap);
       S.srs = new Map(snap.docs.map(d => [d.id, d.data()]));
@@ -39295,9 +39520,7 @@ async function boot() {
       if (trainingWrites[0]?.log) S.srsLogRaw.set(trainingWrites[0].log.id, trainingWrites[0].log.prior);
       if (!S.loaded.trainingLog) { S.loaded.trainingLog = true; flushTrainingWrites(); }
       rebuildLog(); pruneLog(); if (S.mode === 'train' && !S.train) renderTrain(); }, error => failed('log', error));
-    const settingsUid = S.uid;
-    db.doc(`data/users/${settingsUid}/settings`).onSnapshot(d => {
-      if (S.uid !== settingsUid || S.db !== db) return;
+    watchSession(session, db.doc(`data/users/${uid}/settings`), d => {
       S.loaded.settings = true;
       const directionBefore = S.settings.reviewDirection;
       if (d.exists) {

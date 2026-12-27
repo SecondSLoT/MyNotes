@@ -64,12 +64,25 @@
     }
     loginPending = false; renderLoginState(true);
   }
-  window.NOTES_SIGN_OUT = function () { if (window.NOTES_LOCAL_CLEAR) window.NOTES_LOCAL_CLEAR(); auth.signOut().then(function () { location.reload(); }); };
+  var owner, retireSession, signingOut = false;
+  window.NOTES_SIGN_OUT = function () {
+    signingOut = true;
+    if (window.NOTES_LOCAL_CLEAR) window.NOTES_LOCAL_CLEAR();
+    auth.signOut().then(function () { location.reload(); });
+  };
 
   var resolveUser;
   var userReady = new Promise(function (r) { resolveUser = r; });
   auth.getRedirectResult().catch(function (err) { if (err) { loginResult = tt('login.failed', {why: err.message || err.code}); renderLoginState(); } });
   auth.onAuthStateChanged(function (u) {
+    // userReady принадлежит одному входу. Firebase может сменить пользователя
+    // в другой вкладке, минуя кнопку выхода в этом документе.
+    if (signingOut) return;
+    if (owner && owner !== u?.uid) {
+      retireSession?.();
+      location.reload();
+      return;
+    }
     if (!u) {
       showGate(rejectedEmail ? tt('my.wrong') : 'MyNotes', rejectedEmail ? tt('my.wrong.text', {email: rejectedEmail}) : tt('my.login.text'), true);
       if (rejectedEmail) renderLoginState(true);
@@ -84,53 +97,68 @@
     }
     window.NOTES_USER_EMAIL = u.email || '';
     hideGate();
+    owner = u.uid;
     resolveUser(u);
   });
 
   /* Нет связи с Firestore: заметки — из кэша на устройстве. Firestore сам отдаёт их из кэша (fromCache), пока сервер не ответит;
      коротко — так бывает при каждом открытии, поэтому «Нет связи» — если не ответил за 4 с (или браузер сказал, что сети нет). */
-  userReady.then(function () {
+  window.NOTES_WATCH_SYNC = function (signal, retire) {
+    retireSession = retire;
+    var watch = 0;
     var stale = false, t = 0, cached = false, known = false, serverSnapshotVersion = 0, stop;
     function emit(v, hasSnapshot) {
+      if (signal.aborted) return;
       const confirmed = known || !!hasSnapshot;
       if (v === stale && confirmed === known) return;
       stale = v; known = confirmed;
       window.dispatchEvent(new CustomEvent('notes-sync', {detail:{stale, hasNotesSnapshot:known}}));
     }
     function watchMetadata() {
+      const version = ++watch;
+      const current = () => !signal.aborted && version === watch;
       if (typeof stop === 'function') stop();
       clearTimeout(t);
       try {
         stop = fs.collection('notes').onSnapshot({ includeMetadataChanges: true }, function (s) {
+          if (!current()) return;
           cached = !!(s.metadata && s.metadata.fromCache); clearTimeout(t);
-          if (cached) t = setTimeout(function () { emit(true, s.docs.length > 0); }, 4000);
+          if (cached) t = setTimeout(function () { if (current()) emit(true, s.docs.length > 0); }, 4000);
           else { serverSnapshotVersion++; emit(false, true); }
-        }, function () { emit(true); });
+        }, function () { if (current()) emit(true); });
       } catch (e) { emit(true); }
     }
     window.NOTES_SYNC_REFRESH = async function () {
+      if (signal.aborted) return false;
       const lastConfirmation = serverSnapshotVersion;
       watchMetadata();
+      const version = watch;
       let timeout;
       try {
         const snapshot = await Promise.race([
           fs.collection('notes').get({source:'server'}),
           new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('sync timeout')), 10000); })
         ]);
+        if (signal.aborted || version !== watch) return false;
         if (snapshot.metadata?.fromCache || !navigator.onLine) return serverSnapshotVersion !== lastConfirmation && !stale;
         clearTimeout(t);
         cached = false; serverSnapshotVersion++; emit(false, true);
         return true;
       } catch {
+        if (signal.aborted || version !== watch) return false;
         if (serverSnapshotVersion !== lastConfirmation && !stale && navigator.onLine) return true;
         emit(true);
         return false;
       } finally { clearTimeout(timeout); }
     };
     watchMetadata();
-    window.addEventListener('offline', function () { emit(true); });
-    window.addEventListener('online', function () { if (!cached) emit(false); });
-  });
+    signal.addEventListener('abort', function () {
+      clearTimeout(t);
+      if (typeof stop === 'function') stop();
+    });
+    window.addEventListener('offline', function () { emit(true); }, {signal});
+    window.addEventListener('online', function () { if (!cached) emit(false); }, {signal});
+  };
 
   var userApi = null;
   window.claude = {
