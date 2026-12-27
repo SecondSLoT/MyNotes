@@ -5335,7 +5335,9 @@ body.in-session:has(.practice-deck) .top > #streak { display:none; }
 .exact-correction:focus-visible { outline-offset:-2px; }
 .exact-correction strong { background:var(--good-soft); border-radius:inherit; }
 .exact-correction u { text-underline-offset:3px; text-decoration-thickness:2px; }
-.exact-actions { display:flex; gap:8px; width:min(100%,32rem); margin-inline:auto; }
+.exact-actions { display:grid; grid-template-columns:minmax(0,1fr); width:min(100%,32rem); margin-inline:auto; }
+.exact-action-size, .exact-controls { grid-area:1/1; display:flex; gap:8px; }
+.exact-action-size .btn { box-sizing:border-box; }
 .exact-actions .btn {
   flex:1 1 auto; min-inline-size:0; min-block-size:44px; padding:6px 10px;
   border-radius:var(--rad-pill); background:var(--raised); color:var(--accent); font-weight:550;
@@ -7596,6 +7598,18 @@ html[data-startup] #startup-shell, html[data-startup] #startup-live { visibility
   .practice-exact-deck .practice-prompt .tagrow { margin-block-start:5px; }
   .practice-exact-deck .practice-prompt { flex:0 1 auto; }
   .practice-exact-deck .exact-actions { width:100%; margin-block-start:auto; }
+}
+
+/* При крупном шрифте и открытой клавиатуре оставляем место для прокрутки вопроса. */
+@container session (height < 13rem) {
+  .practice-exact-deck .sbar .btn, .practice-exact-deck .exact-actions .btn { padding-block:0; }
+  .practice-exact-deck .exact-entry input { padding-block:1px; }
+  .practice-exact-deck .practice-sheet:has(.exact-inline):not(:has(.tag-input)) {
+    padding-block:2px; overflow:auto;
+  }
+  .practice-exact-deck .practice-sheet:has(.exact-inline):not(:has(.tag-input)) .practice-prompt {
+    min-block-size:44px;
+  }
 }
 
 
@@ -12408,9 +12422,15 @@ function practiceAnswerField(label, content, {miss = false, status = false} = {}
 // Раздельный вариант для колоды. Кнопки остаются снаружи карточки,
 // связь с формой сохраняет отправку по Enter без второго обработчика.
 function practiceExactActions({retry = false, revealLabel = tt('tr.show.a'), value = ''} = {}) {
+  // Та же пара подписей задаёт высоту ряда и после замены двух кнопок одной.
   return `<div class="exact-actions">
-    <button class="btn primary" type="submit" form="exact-question" id="exact-check" ${value.trim() ? '' : 'disabled'}>${tt('tr.exact.check')}</button>
-    ${retry ? '' : `<button class="btn" type="button" id="reveal">${esc(revealLabel)}</button>`}
+    <div class="exact-action-size" aria-hidden="true" data-practice-space>
+      <span class="btn">${tt('tr.exact.check')}</span><span class="btn">${esc(revealLabel)}</span>
+    </div>
+    <div class="exact-controls">
+      <button class="btn primary" type="submit" form="exact-question" id="exact-check" ${value.trim() ? '' : 'disabled'}>${tt('tr.exact.check')}</button>
+      ${retry ? '' : `<button class="btn" type="button" id="reveal">${esc(revealLabel)}</button>`}
+    </div>
   </div>`;
 }
 
@@ -12438,7 +12458,7 @@ function practiceInlineFeedback(form, actions, result, current = () => form.isCo
     correction.innerHTML = `<span class="visually-hidden">${tt('tr.exact.right')} </span><strong class="exact-expected">${result.diff.expected}</strong>`;
     correction.tabIndex = 0;
     practiceMotion(correction, 'answer');
-    actions.innerHTML = `<button type="button" id="exact-retry" class="btn primary">${tt('tr.exact.retry')}</button>`;
+    actions.querySelector('.exact-controls').innerHTML = `<button type="button" id="exact-retry" class="btn primary">${tt('tr.exact.retry')}</button>`;
     actions.inert = false;
   };
   const animation = practiceMotion(field, 'miss');
@@ -39211,7 +39231,7 @@ async function boot() {
 }
 
 /* ---------- browser history: the phone's back gesture walks back through opened notes ---------- */
-var NAV = { ready: false, popping: false, t: 0, pending: history.state?.nav?.reminderView ? history.state.nav : null, reloadHeading: history.state?.nav?.fragment ? history.state.nav : null, reloadArticle: history.state?.nav?.article ? history.state.nav : null };
+var NAV = { ready: false, popping: false, removingGuard: false, t: 0, pending: history.state?.nav?.reminderView ? history.state.nav : null, reloadHeading: history.state?.nav?.fragment ? history.state.nav : null, reloadArticle: history.state?.nav?.article ? history.state.nav : null };
 const isPhone = () => window.matchMedia('(max-width:760px)').matches;
 function navNow() {
   const visit = S.mode === 'lib' && S.headingVisit;
@@ -39225,13 +39245,13 @@ function navNow() {
 }
 const navKey = st => st ? [st.owner, st.m, st.s, st.m === 'lib' && !st.article ? st.n : '', st.fragment || '', st.tag || '', st.m === 'lib' && st.r ? 1 : 0, st.article ? 'article' : '', st.q || '', st.here || '', st.reminderView || '', st.settings || ''].join('|') : '';
 function histSync() {
-  if (!NAV || !NAV.ready || NAV.popping || clipOriginal) return;
+  if (!NAV || !NAV.ready || NAV.popping || NAV.removingGuard || clipOriginal) return;
   // a microtask, not a timer: the entry must be pushed before the browser paints the new note,
   // otherwise Chrome's back-swipe preview snapshots the new note as the picture of the old entry
   if (NAV.queued) return; NAV.queued = true;
   queueMicrotask(() => {   // still coalesces "open folder + open note" into one step
     NAV.queued = false;
-    if (NAV.popping || STAGE.session || history.state?.pushReminder || history.state?.receivedAccess || closingReminderHistory) return;
+    if (NAV.popping || NAV.removingGuard || STAGE.session || history.state?.pushReminder || history.state?.receivedAccess || closingReminderHistory) return;
     const st = navNow(), cur = history.state?.nav;
     // Удаление снимает класс чтения до возврата в список напоминаний.
     if (st.reminderView === 'note' && !st.n && cur?.reminderView === 'note') return;
@@ -39265,14 +39285,18 @@ function cwSync(open) {
   return !!NAV.cw || !open;
 }
 function guardCheck() {
-  if (!NAV.ready || NAV.popping) return;
+  if (!NAV.ready || NAV.popping || NAV.removingGuard) return;
   const hs = history.state, open = layerOpen();
   if (hs?.practicePicker || closingPracticeHistory || hs?.studyPlan || closeStudyHistory || hs?.pushReminder || closingReminderHistory) return;
   // Переход по истории Chromium может обойти CloseWatcher. Для форм и заготовок
   // шаблонов на первой странице добавляем защитную запись.
   if (cwSync(open) && !hs?.guard && !S.editing?.fromTemplate && !noteSyncDialog.open && !$('#editor-folder-picker[open], #tpl-editor, #tpl-save-note, #action-question[open], #reader-trash-dialog[open], #editor-command-dialog[open], #trash-purge-dialog[open], #trash-restore-dialog[open], #image-quota-dialog[open], #study-plan-dialog[open], #plan-ov[data-pending], .pick-sheet, #img-gh-ov, #prog .settings-sheet[open]')) return;
   if (open && hs?.root) history.pushState({ nav: navNow(), guard: true }, '');
-  else if (!open && hs?.guard) { NAV.popping = true; history.back(); setTimeout(() => { NAV.popping = false; }, 80); }
+  else if (!open && hs?.guard) {
+    // back() асинхронен. До popstate повторный guardCheck не должен отправить второй Back.
+    NAV.removingGuard = true;
+    history.back();
+  }
 }
 ['click', 'keyup', 'touchend'].forEach(ev => document.addEventListener(ev, () => { setTimeout(guardCheck, 0); setTimeout(guardCheck, 350); }, { capture: true, passive: true }));
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (S.loaded?.notes) navStart(); }, { capture: true, passive: true }));
@@ -39320,10 +39344,18 @@ function closeTopLayer(fromHistory = false) {
   return false;
 }
 window.addEventListener('popstate', e => {
+  const removedGuard = NAV.removingGuard;
+  NAV.removingGuard = false;
   if (window.NOTES_NOTE_ACCESS && restoreReceivedHistory(e.state)) return;
   if (NAV.stageAfterGuard) {
     history.replaceState({...e.state, nav: NAV.stageAfterGuard}, '');
     NAV.stageAfterGuard = null;
+    return;
+  }
+  if (removedGuard && e.state?.root) {
+    // Возврат после закрытия кнопкой относится к прошлому окну. Новое оставляем открытым.
+    histSync();
+    guardCheck();
     return;
   }
   if (closingReminderHistory) { closingReminderHistory = false; return; }
@@ -39387,7 +39419,11 @@ window.addEventListener('popstate', e => {
   const stageGuard = STAGE.on && STAGE.session.root && e.state?.root;
   if (closeTopLayer(true)) {
     if (stageGuard && !STAGE.on) history.replaceState({...e.state, nav: here}, '');
-    else history.pushState(e.state?.root && navKey(e.state.nav) === navKey(here) ? { nav: here, guard: true } : { nav: here }, '');
+    else if (e.state?.root && navKey(e.state.nav) === navKey(here)) {
+      // Back уже вернул исходную запись. Защита нужна только оставшимся слоям.
+      if (layerOpen()) history.pushState({ nav: here, guard: true }, '');
+      else cwSync(false);
+    } else history.pushState({ nav: here }, '');
     return;
   }
   const target = e.state?.nav;
