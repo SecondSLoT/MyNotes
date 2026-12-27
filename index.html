@@ -4274,6 +4274,7 @@ button.tag{border:0;background:none;padding:0}
 .doc:has(> .selection-card-bar){min-height:100%}
 .selection-card-bar{position:sticky;top:calc(100% - 12px);z-index:11;height:0;pointer-events:none;display:flex;justify-content:center}
 .selection-card-bar .btn{align-self:flex-end;pointer-events:auto;box-shadow:var(--sh-pop)}
+#selection-card:focus-visible{outline-color:currentColor}
 .doc .eyebrow{font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .doc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .doc .actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
@@ -17451,16 +17452,7 @@ WIDE.addEventListener('change', () => {
   if (!S.q && !S.tag) restoreLibraryScroll();
   if (deskTiles() && !S.secSheet && !panelFolded) $('#rail').scrollTop = railScroll.get(railCtx()) ?? 0;
   if (S.noteId && !S.editing && !S.article && S.mode === 'lib') {
-    // Переход через границу колонок перестраивает панель чтения.
-    // Сохраняем выделенный фрагмент и доступную для него команду.
-    const md = $('#md'), selection = getSelection();
-    const offsets = md && selection?.rangeCount && !selection.isCollapsed && visRangeOffsets(md, selection.getRangeAt(0));
-    const sides = offsets && visRangeSides(selection.getRangeAt(0));
     renderReader();
-    if (offsets && $('#md') && md.textContent === $('#md').textContent) {
-      visSetOffsets($('#md'), offsets, sides);
-      refreshSelectionCard?.();
-    }
   }
   if (recentHelp?.isConnected) recentHelp.focus({preventScroll:true});
 });
@@ -23992,10 +23984,37 @@ function confirmTrainingSection(button, {openCard, active, info, cancel}) {
     if (write.err?.code !== 'limit') create.focus({preventScroll: true});
   };
 }
-function openMaterialCard(note, body, button, restoreSelection, selectionOffsets) {
+// Только в памяти. В черновик карточки не записываем исходный материал и DOM.
+const materialSelection = Symbol('materialSelection');
+function currentMaterial(md) {
+  const source = md?._material;
+  return source?.uid && source.uid === S.uid && source.id === S.noteId &&
+    source.body && source.body === S.notes.get(source.id)?.body && md.isConnected;
+}
+function captureMaterialSelection(md, range) {
+  if (!range || range.collapsed || !currentMaterial(md)) return null;
+  const offsets = visRangeOffsets(md, range);
+  if (!offsets || offsets[0] === offsets[1] || !range.toString().trim()) return null;
+  const selection = getSelection();
+  return {source: md._material, plain: md.textContent, offsets, sides: visRangeSides(range),
+    backward: selection.anchorNode === range.endContainer && selection.anchorOffset === range.endOffset,
+    fragment: range.cloneContents()};
+}
+function restoreMaterialSelection(md, saved) {
+  if (!saved || !currentMaterial(md) || saved.source.uid !== S.uid || saved.source.id !== S.noteId ||
+      saved.source.body !== md._material.body || saved.plain !== md.textContent) return false;
+  const r = visRangeFromOffsets(md, saved.offsets, saved.sides);
+  if (r.collapsed || !saved.fragment.isEqualNode(r.cloneContents())) return false;
+  const selection = getSelection();
+  if (saved.backward) selection.setBaseAndExtent(r.endContainer, r.endOffset, r.startContainer, r.startOffset);
+  else { selection.removeAllRanges(); selection.addRange(r); }
+  refreshSelectionCard?.();
+  return true;
+}
+function openMaterialCard(note, body, button, restoreSelection, selected) {
   const openCard = sections => newNote(false, null, null, {
     body, sections, section: sections.includes(note.section) ? note.section : sections[0],
-    source: {id: note.id, scrollTop: $('#reader').scrollTop, selectionOffsets},
+    source: {id: note.id, scrollTop: $('#reader').scrollTop, [materialSelection]: selected},
   });
   if (unfinishedTemplateDraft()) return;
   const sections = materialCardSections();
@@ -24006,7 +24025,11 @@ function openMaterialCard(note, body, button, restoreSelection, selectionOffsets
     info: tt('tpl.card.section.info', {name: tt('tpl.card.section.name')}), cancel: restoreSelection});
 }
 
-let refreshSelectionCard;
+let refreshSelectionCard, tabToSelectionCard;
+window.addEventListener('keydown', e => {
+  if (e.key === 'Tab' && e.isTrusted && !e.defaultPrevented && !e.altKey && !e.ctrlKey && !e.metaKey)
+    tabToSelectionCard?.(e);
+});
 document.addEventListener('selectionchange', () => refreshSelectionCard?.());
 
 function offerMaterialCard(note) {
@@ -24036,11 +24059,44 @@ function offerMaterialCard(note) {
     const current = selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null;
     if (current && md.contains(current.startContainer) && md.contains(current.endContainer) && current.toString().trim()) {
       range = current.cloneRange();
-    } else if (!pressed && document.activeElement !== button) range = null;
+    } else if (!pressed) range = null;
     button.hidden = !range;
     if (shortcut) shortcut.hidden = !!range;
   }
   refreshSelectionCard = refresh;
+  tabToSelectionCard = e => {
+    const reader = $('#reader'), from = e.target, selection = getSelection();
+    if (from === button || !reader.contains(from) || button.hidden || selection.rangeCount !== 1) return;
+    const saved = captureMaterialSelection(md, selection.getRangeAt(0));
+    if (!saved) return;
+    // WebKit начинает Tab с элемента перед первым выделенным текстовым узлом,
+    // Chromium — с читателя. На один переход обе точки ведут к той же команде.
+    const first = visRangeFromOffsets(md, saved.offsets, [true]).startContainer;
+    let start = first.previousElementSibling;
+    while (start?.lastElementChild) start = start.lastElementChild;
+    start ||= first.parentElement;
+    const order = from === reader && !e.shiftKey && reader.tabIndex === 0 &&
+      md.contains(start) && !start.hasAttribute('tabindex');
+    if (order) {
+      reader.tabIndex = -1;
+      start.tabIndex = 1;
+      button.tabIndex = 2;
+    }
+    const finish = event => {
+      from.removeEventListener('blur', finish);
+      window.removeEventListener('keyup', finish, true);
+      if (order) {
+        reader.tabIndex = 0;
+        start.removeAttribute('tabindex');
+        button.removeAttribute('tabindex');
+      }
+      // WebKit снимает диапазон ещё до blur. Только прямой переход к команде
+      // разрешает вернуть его, пока тот же фрагмент принадлежит той же заметке.
+      if (!e.defaultPrevented && event.relatedTarget === button && selection.isCollapsed) restoreMaterialSelection(md, saved);
+    };
+    from.addEventListener('blur', finish);
+    window.addEventListener('keyup', finish, true);
+  };
   // На телефоне тап по кнопке может сбросить системное выделение до click.
   button.onpointerdown = e => {
     if (e.button !== 0) return;
@@ -24056,29 +24112,32 @@ function offerMaterialCard(note) {
   button.onpointerleave = e => { if (e.pointerType === 'mouse') release(); };
   button.onblur = refresh;
   button.onclick = () => {
+    if (!pressed) refresh();
     const selected = range;
     release();
-    if (!selected) return;
+    const saved = captureMaterialSelection(md, selected);
+    if (!saved) return;
     const fragment = selected.cloneContents();
     fragment.querySelectorAll('button, img').forEach(el => el.remove());
     const answer = htmlToMd(fragment);
     if (!answer) return;
     openMaterialCard(note, answer, button, () => {
-      if (!button.isConnected) return;
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.addRange(selected);
-      refresh();
-    }, visRangeOffsets(md, selected));
+      if (button.isConnected) restoreMaterialSelection(md, saved);
+    }, saved);
   };
+}
+// Возврат фокуса после замены DOM в WebKit тоже может снять только что
+// восстановленное выделение. Проверяем его в рамках того же перехода.
+function focusMaterialCommand(button, md, saved) {
+  button.focus({preventScroll: true});
+  if (document.activeElement === button && getSelection().isCollapsed) restoreMaterialSelection(md, saved);
 }
 function restoreMaterial(source) {
   $('#reader').scrollTop = source.scrollTop;
   const md = $('#md');
-  if (md && source.selectionOffsets) visSetOffsets(md, source.selectionOffsets);
-  refreshSelectionCard?.();
+  restoreMaterialSelection(md, source[materialSelection]);
   const button = $('#selection-card:not([hidden])') || $('#reader .doc > .btn');
-  if (button) button.focus({preventScroll: true}); else focusReadingPoint();
+  if (button) focusMaterialCommand(button, md, source[materialSelection]); else focusReadingPoint();
 }
 let readerListPosition;
 function moveReader(step) {
@@ -24166,7 +24225,7 @@ function focusListNote(id, index) {
 }
 function renderReader(scrollTop) {
   $('#img-grip')?._watch?.disconnect();
-  refreshSelectionCard = null;
+  refreshSelectionCard = tabToSelectionCard = null;
   $('#ed')?._format?.destroy();
   $('#editor-folder-picker[open]')?.close();
   if (colorPop?.editorTrigger) closeColorPop();
@@ -24215,9 +24274,20 @@ function renderReader(scrollTop) {
   }
   // В узком WebKit :focus может не увидеть совпадение, хотя оно остаётся activeElement.
   const active = document.activeElement;
+  // Снимок данных заменяет шапку. Возвращаем фокус только тому же переходу.
+  const linkBackFocused = !scrollTop && box.dataset.readingNote === n.id && box.contains(active) &&
+    active.id === 'link-back' && active.dataset.returnNote === S.linkBack;
   const pinFocused = active?.id === 'pin' && box.contains(active) && box.dataset.readingNote === n.id;
   const focused = active?.hasAttribute('data-reading-focus') && box.contains(active) ? active : null;
   const previousBody = box.querySelector('#md');
+  // Снимок данных и смена ширины заменяют #md. Берём только живое выделение
+  // перед заменой, пока читатель не перешёл к другому действию.
+  const selection = getSelection();
+  const cardFocused = active === box.querySelector('#selection-card');
+  const readingText = focused && previousBody?.contains(focused);
+  const savedSelection = !scrollTop && !S.readAnchor && selection?.rangeCount === 1 &&
+    (active === reader || active === document.body || readingText || cardFocused) &&
+    captureMaterialSelection(previousBody, selection.getRangeAt(0));
   const focusedBacklink = box.dataset.readingNote === n.id && box.contains(active) &&
     active.matches('.backlinks button[data-bl]') ? active.dataset.bl : null;
   const focusedLink = box.dataset.readingNote === n.id && previousBody?.contains(active) &&
@@ -24290,8 +24360,9 @@ function renderReader(scrollTop) {
   const first = (() => { const md = $('#md'); enhance(md, null); if (terms) { markTerms(md, terms); markTerms(box.querySelector('h1'), terms); } return md.querySelector('mark'); })();
   addHeadingButtons($('#md'), n);
   addHeadingFolds($('#md'), JSON.stringify([S.uid, n.id]));
-  offerMaterialCard(n);
   const md = $('#md'), anchor = A?.matchAnchor;
+  md._material = {uid: S.uid, id: n.id, body: n.body};
+  offerMaterialCard(n);
   const match = anchor?.blocks
     ? { ...anchor, block: matchBlockAfterEdit(anchor, readerBlockTexts(md)) }
     : anchor;
@@ -24306,7 +24377,11 @@ function renderReader(scrollTop) {
     const title = box.querySelector('#ed-title');
     if (title) { title.focus({preventScroll:true}); title.select(); }
   };
-  $('#link-back') && ($('#link-back').onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); });
+  const linkBack = box.querySelector('#link-back');
+  if (linkBack) {
+    linkBack.dataset.returnNote = S.linkBack;
+    linkBack.onclick = () => { if (S.headingVisit) return backFromHeading(); openNote(S.linkBack); };
+  }
   { const bl = backlinks(n.id); if (bl.length) { const d = document.createElement('div'); d.className = 'backlinks action-list'; d.innerHTML = `<h4>${tt('reader.backlinks', { n: bl.length })}</h4>` + bl.map(x => `<button class="action-row" type="button" data-bl="${esc(x.id)}"><span>${esc(x.title)} <small>${esc(secPath(x.section))}</small></span></button>`).join(''); $('#md').after(d); d.onclick = e => { const b = e.target.closest('[data-bl]'); if (b) followNoteLink(b.dataset.bl, n.id, undefined, b); }; } }
   wireChecklist(md, n);
   if (A?.noteTitle) {
@@ -24338,6 +24413,7 @@ function renderReader(scrollTop) {
       if (A.focus) focusReadingPoint(selected || el);
     } else if (A.focus) focusReadingPoint();
   } else if (first) { revealFoldedContent(first); scrollWithin($('#reader'), first); } else if (scrollTop) $('#reader').scrollTop = 0;
+  if (linkBackFocused && document.activeElement === document.body) linkBack?.focus({preventScroll: true});
   if (focusedBacklink) box.querySelector(`.backlinks [data-bl="${CSS.escape(focusedBacklink)}"]`)?.focus({preventScroll: true});
   if (focusedLink) {
     const link = $('#md').querySelectorAll('a')[linkIndex];
@@ -24388,6 +24464,13 @@ function renderReader(scrollTop) {
   $('#relearn') && ($('#relearn').onclick = () => relearn([n.id]));
   $('#drill') && ($('#drill').onclick = () => startNoteTraining(n, $('#drill')));
   restoreTagEdit();
+  if (savedSelection && selection.isCollapsed && (document.activeElement === active ||
+      (readingText && md.contains(document.activeElement) && document.activeElement.hasAttribute('data-reading-focus')) ||
+      (cardFocused && document.activeElement === document.body))) {
+    const restored = restoreMaterialSelection(md, savedSelection);
+    const command = restored && cardFocused && $('#selection-card:not([hidden])');
+    if (command) focusMaterialCommand(command, md, savedSelection);
+  }
 }
 
 /* swipe between notes on phones */
