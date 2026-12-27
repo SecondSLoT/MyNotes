@@ -28593,6 +28593,12 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   emojiButton.setAttribute('aria-haspopup', 'dialog');
   emojiButton.setAttribute('aria-expanded', 'false');
   let tableCell = null;
+  // Курсор мог перейти в новую ячейку до selectionchange и перерисовки панели.
+  // Запоминаем её до ухода фокуса и уточняем при открытии меню, пока выделение доступно.
+  const rememberTableCell = () => {
+    if (E.pane === 'vis' && vis?.contains(getSelection().anchorNode)) tableCell = closestIn(vis, 'td, th');
+  };
+  vis?.addEventListener('blur', rememberTableCell);
   const pdfInput = box.querySelector('#ed-pdf');
   let filePosition;
   if (pdfInput) {
@@ -28687,7 +28693,8 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
       return;
     }
     if (b.dataset.md === 'table') {
-      if (E.pane === 'vis' && tableCell?.isConnected) openTblPop(b, vis, tableCell, e.detail === 0);
+      rememberTableCell();
+      if (E.pane === 'vis' && vis?.contains(tableCell)) openTblPop(b, vis, tableCell, e.detail === 0);
       else openTablePicker(b, E.pane === 'vis' ? vis : ta, e.detail === 0);
       return;
     }
