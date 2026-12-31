@@ -38716,7 +38716,23 @@ function lessonOwner(item,signal){
   busy=true;void refreshOwner().then(()=>{if(current()){busy=false;draw();}},e=>{if(current()){busy=false;failure=e.message;draw();}});draw();return root;
 }
 let lessonVisit='',lessonDismissed=null,activeLesson=null;
-function finishLessonDismissal(){const d=lessonDismissed;lessonDismissed=null;if(d?.uid===S.uid&&location.hash===d.hash)history.replaceState(history.state,'',location.pathname+location.search+(activeLesson?.hash||''));}
+function finishLessonDismissal(removingGuard, state) {
+  const dismissed = lessonDismissed;
+  if (!dismissed) return false;
+  lessonDismissed = null;
+  if (dismissed.uid !== S.uid || (!removingGuard && dismissed.next === undefined)) return false;
+
+  // Новый #lesson сам вызывает popstate. Он может опередить возврат к root
+  // после закрытия старого окна. Не блокируем навигацию, пока ждём эту запись.
+  if (!state && /^#lesson=[a-zA-Z0-9]{32}$/.test(location.hash)) {
+    lessonDismissed = {...dismissed, next: location.hash};
+    return false;
+  }
+  if (!state?.root || location.hash !== dismissed.hash) return false;
+  const next = dismissed.next ?? activeLesson?.hash ?? '';
+  history.replaceState(history.state, '', location.pathname + location.search + next);
+  return true;
+}
 window.addEventListener('hashchange',()=>{if(!/^#lesson=[a-zA-Z0-9]{32}$/.test(location.hash))lessonVisit='';if(window.NOTES_LESSON&&S.uid&&S.loaded.notes&&S.loaded.sections&&S.loaded.settings)maybeOpenLesson();});
 function maybeOpenLesson(){if(S.guestBusy)return;const m=/^#lesson=([a-zA-Z0-9]{32})$/.exec(location.hash);if(!m||activeLesson?.hash===location.hash||lessonDismissed?.uid===S.uid&&lessonDismissed.hash===location.hash&&(history.state?.guard||history.state?.root)||lessonVisit===S.uid+'\n'+m[1])return;lessonVisit=S.uid+'\n'+m[1];void openLesson(m[1]);}
 async function openLesson(token){
@@ -38726,7 +38742,21 @@ async function openLesson(token){
   const ov=document.createElement('div');ov.className='help-overlay library-ui';ov.id='lesson-ov';ov.innerHTML='<div class="help-sheet share-sheet choice-sheet" role="dialog" aria-modal="true" aria-labelledby="lesson-title"><header class="flow-head"><h2 id="lesson-title" class="flow-title">'+tt('lesson.title')+'</h2>'+flowButton('close','data-lesson-close')+'</header><div data-lesson-content></div></div>';document.body.append(ov);const root=ov.querySelector('[data-lesson-content]');let cleanup=null,busy=false;
   const visit={hash:'#lesson='+token,opener,dispose:()=>{busy=false;close(false);}};activeLesson=visit;
   const current=()=>!controller.signal.aborted&&session===settingsSession&&S.uid===uid;
-  function close(focus=true){if(busy)return;if(history.state?.guard&&location.hash==='#lesson='+token)lessonDismissed={uid,hash:location.hash};controller.abort();cleanup?.();ov.remove();if(activeLesson===visit)activeLesson=null;if(lessonVisit===uid+'\n'+token)lessonVisit='';if(location.hash==='#lesson='+token)history.replaceState(history.state,'',location.pathname+location.search);if(focus){const usable=e=>e&&e!==document.body&&e.isConnected&&e.getClientRects().length&&!e.disabled&&!e.closest('[inert],[aria-hidden=true]');(usable(opener)?opener:[...document.querySelectorAll('#reader #back,#q,#search-btn,#m-lib')].find(usable))?.focus({preventScroll:true});}}
+  function close(focus=true){
+    if(busy)return;
+    if(location.hash===visit.hash){
+      if(history.state?.guard)lessonDismissed={uid,hash:visit.hash};
+      else if(lessonDismissed?.next===visit.hash)lessonDismissed.next='';
+    }
+    controller.abort();cleanup?.();ov.remove();
+    if(activeLesson===visit)activeLesson=null;
+    if(lessonVisit===uid+'\n'+token)lessonVisit='';
+    if(location.hash===visit.hash)history.replaceState(history.state,'',location.pathname+location.search);
+    if(focus){
+      const usable=e=>e&&e!==document.body&&e.isConnected&&e.getClientRects().length&&!e.disabled&&!e.closest('[inert],[aria-hidden=true]');
+      (usable(opener)?opener:[...document.querySelectorAll('#reader #back,#q,#search-btn,#m-lib')].find(usable))?.focus({preventScroll:true});
+    }
+  }
   function focusContent(){if(current()&&(document.activeElement===document.body||ov.contains(document.activeElement)))(root.querySelector('h3')||root.querySelector('button:enabled')||ov.querySelector('[data-lesson-close]'))?.focus({preventScroll:true});}
   ov.querySelector('[data-lesson-close]').onclick=()=>close();
   // Enter the new modal immediately, including a direct replacement from a live reader/search.
@@ -45054,14 +45084,15 @@ function closeTopLayer(fromHistory = false) {
 window.addEventListener('popstate', e => {
   const removedGuard = NAV.removingGuard;
   NAV.removingGuard = false;
-  if(removedGuard){finishPersonalCopyDismissal();finishLessonDismissal();}
+  if (removedGuard) finishPersonalCopyDismissal();
+  const returnedLesson = finishLessonDismissal(removedGuard, e.state);
   if (window.NOTES_NOTE_ACCESS && restoreReceivedHistory(e.state, removedGuard)) return;
   if (NAV.stageAfterGuard) {
     history.replaceState({...e.state, nav: NAV.stageAfterGuard}, '');
     NAV.stageAfterGuard = null;
     return;
   }
-  if (removedGuard && e.state?.root) {
+  if ((removedGuard || returnedLesson) && e.state?.root) {
     // Возврат после закрытия кнопкой относится к прошлому окну. Новое оставляем открытым.
     histSync();
     guardCheck();
