@@ -4308,6 +4308,47 @@ window.STR = {
   'lp.air.meta.study.title': 'Карточки из заметок и интервальные повторения | ReteNote',
   'lp.air.meta.study': 'Создавай карточки из конспектов и повторяй материал по расписанию. Попробуй учебный пример без входа.',
 
+'adm.tf.typed': 'Точный ввод',
+'adm.tf.self': 'Самооценка',
+'adm.tf.title': 'Форматы тренировки',
+'adm.tf.intro': 'Карточка даёт одну оценку, текст с пропусками — по одной за каждый пропуск. Считаем только завершённые задания',
+'adm.tf.forward': 'Прямые карточки',
+'adm.tf.reverse': 'Обратные карточки',
+'adm.tf.gap': 'Тексты с пропусками',
+'adm.tf.forward.help': 'Вопрос на лицевой стороне. Одна карточка даёт одну оценку',
+'adm.tf.reverse.help': 'Сначала показываем ответ, нужно вспомнить вопрос. Каждая сторона — отдельное задание',
+'adm.tf.gap.help': 'Один текст даёт одно задание. Каждый исходно выбранный пропуск даёт отдельную первую оценку',
+'adm.tf.place': 'Где проходили',
+'adm.tf.period': 'Период',
+'adm.tf.own': 'Личная тренировка',
+'adm.tf.link': 'По ссылке',
+'adm.tf.days': '{n} дней',
+'adm.tf.range': '{a} – {b} · МСК / Раньше · {c} – {d}',
+'adm.tf.covered': 'Оба окна: {n} из {n} дней учёта',
+'adm.tf.partial': 'Известно {n} из {total} дней, раньше — {old} из {total}. Показана известная часть без сравнения. Пробелы сейчас: {a}. Раньше: {b}',
+'adm.tf.empty': 'Нет данных за выбранный период. Итоги появятся после первого полного дня учёта',
+'adm.tf.tasks': 'Пройдено заданий',
+'adm.tf.grades': 'Оценки',
+'adm.tf.ratio': 'Доля точного ввода',
+'adm.tf.was': 'Было {n}',
+'adm.tf.known': 'За известные дни',
+'adm.tf.contribution': 'Изменение числа оценок: прямые карточки {a}, обратные {b}, пропуски {c}. Это изменение состава учтённых заданий, не вывод о предпочтениях или удобстве ввода',
+'adm.tf.byformat': 'Задания по форматам',
+'adm.tf.legend': 'За период / Раньше · единая шкала числа заданий',
+'adm.tf.methods': 'Как отвечали',
+'adm.tf.method.values': 'Оценки · {grades} / Точный ввод · {typed} / Самооценка · {self}',
+'adm.tf.selected': 'За период',
+'adm.tf.previous': 'Раньше',
+'adm.tf.caution': 'Точный ввод учитываем при проверке, даже если человек ошибся. Доля не показывает правильность или предпочтения',
+'adm.tf.back': 'Назад',
+'adm.tf.day': 'Задания · {tasks} / Точный ввод · {typed} / Самооценка · {self}',
+'adm.tf.unknown': '— нет данных',
+'adm.tf.return': 'Вернуться к форматам',
+'adm.tf.row': 'Оценки · {grades} / Задания раньше · {old}',
+'adm.tf.how': 'Как считаем',
+'adm.tf.how.text': 'Учитываем первые способы оценки только после завершения всего исходно выбранного задания. Показ ответа и пропуск без оценки не завершают текст. Повтор внутри попытки не добавляет оценок. День получения — по Москве. Старые версии и недошедшие сигналы могут занижать числа. Здесь нет сведений о правильности, людях или числе уникальных заметок',
+'adm.tf.own.help': 'Личная тренировка включает расписание, план и свободные занятия с записью. Режим «Без записи», демонстрация и MyNotes исключены',
+'adm.tf.link.help': 'Здесь задания внутри занятия по ссылке. В «Материалах по ссылке» — прохождения целиком. Предпросмотр автора исключён',
 };
 
 window.STR_VARS = window.STR_VARS || {};
@@ -38978,6 +39019,22 @@ if(typeof window!=='undefined')window.NOTES_SHARING_REPORT={
  async send(payload){if(!this.enabled())return false;const {mode,source,counts}=payload||{};if(!['account','guest'].includes(mode)||!sharingInsights.valid(source,counts)||mode==='account'&&source!=='practice')return false;try{return (await fetch('/api/retenote/sharing-signal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,source,counts:{...counts}}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true})).ok;}catch(_){return false;}}
 };
 
+/* TRAINING REPORT FLAG */
+// RN088: чистые расчёты и локальные первые способы; наружу только три суммы.
+const trainingFormatInsights=(()=>{
+ const formats=['forward','reverse','gap'],places=['own','link'],day=t=>new Date(t+108e5).toISOString().slice(0,10),shift=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+ const valid=(f,c)=>formats.includes(f)&&c&&Object.keys(c).length===3&&['tasks','typed','self'].every(k=>Number.isSafeInteger(c[k])&&c[k]>=0)&&c.typed+c.self>=c.tasks&&(f==='gap'||c.typed+c.self===c.tasks);
+ function create(groups){return {groups:groups.map(g=>({format:g.format,keys:[...new Set(g.keys)],first:{},sent:false}))};}
+ function answer(state,key,method){if(!state||!['typed','self'].includes(method))return;for(const g of state.groups)if(g.keys.includes(key)&&!g.first[key])g.first[key]=method;}
+ async function flush(state,persist,send,active=()=>true){if(!state)return;for(const [index,g] of state.groups.entries()){if(!active()||g.sent||!g.keys.length||!g.keys.every(k=>g.first[k]))continue;g.sent=true;let ok=false;try{ok=await persist(g,index)===true;}catch(_){}if(!ok)continue;const typed=g.keys.filter(k=>g.first[k]==='typed').length;try{await send({format:g.format,counts:{tasks:1,typed,self:g.keys.length-typed}});}catch(_){} }}
+ function windowOf(data,n,place,offset){let from=shift(data.today,-n*(offset+1)),to=shift(data.today,-n*offset-1),coverage=0;const rows=[];for(let i=0;i<n;i++){const d=shift(from,i),cells=formats.map(f=>(data.days||[]).find(p=>p.day===d&&p.place===place&&p.format===f));const usable=cells.every((c,j)=>c&&valid(formats[j],c.counts)),complete=usable&&cells.every(c=>c.complete===1);if(complete)coverage++;rows.push({day:d,complete,values:formats.map((f,j)=>usable&&(complete||Object.values(cells[j].counts).some(v=>v>0))?cells[j].counts:null)});}
+ const values=formats.map((f,j)=>{let v=rows.map(p=>p.values[j]).filter(Boolean);if(!v.length)return null;return Object.fromEntries(['tasks','typed','self'].map(k=>[k,v.reduce((a,c)=>a+c[k],0)]));});const total=values.every(Boolean)?Object.fromEntries(['tasks','typed','self'].map(k=>[k,values.reduce((a,v)=>a+v[k],0)])):null;return{from,to,rows,values,total,coverage};}
+ function compare(data,n=7,place='own'){if(![7,30].includes(n)||!places.includes(place))throw Error('Unsupported window');const a=windowOf(data,n,place,0),b=windowOf(data,n,place,1);return{a,b,full:a.coverage===n&&b.coverage===n};}
+ return{formats,places,valid,create,answer,flush,day,shift,windowOf,compare};
+})();
+if(typeof module!=='undefined')module.exports=trainingFormatInsights;
+if(typeof window!=='undefined')window.NOTES_TRAINING_REPORT={enabled:()=>window.NOTES_FLAVOR==='public'&&window.NOTES_TRAINING_REPORT_ENABLED===true,async send(place,payload){if(!this.enabled()||!trainingFormatInsights.places.includes(place)||!trainingFormatInsights.valid(payload.format,payload.counts))return false;try{return(await fetch('/api/retenote/training-signal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({place,format:payload.format,counts:payload.counts}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true})).ok;}catch(_){return false;}}};
+
 // RN-040: the UI kit owns presentation; this module owns snapshots and local attempts.
 // Shared by PocketBase and the local guest transaction. Offsets come from
 // the Markdown lexer so code blocks and literal braces survive materialization.
@@ -39300,6 +39357,9 @@ function mountLesson(root,snapshot,options={}){
   const {token,signal,preview=false}=options,api=window.NOTES_LESSON,uid=S.uid,session=currentSettingsSession();let live=true,state=options.stored||{},busy=false,screen='question',repeat=false,queue=snapshot.cards.map(c=>c.id),position=0,shown=false,input='',result=null,picked=new Set(),saved=new Map(),urls=new Map(),blobs=new Map(),failure='',returnFocus=null,compareCard=null,compareMine=null,personalImages=new Map(),versionState='',versionTarget=null,workSequence=0,pickerOpening=false;
   let latestSnapshot=snapshot;
   let attempt=state.attempt&&state.attempt.version===snapshot.version?state.attempt:{version:snapshot.version,index:0,answers:{},shown:false,input:'',finished:false,reportEligible:!preview&&!!window.NOTES_SHARING_REPORT?.enabled()};position=attempt.index||0;shown=!!attempt.shown;input=attempt.input||'';result=attempt.result||null;if(attempt.finished)screen='results';if(state.replay&&state.replay.version===snapshot.version){repeat=true;queue=state.replay.queue;position=state.replay.index;shown=state.replay.shown;input=state.replay.input;result=state.replay.result;screen='question';}
+  function initFormatReport(){if(!preview&&!attempt.formatReport&&attempt.index===0&&!Object.keys(attempt.answers||{}).length&&window.NOTES_TRAINING_REPORT?.enabled()){
+    const groups=[];for(const c of snapshot.cards){const format=c.gap?'gap':c.direction==='reverse'?'reverse':'forward',key=c.gap?(c.group||c.id):c.id;let g=groups.find(g=>g.key===key);if(!g){g={key,format,keys:[]};groups.push(g);}g.keys.push(c.id);}attempt.formatReport=trainingFormatInsights.create(groups);
+  }}initFormatReport();
   const current=()=>live&&!signal?.aborted&&uid===S.uid&&session===settingsSession;
   let accessTimer,checkingAccess=false;
   function armAccess(){clearTimeout(accessTimer);if(preview||!snapshot.expiresAt)return;const end=Date.parse(snapshot.expiresAt),left=end-Date.now();if(!Number.isFinite(end))return;accessTimer=setTimeout(()=>{if(!current())return;if(end<=Date.now())options.onAccessError?.({status:410});else armAccess();},Math.max(0,Math.min(left,2147483647)));}
@@ -39378,7 +39438,10 @@ function mountLesson(root,snapshot,options={}){
     const mode=guestOn()?'guest':'account',run=attempt,version=attempt.version;
     reportQueue=reportQueue.then(async()=>{if(!current()||attempt!==run)return;await persist();if(!current()||attempt!==run)return;const markStarted=key==='early'&&!run.reported?.started,counts={[key]:1,...(markStarted?{started:1}:{})};return sharingInsights.claim(run,key,mode,'practice',counts,(_next,slot)=>api.claimReport(token,slot,version,markStarted),p=>window.NOTES_SHARING_REPORT.send(p),window.NOTES_SHARING_REPORT.enabled());}).catch(()=>{});
   }
-  function record(value){if(!repeat)reportPractice('started');const c=card();if(!repeat&&!attempt.answers[c.id])attempt.answers[c.id]=value;}
+  function record(value){if(!repeat&&attempt.formatReport&&!attempt.answers[card().id]&&(value.grade||value.exact)){
+    const run=attempt;trainingFormatInsights.answer(run.formatReport,card().id,value.exact?'typed':'self');
+    reportQueue=reportQueue.then(()=>trainingFormatInsights.flush(run.formatReport,async(_g,index)=>{if(!current()||attempt!==run)return false;await persist();return api.claimReport(token,'format-'+index,run.version);},p=>window.NOTES_TRAINING_REPORT.send('link',p),()=>current()&&attempt===run)).catch(()=>{});
+  }if(!repeat)reportPractice('started');const c=card();if(!repeat&&!attempt.answers[c.id])attempt.answers[c.id]=value;}
   function next(afterTyping=false){
     if(!current()||busy)return;
     const follow=root.contains(document.activeElement)||document.activeElement===document.body;
@@ -39481,7 +39544,7 @@ function mountLesson(root,snapshot,options={}){
       if(fresh.version!==target){latestSnapshot=fresh;versionState='';failure=tt('lesson.versionAgain');return;}
       const nextAttempt={version:target,index:0,answers:{},shown:false,input:'',finished:false,reportEligible:!!window.NOTES_SHARING_REPORT?.enabled()},nextState={...state,attempt:nextAttempt,replay:null};
       await api.meta(token,nextState);if(!current())return;
-      state=nextState;attempt=nextAttempt;snapshot=fresh;latestSnapshot=fresh;queue=fresh.cards.map(c=>c.id);position=0;missed=false;repeat=false;shown=false;input='';result=null;screen='question';versionState='';failure='';
+      state=nextState;attempt=nextAttempt;snapshot=fresh;initFormatReport();latestSnapshot=fresh;queue=fresh.cards.map(c=>c.id);position=0;missed=false;repeat=false;shown=false;input='';result=null;screen='question';versionState='';failure='';
       urls.forEach(map=>map.forEach(URL.revokeObjectURL));urls=new Map();blobs=new Map();root.closest('[role=dialog]')?.querySelector('h2')?.replaceChildren(document.createTextNode(fresh.title||tt('lesson.title')));
     }catch(e){if(current()){if(e.status===404){screen='revoked';versionState='';failure='';}else {versionState='error';failure=tt('lesson.versionError');}}}
     finally{if(current()){busy=false;options.onBusy?.(false);draw();focus(versionState==='error'?'[data-lesson=version-retry]':'h3');}}
@@ -41613,7 +41676,7 @@ async function createTrainingExample() {
     S.sections.set(section, {...data, id: section, ...ready});
     for (const note of notes) if (!S.notes.has(note.id)) S.notes.set(note.id, note);
     if (operation.start && S.mode === 'train' && !S.train) {
-      startSession(cards.map(([id]) => id).filter(id => S.notes.get(id)?.section === section), 'free', tt('onb.demo'));
+      startSession(cards.map(([id]) => id).filter(id => S.notes.get(id)?.section === section), 'free', tt('onb.demo'), undefined, false, null, false);
     }
   } finally {
     if (S.creatingTrainingExample === operation) S.creatingTrainingExample = null;
@@ -42383,11 +42446,14 @@ function practicePass(T, id) {
   return T.queue.slice(0,T.initialSize).filter(key=>baseId(key)===baseId(id) && key.includes('~c') &&
     (key===id || T.results.has(key) || sessionCardAvailable(T,key)));
 }
-function startSession(ids, kind, label, insightsReturn, noRecord = false, section = null) {
+function startSession(ids, kind, label, insightsReturn, noRecord = false, section = null, report = true) {
   if (!ids.length || !trainingCurrent()) return;
   clearTimeout(S.train?.exactAdvance);
   trainingRestore = null; S.studyNotice = '';
   S.train = { run:crypto.randomUUID(), noRecord, section, ...(kind === 'study' ? { studyDate: today() } : {}), insightsReturn, queue: groupPracticeGaps(ids), initialSize:ids.length, i: 0, kind, label, shown: false, results: new Map(), exactMisses: new Set(), done: false, total: ids.length };
+  if(report&&!noRecord&&S.canWrite&&window.NOTES_TRAINING_REPORT?.enabled()){
+    const groups=[];for(const id of ids){const format=id.includes('~c')?'gap':isReverse(id)?'reverse':'forward',key=format==='gap'?baseId(id):id;let group=groups.find(g=>g.key===key);if(!group){group={key,format,keys:[]};groups.push(group);}group.keys.push(id);}S.train.formatReport=trainingFormatInsights.create(groups);
+  }
   setMode('train'); focusTraining();
 }
 // карточку «на сегодня» уже оценили на другом устройстве, пока шла эта сессия (срок ушёл за сегодня, а мы её ещё не отвечали) — повторно не спрашиваем
@@ -43114,6 +43180,10 @@ function advanceTrainingCard(T, grade) {
   else practiceMotion($('#train .practice-deck .practice-sheet'), 'next', grade);
 }
 function recordSessionGrade(T, id, g) {
+  if(T.formatReport&&!T.results.has(id)){
+    trainingFormatInsights.answer(T.formatReport,id,T.exactResult?'typed':'self');
+    void trainingFormatInsights.flush(T.formatReport,async()=>{if(S.train!==T||!trainingCurrent())return false;saveTraining();const saved=readTraining(trainingSessionKey);return JSON.stringify(saved?.state?.formatReport)===JSON.stringify(T.formatReport);},p=>window.NOTES_TRAINING_REPORT.send('own',p),()=>S.train===T&&trainingCurrent());
+  }
   T.results.set(id, T.results.has(id) ? Math.min(T.results.get(id), g) : g);
   if (g === 1) T.queue.push(id);
   if (T.noRecord || !S.canWrite) return;
@@ -43207,7 +43277,7 @@ function renderSummary(root) {
   if (again) again.onclick = () => {
     if (S.train !== T || !trainingCurrent()) return;
     const ids = trainingRetryIds(T.results);
-    if (ids.length) startSession(shuffle(ids), 'free', tt('tr.s.mistakes'), T.insightsReturn, T.noRecord, T.section);
+    if (ids.length) startSession(shuffle(ids), 'free', tt('tr.s.mistakes'), T.insightsReturn, T.noRecord, T.section, false);
     else {
       renderSummary(root);
       root.querySelector('#done').focus({preventScroll: true});
