@@ -2840,6 +2840,30 @@ window.STR = {
   'note.access.edit': 'Править',
   'note.access.readonly': 'Только чтение',
   'note.access.more': 'Показать ещё',
+  'note.direct.people': 'С кем уже делились',
+  'note.direct.unnamed': 'Без имени',
+  'note.direct.context': 'Под именем — прежняя общая заметка',
+  'note.direct.first': 'Отправь ссылку тому, кого хочешь пригласить. После принятия здесь появится имя участника',
+  'note.direct.ambiguous': 'Имена и заметки совпадают. Отправь нужному человеку ссылку лично',
+  'note.direct.role': 'Роль — {role}',
+  'note.direct.member': 'Уже участвует · {role}',
+  'note.direct.pending': 'Ждём ответа · {role}',
+  'note.direct.send': 'Пригласить',
+  'note.direct.sent': 'Приглашение отправлено',
+  'note.direct.failed': 'Не удалось отправить приглашение. Попробуй ещё раз',
+  'note.direct.count.one': '{n} приглашение',
+  'note.direct.count.few': '{n} приглашения',
+  'note.direct.count.many': '{n} приглашений',
+  'note.direct.invitations': 'Приглашения',
+  'note.direct.inspect': 'Посмотреть приглашение',
+  'note.direct.decline': 'Отклонить',
+  'note.direct.revoked': 'Владелец отозвал приглашение',
+  'note.direct.expired': 'Срок приглашения истёк',
+  'note.direct.ask': 'Попроси новое приглашение',
+  'note.direct.accepted': 'Приглашение принято',
+  'note.direct.declined': 'Приглашение отклонено',
+  'note.direct.push.title': 'Новое приглашение',
+  'note.direct.push.body': 'Тебя пригласили в заметку. Открой, чтобы ответить',
   'note.access.collection': 'Со мной поделились',
   'note.access.notes': 'Заметки',
   'note.access.sections': 'Разделы',
@@ -7568,6 +7592,31 @@ label.access-title { cursor: pointer; }
 }
 .access-group .link-like { display: flex; gap: .5rem; justify-content: center; align-items: center; }
 .access-group .link-like svg { flex: none; }
+#note-access-owner, #note-direct-invitation { max-block-size:calc(100dvh - 32px); overflow-y:auto; }
+#note-access-owner .switcher { display:flex; flex-wrap:wrap; }
+#note-access-owner [data-invite-role] { flex:1 1 8em; min-inline-size:0; font-size:1rem; white-space:normal; }
+.direct-invites { display:grid; grid-template-columns:minmax(0,1fr); gap:.625rem; overflow-wrap:anywhere; font:400 1rem/1.45 var(--f-body); }
+.direct-invites :is(h3,p) { margin:0; }
+.direct-invites h3 { font:600 1rem/1.4 var(--f-body); margin-block-start:.75rem; }
+.direct-person {
+  display:flex; align-items:center; gap:.75rem; inline-size:100%; min-inline-size:0;
+  min-block-size:var(--library-target); box-sizing:border-box; padding:.625rem .25rem;
+  border:0; border-radius:var(--library-action-radius); background:transparent; color:var(--ink);
+  text-align:start; font:500 1rem/1.4 var(--f-body); white-space:normal; overflow-wrap:anywhere;
+}
+.direct-person > span { flex:1; min-inline-size:0; }
+.direct-person small { display:block; font:400 .875rem/1.45 var(--f-body); color:var(--muted); }
+.direct-person i { flex:none; display:grid; place-items:center; inline-size:2.5rem; block-size:2.5rem; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-style:normal; }
+.direct-person b { flex:none; color:var(--accent); }
+button.direct-person { cursor:pointer; }
+button.direct-person:hover, .direct-person.chosen { background:var(--accent-soft); }
+.direct-person.chosen i { background:var(--accent); color:var(--accent-ink); }
+.direct-confirm { display:grid; grid-template-columns:minmax(0,1fr); gap:.625rem; padding:.875rem; background:var(--accent-soft); border-radius:var(--library-panel-radius); }
+.direct-invites .btn { min-inline-size:0; max-inline-size:100%; min-block-size:var(--library-target); white-space:normal; overflow-wrap:anywhere; font-size:1rem; }
+.direct-invites :is(button,[tabindex]):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.direct-invites [role=alert] { color:var(--again); }
+.direct-invites [role=status]:empty { display:none; }
+@media(max-width:22em) { .direct-person i { display:none; } }
 .access-actions, .access-link { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
 .access-actions > *, .access-link > * { flex: 1 1 auto; min-inline-size: 0; }
 .access-actions .nm { flex-basis: 8rem; font-weight: 550; }
@@ -38145,11 +38194,11 @@ function moveToSpace(id, sec, folder) {
   return true;
 }
 // Полученные ссылки и приглашения используют отдельные от личной библиотеки данные.
-const receivedNotes = {present:false, pending:null, kind:'all'};
+const receivedNotes = {present:false, invitations:0, pending:null, kind:'all'};
 const accessApi = () => window.NOTES_NOTE_ACCESS;
 const invitedSections = () => (window.NOTES_SPACES?.list() || []).filter(space => space.role !== 'owner');
 const accessButton = () => receivedNotes.present || invitedSections().length
-  ? `<button type="button" class="btn" data-received-notes>${uiIcon('people', 18)} ${tt('note.access.collection')}</button>` : '';
+  ? `<button type="button" class="btn" data-received-notes>${uiIcon('people', 18)} ${tt('note.access.collection')}${receivedNotes.invitations?' · '+directInvitationCount(receivedNotes.invitations):''}</button>` : '';
 const accessGone = error => [403, 404, 410].includes(error?.status);
 const receivedWide = window.matchMedia('(min-width:1101px)');
 let receivedBack = false, receivedAfterBack = null;
@@ -38187,6 +38236,7 @@ function invalidateNoteAccess(prefix) {
 function patchAccessRows(root,markup) {
   const template=document.createElement('template'); template.innerHTML=markup;
   const key=node=>{
+    if(node.matches?.('.direct-invites'))return 'direct-invites';
     const item=node.matches?.('[data-open-received]')?node:node.querySelector?.('[data-open-received],[data-received-space],[data-more-received]');
     if(item)return JSON.stringify([item.dataset.source,item.dataset.openReceived,item.dataset.receivedSpace,item.dataset.moreReceived]);
     const selector='[data-sp-role],[data-sp-revoke],[data-invite-role],[data-remove-member],[data-create-invite],[data-more-invites],[data-use-live]';
@@ -38301,6 +38351,9 @@ function accessDialog(id, title, trigger, pane, dismiss = 'close', parent = curr
   if (draftCaptureStopped || parent.aborted) return null;
   const previous = document.getElementById(id);
   if (previous?.open) return null;
+  // Native close is queued. Dispose a closed predecessor before reusing its ID.
+  previous?.view?.abort();
+  previous?.remove();
   const dialog = document.createElement('dialog');
   dialog.id = id;
   dialog.className = 'help-sheet share-sheet library-ui choice-sheet';
@@ -38354,11 +38407,18 @@ function accessDialog(id, title, trigger, pane, dismiss = 'close', parent = curr
 
 function refreshReceived() {
   const api = accessApi(), uid = S.uid;
-  if (!api || !uid || document.hidden || receivedNotes.pending) return;
-  const {guard} = currentSettingsSession();
-  receivedNotes.pending = api.request('received-note-presence').then(guard(({present}) => {
-    if (present !== receivedNotes.present) {
-      receivedNotes.present = present;
+  if (!api || !uid) return;
+  const session=currentSettingsSession();
+  if(receivedNotes.session!==session.signal){
+    const visible=receivedNotes.present||receivedNotes.invitations;
+    receivedNotes.session=session.signal;receivedNotes.present=false;receivedNotes.invitations=0;receivedNotes.pending=null;
+    if(visible){renderList();renderRail();}
+  }
+  if(document.hidden||receivedNotes.pending)return;
+  const {guard} = session;
+  receivedNotes.pending = api.request('received-note-presence').then(guard(({present,invitations=0}) => {
+    if (present !== receivedNotes.present || invitations !== receivedNotes.invitations) {
+      receivedNotes.present = present;receivedNotes.invitations=invitations;
       renderList(); renderRail();
     }
   })).catch(() => {}).finally(guard(() => { receivedNotes.pending = null; }));
@@ -38383,7 +38443,7 @@ function openReceivedCollection(trigger, push = true) {
   });
   const body = dialog.querySelector('[data-access-content]');
   const choices = {all:tt('note.access.all'), notes:tt('note.access.notes'), sections:tt('note.access.sections')};
-  const paths = {public:'received-notes', invite:'note-access'};
+  const paths = {public:'received-notes', invite:'note-access', direct:'note-invitations'};
   const cache=noteAccessCache();
   const pages=Object.fromEntries(Object.entries(paths).map(([source,path])=>{
     const saved=cache.get('page:'+path)?.value;
@@ -38407,6 +38467,10 @@ function openReceivedCollection(trigger, push = true) {
     if (!current()) return;
     for (const button of filters) button.setAttribute('aria-pressed', button.dataset.receivedFilter === receivedNotes.kind);
     const entries = [];
+    if(receivedNotes.kind!=='sections'&&pages.direct.items.length){
+      entries.push(`<h3>${tt('note.direct.invitations')}</h3>`);
+      for(const item of pages.direct.items)entries.push(`<button class="direct-person" type="button" data-open-direct="${esc(item.id)}"><span>${esc(item.owner||tt('note.direct.unnamed'))} · ${tt(item.role==='edit'?'sp.role.edit':'sp.role.read')}<small>${tt('note.direct.inspect')}</small></span></button>`);
+    }
     if (receivedNotes.kind !== 'sections') {
       const grants = new Set(pages.invite.items.map(note => note.id));
       const saved = new Map(pages.public.items.map(note => [note.note, note.id]));
@@ -38492,8 +38556,9 @@ function openReceivedCollection(trigger, push = true) {
   body.addEventListener('click', async event => {
     const button = event.target.closest('button');
     if (!button || !current()) return;
-    const {receivedFilter, openReceived, source, publicId, moreReceived, removeReceived, receivedSpace} = button.dataset;
-    if (receivedFilter) { receivedNotes.kind = receivedFilter; draw(); }
+    const {receivedFilter, openReceived, source, publicId, moreReceived, removeReceived, receivedSpace, openDirect} = button.dataset;
+    if(openDirect)openDirectInvitation(openDirect,button,state=>{void update(['direct','invite'],true).then(()=>{if(current())status.textContent=tt(state==='accepted'?'note.direct.accepted':'note.direct.declined');});});
+    else if (receivedFilter) { receivedNotes.kind = receivedFilter; draw(); }
     else if (openReceived) openReceivedNote(source, openReceived, button, publicId);
     else if (receivedSpace) {
       leaveReceivedCollection(); openSpaceSection(receivedSpace);
@@ -38522,7 +38587,7 @@ function openReceivedCollection(trigger, push = true) {
   const refresh = () => {
     if (!current() || document.hidden || Date.now() - refreshed < 1000) return;
     refreshed = Date.now();
-    const sources = ['public', 'invite'].filter(source => !pages[source].pending);
+    const sources = ['public', 'invite','direct'].filter(source => !pages[source].pending);
     if (sources.length) void update(sources,true);
   };
   let refreshed = Date.now();
@@ -38532,7 +38597,7 @@ function openReceivedCollection(trigger, push = true) {
   // A known empty result is safe to paint immediately. Nonempty private rows
   // require the normal server check before disclosure on each opening.
   if(Object.values(paths).every(path=>cache.get('page:'+path)?.value?.items.length===0))draw();
-  void update(['public', 'invite'],true);
+  void update(['public', 'invite','direct'],true);
 }
 
 const invitedDraftPrefix = 'aw.invitedEdit.';
@@ -38820,20 +38885,24 @@ function wireNoteAccessManager(trigger, noteId, parent) {
   const path = 'note-access/' + encodeURIComponent(rid);
   const current = () => dialog.open && !dialog.view.signal.aborted;
   const links = new Map();
+  const direct=noteDirectPicker(path,current,()=>draw());
+  dialog.addEventListener('keydown',event=>direct.escape(event),true);
   const stateKey='manager:'+path, cache=noteAccessCache();
   const previous=cache.get(stateKey)?.value;
-  let role = previous?.role==='read'?'read':'edit', invites = [], members = [], next = null, pending = false,verified=false;
+  let noteTitle=S.notes.get(noteId)?.title||'',role = previous?.role==='read'?'read':'edit', invites = [], members = [], next = null, pending = false,verified=false;
   dialog.view.signal.addEventListener('abort',()=>{
     if(!dialog.ownerSignal.aborted)cache.set(stateKey,{value:{role,scroll:dialog.scrollTop}});
   },{once:true});
   function draw(error = '', copied = '') {
     if (!current()) return;
     const markup = `<div class="access-group">
+      <p class="hint">${esc(noteTitle)}</p>
       <div class="switcher" role="group" aria-label="${tt('sp.inv.role')}">${['read','edit'].map(value =>
         `<button class="btn" type="button" data-invite-role="${value}" aria-pressed="${role === value}">${tt(value === 'edit' ? 'sp.role.edit' : 'sp.role.read')}</button>`).join('')}</div>
-      <button class="btn primary" type="button" data-create-invite>${tt('note.access.invite.copy')}</button>
+      <button class="btn ${direct.hasPeople()?'':'primary'}" type="button" data-create-invite>${tt('note.access.invite.copy')}</button>
+      ${direct.html(role)}
       ${members.some(member => member.role === 'edit') ? `<button class="btn" type="button" data-use-live>${tt('note.access.edit')}</button>` : ''}
-      ${invites.map(invite => {
+      ${invites.filter(invite=>!invite.direct).map(invite => {
         const url = links.get(invite.id);
         const expire = new Date(invite.expires).toLocaleDateString('ru-RU');
         return `<div class="inv"><p class="hint">${tt(invite.role === 'edit' ? 'sp.role.edit' : 'sp.role.read')} · ${tt('note.access.invite.expiry', {date:expire})}</p>
@@ -38844,16 +38913,20 @@ function wireNoteAccessManager(trigger, noteId, parent) {
         <button type="button" class="btn" data-remove-member="${esc(member.id)}">${tt('note.access.member.remove')}</button></div>`).join('')}
       <p class="hint" role="status">${esc(error || copied || (pending ? tt('loading') : ''))}</p></div>`;
     const template=document.createElement('template');template.innerHTML=markup;
-    if(!body.firstElementChild)body.append(template.content.firstElementChild);
-    else patchAccessRows(body.firstElementChild,template.content.firstElementChild.innerHTML);
-    if (pending) body.querySelectorAll('button').forEach(button => { button.disabled = true; });
-    else if(!verified)body.querySelectorAll('[data-create-invite],[data-more-invites],[data-sp-copy],[data-sp-revoke],[data-remove-member],[data-use-live]').forEach(button=>{button.disabled=true;});
+    const fresh=template.content.firstElementChild;
+    // Pending and verified state belongs to the desired markup. Mutating the
+    // retained DOM afterwards would leave disabled controls cached as enabled.
+    if (pending) fresh.querySelectorAll('button').forEach(button => { button.disabled = true; });
+    else if(!verified)fresh.querySelectorAll('[data-create-invite],[data-more-invites],[data-sp-copy],[data-sp-revoke],[data-remove-member],[data-use-live]').forEach(button=>{button.disabled=true;});
+    if(!body.firstElementChild)body.append(fresh);
+    else patchAccessRows(body.firstElementChild,fresh.innerHTML);
   }
   async function load(after = '') {
-    const response = await readNoteAccess(path + '/manage?after=' + encodeURIComponent(after));
+    const response=await readNoteAccess(path + '/manage?after=' + encodeURIComponent(after));
+    if(!after)await direct.load();
     if (!current()) return;
     verified=true;
-    members = response.members;
+    noteTitle=response.title||noteTitle;members = response.members;
     invites = after ? [...invites, ...response.invites] : response.invites;
     next = response.next;
   }
@@ -38864,7 +38937,7 @@ function wireNoteAccessManager(trigger, noteId, parent) {
     try { info = await task() || ''; }
     catch (failure) {
       error = failure.response?.message || tt('share.reader.load.failed');
-      if(accessGone(failure)||!failure.status){verified=false;invites=[];members=[];links.clear();invalidateNoteAccess(path+'/manage');}
+      if(accessGone(failure)||!failure.status){verified=false;invites=[];members=[];links.clear();direct.clear();invalidateNoteAccess(path+'/manage');}
     }
     pending = false; draw(error, info);
     if (current()) body.querySelector(focus)?.focus({preventScroll:true});
@@ -38876,6 +38949,7 @@ function wireNoteAccessManager(trigger, noteId, parent) {
   body.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!current() || !button || pending) return;
+    if(button.matches('[data-direct-person],[data-direct-cancel],[data-direct-send],[data-direct-more],[data-direct-reload]')){void direct.click(button,role);return;}
     const {inviteRole, createInvite, moreInvites, spCopy, spRevoke, removeMember, useLive} = button.dataset;
     if (inviteRole) { role = inviteRole; draw(); body.querySelector(`[data-invite-role="${role}"]`).focus(); }
     else if (createInvite !== undefined) run(async () => {
@@ -38905,6 +38979,7 @@ function wireNoteAccessManager(trigger, noteId, parent) {
       if (!current()) return;
       invalidateNoteAccess(path+'/manage');
       invites = invites.filter(invite => invite.id !== spRevoke); links.delete(spRevoke);
+      await direct.load();
     });
     else if (moreInvites !== undefined) run(() => load(next));
     else if (removeMember) run(async () => {
@@ -38930,7 +39005,7 @@ function wireNoteAccessManager(trigger, noteId, parent) {
   if(previous?.scroll)dialog.scrollTop=previous.scroll;
   void load().then(()=>{if(current())draw();},error=>{
     if(!current())return;
-    verified=false;invites=[];members=[];links.clear();invalidateNoteAccess(path+'/manage');
+    verified=false;invites=[];members=[];links.clear();direct.clear();invalidateNoteAccess(path+'/manage');
     draw(tt('share.reader.load.failed'));
     addRetry(body.querySelector('[role=status]'),()=>load().then(()=>draw(),()=>draw(tt('share.reader.load.failed'))));
   });
@@ -38946,6 +39021,7 @@ function checkNoteAccessEntry() {
     else openOwnAccessNote(value);
     return;
   }
+  if(kind==='direct'){api.entry(true);openDirectInvitation(value);return;}
   const receive = kind === 'receive';
   if (!receive && kind !== 'invite') return;
   const title = tt(receive ? 'share.reader.keep' : 'note.access.invite.title');
@@ -38998,6 +39074,114 @@ function checkNoteAccessEntry() {
     try { draw(await api.request(checkPath, 'POST', input)); }
     catch (error) { draw(null, error); }
   }
+  void load();
+}
+
+// Повторное приглашение появляется только после принятого прежнего приглашения.
+function noteDirectPicker(path, current, redraw) {
+  let people=[],next=null,selected='',attempt='',busy=false,error='',sent=false,loaded=false,listFailed=false;
+  const label=person=>person.name||tt('note.direct.unnamed');
+  const context=person=>person.context||tt('note.untitled');
+  const roleLabel=role=>tt(role==='edit'?'sp.role.edit':'sp.role.read');
+  function focus(selector) {
+    if(!current())return false;
+    const target=document.querySelector('#note-access-owner '+selector);
+    if(!target?.getClientRects().length)return false;
+    target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'});return true;
+  }
+  function html(role) {
+    if(listFailed)return `<section class="direct-invites"><p class="hint" role="alert">${tt('share.reader.load.failed')}</p><button class="btn" type="button" data-direct-reload ${busy?'disabled':''}>${tt('btn.retry')}</button></section>`;
+    if(!loaded)return '<section class="direct-invites"></section>';
+    return `<section class="direct-invites" aria-label="${tt('note.direct.people')}">
+      ${people.length?`<h3 tabindex="-1">${tt('note.direct.people')}</h3><p class="hint">${tt('note.direct.context')}</p>`:`<p class="hint">${tt('note.direct.first')}</p>`}
+      ${people.some(person=>person.needsLink)?`<p class="hint">${tt('note.direct.first')}</p>`:''}
+      ${people.some(person=>person.ambiguous)?`<p class="hint">${tt('note.direct.ambiguous')}</p>`:''}
+      ${people.map(person=>{
+        const chosen=person.id===selected,unavailable=person.ambiguous||person.needsLink||person.member||person.pending;
+        const extra=person.member?tt('note.direct.member',{role:roleLabel(person.member)}):person.pending?tt('note.direct.pending',{role:roleLabel(person.pending)}):'';
+        const initials=(person.name||'?').trim().split(/\s+/).slice(0,2).map(word=>Array.from(word)[0]).join('');
+        return `<div data-direct-group="${esc(person.id)}"><${unavailable?'div':'button type="button"'} class="direct-person ${chosen?'chosen':''}" ${unavailable?`data-direct-static="${esc(person.id)}" tabindex="-1"`:`data-direct-person="${esc(person.id)}" aria-pressed="${chosen}" ${busy?'disabled':''}`}>
+          <i aria-hidden="true">${esc(initials)}</i><span>${esc(label(person))}<small>${esc(context(person))}${extra?` · ${esc(extra)}`:''}</small></span>${unavailable?'':`<b aria-hidden="true">${chosen?'✓':'›'}</b>`}</${unavailable?'div':'button'}>${person.pending?`<button class="btn" type="button" data-sp-revoke="${esc(person.invite)}">${tt('sp.inv.revoke')}</button>`:''}
+          ${chosen?`<div class="direct-confirm"><p>${esc(tt('note.direct.role',{role:roleLabel(role)}))}</p>
+            ${error?`<p role="alert">${tt('note.direct.failed')}</p>`:''}
+            <button class="btn primary" type="button" data-direct-send aria-label="${esc([error?tt('btn.retry'):tt('note.direct.send'),label(person),context(person),roleLabel(role)].join(' · '))}" ${busy?'disabled':''}>${busy?tt('loading'):error?tt('btn.retry'):tt('note.direct.send')}</button>
+            <button class="btn" type="button" data-direct-cancel ${busy?'disabled':''}>${tt('btn.cancel')}</button></div>`:''}</div>`;
+      }).join('')}
+      ${error&&!selected?`<p role="alert">${esc(error)}</p>`:''}
+      ${next?`<button class="btn" type="button" data-direct-more ${busy?'disabled':''}>${tt('note.access.more')}</button>`:''}
+      <p class="hint" role="status" tabindex="-1">${sent?tt('note.direct.sent'):''}</p></section>`;
+  }
+  async function load(after='') {
+    let response;
+    try{response=await accessApi().request(path+'/familiar?after='+encodeURIComponent(after));}
+    catch{if(current()){people=[];next=null;selected='';loaded=false;listFailed=true;}return false;}
+    if(!current())return false;
+    listFailed=false;
+    people=after?[...people,...response.items]:response.items;next=response.next;loaded=true;
+    if(selected&&!people.some(person=>person.id===selected&&!person.ambiguous&&!person.needsLink&&!person.member&&!person.pending))selected='';
+  }
+  function cancel() {const id=selected;selected='';error='';redraw();focus('[data-direct-person="'+CSS.escape(id)+'"]');}
+  async function click(button,role) {
+    if(busy)return;
+    if(button.hasAttribute('data-direct-person')){
+      const id=button.dataset.directPerson;
+      if(selected===id){cancel();return;}
+      selected=id;attempt=crypto.randomUUID();error='';sent=false;redraw();focus('[data-direct-send]');
+    }else if(button.hasAttribute('data-direct-cancel'))cancel();
+    else if(button.hasAttribute('data-direct-more')||button.hasAttribute('data-direct-reload')){
+      const known=new Set(people.map(person=>person.id));let first='';
+      busy=true;redraw();try{await load(button.hasAttribute('data-direct-reload')?'':next);first=people.find(person=>!known.has(person.id)&&!person.member&&!person.pending&&!person.ambiguous&&!person.needsLink)?.id||'';}catch{error=tt('share.reader.load.failed');}
+      busy=false;redraw();if(!(first&&focus('[data-direct-person="'+CSS.escape(first)+'"]')))focus('[data-direct-more]')||focus('[data-direct-reload]')||focus('.direct-invites h3');
+    }else if(button.hasAttribute('data-direct-send')&&selected){
+      busy=true;error='';redraw();
+      try{
+        const recipient=selected,result=await accessApi().request(path+'/invites','POST',{recipient,role,request:attempt});
+        if(!current())return;
+        people=people.map(person=>person.id===recipient?{...person,...(result.member?{member:result.member}:result.state==='pending'?{pending:result.role,invite:result.id}:{})}:person);
+        selected='';sent=result.state==='pending';invalidateNoteAccess(path+'/manage');
+      }catch{if(current())error=tt('note.direct.failed');}
+      finally{busy=false;if(current()){redraw();if(error)focus('[data-direct-send]');else focus('.direct-invites [role=status]')||focus('.direct-invites h3');}}
+    }
+  }
+  return {html,load,click,hasPeople:()=>people.length>0,clear(){people=[];next=null;selected='';loaded=false;listFailed=false;},escape(event){if(event.key==='Escape'&&selected&&!busy){event.preventDefault();cancel();}}};
+}
+
+function directInvitationCount(n) {
+  return tt(n%100>=11&&n%100<=14?'note.direct.count.many':n%10===1?'note.direct.count.one':n%10>=2&&n%10<=4?'note.direct.count.few':'note.direct.count.many',{n});
+}
+function openDirectInvitation(id,trigger,changed) {
+  const api=accessApi(),uid=S.uid;
+  if(!api||!uid)return;
+  const dialog=accessDialog('note-direct-invitation',tt('note.access.invite.title'),trigger);
+  if(!dialog)return;
+  const body=dialog.querySelector('[data-access-content]'),path='note-invitations/'+encodeURIComponent(id);
+  const current=()=>dialog.open&&!dialog.view.signal.aborted&&S.uid===uid;
+  let info=null,busy=false,error='',last='';
+  const roleLabel=()=>tt(info?.role==='edit'?'sp.role.edit':'sp.role.read');
+  function draw() {
+    if(!current())return;
+    const state=info?.state,ready=state==='pending';
+    const unavailable=state==='revoked'?tt('note.direct.revoked'):state==='expired'?tt('note.direct.expired'):state==='declined'?tt('note.direct.declined'):state==='accepted'?tt('note.direct.accepted'):tt('note.access.invite.invalid');
+    body.innerHTML=`<div class="access-group direct-invites">
+      ${ready?`<strong>${esc(info.owner||tt('note.direct.unnamed'))}</strong><p>${esc(tt(info.role==='edit'?'note.access.invite.edit.anon':'note.access.invite.read.anon'))}</p><strong>${esc(info.title||tt('note.untitled'))}</strong><p class="hint">${esc(tt('note.direct.role',{role:roleLabel()}))}</p>`:info?`<p>${esc(unavailable)}</p>${['revoked','expired'].includes(state)?`<p class="hint">${tt('note.direct.ask')}</p>`:''}`:''}
+      <p class="hint" role="status" tabindex="-1">${busy?tt('loading'):error?tt('share.reader.load.failed'):''}</p>
+      <div class="access-actions">${ready?`<button type="button" class="btn primary" data-direct-decision="accept" ${busy?'disabled':''}>${error&&last==='accept'?tt('btn.retry'):tt('join.accept')}</button><button type="button" class="btn" data-direct-decision="decline" ${busy?'disabled':''}>${error&&last==='decline'?tt('btn.retry'):tt('note.direct.decline')}</button>`:!info&&error?`<button type="button" class="btn" data-direct-reload>${tt('btn.retry')}</button>`:''}</div></div>`;
+    (body.querySelector('[data-direct-decision="'+(last||'accept')+'"]')||body.querySelector('[data-direct-reload]')||body.querySelector('[role=status]')).focus({preventScroll:true});
+  }
+  async function load(){busy=true;error='';draw();try{info=await api.request(path,'POST',{});}catch(failure){if(accessGone(failure))info={state:'unavailable'};else error='load';}finally{busy=false;draw();}}
+  body.addEventListener('click',async event=>{
+    const button=event.target.closest('button');if(!button||!current()||busy)return;
+    if(button.hasAttribute('data-direct-reload')){void load();return;}
+    if(!button.dataset.directDecision)return;
+    last=button.dataset.directDecision;busy=true;error='';draw();
+    try{
+      const result=await api.request(path,'POST',{decision:last,account:uid});if(!current())return;
+      if(result.state==='accepted'||result.state==='declined'){
+        dialog.close();refreshReceived();
+        if(changed)changed(result.state);else openReceivedCollection();
+      }else info=result;
+    }catch{if(current())error='decision';}finally{busy=false;draw();}
+  });
   void load();
 }
 
