@@ -1934,6 +1934,19 @@ window.STR = {
   'push.test.display.requested': 'Тест отправлен. Проверь баннер и центр уведомлений устройства',
   'push.reminder': 'Напоминание',
   'push.preview.defaultHint': 'Включать по умолчанию для новых напоминаний. Содержимое заметки может быть видно на заблокированном экране',
+  'push.training.label': 'Напоминать о тренировке',
+  'push.training.hint': 'Каждый день, если остались карточки для повторения.',
+  'push.training.time': 'Время',
+  'push.training.local': 'По местному времени',
+  'push.training.zone': 'После смены часового пояса открой ReteNote в этом браузере, чтобы обновить время напоминания',
+  'push.training.disconnected': 'В этом браузере уведомления выключены. Включи их выше, чтобы получать напоминания здесь.',
+  'push.training.invalid': 'Укажи время.',
+  'push.training.error': 'Не удалось сохранить. Проверь соединение и повтори.',
+  'push.training.off': 'Напоминание выключено. Выбранное время сохранено.',
+  'push.training.title': 'Пора освежить знания',
+  'push.training.one': 'Осталось повторить {n} карточку.',
+  'push.training.few': 'Осталось повторить {n} карточки.',
+  'push.training.many': 'Осталось повторить {n} карточек.',
   'push.preview.label': 'Показывать текст и обложку заметки',
   'push.preview.privacy': 'Текст и обложка могут появиться на экране блокировки любого подключённого устройства. Показ обложки зависит от устройства и браузера',
   'push.preview.cover': 'Обложка заметки',
@@ -9651,6 +9664,7 @@ body.secs-open #lib .rail.lib-window {
   #items { padding-bottom:var(--actions-clearance,6px); scroll-padding-bottom:var(--actions-clearance,6px); }
   .top .lib-search { padding-inline:0; }
 }
+#training-reminder-settings{margin:24px 0}.training-reminder-time-line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}.training-reminder-time-line input{width:9em;min-width:0;max-width:100%}
 </style>
 
 <div id="startup-shell" class="library-boot app-startup" aria-hidden="true">
@@ -25296,6 +25310,68 @@ function pushPermissionHelp() {
   return tt(/Android/i.test(navigator.userAgent) ? 'push.os.android' : 'push.os');
 }
 
+/* Account preference UI. The server uses only confirmed settings. */
+function trainingReminderHtml() {
+  if(window.NOTES_FLAVOR!=='public')return '';
+  const p=S.settings.trainingReminder||{},enabled=p.enabled!==false,time=p.time||'19:00',pending=currentSettingsSession().trainingReminderSave?.pending;
+  return `<div id="training-reminder-settings">
+    ${settingSwitch({id:'training-reminder-enabled',label:tt('push.training.label'),checked:enabled,saving:!!pending,describedBy:'training-reminder-hint'})}
+    <p class="hint" id="training-reminder-hint">${tt('push.training.hint')}</p>
+    <div class="training-reminder-time-line"><label for="training-reminder-time">${tt('push.training.time')}</label>
+    <input id="training-reminder-time" class="field-control" type="time" step="60" value="${esc(time)}" ${enabled?'':'disabled'} aria-describedby="training-reminder-local training-reminder-message">
+    <span class="hint" id="training-reminder-local">${tt('push.training.local')}</span></div>
+    <p class="hint">${tt('push.training.zone')}</p>
+    <p class="hint" id="training-reminder-disconnected" hidden>${tt('push.training.disconnected')}</p>
+    <p id="training-reminder-message" role="status" aria-live="polite"></p>
+  </div>`;
+}
+function wireTrainingReminder(panel) {
+  const toggle=panel.querySelector('#training-reminder-enabled'),time=panel.querySelector('#training-reminder-time');
+  if(!toggle)return;
+  const session=currentSettingsSession(),state=session.trainingReminderSave??={draft:{enabled:S.settings.trainingReminder?.enabled!==false,time:S.settings.trainingReminder?.time||'19:00'},pending:false,error:false};
+  if(!state.pending&&!state.error&&!state.invalid)state.draft={enabled:S.settings.trainingReminder?.enabled!==false,time:S.settings.trainingReminder?.time||'19:00'};
+  toggle.disabled=!S.loaded.settings;
+  const line=toggle.closest('.setting-save-line'),message=panel.querySelector('#training-reminder-message');
+  toggle.checked=state.draft.enabled;time.value=state.draft.time;time.disabled=!S.loaded.settings||!toggle.checked;time.readOnly=state.pending;
+  if(state.pending)bindSavingSwitch(toggle,state.started);
+  setSettingFeedback(line,state.pending?'pending':state.error?'error':'idle','');
+  if(state.invalid){time.setAttribute('aria-invalid','true');message.textContent=tt('push.training.invalid');}
+  else message.textContent=state.error?tt('push.training.error'):!toggle.checked?tt('push.training.off'):state.saved?tt('set.saved'):'';
+  function update() {
+    time.disabled=!toggle.checked;
+    message.textContent=!toggle.checked?tt('push.training.off'):'';
+  }
+  async function save() {
+    if(state.pending)return;
+    state.draft={enabled:toggle.checked,time:time.value};state.invalid=!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time.value);
+    if(state.invalid){time.setAttribute('aria-invalid','true');message.textContent=tt('push.training.invalid');return;}
+    time.removeAttribute('aria-invalid');const retryFocused=document.activeElement===line.querySelector('[data-setting-retry]');
+    state.pending=true;state.error=false;state.started=performance.now();if(S.mode==='prog')renderProg();
+    const ok=await saveSettings({trainingReminder:{...state.draft}},'',{notify:()=>{}});
+    if(session!==currentSettingsSession())return;
+    state.pending=false;state.error=!ok;state.saved=!!ok;
+    if(S.mode==='prog')renderProg();
+    if(retryFocused&&S.mode==='prog'&&document.activeElement===document.body){const target=document.querySelector('#training-reminder-enabled');if(target?.getClientRects().length)target.focus({preventScroll:true});}
+  }
+  toggle.onchange=()=>{update();void save();};time.onchange=()=>void save();
+  line.querySelector('[data-setting-retry]').onclick=()=>void save();
+}
+let trainingZoneSync=null;
+async function syncTrainingZone() {
+  if(window.NOTES_FLAVOR!=='public'||!S.uid||guestOn()||!S.plan?.pushTestKey||!window.NOTES_PUSH||tempSession())return;
+  const uid=S.uid,zone=Intl.DateTimeFormat().resolvedOptions().timeZone,prefix=uid+'|'+zone,previous=trainingZoneSync;
+  if(previous?.prefix===prefix&&previous.pending)return;
+  const attempt=trainingZoneSync={prefix,pending:true};
+  try {
+    const manager=await pushManagerReady(),sub=await manager?.getSubscription();
+    if(S.uid!==uid||!sub||Notification.permission!=='granted')return;
+    const key=prefix+'|'+sub.endpoint;attempt.key=key;
+    if(previous?.key===key&&previous.success){attempt.success=true;return;}
+    const result=await window.NOTES_PUSH.device('training-zone',{endpoint:sub.endpoint,timeZone:zone});
+    if(S.uid===uid&&trainingZoneSync===attempt)attempt.success=result.connected===true&&result.timeZone===zone;
+  }catch{}finally{attempt.pending=false;}
+}
+
 function pushPanelHtml() {
   if (!S.plan?.pushTestKey || !window.NOTES_PUSH) return '';
   return `<section class="panel" id="push-panel">
@@ -25310,6 +25386,7 @@ function pushPanelHtml() {
     <p class="form-feedback" id="push-os" tabindex="-1" hidden></p>
     <p class="state-copy" id="push-test-wait" hidden></p>
     <button class="btn retry" type="button" id="push-device-retry" hidden>${tt('tr.exact.retry')}</button>
+    ${trainingReminderHtml()}
     ${settingSwitch({id:'push-preview-default',label:tt('push.preview.label'),checked:S.settings.pushPreviewDefault === true,describedBy:'push-preview-default-hint'})}
     <p class="hint" id="push-preview-default-hint">${tt('push.preview.defaultHint')}</p>
     <details id="push-devices"><summary class="disclosure compact">${tt('push.devices.list')} <span class="disclosure-meta" id="push-device-count"></span></summary>
@@ -25392,6 +25469,7 @@ async function connectPush(manager, uid) {
   if (!current()) return null;
   await window.NOTES_PUSH.device('enable', { subscription: sub.toJSON(), label });
   if (pendingPushRegistration === registration) pendingPushRegistration = null;
+  if(current())void syncTrainingZone();
   return sub;
 }
 
@@ -25546,6 +25624,7 @@ function wirePushPanel(root) {
     Object.assign(pushSettings, { uid: S.uid, busy: '', message: '', retryAt: 0, removed: false, loading: false, loaded: false, failure: '', manager: null, subscription: null, devices: [], connected: false, devicesOpen: false, revokeError: null, focusDevice: null, help: '' });
     pushTestResult = null;
   }
+  wireTrainingReminder(panel);
   const previewDefault = panel.querySelector('#push-preview-default');
   const preferenceSession = currentSettingsSession();
   const preference = preferenceSession.pushPreviewSave;
@@ -25581,6 +25660,7 @@ function wirePushPanel(root) {
   function refresh() {
     if (!current()) return;
     const { busy, loading, failure, manager, connected, devices } = P;
+    panel.querySelector('#training-reminder-disconnected').hidden=!!connected;
     const denied = window.Notification?.permission === 'denied';
     const install = isIOS() && !isStandalone();
     const guidance = denied || install;
@@ -44293,6 +44373,8 @@ function openClipDraft(clip, offer) {
   return true;
 }
 function openPushTestNote() {
+  void syncTrainingZone();
+  if(location.hash==='#push-training'&&window.NOTES_FLAVOR==='public'&&S.uid&&!guestOn()&&!S.editing&&S.loaded.settings){history.replaceState(history.state,'',location.pathname+location.search);setMode('train');return;}
   if (window.NOTES_FLAVOR !== 'public' || guestOn() || S.editing || !S.loaded.notes || !S.loaded.sections) return;
   const id = location.hash.match(/^#push-note=([A-Za-z0-9_-]{1,128})$/)?.[1];
   if (!id) return;
