@@ -82,6 +82,47 @@
    Каждая запись — на одной строке, текст в одинарных кавычках (так файл читает сборка). Порядок — по экранам.
    Проверка — tests/strings_test.py: у каждого ключа в коде есть текст, и лишних текстов нет. */
 window.STR = {
+  'adm.voice.na': 'Не применяется',
+  'adm.voice.after': 'После вставки в редакторе: у {n} из {total} вставленных записей нет подтверждения сохранения за сутки. Это не доказывает причину или потерю файла',
+  'adm.voice.title': 'Диктофон',
+  'adm.voice.quick': 'Быстрая запись',
+  'adm.voice.editor': 'Из редактора',
+  'adm.voice.all': 'Оба способа',
+  'adm.voice.period': 'Период диктофона',
+  'adm.voice.start': 'Начато',
+  'adm.voice.insert': 'Вставлено в черновик',
+  'adm.voice.saved': 'Сохранено в заметке',
+  'adm.voice.cancel': 'Отменено в диктофоне',
+  'adm.voice.unknown': 'Исход неизвестен',
+  'adm.voice.launch': 'Неудачные попытки запуска',
+  'adm.voice.error': 'Записи с ошибкой сохранения',
+  'adm.voice.scope': 'Полученные итоги по двум входам в диктофон',
+  'adm.voice.off': 'Учёт выключен',
+  'adm.voice.latest': 'Последняя доступная дата — {date}',
+  'adm.voice.unavailable': 'Нет достоверного значения',
+  'adm.voice.none': 'Завершённых дневных итогов пока нет',
+  'adm.voice.coverage': '{n} из {total} дней',
+  'adm.voice.sources': 'Способы записи',
+  'adm.voice.fraction': '{saved} из {start} стартов',
+  'adm.voice.received': 'Это полученные сигналы, а не все записи или люди. Наличие дневных сводок не гарантирует доставку со всех устройств',
+  'adm.voice.missing': 'Нет данных за {dates}. Итоги только за известные дни',
+  'adm.voice.intermediate': 'Вставка — промежуточный шаг. Она входит в число начатых, но не подтверждает сохранение',
+  'adm.voice.nocompare': 'Сравнение недоступно — неполные или несопоставимые данные',
+  'adm.voice.delta': '{n} п. п. к прошлому периоду',
+  'adm.voice.daily': 'Доля сохранённых по дням',
+  'adm.voice.norate': 'Без известных стартов доля не определена',
+  'adm.voice.scale': 'Шкала от 0 до 100%. Штриховка — пропуск или день без определённой доли',
+  'adm.voice.previous': 'Ранее',
+  'adm.voice.errors': 'Ошибки',
+  'adm.voice.error.help': 'Неудачные запуски не входят в число начатых. Ошибка сохранения учитывается один раз на запись до первого успеха за 24 часа. Поздний успех сохраняет этот признак',
+  'adm.voice.back': '↑ К способам записи',
+  'adm.voice.days': 'Числа по дням',
+  'adm.voice.about': 'Что можно узнать из отчёта',
+  'adm.voice.explain': 'Сопоставление выполняется на устройстве. Итог относится к дню старта МСК и окну от старта включительно до 24 часов исключительно. Сохранение подтверждается на устройстве, файл может ждать сети. Неизвестный исход не означает ошибку, отказ или потерю файла. Импорт, копии и прослушивание не входят. Это не число людей, причина изменения или подтверждение доставки. Первые сутки и перерывы учёта могут быть неполными',
+  'adm.voice.unit': 'записи',
+  'adm.voice.launch.unit': 'попытки',
+  'adm.voice.csv.window': 'Первые 24 часа от старта; дата старта МСК. Для неудачных запусков — дата попытки. Вставка и ошибки не входят в сумму исходов',
+
   'adm.ap.title': 'Настройки приложения',
   'adm.ap.tabs': 'Настройки',
   'adm.ap.period': 'История настроек',
@@ -12762,6 +12803,8 @@ const canCreateInLibrary = () => S.canWrite && S.section !== 'trash' && !S.selec
 const voiceButtonOn = () => voicePickerOn() && canCreateInLibrary() && S.loaded.notes && S.loaded.sections;
 const voiceMarkdown = path => `[${tt('voice.label')}](${path})`;
 
+function voiceSavedBody(uid,body,ok){try{if(!window.NOTES_VOICE_REPORT?.enabled())return;const paths=new Set();marked.walkTokens(marked.lexer(body||''),t=>{if(t.type==='link'&&voiceLink(t.href))paths.add(t.href);});window.NOTES_VOICE_REPORT.body(uid,paths,ok);}catch(_){}}
+
 let voiceDb, voiceSession, voiceUploading, voiceRetry, voicePlaying, voiceUploadFailure;
 function voiceTx(mode, action) {
   if (!voiceDb) voiceDb = new Promise(resolve => {
@@ -13002,12 +13045,12 @@ function openVoice(anchor, editor = null) {
     return;
   }
   if (!editor && S.editing) { toast(tt('voice.finish.note')); return; }
-  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast(tt('voice.unsupported')); return; }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { window.NOTES_VOICE_REPORT?.launch(editor?'editor':'quick');toast(tt('voice.unsupported')); return; }
   const player = document.createElement('audio');
   const formats = ['audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/mp4']
     .filter(type => MediaRecorder.isTypeSupported(type));
   const format = formats.find(type => player.canPlayType(type)) || formats[0];
-  if (!format) { toast(tt('voice.unsupported')); return; }
+  if (!format) { window.NOTES_VOICE_REPORT?.launch(editor?'editor':'quick');toast(tt('voice.unsupported')); return; }
 
   const uid = S.uid, id = voiceId(), ext = format.startsWith('audio/mp4') ? 'm4a' : 'webm';
   let rec = {
@@ -13059,7 +13102,7 @@ function openVoice(anchor, editor = null) {
   function checkpoint() {
     rec.blob = new Blob(chunks, { type: VOICE_MIME[ext] });
     const data = { ...rec };
-    writes = writes.then(() => current() ? voicePut(data) : null);
+    writes = writes.then(async()=>{if(!current())return null;const result=await voicePut(data);if(result===null)window.NOTES_VOICE_REPORT?.event(uid,rec.path,'error');return result;});
     return writes;
   }
   function updateTime() {
@@ -13107,6 +13150,7 @@ function openVoice(anchor, editor = null) {
     if (busy) return;
     if ((started || rec.blob?.size) && !await askAction(tt('voice.discard'), tt('btn.delete'), {danger:true})) return;
     if (!current() || busy) return;
+    window.NOTES_VOICE_REPORT?.event(uid,rec.path,'cancel');
     close();
     await writes;
     await voiceDelete(uid, rec.path);
@@ -13130,13 +13174,14 @@ function openVoice(anchor, editor = null) {
     try {
       await writes;
       if (!current()) return;
-      if (await voicePut(rec) === null) { status.textContent = tt('voice.local.failed'); return; }
+      if (await voicePut(rec) === null) {window.NOTES_VOICE_REPORT?.event(uid,rec.path,'error');status.textContent = tt('voice.local.failed'); return; }
       if (!current()) return;
       const accepted = editor ? insertVoice(editor, rec.path) : await saveVoiceNote(rec);
       if (!current()) return;
-      if (!accepted) { status.textContent = tt('voice.save.failed'); return; }
+      if (!accepted) {window.NOTES_VOICE_REPORT?.event(uid,rec.path,'error');status.textContent = tt('voice.save.failed'); return; }
+      window.NOTES_VOICE_REPORT?.event(uid,rec.path,editor?'insert':'saved');
       rec.inserted = !!editor;
-      if (editor) await voicePut(rec);
+      if(editor&&await voicePut(rec)===null)window.NOTES_VOICE_REPORT?.event(uid,rec.path,'error');
       if (!current()) return;
       close();
       if (!editor) toast(tt(navigator.onLine ? 'voice.note.saved' : 'voice.note.local'), { label: tt('voice.note.open'), fn: () => openNote(rec.noteId) });
@@ -13154,7 +13199,7 @@ function openVoice(anchor, editor = null) {
         : r.noteId === rec.noteId && (!r.inserted || !editor.draft.body.includes(r.path))))
       .sort((a, b) => b.at - a.at)[0];
     if (recovered) { stopMeter(); rec = recovered; ready(tt('voice.recovered')); return; }
-    if (!entries) { status.textContent = tt('voice.local.failed'); return; }
+    if (!entries) {window.NOTES_VOICE_REPORT?.launch(editor?'editor':'quick');status.textContent = tt('voice.local.failed'); return; }
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!current()) { stream.getTracks().forEach(track => track.stop()); return; }
@@ -13191,6 +13236,7 @@ function openVoice(anchor, editor = null) {
         try { navigator.vibrate?.(20); } catch { /* Виброотклик поддерживается не во всех браузерах. */ }
       }
       started = Date.now();
+      window.NOTES_VOICE_REPORT?.start(uid,rec.path,editor?'editor':'quick');
       status.textContent = tt('voice.recording');
       clock.hidden = stop.hidden = false;
       stop.focus();
@@ -13199,6 +13245,7 @@ function openVoice(anchor, editor = null) {
     } catch (error) {
       stopMeter();
       stream?.getTracks().forEach(track => track.stop());
+      if(current()&&started===undefined)window.NOTES_VOICE_REPORT?.launch(editor?'editor':'quick');
       if (current()) status.textContent = tt(error?.name === 'NotAllowedError' ? 'voice.permission' : 'voice.start.failed');
     }
   }).catch(() => { if (current()) status.textContent = tt('voice.local.failed'); });
@@ -33855,6 +33902,7 @@ function renderEditor(box) {
       } else E.dismissSaveError = toast(msg);
     };
     const save = async (id, value, message, createOnly = false, guestFirstSave = false, clipRecordId) => {
+      const metricUid=S.uid;
       const saved = await write(async () => {
         if (background) return background.save(id, value, {createOnly, clipRecordId});
         if (clipRecordId) { Object.assign(value, await window.NOTES_CLIP_CREATE(id, value, clipRecordId)); return; }
@@ -33864,6 +33912,7 @@ function renderEditor(box) {
       if (saved && !background && message) {
         toast(message, undefined, undefined, {keepAction:message === tt('live.saved')});
       }
+      voiceSavedBody(metricUid,value.body,saved);
       return saved;
     };
     // пока правил, заметку изменили на другом устройстве: правки в разных местах сливаем, в одних и тех же — наша версия копией рядом (02.11)
@@ -33937,7 +33986,9 @@ function renderEditor(box) {
     const card = wasNew && E.cardSections && window.NOTES_CREATE_TRAINING_CARD;
     const guestOffer = guestOn() && wasNew && !was && guestNewNotice(id);
     const clipRecordId = wasNew && fromClip ? clipRecordKey(S.uid, E.clipId) : undefined;
+    const voiceSaveUid=S.uid;
     const ok = card ? await write(() => card(id, doc), null, showSaveError) : await save(id, doc, revived || guestOffer ? null : mergedMsg || tt(wasNew ? 'ed.added' : 'live.saved'), wasNew && !!(E.dailyId || E.clipId), guestOn() && wasNew && !was, clipRecordId);
+    if(card)voiceSavedBody(voiceSaveUid,doc.body,ok);
     if (E.revoked) return;
     if (!ok) {
       if (card && write.err?.response?.data?.section?.code === 'study_section_changed') {
@@ -39955,6 +40006,66 @@ if(typeof window!=='undefined'){
  const enabled=()=>window.NOTES_FLAVOR==='public'&&window.NOTES_REMINDER_REPORT_ENABLED===true;
  const tracker=reminderInsights.tracker(async event=>{if(!enabled())return;if(!reminderInsights.keys.includes(event)&&event!=='queue_unknown')return;try{await fetch('/api/retenote/reminder-signal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});}catch(_){}});
  let expiry;const open=tracker.open,reset=tracker.reset;tracker.open=kind=>{clearTimeout(expiry);if(!enabled()){reset();return;}open(kind);expiry=setTimeout(()=>tracker.inspect(),1800000);};tracker.reset=()=>{clearTimeout(expiry);reset();};window.NOTES_REMINDER_REPORT=tracker;window.addEventListener?.('pagehide',()=>tracker.reset());
+}
+
+/* VOICE REPORT FLAG */
+// Only anonymous day/mode totals leave the device. Pending correlation is local, not a history.
+const voiceInsights=(()=>{
+ const DAY=864e5,fields=['start','insert','saved','cancel','unknown','launchError','saveError'],modes=['quick','editor'];
+ const day=t=>new Date(t+108e5).toISOString().slice(0,10),shift=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*DAY).toISOString().slice(0,10),integer=n=>Number.isSafeInteger(n)&&n>=0;
+ function begin(mode,at){if(!modes.includes(mode)||!Number.isFinite(at))return null;return {mode,at,insert:false,error:false,outcome:null};}
+ function event(state,type,now){
+  if(!state||state.outcome)return state;
+  if(now>=state.at+DAY){state.outcome='unknown';return state;}
+  if(now<state.at)return state;
+  if(type==='insert'&&state.mode==='editor')state.insert=true;
+  if(type==='error')state.error=true;
+  if(type==='cancel')state.outcome='cancel';
+  if(type==='saved'&&(state.mode==='quick'||state.insert))state.outcome='saved';
+  return state;
+ }
+ function totals(state){if(!state?.outcome)return null;return {day:day(state.at),mode:state.mode,counts:{start:1,insert:+state.insert,saved:+(state.outcome==='saved'),cancel:+(state.outcome==='cancel'),unknown:+(state.outcome==='unknown'),launchError:0,saveError:+state.error}};}
+ function valid(p){return p?.version===1&&/^\d{4}-\d{2}-\d{2}$/.test(p.day)&&modes.includes(p.mode)&&p.counts&&fields.every(k=>integer(p.counts[k]))&&Object.keys(p.counts).length===fields.length&&p.counts.saved+p.counts.cancel+p.counts.unknown===p.counts.start&&p.counts.saveError<=p.counts.start&&p.counts.insert<=p.counts.start&&(p.mode==='quick'?p.counts.insert===0:p.counts.saved<=p.counts.insert);}
+ function cell(D,d,mode){const matches=(D.days||[]).filter(x=>x.day===d&&x.mode===mode);if(matches.length!==1)return null;const row=matches[0];return valid({...row,version:row.version??D.version})?{...row.counts,complete:row.complete===1}:null;}
+ function windowOf(D,n,offset=0,mode='all'){
+  const to=shift(D.today,-2-n*offset),from=shift(to,-n+1),rows=Array.from({length:n},(_,i)=>{const d=shift(from,i),parts=(mode==='all'?modes:[mode]).map(m=>cell(D,d,m));return {day:d,value:parts.every(Boolean)?Object.fromEntries(fields.map(k=>[k,parts.reduce((a,b)=>a+b[k],0)])):null,complete:parts.every(x=>x?.complete)};});
+  const known=rows.filter(x=>x.value),sum=known.length?Object.fromEntries(fields.map(k=>[k,known.reduce((a,b)=>a+b.value[k],0)])):null;return {from,to,rows,sum,coverage:known.length,full:rows.every(x=>x.complete),rate:sum?.start?sum.saved/sum.start*100:null};
+ }
+ function compare(D,n,mode){const a=windowOf(D,n,0,mode),b=windowOf(D,n,1,mode);return {a,b,delta:a.full&&b.full&&a.rate!==null&&b.rate!==null?a.rate-b.rate:null};}
+ return {DAY,fields,modes,day,shift,integer,begin,event,totals,valid,cell,windowOf,compare};
+})();
+if(typeof module!=='undefined')module.exports=voiceInsights;
+// Adapter mutates one local transaction: concurrent tabs cannot finalize the same pending start twice.
+function voiceLedger(storage,{send,online=()=>true,now=()=>Date.now()}){
+ const M=voiceInsights,zero=()=>Object.fromEntries(M.fields.map(k=>[k,0]));
+ const put=(s,p)=>{const key=p.day+'|'+p.mode,b=s.outbox[key]??={version:1,day:p.day,mode:p.mode,counts:zero()};for(const k of M.fields)b.counts[k]+=p.counts[k];};
+ const expire=(s,t)=>{for(const [k,a]of Object.entries(s.pending)){M.event(a,'tick',t);if(a.outcome){put(s,M.totals(a));delete s.pending[k];}}for(const [k,p]of Object.entries(s.outbox))if(p.day<M.shift(M.day(t),-61))delete s.outbox[k];};
+ async function flush(){const canSend=online();const packets=await storage.mutate(s=>{expire(s,now());if(!canSend)return [];const packets=Object.values(s.outbox);s.outbox={};return packets;});for(const p of packets||[]){try{await send(p);}catch(_){/* At most one send: no retry of an unknown acknowledgement, no transmission identifiers. */}}}
+ async function change(fn){const t=now();await storage.mutate(s=>{expire(s,t);fn(s,t);});await flush();}
+ return {
+  start(key,mode){return change((s,t)=>{if(!s.pending[key])s.pending[key]=M.begin(mode,t);});},
+  event(key,type){return change((s,t)=>{const a=s.pending[key];if(a){M.event(a,type,t);if(a.outcome){put(s,M.totals(a));delete s.pending[key];}}});},
+  body(prefix,paths,ok){return change((s,t)=>{for(const [k,a]of Object.entries(s.pending)){if(k.startsWith(prefix)&&paths.has(k.slice(prefix.length))){M.event(a,ok?'saved':'error',t);if(a.outcome){put(s,M.totals(a));delete s.pending[k];}}}});},
+  launch(mode){return change((s,t)=>put(s,{day:M.day(t),mode,counts:{...zero(),launchError:1}}));},flush
+ };
+}
+if(typeof module!=='undefined')module.exports.ledger=voiceLedger;
+function voiceLocalStorage(name='rn-voice-report'){
+ let db;
+ return {async mutate(fn){
+  if(!db)db=new Promise(resolve=>{try{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve(null);}catch(_){resolve(null);}});
+  const conn=await db;if(!conn)return null;
+  return new Promise(resolve=>{let result;try{const tx=conn.transaction('state','readwrite'),st=tx.objectStore('state'),r=st.get('pending');r.onsuccess=()=>{try{const s=r.result||{pending:{},outbox:{}};result=fn(s);st.put(s,'pending');}catch(_){tx.abort();}};tx.oncomplete=()=>resolve(result);tx.onerror=tx.onabort=()=>resolve(null);}catch(_){resolve(null);}});
+ }};
+}
+if(typeof window!=='undefined'){
+ let ledger;
+ const enabled=()=>window.NOTES_FLAVOR==='public'&&window.NOTES_VOICE_REPORT_ENABLED===true;
+ const storage=voiceLocalStorage();
+ const get=()=>ledger??=voiceLedger(storage,{online:()=>navigator.onLine,send:p=>fetch('/api/retenote/voice-signal',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify(p)})});
+ const run=(method,...args)=>{if(!enabled())return;try{Promise.resolve(get()[method](...args)).catch(()=>{});}catch(_){}};
+ window.NOTES_VOICE_REPORT={enabled,start:(uid,path,mode)=>run('start',uid+'\n'+path,mode),event:(uid,path,type)=>run('event',uid+'\n'+path,type),launch:mode=>run('launch',mode),body(uid,paths,ok){run('body',uid+'\n',paths,ok);}};
+ window.addEventListener('online',()=>run('flush'));window.addEventListener('pageshow',()=>run('flush'));
 }
 
 /* IMPORT REPORT FLAG */
