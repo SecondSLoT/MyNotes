@@ -82,6 +82,51 @@
    Каждая запись — на одной строке, текст в одинарных кавычках (так файл читает сборка). Порядок — по экранам.
    Проверка — tests/strings_test.py: у каждого ключа в коде есть текст, и лишних текстов нет. */
 window.STR = {
+  'adm.clip.known.days': 'Известная часть периода',
+  'adm.clip.replaced.partial': 'Ссылки вместо статьи — {n}. Уже входят в «Ссылки»',
+  'adm.clip.zero': 'За период нет зафиксированных сохранений через клиппер',
+  'adm.clip.accounts.coverage': 'Отметки аккаунтов полны за {n} из {total} дней, раньше за {old} из {total}. Уникальные и повторные аккаунты показаны по известной части без сравнения',
+  'adm.clip.title': 'Веб-клиппер',
+  'adm.clip.period': 'Полные дни',
+  'adm.clip.days': '{n} дней',
+  'adm.clip.link': 'Ссылки',
+  'adm.clip.selection': 'Выделенный текст',
+  'adm.clip.article': 'Статьи',
+  'adm.clip.range': '{from} – {to} · раньше {oldFrom} – {oldTo} · МСК',
+  'adm.clip.scope': 'Считаем новые заметки из версий ReteNote, которые передают режим клиппера',
+  'adm.clip.coverage': 'Полные данные за {n} из {total} дней, раньше за {old} из {total}. Показываем известную часть без сравнения',
+  'adm.clip.start': 'Наблюдение с {date}',
+  'adm.clip.empty': 'Нет полных данных за оба периода. Первые полные сутки наблюдения ещё не завершились',
+  'adm.clip.missing': 'Неполные данные: {dates}',
+  'adm.clip.notes': 'Заметки',
+  'adm.clip.accounts': 'Аккаунты',
+  'adm.clip.repeat': 'Сохраняли повторно',
+  'adm.clip.was': 'Было {n} ({delta})',
+  'adm.clip.inperiod': 'за период',
+  'adm.clip.known': 'за известную часть периода',
+  'adm.clip.accounts.note': 'с сохранениями',
+  'adm.clip.accounts.partial': 'Неполные отметки аккаунтов: {n} из {total} дней',
+  'adm.clip.repeat.note': 'аккаунты с сохранениями в разные дни периода',
+  'adm.clip.saved': 'Что сохранили',
+  'adm.clip.selected': 'Выбранный период',
+  'adm.clip.previous': 'Раньше',
+  'adm.clip.replaced': 'Ссылки вместо статьи — {n} (было {old}). Уже входят в «Ссылки»',
+  'adm.clip.unknown': 'Неизвестный режим: {n}, раньше {old}. Сравнение режимов недоступно',
+  'adm.clip.trend': 'Заметки по дням',
+  'adm.clip.noCause': 'Штриховка отмечает неполные дни. Изменение чисел не объясняет его причину',
+  'adm.clip.daily': 'Числа по дням',
+  'adm.clip.all': 'Все режимы',
+  'adm.clip.back': 'Назад',
+  'adm.clip.summary': 'К сводке',
+  'adm.clip.day.unit': 'Даты по Москве · Сохранённые заметки',
+  'adm.clip.partial.value': '{n} · известная часть',
+  'adm.clip.missing.value': '— нет полных данных',
+  'adm.clip.how': 'Как считаем',
+  'adm.clip.how.save': 'Учитываем новые заметки, которые сервер принял из клиппера. После работы без сети заметка попадёт в день синхронизации. Правки и повтор одной отправки не прибавляют заметок',
+  'adm.clip.how.mode': 'Режим определяет материал, переданный в редактор. Если вместо статьи выбрали ссылку, она входит в «Ссылки». Статья целиком доступна с Pro. По этим числам нельзя узнать, сколько человек установили расширение или не смогли сохранить статью',
+  'adm.clip.how.accounts': 'Аккаунт с несколькими сохранениями учитываем один раз за период. Для повторного использования нужны сохранения хотя бы в два разных дня этого периода. Состав аккаунтов в соседних периодах может различаться. Удалённые аккаунты исключаем из числа аккаунтов. Общее число сохранений остаётся прежним',
+  'adm.clip.how.history': 'Отчёт охватывает версии приложения с передачей режима. Дни до начала наблюдения и пропуски показаны прочерком. Сегодняшний день не входит в сравнение',
+
   'adm.mc.storagepartial': 'Оценка по неполному охвату',
   'adm.mc.withoutstorage': 'Без хранения. Нет замеров ожидаемой статьи, итог неполный',
   'adm.mc.largest': 'Наибольший вклад в направлении изменения',
@@ -30024,6 +30069,7 @@ function newNote(direct = false, clip = null, template = null, card = null, dail
     Object.assign(S.editing.draft, clip.draft, { section: S.sections.has(section) ? section : '' });
     S.editing.allowUnfiled = true;
     S.editing.clipId = clip.ticket;
+    S.editing.clipAnalytics = clip.analytics || { v: 1, mode: 'unknown', replaced: false };
     S.editing.clipAssets = clip.assets || {};
     S.editing.clipImageLinks = clip.imageLinks || {};
     Object.assign(localImages, S.editing.clipAssets);
@@ -33074,6 +33120,8 @@ function renderEditor(box) {
     const wasNew = !E.id;
     const templateSource = wasNew ? E.templateSource : was?._templateSource;   // may still be waiting for its first sync
     if (templateSource && window.NOTES_FLAVOR === 'public') doc._templateSource = templateSource;
+    const clipSource = wasNew && fromClip ? E.clipAnalytics : was?._clipper; // сохраняется до первого подтверждённого ответа сервера
+    if (clipSource && window.NOTES_FLAVOR === 'public') doc._clipper = clipSource;
     const card = wasNew && E.cardSections && window.NOTES_CREATE_TRAINING_CARD;
     const guestOffer = guestOn() && wasNew && !was && guestNewNotice(id);
     const clipRecordId = wasNew && fromClip ? clipRecordKey(S.uid, E.clipId) : undefined;
