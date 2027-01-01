@@ -82,6 +82,75 @@
    Каждая запись — на одной строке, текст в одинарных кавычках (так файл читает сборка). Порядок — по экранам.
    Проверка — tests/strings_test.py: у каждого ключа в коде есть текст, и лишних текстов нет. */
 window.STR = {
+  'adm.sharing.gaps': ' Нет полных данных: {a}. В предыдущем окне: {b}',
+  'adm.sharing.partial': 'Показываем известную часть без сравнения неполных окон. В сводке только дни с обеими группами; доступная группа показана отдельно своим фильтром',
+  'adm.sharing.selected': 'Выбранный период',
+  'adm.sharing.previous': 'Раньше',
+  'adm.sharing.previous.value': 'Раньше {n}',
+  'adm.sharing.detail.range': '{group} · {a} – {b} · раньше {c} – {d} · МСК',
+
+  'lesson.aggregate.hint': ' Учёт использования получает только общие числа действий, без вопросов, ответов, оценок и связи с тобой',
+  'adm.sharing.training.unit': '{n|тренировка|тренировки|тренировок}',
+  'adm.sharing.outcomes.unknown': 'Достоверная доля недоступна: нет зарегистрированных итогов или окно неполно. Начало и итог могут приходиться на разные дни; незавершённые попытки не входят в знаменатель',
+  'adm.sharing.row.copy': 'Успешные копирования',
+  'adm.sharing.desc.copy': 'Сумма отдельных копирований заметки и раздела. Заметки внутри раздела не добавляют операций',
+  'adm.sharing.row.single': 'Отдельные заметки',
+  'adm.sharing.desc.single': 'Каждая успешно созданная личная копия по ссылке на заметку — одна операция',
+  'adm.sharing.row.section': 'Разделы',
+  'adm.sharing.desc.section': 'Завершённое копирование выбранной части раздела или раздела целиком',
+  'adm.sharing.row.inside': 'Заметки из разделов',
+  'adm.sharing.desc.inside': 'Сколько заметок перенесли в составе разделов. Разделы и подразделы в сумму не входят',
+  'adm.sharing.row.notes': 'Всего получено заметок',
+  'adm.sharing.desc.notes': 'Отдельные заметки плюс заметки из разделов. Учебные материалы из тренировок сюда не входят',
+  'adm.sharing.row.doc': 'Копии с документами',
+  'adm.sharing.desc.doc': 'Операции хотя бы с одним перенесённым документом. Копия с документом и аудио входит в оба ряда',
+  'adm.sharing.row.audio': 'Копии с аудио',
+  'adm.sharing.desc.audio': 'Операции хотя бы с одной перенесённой аудиозаписью. Копия с документом и аудио входит в оба ряда',
+  'adm.sharing.row.started': 'Начатые попытки',
+  'adm.sharing.desc.started': 'Первое действие с вопросом, включая показ ответа или пропуск. Один просмотр ссылки сюда не входит',
+  'adm.sharing.row.full': 'Дошли до конца',
+  'adm.sharing.desc.full': 'Дошли до конца основного списка вопросов. Отдельные вопросы могли пропустить',
+  'adm.sharing.row.early': 'Завершили досрочно',
+  'adm.sharing.desc.early': 'Нажали «Завершить тренировку» до конца списка. Закрытие вкладки сюда не входит',
+  'adm.sharing.row.again': 'Начали повтор сложного',
+  'adm.sharing.desc.again': 'Начали разбирать сложные вопросы после итога. Считаем первый такой повтор в каждой попытке',
+  'adm.sharing.row.saved': 'Сохранения в библиотеку',
+  'adm.sharing.desc.saved': 'Операции с хотя бы одним новым вопросом. Сохранение возможно и после досрочного завершения',
+  'adm.sharing.row.units': 'Сохранённые вопросы',
+  'adm.sharing.desc.units': 'Каждый новый выбранный пропуск или направление — отдельный вопрос',
+  'adm.sharing.row.made': 'Новые личные заметки',
+  'adm.sharing.desc.made': 'Несколько пропусков одного текста могут попасть в одну заметку. Дополнение старой заметки не увеличивает это число',
+  'adm.sharing.title': 'Материалы по ссылке',
+  'adm.sharing.now': 'Ссылки сейчас',
+  'adm.sharing.calculated': 'Расчёт на {time} · МСК',
+  'adm.sharing.read': 'На чтение',
+  'adm.sharing.copy': 'На копирование',
+  'adm.sharing.counts': 'Заметки — {notes} · Разделы — {sections}',
+  'adm.sharing.fixed': 'Фиксированные заметки — {n}',
+  'adm.sharing.lessons': 'Тренировки по ссылке',
+  'adm.sharing.addresses': 'Действующих адресов — {n} · Тренировок с несколькими адресами — {many}',
+  'adm.sharing.snapshot.note': 'Это существующие записи ссылок, без обещания доступности каждого материала. Число адресов не означает число материалов или просмотров',
+  'adm.sharing.period': 'Полные дни',
+  'adm.sharing.actions': 'Что сделали получатели',
+  'adm.sharing.days': '{n} дней',
+  'adm.sharing.range': '{a} – {b} · раньше {c} – {d} · МСК',
+  'adm.sharing.mode': 'Режим в момент действия',
+  'adm.sharing.both': 'Все',
+  'adm.sharing.account': 'С входом',
+  'adm.sharing.guest': 'Без входа',
+  'adm.sharing.coverage.note': 'Копии и сохранения с входом подтверждаются сервером, остальные действия известны по сигналам браузера. Часть сигналов может не дойти, в том числе без сети. Уникальность людей и причинность не определяем',
+  'adm.sharing.save': 'Сохранения из тренировки',
+  'adm.sharing.coverage': '{title}: {n} из {total} дней учёта, раньше — {old} из {total}',
+  'adm.sharing.empty': 'Нет достоверной истории. Срез ссылок доступен независимо от начала сбора',
+  'adm.sharing.back': 'Назад',
+  'adm.sharing.summary': 'К сводке',
+  'adm.sharing.copy.title': 'Копирование заметок и разделов',
+  'adm.sharing.was': 'Было {n} ({delta})',
+  'adm.sharing.outcomes': 'Учтённые итоги: {n} из {total} дошли до конца. Доля — {pct}%, раньше — {old}%, разность — {delta} п. п. Незавершённые попытки не входят в знаменатель. Прочерк означает недоступную долю',
+  'adm.sharing.average': 'В среднем заметок за копирование раздела — {now}, раньше — {old}. Категории документов и аудио пересекаются',
+  'adm.sharing.how': 'Как считаем',
+  'adm.sharing.how.text': 'Суммы по дню получения сервером в МСК, сегодня исключено. Начало и итог могут приходиться на разные дни. Пауза, продолжение, повторный показ результата и повтор трудного не создают новую попытку. Сохранённые вопросы и новые заметки считаются отдельно. Старые клиенты и неполученные сигналы ограничивают охват; историю задним числом не восстанавливаем',
+
   'adm.clip.known.days': 'Известная часть периода',
   'adm.clip.replaced.partial': 'Ссылки вместо статьи — {n}. Уже входят в «Ссылки»',
   'adm.clip.zero': 'За период нет зафиксированных сохранений через клиппер',
@@ -38841,6 +38910,74 @@ async function openPersonalCopy(token) {
   catch(e){if(current()){state=!op||e.code==='storage'?'storage':'error';draw('retry');}}
 }
 
+/* SHARING REPORT FLAG */
+// RN087: расчёты только по дневным числовым агрегатам. Общий расчётный слой отчёта и локальных отметок.
+const sharingInsights=(()=>{
+ const fields={copy:['single','section','inside','doc','audio'],practice:['started','full','early','again'],save:['saved','units','made']};
+ const day=ms=>new Date(ms+108e5).toISOString().slice(0,10);
+ const shift=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+ const integer=n=>Number.isSafeInteger(n)&&n>=0;
+ function valid(source,counts){
+  if(!fields[source]||!counts||typeof counts!=='object'||Array.isArray(counts)||!Object.keys(counts).length||!Object.keys(counts).every(k=>fields[source].includes(k)&&integer(counts[k])))return false;
+  const v=Object.fromEntries(fields[source].map(k=>[k,counts[k]||0]));
+  if(source==='copy')return v.inside>=v.section&&v.doc<=v.single+v.section&&v.audio<=v.single+v.section;
+  if(source==='save')return v.units>=v.saved&&v.made<=v.units&&(v.saved>0||v.units===0);
+  return true;
+ }
+ function derive(v){const out={...v,copy:null,notes:null};if(integer(v.single)&&integer(v.section))out.copy=v.single+v.section;if(integer(v.single)&&integer(v.inside))out.notes=v.single+v.inside;out.mean=integer(v.inside)&&v.section>0?v.inside/v.section:null;out.finish=integer(v.full)&&integer(v.early)&&v.full+v.early>0?100*v.full/(v.full+v.early):null;return out;}
+ function windowOf(data,n,group,offset){
+  const from=shift(data.today,-n*(offset+1)),to=shift(data.today,-n*offset-1),groups=group==='both'?['account','guest']:[group],days=[];
+  if(![7,30].includes(n)||!['account','guest','both'].includes(group))throw Error('Unsupported reporting window');
+  const sums={},coverage={copy:0,practice:0,save:0},known={copy:false,practice:false,save:false};
+  for(let i=0;i<n;i++){
+   const date=shift(from,i),row={day:date,values:{},complete:{}};
+   for(const [source,keys]of Object.entries(fields)){
+    const cells=groups.map(mode=>(data.days||[]).find(p=>p.day===date&&p.mode===mode&&p.source===source));
+    const usable=cells.every(p=>p&&valid(source,p.counts)&&keys.every(k=>integer(p.counts[k])));
+    const complete=usable&&cells.every(p=>p.complete===1);row.complete[source]=complete;
+    if(complete)coverage[source]++;
+    // В сводке неизвестная группа не заменяется нулём. Частичный нулевой день неизвестен.
+    const observed=usable&&(complete||cells.some(p=>keys.some(k=>p.counts[k]>0)));
+    for(const key of keys){const value=observed?cells.reduce((a,p)=>a+p.counts[key],0):null;row.values[key]=value;if(value!==null){sums[key]=(sums[key]||0)+value;known[source]=true;}}
+   }
+   row.values=derive(row.values);days.push(row);
+  }
+  for(const [source,keys]of Object.entries(fields))if(!known[source])for(const k of keys)sums[k]=null;
+  for(const key of Object.keys(sums))if(!Number.isSafeInteger(sums[key]))sums[key]=null;
+  const values=derive(sums);if(coverage.practice!==n)values.finish=null;if(coverage.copy!==n)values.mean=null;
+  return {from,to,days,values,coverage,known};
+ }
+ function compare(data,n=7,group='both'){
+  const current=windowOf(data,n,group,0),previous=windowOf(data,n,group,1),delta={};
+  const sources={...Object.fromEntries(Object.entries(fields).flatMap(([s,ks])=>ks.map(k=>[k,s]))),copy:'copy',notes:'copy',mean:'copy',finish:'practice'};
+  for(const [key,source]of Object.entries(sources)){
+   const full=current.coverage[source]===n&&previous.coverage[source]===n,a=current.values[key],b=previous.values[key];
+   delta[key]=full&&Number.isFinite(a)&&Number.isFinite(b)?a-b:null;
+   if(!full&&['finish','mean'].includes(key)){current.values[key]=null;previous.values[key]=null;}
+  }
+  return {current,previous,delta};
+ }
+ // Только локальные биты существующей попытки/операции. Передача не получает остальную state.
+ async function claim(state,key,mode,source,counts,write,send,enabled=false){
+  if(!enabled||state.reportEligible!==true||!['account','guest'].includes(mode)||!valid(source,counts))return false;
+  if((['started','full','early','again'].includes(key)?'practice':key==='copy'?'copy':key==='save'?'save':null)!==source)return false;
+  const slot=['full','early'].includes(key)?'outcome':key;
+  if(!['started','full','early','again','copy','save'].includes(key)||state.reported?.[slot])return false;
+  const next={...state,reported:{...state.reported,[slot]:true,...(counts.started?{started:true}:{})}};
+  try{if(await write(next,slot)!==true)return false;}catch(_){return false;}
+  Object.assign(state,next); // сохраняем ДО попытки отправки, неизвестный исход не повторяем
+  try{await send({mode,source,counts:{...counts}});}catch(_){}
+  return true;
+ }
+ return {fields,day,shift,valid,derive,windowOf,compare,claim};
+})();
+if(typeof module!=='undefined')module.exports=sharingInsights;
+
+if(typeof window!=='undefined')window.NOTES_SHARING_REPORT={
+ enabled:()=>window.NOTES_FLAVOR==='public'&&window.NOTES_SHARING_ENABLED===true,
+ async send(payload){if(!this.enabled())return false;const {mode,source,counts}=payload||{};if(!['account','guest'].includes(mode)||!sharingInsights.valid(source,counts)||mode==='account'&&source!=='practice')return false;try{return (await fetch('/api/retenote/sharing-signal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,source,counts:{...counts}}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true})).ok;}catch(_){return false;}}
+};
+
 // RN-040: the UI kit owns presentation; this module owns snapshots and local attempts.
 // Shared by PocketBase and the local guest transaction. Offsets come from
 // the Markdown lexer so code blocks and literal braces survive materialization.
@@ -39162,7 +39299,7 @@ async function openLesson(token){
 function mountLesson(root,snapshot,options={}){
   const {token,signal,preview=false}=options,api=window.NOTES_LESSON,uid=S.uid,session=currentSettingsSession();let live=true,state=options.stored||{},busy=false,screen='question',repeat=false,queue=snapshot.cards.map(c=>c.id),position=0,shown=false,input='',result=null,picked=new Set(),saved=new Map(),urls=new Map(),blobs=new Map(),failure='',returnFocus=null,compareCard=null,compareMine=null,personalImages=new Map(),versionState='',versionTarget=null,workSequence=0,pickerOpening=false;
   let latestSnapshot=snapshot;
-  let attempt=state.attempt&&state.attempt.version===snapshot.version?state.attempt:{version:snapshot.version,index:0,answers:{},shown:false,input:'',finished:false};position=attempt.index||0;shown=!!attempt.shown;input=attempt.input||'';result=attempt.result||null;if(attempt.finished)screen='results';if(state.replay&&state.replay.version===snapshot.version){repeat=true;queue=state.replay.queue;position=state.replay.index;shown=state.replay.shown;input=state.replay.input;result=state.replay.result;screen='question';}
+  let attempt=state.attempt&&state.attempt.version===snapshot.version?state.attempt:{version:snapshot.version,index:0,answers:{},shown:false,input:'',finished:false,reportEligible:!preview&&!!window.NOTES_SHARING_REPORT?.enabled()};position=attempt.index||0;shown=!!attempt.shown;input=attempt.input||'';result=attempt.result||null;if(attempt.finished)screen='results';if(state.replay&&state.replay.version===snapshot.version){repeat=true;queue=state.replay.queue;position=state.replay.index;shown=state.replay.shown;input=state.replay.input;result=state.replay.result;screen='question';}
   const current=()=>live&&!signal?.aborted&&uid===S.uid&&session===settingsSession;
   let accessTimer,checkingAccess=false;
   function armAccess(){clearTimeout(accessTimer);if(preview||!snapshot.expiresAt)return;const end=Date.parse(snapshot.expiresAt),left=end-Date.now();if(!Number.isFinite(end))return;accessTimer=setTimeout(()=>{if(!current())return;if(end<=Date.now())options.onAccessError?.({status:410});else armAccess();},Math.max(0,Math.min(left,2147483647)));}
@@ -39235,11 +39372,17 @@ function mountLesson(root,snapshot,options={}){
   }
   const mediaKey=(c,version=snapshot.version)=>(version||'preview')+':'+(c.group||c.id);
   async function loadMedia(c,version=snapshot.version){const keyForCard=mediaKey(c,version);if(urls.has(keyForCard))return;const map=new Map(),items=[];try{for(const key of c.media?.keys||[]){let progress=root.querySelector('[data-lesson-media]');if(!progress){progress=document.createElement('p');progress.className='hint';progress.dataset.lessonMedia='';progress.setAttribute('role','status');root.append(progress);}progress.textContent=tt('imp.img',{n:items.length,total:c.media.keys.length});const blob=preview&&c.source?await api.image({action:'media',target:snapshot.target,source:c.source,revision:c.sourceRevision,index:c.media.keys.indexOf(key)},signal,true):await api.image({token,version,card:c.id,key},signal);if(!current()){map.forEach(URL.revokeObjectURL);return;}items.push([key,blob]);map.set(key,URL.createObjectURL(blob));}urls.set(keyForCard,map);blobs.set(keyForCard,items);}catch(e){map.forEach(URL.revokeObjectURL);throw e;}}
-  function record(value){const c=card();if(!repeat&&!attempt.answers[c.id])attempt.answers[c.id]=value;}
+  let reportQueue=Promise.resolve();
+  function reportPractice(key){
+    if(preview||!attempt.reportEligible||!current())return;
+    const mode=guestOn()?'guest':'account',run=attempt,version=attempt.version;
+    reportQueue=reportQueue.then(async()=>{if(!current()||attempt!==run)return;await persist();if(!current()||attempt!==run)return;const markStarted=key==='early'&&!run.reported?.started,counts={[key]:1,...(markStarted?{started:1}:{})};return sharingInsights.claim(run,key,mode,'practice',counts,(_next,slot)=>api.claimReport(token,slot,version,markStarted),p=>window.NOTES_SHARING_REPORT.send(p),window.NOTES_SHARING_REPORT.enabled());}).catch(()=>{});
+  }
+  function record(value){if(!repeat)reportPractice('started');const c=card();if(!repeat&&!attempt.answers[c.id])attempt.answers[c.id]=value;}
   function next(afterTyping=false){
     if(!current()||busy)return;
     const follow=root.contains(document.activeElement)||document.activeElement===document.body;
-    missed=false;position++;shown=false;input='';result=null;if(!repeat){attempt.index=position;attempt.shown=false;attempt.input='';attempt.result=null;if(position>=queue.length)attempt.finished=true;}if(position>=queue.length)screen='results';void persist();draw(false);
+    missed=false;position++;shown=false;input='';result=null;if(!repeat){attempt.index=position;attempt.shown=false;attempt.input='';attempt.result=null;if(position>=queue.length){attempt.finished=true;reportPractice('full');}}if(position>=queue.length)screen='results';void persist();draw(false);
     if(follow)focus(afterTyping?'#lesson-exact-input':'h3');
   }
   function stats(){const grades=[0,0,0],hard=[];let exactCount=0,correct=0,skipped=0;for(const [id,a]of Object.entries(attempt.answers)){if(a.grade){grades[a.grade-1]++;if(a.grade<3)hard.push(id);}if(a.exact){exactCount++;if(a.correct)correct++;else hard.push(id);}if(a.skipped)skipped++;}return {grades,exact:exactCount,correct,skipped,unseen:snapshot.cards.length-Object.keys(attempt.answers).length,hard:[...new Set(hard)]};}
@@ -39249,7 +39392,7 @@ function mountLesson(root,snapshot,options={}){
     if(screen==='comparison'){drawComparison();return;}
     if(screen==='results'){
       const s=stats(),remaining=snapshot.cards.filter(c=>!saved.has(c.id)),hardRemaining=s.hard.filter(id=>!saved.has(id));root.innerHTML=(preview?lessonHeader(tt('share.preview')):'')+lessonChanges(changes().length)+lessonResults({...s,hard:s.hard.length,remaining:remaining.length,hardRemaining:hardRemaining.length,repeat});
-      root.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{const a=b.dataset.lesson;if(a==='back'){cleanup();options.onBack?.();}if(a==='repeat'){queue=snapshot.cards.filter(c=>s.hard.includes(c.id)).map(c=>c.id);position=0;missed=false;repeat=true;shown=false;input='';result=null;screen='question';void persist();draw();focus();}if(['difficult','all','pick'].includes(a)){picked=new Set(a==='difficult'?hardRemaining:remaining.map(c=>c.id));returnFocus=a;screen='picker';pickerOpening=true;void work(async active=>{await refreshSaved(active);if(!active())return;const missing=snapshot.cards.filter(c=>!saved.has(c.id));if(!missing.length){screen='results';return;}picked=new Set(a==='difficult'?s.hard.filter(id=>!saved.has(id)):missing.map(c=>c.id));});}if(a==='compare')void compareNext();});
+      root.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{const a=b.dataset.lesson;if(a==='back'){cleanup();options.onBack?.();}if(a==='repeat'){if(s.hard.length)reportPractice('again');queue=snapshot.cards.filter(c=>s.hard.includes(c.id)).map(c=>c.id);position=0;missed=false;repeat=true;shown=false;input='';result=null;screen='question';void persist();draw();focus();}if(['difficult','all','pick'].includes(a)){picked=new Set(a==='difficult'?hardRemaining:remaining.map(c=>c.id));returnFocus=a;screen='picker';pickerOpening=true;void work(async active=>{await refreshSaved(active);if(!active())return;const missing=snapshot.cards.filter(c=>!saved.has(c.id));if(!missing.length){screen='results';return;}picked=new Set(a==='difficult'?s.hard.filter(id=>!saved.has(id)):missing.map(c=>c.id));});}if(a==='compare')void compareNext();});
     }else{
       const c=card();if(!c){screen='results';draw();return;}const ex=exact(c),typing=ex&&!shown;
       const prefix=html=>html.replace(/((?:id|for|form|aria-labelledby)=["'])((?:exact-|reveal)[^"']*)(["'])/g,'$1lesson-$2$3');
@@ -39269,7 +39412,7 @@ function mountLesson(root,snapshot,options={}){
         (shown&&!c.gap?'<div data-lesson-answer class="lesson-answer"></div>':'')+controls+
         (proceed?lessonButton('next',extended?tt('lesson.gap.next'):tt('btn.continue'),extended?'link-like':'primary'):'')+
         lessonButton('skip',tt('lesson.skip'),'link-like')+(preview?'':lessonButton('finish',tt('lesson.finish'),'link-like'))+
-        '<p class="hint">'+tt('lesson.private')+'</p></div>';
+        '<p class="hint">'+tt('lesson.private')+(window.NOTES_SHARING_REPORT?.enabled()?tt('lesson.aggregate.hint'):'')+'</p></div>';
       const passage=root.querySelector('.practice-passage');
       if(passage){
         const paint=()=>{
@@ -39294,9 +39437,9 @@ function mountLesson(root,snapshot,options={}){
         advance=setTimeout(()=>{if(current()&&card()===c&&screen==='question'&&!busy)void verifyAccess().then(ok=>{if(ok&&current()&&card()===c&&!busy)next(true);});},750);
       }
       root.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{const action=b.dataset.lesson;
-        if(action==='back'){cleanup();options.onBack?.();}if(action==='reveal')void work(async()=>{await loadMedia(c);if(!current())return;shown=true;if(!repeat)attempt.shown=true;await persist();});
+        if(action==='back'){cleanup();options.onBack?.();}if(action==='reveal')void work(async()=>{await loadMedia(c);if(!current())return;shown=true;if(!repeat){reportPractice('started');attempt.shown=true;}await persist();});
         if(action==='skip'){record({skipped:true});next();}if(action==='next')next(extended);
-        if(action==='finish'){attempt.finished=true;screen='results';void persist();draw();focus();}
+        if(action==='finish'){reportPractice('early');attempt.finished=true;screen='results';void persist();draw();focus();}
         if(action==='compare')void compareNext();
       });
       root.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{record({grade:+b.dataset.g});next();});
@@ -39307,7 +39450,7 @@ function mountLesson(root,snapshot,options={}){
         reveal.onclick=()=>void work(async()=>{
           await loadMedia(c);if(!current())return;
           if(!extended)record({skipped:true});
-          shown=true;if(!repeat)attempt.shown=true;await persist();
+          shown=true;if(!repeat){reportPractice('started');attempt.shown=true;}await persist();
         }).then(()=>{if(extended&&current()&&card()===c&&shown&&document.activeElement===document.body)focus('[data-g]');});
       }
       const retry=root.querySelector('#lesson-exact-retry');if(retry)retry.onclick=()=>{input='';result=null;if(!repeat){attempt.result=null;attempt.input='';}void persist();draw();focus('#lesson-exact-input');};
@@ -39336,7 +39479,7 @@ function mountLesson(root,snapshot,options={}){
     try{
       const fresh=await api.call('read',{token},signal);if(!current())return;
       if(fresh.version!==target){latestSnapshot=fresh;versionState='';failure=tt('lesson.versionAgain');return;}
-      const nextAttempt={version:target,index:0,answers:{},shown:false,input:'',finished:false},nextState={...state,attempt:nextAttempt,replay:null};
+      const nextAttempt={version:target,index:0,answers:{},shown:false,input:'',finished:false,reportEligible:!!window.NOTES_SHARING_REPORT?.enabled()},nextState={...state,attempt:nextAttempt,replay:null};
       await api.meta(token,nextState);if(!current())return;
       state=nextState;attempt=nextAttempt;snapshot=fresh;latestSnapshot=fresh;queue=fresh.cards.map(c=>c.id);position=0;missed=false;repeat=false;shown=false;input='';result=null;screen='question';versionState='';failure='';
       urls.forEach(map=>map.forEach(URL.revokeObjectURL));urls=new Map();blobs=new Map();root.closest('[role=dialog]')?.querySelector('h2')?.replaceChildren(document.createTextNode(fresh.title||tt('lesson.title')));
