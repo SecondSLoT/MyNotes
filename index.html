@@ -1530,6 +1530,12 @@ window.STR = {
   'tbl.del': 'Удалить таблицу',
   'ed.wait.img': 'Жду, пока закончатся загрузки…',
   'tb.color': 'Цвет текста',
+  'tb.marker': 'Маркер',
+  'tb.markerColor': 'Цвет маркера',
+  'tb.markerRemove': 'Снять выделение маркером',
+  'color.yellow': 'Жёлтый',
+  'color.sky': 'Голубой',
+  'color.pink': 'Розовый',
   'tb.task': 'Чек-лист',
   'tb.quote': 'Цитата',
   'tb.note.visual': 'Ссылка на заметку',
@@ -8540,6 +8546,60 @@ button.editor-note-path:focus-visible { outline:2px solid var(--library-focus); 
   display:flex; flex:none; gap:2px; min-inline-size:var(--library-target); min-block-size:var(--library-target);
   border-radius:var(--rad-m); font:550 .9375rem/1.2 var(--f-body);
 }
+/* Штрих на тексте и образцы в панели. У поиска остаётся свой mark. */
+:root {
+  --marker-check:#17212c;
+  --pen-yellow-light:#ffe52b;
+  --pen-green-light:#86ed99;
+  --pen-sky-light:#81d8ff;
+  --pen-pink-light:#ffa8cf;
+  --pen-orange-light:#ffb568;
+  --pen-yellow-dark:#806212;
+  --pen-green-dark:#23603c;
+  --pen-sky-dark:#205578;
+  --pen-pink-dark:#843956;
+  --pen-orange-dark:#88461c;
+}
+[data-pen="yellow"] { --pen:var(--pen-yellow-light); }
+[data-note-marker="yellow"] { --stroke:var(--stroke-yellow-light); }
+[data-pen="green"] { --pen:var(--pen-green-light); }
+[data-note-marker="green"] { --stroke:var(--stroke-green-light); }
+[data-pen="sky"] { --pen:var(--pen-sky-light); }
+[data-note-marker="sky"] { --stroke:var(--stroke-sky-light); }
+[data-pen="pink"] { --pen:var(--pen-pink-light); }
+[data-note-marker="pink"] { --stroke:var(--stroke-pink-light); }
+[data-pen="orange"] { --pen:var(--pen-orange-light); }
+[data-note-marker="orange"] { --stroke:var(--stroke-orange-light); }
+:root[data-theme="dark"] [data-note-marker="yellow"] { --stroke:var(--stroke-yellow-dark); }
+:root[data-theme="dark"] [data-note-marker="green"] { --stroke:var(--stroke-green-dark); }
+:root[data-theme="dark"] [data-note-marker="sky"] { --stroke:var(--stroke-sky-dark); }
+:root[data-theme="dark"] [data-note-marker="pink"] { --stroke:var(--stroke-pink-dark); }
+:root[data-theme="dark"] [data-note-marker="orange"] { --stroke:var(--stroke-orange-dark); }
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) [data-note-marker="yellow"] { --stroke:var(--stroke-yellow-dark); }
+  :root:not([data-theme="light"]) [data-note-marker="green"] { --stroke:var(--stroke-green-dark); }
+  :root:not([data-theme="light"]) [data-note-marker="sky"] { --stroke:var(--stroke-sky-dark); }
+  :root:not([data-theme="light"]) [data-note-marker="pink"] { --stroke:var(--stroke-pink-dark); }
+  :root:not([data-theme="light"]) [data-note-marker="orange"] { --stroke:var(--stroke-orange-dark); }
+}
+[data-note-marker] {
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  border-image:var(--stroke) 0 10 fill / 0 .45em / 0 .18em stretch;
+}
+.adaptive-format .marker-tool { flex-direction:column; }
+.marker-tool::after {
+  content:""; inline-size:21px; block-size:4px; background:var(--pen);
+  border-radius:3px 1px; transform:skewX(-19deg) rotate(-3deg);
+}
+.marker-palette { display:flex; flex-wrap:wrap; justify-content:space-evenly; }
+.editor-commands + .marker-palette { border-block-start:1px solid var(--line); padding-block-start:4px; margin-block-start:4px; }
+.marker-palette span {
+  display:grid; place-items:center; inline-size:26px; block-size:26px;
+  border-radius:var(--rad-pill); background:var(--pen); color:var(--marker-check);
+}
+.marker-palette [aria-pressed=false] svg { visibility:hidden; }
+.adaptive-format [data-format=marker] .editor-extras { inset-inline:0; margin-inline:auto; max-inline-size:240px; }
+
 .adaptive-format .lib-tool b { font-size:16px; }
 .adaptive-format .lib-tool:disabled, .table-strip button:disabled { opacity:.4; cursor:default; }
 .adaptive-format .lib-tool:is(.on,.table-context,[aria-pressed=true]),
@@ -13537,6 +13597,7 @@ const UI_ICONS = {
   print: '<path d="M7 8V3.5h10V8M7 16H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-3M7 13h10v7.5H7ZM17.5 10.5h.3"/>',
   sort: '<path d="M4 5h14M4 10h10M4 15h6m7-5v10m-3-3 3 3 3-3"/>',
   trash: '<path d="M4 7h16m-11 0V4.5h6V7M6 7l1 13h10l1-13M10 10v7m4-7v7"/>',
+  marker: '<path d="m4 13 10-10q1-1 2 0l5 5q1 1 0 2L11 20l-2-2-3 .8L3.4 16l2.2-1.6zM7 10l7 7"/><path fill="currentColor" d="m4 16-2 4h3.5L7 18z"/>',
   bold: '<path d="M6.5 4.5h6a4 4 0 0 1 0 8h-6Zm0 8h7a3.75 3.75 0 0 1 0 7.5h-7Z"/>',
   underline: '<path d="M6 4v7a6 6 0 0 0 12 0V4M4.5 21h15"/>',
   strike: '<path d="M17.5 6.3C16.5 3.2 7 3 6.8 7.7c0 1.1.5 1.9 1.6 2.5M4 12h16m-5 1.7c1.6.7 2.5 1.6 2.5 3.1 0 4.7-10.2 4.5-11.2.6"/>',
@@ -16466,8 +16527,67 @@ function editorShortcutTip(bar) {
   return tip;
 }
 
+// Цвета из фиксированной палитры. Один вектор на цвет и тему, без измерения текста.
+// Края сохраняют ширину при растяжении середины. clone повторяет их на каждом переносе.
+const NOTE_MARKERS = ['yellow','green','sky','pink','orange'];
+function installMarkerInk() {
+  const root = document.documentElement;
+  if (root.style.getPropertyValue('--stroke-yellow-light')) return;
+  const tokens = getComputedStyle(root);
+  for (const color of NOTE_MARKERS) for (const theme of ['light','dark']) {
+    const key = color + '-' + theme;
+    const paint = tokens.getPropertyValue('--pen-' + key).trim();
+    if (!paint) continue;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="26" viewBox="0 0 240 26" fill="${paint}">
+      <path opacity=".49" d="M7 7Q28 9 65 7T133 7Q173 7 211 4L239 3 232 20Q181 19 139 22T70 23Q44 22 1 24Z"/>
+      <path opacity=".38" d="M9 5Q43 8 71 6T145 5Q187 6 238 2L231 21Q162 22 122 24T56 22L3 25Z"/>
+      <path opacity=".27" d="M6 11Q46 12 86 9T162 8L237 6 230 17Q177 18 115 20T51 20L2 22Z"/>
+      <path opacity=".4" d="M8 4.1Q51 7 91 5L140 4Q68 8 8 5ZM0 25L5 12 2 23 48 22 3 25ZM169 21L234 20 232 22ZM208 3L240 1 239 2Z"/>
+    </svg>`;
+    root.style.setProperty('--stroke-' + key, 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  }
+}
+
+function editorMarker({color, onApply, onPick}) {
+  installMarkerInk();
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'lib-tool marker-tool';
+  button.dataset.md = 'marker';
+  button.innerHTML = uiIcon('marker');
+  button.onmousedown = e => e.preventDefault();
+  button.onclick = e => onApply(button.dataset.pen, e);
+  const palette = document.createElement('div');
+  palette.className = 'marker-palette';
+  palette.setAttribute('role','group');
+  palette.setAttribute('aria-label',tt('tb.markerColor'));
+  const labels = [tt('color.yellow'), tt('color.green'), tt('color.sky'), tt('color.pink'), tt('color.orange')];
+  NOTE_MARKERS.forEach((value,i) => {
+    const choice = document.createElement('button');
+    choice.type = 'button';
+    choice.className = 'lib-tool';
+    choice.title = labels[i];
+    choice.setAttribute('aria-label',labels[i]);
+    choice.dataset.pen = value;
+    choice.innerHTML = '<span>' + uiIcon('check',16) + '</span>';
+    choice.onclick = e => onPick(value, e);
+    palette.append(choice);
+  });
+  function update(value, active = false) {
+    const index = Math.max(0, NOTE_MARKERS.indexOf(value));
+    button.dataset.pen = NOTE_MARKERS[index];
+    button.title = (active ? tt('tb.markerRemove') : tt('tb.marker')) + ' · ' + labels[index];
+    button.setAttribute('aria-label',button.title);
+    button.setAttribute('aria-pressed',String(active));
+    button.classList.toggle('on',active);
+    for (const b of palette.children) b.setAttribute('aria-pressed',String(b.dataset.pen === button.dataset.pen));
+  }
+  update(color);
+  return {button, palette, update};
+}
+
 // Группы и режим используют один механизм позиционирования и возврата фокуса.
-function editorAdaptiveBar({id, current, onMode, actions, keepOpen, isBodyField}) {
+function editorAdaptiveBar({id, current, onMode, actions, keepOpen, isBodyField, marker}) {
   const bar = document.createElement('div');
   bar.className = 'editor-format adaptive-format';
   const header = document.createElement('div');
@@ -16511,6 +16631,14 @@ function editorAdaptiveBar({id, current, onMode, actions, keepOpen, isBodyField}
   modeLabel(current);
   header.append(mode.root);
   const styles = disclosure('styles', tt('tb.styles'), '<b>Aa</b>' + uiIcon('expand',12));
+  const colors = marker && disclosure('marker', tt('tb.markerColor'), uiIcon('expand',16));
+  if (marker) {
+    buttons.set('marker', marker.button);
+    colors.panel.replaceChildren();
+    // В Aa палитра открыта сразу. Выбор никогда не требует второго всплывающего слоя.
+    marker.palette.addEventListener('click', e => { if (e.target.closest('button')) close(); }, true);
+    marker.button.addEventListener('click', () => close(), true);
+  }
   const lists = disclosure('lists', tt('tb.lists'), uiIcon('bullets',16) + uiIcon('expand',12));
   const insert = disclosure('insert', tt('tb.insert'), uiIcon('add'));
   function close(restore = false) {
@@ -16522,7 +16650,7 @@ function editorAdaptiveBar({id, current, onMode, actions, keepOpen, isBodyField}
     const css = getComputedStyle(bar);
     const count = Math.floor((bar.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight)) /
       parseFloat(css.getPropertyValue('--library-target')));
-    const next = [16,13,10,9,8,7,5].find(n => n <= count) || 5;
+    const next = (marker ? [18,17,15,13,10,9,8,7,5] : [16,13,10,9,8,7,5]).find(n => n <= count) || 5;
     if (layout === next) {
       menus.forEach(menu => menu.reposition());
       return;
@@ -16538,29 +16666,37 @@ function editorAdaptiveBar({id, current, onMode, actions, keepOpen, isBodyField}
     const take = key => {
       if (hidden.delete(key)) direct.push(buttons.get(key));
     };
-    const text = ['bold','italic','underline','strike','color'];
-    if (next >= 13) text.forEach(take);
-    else direct.push(styles.root);
+    const text = ['bold','italic','underline','strike','color','marker'];
+    const compact = next < (marker ? 15 : 13);
+    if (compact) direct.push(styles.root);
+    else text.forEach(take);
+    if (marker) {
+      // На средней ширине начертания в Aa, цвет и маркер остаются рядом.
+      if (next === 13) { take('color'); take('marker'); }
+      if (next >= 13) direct.push(colors.root);
+      (next >= 13 ? colors : styles).panel.append(marker.palette);
+    }
     take('headings');
     if (next >= 10) take('alignment');
     direct.push(lists.root);
     if (next >= 16) { take('task'); take('quote'); }
     if (next >= 8) take('links');
     take('table');
-    if (next === 9 || next === 10 || next >= 16) take('img');
+    if (next === 9 || next === 10 || (marker && next === 13) || next === 16 || next === 18) take('img');
     direct.push(insert.root);
     if (next >= 7) direct.push(history);
     else header.prepend(history);
     function fill(menu, keys) {
       menu.commands.replaceChildren(...keys.filter(k => hidden.delete(k)).map(k => buttons.get(k)));
     }
-    fill(styles, next < 13 ? [...text,'code','alignment'] : []);
+    fill(styles, compact ? [...text,'code','alignment'] : []);
     fill(lists, ['ul','ol','task','list-outdent','list-indent']);
     fill(insert, [...hidden]);
     bar.replaceChildren(...direct);
     if (focused) {
       const parent = menus.find(m => m.panel.contains(active));
-      const target = parent?.trigger || (active.isConnected ? active : buttons.get('bold') || lists.trigger);
+      const target = parent?.trigger || (active.isConnected ? active :
+        active === colors?.trigger ? styles.trigger : buttons.get('bold') || lists.trigger);
       target.focus({preventScroll:true});
     }
     mode.reposition();
@@ -18185,7 +18321,7 @@ function registerNoteFormatting(hashCloze) {
         const sizes = /^<!--rn-table-width:([0-9,:]+)-->$/.exec(tag)?.[1];
         if (validTableSizes(sizes)) return `<div data-note-table-width-marker="${sizes}"></div>`;
         if (tag === noteValueListMarker) return '<div data-note-value-list-marker></div>';
-        return /^(<\/?(?:u|strong|em)>|<span class="(?:tc-(?:red|orange|green|blue|purple|gray)|note-align-(?:center|right|justify)|note-list-(?:reversed|value)--?\d{1,16})">|<\/span>)$/.test(tag) ? tag : esc(raw);
+        return /^(<span data-note-marker="(?:yellow|green|sky|pink|orange)">|<\/?(?:u|strong|em)>|<span class="(?:tc-(?:red|orange|green|blue|purple|gray)|note-align-(?:center|right|justify)|note-list-(?:reversed|value)--?\d{1,16})">|<\/span>)$/.test(tag) ? tag : esc(raw);
       },
       image(href, title, text) {
         const token = href && typeof href === 'object' ? href : { href, title, text };
@@ -18241,6 +18377,7 @@ function ensureNoteFormatting(hashCloze) {
   }
 }
 function renderNoteMarkdown(src, hashCloze, prepareCardImage, cardNoteTitle) {
+  if(typeof installMarkerInk==='function')installMarkerInk();
   const purifier = window.DOMPurify;
   if (!window.marked || typeof purifier?.sanitize !== 'function' || purifier.isSupported === false) {
     return '<pre>' + esc(src) + '</pre>';
@@ -32220,7 +32357,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   }
   const command = e => {
     if (E.saving) return;
-    const b = e.target.closest('[data-md]'); if (!b) return;
+    const b = e.target.closest('[data-md]'); if (!b || b.dataset.md === 'marker') return;
     if (b.dataset.md === 'callout') {
       openCalloutMenu(b, E.pane === 'vis' ? vis : ta, e.detail === 0);
       return;
@@ -32326,8 +32463,22 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   // pressed state of toolbar buttons follows the caret
   const indent = tb.querySelector('[data-md="list-indent"]'), outdent = tb.querySelector('[data-md="list-outdent"]');
   const actions = [...tb.querySelectorAll('button[data-md]')];
+  let pen = store.get('markerColor','yellow');
+  if (!NOTE_MARKERS.includes(pen)) pen='yellow';
+  let markerRange = null, markerOffsets = null;
+  const rememberMarker = () => {const sl=getSelection();if(E.pane==='vis' && sl.rangeCount && vis?.contains(sl.anchorNode)) markerRange=sl.getRangeAt(0).cloneRange();if(document.activeElement===ta)markerOffsets=[ta.selectionStart,ta.selectionEnd];};
+  const applyMarker = (color,toggle) => {
+    pen=color;store.set('markerColor',pen);
+    if(E.pane==='vis' && vis){vis.focus({preventScroll:true});if(markerRange && vis.contains(markerRange.startContainer)){const sl=getSelection();sl.removeAllRanges();sl.addRange(markerRange);}visMarker(vis,pen,toggle);rememberMarker();}
+    else if(ta){if(markerOffsets)ta.setSelectionRange(...markerOffsets);mdMarker(ta,pen,toggle);markerOffsets=[ta.selectionStart,ta.selectionEnd];}
+    marker.update(pen);requestAnimationFrame(refreshTb);
+  };
+  const marker = editorMarker({color:pen,onApply:c=>applyMarker(c,true),onPick:c=>applyMarker(c,false)});
+  vis?.addEventListener('blur',rememberMarker);ta?.addEventListener('blur',rememberMarker);
+  box.addEventListener('keyup',rememberMarker);box.addEventListener('mouseup',rememberMarker);
+  for(const node of [tb,marker.palette,marker.button])node.addEventListener('pointerdown',rememberMarker,true);
   const format = editorAdaptiveBar({
-    id: E.template ? 'tpl-editor-extras' : 'note-editor-extras', current:E.tab, onMode, actions,
+    id: E.template ? 'tpl-editor-extras' : 'note-editor-extras', current:E.tab, onMode, actions, marker,
     isBodyField: target => target === vis || target === ta,
     keepOpen: target => !!target?.closest('.color-pop, .pick-sheet, #plan-ov, #plan-terms, #voice-overlay')
   });
@@ -32337,6 +32488,8 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   if (origin) origin.insertBefore(format.header, origin.querySelector('.origin-cover'));
   else tb.parentElement.before(format.header);
   for (const area of [format.header, tb]) {
+    area.addEventListener('pointerdown',rememberMarker,true);
+    area.addEventListener('focusin',rememberMarker,true);
     // Отменяем перевод фокуса на mousedown. Отмена touch pointerdown
     // в WebKit также подавляет последующий click команды.
     area.addEventListener('mousedown', e => {
@@ -32389,6 +32542,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     }
     const cb = tb.querySelector('[data-md="color"]');
     if (cb) { const c = E.pane === 'vis' && vis && document.activeElement === vis ? visColorAt(vis) : ta && document.activeElement === ta ? mdColorAt(ta) : null; cb.style.setProperty('--cur-tc', c ? `var(--tc-${c})` : ''); }
+    marker.update(pen,E.pane==='vis' && noteMarkerActive(vis));
   };
   if (ta) for (const ev of ['keyup', 'mouseup', 'input', 'focus', 'select']) ta.addEventListener(ev, () => requestAnimationFrame(refreshTb));
   if (vis) for (const ev of ['keyup', 'mouseup', 'input', 'focus']) vis.addEventListener(ev, () => requestAnimationFrame(refreshTb));
@@ -34034,7 +34188,12 @@ function mdInline(nodes) {
     }
     else if (t === 'U') s += mdWrap('<u>', kids(), '</u>');
     else if (t === 'SPAN' && n.classList.contains('cloze')) { const inner = kids(); s += inner.trim() ? `{{${inner.trim()}}}` : inner; }
+    else if (t === 'SPAN' && noteMarkerOf(n)) { s += `<span data-note-marker="${noteMarkerOf(n)}">${kids()}</span>`; }
     else if (t === 'SPAN' && tcOf(n)) { const inner = kids(); const lead = inner.match(/^\s*/)[0], trail = inner.match(/\s*$/)[0]; s += inner.trim() ? `${lead}<span class="tc-${tcOf(n)}">${inner.trim()}</span>${trail}` : inner; }
+    else if (t === 'CODE' && n.querySelector('[data-note-marker]')) {
+      const codeText=c=>c.includes('`')?'`` '+c+' ``':'`'+c+'`';
+      const write=(node,color)=>node.nodeType===3?((color?`<span data-note-marker="${color}">`:'')+codeText(node.data)+(color?'</span>':'')):[...node.childNodes].map(k=>write(k,noteMarkerOf(node)||color)).join('');s += write(n,null);
+    }
     else if (t === 'CODE') { const c = n.textContent.replace(/ /g, ' ').replace(/\u200b/g, ''); s += c.includes('`') ? '`` ' + c + ' ``' : '`' + c + '`'; }
     else if (t === 'A') {
       const href = mdHref(n.getAttribute('href') || '');
@@ -34202,7 +34361,7 @@ function copyVisFormatting(vis, event, cut) {
   const valueList = [...box.querySelectorAll('table.note-value-list')].some(table =>
     table.rows.length && [...table.rows].every(row => row.cells.length === 2));
   const sizedTable = box.querySelector('table[data-note-table-width], table tr[style*="height"]');
-  if (!valueList && !sizedTable && !box.querySelector('img,.link-card[data-card-markdown],li.task,[data-note-align],span[class^="tc-"]')) return;
+  if (!valueList && !sizedTable && !box.querySelector('img,.link-card[data-card-markdown],li.task,[data-note-align],span[class^="tc-"],[data-note-marker]')) return;
   const md = htmlToMd(box);
   if (!md) return;
   event.clipboardData.setData('text/plain', selection.toString());
@@ -36171,7 +36330,66 @@ function visColor(vis, c) {
   if (units.length) { const first = units[0], last = units[units.length - 1]; const nr = document.createRange(); if (first.isConnected && last.isConnected) { nr.setStartBefore(first); nr.setEndAfter(last); sl.removeAllRanges(); sl.addRange(nr); } }
   vis.dispatchEvent(new Event('input', { bubbles: true }));
 }
+function noteMarkerOf(n) {const c=n?.dataset?.noteMarker;return NOTE_MARKERS.includes(c)?c:null;}
+function noteMarkerActive(vis) {
+  const sl=getSelection();if(!sl.rangeCount||!vis?.contains(sl.anchorNode))return false;
+  const r=sl.getRangeAt(0);if(r.collapsed)return !!(sl.anchorNode.nodeType===3?sl.anchorNode.parentElement:sl.anchorNode).closest('[data-note-marker]');
+  const offsets=visRangeOffsets(vis,r),w=document.createTreeWalker(vis,NodeFilter.SHOW_TEXT);let pos=0,n,any=false,all=true;
+  while((n=w.nextNode())){const end=pos+n.data.length;if(end>offsets[0]&&pos<offsets[1]&&n.data.trim()){any=true;all &&= !!n.parentElement.closest('[data-note-marker]');}pos=end;}return any&&all;
+}
+function visMarker(vis, c, toggle = false) {
+  vis.focus({preventScroll:true}); histRecord(vis);
+  const sl = getSelection(); if (!sl.rangeCount) return;
+  const r = sl.getRangeAt(0); if (!vis.contains(r.commonAncestorContainer)) return;
+  const tcUp = n => { n = n.nodeType === 3 ? n.parentElement : n; while (n && n !== vis) { if (noteMarkerOf(n)) return n; n = n.parentElement; } return null; };
+  if (r.collapsed) return;
+  const selected = document.createTreeWalker(vis, NodeFilter.SHOW_TEXT);let node, all = true, any = false, pos=0;const offsets=visRangeOffsets(vis,r);
+  while ((node=selected.nextNode())) {const end=pos+node.data.length;if(offsets && end>offsets[0] && pos<offsets[1] && node.data.trim()){any=true;all &&= !!tcUp(node);}pos=end;}
+  if (toggle && any && all) c = null;
+  // cut the selection edges so it covers whole text nodes
+  if (r.endContainer.nodeType === 3 && r.endOffset < r.endContainer.length) r.endContainer.splitText(r.endOffset);
+  if (r.startContainer.nodeType === 3 && r.startOffset > 0) { const t = r.startContainer.splitText(r.startOffset); r.setStart(t, 0); }
+  const walker = document.createTreeWalker(r.commonAncestorContainer.nodeType === 3 ? r.commonAncestorContainer.parentNode : r.commonAncestorContainer, NodeFilter.SHOW_TEXT);
+  const units = [];
+  for (let t = walker.currentNode.nodeType === 3 ? walker.currentNode : walker.nextNode(); t; t = walker.nextNode()) {
+    if (!r.intersectsNode(t) || !t.data.replace(/​/g, '').trim() && !t.data.includes(' ') || t.parentElement.closest('pre')) continue;
+    const u = t;
+    if (!units.includes(u)) units.push(u);
+  }
+  const split = (a, u) => {   // make the coloured span `a` wrap exactly `u`
+    const before = document.createRange(); before.setStart(a, 0); before.setEndBefore(u);
+    if (before.toString()) { const f = before.extractContents(); const c1 = a.cloneNode(false); c1.appendChild(f); a.before(c1); }
+    const after = document.createRange(); after.setStartAfter(u); after.setEnd(a, a.childNodes.length);
+    if (after.toString()) { const f = after.extractContents(); const c2 = a.cloneNode(false); c2.appendChild(f); a.after(c2); }
+  };
+  const touched = [];
+  for (const u of units) {
+    let a = tcUp(u.nodeType === 3 ? u.parentElement : u);
+    if (a === u) a = null;
+    while (a) { split(a, u); if (c) { a.dataset.noteMarker = c; touched.push(a); a = null; } else { const up = tcUp(a.parentElement); a.replaceWith(...a.childNodes); a = up; } }
+    if (c && !touched.some(x => x.contains(u))) { const sp = document.createElement('span'); sp.dataset.noteMarker = c; u.before(sp); sp.appendChild(u); touched.push(sp); }
+  }
+  // merge neighbours of the same colour so the markdown stays tidy
+  for (const sp of touched) { const p = sp.previousSibling; if (p && p.nodeType === 1 && p.tagName === 'SPAN' && p.dataset.noteMarker === sp.dataset.noteMarker && p.attributes.length === 1 && sp.isConnected) { while (sp.firstChild) p.appendChild(sp.firstChild); sp.remove(); } }
+  vis.querySelectorAll('span').forEach(x => { if (!x.textContent && !x.querySelector('img,br')) x.remove(); });
+  if (units.length) { const first = units[0], last = units[units.length - 1]; const nr = document.createRange(); if (first.isConnected && last.isConnected) { nr.setStartBefore(first); nr.setEndAfter(last); sl.removeAllRanges(); sl.addRange(nr); } }
+  vis.dispatchEvent(new Event('input', { bubbles: true })); histRecord(vis);
+}
 const TC_OPEN = /<span class="tc-([a-z]+)">/g;
+function mdMarker(ta,color,toggle){
+  const start=ta.selectionStart,end=ta.selectionEnd;if(start===end)return;
+  const tag='RNMARK'+Date.now(),a=tag+'START',b=tag+'END';
+  const source=ta.value.slice(0,start)+a+ta.value.slice(start,end)+b+ta.value.slice(end);
+  const v=document.createElement('div'),template=document.createElement('template');template.innerHTML=renderNoteMarkdown(source,clozeHash);
+  const media=[...template.content.querySelectorAll('[src],[srcset],[poster]')].flatMap(el=>['src','srcset','poster'].filter(k=>el.hasAttribute(k)).map(k=>{const value=el.getAttribute(k);el.removeAttribute(k);return [el,k,value];}));
+  v.append(template.content);v.hidden=true;document.body.append(v);
+  const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n,first,last;
+  while((n=w.nextNode())){if(n.data.includes(a))first=n;if(n.data.includes(b))last=n;}
+  if(!first||!last){v.remove();return;}
+  const ai=first.data.indexOf(a);first.deleteData(ai,a.length);const bi=last.data.indexOf(b);last.deleteData(bi,b.length);
+  const range=document.createRange();range.setStart(first,ai);range.setEnd(last,bi);const sl=getSelection();sl.removeAllRanges();sl.addRange(range);
+  visMarker(v,color,toggle);v.remove();for(const [el,k,value] of media)el.setAttribute(k,value);const md=htmlToMd(v);replaceRange(ta,0,ta.value.length,md,0,md.length);
+}
 function mdColorAt(ta) {
   const v = ta.value, p = ta.selectionStart;
   let depth = [], m; const re = /<span class="tc-([a-z]+)">|<\/span>/g;
