@@ -82,6 +82,28 @@
    Каждая запись — на одной строке, текст в одинарных кавычках (так файл читает сборка). Порядок — по экранам.
    Проверка — tests/strings_test.py: у каждого ключа в коде есть текст, и лишних текстов нет. */
 window.STR = {
+  'adm.er.insight': 'Изменение числа сеансов: «Рядом» — {split}; остальные режимы вместе — {other}. Это описание полученных сигналов',
+  'adm.er.zero': 'За период не зарегистрировано правок. Доли не определены',
+  'adm.er.empty': 'Нет подтверждённых данных за период',
+  'adm.er.title': 'Где начали править заметку',
+  'adm.er.visual': 'Визуально',
+  'adm.er.markdown': 'Markdown',
+  'adm.er.split': 'Рядом',
+  'adm.er.total': 'Сеансы с правкой',
+  'adm.er.split.total': 'Из них в «Рядом»',
+  'adm.er.split.share': 'Доля «Рядом»',
+  'adm.er.coverage': 'Охват: {a} из {n} дней; ранее — {b} из {n} дней',
+  'adm.er.off': 'Сбор выключен. Показана только доступная история. Последняя дата с данными — {date}',
+  'adm.er.partial': 'Показана известная часть, сравнение скрыто. Неполные даты: {dates}',
+  'adm.er.nocompare': 'Без сравнения',
+  'adm.er.by': 'Режим при первой правке',
+  'adm.er.scale': 'Доля всех сеансов с правкой текста · шкала до 100%',
+  'adm.er.value': '{n} из {total} · {pct}',
+  'adm.er.about': 'Как считаем сеансы',
+  'adm.er.help': 'Один сеанс — от входа в редактор личной заметки до выхода. Учитываем первую правку тела или оформления, обе панели «Рядом» вместе. Переключения, сохранения, технические обновления и только заголовок не учитываются. Полученные сигналы могут быть неполными. Это не число людей, предпочтений или сохранённых заметок',
+  'adm.er.unit': 'сеансы',
+  'adm.er.csv.scope': 'Итог и три режима — представления одних сеансов, не складывать. Дата приёма МСК',
+
   'adm.tm.unit.tasks': 'Задания',
   'adm.tm.tasks': 'Завершённые задания',
   'adm.tm.grades': 'Первые оценки',
@@ -12483,7 +12505,7 @@ function insertEditorImage(path, at, ta, vis) {
     visPlacePara(vis, sel.rangeCount ? sel.getRangeAt(0) : null, para);
     if (!para.nextSibling) { const tail = document.createElement('p'); tail.appendChild(document.createElement('br')); para.after(tail); }
     const r = document.createRange(); r.setStart(para.nextSibling, 0); r.collapse(true); sel.removeAllRanges(); sel.addRange(r); saveSel();
-    vis.dispatchEvent(new Event('input', { bubbles: true }));
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
   } else if (ta) {
     const s0 = at?.s ?? ta.selectionStart, e0 = at?.e ?? ta.selectionEnd, v = ta.value;
     const pre = !s0 || v[s0 - 1] === '\n' ? '' : '\n\n', post = v[e0] === '\n' ? '\n' : '\n\n';
@@ -12614,7 +12636,7 @@ function insertAttachment(E, {position, name}, path) {
     const caret = document.createRange();
     caret.setStartAfter(p); caret.collapse(true);
     savedRange = caret;
-    visual.dispatchEvent(new Event('input', {bubbles: true}));
+    visual.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
     return;
   }
   const [offset] = liveSelectionOffsets(liveSelectionDiff(position.body, body), position.offset, position.offset);
@@ -12648,9 +12670,11 @@ function insertAttachment(E, {position, name}, path) {
     replaceRange(field, at, at, fragment(at));
     if (focused && focused !== document.body && focused !== field) focused.focus({preventScroll: true});
   } else {
+    const reportBefore=E.draft.body;
     histRecord(visual); E.draft.body = withLink(at);
+    E.ui.reportChange?.(reportBefore,E.draft.body);
     E.ui.renderVis();
-    visual.dispatchEvent(new Event('input', {bubbles: true}));
+    visual.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
   }
 }
 function renderAttachmentStatus(E) {
@@ -13107,7 +13131,7 @@ function insertVoice(E, path) {
     decorateVoice(a, true);
     p.append(a);
     vis.append(p);
-    vis.dispatchEvent(new Event('input', { bubbles: true }));
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
   } else return false;
   E.sync?.();
   saveDraft(E);
@@ -13476,7 +13500,7 @@ function imgDrop(vis, im) {
     vis.focus({preventScroll:true});
     caretAfter(parent, offset);
   }
-  vis.dispatchEvent(new Event('input', {bubbles:true}));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles:true})) || new Event('input', {bubbles:true}));
 }
 function pictureClipboardAction(grip, key) {
   const { _img: img, _vis: vis } = grip;
@@ -13546,7 +13570,7 @@ function connectImageWidth(grip, tools) {
     }
     else if (img.getAttribute('width') !== original) {
       histRecord(vis);
-      vis.dispatchEvent(new Event('input', {bubbles:true}));
+      vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles:true})) || new Event('input', {bubbles:true}));
     }
     placeGrip();
   };
@@ -13859,7 +13883,7 @@ function connectPicturePlacement(grip, tools) {
     applyPicturePlacement(img, placement);
     grip.updateCropControls();
     histRecord(vis);
-    vis.dispatchEvent(new Event('input', {bubbles:true}));
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles:true})) || new Event('input', {bubbles:true}));
   };
   toggle.onclick = () => {
     if (draft) { cancel(); return; }
@@ -13977,7 +14001,7 @@ function visImgDrop(vis, img) {
   let box = img.parentNode; img.remove();
   // строка без текста и изображений после удаления — убрать и её (кроме последней: пустой редактор держит одну строку)
   while (box && box !== vis && !box.textContent.replace(/[\u200b\s]/g, '') && !box.querySelector('img') && vis.children.length > 1) { const up = box.parentNode; box.remove(); box = up; }
-  vis.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContent' }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new InputEvent('input', { bubbles: true, inputType: 'deleteContent' })) || new InputEvent('input', { bubbles: true, inputType: 'deleteContent' }));
 }
 
 /* ---------- markdown ---------- */
@@ -28866,7 +28890,7 @@ function pickForVis(vis, anchorEl) {
     const sel = getSelection(); const href = '#note:' + n.id;
     if (sel.rangeCount && !sel.isCollapsed) exec('createLink', href);
     else exec('insertHTML', `<a href="${esc(href)}">${esc(n.title)}</a>&#8203;`);
-    vis.dispatchEvent(new Event('input', { bubbles: true }));
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
   }, S.editing?.id, restore);
 }
 
@@ -31102,7 +31126,7 @@ function removeVisFile(vis, link) {
   link.remove();
   if (!parent.childNodes.length && parent !== vis) parent.append(document.createElement('br'));
   vis.focus({ preventScroll: true }); caretAfter(parent, offset);
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 function openVisFileMenu(vis, link, keyboard = false) {
   const pop = editorPop(link, 'menu');
@@ -31160,7 +31184,7 @@ function pasteVisFile(vis, text) {
   if (voice) decorateVoice(link, true);
   else decorateAttachment(link, true);
   caretAfter(link.parentNode, [...link.parentNode.childNodes].indexOf(link) + 1);
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
   return true;
 }
 
@@ -31335,7 +31359,7 @@ function commitEditorLinkCard(vis, card, token, options) {
   const start = joinsConversion ? history.stack.indexOf(conversion.before) : -1;
   histRecord(vis);
   replaceEditorLinkCard(card, editorLinkCard(token, options));
-  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
   histRecord(vis);
   if (start >= 0 && history.i > start && history.stack[start] === conversion.before) {
     history.stack.splice(start + 1, history.i - start - 1);
@@ -31419,6 +31443,7 @@ function startVisualLinkJob(vis, token, retry) {
       if (card) replaceEditorLinkCard(card, editorLinkCard(token, editorLinkJobOptions(job)), !busy);
     },
     commit(next, keep = false, clearStatus = false) {
+      const apply=()=>{
       const view = E.linkCardView;
       const card = renderedCard();
       const field = view.parentElement.querySelector('#ed-body');
@@ -31435,6 +31460,7 @@ function startVisualLinkJob(vis, token, retry) {
         replaceMarkdownLinkCard(field, previous, next.raw);
       } else if (card) commitEditorLinkCard(view, card, next, keep ? editorLinkJobOptions(job) : undefined);
       return view;
+      };return window.NOTES_EDITOR_REPORT?window.NOTES_EDITOR_REPORT.technical(apply):apply();
     },
     finish() {
       if (!job.busy || jobs.get(raw) !== job) return;
@@ -31496,7 +31522,7 @@ function openEditorLinkActions(vis, card) {
       const replacement = editorLinkCard(noteLinkCardExtension.tokenizer(md));
       card.replaceWith(replacement);
       trigger = replacement.querySelector('.link-menu');
-      vis.dispatchEvent(new Event('input', {bubbles: true}));
+      vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
       histRecord(vis);
       if (token.data.needsPreview && view !== 'url' && canLoadEditorLinkPreview()) {
         refreshEditorLinkCard(vis, storedLinkCard(replacement));
@@ -31540,7 +31566,7 @@ function insertMarkdownLinkBlock(field, start, end, raw) {
 function replaceMarkdownKeepingSelection(field, start, end, next) {
   if (document.activeElement !== field) {
     field.setRangeText(next, start, end, 'preserve');
-    field.dispatchEvent(new Event('input', {bubbles: true}));
+    field.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
     return;
   }
   const shift = pos => pos <= start ? pos : pos >= end ? pos + next.length - (end - start) : start + next.length;
@@ -31590,7 +31616,7 @@ function stepSavedMarkdownLink(field, redo) {
     }
     if (field.value !== to) {
       field.setRangeText(to, 0, field.value.length, 'preserve');
-      field.dispatchEvent(new Event('input', {bubbles: true}));
+      field.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
     }
     const caret = redo ? conversion.afterCaret : conversion.beforeCaret;
     field.setSelectionRange(caret, caret);
@@ -31852,7 +31878,7 @@ function wireSavedSiteLinks(box, E, vis, field) {
     if (saved.anchor) {
       histRecord(vis);
       saved.anchor.textContent = label;
-      vis.dispatchEvent(new Event('input', {bubbles: true}));
+      vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
       histRecord(vis);
     } else replaceMarkdownKeepingSelection(field, saved.start, saved.end, `[${label.replace(/[\\\[\]]/g, ch => '\\' + ch)}](<${saved.url}>)`);
   }
@@ -31919,7 +31945,7 @@ function wireSavedSiteLinks(box, E, vis, field) {
       const history = visHist(vis), before = history.stack[history.i];
       const card = editorLinkCard(token);
       placeSavedLinkCard(vis, saved.anchor, card);
-      vis.dispatchEvent(new Event('input', {bubbles: true}));
+      vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
       histRecord(vis);
       E.savedLinkUndo = {id: token.data.id, before, snapshot: history.stack[history.i], body: E.draft.body};
       card.querySelector('.link-menu').focus({preventScroll: true});
@@ -32043,6 +32069,8 @@ function focusClipComment(E, ta, vis, focus = true) {
 }
 function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   const d = E.draft, ta = box.querySelector('#ed-body'), vis = box.querySelector('#ed-prev');
+  const reportOptions=()=>({eligible:S.editing===E&&!E.template&&!E.live&&!S.creatingTrainingExample&&!spaceOfSection(d.section),mode:E.tab});
+  window.NOTES_EDITOR_REPORT?.bind(E,[ta,vis],reportOptions);
   box._visualActionListener?.abort();
   E.pane = ta ? 'md' : 'vis';
   E.linkCardView = vis;
@@ -32076,7 +32104,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     }
     if (document.activeElement === vis) restoreEditorCardCaret(vis);
   };
-  E.ui = { grow, renderVis, refreshExactPreview };
+  E.ui = { grow, renderVis, refreshExactPreview, reportChange:(before,after)=>window.NOTES_EDITOR_REPORT?.changed(E,before,after,window.NOTES_EDITOR_REPORT.userEvent({}),reportOptions()) };
   wireSavedSiteLinks(box, E, vis, ta);
   let offer;
   const dismissOffer = () => { offer?.remove(); offer = null; };
@@ -32144,11 +32172,12 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   if (ta) {
     const trackBody = liveTrackInput(E, 'body', ta);
     ta.addEventListener('input', e => {
+      const reportBefore=d.body;
       trackBody(ta.value, e);
       const history = E.savedMarkdownLinkHistory;
       if (history?.redo.length && !history.applying && !e.inputType?.startsWith('history')) history.redo.length = 0;
       delete E.visualUndo;
-      d.body = ta.value; pruneEditorLinkJobs(E); grow(); refreshExactPreview();
+      d.body = ta.value; window.NOTES_EDITOR_REPORT?.changed(E,reportBefore,d.body,e,reportOptions()); pruneEditorLinkJobs(E); grow(); refreshExactPreview();
       if (E.live) { liveOwn(E); livePeers(E); }
       if (vis) {
         vis._markdownRevision = (vis._markdownRevision || 0) + 1;
@@ -32195,7 +32224,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
       e.preventDefault(); store.set('tipLinkPaste', true);
       const lead = sel.match(/^\s*/)[0], trail = sel.match(/\s*$/)[0];
       const md = `${lead}[${sel.trim().replace(/([\[\]])/g, '\\$1')}](${url})${trail}`;
-      if (!document.execCommand('insertText', false, md)) { ta.setRangeText(md, a0, a1, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (!document.execCommand('insertText', false, md)) { ta.setRangeText(md, a0, a1, 'end'); ta.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); }
     });
     ta.addEventListener('paste', e => { hintDocumentDrop(e, e.clipboardData); const f = imageFiles(e.clipboardData); if (!f.length) return; if (!uploadReady()) { noGhHint(); return; } e.preventDefault(); insertUploads(f); });
     ta.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) e.preventDefault(); });
@@ -32208,6 +32237,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     const trackBody = liveTrackInput(E, 'body', vis, true);
     let visualSeed;
     const fromVis = e => {
+      const reportBefore=d.body;
       clearTimeout(pT);
       const comment = vis.querySelector('[data-clip-comment]');
       if (comment?.textContent.trim()) comment.removeAttribute('data-clip-comment');
@@ -32223,7 +32253,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
         }
         if (body === visualSeed) body = E.templateSeed.body;
       }
-      trackBody(body, e); visDirty = true; d.body = body;
+      trackBody(body, e); visDirty = true; d.body = body; window.NOTES_EDITOR_REPORT?.changed(E,reportBefore,d.body,e,reportOptions());
       vis._renderedMarkdownRevision = vis._markdownRevision;
       pruneEditorLinkJobs(E);
       refreshExactPreview();
@@ -32251,7 +32281,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
         if (item.classList.contains('task')) { blank.className = 'task'; blank.dataset.checked = 'false'; }
         blank.append(document.createElement('br'));
         visKeepSel(() => item.before(blank));
-        vis.dispatchEvent(new Event('input', {bubbles: true}));
+        vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
         return;
       }
       splittingItem = closestIn(vis, 'li[value], li.task');
@@ -32477,7 +32507,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
           if (!first.contains(range.startContainer)) range.setStart(first, 0);
           if (!last.contains(range.endContainer)) range.setEnd(last, last.childNodes.length);
           visJoinSelectedListItems(range, first, last);
-          vis.dispatchEvent(new Event('input', {bubbles: true}));
+          vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
           return;
         }
         if (!backward || (first && !first.contains(range.startContainer)) ||
@@ -32489,7 +32519,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
           range.collapse(true);
           selection.removeAllRanges();
           selection.addRange(range);
-          vis.dispatchEvent(new Event('input', {bubbles: true}));
+          vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
         } else if (vis.querySelector('li.task')) {
           const outside = range.cloneRange();
           const hasContent = fragment => fragment.textContent.trim() || fragment.querySelector('img,hr,table');
@@ -32512,7 +32542,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
             vis.replaceChildren(paragraph);
             caretAfter(paragraph, 0);
           }
-          vis.dispatchEvent(new Event('input', {bubbles: true}));
+          vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
         }
         return;
       }
@@ -32548,7 +32578,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
     vis.addEventListener('input', fromVis);
     vis.addEventListener('mousedown', e => {
       const li = e.target.closest?.('li.task'); if (!li || e.target !== li || e.clientX - li.getBoundingClientRect().left > 20) return;
-      e.preventDefault(); li.dataset.checked = String(li.dataset.checked !== 'true'); fromVis();
+      e.preventDefault(); li.dataset.checked = String(li.dataset.checked !== 'true'); const before=d.body;fromVis();window.NOTES_EDITOR_REPORT?.changed(E,before,d.body,window.NOTES_EDITOR_REPORT.userEvent({}),reportOptions());
     });
     vis.addEventListener('focus', () => {
       E.pane = 'vis';
@@ -32626,7 +32656,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
       const para = document.createElement('p'); para.appendChild(unit);
       visPlacePara(vis, r, para);   // на место, куда отпустили: посреди абзаца или пункта — делится
       if (!para.nextSibling) { const tail = document.createElement('p'); tail.appendChild(document.createElement('br')); para.after(tail); }
-      visImgSel(vis, im); vis.dispatchEvent(new Event('input', { bubbles: true }));
+      visImgSel(vis, im); vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
     }, true);
     const editorClip = (e, cut) => {
       const link = selectedVisFile(vis);
@@ -32671,7 +32701,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
           const placement = picturePlacement(d.placement);
           if (placement) applyPicturePlacement(im, placement);
           visImgSel(vis, im);
-          vis.dispatchEvent(new Event('input', { bubbles: true })); return;
+          vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return;
         } catch {}
       }
       const listItem = e.clipboardData?.getData('application/x-retenote-list-item');
@@ -32690,7 +32720,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
         range.deleteContents();
         const node = document.createTextNode(t.replace(/\r\n?/g, '\n'));
         range.insertNode(node); caretAfter(node, node.length);
-        vis.dispatchEvent(new Event('input', {bubbles: true})); return;
+        vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true})); return;
       }
       const pastedLink = !E.template && editorPasteLinkUrl(e.clipboardData);
       const selection = getSelection();
@@ -32708,7 +32738,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
           link.textContent = address;
           line.replaceChildren(link);
           caretAfter(line, 1);
-          vis.dispatchEvent(new Event('input', {bubbles: true}));
+          vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
           histRecord(vis);
           if (browserOnlyLinkPreview(pastedLink)) return;
           showOffer(vis, line, view => {
@@ -32719,7 +32749,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
             line.replaceWith(card);
             vis.focus({preventScroll: true});
             caretAfter(editorParagraphAfterCard(card), 0);
-            vis.dispatchEvent(new Event('input', {bubbles: true}));
+            vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
             histRecord(vis);
             if (view !== 'url') refreshEditorLinkCard(vis, token);
           });
@@ -32734,7 +32764,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
         document.execCommand('createLink', false, url);
         const a = closestIn(vis, 'a') || [...vis.querySelectorAll('a')].find(x => x.getAttribute('href') === url && sl.containsNode(x, true));
         if (a) { const r = document.createRange(); r.setStartAfter(a); r.collapse(true); sl.removeAllRanges(); sl.addRange(r); }
-        vis.dispatchEvent(new Event('input', { bubbles: true }));
+        vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
         return;
       }
       if (!closestIn(vis, 'pre') && /^\[.*\]\(#note:[^()\s]+#rn-[a-f0-9]{32}\)$/.test(t)) {
@@ -33513,7 +33543,7 @@ function renderEditor(box) {
     id:'ed-tags', tags:d.tags, suggestions:allTags().map(([tag]) => tag),
     onChange:tags => {
       d.tags = E.live ? tagField.committed() : tags;
-      if (!E.live) tagField.root.dispatchEvent(new Event('input', {bubbles:true}));
+      if (!E.live) tagField.root.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles:true})) || new Event('input', {bubbles:true}));
     }
   });
   box.querySelector('[data-editor-tags]').replaceWith(tagField.root);
@@ -33580,7 +33610,7 @@ function renderEditor(box) {
     openEditorFolderPicker(E, path, sectionOptions, id => {
       d.section = id;
       refreshMeta();
-      path.dispatchEvent(new Event('input', {bubbles:true}));
+      path.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles:true})) || new Event('input', {bubbles:true}));
     });
   };
   if (E.restoredDraft) E.refreshDraftSections = refreshMeta;
@@ -33848,11 +33878,13 @@ function renderEditor(box) {
       const link = document.createElement('button');
       link.type = 'button'; link.className = 'btn'; link.textContent = tt('clip.imagesAsLinks');
       link.onclick = () => {
+        const reportBefore=d.body;
         for (const path of assets) {
           const source = E.clipImageLinks[path];
           const label = source?.slice(0, source.lastIndexOf('](') + 1);
           if (label) d.body = d.body.split('!' + label + '(' + path + ')').join(source);
         }
+        E.ui?.reportChange?.(reportBefore,d.body);
         saveDraft(E);
         renderReader();
         $('#ed button[type=submit]')?.focus({preventScroll: true});
@@ -34279,7 +34311,7 @@ function replaceRange(ta, start, end, text, selStart, selEnd) {
   ta.setSelectionRange(start, end);
   let ok = false;
   try { ok = document.execCommand('insertText', false, text); } catch {}
-  if (!ok || ta.value.slice(start, start + text.length) !== text) { ta.setRangeText(text, start, end, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+  if (!ok || ta.value.slice(start, start + text.length) !== text) { ta.setRangeText(text, start, end, 'end'); ta.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); }
   ta.setSelectionRange(selStart ?? start + text.length, selEnd ?? selStart ?? start + text.length);
 }
 function wrapInline(ta, mark, placeholder, endMark = mark) {
@@ -34692,7 +34724,7 @@ function cutAnchoredHeading(vis, clipboard) {
   }
   heading.remove();
   selection.collapse(caret, 0);
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
   return true;
 }
 
@@ -34776,7 +34808,7 @@ function copyVisListItem(vis, event, cut) {
       list.remove();
       caretAfter(parent, offset);
     }
-    vis.dispatchEvent(new Event('input', {bubbles:true}));
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles:true})) || new Event('input', {bubbles:true}));
   }
   return true;
 }
@@ -34811,7 +34843,7 @@ function copyVisFormatting(vis, event, cut) {
     const empty = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
     if (empty?.matches('p') && !empty.textContent && !empty.children.length) empty.append(document.createElement('br'));
     selection.collapse(range.startContainer, range.startOffset);
-    vis.dispatchEvent(new Event('input', {bubbles: true}));
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
   }
 }
 function pastedMarkdownBlock(token, index, blocks) {
@@ -34939,7 +34971,7 @@ function pasteVisListItem(vis, list, range) {
   else if (visListEdge(target, range.startContainer, range.startOffset)) target.before(item);
   else target.after(item);
   caretAfter(item, item.childNodes.length);
-  vis.dispatchEvent(new Event('input', {bubbles:true}));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles:true})) || new Event('input', {bubbles:true}));
   return true;
 }
 function insertVisHtml(vis, content) {
@@ -35085,7 +35117,7 @@ function insertVisContent(vis, tmp, wholeListItem = false) {
     selection.selectAllChildren(empty ? vis : last);
     selection.collapseToEnd();
   }
-  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
   if (endsWithCard) histRecord(vis);
   return true;
 }
@@ -35293,7 +35325,7 @@ function joinSeparatedBullets(vis, backward) {
   gap.remove();
   right.remove();
   caretAfter(at, position);
-  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
   histRecord(vis);
   return true;
 }
@@ -35320,7 +35352,7 @@ function deleteMiddleBullet(vis, li) {
   if (!empty) target.append(...li.childNodes);
   li.remove();
   caretAfter(target, joinAt);
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
   return true;
 }
 // убрать список у пункта: вложенный — на уровень выше, обычный — в обычную строку (на месте, курсор там же); изображения и текст не трогаем
@@ -35332,7 +35364,7 @@ function visUnlist(vis, li) {
     exec(li.parentElement && li.parentElement.tagName === 'OL' ? 'insertOrderedList' : 'insertUnorderedList');
     const n = getSelection().anchorNode; if (n && (n === vis || n.parentNode === vis)) exec('formatBlock', 'p');   // осталась «голая» строка прямо в редакторе — оборачиваем в абзац
   }
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 // пункты списка под выделением (или пункт с курсором); вложенные списки не считаем — берём самые внутренние
 function visSelLis(vis) {
@@ -35346,7 +35378,7 @@ function visSelectNew(vis) {
   const el = vis.querySelector('[data-new]'); if (!el) return;
   el.removeAttribute('data-new');
   const r = document.createRange(); r.selectNodeContents(el); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r);
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 const visUntask = li => { li.classList.remove('task'); if (!li.getAttribute('class')) li.removeAttribute('class'); delete li.dataset.checked; };
 // блок, в котором курсор, — заголовок или список: перед «другим» блоком (список, заголовок) сначала превращаем его в обычную строку,
@@ -35379,7 +35411,7 @@ function visUnquote(vis) {
   if (blank(bq)) bq.remove();
   if (tail && blank(tail)) tail.remove();
   try { sl.setBaseAndExtent(a[0], a[1], a[2], a[3]); } catch {}
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 // Кнопка панели не должна двигать страницу: после execCommand браузер сам «показывает курсор» и прокручивает (у пустого пункта списка — куда попало),
 // а при открытии клавиатуры прокручивает ещё раз — страница прыгала. Короткое время после нажатия держим прежнюю прокрутку, если курсор и так на виду
@@ -35457,7 +35489,7 @@ function visWrapQuote(vis, blocks, keepSelection) {
     sel.removeAllRanges();
     sel.addRange(range);
   }
-  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
 }
 
 // пункты списка → обычные абзацы, каждый своим абзацем; список делится вокруг них, нумерация хвоста продолжается
@@ -35482,7 +35514,7 @@ function visListOff(vis, lis, {collapse = false} = {}) {
     if (!collapse) r.setEnd(first.at(-1), first.at(-1).childNodes.length);
     sel.removeAllRanges(); sel.addRange(r);
   }
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 // Chrome кладёт новый список внутрь абзаца (<p><ul>…</ul></p>, так не бывает) — дальше «отжать» список, заголовок и т. п. спотыкались (12.11)
 function visFixLists(vis) {
@@ -35514,7 +35546,7 @@ function visRetag(vis, blocks, tag, keepSelection = false) {
     sel.removeAllRanges();
     sel.addRange(range);
   }
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 
 function visAlignmentBlocks(vis) {
@@ -35545,7 +35577,7 @@ function visAlign(vis, alignment) {
     if (alignment === 'left') delete block.dataset.noteAlign;
     else block.dataset.noteAlign = alignment;
   }
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 
 // Native formatBlock and list commands can replace blocks and their text nodes.
@@ -35602,7 +35634,7 @@ function visPreserveAlignment(vis, change) {
     const block = closestIn(vis, noteAlignmentBlock);
     if (block && block !== vis) block.dataset.noteAlign = emptyAlignment;
   }
-  if (input) vis.dispatchEvent(new Event('input', {bubbles: true}));
+  if (input) vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
   return result;
 }
 
@@ -35653,7 +35685,7 @@ function visDecoration(vis, act) {
     }
   }
   visSetOffsets(vis, offsets);
-  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
 }
 function visCommand(act, vis) {
   const sel = getSelection(); const text = sel.toString();
@@ -35662,7 +35694,7 @@ function visCommand(act, vis) {
     case 'list-indent': case 'list-outdent': {
       const li = closestIn(vis, 'li');
       if (li && (act === 'list-indent' ? visIndentLi(li) : visOutdentLi(li)))
-        vis.dispatchEvent(new Event('input', { bubbles: true }));
+        vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
       return;
     }
     case 'bold': return exec('bold');
@@ -35677,7 +35709,7 @@ function visCommand(act, vis) {
         const part = text => Object.assign(document.createElement('code'), {textContent: text});
         c.replaceWith(...(start ? [part(value.slice(0, start))] : []), t, ...(end < value.length ? [part(value.slice(end))] : []));
         const r = document.createRange(); r.selectNodeContents(t); sel.removeAllRanges(); sel.addRange(r);
-        vis.dispatchEvent(new Event('input', { bubbles: true })); return;
+        vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return;
       }
       const ok = exec('insertHTML', `<code data-new>${esc(text || 'code')}</code>&#8203;`);
       visSelectNew(vis);   // вставленное остаётся выделенным: второе нажатие снимает код, а набор текста заменяет «code»
@@ -35704,7 +35736,7 @@ function visCommand(act, vis) {
       if (current?.hasAttribute('data-callout')) {
         current.removeAttribute('data-callout');
         current.querySelector(':scope > [data-callout-label]')?.remove();
-        vis.dispatchEvent(new Event('input', {bubbles: true}));
+        vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
         return;
       }
       if (current) return visUnquote(vis);
@@ -35720,7 +35752,7 @@ function visCommand(act, vis) {
       const lis = visSelLis(vis), tasks = lis.filter(li => li.classList.contains('task'));
       if (tasks.length) {   // чеклист → обычный список сразу, а не «отжатие»: тот же вид списка — только снимаем квадратики
         tasks.forEach(visUntask);
-        if (lis.every(li => li.parentElement && li.parentElement.tagName === want)) { vis.dispatchEvent(new Event('input', { bubbles: true })); return; }
+        if (lis.every(li => li.parentElement && li.parentElement.tagName === want)) { vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return; }
       }
       else if (!lis.length) visPlain(vis);   // из заголовка
       else if (lis.length === 1 && lis[0].parentElement.tagName === want && lis[0].parentElement.parentElement.closest('li') && vis.contains(lis[0].parentElement.parentElement.closest('li'))) { visUnlist(vis, lis[0]); return; }
@@ -35737,7 +35769,7 @@ function visCommand(act, vis) {
       if (!on && lis.length === 1 && !lis[0].textContent.replace(/[\u200b\s]/g, '') && !lis[0].querySelector('img')) { visUnlist(vis, lis[0]); return; }
       if (!on && lis.every(li => li.parentElement?.parentElement === vis)) return visListOff(vis, lis);   // «отжать» чек-лист — обычный текст, как у других списков (12.11: становился маркированным — это был баг)
       lis.forEach(li => { if (on) { li.classList.add('task'); li.dataset.checked = li.dataset.checked || 'false'; } else visUntask(li); });
-      vis.dispatchEvent(new Event('input', { bubbles: true })); return;
+      vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return;
     }
     case 'block': {
       const pre = closestIn(vis, 'pre');
@@ -35747,7 +35779,7 @@ function visCommand(act, vis) {
         if (!pre.textContent) p.appendChild(document.createElement('br'));
         pre.replaceWith(p);
         const r = document.createRange(); r.selectNodeContents(p); r.collapse(false); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r);
-        vis.dispatchEvent(new Event('input', { bubbles: true })); return;
+        vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return;
       }
       // часть строки абзаца: Chrome вставляет <pre> посреди абзаца не блоком, а span со стилями — блока кода не получалось, текст
       // рвался на пустые абзацы (02.11, тестирование, блок 3). Делим абзац сами: до выделения | блок кода | после
@@ -35760,7 +35792,7 @@ function visCommand(act, vis) {
           code.textContent = [...line.childNodes].map(n => n.nodeName === 'BR' ? '\n' : n.textContent).join('').replace(/\u200b/g, ''); pre.appendChild(code);
           line.replaceWith(pre); if (!pre.nextSibling) { const t = document.createElement('p'); t.appendChild(document.createElement('br')); pre.after(t); }
           const r = document.createRange(); r.selectNodeContents(code); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
-          vis.dispatchEvent(new Event('input', { bubbles: true })); return true;
+          vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return true;
         }
       }
       const blk = rg && el(rg.startContainer)?.closest('p, div');
@@ -35782,7 +35814,7 @@ function visCommand(act, vis) {
     case 'cloze': {   // пропуск: выделенное → <span class="cloze">; внутри пропуска — снять
       if (/\r|\n/.test(text.trim())) { toast(tt('tb.cloze.line')); return; }
       const cz = closestIn(vis, 'span.cloze');
-      if (cz) { const f = document.createDocumentFragment(); while (cz.firstChild) f.appendChild(cz.firstChild); cz.replaceWith(f); vis.dispatchEvent(new Event('input', { bubbles: true })); return; }
+      if (cz) { const f = document.createDocumentFragment(); while (cz.firstChild) f.appendChild(cz.firstChild); cz.replaceWith(f); vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return; }
       if (!text.trim()) return;
       return exec('insertHTML', `<span class="cloze">${esc(text)}</span>&#8203;`);
     }
@@ -35806,7 +35838,7 @@ function visCommand(act, vis) {
     case 'note': return pickForVis(vis, document.querySelector('.md-toolbar [data-md="note"]') || vis);
     case 'hr': {   // после линии — пустой абзац с курсором: иначе текст после неё оказывался «голым», вне абзаца
       const ok = exec('insertHTML', '<hr><p data-new><br></p>');
-      const np = vis.querySelector('p[data-new]'); if (np) { np.removeAttribute('data-new'); const r = document.createRange(); r.setStart(np, 0); r.collapse(true); const sl2 = getSelection(); sl2.removeAllRanges(); sl2.addRange(r); vis.dispatchEvent(new Event('input', { bubbles: true })); }
+      const np = vis.querySelector('p[data-new]'); if (np) { np.removeAttribute('data-new'); const r = document.createRange(); r.setStart(np, 0); r.collapse(true); const sl2 = getSelection(); sl2.removeAllRanges(); sl2.addRange(r); vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); }
       return ok;
     }
     case 'undo': return histStep(vis, -1);
@@ -36014,7 +36046,7 @@ function histStep(vis, d, reveal = true) {
       const range = visualHistoryRange(vis, restoredPoint, !!before || restoredPoint === to);
       if (range) { const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range); }
     }
-    vis.dispatchEvent(new Event('input', { bubbles: true }));
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
     h.applying = false;
     keepEditorCaretVisible(false, true);
   };
@@ -36151,7 +36183,7 @@ function applyVisCallout(field, range, quote, kind) {
   const caret = document.createRange();
   caret.selectNodeContents(first); caret.collapse(false);
   const sel = getSelection(); sel.removeAllRanges(); sel.addRange(caret);
-  field.dispatchEvent(new Event('input', {bubbles: true}));
+  field.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
 }
 
 function openCalloutMenu(button, field, keyboard, quote = null) {
@@ -36229,7 +36261,7 @@ function visQuoteEnter(vis) {
       quote.after(next);
       if (!hasContent(quote)) quote.remove();
       caretAfter(next, 0);
-      vis.dispatchEvent(new Event('input', { bubbles: true }));
+      vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
       return true;
     }
   }
@@ -36251,7 +36283,7 @@ function exitCallout(vis) {
   quote.after(p);
   if (quote.children.length <= 1) quote.remove();
   caretAfter(p, 0);
-  vis.dispatchEvent(new Event('input', {bubbles: true}));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles: true})) || new Event('input', {bubbles: true}));
   return true;
 }
 
@@ -36438,7 +36470,7 @@ function bindTableResize(vis) {
     setNoteTableWidth(table, next.join(','));
   }
   function commit() {
-    vis.dispatchEvent(new Event('input', {bubbles:true}));
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', {bubbles:true})) || new Event('input', {bubbles:true}));
     histRecord(vis);
   }
   // The browser decides whether to pan before pointermove. Keep native
@@ -36634,7 +36666,7 @@ function tblAct(vis, cell, act) {
   } else if (act === 'del') {
     const p = document.createElement('p'); p.appendChild(document.createElement('br')); t.replaceWith(p); cellFocus(p);
   }
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 function openTableStrip(btn, vis, cell, keyboard, options) {
   const bar = btn.closest('.adaptive-format');
@@ -36735,7 +36767,7 @@ function visColor(vis, c) {
     const a = tcUp(r.startContainer);
     if (a) { if (c) a.className = 'tc-' + c; else a.replaceWith(...a.childNodes); }
     else if (c) { const sp = document.createElement('span'); sp.className = 'tc-' + c; sp.textContent = '​'; r.insertNode(sp); caretAfter(sp.firstChild, 1); }
-    vis.dispatchEvent(new Event('input', { bubbles: true })); return;
+    vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return;
   }
   // cut the selection edges so it covers whole text nodes
   if (r.endContainer.nodeType === 3 && r.endOffset < r.endContainer.length) r.endContainer.splitText(r.endOffset);
@@ -36765,7 +36797,7 @@ function visColor(vis, c) {
   for (const sp of touched) { const p = sp.previousSibling; if (p && p.nodeType === 1 && p.tagName === 'SPAN' && p.className === sp.className && sp.isConnected) { while (sp.firstChild) p.appendChild(sp.firstChild); sp.remove(); } }
   vis.querySelectorAll('span').forEach(x => { if (!x.textContent && !x.querySelector('img,br')) x.remove(); });
   if (units.length) { const first = units[0], last = units[units.length - 1]; const nr = document.createRange(); if (first.isConnected && last.isConnected) { nr.setStartBefore(first); nr.setEndAfter(last); sl.removeAllRanges(); sl.addRange(nr); } }
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
 }
 function noteMarkerOf(n) {const c=n?.dataset?.noteMarker;return NOTE_MARKERS.includes(c)?c:null;}
 function noteMarkerActive(vis) {
@@ -36810,7 +36842,7 @@ function visMarker(vis, c, toggle = false) {
   for (const sp of touched) { const p = sp.previousSibling; if (p && p.nodeType === 1 && p.tagName === 'SPAN' && p.dataset.noteMarker === sp.dataset.noteMarker && p.attributes.length === 1 && sp.isConnected) { while (sp.firstChild) p.appendChild(sp.firstChild); sp.remove(); } }
   vis.querySelectorAll('span').forEach(x => { if (!x.textContent && !x.querySelector('img,br')) x.remove(); });
   if (units.length) { const first = units[0], last = units[units.length - 1]; const nr = document.createRange(); if (first.isConnected && last.isConnected) { nr.setStartBefore(first); nr.setEndAfter(last); sl.removeAllRanges(); sl.addRange(nr); } }
-  vis.dispatchEvent(new Event('input', { bubbles: true })); histRecord(vis);
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); histRecord(vis);
 }
 const TC_OPEN = /<span class="tc-([a-z]+)">/g;
 function mdMarker(ta,color,toggle){
@@ -36973,7 +37005,7 @@ function visAutoFormat(e, vis) {
       histRecord(vis);
       node.deleteData(0, off); if (!node.data) node.data = '​';
       caretAfter(node, node.data === '​' ? 1 : 0);
-      bl(); vis.dispatchEvent(new Event('input', { bubbles: true })); histRecord(vis); return;
+      bl(); vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); histRecord(vis); return;
     }
   }
   for (const [re, tag] of INLINE_RULES) {
@@ -37017,7 +37049,7 @@ function visPreEnter(e, vis) {
     exec('delete');   // drop the empty line, then step out below
     let nx = pre.nextElementSibling;
     if (!nx || nx.tagName !== 'P') { nx = Object.assign(document.createElement('p'), { innerHTML: '<br>' }); pre.after(nx); }
-    caretAfter(nx, 0); vis.dispatchEvent(new Event('input', { bubbles: true })); return true;
+    caretAfter(nx, 0); vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return true;
   }
   // a trailing newline is invisible in a <pre> until something follows it
   if (sl.isCollapsed && !head.toString().replace(/\u200b/g, '')) return true;   // no empty first line right after ```
@@ -37028,7 +37060,7 @@ function visPreEnter(e, vis) {
   if (n.nodeType !== 3) { const t = document.createTextNode(''); const ref = n.childNodes[off] || null; (n.tagName === 'PRE' ? (pre.querySelector('code') || pre) : n).insertBefore(t, n.tagName === 'PRE' ? null : ref); n = t; off = 0; }
   n.insertData(off, atEnd ? '\n\u200b' : '\n');
   caretAfter(n, off + 1);
-  vis.dispatchEvent(new Event('input', { bubbles: true }));
+  vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
   return true;
 }
 function visDownFromTable(e, vis) {
@@ -37070,7 +37102,7 @@ function visKeydown(e, vis) {
         const code = pre.querySelector('code') || pre, t = blk.textContent.replace(/\u200b/g, ''), at = code.textContent.replace(/\n$/, '').length;
         code.textContent = code.textContent.replace(/\n$/, '') + t; blk.remove();
         const tn = code.firstChild || code, nr = document.createRange(); nr.setStart(tn, Math.min(at, tn.length ?? 0)); nr.collapse(true); sl.removeAllRanges(); sl.addRange(nr);
-        vis.dispatchEvent(new Event('input', { bubbles: true })); return;
+        vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return;
       }
     }
   }
@@ -37087,7 +37119,7 @@ function visKeydown(e, vis) {
       histRecord(vis);
       visHist(vis).pendingBefore = histPosition(vis, histRange());
       tblMove(cell, tableTab ? (e.shiftKey ? 'prev' : 'next') : 'down');
-      vis.dispatchEvent(new Event('input', { bubbles: true }));
+      vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true }));
       return;
     }
   }
@@ -37098,7 +37130,7 @@ function visKeydown(e, vis) {
       e.preventDefault(); histRecord(vis);
       const nested = li.parentElement.parentElement && li.parentElement.parentElement.closest('li');
       if (!e.shiftKey) visIndentLi(li); else if (nested) visOutdentLi(li);
-      vis.dispatchEvent(new Event('input', { bubbles: true })); return;
+      vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); return;
     }
   }
   // Enter на пустой строке цитаты — выйти из цитаты (как в списке); раньше цитата росла пустыми строками
@@ -40095,6 +40127,19 @@ if(typeof window!=='undefined'){
  const tracker=reminderInsights.tracker(async event=>{if(!enabled())return;if(!reminderInsights.keys.includes(event)&&event!=='queue_unknown')return;try{await fetch('/api/retenote/reminder-signal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});}catch(_){}});
  let expiry;const open=tracker.open,reset=tracker.reset;tracker.open=kind=>{clearTimeout(expiry);if(!enabled()){reset();return;}open(kind);expiry=setTimeout(()=>tracker.inspect(),1800000);};tracker.reset=()=>{clearTimeout(expiry);reset();};window.NOTES_REMINDER_REPORT=tracker;window.addEventListener?.('pagehide',()=>tracker.reset());
 }
+
+/* EDITOR REPORT FLAG */
+// RN099: one transient flag per editor object, no session ids or body in signals.
+const editorInsights=(()=>{
+ const modes=['visual','markdown','split'],day=t=>new Date(t+108e5).toISOString().slice(0,10),shift=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10),valid=r=>r&&modes.every(k=>Number.isSafeInteger(r[k])&&r[k]>=0);
+ function windowOf(D,n,offset=0){const from=shift(D.today,-n*(offset+1)),to=shift(D.today,-n*offset-1),days=Array.from({length:n},(_,i)=>{const d=shift(from,i),found=(D.days||[]).filter(p=>p.day===d),r=found.length===1&&valid(found[0])?found[0]:null;return {day:d,row:r};}),known=days.filter(p=>p.row),coverage=known.filter(p=>p.row.complete===1).length,values=Object.fromEntries(modes.map(k=>[k,known.length?known.reduce((s,p)=>s+p.row[k],0):null])),total=known.length?modes.reduce((s,k)=>s+values[k],0):null;return {from,to,days,coverage,values,total};}
+ return {modes,day,shift,valid,windowOf};
+})();
+if(typeof module!=='undefined')module.exports=editorInsights;
+if(typeof window!=='undefined')window.NOTES_EDITOR_REPORT=(()=>{
+ const sent=new WeakSet(),origin=new WeakSet(),composing=new WeakMap();let technical=0;
+ const api={enabled:()=>window.NOTES_FLAVOR==='public'&&window.NOTES_EDITOR_REPORT_ENABLED===true,userEvent(e){origin.add(e);return e;},technical(fn){technical++;try{return fn()}finally{technical--}},changed(E,before,after,e,options){if(!this.enabled()||!options.eligible||technical||sent.has(E)||e?.isComposing||!(e?.isTrusted||origin.has(e)))return;if(composing.has(E)){before=composing.get(E);composing.delete(E);}if(before===after)return;const mode={prev:'visual',edit:'markdown',split:'split'}[options.mode];if(!mode)return;sent.add(E);try{void this.send({mode});}catch(_){}},send(payload){return fetch('/api/retenote/editor-signal',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify(payload)}).catch(()=>{});},bind(E,fields,options){for(const f of fields.filter(Boolean)){f.addEventListener('compositionstart',e=>{if((e?.isTrusted||origin.has(e))&&this.enabled()&&options().eligible&&!sent.has(E))composing.set(E,E.draft.body)});f.addEventListener('compositionend',()=>{const before=composing.get(E);composing.delete(E);if(before!==undefined)this.changed(E,before,E.draft.body,this.userEvent({}),options())});}}};return api;
+})();
 
 /* DAILY REPORT FLAG */
 // RN097. Only categories and numerical aggregates; no content or identifiers in report payloads.
@@ -47081,7 +47126,7 @@ document.addEventListener('keydown', e => {
   });
 })();
 // для тестов: внутренности страницы снаружи видны только при window.NOTES_TEST (ставит tests/common.py: setup / test_hooks)
-if (window.NOTES_TEST) window.T = { NAV, renderRail, colorSecsOn, closeMenu, secColor, updateBadge, goHome, homeLevel, openSecSheet, closeSecSheet, secStats, noteLearn, learnBar, sessionAside, etaMin, avgAnswerSec, todayBySection, ringHtml, rebuildLog, pruneLogAgain: () => { logPruned = false; return pruneLog(); }, logOwnId, searchNotes, parseQuery, plainText, autoPurgeAgain: () => { purgedOnce = false; return autoPurge(); }, compressImage, currentList, listRow, imgFail, enhance, S, store, toast, applyLook, effLook, renderTrain, renderReader, schedule, fsrsNext, fsrsR, dueAhead, today, addDays, cardsOf, clozeTexts, clozeOfCard, reviewQueue, renderMd, plusOn, srsPill, setMode, selectSection, openNote, renderProg, renderList, shortDate, saveBackup, zipBlob, unzip, md5hex, htmlToMd,
+if (window.NOTES_TEST) window.T = { insertAttachment, startVisualLinkJob, NAV, renderRail, colorSecsOn, closeMenu, secColor, updateBadge, goHome, homeLevel, openSecSheet, closeSecSheet, secStats, noteLearn, learnBar, sessionAside, etaMin, avgAnswerSec, todayBySection, ringHtml, rebuildLog, pruneLogAgain: () => { logPruned = false; return pruneLog(); }, logOwnId, searchNotes, parseQuery, plainText, autoPurgeAgain: () => { purgedOnce = false; return autoPurge(); }, compressImage, currentList, listRow, imgFail, enhance, S, store, toast, applyLook, effLook, renderTrain, renderReader, schedule, fsrsNext, fsrsR, dueAhead, today, addDays, cardsOf, clozeTexts, clozeOfCard, reviewQueue, renderMd, plusOn, srsPill, setMode, selectSection, openNote, renderProg, renderList, shortDate, saveBackup, zipBlob, unzip, md5hex, htmlToMd,
   enmlToMd: (enml, media) => enmlToMd(enml, media || {}), enexToBackup, importRun, importDiff, imgqRun, startSession, resetTemplateChecks, builtinTemplate };
 boot().catch(error => { window.NOTES_BOOT?.fail(); console.error(error); });
 })();
