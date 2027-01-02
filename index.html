@@ -16980,6 +16980,10 @@ function editorShortcutTip(bar) {
 // Цвета из фиксированной палитры. Один вектор на цвет и тему, без измерения текста.
 // Края сохраняют ширину при растяжении середины. clone повторяет их на каждом переносе.
 const NOTE_MARKERS = ['yellow','green','sky','pink','orange'];
+const DEFAULT_NOTE_MARKER = 'sky';
+function noteMarkerColor(value) {
+  return NOTE_MARKERS.includes(value) ? value : DEFAULT_NOTE_MARKER;
+}
 function installMarkerInk() {
   const root = document.documentElement;
   if (root.style.getPropertyValue('--stroke-yellow-light')) return;
@@ -17024,7 +17028,7 @@ function editorMarker({color, onApply, onPick}) {
     palette.append(choice);
   });
   function update(value, active = false) {
-    const index = Math.max(0, NOTE_MARKERS.indexOf(value));
+    const index = NOTE_MARKERS.indexOf(noteMarkerColor(value));
     button.dataset.pen = NOTE_MARKERS[index];
     button.title = (active ? tt('tb.markerRemove') : tt('tb.marker')) + ' · ' + labels[index];
     button.setAttribute('aria-label',button.title);
@@ -32922,8 +32926,7 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   // pressed state of toolbar buttons follows the caret
   const indent = tb.querySelector('[data-md="list-indent"]'), outdent = tb.querySelector('[data-md="list-outdent"]');
   const actions = [...tb.querySelectorAll('button[data-md]')];
-  let pen = store.get('markerColor','yellow');
-  if (!NOTE_MARKERS.includes(pen)) pen='yellow';
+  let pen = noteMarkerColor(store.get('markerColor'));
   let markerRange = null, markerOffsets = null;
   const rememberMarker = () => {const sl=getSelection();if(E.pane==='vis' && sl.rangeCount && vis?.contains(sl.anchorNode)) markerRange=sl.getRangeAt(0).cloneRange();if(document.activeElement===ta)markerOffsets=[ta.selectionStart,ta.selectionEnd];};
   const applyMarker = (color,toggle) => {
