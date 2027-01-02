@@ -82,6 +82,32 @@
    Каждая запись — на одной строке, текст в одинарных кавычках (так файл читает сборка). Порядок — по экранам.
    Проверка — tests/strings_test.py: у каждого ключа в коде есть текст, и лишних текстов нет. */
 window.STR = {
+  'adm.rd.once': 'Каждое действие учитываем один раз за сеанс чтения',
+  'adm.rd.summary': 'Изменение числа входов — {a}; первых запусков — {b}',
+  'adm.rd.detail': '{name} · по дням',
+  'adm.rd.window.coverage': 'Полных дат — {n} из {total}',
+  'adm.rd.nohistory': '{period}: нет подтверждённых данных',
+  'adm.rd.change': 'Изменение количества',
+  'adm.rd.title': 'Чтение на весь экран',
+  'adm.rd.enter': 'Входы в режим',
+  'adm.rd.scroll': 'Запуски автопрокрутки',
+  'adm.rd.nocompare': 'Без сравнения',
+  'adm.rd.off': 'Сбор выключен. Последние доступные данные — {date}',
+  'adm.rd.choose': 'Выбери показатель',
+  'adm.rd.was': 'Ранее {n} · изменение {delta}',
+  'adm.rd.coverage': 'Дней с полными данными: {a} из {n}; ранее — {b} из {n}',
+  'adm.rd.enter.help': 'Вход через «На весь экран». Соседние заметки внутри режима не добавляют вход',
+  'adm.rd.scroll.help': 'Первое включение автопрокрутки в каждом сеансе. Функция доступна в Pro. Пауза и повторный запуск не увеличивают счётчик',
+  'adm.rd.now': 'Сейчас',
+  'adm.rd.previous': 'Ранее',
+  'adm.rd.missing': '{period}: неполные или отсутствующие даты — {dates}. Показана известная часть',
+  'adm.rd.legend': 'Сейчас — цветные полосы; ранее — серые. Шкала 0–{max}. Штриховка — нет данных',
+  'adm.rd.days': 'Числа по дням',
+  'adm.rd.back': 'К показателю',
+  'adm.rd.how': 'Как считаем',
+  'adm.rd.help': 'Вход и первый запуск учитываются по одному разу за сеанс, по дате приёма МСК. Часть сигналов может потеряться. Вход до полуночи и запуск после неё могут попасть в разные дни. Независимые числа нельзя делить для оценки конверсии или доли людей. Время чтения, дочитывание и предпочтения неизвестны',
+  'adm.rd.unit': 'действия',
+
   'adm.er.insight': 'Изменение числа сеансов: «Рядом» — {split}; остальные режимы вместе — {other}. Это описание полученных сигналов',
   'adm.er.zero': 'За период не зарегистрировано правок. Доли не определены',
   'adm.er.empty': 'Нет подтверждённых данных за период',
@@ -19683,6 +19709,7 @@ function openStage(soft) {   // soft — переход к соседней за
   };
   setFs(); showSpeed();
   Object.assign(STAGE, { on: true, ov, sc, bar, setBar, raf: 0, pos: 0, last: 0, playing: false });
+  window.NOTES_READING_REPORT?.signal(STAGE.session,'enter');
   const saved = soft && STAGE.session.positions.get(n.id);
   const currentMatch = match?.match && text.querySelector('mark.cur');
   if (saved) {
@@ -19703,6 +19730,7 @@ function openStage(soft) {   // soft — переход к соседней за
     const b = ov.querySelector('[data-st="play"]');
     if (b) setStagePlayback(b, on);
     if (!on) return;
+    window.NOTES_READING_REPORT?.signal(STAGE.session,'scroll');
     STAGE.pos = sc.scrollTop; STAGE.last = 0;
     const step = t => {
       if (!STAGE.on || !STAGE.playing) return;
@@ -40130,6 +40158,11 @@ if(typeof window!=='undefined'){
  const tracker=reminderInsights.tracker(async event=>{if(!enabled())return;if(!reminderInsights.keys.includes(event)&&event!=='queue_unknown')return;try{await fetch('/api/retenote/reminder-signal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true});}catch(_){}});
  let expiry;const open=tracker.open,reset=tracker.reset;tracker.open=kind=>{clearTimeout(expiry);if(!enabled()){reset();return;}open(kind);expiry=setTimeout(()=>tracker.inspect(),1800000);};tracker.reset=()=>{clearTimeout(expiry);reset();};window.NOTES_REMINDER_REPORT=tracker;window.addEventListener?.('pagehide',()=>tracker.reset());
 }
+
+/* READING REPORT FLAG */
+const readingInsights=(()=>{const keys=['enter','scroll'],day=t=>new Date(t+108e5).toISOString().slice(0,10),shift=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10);function windowOf(D,n,key,offset=0){const from=shift(D.today,-n*(offset+1)),to=shift(D.today,-n*offset-1),days=Array.from({length:n},(_,i)=>{const d=shift(from,i),rows=(D.days||[]).filter(r=>r.day===d),r=rows.length===1?rows[0]:null,v=r?.[key];return {day:d,value:Number.isSafeInteger(v)&&v>=0&&(v>0||r?.[key+'_complete']===1)?v:null,complete:r?.[key+'_complete']===1}}),known=days.filter(r=>r.value!==null),coverage=days.filter(r=>r.value!==null&&r.complete).length;return {from,to,days,coverage,total:known.length?known.reduce((s,r)=>s+r.value,0):null};}return {keys,day,shift,windowOf};})();
+if(typeof module!=='undefined')module.exports=readingInsights;
+if(typeof window!=='undefined')window.NOTES_READING_REPORT=(()=>{const seen=new WeakMap();return {signal(session,event){if(window.NOTES_FLAVOR!=='public'||window.NOTES_READING_REPORT_ENABLED!==true||!session||!readingInsights.keys.includes(event))return;let s=seen.get(session);if(!s)seen.set(session,s=new Set());if(s.has(event))return;s.add(event);try{void this.send({event})}catch(_){}},send(p){return fetch('/api/retenote/reading-signal',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).catch(()=>{})}}})();
 
 /* EDITOR REPORT FLAG */
 // RN099: one transient flag per editor object, no session ids or body in signals.
