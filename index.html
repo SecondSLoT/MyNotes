@@ -82,6 +82,40 @@
    Каждая запись — на одной строке, текст в одинарных кавычках (так файл читает сборка). Порядок — по экранам.
    Проверка — tests/strings_test.py: у каждого ключа в коде есть текст, и лишних текстов нет. */
 window.STR = {
+  'adm.mr.error.cached': 'Не удалось обновить отчёт. Показан снимок от {at} МСК',
+  'adm.mr.error.empty': 'Не удалось обновить отчёт. Достоверного снимка нет',
+  'adm.mr.stale.csv': 'Необновлённый снимок от {at} МСК; {state}',
+  'adm.mr.retry': 'Повторить',
+  'adm.mr.offempty': 'Сбор выключен. Истории нет',
+  'adm.mr.title': 'Маркер в заметках',
+  'adm.mr.total': 'Сеансы с маркером',
+  'adm.mr.total.help': 'Один сеанс даёт максимум один сигнал, даже если в нём было много штрихов',
+  'adm.mr.nocompare': 'Без сравнения',
+  'adm.mr.off': 'Сбор выключен. Последние доступные данные — {date}',
+  'adm.mr.choose': 'Выбери показатель',
+  'adm.mr.was': 'Ранее {n} · изменение {delta}',
+  'adm.mr.coverage': 'Полных дат: {a} из {n}; ранее — {b} из {n}',
+  'adm.mr.now': 'Сейчас',
+  'adm.mr.previous': 'Ранее',
+  'adm.mr.missing': '{period}: неполные или отсутствующие даты — {dates}. Показана известная часть',
+  'adm.mr.legend': 'Сейчас — цветные полосы; ранее — серые. Шкала 0–{max}. Штриховка — нет данных',
+  'adm.mr.days': 'Числа по дням',
+  'adm.mr.back': 'К показателю',
+  'adm.mr.how': 'Как считаем',
+  'adm.mr.help': 'Один сеанс — от открытия редактора личной заметки до выхода. Первое нанесение или смена краски на тексте учитывается один раз. Выбор без выделения, снятие, тот же цвет без изменения, другие штрихи, смена панели и автосохранения не добавляют сеансов. Цвета не собираем. Это полученные сигналы, не число людей и не доля всех правок',
+  'adm.mr.unit': 'сеансы с маркером',
+  'adm.mr.nohistory': '{period}: нет подтверждённых данных',
+  'adm.mr.window.coverage': 'Полных дат — {n} из {total}',
+  'adm.mr.once': 'Первое применение маркера в каждом сеансе правки личной заметки. Дни указаны по дате получения сигнала',
+  'adm.mr.scope': 'Считаем сеансы правки с маркером. Один человек может начать несколько сеансов',
+  'adm.mr.detail': '{name} · по дням',
+  'adm.mr.change': 'Изменение количества',
+  'adm.mr.empty': 'За период нет подтверждённых данных',
+  'adm.mr.partial': 'Показана известная часть — {n}, без сравнения',
+  'adm.mr.csv.help': '{coverage}. {state}. Полученные сигналы о сеансах, не число людей или штрихов',
+  'adm.mr.on': 'Сбор включён на момент отчёта',
+  'adm.mr.disabled': 'Сбор выключен на момент отчёта',
+
   'adm.vr.error.cached': 'Не удалось обновить отчёт. Показан снимок от {at} МСК',
   'adm.vr.error.empty': 'Не удалось обновить отчёт. Достоверного снимка нет',
   'adm.vr.stale.csv': 'Необновлённый снимок от {at} МСК; {state}',
@@ -33005,9 +33039,11 @@ function wireEditorBody(box, E, refreshExactPreview = () => {}, onMode) {
   let markerRange = null, markerOffsets = null;
   const rememberMarker = () => {const sl=getSelection();if(E.pane==='vis' && sl.rangeCount && vis?.contains(sl.anchorNode)) markerRange=sl.getRangeAt(0).cloneRange();if(document.activeElement===ta)markerOffsets=[ta.selectionStart,ta.selectionEnd];};
   const applyMarker = (color,toggle) => {
+    const before=d.body;let applied=false;
     pen=color;store.set('markerColor',pen);
-    if(E.pane==='vis' && vis){vis.focus({preventScroll:true});if(markerRange && vis.contains(markerRange.startContainer)){const sl=getSelection();sl.removeAllRanges();sl.addRange(markerRange);}visMarker(vis,pen,toggle);rememberMarker();}
-    else if(ta){if(markerOffsets)ta.setSelectionRange(...markerOffsets);mdMarker(ta,pen,toggle);markerOffsets=[ta.selectionStart,ta.selectionEnd];}
+    if(E.pane==='vis' && vis){vis.focus({preventScroll:true});if(markerRange && vis.contains(markerRange.startContainer)){const sl=getSelection();sl.removeAllRanges();sl.addRange(markerRange);}applied=visMarker(vis,pen,toggle);rememberMarker();}
+    else if(ta){if(markerOffsets)ta.setSelectionRange(...markerOffsets);applied=mdMarker(ta,pen,toggle);markerOffsets=[ta.selectionStart,ta.selectionEnd];}
+    window.NOTES_MARKER_REPORT?.signal(E,applied===true&&d.body!==before,reportOptions().eligible);
     marker.update(pen);requestAnimationFrame(refreshTb);
   };
   const marker = editorMarker({color:pen,onApply:c=>applyMarker(c,true),onPick:c=>applyMarker(c,false)});
@@ -36903,6 +36939,7 @@ function visMarker(vis, c, toggle = false) {
     const u = t;
     if (!units.includes(u)) units.push(u);
   }
+  const applied=!!c&&units.some(u=>noteMarkerOf(tcUp(u))!==c);
   const split = (a, u) => {   // make the coloured span `a` wrap exactly `u`
     const before = document.createRange(); before.setStart(a, 0); before.setEndBefore(u);
     if (before.toString()) { const f = before.extractContents(); const c1 = a.cloneNode(false); c1.appendChild(f); a.before(c1); }
@@ -36921,10 +36958,11 @@ function visMarker(vis, c, toggle = false) {
   vis.querySelectorAll('span').forEach(x => { if (!x.textContent && !x.querySelector('img,br')) x.remove(); });
   if (units.length) { const first = units[0], last = units[units.length - 1]; const nr = document.createRange(); if (first.isConnected && last.isConnected) { nr.setStartBefore(first); nr.setEndAfter(last); sl.removeAllRanges(); sl.addRange(nr); } }
   vis.dispatchEvent(window.NOTES_EDITOR_REPORT?.userEvent(new Event('input', { bubbles: true })) || new Event('input', { bubbles: true })); histRecord(vis);
+  return applied;
 }
 const TC_OPEN = /<span class="tc-([a-z]+)">/g;
 function mdMarker(ta,color,toggle){
-  const start=ta.selectionStart,end=ta.selectionEnd;if(start===end)return;
+  const before=ta.value,start=ta.selectionStart,end=ta.selectionEnd;if(start===end)return;
   const tag='RNMARK'+Date.now(),a=tag+'START',b=tag+'END';
   const source=ta.value.slice(0,start)+a+ta.value.slice(start,end)+b+ta.value.slice(end);
   const v=document.createElement('div'),template=document.createElement('template');template.innerHTML=renderNoteMarkdown(source,clozeHash);
@@ -36935,7 +36973,8 @@ function mdMarker(ta,color,toggle){
   if(!first||!last){v.remove();return;}
   const ai=first.data.indexOf(a);first.deleteData(ai,a.length);const bi=last.data.indexOf(b);last.deleteData(bi,b.length);
   const range=document.createRange();range.setStart(first,ai);range.setEnd(last,bi);const sl=getSelection();sl.removeAllRanges();sl.addRange(range);
-  visMarker(v,color,toggle);v.remove();for(const [el,k,value] of media)el.setAttribute(k,value);const md=htmlToMd(v);replaceRange(ta,0,ta.value.length,md,0,md.length);
+  const applied=visMarker(v,color,toggle);v.remove();for(const [el,k,value] of media)el.setAttribute(k,value);const md=htmlToMd(v);replaceRange(ta,0,ta.value.length,md,0,md.length);
+  return applied===true&&ta.value===md&&ta.value!==before;
 }
 function mdColorAt(ta) {
   const v = ta.value, p = ta.selectionStart;
@@ -40210,6 +40249,12 @@ if(typeof window!=='undefined'){
 const readingInsights=(()=>{const keys=['enter','scroll'],day=t=>new Date(t+108e5).toISOString().slice(0,10),shift=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10);function windowOf(D,n,key,offset=0){const from=shift(D.today,-n*(offset+1)),to=shift(D.today,-n*offset-1),days=Array.from({length:n},(_,i)=>{const d=shift(from,i),rows=(D.days||[]).filter(r=>r.day===d),r=rows.length===1?rows[0]:null,v=r?.[key];return {day:d,value:Number.isSafeInteger(v)&&v>=0&&(v>0||r?.[key+'_complete']===1)?v:null,complete:r?.[key+'_complete']===1}}),known=days.filter(r=>r.value!==null),coverage=days.filter(r=>r.value!==null&&r.complete).length;return {from,to,days,coverage,total:known.length?known.reduce((s,r)=>s+r.value,0):null};}return {keys,day,shift,windowOf};})();
 if(typeof module!=='undefined')module.exports=readingInsights;
 if(typeof window!=='undefined')window.NOTES_READING_REPORT=(()=>{const seen=new WeakMap();return {signal(session,event){if(window.NOTES_FLAVOR!=='public'||window.NOTES_READING_REPORT_ENABLED!==true||!session||!readingInsights.keys.includes(event))return;let s=seen.get(session);if(!s)seen.set(session,s=new Set());if(s.has(event))return;s.add(event);try{void this.send({event})}catch(_){}},send(p){return fetch('/api/retenote/reading-signal',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).catch(()=>{})}}})();
+
+/* MARKER REPORT FLAG */
+// One in-memory flag on the existing editor object; the signal has no fields.
+const markerInsights=(()=>{const day=t=>new Date(t+108e5).toISOString().slice(0,10),shift=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10);function windowOf(D,n,offset=0){const from=shift(D.today,-n*(offset+1)),to=shift(D.today,-n*offset-1),days=Array.from({length:n},(_,i)=>{const date=shift(from,i),rows=(D.days||[]).filter(r=>r.day===date),r=rows.length===1?rows[0]:null,valid=Number.isSafeInteger(r?.count)&&r.count>=0,complete=r?.complete===1;return {day:date,value:valid&&(complete||r.count>0)?r.count:null,complete}}),known=days.filter(r=>r.value!==null),coverage=days.filter(r=>r.value!==null&&r.complete).length;return {from,to,days,coverage,total:known.length?known.reduce((s,r)=>s+r.value,0):null}}return {day,shift,windowOf};})();
+if(typeof module!=='undefined')module.exports=markerInsights;
+if(typeof window!=='undefined')window.NOTES_MARKER_REPORT=(()=>{const seen=new WeakSet();return {enabled:()=>window.NOTES_FLAVOR==='public'&&window.NOTES_MARKER_REPORT_ENABLED===true,signal(editor,applied,eligible){if(!this.enabled()||!editor||applied!==true||eligible!==true||seen.has(editor))return;seen.add(editor);try{void this.send({})}catch(_){}},send(payload){return fetch('/api/retenote/marker-signal',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(()=>{})}}})();
 
 /* EDITOR REPORT FLAG */
 // RN099: one transient flag per editor object, no session ids or body in signals.
